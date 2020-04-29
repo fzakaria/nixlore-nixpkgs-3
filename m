@@ -1,16 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_zsh-powerlevel10k:_v1.6.1_=E2=86=92_v1.7.0?=
-Date: Wed, 29 Apr 2020 10:40:25 +0000
-Message-ID: <86311@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_zsh-powerlevel10k:_v1.6.1_=E2=86=92_v1.7.0?=
+Date: Wed, 29 Apr 2020 10:40:26 +0000
+Message-ID: <86311.patch.d4f2e5f273f3@nixpkgs.nixlore.dev>
+In-Reply-To: <86311@nixpkgs.nixlore.dev>
+References: <86311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86311/commits/d4f2e5f273f3805e54973948b422fc5fda17f05e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Changes since the last release
 
@@ -19,21 +19,27 @@ Changes since the last release
 
     Bug fixes
         gitstatus once again works on 32-bit ARM Linux (armv6l and armv7l).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86311
-base-commit: e970627a71265419bf1b785dea6fee6e86ae210f
+ pkgs/shells/zsh/zsh-powerlevel10k/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+index 60e58bbcfb9d..169173a42e87 100644
+--- a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
++++ b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "powerlevel10k";
+-  version = "1.6.1";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "romkatv";
+     repo = "powerlevel10k";
+     rev = "v${version}";
+-    sha256 = "1hlad5rf6piillmc83bkf03bbw78ylhhfxpxlkdc30ai9y5dpfvv";
++    sha256 = "04j37qmgzj62gixysj3di9dccfib4hx1c4ld9kcms3ag7k403bgj";
+   };
+ 
+   patches = [
