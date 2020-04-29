@@ -1,19 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] act: 0.2.7 -> 0.2.8
-Date: Wed, 29 Apr 2020 08:06:06 +0000
-Message-ID: <86286.r402444623@nixpkgs.nixlore.dev>
-In-Reply-To: <86286@nixpkgs.nixlore.dev>
-References: <86286@nixpkgs.nixlore.dev>
+Subject: Re: cachix: fails to build on master blocking nixpkgs-unstable
+Date: Wed, 29 Apr 2020 08:07:46 +0000
+Message-ID: <86263.c621053294@nixpkgs.nixlore.dev>
+In-Reply-To: <86263@nixpkgs.nixlore.dev>
+References: <86263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86286#pullrequestreview-402444623
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86263#issuecomment-621053294
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+The servant error looks like a system-level problem. The build has succeeded, but for the part where the build result is copied back to the Hydra master (or the cache, or whatever). Maybe the LAN was down at that time? I think there's a good chance that the restarted build will succeed.
