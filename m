@@ -1,33 +1,45 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] meson: Fix my mistakes
-Date: Wed, 29 Apr 2020 03:00:08 +0000
-Message-ID: <86283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] meson: Fix cross
+Date: Wed, 29 Apr 2020 03:00:09 +0000
+Message-ID: <86283.patch.38b084f621b5@nixpkgs.nixlore.dev>
+In-Reply-To: <86283@nixpkgs.nixlore.dev>
+References: <86283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86283/commits/38b084f621b51c721341331ae13e321010d8eebb
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #86229 and something that @matthewbauer noticed.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The old `CC=.. CXX= .. meson ...` env var hack I removed in
+3c00ca03a251693e58eb4e3c247ee1f640215783 had a side effect of ensuring
+that Meson always had access to a native C compiler, which unforunately
+it expects in most cases. Thankfully, that will be fixed soon.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86283
-base-commit: 7679b8edae18c8bf98b95ce2ca7d6413369f143a
+ pkgs/development/tools/build-managers/meson/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index 3809d19e7d0c..0eae4215d46a 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -3,6 +3,7 @@
+ , stdenv
+ , writeTextDir
+ , substituteAll
++, pkgsHostHost
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -58,6 +59,10 @@ python3Packages.buildPythonApplication rec {
+ 
+   setupHook = ./setup-hook.sh;
+ 
++  # Ensure there will always be a native C compiler when meson is used, as a
++  # workaround until https://github.com/mesonbuild/meson/pull/6512 lands.
++  depsHostHostPropagated = [ pkgsHostHost.stdenv.cc ];
++
+   # 0.45 update enabled tests but they are failing
+   doCheck = false;
+   # checkInputs = [ ninja pkgconfig ];
