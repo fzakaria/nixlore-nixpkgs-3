@@ -1,19 +1,19 @@
-From: "pnelson" <pnelson@users.noreply.github.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.1.0 -> 2.3.2
-Date: Wed, 29 Apr 2020 02:24:57 +0000
-Message-ID: <85646.r402330389@nixpkgs.nixlore.dev>
-In-Reply-To: <85646@nixpkgs.nixlore.dev>
-References: <85646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: add support for exporting sdk info
+Date: Wed, 29 Apr 2020 02:51:13 +0000
+Message-ID: <85844.c620962762@nixpkgs.nixlore.dev>
+In-Reply-To: <85844@nixpkgs.nixlore.dev>
+References: <85844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85646#pullrequestreview-402330389
-X-GitHub-Login: pnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85844#issuecomment-620962762
+X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @virusdave Hi, I would merge this solely off the fact @matthewbauer approves, but I'm wondering if we want a mass rebuild on darwin for master where it isn't critical. I'm suspecting not, so could you rebase onto staging?
 
-Builds and runs fine.
+Sure, done!
 
-Reviewed-by: pnelson <pnelson@users.noreply.github.com>
+For my benefit, what's the difference between `master` and `staging` ?
