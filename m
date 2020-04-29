@@ -1,33 +1,33 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] winetricks: 20191224 -> 20200412
-Date: Wed, 29 Apr 2020 19:24:17 +0000
-Message-ID: <86346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] winetricks: 20191224 -> 20200412
+Date: Wed, 29 Apr 2020 19:24:18 +0000
+Message-ID: <86346.patch.f51314210e12@nixpkgs.nixlore.dev>
+In-Reply-To: <86346@nixpkgs.nixlore.dev>
+References: <86346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86346/commits/f51314210e12529c76048d3dd12b922f63a07c61
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version update, closes https://github.com/NixOS/nixpkgs/issues/85531
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86346
-base-commit: f2cef2aea95734c76b67f86e32b83a26cb5337ad
+ pkgs/misc/emulators/wine/sources.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
+index 0e3eb2ce6986..964e08674ca6 100644
+--- a/pkgs/misc/emulators/wine/sources.nix
++++ b/pkgs/misc/emulators/wine/sources.nix
+@@ -56,8 +56,8 @@ in rec {
+ 
+   winetricks = fetchFromGitHub rec {
+     # https://github.com/Winetricks/winetricks/releases
+-    version = "20191224";
+-    sha256 = "07q3zh2i3xqzpg46ljarhq3a4ha9zwpc6jqzvly0kfglkh3b3v66";
++    version = "20200412";
++    sha256 = "0ccr8wdmhkhbccxs5hvn44ppl969n8j0c3rnnir5v6akjcb2nzzv";
+     owner = "Winetricks";
+     repo = "winetricks";
+     rev = version;
