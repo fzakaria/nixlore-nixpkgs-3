@@ -1,31 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gnome3: add docs
-Date: Wed, 29 Apr 2020 17:33:16 +0000
-Message-ID: <86288.rc417490285@nixpkgs.nixlore.dev>
-In-Reply-To: <86288@nixpkgs.nixlore.dev>
-References: <86288@nixpkgs.nixlore.dev>
+Subject: Re: Octave 5.2.0 fails to build after latest update of dependencies: relink 'libinterp/liboctinterp.la' with the above command before installing it
+Date: Wed, 29 Apr 2020 17:35:50 +0000
+Message-ID: <86284.c621357867@nixpkgs.nixlore.dev>
+In-Reply-To: <86284@nixpkgs.nixlore.dev>
+References: <86284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86288#discussion_r417490285
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86284#issuecomment-621357867
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.xml b/nixos/modules/services/x11/desktop-managers/gnome3.xml
-> @@ -0,0 +1,246 @@
-> [...]
-> +  </para>
-> + </section>
-> +
-> + <section xml:id="sec-gnome-shell-extensions">
-> +  <title>Shell Extensions</title>
-> +
-> +  <para>
-> +   All shell extensions are packaged under the <literal>gnomeExtensions</literal> attribute.
+I cannot exclude that something in the dependencies makes linking more complicated… 
 
-```suggestion
-   All shell extensions are packaged under the <literal>gnomeExtensions</literal> attribute.
-   Some packages that include shell extensions, like <literal>gnome3.gpaste</literal>, don't
-   have their extension decoupled under this attribute.
-```
+No rebuilds, as that version was built on Hydra and provided in the cache. This is the same revision as the one where adding extra Python stuff fails, right?
