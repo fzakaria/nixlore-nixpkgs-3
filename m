@@ -1,31 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixosTests.ldap is broken
-Date: Wed, 29 Apr 2020 10:33:41 +0000
-Message-ID: <86305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monolith: 2.2.2 -> 2.2.4
+Date: Wed, 29 Apr 2020 10:33:43 +0000
+Message-ID: <86306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86305
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86306
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixosTests.ldap` fails to run - the login attempts fail to connect to the ldap server, exponentially backoff, and timeout eventually.
+###### Motivation for this change
+https://github.com/Y2Z/monolith/releases/tag/v2.2.4
 
-After some investigation, it seems `openldap.service` on the server fails to start (We don't wait for `openldap.service` it in the test, so it's not clearly visible):
+###### Things done
 
-```
-invalid config directory /var/db/slapd, error 2
-slaptest: bad configuration directory!
-```
-
-It could have been broken by 382b0aa52dfd843779bdae73a86438807ea1a2dc.
-
-I opened the `openldap` module and test, and saw a lot of scary stuff w.r.t. how the configuration is handled there. On top of that, the whole `preStart` is entirely overwritten by `nixosTests.ldap` - making me ask myself if what's intended to be done there should probably be moved into the module…
-
-I'd also like to do some refactoring there to use `RuntimeDirectory=` and `StateDirectory=` to create these directories - but I need to understand the usecases, and maybe see some real-world setups.
-
-Pinging some possible users: @Mic92, @fpletz @dasJ @tfc.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/86305
+GitHub: https://github.com/NixOS/nixpkgs/pull/86306
+base-commit: 8ce65087c333097ab714d23800b69fc471ec48ca
