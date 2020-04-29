@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: 3.1 -> 3.1a
-Date: Wed, 29 Apr 2020 21:44:18 +0000
-Message-ID: <86357.c621481293@nixpkgs.nixlore.dev>
-In-Reply-To: <86357@nixpkgs.nixlore.dev>
-References: <86357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] PHP maintainer team
+Date: Wed, 29 Apr 2020 21:45:47 +0000
+Message-ID: <86342.c621481946@nixpkgs.nixlore.dev>
+In-Reply-To: <86342@nixpkgs.nixlore.dev>
+References: <86342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86357#issuecomment-621481293
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86342#issuecomment-621481946
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #86351.
+Created a @NixOS/php team for yall.
