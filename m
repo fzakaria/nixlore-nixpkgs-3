@@ -1,31 +1,15 @@
-From: "Ingo Blechschmidt" <iblech@web.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tmux: remove unnecessary outputs declaration
-Date: Wed, 29 Apr 2020 08:24:39 +0000
-Message-ID: <86296.patch.249fc42319fb@nixpkgs.nixlore.dev>
-In-Reply-To: <86296@nixpkgs.nixlore.dev>
-References: <86296@nixpkgs.nixlore.dev>
+Subject: Re: cachix: fails to build on master blocking nixpkgs-unstable
+Date: Wed, 29 Apr 2020 09:03:02 +0000
+Message-ID: <86263.c621078807@nixpkgs.nixlore.dev>
+In-Reply-To: <86263@nixpkgs.nixlore.dev>
+References: <86263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86296/commits/249fc42319fbd653087a182a46379001b155d28f
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86263#issuecomment-621078807
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tmux/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
-index 52fda0194b69..dc35c458b335 100644
---- a/pkgs/tools/misc/tmux/default.nix
-+++ b/pkgs/tools/misc/tmux/default.nix
-@@ -23,8 +23,6 @@ stdenv.mkDerivation rec {
-   pname = "tmux";
-   version = "3.1";
- 
--  outputs = [ "out" ];
--
-   src = fetchFromGitHub {
-     owner = "tmux";
-     repo = "tmux";
+Succeeded.  I assume it was a rare error that isn't worth attempting to mitigate in some other way?
