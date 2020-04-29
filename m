@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-options-doc: fix string context issues
-Date: Wed, 29 Apr 2020 00:21:57 +0000
-Message-ID: <73966.c620921232@nixpkgs.nixlore.dev>
-In-Reply-To: <73966@nixpkgs.nixlore.dev>
-References: <73966@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config request: put in useDHCP stuff in hardware-configuration.nix
+Date: Wed, 29 Apr 2020 09:30:53 +0000
+Message-ID: <73595.c621091750@nixpkgs.nixlore.dev>
+In-Reply-To: <73595@nixpkgs.nixlore.dev>
+References: <73595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73966#issuecomment-620921232
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73595#issuecomment-621091750
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra This was an issue for me in https://github.com/NixOS/nixpkgs/pull/86163/commits/cc94d5e8f4999068a272d37b1683725183989057.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/networking-usenetworkd-and-usedhcp/4352/2
