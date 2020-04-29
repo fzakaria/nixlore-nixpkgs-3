@@ -1,25 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk3:_3.24.18_=E2=86=92_3.24.20?=
-Date: Wed, 29 Apr 2020 17:43:42 +0000
-Message-ID: <86318.rc417496584@nixpkgs.nixlore.dev>
-In-Reply-To: <86318.rc417480428@nixpkgs.nixlore.dev>
-References: <86318@nixpkgs.nixlore.dev> <86318.rc417480428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helmsman: init at 3.3.0
+Date: Wed, 29 Apr 2020 17:44:27 +0000
+Message-ID: <86328.rc417497086@nixpkgs.nixlore.dev>
+In-Reply-To: <86328.patch.2f498860b56f@nixpkgs.nixlore.dev>
+References: <86328@nixpkgs.nixlore.dev> <86328.patch.2f498860b56f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86318#discussion_r417496584
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86328#discussion_r417497086
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-> @@ -71,12 +71,17 @@ stdenv.mkDerivation rec {
->        sha256 = "0g6fhqcv8spfy3mfmxpyji93k8d4p4q4fz1v9a1c1cgcwkz41d7p";
->      })
->  
-> -    # https://gitlab.gnome.org/GNOME/gtk/merge_requests/1002
-> -    ./patches/01-build-Fix-path-handling-in-pkgconfig.patch
-> +    # Fix path handling in pkg-config
-> +    # https://gitlab.gnome.org/GNOME/gtk/merge_requests/1793
+> diff --git a/pkgs/applications/networking/cluster/helmsman/default.nix b/pkgs/applications/networking/cluster/helmsman/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Praqma";
+> +    repo = "helmsman";
+> +    rev = "v${version}";
+> +    sha256 = "0i7sg3iwxb07gjxcz6chpdcx3fqykzldmf7s1c9m02hkps910ca8";
+> +  };
+> +
+> +  goPackagePath = "github.com/Praqma/helmsman";
 
-:rofl: Sneaky sneaky, make it so they don't have to think about it.
+`goPackagePath` is required for legacy `buildGoPackage`, but no longer for `buildGoModule`.
