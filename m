@@ -1,33 +1,37 @@
-From: "Dema" <Dema@users.noreply.github.com>
+From: "Dmitry Olyenyov" <dmitry.olyenyov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darktable: 3.0.1 -> 3.0.2
-Date: Wed, 29 Apr 2020 20:55:36 +0000
-Message-ID: <86355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darktable: 3.0.1 -> 3.0.2
+Date: Wed, 29 Apr 2020 20:55:37 +0000
+Message-ID: <86355.patch.c7f915147958@nixpkgs.nixlore.dev>
+In-Reply-To: <86355@nixpkgs.nixlore.dev>
+References: <86355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86355/commits/c7f91514795840eddcb51b820ce0ee5b8e545e27
 X-GitHub-Login: Dema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream version bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86355
-base-commit: cde13a5ead7f9dd3b8a448974c0ee041d4cf54c3
+ pkgs/applications/graphics/darktable/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
+index 771e6677b170..948b4ddd54db 100644
+--- a/pkgs/applications/graphics/darktable/default.nix
++++ b/pkgs/applications/graphics/darktable/default.nix
+@@ -7,12 +7,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.0.1";
++  version = "3.0.2";
+   pname = "darktable";
+ 
+   src = fetchurl {
+     url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
+-    sha256 = "1dvwmgnlfvi1lvdhgyddcp5apwlc8v5gwy9gmfcpra8lv8hkjjy5";
++    sha256 = "1yrnkw8c47kmy2x6m1xp69hwyk02xyc8pd9kvcmyj54lzrhzdfka";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja llvm pkgconfig intltool perl desktop-file-utils wrapGAppsHook ];
