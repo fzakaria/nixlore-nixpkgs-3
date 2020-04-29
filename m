@@ -1,8 +1,8 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Octave 5.2.0 fails to build after latest update of dependencies: relink 'libinterp/liboctinterp.la' with the above command before installing it
-Date: Wed, 29 Apr 2020 18:39:05 +0000
-Message-ID: <86284.closed.1588185545@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2020 18:39:09 +0000
+Message-ID: <86284.reopened.1588185549@nixpkgs.nixlore.dev>
 In-Reply-To: <86284@nixpkgs.nixlore.dev>
 References: <86284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
