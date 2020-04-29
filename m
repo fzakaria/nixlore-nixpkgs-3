@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.gappalib:_1.4.1_=E2=86=92_1.4.3?=
-Date: Wed, 29 Apr 2020 05:25:34 +0000
-Message-ID: <85771.c620994907@nixpkgs.nixlore.dev>
-In-Reply-To: <85771@nixpkgs.nixlore.dev>
-References: <85771@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages.compiler-rt does not compile on i686
+Date: Wed, 29 Apr 2020 05:38:51 +0000
+Message-ID: <85622.c621001287@nixpkgs.nixlore.dev>
+In-Reply-To: <85622@nixpkgs.nixlore.dev>
+References: <85622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85771#issuecomment-620994907
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85622#issuecomment-621001287
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into 20.03 as d6f7778d57be016a3f81f0ce805333c9ac0f93e4
+I'm seeing something similar for 32-bit arm on recent master (f5ddad7d5eec46c4bb9a70c13be283483eccd85b) , ([build log][]). Do we need to make a version of #85945 for `armv7l`?
+
+[build log]: https://gist.github.com/thefloweringash/95ce12f5c43cad312f0069fc08e6b1bf
