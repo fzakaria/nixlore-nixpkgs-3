@@ -1,23 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Migrate some go builds from buildGoPackage to buildGoModule
-Date: Wed, 29 Apr 2020 04:13:49 +0000
-Message-ID: <86282.rc417057171@nixpkgs.nixlore.dev>
-In-Reply-To: <86282.rc417043137@nixpkgs.nixlore.dev>
-References: <86282@nixpkgs.nixlore.dev> <86282.rc417043137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: add gtk3 and glib setup hooks
+Date: Wed, 29 Apr 2020 04:16:13 +0000
+Message-ID: <86281.rc417057676@nixpkgs.nixlore.dev>
+In-Reply-To: <86281.patch.c20c1f270528@nixpkgs.nixlore.dev>
+References: <86281@nixpkgs.nixlore.dev> <86281.patch.c20c1f270528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86282#discussion_r417057171
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86281#discussion_r417057676
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/meme/default.nix b/pkgs/applications/graphics/meme/default.nix
-> @@ -1,19 +1,20 @@
-> -{ stdenv, buildGoPackage, fetchFromGitHub }:
-> +{ stdenv, buildGoModule, fetchFromGitHub, runCommand }:
+> diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+> @@ -40,7 +40,7 @@ in buildPythonApplication rec {
+>      sha256 = "1g093g0difnkjmnm91p20issdsxn9ri4c56zzddj5wfrbmhwdfag";
+>    };
 >  
-> -buildGoPackage rec {
-> +buildGoModule rec {
+> -  nativeBuildInputs = [ wrapGAppsHook ];
+> +  nativeBuildInputs = [ wrapGAppsHook gtk3 glib ];
 
-See https://github.com/NixOS/nixpkgs/issues/84826 for some discussion about this.
+put these in `buildInputs`, these are runtime dependencies.
+See also https://nixos.org/nixpkgs/manual/#sec-language-gnome
