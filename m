@@ -1,29 +1,34 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Move nss modules into NixOS modules
-Date: Wed, 29 Apr 2020 20:01:38 +0000
-Message-ID: <86350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmux: 3.1 -> 3.1a
+Date: Wed, 29 Apr 2020 20:12:47 +0000
+Message-ID: <86351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86350
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86351
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+From the changelog:
 
-Since #85998 was merged, every NixOS module can add own modules into nsswitch.
-This allows moving the items into their corresponding modules and clean up the nsswitch module.
-edddc7c82a848f1b1f23344a338b5d56b38178c0 demonstrates this with sss.
+    * Do not close stdout prematurely in control mode since it is needed to print
+      exit messages. Prevents hanging when detaching with iTerm2.
 
-Modules which are still mentioned in [nsswitch.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/nsswitch.nix):
-- [x] systemd (mymachines resolve myhostname systemd) @andir @edolstra  @flokli #86940
-- [x] avahi (mdns_minimal mdns) @WilliButz @ljani #87016
-- [x] googleOsLogin (cache_oslogin oslogin) @flokli @aanderse #86409
-- [x] ldap (ldap) @aanderse @flokli #87016
-- [x] nsswins (nsswins) @bjornfor @Izorkin #87016
+###### Things done
 
-cc @ajs124
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/86350
+GitHub: https://github.com/NixOS/nixpkgs/pull/86351
+base-commit: bbf8ce13ebd6bb89d12fedd5b20e5f5a80b20145
