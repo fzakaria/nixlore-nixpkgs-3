@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
-Date: Wed, 29 Apr 2020 10:20:51 +0000
-Message-ID: <84826.c621112692@nixpkgs.nixlore.dev>
-In-Reply-To: <84826@nixpkgs.nixlore.dev>
-References: <84826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nym: init at 0.6.0
+Date: Wed, 29 Apr 2020 15:20:44 +0000
+Message-ID: <85028.c621281446@nixpkgs.nixlore.dev>
+In-Reply-To: <85028@nixpkgs.nixlore.dev>
+References: <85028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-621112692
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85028#issuecomment-621281446
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would suggest to add an optional `goDeps` to `buildGoModule` so that we can switch back and forth between a generated `deps.nix` and a `modSha256` attribute based on the package. I am currently looking into `vgo2nix` to make it fit for that use case.
+Added an update script.
