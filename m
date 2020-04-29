@@ -1,21 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Migrate some go builds from buildGoPackage to buildGoModule
-Date: Wed, 29 Apr 2020 17:27:03 +0000
-Message-ID: <86282.r402883344@nixpkgs.nixlore.dev>
-In-Reply-To: <86282@nixpkgs.nixlore.dev>
-References: <86282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monotone: openssl in botan is not needed, so drop to avoid old openssl
+Date: Wed, 29 Apr 2020 17:27:58 +0000
+Message-ID: <86339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86282#pullrequestreview-402883344
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86339
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+(cherry picked from commit 4644776b2e95027eba4a7f3c4e1a9fd08a12e2f6)
 
-I agree with @nlewo here.
+`master`: #86320
 
-@c00w reading your comment in #84826 I got the impression that you primarily argued about the traits of dependency-management in Go, but the original motivation why `buildGoModule` is discouraged isn't related to the Go-ecosystem itself. The problem is that we're actually "abusing" the concept of fixed-output derivations here: https://github.com/NixOS/nix/issues/2270
+will self-merge after checks pass
 
-I acknowledge that Go is moving towards the module-based approach, but as long as packages have e.g. a `vendor/`-directory, I don't see a reason to switch and if we want to, we should rather consider adding at least an alternative implementation for modules first.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86339
+base-commit: f00d6dfbc685927978be96f516c2a64808a7efba
