@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: optionally wrap mediaplayer.py
-Date: Wed, 29 Apr 2020 13:40:18 +0000
-Message-ID: <85507.c621214623@nixpkgs.nixlore.dev>
-In-Reply-To: <85507@nixpkgs.nixlore.dev>
-References: <85507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3lock-color: 2.12.c.1 -> 2.12.c.2
+Date: Wed, 29 Apr 2020 14:17:11 +0000
+Message-ID: <85525.r402712341@nixpkgs.nixlore.dev>
+In-Reply-To: <85525@nixpkgs.nixlore.dev>
+References: <85525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85507#issuecomment-621214623
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85525#pullrequestreview-402712341
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/150
+See prev comment for build.
+
+* [x] Diff LGTM
+* [x] Builds OK
+* [ ] Tested locally
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
