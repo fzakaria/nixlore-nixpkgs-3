@@ -1,48 +1,32 @@
-From: "Sascha Grunert" <sgrunert@suse.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cri-o: update module configuration
-Date: Wed, 29 Apr 2020 07:23:37 +0000
-Message-ID: <86290.patch.80a909eb5cc4@nixpkgs.nixlore.dev>
-In-Reply-To: <86290@nixpkgs.nixlore.dev>
-References: <86290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: 4.2.0 -> 5.0.0
+Date: Wed, 29 Apr 2020 07:27:11 +0000
+Message-ID: <86291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86290/commits/80a909eb5cc40ffd9dcc6ef9de100d795404c864
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86291
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update the default pause image
-- Set the cgroup manager to systemd
-- Enable `manage_ns_lifecycle` instead of the deprecated
-  `manage_network_ns_lifecycle` option
+###### Motivation for this change
+A new version of qemu is available.
 
-Signed-off-by: Sascha Grunert <sgrunert@suse.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/virtualisation/cri-o.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-index 89ba9c3c6636..777819c695b0 100644
---- a/nixos/modules/virtualisation/cri-o.nix
-+++ b/nixos/modules/virtualisation/cri-o.nix
-@@ -31,7 +31,7 @@ in
- 
-     pauseImage = mkOption {
-       type = types.str;
--      default = "k8s.gcr.io/pause:3.1";
-+      default = "k8s.gcr.io/pause:3.2";
-       description = "Pause image for pod sandboxes to be used";
-     };
- 
-@@ -62,8 +62,9 @@ in
- 
-       [crio.runtime]
-       conmon = "${pkgs.conmon}/bin/conmon"
-+      cgroup_manager = "systemd"
-       log_level = "${cfg.logLevel}"
--      manage_network_ns_lifecycle = true
-+      manage_ns_lifecycle = true
-     '';
- 
-     environment.etc."cni/net.d/20-cri-o-bridge.conf".text = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/86291
+base-commit: a0c003e5d8d0b61b7514384036368ecde34d75ed
