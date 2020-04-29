@@ -1,15 +1,38 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] staging: revert the binutils bump
-Date: Wed, 29 Apr 2020 16:25:23 +0000
-Message-ID: <86324.c621319901@nixpkgs.nixlore.dev>
-In-Reply-To: <86324@nixpkgs.nixlore.dev>
-References: <86324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-fmt: fix erroneous debug output
+Date: Wed, 29 Apr 2020 16:26:04 +0000
+Message-ID: <86335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86324#issuecomment-621319901
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86335
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's possible, this would still be the "big hammer" approach. I'd prefer to understand the problem better, and stick with old binutils for now, at least until we know where this needs to be fixed upstream.
+Prior to this, when used in conjunction with e.g. `format-all-mode`,
+garbage like
+
+    node: NODE_STRING@[8934; 9139), indent: IndentLevel { level: 3, alignment: 0 }
+
+would be written to the file.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86335
+base-commit: f7a07e7d285d758a45561b2708c7f31eff3e8421
