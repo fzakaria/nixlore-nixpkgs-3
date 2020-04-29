@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-compute-engine-oslogin: 1.5.3 -> 20200325.00
-Date: Wed, 29 Apr 2020 12:44:47 +0000
-Message-ID: <83969.closed.1588164287@nixpkgs.nixlore.dev>
-In-Reply-To: <83969@nixpkgs.nixlore.dev>
-References: <83969@nixpkgs.nixlore.dev>
+Subject: Re: dvtm doesn't build for aarch64
+Date: Wed, 29 Apr 2020 18:42:29 +0000
+Message-ID: <83575.closed.1588185749@nixpkgs.nixlore.dev>
+In-Reply-To: <83575@nixpkgs.nixlore.dev>
+References: <83575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83969
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83575
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
