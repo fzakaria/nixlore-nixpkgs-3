@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gnome3: add docs
-Date: Wed, 29 Apr 2020 15:45:45 +0000
-Message-ID: <86288.rc417419047@nixpkgs.nixlore.dev>
-In-Reply-To: <86288.rc417083447@nixpkgs.nixlore.dev>
-References: <86288@nixpkgs.nixlore.dev> <86288.rc417083447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: Add missing include path to pkg-config files
+Date: Wed, 29 Apr 2020 15:51:34 +0000
+Message-ID: <86317.c621300595@nixpkgs.nixlore.dev>
+In-Reply-To: <86317@nixpkgs.nixlore.dev>
+References: <86317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86288#discussion_r417419047
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86317#issuecomment-621300595
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.xml b/nixos/modules/services/x11/desktop-managers/gnome3.xml
-> @@ -0,0 +1,246 @@
-> [...]
-> +   <title>Can I use LightDM with GNOME?</title>
-> +
-> +   <para>
-> +    Yes you can, and any other display-manager in NixOS.
-> +   </para>
-> +
-> +   <para>
-> +    However, it doesn’t work correctly for the wayland session of GNOME yet.
+@ttuegel: A better approach than do .pc file patching (as found by @jtojnar) might be to set an empty `QMAKE_DEFAULT_INCDIRS`. What do you think?
 
-That's right :+1:  though I believe ubuntu has patches we could use to make that work.
+See discussion in #52457.
