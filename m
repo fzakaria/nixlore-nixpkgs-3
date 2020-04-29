@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Gnome and Pantheon: install nixos wallpapers
-Date: Wed, 29 Apr 2020 05:33:06 +0000
-Message-ID: <86163.c620999951@nixpkgs.nixlore.dev>
-In-Reply-To: <86163@nixpkgs.nixlore.dev>
-References: <86163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kvmtool: Init at 0.20200424
+Date: Wed, 29 Apr 2020 05:48:31 +0000
+Message-ID: <86174.rc417079880@nixpkgs.nixlore.dev>
+In-Reply-To: <86174.rc416491040@nixpkgs.nixlore.dev>
+References: <86174@nixpkgs.nixlore.dev> <86174.rc416491040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86163#issuecomment-620999951
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86174#discussion_r417079880
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Yay :sparkles:. That seems fine to me. Re the investigation https://github.com/NixOS/nixpkgs/pull/86163#issuecomment-620981858, perhaps @edolstra can shed some light.
+> diff --git a/pkgs/applications/virtualization/kvmtool/default.nix b/pkgs/applications/virtualization/kvmtool/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +  src = fetchgit {
+> +    url = "git://git.kernel.org/pub/scm/linux/kernel/git/will/${pname}.git";
+> +    rev = "c0c45eed4f3fb799764979dec5cfb399071d6916";
+> +    sha256 = "0ir6aqvipss145r85324nw84k4ilzxa2rsa1wr5303p1h6gs0qkk";
+> +  };
+> +
+> +  makeFlags = [ "DESTDIR=$(out)" "prefix=/" ];
+
+The latter one: `prefix=$(out)`.
