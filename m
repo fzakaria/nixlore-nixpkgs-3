@@ -1,13 +1,13 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python-language-server: init at 2020-04-24
-Date: Wed, 29 Apr 2020 22:00:52 +0000
-Message-ID: <85930.rc417638439@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2020 22:08:17 +0000
+Message-ID: <85930.rc417641743@nixpkgs.nixlore.dev>
 In-Reply-To: <85930.rc417633559@nixpkgs.nixlore.dev>
 References: <85930@nixpkgs.nixlore.dev> <85930.rc417633559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#discussion_r417638439
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#discussion_r417641743
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ thomasjm ];
 > +    platforms = [ "x86_64-linux" ];
 
-Thanks @cole-h for the correction. So as-is is the proper format? If so, I guess it's ready for approval & merge then.
+Yep, leave as-is.
+
+If you run `lib.platforms.x86_64` in the repl, you'll see a list of strings that includes `"x86_64-linux"` -- so it's the same as writing `platforms = [ "x86_64-linux" "x86_64-windows" ... ];` in the case where all those platforms are (most likely) supported.
