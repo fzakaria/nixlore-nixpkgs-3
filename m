@@ -1,35 +1,35 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk3: fix version number in pkg-config file
-Date: Wed, 29 Apr 2020 05:03:16 +0000
-Message-ID: <86287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk3: fix version number in pkg-config file
+Date: Wed, 29 Apr 2020 05:03:17 +0000
+Message-ID: <86287.patch.9843e5378e70@nixpkgs.nixlore.dev>
+In-Reply-To: <86287@nixpkgs.nixlore.dev>
+References: <86287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86287/commits/9843e5378e70952b0a91545a5678cdd682e92036
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently, `pkg-config --modversion gtk+-3.0` reports “3.24.17” instead of the correct version number.
-
-This PR fixes `ocamlPackages.lablgtk3` and thus `coq_8_10`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86287
-base-commit: 95b35a2514ffc941720ae18dfd5088d492a226da
+ pkgs/development/libraries/gtk/3.x.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index a3fe432017c3..4d2eca680f1c 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -73,6 +73,12 @@ stdenv.mkDerivation rec {
+ 
+     # https://gitlab.gnome.org/GNOME/gtk/merge_requests/1002
+     ./patches/01-build-Fix-path-handling-in-pkgconfig.patch
++
++    (fetchpatch {
++      name = "fix-version-in-meson-build.patch";
++      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/bcf08abef0981456fd8400707431826e6473a63a.patch";
++      sha256 = "0j3ggmi0bs0xilfk3xfm37q3ynpwgwm2shv7xjfyjgxd4r4z268n";
++    })
+   ] ++ optionals stdenv.isDarwin [
+     # X11 module requires <gio/gdesktopappinfo.h> which is not installed on Darwin
+     # let’s drop that dependency in similar way to how other parts of the library do it
