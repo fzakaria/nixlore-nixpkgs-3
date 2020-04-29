@@ -1,38 +1,69 @@
-From: "cprussin" <cprussin@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] emacs: improve setup hook
-Date: Wed, 29 Apr 2020 18:30:56 +0000
-Message-ID: <86344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacs: improve setup hook
+Date: Wed, 29 Apr 2020 18:30:57 +0000
+Message-ID: <86344.patch.a90008938a9c@nixpkgs.nixlore.dev>
+In-Reply-To: <86344@nixpkgs.nixlore.dev>
+References: <86344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86344/commits/a90008938a9cddf1a85f226ae5c9f8695e7ceb6b
 X-GitHub-Login: cprussin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+- Add packages installed in a sub-directory of site-lisp, such as
+  mu4e, to EMACSLOADPATH.
 
-This PR is a backport of @rycee 's two PRs to improve the emacs setup hooks:
+- Add ELPA packages to EMACSLOADPATH.
 
-- https://github.com/NixOS/nixpkgs/pull/82604
-- https://github.com/NixOS/nixpkgs/pull/84044
+- Add each package only once to EMACSLOADPATH. Before, each package
+  would typically be added twice for each transitive dependency
+  leading to a huge variable for a package having many dependencies.
 
-These commits fix emacs packages with many dependencies, which currently fail to build in 20.03 (see https://github.com/NixOS/nixpkgs/issues/83230).
+Fixed #78680
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 2d2de743d0ece3931c01a04043c218b76dfc5cf6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86344
-base-commit: eaa383919466d64311b1201640122166a21ddbd0
+ pkgs/build-support/emacs/setup-hook.sh | 30 ++++++++++++++++++--------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/build-support/emacs/setup-hook.sh b/pkgs/build-support/emacs/setup-hook.sh
+index b210511d670d..8f074e0b406c 100644
+--- a/pkgs/build-support/emacs/setup-hook.sh
++++ b/pkgs/build-support/emacs/setup-hook.sh
+@@ -1,13 +1,25 @@
+ addEmacsVars () {
+-  if test -d $1/share/emacs/site-lisp; then
+-      # it turns out, that the trailing : is actually required
++  for lispDir in \
++      "$1/share/emacs/site-lisp" \
++      "$1/share/emacs/site-lisp/"* \
++      "$1/share/emacs/site-lisp/elpa/"*; do
++    # Add the path to the Emacs load path if it is a directory
++    # containing .el files and it has not already been added to the
++    # load path.
++    if [[ -d $lispDir && "$(echo "$lispDir"/*.el)" && ${EMACSLOADPATH-} != *"$lispDir":* ]] ; then
++      # It turns out, that the trailing : is actually required
+       # see https://www.gnu.org/software/emacs/manual/html_node/elisp/Library-Search.html
+-      export EMACSLOADPATH="$1/share/emacs/site-lisp:${EMACSLOADPATH-}"
+-  fi
++      export EMACSLOADPATH="$lispDir:${EMACSLOADPATH-}"
++    fi
++  done
+ }
+ 
+-# If this is for a wrapper derivation, emacs and the dependencies are all
+-# run-time dependencies. If this is for precompiling packages into bytecode,
+-# emacs is a compile-time dependency of the package.
+-addEnvHooks "$hostOffset" addEmacsVars
+-addEnvHooks "$targetOffset" addEmacsVars
++if [[ ! -v emacsHookDone ]]; then
++  emacsHookDone=1
++
++  # If this is for a wrapper derivation, emacs and the dependencies are all
++  # run-time dependencies. If this is for precompiling packages into bytecode,
++  # emacs is a compile-time dependency of the package.
++  addEnvHooks "$hostOffset" addEmacsVars
++  addEnvHooks "$targetOffset" addEmacsVars
++fi
