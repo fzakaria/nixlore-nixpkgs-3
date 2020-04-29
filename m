@@ -1,26 +1,15 @@
-From: "samlich" <samlich@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lutris: fix gog integration
-Date: Wed, 29 Apr 2020 02:37:27 +0000
-Message-ID: <78439.rc417035774@nixpkgs.nixlore.dev>
-In-Reply-To: <78439.rc414560771@nixpkgs.nixlore.dev>
-References: <78439@nixpkgs.nixlore.dev> <78439.rc414560771@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2020 09:00:37 +0000
+Message-ID: <78439.c621077513@nixpkgs.nixlore.dev>
+In-Reply-To: <78439@nixpkgs.nixlore.dev>
+References: <78439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78439#discussion_r417035774
-X-GitHub-Login: samlich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78439#issuecomment-621077513
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
-> @@ -40,8 +40,9 @@ in buildPythonApplication rec {
->      sha256 = "1g093g0difnkjmnm91p20issdsxn9ri4c56zzddj5wfrbmhwdfag";
->    };
->  
-> +  nativeBuildInputs = [ wrapGAppsHook ];
->    buildInputs = [
-> -    wrapGAppsHook gobject-introspection gnome-desktop libnotify libgnome-keyring pango
-> +    gobject-introspection glib-networking gnome-desktop libnotify libgnome-keyring pango
->      gdk-pixbuf atk webkitgtk
-
-I've opened #86281
+Hello, I can confirm that this PR fixed the issue for me on NixOS using nixos-unstable channel. I'm not using a DE, only AwesomeWM. If you need more details, just check my NixOS config.
