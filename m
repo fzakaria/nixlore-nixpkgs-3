@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat-extras: init at 20200408
-Date: Wed, 29 Apr 2020 19:22:43 +0000
-Message-ID: <85982.c621412990@nixpkgs.nixlore.dev>
-In-Reply-To: <85982@nixpkgs.nixlore.dev>
-References: <85982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 2019.2.0 -> 3000.2
+Date: Wed, 29 Apr 2020 20:17:21 +0000
+Message-ID: <85561.c621439781@nixpkgs.nixlore.dev>
+In-Reply-To: <85561@nixpkgs.nixlore.dev>
+References: <85561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85982#issuecomment-621412990
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85561#issuecomment-621439781
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I filed the upstream issue as https://github.com/eth-p/bat-extras/issues/24
+Salt 3000.2 and 2019.2.4 are out, fixing two CVEs: https://docs.saltstack.com/en/latest/topics/releases/3000.2.html
