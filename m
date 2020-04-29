@@ -1,13 +1,13 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python-language-server: init at 2020-04-24
-Date: Wed, 29 Apr 2020 21:50:14 +0000
-Message-ID: <85930.rc417633559@nixpkgs.nixlore.dev>
-In-Reply-To: <85930.patch.5db5f2fc4e5f@nixpkgs.nixlore.dev>
-References: <85930@nixpkgs.nixlore.dev> <85930.patch.5db5f2fc4e5f@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2020 21:53:53 +0000
+Message-ID: <85930.rc417635221@nixpkgs.nixlore.dev>
+In-Reply-To: <85930.rc417633559@nixpkgs.nixlore.dev>
+References: <85930@nixpkgs.nixlore.dev> <85930.rc417633559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#discussion_r417633559
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#discussion_r417635221
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ thomasjm ];
 > +    platforms = [ "x86_64-linux" ];
 
-```suggestion
-    platforms = platforms.x86_64-linux;
-```
-This technically evaluates correctly, but usually it is formatted as suggestion.
-See e.g.
-https://github.com/NixOS/nixpkgs/blob/c669d2991b9b6242c3a333c19ee5b6f9119f0b85/pkgs/applications/science/biology/last/default.nix#L28
+There's a difference between `x86_64` and `x86_64-linux`. `x86_64` contains all `x86_64` platforms (including `x86_64-windows` and `x86_64-genode`), while `x86_64-linux` declares support for ONLY x64 Linux.
+
+`lib.platforms.x86_64-linux` does not exist.
