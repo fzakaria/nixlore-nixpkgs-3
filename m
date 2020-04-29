@@ -1,15 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skypeforlinux: 8.58.0.93 -> 8.59.0.77
-Date: Wed, 29 Apr 2020 20:54:32 +0000
-Message-ID: <86256.c621458525@nixpkgs.nixlore.dev>
-In-Reply-To: <86256@nixpkgs.nixlore.dev>
-References: <86256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmsu: 0.7.4 -> 0.7.5
+Date: Wed, 29 Apr 2020 20:58:22 +0000
+Message-ID: <86183.rc417607373@nixpkgs.nixlore.dev>
+In-Reply-To: <86183.rc416947071@nixpkgs.nixlore.dev>
+References: <86183@nixpkgs.nixlore.dev> <86183.rc416947071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86256#issuecomment-621458525
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86183#discussion_r417607373
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :)
+> diff --git a/pkgs/tools/filesystems/tmsu/default.nix b/pkgs/tools/filesystems/tmsu/default.nix
+> @@ -1,55 +1,33 @@
+> [...]
+>      repo = "tmsu";
+>      rev = "v${version}";
+> -    sha256 = "1g9gxlll2g4qkqbrshq3888sy1lgw6p5dvcrl5qyh6w73yimi1cq";
+> +    sha256 = "0834hah7p6ad81w60ifnxyh9zn09ddfgrll04kwjxwp7ypbv38wq";
+>    };
+>  
+> -  buildInputs = [ go fuse ];
+> +  goDeps = ./deps.nix;
+
+fixed.
