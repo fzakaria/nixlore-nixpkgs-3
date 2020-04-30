@@ -1,38 +1,38 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scc: 2.11.0 -> 2.12.0
-Date: Thu, 30 Apr 2020 09:42:09 +0000
-Message-ID: <86384.patch.852ae7ef2e9a@nixpkgs.nixlore.dev>
-In-Reply-To: <86384@nixpkgs.nixlore.dev>
-References: <86384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/acme: update documentation
+Date: Thu, 30 Apr 2020 09:44:48 +0000
+Message-ID: <86347.rc417887468@nixpkgs.nixlore.dev>
+In-Reply-To: <86347.patch.037ef70d5cba@nixpkgs.nixlore.dev>
+References: <86347@nixpkgs.nixlore.dev> <86347.patch.037ef70d5cba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86384/commits/852ae7ef2e9abae79a0df3e987428c15a0cbb4ee
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86347#discussion_r417887468
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/scc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -87,13 +87,13 @@ let
+> [...]
+>              "mydomain.org" = null;
+>            }
+>          '';
+>          description = ''
+> -          A list of extra domain names, which are included in the one certificate to be issued, with their
+> -          own server roots if needed.
+> +          A list of extra domain names, which are included in the one certificate to be issued.
+> +          Setting a distinct server root is deprecated and not functional in 20.03+
 
-diff --git a/pkgs/development/tools/misc/scc/default.nix b/pkgs/development/tools/misc/scc/default.nix
-index 7a6a060464e1..47596789de7a 100644
---- a/pkgs/development/tools/misc/scc/default.nix
-+++ b/pkgs/development/tools/misc/scc/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "scc";
--  version = "2.11.0";
-+  version = "2.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "boyter";
-     repo = "scc";
-     rev = "v${version}";
--    sha256 = "1wk6s9ga9rkywgqys960s6fz4agwzh3ac2l6cpcr7kca4379s28k";
-+    sha256 = "0hbcq5qn97kr9d4q9m2p1mj3ijn8zmwycrs5bgf1kfiwr09wg2yh";
-   };
- 
-   goPackagePath = "github.com/boyter/scc";
+```suggestion
+          Support for configuring distinct challenge webroots has been dropped.
+          Challenges are saved from the same folder.
+```
+
+I had to think two times here what "server root" means.
+
+This was a way to provide an alternative webroot to serve challenges for that specific domain.
+
+Am I right to assume lego doesn't support that anymore, and we put all challenges into the same folder (and nginx for example defaults the per-vhost `acmeRoot` option to the same locaiton).
+
+We should also add this to the 20.03 release notes.
