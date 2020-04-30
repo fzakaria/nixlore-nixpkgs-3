@@ -1,23 +1,21 @@
-From: "samlich" <samlich@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: add gtk3 and glib setup hooks
-Date: Thu, 30 Apr 2020 08:53:14 +0000
-Message-ID: <86281.rc417857145@nixpkgs.nixlore.dev>
-In-Reply-To: <86281.rc417057676@nixpkgs.nixlore.dev>
-References: <86281@nixpkgs.nixlore.dev> <86281.rc417057676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Modify buildGoModules to use -mod=vendor instead of the go package cache.
+Date: Thu, 30 Apr 2020 08:55:47 +0000
+Message-ID: <86376.rc417858705@nixpkgs.nixlore.dev>
+In-Reply-To: <86376.patch.a0ddea1d6a9f@nixpkgs.nixlore.dev>
+References: <86376@nixpkgs.nixlore.dev> <86376.patch.a0ddea1d6a9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86281#discussion_r417857145
-X-GitHub-Login: samlich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376#discussion_r417858705
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
-> @@ -40,7 +40,7 @@ in buildPythonApplication rec {
->      sha256 = "1g093g0difnkjmnm91p20issdsxn9ri4c56zzddj5wfrbmhwdfag";
->    };
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -82,7 +84,7 @@ let
 >  
-> -  nativeBuildInputs = [ wrapGAppsHook ];
-> +  nativeBuildInputs = [ wrapGAppsHook gtk3 glib ];
+>        # remove cached lookup results and tiles
+>        rm -rf "''${GOPATH}/pkg/mod/cache/download/sumdb"
 
-I tried it both ways and it seemed like they only added their environment variables when in `nativeBuildInputs`, but I don't understand why. I don't experience the issue though, so I can't test it properly. I've moved them and will ask aanderse to check both ways if it doesn't work.
+that line is not needed anymore
