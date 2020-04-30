@@ -1,36 +1,31 @@
-From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uftp: 4.10.2 -> 5.0
-Date: Thu, 30 Apr 2020 11:45:01 +0000
-Message-ID: <86400.patch.edba1d79d1a7@nixpkgs.nixlore.dev>
-In-Reply-To: <86400@nixpkgs.nixlore.dev>
-References: <86400@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 20.03 will not power off on Ryzen 1700x
+Date: Thu, 30 Apr 2020 11:51:34 +0000
+Message-ID: <86360.c621784884@nixpkgs.nixlore.dev>
+In-Reply-To: <86360@nixpkgs.nixlore.dev>
+References: <86360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86400/commits/edba1d79d1a707bb0d024bd810f48195531e1366
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86360#issuecomment-621784884
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/uftp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Probably running into the MWAIT bug in the Zen1 architecture:
 
-diff --git a/pkgs/servers/uftp/default.nix b/pkgs/servers/uftp/default.nix
-index 13efb08ec6a8..02607155d486 100644
---- a/pkgs/servers/uftp/default.nix
-+++ b/pkgs/servers/uftp/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "uftp";
--  version = "4.10.2";
-+  version = "5.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/uftp-multicast/source-tar/uftp-${version}.tar.gz";
--    sha256 = "01c54mqz37157dfq47zjqvfy7v98vbi9zn9mzrxszsz0gyq6mazc";
-+    sha256 = "1q08schd765fsm9647ac4ic2x70ys2x48mqz97mibdi4bbm72bsn";
-   };
- 
-   buildInputs = [ openssl ];
+```
+Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
+Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
+Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
+Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
+Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
+Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
+Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
+Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
+
+```
+
+Found this kernel bug that suggests https://bugzilla.kernel.org/show_bug.cgi?id=196683
+
+settings `idle=halt` in the kernel commandline. I'll try that now
