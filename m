@@ -1,36 +1,46 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups: 2.3.1 -> 2.3.3
-Date: Thu, 30 Apr 2020 19:52:30 +0000
-Message-ID: <86419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups: 2.3.1 -> 2.3.3
+Date: Thu, 30 Apr 2020 19:52:31 +0000
+Message-ID: <86419.patch.fe90f585cacd@nixpkgs.nixlore.dev>
+In-Reply-To: <86419@nixpkgs.nixlore.dev>
+References: <86419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86419/commits/fe90f585cacd4bda07e5c32706134a19b2c24027
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/apple/cups/releases/tag/v2.3.3
+https://github.com/apple/cups/releases/tag/v2.3.3
 
-###### Motivation for this change
+Fixes:
 
-* https://nvd.nist.gov/vuln/detail/CVE-2019-8842
-* https://nvd.nist.gov/vuln/detail/CVE-2020-3898
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://nvd.nist.gov/vuln/detail/CVE-2019-8842
+https://nvd.nist.gov/vuln/detail/CVE-2020-3898
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86419
-base-commit: a60e61d6f12200a288ed28d87701d40efbbb6c85
+ pkgs/misc/cups/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index b16c0645cda8..8736edd0e61b 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   pname = "cups";
+ 
+   # After 2.2.6, CUPS requires headers only available in macOS 10.12+
+-  version = if stdenv.isDarwin then "2.2.6" else "2.3.1";
++  version = if stdenv.isDarwin then "2.2.6" else "2.3.3";
+ 
+   passthru = { inherit version; };
+ 
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     url = "https://github.com/apple/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
+     sha256 = if version == "2.2.6"
+              then "16qn41b84xz6khrr2pa2wdwlqxr29rrrkjfi618gbgdkq9w5ff20"
+-             else "1kkpmj17205j8w9hdff2bfpk6lwdmr3gx0j4r35nhgvya24rvjhv";
++             else "1vpk0b2vq830f8fvf9z8qjsm5k141i7pi8djbinpnr78pi4dj7r6";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
