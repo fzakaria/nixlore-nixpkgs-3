@@ -1,27 +1,38 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/doc/releases: update the docs as promised
-Date: Thu, 30 Apr 2020 15:54:21 +0000
-Message-ID: <86368.rc418114494@nixpkgs.nixlore.dev>
-In-Reply-To: <86368.patch.366fe0b700cd@nixpkgs.nixlore.dev>
-References: <86368@nixpkgs.nixlore.dev> <86368.patch.366fe0b700cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/google-oslogin: Move nsswitch config into the module
+Date: Thu, 30 Apr 2020 15:55:27 +0000
+Message-ID: <86409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86368#discussion_r418114494
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86409
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/releases.xml b/nixos/doc/manual/development/releases.xml
-> @@ -180,76 +192,140 @@
-> [...]
-> +      <listitem>
-> +       <para>
-> +        <link xlink:href="https://github.com/NixOS/nixos-homepage/blob/47ac3571c4d71e841fd4e6c6e1872e762b9c4942/flake.nix#L10">Update the <literal>flake.nix</literal> input <literal>released-nixpkgs</literal> to 19.09</link>.
-> +       </para>
-> +      </listitem>
-> +      <listitem>
-> +       <para>
-> +        Run <literal>./update.sh</literal> (this updates flake.lock to updated channel).
+###### Motivation for this change
+#86350
 
-https://github.com/NixOS/nixos-homepage/pull/403#issuecomment-621742858
+Tested by running the oslogin vm test. Lookups fail with `system.nssDatabases.passwd = [ "cache_oslogin" "oslogin" ];` unset, succeed with them being set:
+```
+cat /nix/store/w3cd5hnb2419q89h3hmpl74iy6qz3876-etc-nsswitch.conf
+passwd:    files cache_oslogin oslogin mymachines systemd
+[…]
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86409
+base-commit: 0510d599013c41fbc832eae1bfb6923b8b76a8ea
