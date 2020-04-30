@@ -1,35 +1,142 @@
 From: "Ed Cragg" <ed.cragg@eipi.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] maintainers: add edcragg
-Date: Thu, 30 Apr 2020 12:42:30 +0000
-Message-ID: <86404.patch.a5d98b2125dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] domoticz: init at 2020.2
+Date: Thu, 30 Apr 2020 12:42:31 +0000
+Message-ID: <86404.patch.68f7d0748388@nixpkgs.nixlore.dev>
 In-Reply-To: <86404@nixpkgs.nixlore.dev>
 References: <86404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86404/commits/a5d98b2125dc99898f2d2616a87110760b8e1c71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86404/commits/68f7d0748388406c5b52eda35d8320e0e23d7689
 X-GitHub-Login: nuxeh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/servers/domoticz/default.nix | 103 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |   2 +
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/servers/domoticz/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1877720d034e..5d6675906ba6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2176,6 +2176,12 @@
-     githubId = 984691;
-     name = "Evan Danaher";
-   };
-+  edcragg = {
-+    email = "ed.cragg@eipi.xyz";
-+    github = "nuxeh";
-+    githubId = 1516017;
-+    name = "Ed Cragg";
+diff --git a/pkgs/servers/domoticz/default.nix b/pkgs/servers/domoticz/default.nix
+new file mode 100644
+index 000000000000..f7b0548972af
+--- /dev/null
++++ b/pkgs/servers/domoticz/default.nix
+@@ -0,0 +1,103 @@
++{ stdenv,
++  fetchzip,
++  makeWrapper,
++  cmake,
++  python3,
++  openssl,
++  pkg-config,
++  mosquitto,
++  lua5_3,
++  sqlite,
++  jsoncpp,
++  zlib,
++  boost,
++  curl,
++  git,
++  libusb-compat-0_1,
++  cereal
++}:
++
++let
++  version = "2020.2";
++  minizip = "f5282643091dc1b33546bb8d8b3c23d78fdba231";
++
++  domoticz-src = fetchzip {
++    url = "https://github.com/domoticz/domoticz/archive/${version}.tar.gz";
++    sha256 = "1b4pkw9qp7f5r995vm4xdnpbwi9vxjyzbnk63bmy1xkvbhshm0g3";
 +  };
-   edef = {
-     email = "edef@edef.eu";
-     github = "edef1c";
++
++  minizip-src = fetchzip {
++    url = "https://github.com/domoticz/minizip/archive/${minizip}.tar.gz";
++    sha256 = "1vddrzm4pwl14bms91fs3mbqqjhcxrmpx9a68b6nfbs20xmpnsny";
++  };
++in
++stdenv.mkDerivation rec {
++  name = "domoticz";
++  inherit version;
++
++  src = domoticz-src;
++
++  postUnpack = ''
++    cp -r ${minizip-src}/* $sourceRoot/extern/minizip
++  '';
++
++  enableParallelBuilding = true;
++
++  buildInputs = [
++    openssl
++    python3
++    mosquitto
++    lua5_3
++    sqlite
++    jsoncpp
++    boost
++    zlib
++    curl
++    git
++    libusb-compat-0_1
++    cereal
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    makeWrapper
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=Release"
++    "-DUSE_BUILTIN_MQTT=false"
++    "-DUSE_BUILTIN_LUA=false"
++    "-DUSE_BUILTIN_SQLITE=false"
++    "-DUSE_BUILTIN_JSONCPP=false"
++    "-DUSE_BUILTIN_ZLIB=false"
++    "-DUSE_OPENSSL_STATIC=false"
++    "-DUSE_STATIC_BOOST=false"
++    "-DUSE_BUILTIN_MINIZIP=true"
++  ];
++
++  installPhase = ''
++    mkdir -p $out/share/domoticz
++    cp -r $src/www $out/share/domoticz/
++    cp -r $src/Config $out/share/domoticz
++    cp -r $src/scripts $out/share/domoticz
++    cp -r $src/plugins $out/share/domoticz
++
++    mkdir -p $out/bin
++    cp domoticz $out/bin
++    wrapProgram $out/bin/domoticz --set LD_LIBRARY_PATH ${python3}/lib;
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Home automation system";
++    longDescription = ''
++      Domoticz is a home automation system that lets you monitor and configure
++      various devices like: lights, switches, various sensors/meters like
++      temperature, rain, wind, UV, electra, gas, water and much more
++    '';
++    maintainers = with maintainers; [ edcragg ];
++    homepage = "https://www.domoticz.com/";
++    license = licenses.gpl3;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 729f97d65a1e..e6a6f33ce894 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2976,6 +2976,8 @@ in
+     inherit (darwin.apple_sdk.frameworks) CoreBluetooth ForceFeedback IOKit OpenGL;
+   };
+ 
++  domoticz = callPackage ../servers/domoticz { };
++
+   doomseeker = qt5.callPackage ../applications/misc/doomseeker { };
+ 
+   doom-bcc = callPackage ../games/zdoom/bcc-git.nix { };
