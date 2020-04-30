@@ -1,34 +1,66 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cri-o: switch to buildGoModule
-Date: Thu, 30 Apr 2020 07:12:39 +0000
-Message-ID: <86378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cri-o: switch to buildGoModule
+Date: Thu, 30 Apr 2020 07:12:40 +0000
+Message-ID: <86378.patch.006e6b052f04@nixpkgs.nixlore.dev>
+In-Reply-To: <86378@nixpkgs.nixlore.dev>
+References: <86378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86378/commits/006e6b052f04b36d79651397725bb3359ac61198
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This is just a cleanup to switch from buildGoPackage to buildGoModule.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ x other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @NixOS/podman
-
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86378
-base-commit: 1694c0b3f7ab9416f266e719001f74116878e1fa
+ pkgs/applications/virtualization/cri-o/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
+index 0851f1f716be..14cac1533990 100644
+--- a/pkgs/applications/virtualization/cri-o/default.nix
++++ b/pkgs/applications/virtualization/cri-o/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , btrfs-progs
+-, buildGoPackage
++, buildGoModule
+ , fetchFromGitHub
+ , glibc
+ , gpgme
+@@ -14,21 +14,18 @@
+ , pkg-config
+ }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "cri-o";
+   version = "1.18.0";
+ 
+-  goPackagePath = "github.com/cri-o/cri-o";
+-
+   src = fetchFromGitHub {
+     owner = "cri-o";
+     repo = "cri-o";
+     rev = "v${version}";
+     sha256 = "142flmv54pj48rjqkd26fbxrcbx2cv6pdmrc33jgyvn6r99zliah";
+   };
+-
++  vendorSha256 = null;
+   outputs = [ "out" "man" ];
+-
+   nativeBuildInputs = [ installShellFiles pkg-config ];
+ 
+   buildInputs = [
+@@ -44,8 +41,6 @@ buildGoPackage rec {
+ 
+   BUILDTAGS = "apparmor seccomp selinux containers_image_ostree_stub";
+   buildPhase = ''
+-    pushd go/src/${goPackagePath}
+-
+     sed -i '/version.buildDate/d' Makefile
+ 
+     make binaries docs BUILDTAGS="$BUILDTAGS"
