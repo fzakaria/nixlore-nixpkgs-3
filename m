@@ -1,35 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: add gtk3 and glib setup hooks
-Date: Thu, 30 Apr 2020 17:54:45 +0000
-Message-ID: <86281.c622007971@nixpkgs.nixlore.dev>
-In-Reply-To: <86281@nixpkgs.nixlore.dev>
-References: <86281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] wireshark: 3.2.2 -> 3.2.3
+Date: Thu, 30 Apr 2020 17:56:26 +0000
+Message-ID: <86412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86281#issuecomment-622007971
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86412
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't build your branch:
-```
-building '/nix/store/1wd8xs3q1qipgb95gwqhhmdl53gk53rr-steamrt-legacy.deb.drv'...
-building '/nix/store/fwy2hv5i9rri6ymv905cq84np32afyx8-vulkan-utils-multiarch.deb.drv'...
-collision between `/nix/store/9m35bak59zy72kkyq4h89y6h39ighl3s-gtk+3-3.24.17/bin/gtk-update-icon-cache' and `/nix/store/z48f0dyzv4a6cbsf2nkpzk42rp93s23s-gtk+-2.24.32/bin/gtk-update-icon-cache'
+Backport of  #84796.
 
-trying http://repo.steampowered.com/steamrt/pool/main/s/steam-runtime-tools/steam-runtime-tools-bin_0.20200109.0-0+steamrt1.1+srt1_amd64.deb
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-building '/nix/store/1ga77sxq9ppss4x56ngxs1qbsqn8agrs-waffle-utils.deb.drv'...
+https://www.wireshark.org/docs/relnotes/wireshark-3.2.3.html
 
-trying http://repo.steampowered.com/steamrt/pool/main/s/steamrt/steamrt-legacy_1.20200128.0+srt1_amd64.deb
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
+###### Motivation for this change
 
-trying https://public.abbradar.moe/steamrt/pool/main/s/steam-runtime-tools/steam-runtime-tools-bin_0.20200109.0-0+steamrt1.1+srt1_amd64.deb
-```
+* https://nvd.nist.gov/vuln/detail/CVE-2020-11647
 
-Sorry, I don't have time to debug this at the moment :disappointed:
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86412
+base-commit: 7b838df7f8af059222ca4f3c961c17ea4b8bca6a
