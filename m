@@ -1,46 +1,15 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups: 2.3.1 -> 2.3.3
-Date: Thu, 30 Apr 2020 19:52:31 +0000
-Message-ID: <86419.patch.fe90f585cacd@nixpkgs.nixlore.dev>
-In-Reply-To: <86419@nixpkgs.nixlore.dev>
-References: <86419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] chromium: 81.0.4044.122 -> 81.0.4044.129 (backport)
+Date: Thu, 30 Apr 2020 20:21:31 +0000
+Message-ID: <86297.merged.1588278091@nixpkgs.nixlore.dev>
+In-Reply-To: <86297@nixpkgs.nixlore.dev>
+References: <86297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86419/commits/fe90f585cacd4bda07e5c32706134a19b2c24027
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86297
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apple/cups/releases/tag/v2.3.3
-
-Fixes:
-
-https://nvd.nist.gov/vuln/detail/CVE-2019-8842
-https://nvd.nist.gov/vuln/detail/CVE-2020-3898
----
- pkgs/misc/cups/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index b16c0645cda8..8736edd0e61b 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   pname = "cups";
- 
-   # After 2.2.6, CUPS requires headers only available in macOS 10.12+
--  version = if stdenv.isDarwin then "2.2.6" else "2.3.1";
-+  version = if stdenv.isDarwin then "2.2.6" else "2.3.3";
- 
-   passthru = { inherit version; };
- 
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     url = "https://github.com/apple/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
-     sha256 = if version == "2.2.6"
-              then "16qn41b84xz6khrr2pa2wdwlqxr29rrrkjfi618gbgdkq9w5ff20"
--             else "1kkpmj17205j8w9hdff2bfpk6lwdmr3gx0j4r35nhgvya24rvjhv";
-+             else "1vpk0b2vq830f8fvf9z8qjsm5k141i7pi8djbinpnr78pi4dj7r6";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" ];
+Merged into release-19.09 as 322fd89372448ec3c9be90dd61bfb1a4aadb72b5.
