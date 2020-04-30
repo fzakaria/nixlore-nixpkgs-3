@@ -1,21 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Octave 5.2.0 fails to build after latest update of dependencies: relink 'libinterp/liboctinterp.la' with the above command before installing it
-Date: Thu, 30 Apr 2020 13:32:55 +0000
-Message-ID: <86284.c621844325@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2020 13:41:30 +0000
+Message-ID: <86284.c621857720@nixpkgs.nixlore.dev>
 In-Reply-To: <86284@nixpkgs.nixlore.dev>
 References: <86284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86284#issuecomment-621844325
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86284#issuecomment-621857720
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->@7c6f434c: what do you mean build with `--check`? Running `nixos-rebuild switch --upgrade --check` just gives the error `/run/current-system/sw/bin/nixos-rebuild: unknown option `--check'`.
+Query number 1: OK, I'll give it a go tomorrow, I'm off for the night.
 
-I meant a `nix-build` of `octaveFull` with `--check`
-
->Making the package array empty still leads to a rebuild. 
-
-Does it succeed?
+Query number 2: I stopped it before then because the rebuild uses a lot of RAM and CPU and makes my PC freeze up, so I try to avoid rebuilds unnecessarily.
