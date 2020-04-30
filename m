@@ -1,36 +1,21 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "shatsky" <shatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Migrate some go builds from buildGoPackage to buildGoModule
-Date: Thu, 30 Apr 2020 01:08:49 +0000
-Message-ID: <86282.c621552717@nixpkgs.nixlore.dev>
-In-Reply-To: <86282@nixpkgs.nixlore.dev>
-References: <86282@nixpkgs.nixlore.dev>
+Subject: Qt plugin paths handling in nixpkgs causes problems, software picking wrong plugins
+Date: Thu, 30 Apr 2020 01:10:36 +0000
+Message-ID: <86369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86282#issuecomment-621552717
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86369
+X-GitHub-Login: shatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > @c00w reading your comment in #84826 I got the impression that you primarily argued about the traits of dependency-management in Go, but the original motivation why `buildGoModule` is discouraged isn't related to the Go-ecosystem itself. The problem is that we're actually "abusing" the concept of fixed-output derivations here: [NixOS/nix#2270](https://github.com/NixOS/nix/issues/2270)
+1. Nix patches Qt to implicitly, unconditionally add plugin search paths based on PATH (replacing '/bin' with '/lib/qt-${ver}/plugins' in each one) to the beginning of the list. This causes Qt apps to pick plugins which are collected in /run/current-system/sw/lib/qt-${ver}/plugins/ which can (and does) break things. E. g. I've built custom kwin but it doesn't work as expected because it picks plugins from other instance of kwin which got collected there. I see this was added to `pkgs/development/libraries/qt-5/5.12/qtbase.patch.d/0009-qtbase-qtpluginpath.patch` by commit ec9e7e4a0c9d9fb1cad6f7875ed2f29854213764 , merged in pull request https://github.com/NixOS/nixpkgs/pull/69086 by @ttuegel , but I don't see any explanation about the need for this in the commit msg nor PR text nor in source comments. Why at all allow Qt apps to discover plugins which don't belong to its deps? If it's because of theme engines I think this should be handled separately.
+2. ~~Maybe not an issue, but~~ I see that wrappers created for qt binaries build enormous QT_PLUGIN_PATH vars, causing a lot of directory scanning on each plugin loading. Why don't we just collect for each Qt app package symlinks to all plugins of its qt deps in its /nix/store/${out-path}/lib/qt-${ver}/plugins?
 
-This discussion sounds like it belongs in nix#2270 or #84826. However citing nix#2270 as a justification for getting rid of buildGoModules doesn't seem to track logically. The core message in nix#2270 is that doing complicated downloading isn't reproducible. However with buildGoModule it is (and in fact it's a little more reproducible than normal nix downloads since it's validated across the universe of downloads). Additionally, citing a 2 year old discussion that hasn't seemed to have progressed or been accepted as a plan seems to be moving before concensus has been reached. If we can get #84826 merged, then I'll just nuke buildGoModule everywhere. I expect instead we'll end up in a state where we are still using buildGoModule, but may have an alternate strategy for specifying inputs.
+Another example: I can't run pcmanfm-qt from user's outdated profile within KDE/Plasma session unless I unset QT_PLUGIN_PATH because otherwise pcmanfm-qt picks plugins both from paths derived from PATH (in qt-5.12/ subdirs, set at buildtime, as it was built against qt-5.12) and paths of Qt deps of parent KDE/Plasma process added to env by its wrapper (in qt-5.12.7/ subdirs) and crashes with `Cannot mix incompatible Qt library (version 0x50c07) with this library (version 0x50c00)` error. I had also seen whole KDE/Plasma breaking for user before, though I didn't know what to check at that time unfortunately, now I'm almost sure it was because of its processes similarly picking some plugins from user's outdated profile dir.
 
-> I acknowledge that Go is moving towards the module-based approach, but as long as packages have e.g. a `vendor/`-directory, I don't see a reason to switch and if we want to, we should rather consider adding at least an alternative implementation for modules first.
+My current idea is that for every Qt app we should collect all plugins of its dep closure in lib/ subdir of its nix store dir so that it can use it as QTDIR, as described in https://doc.qt.io/qt-5/deployment-plugins.html . Paths to global plugins like styles and input methods may be managed by wrappers which can both add and remove QT_PLUGIN_PATH components, but should print warnings about these changes.
 
-So there are two bits - you can have modules enabled or disabled, and you can have a vendor folder (enabled or disabled).
-
-with buildGoPackage, my understanding is that modules are disabled.
-with buildGoModule, my understanding is that modules are enabled.
-
-If you have no vendor folder this discussion is irrelevent so well ignore that case.
-
-If you have a vendor folder, then buildGoPackage will use the vendor folder (even if you put other dependencies in your go deps, since vendor always wins). So the deps files are a lie for anything vendored :)
-
-https://github.com/NixOS/nix/issues/2270
-
-If you have a vendor folder, then buildGoModule will also use the vendor folder automatically for builds. Just like deps, it's ignored completely if there is a vendor override. I just played with it, and it looks like we're downloading the modules, then ignoring the results - likely a patch to go send to go for the go mod download command. In fact, there is a maybe an argument that we should use go mod vendor instead of go mod download instead of buildGoModule + skip it if the vendor folder already exists.
-
-https://golang.org/cmd/go/#hdr-Modules_and_vendoring
-
-So the conclusion is that we're still building from the vendor folder in buildGoModule, we're just building in the modern mode, rather than the legacy go mode.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86369
