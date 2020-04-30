@@ -1,44 +1,32 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] re2c: add patch for CVE-2020-11958
-Date: Thu, 30 Apr 2020 18:03:13 +0000
-Message-ID: <86413.patch.11394bef4762@nixpkgs.nixlore.dev>
-In-Reply-To: <86413@nixpkgs.nixlore.dev>
-References: <86413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] googler: 4.0 -> 4.1
+Date: Thu, 30 Apr 2020 18:06:53 +0000
+Message-ID: <86414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86413/commits/11394bef47624ce64dd272767c0716af22555999
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86414
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2020-11958
----
- pkgs/development/tools/parsing/re2c/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Motivation for this change
+https://github.com/jarun/googler/releases/tag/v4.1
 
-diff --git a/pkgs/development/tools/parsing/re2c/default.nix b/pkgs/development/tools/parsing/re2c/default.nix
-index 11c46e781d04..482beeff1221 100644
---- a/pkgs/development/tools/parsing/re2c/default.nix
-+++ b/pkgs/development/tools/parsing/re2c/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoreconfHook }:
-+{ stdenv, fetchFromGitHub, fetchpatch, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "re2c";
-@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0aqlf2h6i2m3dq11dkq89p4w4c9kp4x66s5rhp84gmpz5xqv1x5h";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2020-11958.patch";
-+      url = "https://github.com/skvadrik/re2c/commit/c4603ba5ce229db83a2a4fb93e6d4b4e3ec3776a.patch";
-+      sha256 = "1d95ahxk92g7k87sda9gxgmr3blyfzwd2y7h9jxj8zkd74knd9zh";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook ];
- 
-   doCheck = true;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86414
+base-commit: 1a70e4ffa642cc7558d862428cfafc4068e3bc98
