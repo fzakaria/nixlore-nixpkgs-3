@@ -1,32 +1,38 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scc: 2.11.0 -> 2.12.0
-Date: Thu, 30 Apr 2020 09:42:08 +0000
-Message-ID: <86384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scc: 2.11.0 -> 2.12.0
+Date: Thu, 30 Apr 2020 09:42:09 +0000
+Message-ID: <86384.patch.852ae7ef2e9a@nixpkgs.nixlore.dev>
+In-Reply-To: <86384@nixpkgs.nixlore.dev>
+References: <86384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86384/commits/852ae7ef2e9abae79a0df3e987428c15a0cbb4ee
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/boyter/scc/releases/tag/v2.12.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86384
-base-commit: 2b3da2708e3e3ce1694c4e6439269462aa9f60fd
+ pkgs/development/tools/misc/scc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/scc/default.nix b/pkgs/development/tools/misc/scc/default.nix
+index 7a6a060464e1..47596789de7a 100644
+--- a/pkgs/development/tools/misc/scc/default.nix
++++ b/pkgs/development/tools/misc/scc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "scc";
+-  version = "2.11.0";
++  version = "2.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "boyter";
+     repo = "scc";
+     rev = "v${version}";
+-    sha256 = "1wk6s9ga9rkywgqys960s6fz4agwzh3ac2l6cpcr7kca4379s28k";
++    sha256 = "0hbcq5qn97kr9d4q9m2p1mj3ijn8zmwycrs5bgf1kfiwr09wg2yh";
+   };
+ 
+   goPackagePath = "github.com/boyter/scc";
