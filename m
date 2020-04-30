@@ -1,32 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "firmero" <firmero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: update documentation
-Date: Thu, 30 Apr 2020 09:50:52 +0000
-Message-ID: <86347.rc417890802@nixpkgs.nixlore.dev>
-In-Reply-To: <86347.patch.c9f6e5f161f6@nixpkgs.nixlore.dev>
-References: <86347@nixpkgs.nixlore.dev> <86347.patch.c9f6e5f161f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.bierner.markdown-checkbox: init at 0.1.3
+Date: Thu, 30 Apr 2020 09:54:16 +0000
+Message-ID: <86385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86347#discussion_r417890802
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86385
+X-GitHub-Login: firmero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.xml b/nixos/modules/security/acme.xml
-> @@ -10,88 +10,238 @@
-> [...]
-> -
-> -    location /.well-known/acme-challenge {
-> -      root /var/www/challenges;
-> -    }
-> +<xref linkend="opt-security.acme.acceptTerms" /> = true;
-> +<xref linkend="opt-security.acme.email" /> = "admin+acme@example.com";
-> +services.nginx = {
-> +  <link linkend="opt-services.nginx.enable">enable = true;</link>
+###### Motivation for this change
+ 
+Adds checkbox / task list support to VS Code's built-in markdown preview.
 
-```suggestion
-  <link linkend="opt-services.nginx.enable"> = true;</link>
-```
-or does this render differently?
+###### Things done
 
-I'd personally prefer the `<link linkend="…">…</link>` syntax, as used below.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86385
+base-commit: 0e45558707339686388cfe898d6d534e21457aff
