@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] cataclysmDDA: add modding interface
-Date: Thu, 30 Apr 2020 03:51:16 +0000
-Message-ID: <84873.rc417738294@nixpkgs.nixlore.dev>
-In-Reply-To: <84873.patch.bbe7b86eea5c@nixpkgs.nixlore.dev>
-References: <84873@nixpkgs.nixlore.dev> <84873.patch.bbe7b86eea5c@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2020 04:26:36 +0000
+Message-ID: <84873.rc417746015@nixpkgs.nixlore.dev>
+In-Reply-To: <84873.rc417738294@nixpkgs.nixlore.dev>
+References: <84873@nixpkgs.nixlore.dev> <84873.rc417738294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84873#discussion_r417738294
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84873#discussion_r417746015
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Launch the wrapped proglam
 
-```suggestion
-    # Launch the wrapped program
-```
-
-you need to correct the commit message also
+Sorry. Fixed.
