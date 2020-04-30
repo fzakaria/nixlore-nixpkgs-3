@@ -1,25 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "firmero" <firmero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Migrate some go builds from buildGoPackage to buildGoModule
-Date: Thu, 30 Apr 2020 11:06:34 +0000
-Message-ID: <86282.c621765578@nixpkgs.nixlore.dev>
-In-Reply-To: <86282@nixpkgs.nixlore.dev>
-References: <86282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ionutvmi.path-autocomplete: init at 1.13.6
+Date: Thu, 30 Apr 2020 11:09:01 +0000
+Message-ID: <86394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86282#issuecomment-621765578
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86394
+X-GitHub-Login: firmero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We can also add an option to ignore modSha256 in case we want to build solely from vendor/ for buildGoModule. Than I don't see any reason in this case why we would not want to use buildGoModule.
+###### Motivation for this change
 
-I fully agree, this would be a totally reasonable solution. In case it wasn't clear: my concerns are **not** about Go's module system, but about the way we implemented this.
+Provides path completion for visual studio code.
 
-> This discussion sounds like it belongs in nix#2270 or #84826.
+###### Things done
 
-I disagree: when we switch to the `buildGoModule`-approach in its current state, we should discuss about this first.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> However citing nix#2270 as a justification for getting rid of buildGoModules doesn't seem to track logically.
-
-It's not about getting rid of it, but about the fact that it's currently rather discouraged because of its current implementation. If we can go-modules without the fixed-output derivation for the download for the majority of packages, I'd be fine with this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86394
+base-commit: 0a98d10850870bbf3d091f364659006cbeb8ec58
