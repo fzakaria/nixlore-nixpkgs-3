@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: enable sha2 and pbkdf2 modules
-Date: Wed, 29 Apr 2020 15:46:54 +0000
-Message-ID: <79286.c621297666@nixpkgs.nixlore.dev>
-In-Reply-To: <79286@nixpkgs.nixlore.dev>
-References: <79286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mpv plugin bookmark 20180320.lua
+Date: Thu, 30 Apr 2020 07:27:15 +0000
+Message-ID: <79092.c621662836@nixpkgs.nixlore.dev>
+In-Reply-To: <79092@nixpkgs.nixlore.dev>
+References: <79092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79286#issuecomment-621297666
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79092#issuecomment-621662836
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ju1m interesting - this looks similar to `nixosTests.ldap`. Maybe you could contribute to https://github.com/NixOS/nixpkgs/issues/86305?
-
-I'd be fine with merging this PR, if you can test it once more, rebased on latest master.
+What is the difference between the upstream light and master branch? The former one is the default one. Also please squash those commits.
