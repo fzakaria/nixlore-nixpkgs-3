@@ -1,19 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernix: v0.2.0
-Date: Wed, 29 Apr 2020 22:37:17 +0000
-Message-ID: <73385.r403088652@nixpkgs.nixlore.dev>
-In-Reply-To: <73385@nixpkgs.nixlore.dev>
-References: <73385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: init at 2.1.2
+Date: Thu, 30 Apr 2020 15:50:08 +0000
+Message-ID: <73260.c621939522@nixpkgs.nixlore.dev>
+In-Reply-To: <73260@nixpkgs.nixlore.dev>
+References: <73260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73385#pullrequestreview-403088652
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73260#issuecomment-621939522
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ryantm @Lassulus 
 
-LGTM, works.
+🖐️ I've been maintaining my own package for yabai for a few months and came here looking to see if anyone else had submitted a PR before I did.  
 
-Reviewed-by: zowoq <zowoq@users.noreply.github.com>
+I'll happily volunteer as a maintainer. I can submit a new PR with a more recent build and other minor improvements to supersede this PR, if that would be the favoured approach? :)
