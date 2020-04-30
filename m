@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: add gtk3 and glib setup hooks
-Date: Thu, 30 Apr 2020 18:17:21 +0000
-Message-ID: <86281.c622019319@nixpkgs.nixlore.dev>
-In-Reply-To: <86281@nixpkgs.nixlore.dev>
-References: <86281@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option doesn't respect NIX_PATH ?
+Date: Thu, 30 Apr 2020 18:20:15 +0000
+Message-ID: <86381.c622020786@nixpkgs.nixlore.dev>
+In-Reply-To: <86381@nixpkgs.nixlore.dev>
+References: <86381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86281#issuecomment-622019319
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86381#issuecomment-622020786
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just rebase, the runtime was updated since they 404'd https://github.com/NixOS/nixpkgs/pull/86358
+Duplicate of #86120
