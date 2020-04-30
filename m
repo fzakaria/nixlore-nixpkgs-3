@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] improve robustness of various Rust packages
-Date: Thu, 30 Apr 2020 00:08:20 +0000
-Message-ID: <82982.c621534530@nixpkgs.nixlore.dev>
-In-Reply-To: <82982@nixpkgs.nixlore.dev>
-References: <82982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
+Date: Thu, 30 Apr 2020 11:05:13 +0000
+Message-ID: <82920.rc417930574@nixpkgs.nixlore.dev>
+In-Reply-To: <82920.patch.8e8a3d7e12fa@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev> <82920.patch.8e8a3d7e12fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82982#issuecomment-621534530
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r417930574
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking care of this! Did some local tests and your changes seem fine now :+1:
+> diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+> @@ -0,0 +1,362 @@
+> [...]
+> +        saslauth = mkDefault true;
+> +        tls = mkDefault true;
+> +      };
+> +      extraModules = [ "pubsub" ];
+> +      extraConfig = ''
+> +        certificates = "${config.services.prosody.dataDir}"
+> +
+> +        Component "conference.${cfg.hostName}" "muc"
+
+Can these component names be like in their [official documentation](https://github.com/jitsi/jitsi-meet/blob/master/doc/manual-install.md)?
