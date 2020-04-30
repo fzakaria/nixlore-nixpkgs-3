@@ -1,15 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 83: git-2.25.0: 3 advisories
-Date: Wed, 29 Apr 2020 14:57:16 +0000
-Message-ID: <79722.closed.1588172236@nixpkgs.nixlore.dev>
-In-Reply-To: <79722@nixpkgs.nixlore.dev>
-References: <79722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: add enableRemoteAccess option
+Date: Thu, 30 Apr 2020 05:40:16 +0000
+Message-ID: <79559.r403212601@nixpkgs.nixlore.dev>
+In-Reply-To: <79559@nixpkgs.nixlore.dev>
+References: <79559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79722
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79559#pullrequestreview-403212601
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
