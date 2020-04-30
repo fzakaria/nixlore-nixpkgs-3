@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobject-introspection: Ensure the giDiscoverSelf is run before gappsWrapperArgsHook
-Date: Thu, 30 Apr 2020 18:33:57 +0000
-Message-ID: <86416.r403777205@nixpkgs.nixlore.dev>
-In-Reply-To: <86416@nixpkgs.nixlore.dev>
-References: <86416@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option doesn't respect NIX_PATH ?
+Date: Thu, 30 Apr 2020 18:54:30 +0000
+Message-ID: <86381.c622038718@nixpkgs.nixlore.dev>
+In-Reply-To: <86381@nixpkgs.nixlore.dev>
+References: <86381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86416#pullrequestreview-403777205
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86381#issuecomment-622038718
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Thanks @veprbl .  It partially is. The second problem is that `NIX_PATH` isn't respected and the application dumps core. I'll rename the title to reflect hat
