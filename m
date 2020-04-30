@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/unit: update service configuration and update unit to 1.17
-Date: Thu, 30 Apr 2020 14:14:32 +0000
-Message-ID: <85225.rc418042364@nixpkgs.nixlore.dev>
-In-Reply-To: <85225.rc417630990@nixpkgs.nixlore.dev>
-References: <85225@nixpkgs.nixlore.dev> <85225.rc417630990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslinux: add uefi support
+Date: Thu, 30 Apr 2020 14:46:41 +0000
+Message-ID: <85094.c621900359@nixpkgs.nixlore.dev>
+In-Reply-To: <85094@nixpkgs.nixlore.dev>
+References: <85094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85225#discussion_r418042364
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85094#issuecomment-621900359
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-servers/unit-php.nix b/nixos/tests/web-servers/unit-php.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +  name = "unit-php-test";
-> +  meta.maintainers = with pkgs.stdenv.lib.maintainers; [ izorkin ];
-> +
-> +  machine = { config, lib, pkgs, ... }: {
-> +    nixpkgs.overlays = [
-> +      (self: super: {
-> +        unit-test = pkgs.unit.override {
-> +          withPHP72 = true;
+Understandable. I dropped that commit, so now this only adds UEFI support, as it works on upstream syslinux.
 
-But do you think we need to test if it is possible to enable multiple php version? We don't have multiple php versions enabled by default.
+This means you can boot into syslinux from UEFI and start a Linux kernel with it, but cannot execute any other UEFI binaries (like an EFI Shell) from it.
