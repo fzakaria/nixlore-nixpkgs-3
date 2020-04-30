@@ -1,33 +1,42 @@
-From: "firmero" <firmero@users.noreply.github.com>
+From: "Roman Firment" <romanfirment@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.bbenoist.vscode-doxygen: init at 1.0.0
-Date: Thu, 30 Apr 2020 09:02:46 +0000
-Message-ID: <86380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.bbenoist.vscode-doxygen: init at 1.0.0
+Date: Thu, 30 Apr 2020 09:02:47 +0000
+Message-ID: <86380.patch.85f0efe997da@nixpkgs.nixlore.dev>
+In-Reply-To: <86380@nixpkgs.nixlore.dev>
+References: <86380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86380/commits/85f0efe997daa54fe35bf4845b824111c1eb0958
 X-GitHub-Login: firmero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Doxygen language support for Visual Studio Code.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86380
-base-commit: 998ac52f0acaa3686a5fff6ff9f6f735ebb66d32
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 433371e079e0..1c1daa314681 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -24,6 +24,18 @@ in
+     };
+   };
+ 
++  bbenoist.Doxygen = buildVscodeMarketplaceExtension {
++    mktplcRef = {
++      name = "Doxygen";
++      publisher = "bbenoist";
++      version = "1.0.0";
++      sha256 = "0kclb60mnaj3c5lmpwmhkbnx4g8gr4wy66lkcklkwm555nkgw48n";
++    };
++    meta = {
++      license = stdenv.lib.licenses.mit;
++    };
++  };
++
+   bbenoist.Nix = buildVscodeMarketplaceExtension {
+     mktplcRef = {
+         name = "Nix";
