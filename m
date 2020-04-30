@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ArdaXi" <ArdaXi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Thu, 30 Apr 2020 12:03:34 +0000
-Message-ID: <82920.rc417959207@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2020 12:11:31 +0000
+Message-ID: <82920.rc417963038@nixpkgs.nixlore.dev>
 In-Reply-To: <82920.rc417930574@nixpkgs.nixlore.dev>
 References: <82920@nixpkgs.nixlore.dev> <82920.rc417930574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r417959207
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r417963038
+X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        Component "conference.${cfg.hostName}" "muc"
 
-So [manual-install](https://github.com/jitsi/jitsi-meet/blob/master/doc/manual-install.md), updated 20 days ago is documenting a deprecated installation method? Huuuh…
+@flokli 
+
+> WARNING: Manual installation is not recommended. We recommend following the quick-install document. The current document describes the steps that are needed to install a working deployment, but steps are easy to mess up, and **the debian packages are more up-to-date, where this document is sometimes not updated to reflect latest changes.**
+
+Seems to me like the Debian package should be authoritative, and this PR matches what it does.
