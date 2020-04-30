@@ -1,33 +1,35 @@
-From: "nuxeh" <nuxeh@users.noreply.github.com>
+From: "Ed Cragg" <ed.cragg@eipi.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] domoticz: init at 2020.2
-Date: Thu, 30 Apr 2020 12:42:29 +0000
-Message-ID: <86404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add edcragg
+Date: Thu, 30 Apr 2020 12:42:30 +0000
+Message-ID: <86404.patch.a5d98b2125dc@nixpkgs.nixlore.dev>
+In-Reply-To: <86404@nixpkgs.nixlore.dev>
+References: <86404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86404/commits/a5d98b2125dc99898f2d2616a87110760b8e1c71
 X-GitHub-Login: nuxeh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add Domoticz home automation server.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86404
-base-commit: c19fa9be5efbe1eb98bb299f44db563aa249aaae
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1877720d034e..5d6675906ba6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2176,6 +2176,12 @@
+     githubId = 984691;
+     name = "Evan Danaher";
+   };
++  edcragg = {
++    email = "ed.cragg@eipi.xyz";
++    github = "nuxeh";
++    githubId = 1516017;
++    name = "Ed Cragg";
++  };
+   edef = {
+     email = "edef@edef.eu";
+     github = "edef1c";
