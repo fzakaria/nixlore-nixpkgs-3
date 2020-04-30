@@ -1,19 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o: update module configuration
-Date: Thu, 30 Apr 2020 08:58:56 +0000
-Message-ID: <86290.r403330649@nixpkgs.nixlore.dev>
-In-Reply-To: <86290@nixpkgs.nixlore.dev>
-References: <86290@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 20.03 will not power off on Ryzen 1700x
+Date: Thu, 30 Apr 2020 09:00:48 +0000
+Message-ID: <86360.c621708047@nixpkgs.nixlore.dev>
+In-Reply-To: <86360@nixpkgs.nixlore.dev>
+References: <86360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86290#pullrequestreview-403330649
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86360#issuecomment-621708047
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+So as far as I can see systemd reaches the end of its shutdown procedure and then the screen goes black. So I don't think it's rngd hanging in my case.
 
-LGTM :tiger:
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+I will try a newer kernel
