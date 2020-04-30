@@ -1,55 +1,34 @@
-From: "schneefux" <schneefux+commit@schneefux.xyz>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpress: Patch loader for $WORDPRESS_CONFIG
-Date: Thu, 30 Apr 2020 07:00:52 +0000
-Message-ID: <86377.patch.1329878ccc54@nixpkgs.nixlore.dev>
-In-Reply-To: <86377@nixpkgs.nixlore.dev>
-References: <86377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cri-o: switch to buildGoModule
+Date: Thu, 30 Apr 2020 07:12:39 +0000
+Message-ID: <86378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86377/commits/1329878ccc54b80860939da4d83eb42ce5064c55
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86378
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/default.nix        |  4 ++++
- .../web-apps/wordpress/wordpress-wp-config.patch   | 14 ++++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/servers/web-apps/wordpress/wordpress-wp-config.patch
+###### Motivation for this change
+This is just a cleanup to switch from buildGoPackage to buildGoModule.
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index 9cab8c4a9bab..1f173a975dbf 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "10zjgbr96ri87r5v7860vg5ndbnjfhjhily4m9nyl60f1lbjdhrr";
-   };
- 
-+  # exposes $WORDPRESS_CONFIG variable to configure wp-config.php path
-+  # upstream issue: https://core.trac.wordpress.org/ticket/41710
-+  patches = [ ./wordpress-wp-config.patch ];
-+
-   installPhase = ''
-     mkdir -p $out/share/wordpress
-     cp -r . $out/share/wordpress
-diff --git a/pkgs/servers/web-apps/wordpress/wordpress-wp-config.patch b/pkgs/servers/web-apps/wordpress/wordpress-wp-config.patch
-new file mode 100644
-index 000000000000..827f00922ea3
---- /dev/null
-+++ b/pkgs/servers/web-apps/wordpress/wordpress-wp-config.patch
-@@ -0,0 +1,14 @@
-+--- a/wp-load.php
-++++ b/wp-load.php
-+@@ -31,7 +31,10 @@
-+  *
-+  * If neither set of conditions is true, initiate loading the setup process.
-+  */
-+-if ( file_exists( ABSPATH . 'wp-config.php' ) ) {
-++if ( !empty( getenv( 'WORDPRESS_CONFIG' ) ) && file_exists( getenv( 'WORDPRESS_CONFIG' ) )  ) {
-++	/** Patched by NixOS */
-++	require_once( getenv( 'WORDPRESS_CONFIG' ) );
-++} elseif ( file_exists( ABSPATH . 'wp-config.php' ) ) {
-+ 
-+ 	/** The config file resides in ABSPATH */
-+ 	require_once( ABSPATH . 'wp-config.php' );
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ x other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @NixOS/podman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86378
+base-commit: 1694c0b3f7ab9416f266e719001f74116878e1fa
