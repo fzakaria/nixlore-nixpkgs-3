@@ -1,31 +1,32 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 20.03 will not power off on Ryzen 1700x
-Date: Thu, 30 Apr 2020 11:51:34 +0000
-Message-ID: <86360.c621784884@nixpkgs.nixlore.dev>
-In-Reply-To: <86360@nixpkgs.nixlore.dev>
-References: <86360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] doc: Add PHP section to index
+Date: Thu, 30 Apr 2020 11:53:44 +0000
+Message-ID: <86401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86360#issuecomment-621784884
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86401
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably running into the MWAIT bug in the Zen1 architecture:
+###### Motivation for this change
+I guess this should work? We have the markdown file from before and I guess that is converted to xml somehow?
 
-```
-Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
-Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
-Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
-Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
-Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
-Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
-Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
-Apr 29 17:20:18 ryzen kernel: [Firmware Bug]: ACPI MWAIT C-state 0x0 not supported by HW (0x0)
+###### Things done
 
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Found this kernel bug that suggests https://bugzilla.kernel.org/show_bug.cgi?id=196683
-
-settings `idle=halt` in the kernel commandline. I'll try that now
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86401
+base-commit: 4b942e88cb4907037912b63aa030169bca95bc5e
