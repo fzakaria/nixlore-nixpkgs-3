@@ -1,48 +1,29 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.owl: unbreak by reversing previous edits
-Date: Thu, 30 Apr 2020 22:18:57 +0000
-Message-ID: <86425.patch.8f74348be208@nixpkgs.nixlore.dev>
-In-Reply-To: <86425@nixpkgs.nixlore.dev>
-References: <86425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions: Add descriptions, homepage and license to all upstream extensions
+Date: Thu, 30 Apr 2020 22:39:36 +0000
+Message-ID: <86396.rc418328932@nixpkgs.nixlore.dev>
+In-Reply-To: <86396.patch.56562a30367d@nixpkgs.nixlore.dev>
+References: <86396@nixpkgs.nixlore.dev> <86396.patch.56562a30367d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86425/commits/8f74348be2087dca400d7a879e9330e914601764
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86396#discussion_r418328932
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - package was broken by 1c8aba83 (#83888)
- - fixes #85915
----
- pkgs/development/ocaml-modules/owl/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -829,7 +829,10 @@ in
+>                                . $dev/include/
+>        '';
+>  
+> -      meta.maintainers = lib.teams.php.members;
+> +      meta = {
+> +        description = "PHP upstream extension: ${name}";
+> +        inherit (php.meta) maintainers homepage license;
+> +      };
 
-diff --git a/pkgs/development/ocaml-modules/owl/default.nix b/pkgs/development/ocaml-modules/owl/default.nix
-index b306ee9ce6d2..7dd1d525a462 100644
---- a/pkgs/development/ocaml-modules/owl/default.nix
-+++ b/pkgs/development/ocaml-modules/owl/default.nix
-@@ -6,13 +6,11 @@
- , eigen
- , stdio
- , stdlib-shims
--, openblas, blas, lapack
-+, openblasCompat
- , owl-base
- , npy
- }:
- 
--assert (!blas.isILP64) && (!lapack.isILP64);
--assert blas.implementation == "openblas" && lapack.implementation == "openblas";
- 
- buildDunePackage rec {
-   pname = "owl";
-@@ -22,7 +20,7 @@ buildDunePackage rec {
-   checkInputs = [ alcotest ];
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [
--    eigen stdio stdlib-shims openblas owl-base npy
-+    eigen stdio stdlib-shims openblasCompat owl-base npy
-   ];
- 
-   doCheck = !stdenv.isDarwin;  # https://github.com/owlbarn/owl/issues/462
+While I agree with the overall idea, I have two questions:
+
+* is it really a good idea to use PHP's license for an arbitrary extension? If it's forgotten to add one, I'd prefer to have no license specified rather than a wrong one.
+* should we merge those defaults with `args` in this function using `lib.recursiveUpdate` then? If e.g. an extension only defines `meta.maintainers`, the other values wouldn't exist due to the use of the `//`-operator.
