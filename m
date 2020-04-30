@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] singular: 4.1.1p2 -> 4.1.1p3
-Date: Wed, 29 Apr 2020 17:16:15 +0000
-Message-ID: <45439.c621347508@nixpkgs.nixlore.dev>
-In-Reply-To: <45439@nixpkgs.nixlore.dev>
-References: <45439@nixpkgs.nixlore.dev>
+Subject: Re: fwupd: Cannot upgrade Lenovo T460s firmware
+Date: Thu, 30 Apr 2020 06:31:51 +0000
+Message-ID: <45075.c621640589@nixpkgs.nixlore.dev>
+In-Reply-To: <45075@nixpkgs.nixlore.dev>
+References: <45075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45439#issuecomment-621347508
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45075#issuecomment-621640589
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still waiting for https://trac.sagemath.org/ticket/25993 to be resolved first. There has been recent progress, but I don't have the time to work on it directly right now. I'll just wait until the trac ticket is closed, then pull whatever patch they come up with into nixpkgs.
+Closing since the initial issue has been solved by an update to `efivar` master (which surely has reached NixOS by now), the Lenovo firmware bug is a separate issue.
