@@ -1,19 +1,33 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 0.27.0 -> 0.27.1
-Date: Thu, 30 Apr 2020 22:03:25 +0000
-Message-ID: <86359.r403908872@nixpkgs.nixlore.dev>
-In-Reply-To: <86359@nixpkgs.nixlore.dev>
-References: <86359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-panel: 4.14.3 -> 4.14.4
+Date: Thu, 30 Apr 2020 22:08:55 +0000
+Message-ID: <86424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86359#pullrequestreview-403908872
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86424
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Builds fine.
+Update to version [4.14.4](https://gitlab.xfce.org/xfce/xfce4-panel/-/tags/xfce4-panel-4.14.4)
 
-Reviewed-by: eadwu <eadwu@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86424
+base-commit: 23b619559d9480602b93f04399a1be02f4f34b97
