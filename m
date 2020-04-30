@@ -1,29 +1,30 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "charlycoste" <charlycoste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: update documentation
-Date: Thu, 30 Apr 2020 09:58:59 +0000
-Message-ID: <86347.rc417895409@nixpkgs.nixlore.dev>
-In-Reply-To: <86347.patch.c9f6e5f161f6@nixpkgs.nixlore.dev>
-References: <86347@nixpkgs.nixlore.dev> <86347.patch.c9f6e5f161f6@nixpkgs.nixlore.dev>
+Subject: python-keystoneclient
+Date: Thu, 30 Apr 2020 09:59:29 +0000
+Message-ID: <86387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86347#discussion_r417895409
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86387
+X-GitHub-Login: charlycoste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.xml b/nixos/modules/security/acme.xml
-> @@ -10,88 +10,238 @@
-> [...]
-> -   NixOS supports fetching ACME certificates for you by setting
-> -   <literal><link linkend="opt-services.nginx.virtualHosts._name_.enableACME">enableACME</link>
-> -   = true;</literal> in a virtualHost config. We first create self-signed
-> -   placeholder certificates in place of the real ACME certs. The placeholder
-> -   certs are overwritten when the ACME certs arrive. For
-> -   <literal>foo.example.com</literal> the config would look like.
-> +   This is useful if you want to generate a wildcard certificate, since
-> +   Let's Encrypt will only hand out wildcard certs over DNS validation.
+**Project description**
 
-```suggestion
-   ACME servers will only hand out wildcard certs over DNS validation.
-```
+`python-keystoneclient` is a commandline client for OpenStack authentication and a requirement for any other OpenStack client, like [python-swiftclient](https://nixos.org/nixos/packages.html?attr=swiftclient&channel=nixos-20.03) which is already packaged for nix but can't handle new OpenStack authentication system :
+
+    Auth versions 2.0 and 3 require python-keystoneclient, install it or use Auth
+    version 1.0 which requires ST_AUTH, ST_USER, and ST_KEY environment
+    variables to be set or overridden with -A, -U, or -K.
+
+
+**Metadata**
+
+* homepage URL: https://docs.openstack.org/python-keystoneclient/latest/
+* source URL: https://github.com/openstack/python-keystoneclient
+* license: asl20
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86387
