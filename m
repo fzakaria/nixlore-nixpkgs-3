@@ -1,17 +1,27 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change the order of locale archive search path
-Date: Wed, 29 Apr 2020 22:54:04 +0000
-Message-ID: <85823.c621510286@nixpkgs.nixlore.dev>
-In-Reply-To: <85823@nixpkgs.nixlore.dev>
-References: <85823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nheko: 0.6.4 -> 0.7.1
+Date: Thu, 30 Apr 2020 01:26:22 +0000
+Message-ID: <85922.rc417704552@nixpkgs.nixlore.dev>
+In-Reply-To: <85922.patch.bdcbfc77c9bd@nixpkgs.nixlore.dev>
+References: <85922@nixpkgs.nixlore.dev> <85922.patch.bdcbfc77c9bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85823#issuecomment-621510286
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85922#discussion_r417704552
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, that _might be_ a reason to leave 3 (but still move it to the last place on the list).
+> diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
+> @@ -1,5 +1,17 @@
+> [...]
+> +, pkgconfig
+> +, boost
+> +, openssl
+> +, zlib
+> +, libsodium
+> +, olm
+> +, spdlog
+> +, gtest
 
-However, I think, it should be made illegal to do anything nix-related with `LOCALE_ARCHIVE` unset. So either the default shellHook should set `LOCALE_ARCHIVE` to the one from item 4, or `nix-shell` itself should to it (it gets linked to glibc, so it can find this location, right?).
+Commit message says "mtxclient: format inputs and arguments", but you add unused `gtest` argument.
