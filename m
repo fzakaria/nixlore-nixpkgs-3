@@ -1,17 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liberation_ttf_v2: 2.00.4 -> 2.1.0
-Date: Thu, 30 Apr 2020 01:15:55 +0000
-Message-ID: <86343.c621554907@nixpkgs.nixlore.dev>
-In-Reply-To: <86343@nixpkgs.nixlore.dev>
-References: <86343@nixpkgs.nixlore.dev>
+Subject: mf-install
+Date: Thu, 30 Apr 2020 02:21:57 +0000
+Message-ID: <86370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86343#issuecomment-621554907
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86370
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+**Project description**
 
-Seems bot had a hiccup. Sorry!
+A Media Foundation workaround for Wine. Enables Linux support via Proton for certain games like Borderlands 3.
+
+An integration with the `steam` package might make sense.
+
+**Metadata**
+
+* homepage URL: https://github.com/z0z0z/mf-install
+* source URL: https://github.com/z0z0z/mf-install
+* license: None provided
+* platforms: Unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86370
