@@ -1,461 +1,287 @@
-From: "Colin L Rice" <colin@daedrum.net>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] go-modules: Update files to use vendorSha256
-Date: Thu, 30 Apr 2020 04:25:20 +0000
-Message-ID: <86376.patch.d6162dab509a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] jx: 2.1.31 -> 2.1.31
+Date: Thu, 30 Apr 2020 04:25:21 +0000
+Message-ID: <86376.patch.cdb8539006c5@nixpkgs.nixlore.dev>
 In-Reply-To: <86376@nixpkgs.nixlore.dev>
 References: <86376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376/commits/d6162dab509ababe7c3ce83c17a3ef63855e0832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376/commits/cdb8539006c57050f546971250d38c837c6f8ebe
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/go-ethereum.nix |   16 +-
- pkgs/applications/blockchains/lnd.nix         |    4 +-
- pkgs/applications/editors/glow/default.nix    |    4 +-
- pkgs/applications/graphics/pdfcpu/default.nix |    5 +-
- pkgs/applications/misc/archiver/default.nix   |    4 +-
- pkgs/applications/misc/cheat/default.nix      |    2 +-
- pkgs/applications/misc/exercism/default.nix   |    4 +-
- .../applications/misc/geoipupdate/default.nix |    4 +-
- pkgs/applications/misc/gomatrix/default.nix   |    4 +-
- pkgs/applications/misc/hugo/default.nix       |   20 +-
- pkgs/applications/misc/sampler/default.nix    |    4 +-
- .../misc/terminal-parrot/default.nix          |    4 +-
- pkgs/applications/misc/todoist/default.nix    |    4 +-
- pkgs/applications/misc/wtf/default.nix        |    4 +-
- .../networking/cloudflared/default.nix        |    5 +-
- .../networking/cluster/argo/default.nix       |    4 +-
- .../networking/cluster/argocd/default.nix     |    4 +-
- .../networking/cluster/atlantis/default.nix   |    4 +-
- .../cluster/docker-machine/hyperkit.nix       |    4 +-
- .../cluster/docker-machine/kvm2.nix           |    4 +-
- .../networking/cluster/fluxctl/default.nix    |    4 +-
- .../networking/cluster/helm/default.nix       |    4 +-
- .../networking/cluster/helmfile/default.nix   |    4 +-
- .../networking/cluster/helmsman/default.nix   |    2 +-
- .../cluster/hetzner-kube/default.nix          |    4 +-
- .../networking/cluster/jx/gomod.patch         |  186 ++
- .../networking/cluster/k9s/default.nix        |    4 +-
- .../networking/cluster/kube3d/default.nix     |    4 +-
- .../networking/cluster/kubeseal/default.nix   |    4 +-
- .../networking/cluster/kubeval/default.nix    |    4 +-
- .../networking/cluster/linkerd/default.nix    |   10 +-
- .../networking/cluster/minikube/default.nix   |    2 +-
- .../cluster/node-problem-detector/default.nix |   11 +-
- .../networking/cluster/prow/default.nix       |    4 +-
- .../networking/cluster/qbec/default.nix       |    4 +-
- .../elasticsearch/default.nix                 |    4 +-
- .../terraform-providers/lxd/default.nix       |    4 +-
- .../terraform-providers/vpsadmin/default.nix  |    4 +-
- .../networking/cluster/terragrunt/default.nix |    4 +-
- .../networking/gmailctl/default.nix           |    5 +-
- .../networking/hydroxide/default.nix          |    4 +-
- .../instant-messengers/gomuks/default.nix     |    5 +-
- .../instant-messengers/gomuks/gomod.patch     |   20 +
- .../networking/ipfs-cluster/default.nix       |    5 +-
- .../networking/ipfs-migrator/default.nix      |    4 +-
- .../networking/mailreaders/aerc/default.nix   |   19 +-
- .../mailreaders/hasmail/default.nix           |    4 +-
- .../networking/p2p/magnetico/default.nix      |    4 +-
- .../networking/syncthing/default.nix          |    4 +-
- .../networking/websocketd/default.nix         |    4 +-
- .../git-and-tools/gh/default.nix              |    4 +-
- .../git-and-tools/ghq/default.nix             |    4 +-
- .../git-and-tools/git-bug/default.nix         |    4 +-
- .../git-and-tools/git-subtrac/default.nix     |    4 +-
- .../git-and-tools/lab/default.nix             |    4 +-
- .../git-and-tools/lefthook/default.nix        |    4 +-
- .../version-management/sourcehut/builds.nix   |    4 +-
- .../version-management/sourcehut/git.nix      |   10 +-
- .../virtualization/firectl/default.nix        |    6 +-
- .../virtualization/firectl/gomod.patch        |   15 +
- .../virtualization/gvisor/containerd-shim.nix |    4 +-
- .../compilers/go-jsonnet/default.nix          |    4 +-
- pkgs/development/compilers/tinygo/default.nix |   18 +-
- pkgs/development/compilers/tinygo/go.mod      |   13 +
- pkgs/development/compilers/tinygo/main.go     |   18 +
- .../interpreters/joker/default.nix            |    4 +-
- pkgs/development/libraries/packr/default.nix  |    6 +-
- .../libraries/protolock/default.nix           |    4 +-
- .../tools/analysis/tflint/default.nix         |    4 +-
- pkgs/development/tools/azcopy/default.nix     |    4 +-
- .../tools/bazel-gazelle/default.nix           |    4 +-
- pkgs/development/tools/bazelisk/default.nix   |    6 +-
- pkgs/development/tools/bazelisk/gomod.patch   |   12 +
- .../tools/build-managers/mage/default.nix     |    4 +-
- pkgs/development/tools/conftest/default.nix   |    4 +-
- .../drone-cli/default.nix                     |    4 +-
- .../continuous-integration/drone/default.nix  |    4 +-
- .../continuous-integration/fly/default.nix    |    4 +-
- pkgs/development/tools/cue/default.nix        |    4 +-
- .../tools/database/dbmate/default.nix         |    4 +-
- pkgs/development/tools/dive/default.nix       |    4 +-
- .../development/tools/go-protobuf/default.nix |    4 +-
- pkgs/development/tools/go-tools/default.nix   |    4 +-
- pkgs/development/tools/godef/default.nix      |    4 +-
- pkgs/development/tools/gofumpt/default.nix    |    4 +-
- pkgs/development/tools/gogetdoc/default.nix   |    4 +-
- .../tools/golangci-lint/default.nix           |    2 +-
- .../tools/gomodifytags/default.nix            |    4 +-
- pkgs/development/tools/gopkgs/default.nix     |    4 +-
- pkgs/development/tools/gopls/default.nix      |    4 +-
- pkgs/development/tools/gotestsum/default.nix  |    4 +-
- pkgs/development/tools/gotools/default.nix    |    4 +-
- pkgs/development/tools/hcloud/default.nix     |    4 +-
- pkgs/development/tools/kcli/default.nix       |    4 +-
- pkgs/development/tools/kind/default.nix       |    2 +-
- pkgs/development/tools/kubeprompt/default.nix |    4 +-
- pkgs/development/tools/kustomize/default.nix  |    4 +-
- pkgs/development/tools/misc/act/default.nix   |    4 +-
- .../tools/misc/circleci-cli/default.nix       |    4 +-
- .../misc/editorconfig-checker/default.nix     |    4 +-
- .../misc/go-license-detector/default.nix      |    4 +-
- .../development/tools/misc/mkcert/default.nix |    4 +-
- .../tools/misc/reviewdog/default.nix          |    2 +-
- .../tools/misc/terracognita/default.nix       |    4 +-
- pkgs/development/tools/mod/default.nix        |    4 +-
- pkgs/development/tools/packet-cli/default.nix |    4 +-
- pkgs/development/tools/pet/default.nix        |    4 +-
- .../tools/proto-contrib/default.nix           |    4 +-
- .../tools/protoc-gen-doc/default.nix          |    4 +-
- pkgs/development/tools/prototool/default.nix  |    4 +-
- pkgs/development/tools/reftools/default.nix   |    4 +-
- pkgs/development/tools/renderizer/default.nix |    4 +-
- pkgs/development/tools/richgo/default.nix     |    4 +-
- pkgs/development/tools/run/default.nix        |    4 +-
- pkgs/development/tools/yq-go/default.nix      |    4 +-
- pkgs/development/web/flyctl/default.nix       |    5 +-
- pkgs/development/web/minify/default.nix       |    4 +-
- pkgs/os-specific/darwin/smimesign/default.nix |    2 +-
- pkgs/os-specific/linux/fscrypt/default.nix    |    4 +-
- pkgs/servers/blockbook/default.nix            |   16 +-
- pkgs/servers/caddy/default.nix                |    4 +-
- pkgs/servers/caddy/v2.nix                     |    3 +-
- pkgs/servers/consul/default.nix               |    3 +-
- pkgs/servers/dns/coredns/default.nix          |    4 +-
- pkgs/servers/documize-community/default.nix   |   15 +-
- pkgs/servers/documize-community/vendor.patch  | 2392 +++++++++++++++++
- pkgs/servers/echoip/default.nix               |    4 +-
- pkgs/servers/gobetween/default.nix            |   24 +-
- pkgs/servers/gobetween/gomod.patch            |   21 +
- pkgs/servers/gortr/default.nix                |    4 +-
- pkgs/servers/gotify/default.nix               |    2 +-
- pkgs/servers/gotify/mod-sha.nix               |    1 -
- pkgs/servers/hasura/cli.nix                   |    4 +-
- pkgs/servers/imgproxy/default.nix             |    4 +-
- pkgs/servers/matterbridge/default.nix         |    4 +-
- pkgs/servers/mautrix-whatsapp/default.nix     |   19 +-
- pkgs/servers/minio/default.nix                |    4 +-
- pkgs/servers/monitoring/do-agent/default.nix  |    4 +-
- pkgs/servers/monitoring/mtail/default.nix     |    4 +-
- .../prometheus/dnsmasq-exporter.nix           |    4 +-
- .../prometheus/mikrotik-exporter.nix          |    4 +-
- .../prometheus/varnish-exporter.nix           |    4 +-
- pkgs/servers/monitoring/sensu-go/default.nix  |    4 +-
- pkgs/servers/monitoring/telegraf/default.nix  |    4 +-
- pkgs/servers/monitoring/thanos/default.nix    |    4 +-
- pkgs/servers/nosql/influxdb/default.nix       |    4 +-
- pkgs/servers/sql/dolt/default.nix             |    4 +-
- pkgs/servers/tailscale/default.nix            |   11 +-
- pkgs/servers/traefik/default.nix              |    4 +-
- pkgs/servers/web-apps/shiori/default.nix      |    4 +-
- pkgs/shells/elvish/default.nix                |    4 +-
- pkgs/shells/zsh/antibody/default.nix          |    4 +-
- pkgs/shells/zsh/zsh-history/default.nix       |    4 +-
- pkgs/tools/admin/aws-vault/default.nix        |    4 +-
- pkgs/tools/admin/awsweeper/default.nix        |   10 +-
- pkgs/tools/admin/berglas/default.nix          |    4 +-
- pkgs/tools/admin/certigo/default.nix          |    4 +-
- pkgs/tools/admin/clair/default.nix            |    4 +-
- pkgs/tools/admin/eksctl/default.nix           |    2 +-
- pkgs/tools/admin/iamy/default.nix             |    4 +-
- pkgs/tools/admin/lego/default.nix             |    2 +-
- pkgs/tools/audio/mpd-mpris/default.nix        |    5 +-
- pkgs/tools/backup/wal-g/default.nix           |    4 +-
- pkgs/tools/misc/3mux/default.nix              |    4 +-
- pkgs/tools/misc/chezmoi/default.nix           |    4 +-
- pkgs/tools/misc/clipman/default.nix           |    4 +-
- pkgs/tools/misc/docui/default.nix             |    4 +-
- pkgs/tools/misc/fzf/default.nix               |    4 +-
- pkgs/tools/misc/gotify-cli/default.nix        |    4 +-
- pkgs/tools/misc/kepubify/default.nix          |    4 +-
- pkgs/tools/misc/lf/default.nix                |    4 +-
- pkgs/tools/misc/libgen-cli/default.nix        |    4 +-
- pkgs/tools/misc/mutagen/default.nix           |    4 +-
- pkgs/tools/misc/neo-cowsay/default.nix        |    4 +-
- pkgs/tools/misc/pg_flame/default.nix          |    4 +-
- pkgs/tools/misc/pgcenter/default.nix          |    4 +-
- pkgs/tools/misc/pgmetrics/default.nix         |    4 +-
- pkgs/tools/misc/pistol/default.nix            |    5 +-
- pkgs/tools/misc/powerline-go/default.nix      |    4 +-
- pkgs/tools/misc/up/default.nix                |    6 +-
- pkgs/tools/misc/up/gomod.patch                |   23 +
- pkgs/tools/networking/amass/default.nix       |    2 +-
- pkgs/tools/networking/cassowary/default.nix   |    4 +-
- pkgs/tools/networking/clash/default.nix       |    4 +-
- pkgs/tools/networking/corerad/default.nix     |    4 +-
- pkgs/tools/networking/croc/default.nix        |    4 +-
- pkgs/tools/networking/curlie/default.nix      |    4 +-
- pkgs/tools/networking/dnsproxy/default.nix    |    4 +-
- pkgs/tools/networking/frp/default.nix         |    4 +-
- pkgs/tools/networking/grpcui/default.nix      |    4 +-
- pkgs/tools/networking/hey/default.nix         |    4 +-
- .../tools/networking/minio-client/default.nix |    4 +-
- pkgs/tools/networking/nebula/default.nix      |    4 +-
- pkgs/tools/networking/obfs4/default.nix       |    4 +-
- pkgs/tools/networking/pixiecore/default.nix   |    4 +-
- pkgs/tools/networking/shadowfox/default.nix   |    4 +-
- pkgs/tools/networking/tendermint/default.nix  |    4 +-
- pkgs/tools/networking/termshark/default.nix   |    4 +-
- pkgs/tools/networking/v2ray/generic.nix       |    4 +-
- pkgs/tools/networking/yggdrasil/default.nix   |    4 +-
- .../mynewt-newt/default.nix                   |    4 +-
- .../tools/package-management/nfpm/default.nix |    4 +-
- pkgs/tools/security/age/default.nix           |    4 +-
- pkgs/tools/security/bettercap/default.nix     |    4 +-
- pkgs/tools/security/browserpass/default.nix   |    4 +-
- pkgs/tools/security/gobuster/default.nix      |    4 +-
- pkgs/tools/security/gopass/default.nix        |    4 +-
- pkgs/tools/security/saml2aws/default.nix      |   17 +-
- pkgs/tools/security/sops/default.nix          |    4 +-
- pkgs/tools/system/ctop/default.nix            |    4 +-
- pkgs/tools/system/gotop/default.nix           |    4 +-
- pkgs/tools/system/jump/default.nix            |    4 +-
- pkgs/tools/system/netdata/go.d.plugin.nix     |    4 +-
- pkgs/tools/text/gjo/default.nix               |    5 +-
- pkgs/tools/text/shfmt/default.nix             |    4 +-
- 215 files changed, 3251 insertions(+), 423 deletions(-)
- create mode 100644 pkgs/applications/networking/cluster/jx/gomod.patch
- create mode 100644 pkgs/applications/networking/instant-messengers/gomuks/gomod.patch
- create mode 100644 pkgs/applications/virtualization/firectl/gomod.patch
- create mode 100644 pkgs/development/compilers/tinygo/go.mod
- create mode 100644 pkgs/development/compilers/tinygo/main.go
- create mode 100644 pkgs/development/tools/bazelisk/gomod.patch
- create mode 100644 pkgs/servers/documize-community/vendor.patch
- create mode 100644 pkgs/servers/gobetween/gomod.patch
- delete mode 100644 pkgs/servers/gotify/mod-sha.nix
- create mode 100644 pkgs/tools/misc/up/gomod.patch
+ .../jx/3321-fix-location-of-thrift.patch      |  36 ----
+ .../networking/cluster/jx/default.nix         |  13 +-
+ .../networking/cluster/jx/gomod.patch         | 186 ------------------
+ 3 files changed, 4 insertions(+), 231 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/jx/3321-fix-location-of-thrift.patch
+ delete mode 100644 pkgs/applications/networking/cluster/jx/gomod.patch
 
-[nixlore: this patch is 277042 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
-diff --git a/pkgs/applications/blockchains/lnd.nix b/pkgs/applications/blockchains/lnd.nix
-diff --git a/pkgs/applications/editors/glow/default.nix b/pkgs/applications/editors/glow/default.nix
-diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
-diff --git a/pkgs/applications/misc/archiver/default.nix b/pkgs/applications/misc/archiver/default.nix
-diff --git a/pkgs/applications/misc/cheat/default.nix b/pkgs/applications/misc/cheat/default.nix
-diff --git a/pkgs/applications/misc/exercism/default.nix b/pkgs/applications/misc/exercism/default.nix
-diff --git a/pkgs/applications/misc/geoipupdate/default.nix b/pkgs/applications/misc/geoipupdate/default.nix
-diff --git a/pkgs/applications/misc/gomatrix/default.nix b/pkgs/applications/misc/gomatrix/default.nix
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-diff --git a/pkgs/applications/misc/sampler/default.nix b/pkgs/applications/misc/sampler/default.nix
-diff --git a/pkgs/applications/misc/terminal-parrot/default.nix b/pkgs/applications/misc/terminal-parrot/default.nix
-diff --git a/pkgs/applications/misc/todoist/default.nix b/pkgs/applications/misc/todoist/default.nix
-diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
-diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-diff --git a/pkgs/applications/networking/cluster/atlantis/default.nix b/pkgs/applications/networking/cluster/atlantis/default.nix
-diff --git a/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix b/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix
-diff --git a/pkgs/applications/networking/cluster/docker-machine/kvm2.nix b/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
-diff --git a/pkgs/applications/networking/cluster/fluxctl/default.nix b/pkgs/applications/networking/cluster/fluxctl/default.nix
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
-diff --git a/pkgs/applications/networking/cluster/helmsman/default.nix b/pkgs/applications/networking/cluster/helmsman/default.nix
-diff --git a/pkgs/applications/networking/cluster/hetzner-kube/default.nix b/pkgs/applications/networking/cluster/hetzner-kube/default.nix
+diff --git a/pkgs/applications/networking/cluster/jx/3321-fix-location-of-thrift.patch b/pkgs/applications/networking/cluster/jx/3321-fix-location-of-thrift.patch
+deleted file mode 100644
+index 223d6c6c2477..000000000000
+--- a/pkgs/applications/networking/cluster/jx/3321-fix-location-of-thrift.patch
++++ /dev/null
+@@ -1,36 +0,0 @@
+-From 40b8eaacb3a24c466c17c8a65938330d5805b112 Mon Sep 17 00:00:00 2001
+-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+-Date: Fri, 8 Mar 2019 14:10:11 -0800
+-Subject: [PATCH] chore: fix the location of thrift
+-
+-Thrift is no longer available at the git.apache.org and it's now
+-distributed on GitHub at github.com/apache/thrift.
+-
+-fixes #3320
+----
+- go.mod | 2 ++
+- go.sum | 1 +
+- 2 files changed, 3 insertions(+)
+-
+-diff --git a/go.mod b/go.mod
+-index 04bcc84cc..e26c4cf1d 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -184,3 +184,5 @@ replace k8s.io/metrics => k8s.io/metrics v0.0.0-20181128195641-3954d62a524d
+- replace k8s.io/apimachinery => k8s.io/apimachinery v0.0.0-20190122181752-bebe27e40fb7
+-
+- replace k8s.io/client-go => k8s.io/client-go v2.0.0-alpha.0.0.20190115164855-701b91367003+incompatible
+-+
+-+replace git.apache.org/thrift.git => github.com/apache/thrift v0.0.0-20180902110319-2566ecd5d999
+-diff --git a/go.sum b/go.sum
+-index c9fdf8768..6ed69e69d 100644
+---- a/go.sum
+-+++ b/go.sum
+-@@ -87,6 +87,7 @@ github.com/antham/chyle v1.4.0/go.mod h1:D94Z4aE/ECudyNoTHwkhqu77mjGPZtfPG8dNoeI
+- github.com/antham/envh v1.2.0/go.mod h1:ocIRPHuwwjyBVBtuUJOJc2TYzGg+d23xSAZexl4y9hQ=
+- github.com/antham/strumt v0.0.0-20171215230529-6776189777d3/go.mod h1:sE7EYIUE0nQzPiv5zQAmw2aVkei0j2xmb4gTIIqSFSI=
+- github.com/aokoli/goutils v1.0.1/go.mod h1:SijmP0QR8LtwsmDs8Yii5Z/S4trXFGFC2oO5g9DP+DQ=
+-+github.com/apache/thrift v0.0.0-20180902110319-2566ecd5d999/go.mod h1:cp2SuWMxlEZw2r+iP2GNCdIi4C1qmUzdZFSVb+bacwQ=
+- github.com/armon/circbuf v0.0.0-20150827004946-bbbad097214e/go.mod h1:3U/XgcO3hCbHZ8TKRvWD2dDTCfh9M9ya+I9JpbB7O8o=
+- github.com/armon/consul-api v0.0.0-20180202201655-eb2c6b5be1b6/go.mod h1:grANhF5doyWs3UAsr3K4I6qtAmlQcZDesFNEHPZAzj8=
+- github.com/armon/go-metrics v0.0.0-20180917152333-f0300d1749da h1:8GUt8eRujhVEGZFFEjBj46YV4rDjvGrNxb0KMWYkL2I=
+diff --git a/pkgs/applications/networking/cluster/jx/default.nix b/pkgs/applications/networking/cluster/jx/default.nix
+index e2c0b663befa..df39e5d86768 100644
+--- a/pkgs/applications/networking/cluster/jx/default.nix
++++ b/pkgs/applications/networking/cluster/jx/default.nix
+@@ -1,22 +1,17 @@
+ { buildGoModule, fetchFromGitHub, lib }:
+ 
+ buildGoModule rec {
+-  name = "jx";
+-  version = "1.3.967";
++  pname = "jx";
++  version = "2.1.31";
+ 
+   src = fetchFromGitHub {
+     owner = "jenkins-x";
+     repo = "jx";
+     rev = "v${version}";
+-    sha256 = "0a25m7sz134kch21bg6l86kvwl4cg6babqf57kqidq6kid1zgdaq";
++    sha256 = "1rbdmqi6m042jxd3hhqw821l567s9zzzgp0cvx8467yfi449qipn";
+   };
+ 
+-  patches = [
+-    # https://github.com/jenkins-x/jx/pull/3321
+-    ./3321-fix-location-of-thrift.patch
+-  ];
+-
+-  modSha256 = "0ljf0c0c3pc12nmhdbrwflcaj6hs8igzjw5hi6fyhi6n9cy87vac";
++  vendorSha256 = "1jn636sv6ak6hngw4fpgxqm6gfay2ip6g3gafjb3m4adcc5n9f8s";
+ 
+   subPackages = [ "cmd/jx" ];
+ 
 diff --git a/pkgs/applications/networking/cluster/jx/gomod.patch b/pkgs/applications/networking/cluster/jx/gomod.patch
-diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-diff --git a/pkgs/applications/networking/cluster/kubeseal/default.nix b/pkgs/applications/networking/cluster/kubeseal/default.nix
-diff --git a/pkgs/applications/networking/cluster/kubeval/default.nix b/pkgs/applications/networking/cluster/kubeval/default.nix
-diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
-diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-diff --git a/pkgs/applications/networking/cluster/node-problem-detector/default.nix b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-diff --git a/pkgs/applications/networking/cluster/prow/default.nix b/pkgs/applications/networking/cluster/prow/default.nix
-diff --git a/pkgs/applications/networking/cluster/qbec/default.nix b/pkgs/applications/networking/cluster/qbec/default.nix
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/elasticsearch/default.nix b/pkgs/applications/networking/cluster/terraform-providers/elasticsearch/default.nix
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix b/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix b/pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix
-diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
-diff --git a/pkgs/applications/networking/gmailctl/default.nix b/pkgs/applications/networking/gmailctl/default.nix
-diff --git a/pkgs/applications/networking/hydroxide/default.nix b/pkgs/applications/networking/hydroxide/default.nix
-diff --git a/pkgs/applications/networking/instant-messengers/gomuks/default.nix b/pkgs/applications/networking/instant-messengers/gomuks/default.nix
-diff --git a/pkgs/applications/networking/instant-messengers/gomuks/gomod.patch b/pkgs/applications/networking/instant-messengers/gomuks/gomod.patch
-diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
-diff --git a/pkgs/applications/networking/ipfs-migrator/default.nix b/pkgs/applications/networking/ipfs-migrator/default.nix
-diff --git a/pkgs/applications/networking/mailreaders/aerc/default.nix b/pkgs/applications/networking/mailreaders/aerc/default.nix
-diff --git a/pkgs/applications/networking/mailreaders/hasmail/default.nix b/pkgs/applications/networking/mailreaders/hasmail/default.nix
-diff --git a/pkgs/applications/networking/p2p/magnetico/default.nix b/pkgs/applications/networking/p2p/magnetico/default.nix
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-diff --git a/pkgs/applications/networking/websocketd/default.nix b/pkgs/applications/networking/websocketd/default.nix
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-diff --git a/pkgs/applications/version-management/git-and-tools/ghq/default.nix b/pkgs/applications/version-management/git-and-tools/ghq/default.nix
-diff --git a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-diff --git a/pkgs/applications/version-management/git-and-tools/git-subtrac/default.nix b/pkgs/applications/version-management/git-and-tools/git-subtrac/default.nix
-diff --git a/pkgs/applications/version-management/git-and-tools/lab/default.nix b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-diff --git a/pkgs/applications/version-management/git-and-tools/lefthook/default.nix b/pkgs/applications/version-management/git-and-tools/lefthook/default.nix
-diff --git a/pkgs/applications/version-management/sourcehut/builds.nix b/pkgs/applications/version-management/sourcehut/builds.nix
-diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
-diff --git a/pkgs/applications/virtualization/firectl/default.nix b/pkgs/applications/virtualization/firectl/default.nix
-diff --git a/pkgs/applications/virtualization/firectl/gomod.patch b/pkgs/applications/virtualization/firectl/gomod.patch
-diff --git a/pkgs/applications/virtualization/gvisor/containerd-shim.nix b/pkgs/applications/virtualization/gvisor/containerd-shim.nix
-diff --git a/pkgs/development/compilers/go-jsonnet/default.nix b/pkgs/development/compilers/go-jsonnet/default.nix
-diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
-diff --git a/pkgs/development/compilers/tinygo/go.mod b/pkgs/development/compilers/tinygo/go.mod
-diff --git a/pkgs/development/compilers/tinygo/main.go b/pkgs/development/compilers/tinygo/main.go
-diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
-diff --git a/pkgs/development/libraries/packr/default.nix b/pkgs/development/libraries/packr/default.nix
-diff --git a/pkgs/development/libraries/protolock/default.nix b/pkgs/development/libraries/protolock/default.nix
-diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
-diff --git a/pkgs/development/tools/azcopy/default.nix b/pkgs/development/tools/azcopy/default.nix
-diff --git a/pkgs/development/tools/bazel-gazelle/default.nix b/pkgs/development/tools/bazel-gazelle/default.nix
-diff --git a/pkgs/development/tools/bazelisk/default.nix b/pkgs/development/tools/bazelisk/default.nix
-diff --git a/pkgs/development/tools/bazelisk/gomod.patch b/pkgs/development/tools/bazelisk/gomod.patch
-diff --git a/pkgs/development/tools/build-managers/mage/default.nix b/pkgs/development/tools/build-managers/mage/default.nix
-diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-diff --git a/pkgs/development/tools/continuous-integration/drone-cli/default.nix b/pkgs/development/tools/continuous-integration/drone-cli/default.nix
-diff --git a/pkgs/development/tools/continuous-integration/drone/default.nix b/pkgs/development/tools/continuous-integration/drone/default.nix
-diff --git a/pkgs/development/tools/continuous-integration/fly/default.nix b/pkgs/development/tools/continuous-integration/fly/default.nix
-diff --git a/pkgs/development/tools/cue/default.nix b/pkgs/development/tools/cue/default.nix
-diff --git a/pkgs/development/tools/database/dbmate/default.nix b/pkgs/development/tools/database/dbmate/default.nix
-diff --git a/pkgs/development/tools/dive/default.nix b/pkgs/development/tools/dive/default.nix
-diff --git a/pkgs/development/tools/go-protobuf/default.nix b/pkgs/development/tools/go-protobuf/default.nix
-diff --git a/pkgs/development/tools/go-tools/default.nix b/pkgs/development/tools/go-tools/default.nix
-diff --git a/pkgs/development/tools/godef/default.nix b/pkgs/development/tools/godef/default.nix
-diff --git a/pkgs/development/tools/gofumpt/default.nix b/pkgs/development/tools/gofumpt/default.nix
-diff --git a/pkgs/development/tools/gogetdoc/default.nix b/pkgs/development/tools/gogetdoc/default.nix
-diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
-diff --git a/pkgs/development/tools/gomodifytags/default.nix b/pkgs/development/tools/gomodifytags/default.nix
-diff --git a/pkgs/development/tools/gopkgs/default.nix b/pkgs/development/tools/gopkgs/default.nix
-diff --git a/pkgs/development/tools/gopls/default.nix b/pkgs/development/tools/gopls/default.nix
-diff --git a/pkgs/development/tools/gotestsum/default.nix b/pkgs/development/tools/gotestsum/default.nix
-diff --git a/pkgs/development/tools/gotools/default.nix b/pkgs/development/tools/gotools/default.nix
-diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
-diff --git a/pkgs/development/tools/kcli/default.nix b/pkgs/development/tools/kcli/default.nix
-diff --git a/pkgs/development/tools/kind/default.nix b/pkgs/development/tools/kind/default.nix
-diff --git a/pkgs/development/tools/kubeprompt/default.nix b/pkgs/development/tools/kubeprompt/default.nix
-diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
-diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
-diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
-diff --git a/pkgs/development/tools/misc/editorconfig-checker/default.nix b/pkgs/development/tools/misc/editorconfig-checker/default.nix
-diff --git a/pkgs/development/tools/misc/go-license-detector/default.nix b/pkgs/development/tools/misc/go-license-detector/default.nix
-diff --git a/pkgs/development/tools/misc/mkcert/default.nix b/pkgs/development/tools/misc/mkcert/default.nix
-diff --git a/pkgs/development/tools/misc/reviewdog/default.nix b/pkgs/development/tools/misc/reviewdog/default.nix
-diff --git a/pkgs/development/tools/misc/terracognita/default.nix b/pkgs/development/tools/misc/terracognita/default.nix
-diff --git a/pkgs/development/tools/mod/default.nix b/pkgs/development/tools/mod/default.nix
-diff --git a/pkgs/development/tools/packet-cli/default.nix b/pkgs/development/tools/packet-cli/default.nix
-diff --git a/pkgs/development/tools/pet/default.nix b/pkgs/development/tools/pet/default.nix
-diff --git a/pkgs/development/tools/proto-contrib/default.nix b/pkgs/development/tools/proto-contrib/default.nix
-diff --git a/pkgs/development/tools/protoc-gen-doc/default.nix b/pkgs/development/tools/protoc-gen-doc/default.nix
-diff --git a/pkgs/development/tools/prototool/default.nix b/pkgs/development/tools/prototool/default.nix
-diff --git a/pkgs/development/tools/reftools/default.nix b/pkgs/development/tools/reftools/default.nix
-diff --git a/pkgs/development/tools/renderizer/default.nix b/pkgs/development/tools/renderizer/default.nix
-diff --git a/pkgs/development/tools/richgo/default.nix b/pkgs/development/tools/richgo/default.nix
-diff --git a/pkgs/development/tools/run/default.nix b/pkgs/development/tools/run/default.nix
-diff --git a/pkgs/development/tools/yq-go/default.nix b/pkgs/development/tools/yq-go/default.nix
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-diff --git a/pkgs/development/web/minify/default.nix b/pkgs/development/web/minify/default.nix
-diff --git a/pkgs/os-specific/darwin/smimesign/default.nix b/pkgs/os-specific/darwin/smimesign/default.nix
-diff --git a/pkgs/os-specific/linux/fscrypt/default.nix b/pkgs/os-specific/linux/fscrypt/default.nix
-diff --git a/pkgs/servers/blockbook/default.nix b/pkgs/servers/blockbook/default.nix
-diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
-diff --git a/pkgs/servers/caddy/v2.nix b/pkgs/servers/caddy/v2.nix
-diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
-diff --git a/pkgs/servers/documize-community/default.nix b/pkgs/servers/documize-community/default.nix
-diff --git a/pkgs/servers/documize-community/vendor.patch b/pkgs/servers/documize-community/vendor.patch
-diff --git a/pkgs/servers/echoip/default.nix b/pkgs/servers/echoip/default.nix
-diff --git a/pkgs/servers/gobetween/default.nix b/pkgs/servers/gobetween/default.nix
-diff --git a/pkgs/servers/gobetween/gomod.patch b/pkgs/servers/gobetween/gomod.patch
-diff --git a/pkgs/servers/gortr/default.nix b/pkgs/servers/gortr/default.nix
-diff --git a/pkgs/servers/gotify/default.nix b/pkgs/servers/gotify/default.nix
-diff --git a/pkgs/servers/gotify/mod-sha.nix b/pkgs/servers/gotify/mod-sha.nix
-diff --git a/pkgs/servers/hasura/cli.nix b/pkgs/servers/hasura/cli.nix
-diff --git a/pkgs/servers/imgproxy/default.nix b/pkgs/servers/imgproxy/default.nix
-diff --git a/pkgs/servers/matterbridge/default.nix b/pkgs/servers/matterbridge/default.nix
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-diff --git a/pkgs/servers/monitoring/do-agent/default.nix b/pkgs/servers/monitoring/do-agent/default.nix
-diff --git a/pkgs/servers/monitoring/mtail/default.nix b/pkgs/servers/monitoring/mtail/default.nix
-diff --git a/pkgs/servers/monitoring/prometheus/dnsmasq-exporter.nix b/pkgs/servers/monitoring/prometheus/dnsmasq-exporter.nix
-diff --git a/pkgs/servers/monitoring/prometheus/mikrotik-exporter.nix b/pkgs/servers/monitoring/prometheus/mikrotik-exporter.nix
-diff --git a/pkgs/servers/monitoring/prometheus/varnish-exporter.nix b/pkgs/servers/monitoring/prometheus/varnish-exporter.nix
-diff --git a/pkgs/servers/monitoring/sensu-go/default.nix b/pkgs/servers/monitoring/sensu-go/default.nix
-diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
-diff --git a/pkgs/servers/monitoring/thanos/default.nix b/pkgs/servers/monitoring/thanos/default.nix
-diff --git a/pkgs/servers/nosql/influxdb/default.nix b/pkgs/servers/nosql/influxdb/default.nix
-diff --git a/pkgs/servers/sql/dolt/default.nix b/pkgs/servers/sql/dolt/default.nix
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-diff --git a/pkgs/servers/web-apps/shiori/default.nix b/pkgs/servers/web-apps/shiori/default.nix
-diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
-diff --git a/pkgs/shells/zsh/antibody/default.nix b/pkgs/shells/zsh/antibody/default.nix
-diff --git a/pkgs/shells/zsh/zsh-history/default.nix b/pkgs/shells/zsh/zsh-history/default.nix
-diff --git a/pkgs/tools/admin/aws-vault/default.nix b/pkgs/tools/admin/aws-vault/default.nix
-diff --git a/pkgs/tools/admin/awsweeper/default.nix b/pkgs/tools/admin/awsweeper/default.nix
-diff --git a/pkgs/tools/admin/berglas/default.nix b/pkgs/tools/admin/berglas/default.nix
-diff --git a/pkgs/tools/admin/certigo/default.nix b/pkgs/tools/admin/certigo/default.nix
-diff --git a/pkgs/tools/admin/clair/default.nix b/pkgs/tools/admin/clair/default.nix
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-diff --git a/pkgs/tools/admin/iamy/default.nix b/pkgs/tools/admin/iamy/default.nix
-diff --git a/pkgs/tools/admin/lego/default.nix b/pkgs/tools/admin/lego/default.nix
-diff --git a/pkgs/tools/audio/mpd-mpris/default.nix b/pkgs/tools/audio/mpd-mpris/default.nix
-diff --git a/pkgs/tools/backup/wal-g/default.nix b/pkgs/tools/backup/wal-g/default.nix
-diff --git a/pkgs/tools/misc/3mux/default.nix b/pkgs/tools/misc/3mux/default.nix
-diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
-diff --git a/pkgs/tools/misc/clipman/default.nix b/pkgs/tools/misc/clipman/default.nix
-diff --git a/pkgs/tools/misc/docui/default.nix b/pkgs/tools/misc/docui/default.nix
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-diff --git a/pkgs/tools/misc/gotify-cli/default.nix b/pkgs/tools/misc/gotify-cli/default.nix
-diff --git a/pkgs/tools/misc/kepubify/default.nix b/pkgs/tools/misc/kepubify/default.nix
-diff --git a/pkgs/tools/misc/lf/default.nix b/pkgs/tools/misc/lf/default.nix
-diff --git a/pkgs/tools/misc/libgen-cli/default.nix b/pkgs/tools/misc/libgen-cli/default.nix
-diff --git a/pkgs/tools/misc/mutagen/default.nix b/pkgs/tools/misc/mutagen/default.nix
-diff --git a/pkgs/tools/misc/neo-cowsay/default.nix b/pkgs/tools/misc/neo-cowsay/default.nix
-diff --git a/pkgs/tools/misc/pg_flame/default.nix b/pkgs/tools/misc/pg_flame/default.nix
-diff --git a/pkgs/tools/misc/pgcenter/default.nix b/pkgs/tools/misc/pgcenter/default.nix
-diff --git a/pkgs/tools/misc/pgmetrics/default.nix b/pkgs/tools/misc/pgmetrics/default.nix
-diff --git a/pkgs/tools/misc/pistol/default.nix b/pkgs/tools/misc/pistol/default.nix
-diff --git a/pkgs/tools/misc/powerline-go/default.nix b/pkgs/tools/misc/powerline-go/default.nix
-diff --git a/pkgs/tools/misc/up/default.nix b/pkgs/tools/misc/up/default.nix
-diff --git a/pkgs/tools/misc/up/gomod.patch b/pkgs/tools/misc/up/gomod.patch
-diff --git a/pkgs/tools/networking/amass/default.nix b/pkgs/tools/networking/amass/default.nix
-diff --git a/pkgs/tools/networking/cassowary/default.nix b/pkgs/tools/networking/cassowary/default.nix
-diff --git a/pkgs/tools/networking/clash/default.nix b/pkgs/tools/networking/clash/default.nix
-diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
-diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
-diff --git a/pkgs/tools/networking/curlie/default.nix b/pkgs/tools/networking/curlie/default.nix
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-diff --git a/pkgs/tools/networking/frp/default.nix b/pkgs/tools/networking/frp/default.nix
-diff --git a/pkgs/tools/networking/grpcui/default.nix b/pkgs/tools/networking/grpcui/default.nix
-diff --git a/pkgs/tools/networking/hey/default.nix b/pkgs/tools/networking/hey/default.nix
-diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
-diff --git a/pkgs/tools/networking/nebula/default.nix b/pkgs/tools/networking/nebula/default.nix
-diff --git a/pkgs/tools/networking/obfs4/default.nix b/pkgs/tools/networking/obfs4/default.nix
-diff --git a/pkgs/tools/networking/pixiecore/default.nix b/pkgs/tools/networking/pixiecore/default.nix
-diff --git a/pkgs/tools/networking/shadowfox/default.nix b/pkgs/tools/networking/shadowfox/default.nix
-diff --git a/pkgs/tools/networking/tendermint/default.nix b/pkgs/tools/networking/tendermint/default.nix
-diff --git a/pkgs/tools/networking/termshark/default.nix b/pkgs/tools/networking/termshark/default.nix
-diff --git a/pkgs/tools/networking/v2ray/generic.nix b/pkgs/tools/networking/v2ray/generic.nix
-diff --git a/pkgs/tools/networking/yggdrasil/default.nix b/pkgs/tools/networking/yggdrasil/default.nix
-diff --git a/pkgs/tools/package-management/mynewt-newt/default.nix b/pkgs/tools/package-management/mynewt-newt/default.nix
-diff --git a/pkgs/tools/package-management/nfpm/default.nix b/pkgs/tools/package-management/nfpm/default.nix
-diff --git a/pkgs/tools/security/age/default.nix b/pkgs/tools/security/age/default.nix
-diff --git a/pkgs/tools/security/bettercap/default.nix b/pkgs/tools/security/bettercap/default.nix
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-diff --git a/pkgs/tools/security/gobuster/default.nix b/pkgs/tools/security/gobuster/default.nix
-diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
-diff --git a/pkgs/tools/security/saml2aws/default.nix b/pkgs/tools/security/saml2aws/default.nix
-diff --git a/pkgs/tools/security/sops/default.nix b/pkgs/tools/security/sops/default.nix
-diff --git a/pkgs/tools/system/ctop/default.nix b/pkgs/tools/system/ctop/default.nix
-diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
-diff --git a/pkgs/tools/system/jump/default.nix b/pkgs/tools/system/jump/default.nix
-diff --git a/pkgs/tools/system/netdata/go.d.plugin.nix b/pkgs/tools/system/netdata/go.d.plugin.nix
-diff --git a/pkgs/tools/text/gjo/default.nix b/pkgs/tools/text/gjo/default.nix
-diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/d6162dab509ababe7c3ce83c17a3ef63855e0832.patch
+deleted file mode 100644
+index 0116d45955dc..000000000000
+--- a/pkgs/applications/networking/cluster/jx/gomod.patch
++++ /dev/null
+@@ -1,186 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index cd54a606e..a78b23286 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -1,5 +1,7 @@
+- module github.com/jenkins-x/jx
+- 
+-+go 1.14
+-+
+- require (
+- 	code.gitea.io/sdk v0.0.0-20180702024448-79a281c4e34a
+- 	github.com/Azure/draft v0.15.0
+-@@ -7,7 +9,6 @@ require (
+- 	github.com/IBM-Cloud/bluemix-go v0.0.0-20181008063305-d718d474c7c2
+- 	github.com/Jeffail/gabs v1.1.1
+- 	github.com/MakeNowJust/heredoc v0.0.0-20171113091838-e9091a26100e
+--	github.com/Masterminds/semver v1.4.2 // indirect
+- 	github.com/Netflix/go-expect v0.0.0-20180814212900-124a37274874
+- 	github.com/Nvveen/Gotty v0.0.0-20120604004816-cd527374f1e5 // indirect
+- 	github.com/Pallinder/go-randomdata v0.0.0-20180616180521-15df0648130a
+-@@ -20,7 +21,7 @@ require (
+- 	github.com/andygrunwald/go-gerrit v0.0.0-20181026193842-43cfd7a94eb4
+- 	github.com/andygrunwald/go-jira v1.5.0
+- 	github.com/anmitsu/go-shlex v0.0.0-20161002113705-648efa622239 // indirect
+--	github.com/antham/chyle v1.4.0
+-+	github.com/antham/chyle v1.9.0
+- 	github.com/armon/go-metrics v0.0.0-20180917152333-f0300d1749da // indirect
+- 	github.com/armon/go-radix v1.0.0 // indirect
+- 	github.com/asaskevich/govalidator v0.0.0-20180720115003-f9ffefc3facf // indirect
+-@@ -36,21 +37,18 @@ require (
+- 	github.com/cloudflare/cfssl v0.0.0-20190409034051-768cd563887f
+- 	github.com/codeship/codeship-go v0.0.0-20180717142545-7793ca823354
+- 	github.com/containerd/continuity v0.0.0-20181203112020-004b46473808 // indirect
+--	github.com/cpuguy83/go-md2man v1.0.8 // indirect
+- 	github.com/danwakefield/fnmatch v0.0.0-20160403171240-cbb64ac3d964 // indirect
+- 	github.com/denormal/go-gitignore v0.0.0-20180713143441-75ce8f3e513c
+- 	github.com/dsnet/compress v0.0.0-20171208185109-cc9eb1d7ad76 // indirect
+- 	github.com/duosecurity/duo_api_golang v0.0.0-20190107154727-539434bf0d45 // indirect
+- 	github.com/elazarl/go-bindata-assetfs v1.0.0 // indirect
+- 	github.com/elazarl/goproxy v0.0.0-20181111060418-2ce16c963a8a // indirect
+--	github.com/emicklei/go-restful v2.8.0+incompatible
+--	github.com/emirpasic/gods v1.9.0 // indirect
+--	github.com/fatih/color v1.7.0
+-+	github.com/emicklei/go-restful v2.8.0+incompatible // indirect
+-+	github.com/fatih/color v1.9.0
+- 	github.com/fatih/structs v1.0.0
+- 	github.com/flynn/go-shlex v0.0.0-20150515145356-3f9db97f8568 // indirect
+- 	github.com/gfleury/go-bitbucket-v1 v0.0.0-20190216152406-3a732135aa4d
+- 	github.com/ghodss/yaml v1.0.0
+--	github.com/gliderlabs/ssh v0.1.1 // indirect
+- 	github.com/go-ldap/ldap v3.0.1+incompatible // indirect
+- 	github.com/go-ole/go-ole v1.2.1 // indirect
+- 	github.com/go-openapi/jsonreference v0.17.0
+-@@ -59,9 +57,9 @@ require (
+- 	github.com/gobwas/glob v0.2.3 // indirect
+- 	github.com/gocql/gocql v0.0.0-20190126123547-8516aabb0f99 // indirect
+- 	github.com/golang/glog v0.0.0-20160126235308-23def4e6c14b
+--	github.com/golang/protobuf v1.2.0
+-+	github.com/golang/protobuf v1.3.1
+- 	github.com/golang/snappy v0.0.0-20180518054509-2e65f85255db // indirect
+--	github.com/google/go-cmp v0.2.0
+-+	github.com/google/go-cmp v0.3.0
+- 	github.com/google/go-containerregistry v0.0.0-20190317040536-ebbba8469d06 // indirect
+- 	github.com/google/go-github v17.0.0+incompatible
+- 	github.com/google/go-querystring v0.0.0-20170111101155-53e6ce116135 // indirect
+-@@ -79,15 +77,15 @@ require (
+- 	github.com/hashicorp/go-sockaddr v1.0.0 // indirect
+- 	github.com/hashicorp/go-uuid v1.0.1 // indirect
+- 	github.com/hashicorp/go-version v0.0.0-20180716215031-270f2f71b1ee
+--	github.com/hashicorp/hcl v0.0.0-20180404174102-ef8a98b0bbce
+-+	github.com/hashicorp/hcl v1.0.0
+- 	github.com/hashicorp/vault v0.11.4
+- 	github.com/hashicorp/vault-plugin-secrets-kv v0.0.0-20190115203747-edbfe287c5d9 // indirect
+--	github.com/heptio/sonobuoy v0.12.0
+-+	github.com/heptio/sonobuoy v0.18.1
+- 	github.com/hinshun/vt10x v0.0.0-20180809195222-d55458df857c
+- 	github.com/hpcloud/tail v1.0.0
+- 	github.com/iancoleman/orderedmap v0.0.0-20181121102841-22c6ecc9fe13
+- 	github.com/ianlancetaylor/demangle v0.0.0-20181102032728-5e5cf60278f6 // indirect
+--	github.com/imdario/mergo v0.3.6
+-+	github.com/imdario/mergo v0.3.8
+- 	github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99 // indirect
+- 	github.com/jbrukh/bayesian v0.0.0-20161210175230-bf3f261f9a9c // indirect
+- 	github.com/jefferai/jsonx v1.0.0 // indirect
+-@@ -95,14 +93,12 @@ require (
+- 	github.com/jenkins-x/golang-jenkins v0.0.0-20180919102630-65b83ad42314
+- 	github.com/jetstack/cert-manager v0.5.2
+- 	github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51 // indirect
+--	github.com/kevinburke/ssh_config v0.0.0-20180317175531-9fc7bb800b55 // indirect
+- 	github.com/keybase/go-crypto v0.0.0-20181127160227-255a5089e85a // indirect
+- 	github.com/knative/build v0.5.0
+- 	github.com/knative/build-pipeline v0.1.0 // indirect
+- 	github.com/knative/pkg v0.0.0-20190402181056-ff46edef0ae5
+- 	github.com/knative/serving v0.5.0
+- 	github.com/konsorten/go-windows-terminal-sequences v1.0.2 // indirect
+--	github.com/kr/pty v1.1.2 // indirect
+- 	github.com/kubernetes/code-generator v0.0.0-20180904193909-8c97d6ab64da // indirect
+- 	github.com/kubernetes/kube-openapi v0.0.0-20190320154901-5e45bb682580 // indirect
+- 	github.com/lusis/go-slackbot v0.0.0-20180109053408-401027ccfef5 // indirect
+-@@ -114,9 +110,8 @@ require (
+- 	github.com/mgutz/ansi v0.0.0-20170206155736-9520e82c474b // indirect
+- 	github.com/mholt/archiver v3.1.1+incompatible
+- 	github.com/mitchellh/copystructure v1.0.0 // indirect
+--	github.com/mitchellh/go-homedir v0.0.0-20180523094522-3864e76763d9 // indirect
+- 	github.com/mitchellh/go-testing-interface v1.0.0 // indirect
+--	github.com/mitchellh/mapstructure v0.0.0-20180715050151-f15292f7a699
+-+	github.com/mitchellh/mapstructure v1.1.2
+- 	github.com/nlopes/slack v0.0.0-20180721202243-347a74b1ea30
+- 	github.com/nwaples/rardecode v1.0.0 // indirect
+- 	github.com/onsi/ginkgo v1.6.0
+-@@ -130,55 +125,48 @@ require (
+- 	github.com/petergtz/pegomock v2.2.0+incompatible
+- 	github.com/pierrec/lz4 v2.0.5+incompatible // indirect
+- 	github.com/pkg/browser v0.0.0-20170505125900-c90ca0c84f15
+--	github.com/pkg/errors v0.8.0
+--	github.com/prometheus/common v0.2.0 // indirect
+-+	github.com/pkg/errors v0.8.1
+- 	github.com/rodaine/hclencoder v0.0.0-20180926060551-0680c4321930
+--	github.com/russross/blackfriday v1.5.1
+--	github.com/ryanuber/go-glob v0.0.0-20170128012129-256dc444b735
+-+	github.com/russross/blackfriday v1.5.2
+-+	github.com/ryanuber/go-glob v0.0.0-20170128012129-256dc444b735 // indirect
+- 	github.com/satori/go.uuid v1.2.1-0.20180103174451-36e9d2ebbde5
+- 	github.com/sergi/go-diff v1.0.0 // indirect
+- 	github.com/sethvargo/go-password v0.1.2
+- 	github.com/shirou/gopsutil v0.0.0-20180901134234-eb1f1ab16f2e
+- 	github.com/shirou/w32 v0.0.0-20160930032740-bb4de0191aa4 // indirect
+--	github.com/sirupsen/logrus v1.4.1
+--	github.com/spf13/cobra v0.0.3
+--	github.com/spf13/pflag v1.0.3
+--	github.com/src-d/gcfg v1.3.0 // indirect
+-+	github.com/sirupsen/logrus v1.4.2
+-+	github.com/spf13/cobra v0.0.7
+-+	github.com/spf13/pflag v1.0.5
+- 	github.com/stoewer/go-strcase v1.0.1
+- 	github.com/stretchr/objx v0.2.0 // indirect
+--	github.com/stretchr/testify v1.3.0
+-+	github.com/stretchr/testify v1.4.0
+- 	github.com/tektoncd/pipeline v0.0.0-20190327171839-7c43fbae2816
+- 	github.com/trivago/tgo v1.0.1 // indirect
+- 	github.com/ulikunitz/xz v0.5.6 // indirect
+- 	github.com/wbrefvem/go-bitbucket v0.0.0-20190128183802-fc08fd046abb
+- 	github.com/xanzy/go-gitlab v0.0.0-20180814191223-f3bc634ab936
+--	github.com/xanzy/ssh-agent v0.2.0 // indirect
+- 	github.com/xi2/xz v0.0.0-20171230120015-48954b6210f8 // indirect
+- 	gocloud.dev v0.9.0
+- 	golang.org/x/arch v0.0.0-20190312162104-788fe5ffcd8c // indirect
+--	golang.org/x/crypto v0.0.0-20181203042331-505ab145d0a9 // indirect
+- 	golang.org/x/image v0.0.0-20180708004352-c73c2afc3b81 // indirect
+--	golang.org/x/net v0.0.0-20181201002055-351d144fa1fc // indirect
+- 	golang.org/x/oauth2 v0.0.0-20181203162652-d668ce993890
+--	golang.org/x/sync v0.0.0-20181221193216-37e7f081c4d4
+--	golang.org/x/sys v0.0.0-20190411185658-b44545bcd369
+-+	golang.org/x/sync v0.0.0-20190423024810-112230192c58
+-+	golang.org/x/sys v0.0.0-20191204072324-ce4227a45e2e
+- 	google.golang.org/api v0.1.0 // indirect
+- 	google.golang.org/genproto v0.0.0-20190219182410-082222b4a5c5 // indirect
+- 	gopkg.in/AlecAivazis/survey.v1 v1.6.2
+- 	gopkg.in/asn1-ber.v1 v1.0.0-20181015200546-f715ec2f112d // indirect
+- 	gopkg.in/mgo.v2 v2.0.0-20180705113604-9856a29383ce // indirect
+--	gopkg.in/src-d/go-billy.v4 v4.2.0 // indirect
+--	gopkg.in/src-d/go-git-fixtures.v3 v3.3.0 // indirect
+--	gopkg.in/src-d/go-git.v4 v4.5.0
+-+	gopkg.in/src-d/go-git.v4 v4.13.1
+- 	gopkg.in/warnings.v0 v0.1.2 // indirect
+--	gopkg.in/yaml.v2 v2.2.1
+-+	gopkg.in/yaml.v2 v2.2.2
+- 	gotest.tools v2.2.0+incompatible // indirect
+- 	k8s.io/api v0.0.0-20190126160303-ccdd560a045f
+- 	k8s.io/apiextensions-apiserver v0.0.0-20181128195303-1f84094d7e8e
+- 	k8s.io/apimachinery v0.0.0-20190122181752-bebe27e40fb7
+- 	k8s.io/client-go v9.0.0+incompatible
+--	k8s.io/code-generator v0.0.0-20180904193909-8c97d6ab64da
+--	k8s.io/gengo v0.0.0-20180718083919-906d99f89cd6
+-+	k8s.io/code-generator v0.0.0-20180904193909-8c97d6ab64da // indirect
+-+	k8s.io/gengo v0.0.0-20180718083919-906d99f89cd6 // indirect
+- 	k8s.io/helm v2.7.2+incompatible
+- 	k8s.io/klog v0.2.0 // indirect
+- 	k8s.io/kube-openapi v0.0.0-20180719232738-d8ea2fe547a4
+-@@ -197,6 +185,4 @@ replace k8s.io/metrics => k8s.io/metrics v0.0.0-20181128195641-3954d62a524d
+- 
+- replace k8s.io/apimachinery => k8s.io/apimachinery v0.0.0-20190122181752-bebe27e40fb7
+- 
+--replace k8s.io/client-go => k8s.io/client-go v2.0.0-alpha.0.0.20190115164855-701b91367003+incompatible
+--
+- replace git.apache.org/thrift.git => github.com/apache/thrift v0.0.0-20180902110319-2566ecd5d999
