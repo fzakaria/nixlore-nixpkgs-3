@@ -1,43 +1,31 @@
-From: "Roman Firment" <romanfirment@gmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.bierner.markdown-checkbox: init at 0.1.3
-Date: Thu, 30 Apr 2020 09:54:17 +0000
-Message-ID: <86385.patch.9bdf51d94594@nixpkgs.nixlore.dev>
-In-Reply-To: <86385@nixpkgs.nixlore.dev>
-References: <86385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-deb: 1.23.2 -> 1.24.0
+Date: Thu, 30 Apr 2020 09:55:02 +0000
+Message-ID: <86386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86385/commits/9bdf51d945942943ed3335e690f45f631376a6d6
-X-GitHub-Login: firmero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86386
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds checkbox / task list support to VS Code's built-in markdown
-preview.
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 433371e079e0..781193d2158f 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -36,6 +36,18 @@ in
-     };
-   };
- 
-+  bierner.markdown-checkbox = buildVscodeMarketplaceExtension {
-+    mktplcRef = {
-+      name = "markdown-checkbox";
-+      publisher = "bierner";
-+      version = "0.1.3";
-+      sha256 = "1zl32jq59phr0w0q3b9w0dhlvr2fgbsycx8zn99swf594rjpkyw5";
-+    };
-+    meta = {
-+      license = stdenv.lib.licenses.mit;
-+    };
-+  };
-+
-   cmschuetz12.wal = buildVscodeMarketplaceExtension {
-     mktplcRef = {
-         name = "wal";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86386
+base-commit: 2b3da2708e3e3ce1694c4e6439269462aa9f60fd
