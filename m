@@ -1,46 +1,48 @@
-From: "alebon" <alebon@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PHP Module Rdkafka
-Date: Fri, 01 May 2020 11:32:03 +0000
-Message-ID: <86463@nixpkgs.nixlore.dev>
+Subject: Re: Octave 5.2.0 fails to build after latest update of dependencies: relink 'libinterp/liboctinterp.la' with the above command before installing it
+Date: Fri, 01 May 2020 11:33:12 +0000
+Message-ID: <86284.c622353703@nixpkgs.nixlore.dev>
+In-Reply-To: <86284@nixpkgs.nixlore.dev>
+References: <86284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86463
-X-GitHub-Login: alebon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86284#issuecomment-622353703
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-_Providing the librdkafka module for php_
+@fusion809 please refer to the docs: https://nixos.org/nix/manual/#sec-nix-build
 
-I tried to use the existing build suport (https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/build-pecl.nix) and install the rdkafka module in the same manner. I am still new to nix and couldn't figure out how to make it work in a way so the header files (which are checked/required? during phpize) are not on the path.
+As for your attempt at making octave available with sympy. I use this overlay in my `configuration.nix`.
 
-I'm not sure if it really needs to be an official package. But would be nice to have some kind of guidance on how to create this kind of packages.
-
-I ended up with the following error and gave up :/:
-
+```nix
+      # GNU Octave wrapper package with appropriate python environment
+      # for sym package
+      (
+        self: super: {
+          octave-wrapped = super.symlinkJoin rec {
+            name = "octave-wrapped";
+            paths = [ super.octave ];
+            pythonEnv = super.python3.withPackages(ps: [
+              ps.sympy
+            ]);
+            nativeBuildInputs = [ super.makeWrapper ];
+            # along with some fixes to the desktop file
+            postBuild = ''
+              cp -L $out/bin/octave $out/bin/octave.tmp
+              mv -f $out/bin/octave.tmp $out/bin/octave
+              wrapProgram $out/bin/octave --prefix PATH : ${pythonEnv}/bin
+              cp -L $out/share/applications/org.octave.Octave.desktop $out/share/applications/org.octave.Octave.desktop.tmp
+              mv -f $out/share/applications/org.octave.Octave.desktop.tmp $out/share/applications/org.octave.Octave.desktop
+              substituteInPlace $out/share/applications/org.octave.Octave.desktop \
+                --replace "Terminal=false" "Terminal=true" \
+                --replace "octave --gui" octave
+            '';
+          };
+        }
+      )
 ```
-checking for rdkafka support... yes, shared
-checking for librdkafka/rdkafka.h" in default path... not found
-```
 
-And I used the following package definition:
 
-```
- phpRdkafka = buildPecl {
-   version = "3.0.3";
-   pname = "rdkafka";
-
-   sha256 = "0lwhdh3nqqgxbm5f6r7661ybigrgi114z6y7l9y9dj25hx27vrii";
-
-   buildInputs = [ pkgs.php72 pkgs.rdkafka ];
-   doCheck = false;
-   checkTarget = "test";
-   checkFlagsArray = ["REPORT_EXIT_STATUS=1" "NO_INTERACTION=1"];
-   makeFlags = [ "phpincludedir=$(dev)/include" ];
-   outputs = [ "out" "dev" ];
-};
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86463
+Put it as explained here: https://nixos.org/nixos/options.html#overlays and add `octave-wrapped` to your environment packages. This won't trigger a rebuild as it's reusing the normal `octave` derivation.
