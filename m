@@ -1,52 +1,37 @@
-From: "Danylo Hlynskyi" <abcz2.uprola@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] zoom-us: fix launch (#80005)
-Date: Fri, 01 May 2020 22:15:34 +0000
-Message-ID: <86502.patch.13641dc1984a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] zoom-us: 3.5.352596.0119 -> 3.5.359165.0223
+Date: Fri, 01 May 2020 22:15:35 +0000
+Message-ID: <86502.patch.3a0a1c0f4985@nixpkgs.nixlore.dev>
 In-Reply-To: <86502@nixpkgs.nixlore.dev>
 References: <86502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86502/commits/13641dc1984a0ce67907cb797c83bc0df91a172a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86502/commits/3a0a1c0f498577b62ecb017c0e99af915ee1f486
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zoom-us: fix launch
-
-Probably due to glibc update, ZoomLauncher became broken when v4l is present in
-LD_PRELOAD path. It can be fixed by a) removing ZoomLauncher from startup chain,
-so `zoom` is started directly or b) removing v4l from LD_PRELOAD.
-
-The reason v4l was added before was because my video was rotated upside down without it.
-Seem like nowadays this is fixed by Zoom itself, so I'm removing it.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/79954
-
-Co-authored-by: @mmlb
-(cherry picked from commit 854638ea2953b9285379840abba539fd559d5712)
+(cherry picked from commit da84ff331bf3d7a12c5fb591ac5ae65c2847162b)
 ---
- .../networking/instant-messengers/zoom-us/default.nix          | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index cc19bbd7156f..d22c1cefc2f4 100644
+index d22c1cefc2f4..4047968cf621 100644
 --- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -5,7 +5,7 @@
- , qtimageformats, qtlocation, qtquickcontrols, qtquickcontrols2, qtscript, qtsvg
- , qttools, qtwayland, qtwebchannel, qtwebengine
- # Runtime
--, coreutils, libjpeg_turbo, pciutils, procps, utillinux, libv4l
-+, coreutils, libjpeg_turbo, pciutils, procps, utillinux
- , pulseaudioSupport ? true, libpulseaudio ? null
- }:
+@@ -14,11 +14,11 @@ assert pulseaudioSupport -> libpulseaudio != null;
+ let
+   inherit (stdenv.lib) concatStringsSep makeBinPath optional;
  
-@@ -101,7 +101,6 @@ in mkDerivation {
+-  version = "3.5.352596.0119";
++  version = "3.5.359165.0223";
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${version}/zoom_x86_64.tar.xz";
+-      sha256 = "1h8wki0b920k0hcy812w91ara59z4rmfllxx04nbmzsxh0bvsx90";
++      sha256 = "19x8qypqlq3yxs05vzmjdbn6qd60zrqjn0s4n10cnfzl21vf6d44";
+     };
+   };
  
-   qtWrapperArgs = [
-     ''--prefix PATH : ${makeBinPath [ coreutils glib.dev pciutils procps qttools.dev utillinux ]}''
--    ''--prefix LD_PRELOAD : ${libv4l}/lib/libv4l/v4l2convert.so''
-     # --run "cd ${placeholder "out"}/share/zoom-us"
-     # ^^ unfortunately, breaks run arg into multiple array elements, due to
-     # some bad array propagation. We'll do that in bash below
