@@ -1,15 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jackett: 0.14.365 -> 0.16.175, add aarch64 support
-Date: Fri, 01 May 2020 04:41:20 +0000
-Message-ID: <86431.c622245073@nixpkgs.nixlore.dev>
-In-Reply-To: <86431@nixpkgs.nixlore.dev>
-References: <86431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asmfmt: 1.1 -> 1.2.1; remove outdated binaries
+Date: Fri, 01 May 2020 04:42:05 +0000
+Message-ID: <86433.merged.1588308125@nixpkgs.nixlore.dev>
+In-Reply-To: <86433@nixpkgs.nixlore.dev>
+References: <86433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86431#issuecomment-622245073
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86433
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build jackett
+Merged into master as b3a2eaa74df41b9ed9b963227989de627fba319e.
