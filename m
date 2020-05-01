@@ -1,72 +1,59 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.dask: 2.10.1 -> 2.14.0
-Date: Fri, 01 May 2020 07:31:41 +0000
-Message-ID: <86442.patch.4ffb40bc7837@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] libglvnd: 1.2.0 -> 1.3.1
+Date: Fri, 01 May 2020 07:31:42 +0000
+Message-ID: <86442.patch.166f2a01ebb6@nixpkgs.nixlore.dev>
 In-Reply-To: <86442@nixpkgs.nixlore.dev>
 References: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/4ffb40bc7837a9e7d84889809e996062ca366402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/166f2a01ebb640ee68da4f4f82451ad5b67525d8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/dask/default.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ .../libraries/libglvnd/default.nix            | 20 ++-----------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index b8dfd8deb4a5..1b3a08aa9975 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -3,7 +3,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , fsspec
--, pytest
-+, pytestCheckHook
- , pythonOlder
- , cloudpickle
- , numpy
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
+index 5772e0d24f67..92cde8aef4cf 100644
+--- a/pkgs/development/libraries/libglvnd/default.nix
++++ b/pkgs/development/libraries/libglvnd/default.nix
+@@ -2,34 +2,18 @@
  
- buildPythonPackage rec {
-   pname = "dask";
--  version = "2.10.1";
-+  version = "2.14.0";
+ stdenv.mkDerivation rec {
+   pname = "libglvnd";
+-  version = "1.2.0";
++  version = "1.3.1";
  
-   disabled = pythonOlder "3.5";
- 
-@@ -23,13 +23,15 @@ buildPythonPackage rec {
-     owner = "dask";
-     repo = pname;
-     rev = version;
--    sha256 = "035mr7385yf5ng5wf60qxr80529h8dsla5hymkyg68dxhkd0jvbr";
-+    sha256 = "0kj46pwzvdw8ii1h45y48wxvjid89yp4cfak2h4b8z8xic73fqgj";
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "libglvnd";
+     rev = "v${version}";
+-    sha256 = "1hyywwjsmvsd7di603f7iznjlccqlc7yvz0j59gax7bljm9wb6ni";
++    sha256 = "0mkzdzdxjxjl794rblq4mq33wmb8ikqmfswbqdbr8gw2kw4wlhdl";
    };
  
-   checkInputs = [
--    pytest
-+    pytestCheckHook
-   ];
+   nativeBuildInputs = [ autoreconfHook pkgconfig python3 addOpenGLRunpath ];
+   buildInputs = [ libX11 libXext xorgproto ];
  
-+  dontUseSetuptoolsCheck = true;
-+
-   propagatedBuildInputs = [
-     bokeh
-     cloudpickle
-@@ -50,9 +52,10 @@ buildPythonPackage rec {
-       --replace "cmdclass=versioneer.get_cmdclass()," ""
-   '';
- 
--  checkPhase = ''
--    pytest
--  '';
-+  disabledTests = [
-+    "test_argwhere_str"
-+    "test_count_nonzero_str"
-+  ];
- 
-   meta = {
-     description = "Minimal task scheduling abstraction";
+-  # The following 3 patches should be removed once libglvnd >1.2.0 is released
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/NVIDIA/libglvnd/commit/6f52473dac08c44b081b792874b4ce73122096da.patch";
+-      sha256 = "0rd9ihl8n33cm0rya5a7ki0hn31fh52r0gaj5d4w80jrsah2ayij";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/NVIDIA/libglvnd/commit/51233cc52cbcbe25f8461830913c06f5b5bc9508.patch";
+-      sha256 = "1qx3nw8vq5xcrixmi7xw1vpy4gbf7kmx38rx8wg8x046g4mv8ijj";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/NVIDIA/libglvnd/commit/5dfdc5a6dc60a3bdc63cd4510dabacba388da13a.patch";
+-      sha256 = "0gmb3619yz3z7n22afjh8p2y13bmsky4r0z0csm14is3wvdi64ya";
+-    })
+-  ];
+-
+   postPatch = lib.optionalString stdenv.isDarwin ''
+     substituteInPlace src/GLX/Makefile.am \
+       --replace "-Wl,-Bsymbolic " ""
