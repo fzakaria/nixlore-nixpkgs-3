@@ -1,39 +1,39 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] re2c: 1.2.1 -> 1.3 + patch
-Date: Fri, 01 May 2020 09:01:09 +0000
-Message-ID: <86447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] re2c: 1.2.1 -> 1.3
+Date: Fri, 01 May 2020 09:01:10 +0000
+Message-ID: <86447.patch.8134bd1aac7a@nixpkgs.nixlore.dev>
+In-Reply-To: <86447@nixpkgs.nixlore.dev>
+References: <86447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86447/commits/8134bd1aac7acfb3eda1b4ba19f9d45629bc0092
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #86413.
-
-----
-
-https://github.com/skvadrik/re2c/blob/1.3/CHANGELOG
-
-###### Motivation for this change
-
-* https://nvd.nist.gov/vuln/detail/CVE-2020-11958
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 2e9c802cee80e28c1c582cc870a64ad7c389532d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86447
-base-commit: aef39c7bccda5b94aa3c5362ac67c0ce3c03d6b3
+ pkgs/development/tools/parsing/re2c/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/re2c/default.nix b/pkgs/development/tools/parsing/re2c/default.nix
+index dddd407d0da2..11c46e781d04 100644
+--- a/pkgs/development/tools/parsing/re2c/default.nix
++++ b/pkgs/development/tools/parsing/re2c/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "re2c";
+-  version = "1.2.1";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner  = "skvadrik";
+     repo   = "re2c";
+     rev    = version;
+-    sha256 = "1qj0ck9msb9h8g9qb1lr57jmlj8x68ini3y3ccdifjjahhhr0hd4";
++    sha256 = "0aqlf2h6i2m3dq11dkq89p4w4c9kp4x66s5rhp84gmpz5xqv1x5h";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
