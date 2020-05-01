@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.ipython: 7.12.0 -> 7.13.0
-Date: Fri, 01 May 2020 07:31:22 +0000
-Message-ID: <86442.patch.1672f4ead1d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.jupyter_client: 5.3.4 -> 6.1.2
+Date: Fri, 01 May 2020 07:31:23 +0000
+Message-ID: <86442.patch.e19e5ac7f00f@nixpkgs.nixlore.dev>
 In-Reply-To: <86442@nixpkgs.nixlore.dev>
 References: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/1672f4ead1d65263e70fd4ce7d595a82b2c43158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/e19e5ac7f00faba7bbfee0d6ba30d24ccb62e584
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipython/default.nix | 4 ++--
+ pkgs/development/python-modules/jupyter_client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index fe89691431cb..9d6624a7df4f 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -22,12 +22,12 @@
+diff --git a/pkgs/development/python-modules/jupyter_client/default.nix b/pkgs/development/python-modules/jupyter_client/default.nix
+index 4855663ebc7d..b26fa8d8ba93 100644
+--- a/pkgs/development/python-modules/jupyter_client/default.nix
++++ b/pkgs/development/python-modules/jupyter_client/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "ipython";
--  version = "7.12.0";
-+  version = "7.13.0";
-   disabled = pythonOlder "3.6";
+   pname = "jupyter_client";
+-  version = "5.3.4";
++  version = "6.1.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d9459e7237e2e5858738ff9c3e26504b79899b58a6d49e574d352493d80684c6";
-+    sha256 = "ca478e52ae1f88da0102360e57e528b92f3ae4316aabac80a2cd7f7ab2efb48a";
+-    sha256 = "60e6faec1031d63df57f1cc671ed673dced0ed420f4377ea33db37b1c188b910";
++    sha256 = "5724827aedb1948ed6ed15131372bc304a8d3ad9ac67ac19da7c95120d6b17e0";
    };
  
-   prePatch = lib.optionalString stdenv.isDarwin ''
+   propagatedBuildInputs = [
