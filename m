@@ -1,33 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bwidget: fix hash
-Date: Fri, 01 May 2020 12:38:04 +0000
-Message-ID: <86466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bwidget: fix hash
+Date: Fri, 01 May 2020 12:38:05 +0000
+Message-ID: <86466.patch.5da309c96197@nixpkgs.nixlore.dev>
+In-Reply-To: <86466@nixpkgs.nixlore.dev>
+References: <86466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86466/commits/5da309c9619774ff3a38ad789029e76937c2ef3b
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 as seen on https://hydra.nixos.org/build/116886094/nixlog/2
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86466
-base-commit: 64c09a3d5c130ca346ac3bbc3fd122a3a4372c14
+ pkgs/development/libraries/bwidget/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/bwidget/default.nix b/pkgs/development/libraries/bwidget/default.nix
+index 154b8634551b..ff9e6aa038f5 100644
+--- a/pkgs/development/libraries/bwidget/default.nix
++++ b/pkgs/development/libraries/bwidget/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/tcllib/bwidget-${version}.tar.gz";
+-    sha256 = "0knlnpmwam74v0qa1h9gg4f32vzzz7ays2wbslflf51ilg7nw6jk";
++    sha256 = "0wm6hk3rnqhnn2cyw24drqwbfnysp6jyfi8lc1vih5k704a955lf";
+   };
+ 
+   dontBuild = true;
