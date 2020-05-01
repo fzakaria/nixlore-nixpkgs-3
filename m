@@ -1,27 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.extensions.rdkafka: init at 4.0.3
-Date: Fri, 01 May 2020 20:22:06 +0000
-Message-ID: <86492.rc418721196@nixpkgs.nixlore.dev>
-In-Reply-To: <86492.patch.e683f5cbfa0e@nixpkgs.nixlore.dev>
-References: <86492@nixpkgs.nixlore.dev> <86492.patch.e683f5cbfa0e@nixpkgs.nixlore.dev>
+Subject: Haskell: to-do list of potentially out-dated overrides
+Date: Fri, 01 May 2020 20:23:53 +0000
+Message-ID: <86500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86492#discussion_r418721196
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86500
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -675,6 +675,26 @@ in
-> [...]
-> +
-> +      sha256 = "1g00p911raxcc7n2w9pzadxaggw5c564md6hjvqfs9ip550y5x16";
-> +
-> +      buildInputs = with pkgs; [ rdkafka pcre' ];
-> +
-> +      postPhpize = ''
-> +        substituteInPlace configure \
-> +          --replace 'SEARCH_PATH="/usr/local /usr"' 'SEARCH_PATH=${pkgs.rdkafka}'
+The [krank](http://hackage.haskell.org/package/krank) utility found the following references to closed Github issues in our Haskell override files. The fact that those bugs are closed upstream is an indication that we can probably remove the override, but that needs to be checked because upstream closes issues for all kinds of reasons, not all of them meaning that the issue was actually fixed. Furthermore, there appear to be some URLs to bugs that don't exist anymore (see end of this list).
 
-Maybe a regex that looks for a line starting with SEARCH_PATH would be more robust.
+Please, everyone, help fix these issues by checking some entries of that TODO list and, if applicable, create a pull-request to submit the fix. Then also please check the TODO entry here so that it won't be checked again by someone else.
+
+Please submit your changes against the `haskell-updates` branch, not `master`. If you feel like it, please ping @peti and @nh2.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86500
