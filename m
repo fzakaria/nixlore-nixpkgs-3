@@ -1,24 +1,31 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth (bluez) + pulseaudio doesn't support hot swap audio
-Date: Fri, 01 May 2020 19:26:02 +0000
-Message-ID: <86441.c622527959@nixpkgs.nixlore.dev>
-In-Reply-To: <86441@nixpkgs.nixlore.dev>
-References: <86441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/acme: update documentation
+Date: Fri, 01 May 2020 19:28:10 +0000
+Message-ID: <86347.rc418699544@nixpkgs.nixlore.dev>
+In-Reply-To: <86347.patch.c9f6e5f161f6@nixpkgs.nixlore.dev>
+References: <86347@nixpkgs.nixlore.dev> <86347.patch.c9f6e5f161f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86441#issuecomment-622527959
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86347#discussion_r418699544
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually when connect to a bluetooth device I believe it does become a default sink, i.e. when I connected to my Anker Bluetooth Speakers it automatically picks the bluetooth audio, see screenshot
-![Screenshot_20200501_212414](https://user-images.githubusercontent.com/2337269/80835034-4093dc80-8bf2-11ea-8298-0626b1f3252c.png)
+> diff --git a/nixos/modules/security/acme.xml b/nixos/modules/security/acme.xml
+> @@ -6,92 +6,249 @@
+> [...]
+> +   Alternatively, you can use a different ACME server by changing the
+> +   <literal><xref linkend="opt-security.acme.server" /></literal> option
+> +   to a provider of your choosing, or just change the server for one cert with
+> +   <literal><xref linkend="opt-security.acme.certs._name_.server" /></literal>.
+> +  </para>
+> +
+> +  <para>
+> +   You will need an HTTP server or DNS server for verification. For HTTP,
 
-Even after this happens, the audio still goes through my default laptop speakers though, I always have to run 
-
+```suggestion
+   You will need an HTTP or DNS server to perform the verification. For an HTTP verification,
 ```
-systemctl --user daemon-reload; systemctl --user restart pulseaudio
-```
 
-To get it to work
+Style nitpick, feel free to ignore if you don't like it.
