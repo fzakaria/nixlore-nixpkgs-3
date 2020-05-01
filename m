@@ -1,42 +1,29 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procs: 0.10.0 -> 0.10.1
-Date: Fri, 01 May 2020 13:50:51 +0000
-Message-ID: <86472.patch.b76765516f55@nixpkgs.nixlore.dev>
-In-Reply-To: <86472@nixpkgs.nixlore.dev>
-References: <86472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: add systemd-networkd-ipv6-prefix-delegation
+Date: Fri, 01 May 2020 13:51:09 +0000
+Message-ID: <86471.rc418549391@nixpkgs.nixlore.dev>
+In-Reply-To: <86471.patch.47529bcf7ffe@nixpkgs.nixlore.dev>
+References: <86471@nixpkgs.nixlore.dev> <86471.patch.47529bcf7ffe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86472/commits/b76765516f55c811041d12867d6b2b9e448eaebe
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86471#discussion_r418549391
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/procs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix b/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
+> @@ -0,0 +1,295 @@
+> [...]
+> +        ];
+> +      };
+> +
+> +      # Since we want to program the routes that we delegate to the "customer"
+> +      # into our routing table we must have a way to gain the required privs.
+> +      # This security wrapper will do in our test setup.
+> +      #
+> +      # DO NOT COPY THIS TO PRODUCTION A IS. Think about it at least twice.
 
-diff --git a/pkgs/tools/admin/procs/default.nix b/pkgs/tools/admin/procs/default.nix
-index 180764bd8c9b..a4998d8546b6 100644
---- a/pkgs/tools/admin/procs/default.nix
-+++ b/pkgs/tools/admin/procs/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "procs";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "dalance";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1bgsxvb9wxi4sz8jfamhdwaq9f2q2k7c3cdkk60k86mkmas8ibxz";
-+    sha256 = "0waqkb1l66yk2gbqzybrh3yzf72gvyjsrvv3zyxpxzsgawrcx85g";
-   };
- 
--  cargoSha256 = "0zf41clf3rqxmal894gqp9fn9bnas99wna13fc43fxdlvh92v4yh";
-+  cargoSha256 = "0z4m7aslgwvbfm6af03d8ql6c4w83h0kwgbgy6sfsx1gf7kv6q6z";
- 
-   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
- 
+```suggestion
+      # DO NOT COPY THIS TO PRODUCTION AS IS. Think about it at least twice.
+```
