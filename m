@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apitrace: fix to find OpenGL libraries
-Date: Fri, 01 May 2020 23:21:33 +0000
-Message-ID: <86475.rc418776764@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2020 23:23:17 +0000
+Message-ID: <86475.rc418777111@nixpkgs.nixlore.dev>
 In-Reply-To: <86475.rc418719949@nixpkgs.nixlore.dev>
 References: <86475@nixpkgs.nixlore.dev> <86475.rc418719949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86475#discussion_r418776764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86475#discussion_r418777111
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    wrapProgram $out/bin/apitrace \
 > +      --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib:/run/opengl-driver-32/lib"
 
-Hmm - there has been a bit of back and forth on having these OpenGL paths in `LD_LIBRARY_PATH` vs. `RUNPATH`, but once opengl is enabled, these global variables should be set.
-
-I can't see how this wrapper script should change the behaviour, if it's also set on your global system. Can you confirm if this is the case on your system?
+Or what do you invoke when using this package? Is it `qapitrace`, which might clear `LD_LIBRARY_PATH`?
