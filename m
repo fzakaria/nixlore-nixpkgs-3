@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "thefenriswolf" <thefenriswolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.uri: remove at 1.9.{1,2}
-Date: Fri, 01 May 2020 08:07:38 +0000
-Message-ID: <85918.merged.1588320458@nixpkgs.nixlore.dev>
-In-Reply-To: <85918@nixpkgs.nixlore.dev>
-References: <85918@nixpkgs.nixlore.dev>
+Subject: Re: [20.03] installing tensorflow-gpu fails
+Date: Fri, 01 May 2020 09:00:54 +0000
+Message-ID: <85931.c622309440@nixpkgs.nixlore.dev>
+In-Reply-To: <85931@nixpkgs.nixlore.dev>
+References: <85931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85918
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85931#issuecomment-622309440
+X-GitHub-Login: thefenriswolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 927fcf37933ddd24a0e16c6a45b9c0a687a40607.
+@prusnak I know this is not a fix, but [tensorman](https://github.com/pop-os/tensorman) relies on docker and it's already in the nixpkgs tree.
