@@ -1,78 +1,31 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bluetooth (bluez) + pulseaudio doesn't support hot swap audio
-Date: Fri, 01 May 2020 07:28:11 +0000
-Message-ID: <86441@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Staging next
+Date: Fri, 01 May 2020 07:31:05 +0000
+Message-ID: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86441
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-With a bluetooth config shown as below
+###### Motivation for this change
 
-```
-  hardware.pulseaudio = {
-    enable = true;
-    support32Bit = true;
-    extraModules = [ pkgs.pulseaudio-modules-bt ];
-    package = pkgs.pulseaudioFull;
-    tcp = {
-      enable = true;
-      anonymousClients.allowedIpRanges = ["127.0.0.1"];
-    };
-  };
+###### Things done
 
-  hardware.bluetooth = {
-    enable = true;
-    config = {
-      General = {
-        Enable = "Source,Sink,Media,Socket";
-      };
-    };
-  };
-```
-When you are playing audio in some program, i.e. `chrome`/`vlc` and then you connect to a bluetooth speaker/earphones, you are forced to run
-
-```
-systemctl --user daemon-reload; systemctl --user restart pulseaudio
-```
-In order to get the audio to play on the speakers. Sometimes you have to even manually restart the program.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Set up bluetooth config as described above
-2. Play  some audio (lets say youtube video via chrome)
-3. Connect to some blutooth speakers/earphones/headphones
-
-**Expected behavior**
-The audio to automatically play through the bluetooth speakers/earphones/headphones assuming you successfully connect to them.
-
-**Additional context**
-I am running NixOS unstable with KDE
-
-**Notify maintainers**
-Maintainers for PulseAudio/Bluetooth packages could not be found.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.7, NixOS, 20.09pre223023.fce7562cf46 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.09pre223023.fce7562cf46"`
- - channels(mdedetrich): `"nixpkgs-20.09pre221814.10100a97c89"`
- - nixpkgs: `/home/mdedetrich/.nix-defexpr/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-attribute: [bluez pulseaudio kde]
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/86441
+GitHub: https://github.com/NixOS/nixpkgs/pull/86442
+base-commit: 73dc3fc400141176138c95ea9c3f28750b2608e6
