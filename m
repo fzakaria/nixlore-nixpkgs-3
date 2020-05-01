@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metamath: 0.181 -> 0.182
-Date: Fri, 01 May 2020 07:22:35 +0000
-Message-ID: <86153.merged.1588317755@nixpkgs.nixlore.dev>
-In-Reply-To: <86153@nixpkgs.nixlore.dev>
-References: <86153@nixpkgs.nixlore.dev>
+Subject: Re: Meson: Unknown compiler for cross compilation
+Date: Fri, 01 May 2020 08:08:48 +0000
+Message-ID: <86229.c622293356@nixpkgs.nixlore.dev>
+In-Reply-To: <86229@nixpkgs.nixlore.dev>
+References: <86229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86153
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86229#issuecomment-622293356
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 229cdf3d9948b58eee79d1cee81d14eedb3a157b.
+Closing, as https://github.com/NixOS/nixpkgs/pull/86283 got merged.
