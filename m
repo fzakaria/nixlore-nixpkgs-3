@@ -1,15 +1,15 @@
-From: "dsyer" <dsyer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Terminator is not rendering URLs with links
-Date: Fri, 01 May 2020 17:01:29 +0000
-Message-ID: <86049.c622471735@nixpkgs.nixlore.dev>
-In-Reply-To: <86049@nixpkgs.nixlore.dev>
-References: <86049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: run nginx-config-reload as the nginx user and group
+Date: Fri, 01 May 2020 17:08:47 +0000
+Message-ID: <85820.c622474548@nixpkgs.nixlore.dev>
+In-Reply-To: <85820@nixpkgs.nixlore.dev>
+References: <85820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86049#issuecomment-622471735
-X-GitHub-Login: dsyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85820#issuecomment-622474548
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome. So both problems go away if I use that version. What do I need to watch out for to know when I can pick it up from "stable"?
+Thanks for looking into this!
