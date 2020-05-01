@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adieu" <adieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixuser: declarative user environments
-Date: Tue, 03 Mar 2020 22:03:09 +0000
-Message-ID: <9250.c594193708@nixpkgs.nixlore.dev>
-In-Reply-To: <9250@nixpkgs.nixlore.dev>
-References: <9250@nixpkgs.nixlore.dev>
+Subject: Re: libGL not working on non-NixOS (without setting up)
+Date: Fri, 01 May 2020 14:48:21 +0000
+Message-ID: <9415.c622417955@nixpkgs.nixlore.dev>
+In-Reply-To: <9415@nixpkgs.nixlore.dev>
+References: <9415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-594193708
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-622417955
+X-GitHub-Login: adieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hit this issue in crostini (linux environment in ChromeOS).
 
-https://discourse.nixos.org/t/why-isnt-more-of-home-manager-merged-into-nixpkgs/6096/3
+Fixed it with
+```
+sudo mkdir -p /run/opengl-driver/;sudo ln -s `nix eval --raw nixpkgs.mesa_drivers.outPath`/lib /run/opengl-driver/lib
+```
+
+Might be useful for other environments too.
