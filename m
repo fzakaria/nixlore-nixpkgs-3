@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gst-plugins-bad: fix compilation with opencv 4.3
-Date: Fri, 01 May 2020 06:30:16 +0000
-Message-ID: <86405.rc418434416@nixpkgs.nixlore.dev>
-In-Reply-To: <86405.patch.e7d3d3b51f0a@nixpkgs.nixlore.dev>
-References: <86405@nixpkgs.nixlore.dev> <86405.patch.e7d3d3b51f0a@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2020 06:31:09 +0000
+Message-ID: <86405.rc418434568@nixpkgs.nixlore.dev>
+In-Reply-To: <86405.rc418434416@nixpkgs.nixlore.dev>
+References: <86405@nixpkgs.nixlore.dev> <86405.rc418434416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86405#discussion_r418434416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86405#discussion_r418434568
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      ./fix_pkgconfig_includedir.patch
 > +    ./opencv-4.3.patch
 
-```
-(fetchpatch {
-  url = "https://gitlab.freedesktop.org/gstreamer/gst-plugins-bad/-/commit/93af23258922d60b7281c380da3db99e358a5711.patch";
-  sha256 = "<REPLACE_ME>";
-})
-```
+the patch can be now replaced. The commit should stay the same also if you update the PR.
