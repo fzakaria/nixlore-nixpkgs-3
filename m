@@ -1,27 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminator: 1.91 -> 1.92
-Date: Fri, 01 May 2020 17:43:59 +0000
-Message-ID: <86462.rc418653545@nixpkgs.nixlore.dev>
-In-Reply-To: <86462.rc418614341@nixpkgs.nixlore.dev>
-References: <86462@nixpkgs.nixlore.dev> <86462.rc418614341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: init at 2.4.3
+Date: Fri, 01 May 2020 17:45:48 +0000
+Message-ID: <86411.c622489250@nixpkgs.nixlore.dev>
+In-Reply-To: <86411@nixpkgs.nixlore.dev>
+References: <86411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86462#discussion_r418653545
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86411#issuecomment-622489250
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/terminator/default.nix b/pkgs/applications/misc/terminator/default.nix
-> @@ -1,24 +1,56 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "https://launchpad.net/terminator/gtk3/${version}/+download/${name}.tar.gz";
-> -    sha256 = "95f76e3c0253956d19ceab2f8da709a496f1b9cf9b1c5b8d3cd0b6da3cc7be69";
-> +  src = fetchFromGitHub {
-> +    owner = "gnome-terminator";
-> +    repo = "terminator";
-> +    rev = "bb24273eb40dc5eac97de74064488701fa40a743";
-
-Ugh, missed this was merged. Since merged PRs cannot be reopened, I pushed the fixes in 64c09a3d5c1.
+Yeah of course,  that makes sense 👍   
+Thanks for the review and merge 🙏 Much appreciated
