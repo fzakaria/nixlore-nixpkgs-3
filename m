@@ -1,33 +1,37 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin: 10.5.4 -> 10.5.5
-Date: Fri, 01 May 2020 08:24:58 +0000
-Message-ID: <86443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin: 10.5.4 -> 10.5.5
+Date: Fri, 01 May 2020 08:24:59 +0000
+Message-ID: <86443.patch.d974f0ba71f3@nixpkgs.nixlore.dev>
+In-Reply-To: <86443@nixpkgs.nixlore.dev>
+References: <86443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86443/commits/d974f0ba71f3b5c089b97468c8c308bc39bd55ae
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/jellyfin/jellyfin/releases/tag/v10.5.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86443
-base-commit: cda586dd6b08381eb6196505b657e2bc10e96cf8
+ pkgs/servers/jellyfin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index 932081ad22fe..35476db92152 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -18,12 +18,12 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "jellyfin";
+-  version = "10.5.4";
++  version = "10.5.5";
+ 
+   # Impossible to build anything offline with dotnet
+   src = fetchurl {
+     url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
+-    sha256 = "0jfqkbr5n5l7k3dpmjsy0bhvy4y1s6sccwcmcx239r6dhc7x0f9y";
++    sha256 = "1s3hva1j5w74qc9wyqnmr5clk4smzfi7wvx8qrzrwy81mx7r5w27";
+   };
+ 
+   buildInputs = [
