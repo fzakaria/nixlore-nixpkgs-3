@@ -1,29 +1,25 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.extensions.rdkafka: init at 4.0.3
-Date: Fri, 01 May 2020 20:23:55 +0000
-Message-ID: <86492.rc418721883@nixpkgs.nixlore.dev>
-In-Reply-To: <86492.rc418721196@nixpkgs.nixlore.dev>
-References: <86492@nixpkgs.nixlore.dev> <86492.rc418721196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: Add PHP section to index
+Date: Fri, 01 May 2020 20:24:33 +0000
+Message-ID: <86401.rc418722137@nixpkgs.nixlore.dev>
+In-Reply-To: <86401.patch.e31a68ddba14@nixpkgs.nixlore.dev>
+References: <86401@nixpkgs.nixlore.dev> <86401.patch.e31a68ddba14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86492#discussion_r418721883
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86401#discussion_r418722137
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -675,6 +675,26 @@ in
-> [...]
-> +
-> +      sha256 = "1g00p911raxcc7n2w9pzadxaggw5c564md6hjvqfs9ip550y5x16";
-> +
-> +      buildInputs = with pkgs; [ rdkafka pcre' ];
-> +
-> +      postPhpize = ''
-> +        substituteInPlace configure \
-> +          --replace 'SEARCH_PATH="/usr/local /usr"' 'SEARCH_PATH=${pkgs.rdkafka}'
+> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+> @@ -36,7 +34,7 @@ opcache extension shipped with PHP is available at
+>  `php.extensions.opcache` and the third-party ImageMagick extension at
+>  `php.extensions.imagick`.
+>  
+> -#### Installing PHP with extensions
+> +### Installing PHP with extensions {#sssec-php-user-guide-installing-with-extensions}
 
-It's also more complex to read, they have had the same `SEARCH_PATH` as a result from 3.0.3 to 4.0.3, so it doesn't seem to change that much.
-
-Also, if it would fail to build. It's easy to spot that during the package update.
+```suggestion
+### Installing PHP with extensions {#ssec-php-user-guide-installing-with-extensions}
+```
