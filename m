@@ -1,22 +1,35 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radare2 with Ghidra
-Date: Fri, 01 May 2020 09:31:14 +0000
-Message-ID: <86448.c622318871@nixpkgs.nixlore.dev>
-In-Reply-To: <86448@nixpkgs.nixlore.dev>
-References: <86448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] softmaker-office: 972 -> 976
+Date: Fri, 01 May 2020 09:36:44 +0000
+Message-ID: <86452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86448#issuecomment-622318871
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86452
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-CMake Error: CMake was unable to find a build program corresponding to "Unix Makefiles".  CMAKE_MAKE_PROGRAM is not set.  You probably need to select a different build tool.
-CMake Error: CMAKE_C_COMPILER not set, after EnableLanguage
-CMake Error: CMAKE_CXX_COMPILER not set, after EnableLanguage
--- Configuring incomplete, errors occurred!
-```
+###### Motivation for this change
 
-All right, maybe it's possible to install with `nix-shell`. But it's inconvenient and breakage-prone.
+This is a bugfix release:
+
+https://www.softmaker.com/en/servicepacks-office-changelog
+(cherry picked from commit cb5580e4c0519e0737f1d1fa92ea431c67728cd6)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86452
+base-commit: 73e73c7d6b5f9aace09a2aa12beb8688b3d7b7c8
