@@ -1,32 +1,37 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Patchwork: 3.17.6 -> 3.17.7
-Date: Fri, 01 May 2020 20:30:01 +0000
-Message-ID: <86501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Patchwork: 3.17.6 -> 3.17.7
+Date: Fri, 01 May 2020 20:30:02 +0000
+Message-ID: <86501.patch.3b0717166262@nixpkgs.nixlore.dev>
+In-Reply-To: <86501@nixpkgs.nixlore.dev>
+References: <86501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86501/commits/3b0717166262bfca73f84cb18dac15b7f1d03e76
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` (none)
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86501
-base-commit: 4b942e88cb4907037912b63aa030169bca95bc5e
+ pkgs/applications/networking/ssb/patchwork/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/ssb/patchwork/default.nix b/pkgs/applications/networking/ssb/patchwork/default.nix
+index c7766889f502..db33e7e6bb21 100644
+--- a/pkgs/applications/networking/ssb/patchwork/default.nix
++++ b/pkgs/applications/networking/ssb/patchwork/default.nix
+@@ -2,12 +2,12 @@
+ 
+ let
+   pname = "ssb-patchwork";
+-  version = "3.17.6";
++  version = "3.17.7";
+   name = "Patchwork-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/ssbc/patchwork/releases/download/v${version}/${name}.AppImage";
+-    sha256 = "0bq4pi0rmfsyiiapnhkkhikg2a2jzqlna4gvk6gw7wl0r8a111cs";
++    sha256 = "1xj2aqy7daf4r3ypch6hkvk1s0jnx70qwh0p63c7rzm16vh8kb2f";
+   };
+ 
+   binary = appimageTools.wrapType2 {
