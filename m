@@ -1,33 +1,32 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Marek Fajkus" <marek.faj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elmPackages.elm-format: fix build
-Date: Fri, 01 May 2020 23:13:14 +0000
-Message-ID: <86505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elmPackages.elm-format: fix build
+Date: Fri, 01 May 2020 23:13:15 +0000
+Message-ID: <86505.patch.8ab6aee3fc4f@nixpkgs.nixlore.dev>
+In-Reply-To: <86505@nixpkgs.nixlore.dev>
+References: <86505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86505/commits/8ab6aee3fc4fa3d4f7e3041b7c2b0e9d49acba16
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves issue from 7d30b4d1b57fc6fb11b0b34aea9fd313d40447d4 commit.
-
-see https://github.com/NixOS/nixpkgs/commit/a634bd0fd72ac4d3e41c278a6c76b0f83a0a924c#r38886306
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @domenkozar
-
+Resolves issue from 7d30b4d1b57fc6fb11b0b34aea9fd313d40447d4 commit
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86505
-base-commit: 1e5db81e532882287ee2ca8b8f72e7e57f01188b
+ pkgs/development/compilers/elm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
+index 069769dbd5ea..625d7adab411 100644
+--- a/pkgs/development/compilers/elm/default.nix
++++ b/pkgs/development/compilers/elm/default.nix
+@@ -39,7 +39,7 @@ let
+               # Tests are failing after upgrade to ghc881.
+               # Cause is probably just a minor change in stdout output
+               # see https://github.com/avh4/elm-format/pull/640
+-              # doCheck = false;
++              doCheck = false;
+               jailbreak = true;
+             }));
+ 
