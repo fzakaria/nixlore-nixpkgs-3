@@ -1,37 +1,34 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] doc/steam: add docs about new steam module
-Date: Fri, 01 May 2020 14:53:04 +0000
-Message-ID: <86480.patch.bee2b91b7f3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc/rl-2009: document new steam module in release notes
+Date: Fri, 01 May 2020 14:53:05 +0000
+Message-ID: <86480.patch.2d63269e0d2d@nixpkgs.nixlore.dev>
 In-Reply-To: <86480@nixpkgs.nixlore.dev>
 References: <86480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480/commits/bee2b91b7f3d33b5b5f5963753a364ef99a037fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480/commits/2d63269e0d2d44d0ac3ddc14c40c88686f8b2cfa
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/builders/packages/steam.xml | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ nixos/doc/manual/release-notes/rl-2009.xml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/doc/builders/packages/steam.xml b/doc/builders/packages/steam.xml
-index 8dfede59ac1b..59673328bace 100644
---- a/doc/builders/packages/steam.xml
-+++ b/doc/builders/packages/steam.xml
-@@ -45,13 +45,7 @@
-   <title>How to play</title>
- 
-   <para>
--   For 64-bit systems it's important to have
--<programlisting>hardware.opengl.driSupport32Bit = true;</programlisting>
--   in your <filename>/etc/nixos/configuration.nix</filename>. You'll also need
--<programlisting>hardware.pulseaudio.support32Bit = true;</programlisting>
--   if you are using PulseAudio - this will enable 32bit ALSA apps integration. To use the Steam controller or other Steam supported controllers such as the DualShock 4 or Nintendo Switch Pro, you need to add
--<programlisting>hardware.steam-hardware.enable = true;</programlisting>
--   to your configuration.
-+   Use <programlisting>programs.steam.enable = true;</programlisting> if you want to add steam to systemPackages and also enable a few workarrounds aswell as Steam controller support or other Steam supported controllers such as the DualShock 4 or Nintendo Switch Pr.
-   </para>
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 7da1f5023780..c7b3190a5dad 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -130,6 +130,11 @@ systemd.services.mysql.serviceConfig.ReadWritePaths = [ "/var/data" ];
+       This will make container tools like Podman work as non-root users out of the box.
+     </para>
+    </listitem>
++   <listitem>
++     <para>
++       The various documented workarounds to use steam have been converted to a module. <varname>programs.steam.enable</varname> enables steam, controller support and the workarounds.
++     </para>
++   </listitem>
+   </itemizedlist>
   </section>
  
