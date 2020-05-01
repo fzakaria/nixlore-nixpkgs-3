@@ -1,17 +1,18 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests: add systemd-networkd-ipv6-prefix-delegation
-Date: Fri, 01 May 2020 13:39:19 +0000
-Message-ID: <86471.c622392367@nixpkgs.nixlore.dev>
-In-Reply-To: <86471@nixpkgs.nixlore.dev>
-References: <86471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom: 7.5 -> 8
+Date: Fri, 01 May 2020 13:48:17 +0000
+Message-ID: <86456.c622395787@nixpkgs.nixlore.dev>
+In-Reply-To: <86456@nixpkgs.nixlore.dev>
+References: <86456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86471#issuecomment-622392367
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86456#issuecomment-622395787
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would very much like to add this to the tests required for a channel bump. Any objections?
+Result of `nixpkgs-review pr 86456` [1](https://github.com/Mic92/nixpkgs-review)
 
-Motivation: I actually have my home router setup like this and it would be a bummer if that breaks ;)
+  1 package built:
+- picom
