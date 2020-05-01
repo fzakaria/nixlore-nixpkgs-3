@@ -1,29 +1,18 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gitlab-runner: support multiple services
-Date: Fri, 01 May 2020 09:32:08 +0000
-Message-ID: <84139.rc418477843@nixpkgs.nixlore.dev>
-In-Reply-To: <84139.rc418475326@nixpkgs.nixlore.dev>
-References: <84139@nixpkgs.nixlore.dev> <84139.rc418475326@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2020 09:58:19 +0000
+Message-ID: <84139.c622326315@nixpkgs.nixlore.dev>
+In-Reply-To: <84139@nixpkgs.nixlore.dev>
+References: <84139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#discussion_r418477843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#issuecomment-622326315
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
-> @@ -1,160 +1,493 @@
-> [...]
-> 
-> -        <option>configFile</option> takes precedence over <option>configOptions</option>.
-> +        <option>configFile</option> takes precedence over <option>services</option>.
-> +        <option>checkInterval</option> and <option>concurrent</option> will be ignored too.
-> 
-> -        Warning: Not using <option>configFile</option> will potentially result in secrets
-> -        leaking into the WORLD-READABLE nix store.
-> +        Warning: Do NOT use this option unless forced,
+> This looks great! what is left? I think this is ready to merge no?
 
-> under gunpoint?
-
-Probably! This is not my native language so i'm open to suggestions on wording.
+I think it's feature-complete and people are saying it's working fine so yes, i think it is.
+New options should be easy to add if necessary.
