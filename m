@@ -1,55 +1,27 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix sys.prefix in case of a Nix env
-Date: Fri, 01 May 2020 17:00:04 +0000
-Message-ID: <86487.patch.467008d10c2e@nixpkgs.nixlore.dev>
-In-Reply-To: <86487@nixpkgs.nixlore.dev>
-References: <86487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/acme: update documentation
+Date: Fri, 01 May 2020 17:04:40 +0000
+Message-ID: <86347.rc418635376@nixpkgs.nixlore.dev>
+In-Reply-To: <86347.rc417887468@nixpkgs.nixlore.dev>
+References: <86347@nixpkgs.nixlore.dev> <86347.rc417887468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86487/commits/467008d10c2eeb98ca7e4466b5d072aad0b96902
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86347#discussion_r418635376
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The prefix will now be correct in case of Nix env.
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -87,13 +87,13 @@ let
+> [...]
+>              "mydomain.org" = null;
+>            }
+>          '';
+>          description = ''
+> -          A list of extra domain names, which are included in the one certificate to be issued, with their
+> -          own server roots if needed.
+> +          A list of extra domain names, which are included in the one certificate to be issued.
+> +          Setting a distinct server root is deprecated and not functional in 20.03+
 
-Note, however, that creating a venv from a Nix env still does not function. This does not seem to be possible
-with the current approach either, because venv will copy or symlink our Python wrapper. In case it symlinks
-(the default) it won't see a pyvenv.cfg. If it is copied I think it should function but it does not...
-
-(cherry picked from commit 7447fff95a4e091dc9ebe961d46cb4fbc32e69d1)
----
- .../interpreters/python/sitecustomize.py      | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
-index e59d6070cb6f..72ce951328f1 100644
---- a/pkgs/development/interpreters/python/sitecustomize.py
-+++ b/pkgs/development/interpreters/python/sitecustomize.py
-@@ -21,10 +21,19 @@ paths = os.environ.pop('NIX_PYTHONPATH', None)
- if paths:
-     functools.reduce(lambda k, p: site.addsitedir(p, k), paths.split(':'), site._init_pathinfo())
- 
--prefixes = os.environ.pop('NIX_PYTHONPREFIX', None)
--if prefixes:
--    site.PREFIXES.extend(prefixes.split(':'))
-+# Check whether we are in a venv. 
-+# Note Python 2 does not support base_prefix so we assume we are not in a venv.
-+in_venv = sys.version_info.major == 3 and sys.prefix != sys.base_prefix
- 
--executable = os.environ.pop('NIX_PYTHONEXECUTABLE', None)
--if 'PYTHONEXECUTABLE' not in os.environ and executable:
--    sys.executable = executable
-+if not in_venv:
-+    executable = os.environ.pop('NIX_PYTHONEXECUTABLE', None)
-+    prefix = os.environ.pop('NIX_PYTHONPREFIX', None)
-+
-+    if 'PYTHONEXECUTABLE' not in os.environ and executable is not None:
-+        sys.executable = executable
-+    if prefix is not None:
-+        # Because we cannot check with Python 2 whether we are in a venv, 
-+        # creating a venv from a Nix env won't work as well with Python 2.
-+        # Also, note that sysconfig does not like it when sys.prefix is set to None
-+        sys.prefix = sys.exec_prefix = prefix
-+        site.PREFIXES.insert(0, prefix)
+Correct, no support from lego. I'll add it to the release notes.
