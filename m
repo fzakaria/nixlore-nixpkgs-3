@@ -1,19 +1,20 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yuzu: init at 482
-Date: Fri, 01 May 2020 14:20:38 +0000
-Message-ID: <84117.c622407403@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2020 15:00:05 +0000
+Message-ID: <84117.c622422573@nixpkgs.nixlore.dev>
 In-Reply-To: <84117@nixpkgs.nixlore.dev>
 References: <84117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#issuecomment-622407403
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#issuecomment-622422573
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Managed to get yuzu to detect nixpkgs provided `unicorn-emu` by passing `-DYUZU_USE_BUNDLED_UNICORN=OFF` as a CMake flag, however that [fails to compile](https://gist.github.com/IvarWithoutBones/d1d5af8c5096d7b7507fbf8a209fda6e). I'm guessing because the latest stable release (the one in nixpkgs) is `1.0.1`, from 3 years ago while yuzu needs newer functions. EDIT: Found [this comment](https://github.com/yuzu-emu/yuzu/issues/3066#issuecomment-568781233), guess they added some features themselves?
+Great investigation work, I just looked into getting unicorn-emu updated. It's currently version 1.0.1, and 1.0.2 is still a release candidate. If you didn't know what Unicorn is,
+> Unicorn is a lightweight, multi-platform, multi-architecture CPU emulator framework based on QEMU.
 
-I've added a few CMake flags [which their CI uses](https://github.com/yuzu-emu/yuzu/blob/3a13552db854036db4267ed21ce1e3f7f000568a/.ci/scripts/linux/docker.sh), as we would be missing out on Discord presence and webengine support otherwise. I noticed `-DYUZU_ENABLE_COMPATIBILITY_REPORTING` in there, but i thought we'd better not add that as they don't want outdated compatibility reports on fixed git revs. Note that `rapidjson` is included as it's required for Discord presence. Both of these flags are disabled by default.
+I imagine this is a pretty critical component of yuzu. The git submodule points to[ this fork](https://github.com/yuzu-emu/unicorn/tree/73f45735354396766a4bfb26d0b96b06e5cf31b2), which hasn't seen activity in years.
 
-I also noticed we don't wrap `yuzu-cmd` (cli binary this produces as well) for Vulkan support, so I've done that.
+On a personal note, I recently ordered the parts for a PC upgrade from my ancient i7-3770 to a new shiny Ryzen 3600. I'm hoping for much faster compile times and decent speed while running and testing games on yuzu. I also preordered a Pine Phone and I'm interested in helping out with NixOS Mobile. :)
