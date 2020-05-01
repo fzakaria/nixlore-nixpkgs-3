@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] woeusb,jetbrains,ark: prune p7zip
-Date: Fri, 01 May 2020 20:09:57 +0000
-Message-ID: <86497.c622545539@nixpkgs.nixlore.dev>
-In-Reply-To: <86497@nixpkgs.nixlore.dev>
-References: <86497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzip: add setup-hook to stop gzip from adding timestamps to headers
+Date: Fri, 01 May 2020 20:12:14 +0000
+Message-ID: <86493.rc418717221@nixpkgs.nixlore.dev>
+In-Reply-To: <86493.patch.75b1b2f79f58@nixpkgs.nixlore.dev>
+References: <86493@nixpkgs.nixlore.dev> <86493.patch.75b1b2f79f58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86497#issuecomment-622545539
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86493#discussion_r418717221
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
+> @@ -26,6 +26,12 @@ stdenv.mkDerivation rec {
+>      }' $out/bin/*
+>    '';
+>  
+> +  # set GZIP env variable to "-n" to stop gzip from adding timestamps
+> +  # to archive headers: https://github.com/NixOS/nixpkgs/issues/86348
+> +  setupHook = writeText "setup-hook" ''
 
-https://discourse.nixos.org/t/p7zip-and-possible-rces/6951/6
+Put `{ stdenv, fetchurl, , writeText, xz }:` in line 1.
