@@ -1,40 +1,35 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "firmero" <firmero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvorbis: fix 404'ing patch
-Date: Fri, 01 May 2020 01:34:42 +0000
-Message-ID: <86429.patch.f02e1c2878b9@nixpkgs.nixlore.dev>
-In-Reply-To: <86429@nixpkgs.nixlore.dev>
-References: <86429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions: refactor pnames and derivations headers
+Date: Fri, 01 May 2020 01:40:42 +0000
+Message-ID: <86430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86429/commits/f02e1c2878b90fa42c45465f80ad0647987ce5b0
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86430
+X-GitHub-Login: firmero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also use full commit for the other patch, just in case there's ever a
-collision, as unlikely as that may be.
----
- pkgs/development/libraries/libvorbis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libvorbis/default.nix b/pkgs/development/libraries/libvorbis/default.nix
-index c867b73c3170..28c5536d626d 100644
---- a/pkgs/development/libraries/libvorbis/default.nix
-+++ b/pkgs/development/libraries/libvorbis/default.nix
-@@ -12,12 +12,12 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     (fetchpatch {
--      url = "https://gitlab.xiph.org/xiph/vorbis/uploads/a68cf70fa10c8081a633f77b5c6576b7/0001-CVE-2017-14160-make-sure-we-don-t-overflow.patch";
--      sha256 = "0v21p59cb3z77ch1v6q5dcrd733h91f3m8ifnd7kkkr8gzn17d5x";
-+      url = "https://gitlab.xiph.org/xiph/vorbis/commit/018ca26dece618457dd13585cad52941193c4a25.patch";
-+      sha256 = "18k4vp0nmrxxpis641ylnw6dgwxrymh5bf74njr6v8dizmmz1bkj";
-       name = "CVE-2017-14160+CVE-2018-10393.patch";
-     })
-     (fetchpatch {
--      url = "https://gitlab.xiph.org/xiph/vorbis/commit/112d3bd0aaa.diff";
-+      url = "https://gitlab.xiph.org/xiph/vorbis/commit/112d3bd0aaacad51305e1464d4b381dabad0e88b.diff";
-       sha256 = "1k77y3q36npy8mkkz40f6cb46l2ldrwyrd191m29s8rnbhnafdf7";
-       name = "CVE-2018-10392.patch";
-     })
+Refactoring:
+- use `unstable` in version field instead of pname
+- pnames have prefix gnome-shell-extension (except GNOME Shell integration)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86430
+base-commit: 5445b8d8d09b4fde038fc71b2178d68a82a884e7
