@@ -1,124 +1,37 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] Revert "libbfd: fix build"
-Date: Fri, 01 May 2020 07:32:17 +0000
-Message-ID: <86442.patch.237ef3095c76@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] nettle: 3.5.1 -> 3.6
+Date: Fri, 01 May 2020 07:32:18 +0000
+Message-ID: <86442.patch.4d9e007563aa@nixpkgs.nixlore.dev>
 In-Reply-To: <86442@nixpkgs.nixlore.dev>
 References: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/237ef3095c7604a36ab231d282fcfce02613130d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/4d9e007563aade0b3abdc26e71f3d16e59aa6462
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 7550ab98b0a305afda06121e6f135a7556b7e753.
+https://lists.lysator.liu.se/pipermail/nettle-bugs/2020/008967.html
+Ed448 should now just work in knot-{dns,resolver}.
 ---
- .../build-components-separately.patch         | 38 +++++++++++++------
- 1 file changed, 26 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/nettle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/binutils/build-components-separately.patch b/pkgs/development/tools/misc/binutils/build-components-separately.patch
-index 38fa4934a28a..d3cd0d2131cc 100644
---- a/pkgs/development/tools/misc/binutils/build-components-separately.patch
-+++ b/pkgs/development/tools/misc/binutils/build-components-separately.patch
-@@ -1,8 +1,19 @@
-+From bc09a9236f67e710d545ac11bcdac7b55dbcc1a0 Mon Sep 17 00:00:00 2001
-+From: John Ericson <John.Ericson@Obsidian.Systems>
-+Date: Thu, 12 Oct 2017 11:16:57 -0400
-+Subject: [PATCH] Build components separately
-+
-+---
-+ bfd/configure.ac     | 18 +++---------------
-+ opcodes/Makefile.am  | 17 +++++++++++++----
-+ opcodes/configure.ac | 45 ++++++---------------------------------------
-+ 3 files changed, 22 insertions(+), 58 deletions(-)
-+
- diff --git a/bfd/configure.ac b/bfd/configure.ac
--index c5bfbd5d..45ad4c26 100644
-+index 9a183c1628..8728837384 100644
- --- a/bfd/configure.ac
- +++ b/bfd/configure.ac
--@@ -278,31 +278,19 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
-+@@ -241,31 +241,19 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
-  
-  LT_LIB_M
-  
-@@ -22,26 +33,26 @@ index c5bfbd5d..45ad4c26 100644
- -    SHARED_LIBADD="-L`pwd`/../libiberty/pic -liberty"
- -  fi
- -
-+ # More hacks to build DLLs on Windows.
-    case "${host}" in
--   # More hacks to build DLLs on Windows.
-    *-*-cygwin*)
-      SHARED_LDFLAGS="-no-undefined"
- -    SHARED_LIBADD="-L`pwd`/../libiberty -liberty -L`pwd`/../intl -lintl -lcygwin -lkernel32"
- +    SHARED_LIBADD="-liberty -lintl -lcygwin -lkernel32"
-    ;;
-  
--   # Use built-in libintl on macOS, since it is not provided by libc.
--   *-*-darwin*)
-+   # Hack to build or1k-src on OSX
-+   or1k*-*-darwin*)
- -    SHARED_LIBADD="-L`pwd`/../libiberty/pic -L`pwd`/../intl -liberty -lintl"
- +    SHARED_LIBADD="-liberty -lintl"
-    ;;
-    esac
-  
- diff --git a/opcodes/Makefile.am b/opcodes/Makefile.am
--index 4f06074a..6836c589 100644
-+index 925e7ff651..47b395c195 100644
- --- a/opcodes/Makefile.am
- +++ b/opcodes/Makefile.am
--@@ -51,7 +51,7 @@ libopcodes_la_LDFLAGS += -rpath $(rpath_bfdlibdir)
-+@@ -52,7 +52,7 @@ libopcodes_la_LDFLAGS += -rpath $(rpath_bfdlibdir)
-  endif
-  
-  # This is where bfd.h lives.
-@@ -50,7 +61,7 @@ index 4f06074a..6836c589 100644
-  
-  BUILD_LIBS = @BUILD_LIBS@
-  BUILD_LIB_DEPS = @BUILD_LIB_DEPS@
--@@ -301,7 +301,7 @@ OFILES = @BFD_MACHINES@
-+@@ -303,7 +303,7 @@ OFILES = @BFD_MACHINES@
-  # development.sh is used to determine -Werror default.
-  CONFIG_STATUS_DEPENDENCIES = $(BFDDIR)/development.sh
-  
-@@ -59,7 +70,7 @@ index 4f06074a..6836c589 100644
-  
-  disassemble.lo: disassemble.c
-  if am__fastdepCC
--@@ -322,12 +322,21 @@ libopcodes_la_SOURCES =  dis-buf.c disassemble.c dis-init.c
-+@@ -324,12 +324,21 @@ libopcodes_la_SOURCES =  dis-buf.c disassemble.c dis-init.c
-  # old version of libbfd, or to pick up libbfd for the wrong architecture
-  # if host != build. So for building with shared libraries we use a
-  # hardcoded path to libbfd.so instead of relying on the entries in libbfd.la.
-@@ -84,10 +95,10 @@ index 4f06074a..6836c589 100644
-  # the build directory so that we don't have to convert all the
-  # programs that use libopcodes.a simultaneously.  This is a hack which
- diff --git a/opcodes/configure.ac b/opcodes/configure.ac
--index 00be9c88..6e589ae4 100644
-+index b9f5eb8a4f..ef2c2152b7 100644
- --- a/opcodes/configure.ac
- +++ b/opcodes/configure.ac
--@@ -86,6 +86,7 @@ AC_PROG_INSTALL
-+@@ -89,6 +89,7 @@ AC_PROG_INSTALL
-  
-  AC_CHECK_HEADERS(string.h strings.h stdlib.h limits.h)
-  ACX_HEADER_STRING
-@@ -95,7 +106,7 @@ index 00be9c88..6e589ae4 100644
-  
-  AC_CHECK_DECLS([basename, stpcpy])
-  
--@@ -137,61 +138,27 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
-+@@ -134,61 +135,27 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
-  
-  LT_LIB_M
-  
-@@ -162,3 +173,6 @@ index 00be9c88..6e589ae4 100644
-        ;;
-    esac
-  
-+-- 
-+2.14.2
-+
+diff --git a/pkgs/development/libraries/nettle/default.nix b/pkgs/development/libraries/nettle/default.nix
+index 36c9f0e6ac75..7c0c6476bd05 100644
+--- a/pkgs/development/libraries/nettle/default.nix
++++ b/pkgs/development/libraries/nettle/default.nix
+@@ -1,10 +1,10 @@
+ { callPackage, fetchurl, ... } @ args:
+ 
+ callPackage ./generic.nix (args // rec {
+-  version = "3.5.1";
++  version = "3.6";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/nettle/nettle-${version}.tar.gz";
+-    sha256 = "06clvkdfxhlbagn4afssylmn5vrak59dlmnvy8b2xc31hycs3k3m";
++    sha256 = "1wg3sprl0bzy49cmbwwm91vw67hk1x5i3ksdygsciyxz587hsk6j";
+   };
+ })
