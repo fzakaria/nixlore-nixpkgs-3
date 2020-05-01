@@ -1,49 +1,53 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.gapi-ocaml: 0.3.6 -> 0.3.19
-Date: Fri, 01 May 2020 13:12:34 +0000
-Message-ID: <86469.patch.e4902f08cabb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] google-drive-ocamlfuse: 0.7.2 -> 0.7.21
+Date: Fri, 01 May 2020 13:12:35 +0000
+Message-ID: <86469.patch.54d02587dca9@nixpkgs.nixlore.dev>
 In-Reply-To: <86469@nixpkgs.nixlore.dev>
 References: <86469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86469/commits/e4902f08cabbfae8932a27b5212f79f354b23655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86469/commits/54d02587dca9d71a8e6f7a57dc2c6fae446776ea
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/gapi-ocaml/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../google-drive-ocamlfuse/default.nix         | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
-index 20ade26f9099..b01d4b4a04c2 100644
---- a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
-+++ b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
-@@ -1,8 +1,10 @@
--{ stdenv, fetchFromGitHub, buildDunePackage, ocurl, cryptokit, ocaml_extlib, yojson, ocamlnet, xmlm }:
-+{ stdenv, fetchFromGitHub, buildDunePackage
-+, ocurl, cryptokit, ocaml_extlib, yojson, ocamlnet, xmlm
+diff --git a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+index 5465a27bbf2d..ac6ad4f22fe9 100644
+--- a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
++++ b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+@@ -1,23 +1,19 @@
+-{ stdenv, fetchFromGitHub, zlib
+-, ocaml, dune, ocamlfuse, findlib, gapi_ocaml, ocaml_sqlite3, camlidl }:
++{ stdenv, buildDunePackage, fetchFromGitHub
++, ocamlfuse, gapi_ocaml, ocaml_sqlite3
 +}:
  
- buildDunePackage rec {
-   pname = "gapi-ocaml";
--  version = "0.3.6";
-+  version = "0.3.19";
+-stdenv.mkDerivation rec {
++buildDunePackage rec {
+   pname = "google-drive-ocamlfuse";
+-  version = "0.7.2";
++  version = "0.7.21";
  
-   minimumOCamlVersion = "4.02";
- 
-@@ -10,10 +12,11 @@ buildDunePackage rec {
+   src = fetchFromGitHub {
      owner = "astrada";
-     repo = pname;
+     repo = "google-drive-ocamlfuse";
      rev = "v${version}";
--    sha256 = "0qgsy51bhkpfgl5rdnjw4bqs5fbh2w4vwrfbl8y3lh1wrqmnwci4";
-+    sha256 = "04arif1p1vj5yr24cwicj70b7yx17hrgf4pl47vqg8ngcrdh71v9";
+-    sha256 = "1l6b4bs5x373pw210nl8xal03ns2ib1ls49y64s3lqjfh5wjmnjy";
++    sha256 = "0by3qnjrr1mbxyl2n99zggx8dxnqlicsq2b2hhhxb2d0k8qn47sw";
    };
  
--  propagatedBuildInputs = [ ocurl cryptokit ocaml_extlib yojson ocamlnet xmlm ];
-+  propagatedBuildInputs = [ ocurl cryptokit ocaml_extlib ocamlnet yojson ];
-+  buildInputs = [ xmlm ];
+-  nativeBuildInputs = [ dune ];
+-
+-  buildInputs = [ zlib ocaml ocamlfuse findlib gapi_ocaml ocaml_sqlite3 camlidl ];
+-
+-  buildPhase = "jbuilder build @install";
+-  installPhase = "mkdir $out && dune install --prefix $out";
++  buildInputs = [ ocamlfuse gapi_ocaml ocaml_sqlite3 ];
  
    meta = {
-     description = "OCaml client for google services";
+     homepage = "http://gdfuse.forge.ocamlcore.org/";
