@@ -1,49 +1,37 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php.extensions.rdkafka: init at 4.0.3
-Date: Fri, 01 May 2020 19:35:22 +0000
-Message-ID: <86492.patch.e683f5cbfa0e@nixpkgs.nixlore.dev>
-In-Reply-To: <86492@nixpkgs.nixlore.dev>
-References: <86492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gzip: add setup-hook to stop gzip from adding timestamps to headers
+Date: Fri, 01 May 2020 19:38:27 +0000
+Message-ID: <86493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86492/commits/e683f5cbfa0e96da29514c8329217e2880a80a26
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86493
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 0fecf30e7360..de9ae52e9ef9 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -709,6 +709,26 @@ in
-       meta.broken = isPhp74;
-     };
- 
-+    rdkafka = buildPecl {
-+      version = "4.0.3";
-+      pname = "rdkafka";
-+
-+      sha256 = "1g00p911raxcc7n2w9pzadxaggw5c564md6hjvqfs9ip550y5x16";
-+
-+      buildInputs = with pkgs; [ rdkafka pcre' ];
-+
-+      postPhpize = ''
-+        substituteInPlace configure \
-+          --replace 'SEARCH_PATH="/usr/local /usr"' 'SEARCH_PATH=${pkgs.rdkafka}'
-+      '';
-+
-+      meta = {
-+        description = "Kafka client based on librdkafka";
-+        homepage = "https://github.com/arnaud-lb/php-rdkafka";
-+        maintainers = lib.teams.php.members;
-+      };
-+    };
-+
-     redis = buildPecl {
-       version = "5.1.1";
-       pname = "redis";
+This will hopefully help with reproducible builds.
+
+See https://github.com/NixOS/nixpkgs/issues/86348 for more info
+
+Closes #86348
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86493
+base-commit: b0aa80e427cf155f79516c63aad2b941fceec456
