@@ -1,95 +1,130 @@
-From: "Kimat Boven" <kimat@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espanso: init at 0.6.3
-Date: Fri, 01 May 2020 19:57:35 +0000
-Message-ID: <86495.patch.6f460a74a175@nixpkgs.nixlore.dev>
-In-Reply-To: <86495@nixpkgs.nixlore.dev>
-References: <86495@nixpkgs.nixlore.dev>
+Subject: haskellPackages: failed to create OS thread: Cannot allocate memory
+Date: Fri, 01 May 2020 19:59:23 +0000
+Message-ID: <86496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86495/commits/6f460a74a175e5f1176262a36dc8d9fe86bc3f99
-X-GitHub-Login: kimat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86496
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/espanso/default.nix | 56 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/office/espanso/default.nix
+**Describe the bug**
 
-diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
-new file mode 100644
-index 000000000000..8fb9b3c78784
---- /dev/null
-+++ b/pkgs/applications/office/espanso/default.nix
-@@ -0,0 +1,56 @@
-+{ stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, pkgconfig
-+, extra-cmake-modules
-+, libX11
-+, libXi
-+, libXtst
-+, libnotify
-+, openssl
-+, xclip
-+, xdotool
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "espanso";
-+  version = "0.6.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "federico-terzi";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1x5p7hniapggqd18rx26mjvdf33z7rm7zz5vsqm2siv3mcl19033";
-+  };
-+
-+  cargoSha256 = "0liwwdncymjql5dw7rwhhimcr7qdbyvfgmsd0bawvi0ym7m1v408";
-+
-+  nativeBuildInputs = [
-+    extra-cmake-modules
-+    pkgconfig
-+  ];
-+
-+  buildInputs = [
-+    libX11
-+    libXtst
-+    libXi
-+    libnotify
-+    openssl
-+    xdotool
-+  ];
-+
-+  # Some tests require networking
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Cross-platform Text Expander written in Rust";
-+    homepage = "https://espanso.org";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ kimat ];
-+    platforms = platforms.all;
-+
-+    longDescription = ''
-+      Espanso detects when you type a keyword and replaces it while you're typing.
-+    '';
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 010f5c489e15..1619bc690900 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1792,6 +1792,8 @@ in
- 
-   eschalot = callPackage ../tools/security/eschalot { };
- 
-+  espanso = callPackage ../applications/office/espanso { };
-+
-   esphome = callPackage ../tools/misc/esphome { };
- 
-   esptool = callPackage ../tools/misc/esptool { };
+I have a system where normal user environment comes with a following limitations:
+```
+ulimit -a                                                                            
+-t: cpu time (seconds)              unlimited
+-f: file size (blocks)              unlimited
+-d: data seg size (kbytes)          unlimited
+-s: stack size (kbytes)             unlimited
+-c: core file size (blocks)         0
+-m: resident set size (kbytes)      unlimited
+-u: processes                       1024
+-n: file descriptors                4096
+-l: locked-in-memory size (kbytes)  unlimited
+-v: address space (kbytes)          8388608
+-x: file locks                      unlimited
+-i: pending signals                 1028239
+-q: bytes in POSIX msg queues       819200
+-e: max nice                        0
+-r: max rt priority                 0
+-N 15:                              unlimited
+```
+The builds of several haskell packages (e.g. `hedgehog`) fails with a failure during the `checkPhase`:
+```
+failed to create OS thread: Cannot allocate memory
+```
+**To Reproduce**
+
+This can be also reproduced on NixOS 20.03 with following expressions:
+```nix
+with import <nixpkgs> {};
+
+{
+  # test/Test.hs:137:16: error:
+  #     • Couldn't match expected type ‘Double’ with actual type ‘Bool’
+  #     • In the first argument of ‘cover’, namely ‘(haskDiff == utilDiff)’
+  #       In the expression: cover (haskDiff == utilDiff) 90 "exact match"
+  #       In the expression:
+  #         cover (haskDiff == utilDiff) 90 "exact match"
+  #           $ classify
+  #               (haskDiff == utilDiff)
+  #               "exact match"
+  #               (div ((length haskDiff) * 100) (length utilDiff) < 110)
+  #     |
+  # 137 |     in  cover (haskDiff == utilDiff) 90 "exact match" $
+  #     |                ^^^^^^^^^^^^^^^^^^^^
+  # 
+  # builder for '/nix/store/r27mnlkwh4wi36rdvpi1jg1jp35z5pgd-Diff-0.3.4.drv' failed with exit code 1
+  cachix_ghc844 = haskell.packages.ghc844.cachix;
+
+  # Test suite test: RUNNING...
+  # ━━━ Test.Hedgehog.Applicative ━━━
+  #   ✓ prop_StateT_outside passed 100 tests.
+  #   ✓ 1 succeeded.
+  # ━━━ Test.Hedgehog.Confidence ━━━
+  #   ✓ prop_with_confidence passed 300 tests.
+  #     number == 1 33% ██████▋············· ✓ 20%
+  # test: failed to create OS thread: Cannot allocate memory
+  # Test suite test: FAIL
+  # Test suite logged to: dist/test/hedgehog-1.0.2-test.log
+  # 0 of 1 test suites (0 of 1 test cases) passed.
+  # builder for '/nix/store/z5sn9pxvbasmzk1is39aka55jks2nsnq-hedgehog-1.0.2.drv' failed with exit code 1
+  hedgehog_ghc865 = haskell.packages.ghc865.hedgehog.overrideAttrs (_: {
+    preCheck = "ulimit -v 8388608"; # limit vram to 8gb
+  });
+  hedgehog_ghc865_disableLargeAddressSpace = (haskell.packages.ghc865.override {
+    overrides = self: super: {
+      ghc = super.ghc.override { disableLargeAddressSpace = true; };
+
+      hedgehog = super.hedgehog.overrideAttrs (_: {
+        preCheck = "ulimit -v 8388608"; # limit vram to 8gb
+      });
+    };
+  }).hedgehog;
+  hedgehog_ghc883 = haskell.packages.ghc883.hedgehog.overrideAttrs (_: {
+    preCheck = "ulimit -v 8388608"; # limit vram to 8gb
+  });
+
+  # builder for '/nix/store/d7lj01v5pw0nwwwp53v05rm4djmkc622-constraints-0.10.1.drv' failed with exit code 1
+  hedgehog_ghc8101 = haskell.packages.ghc8101.hedgehog.overrideAttrs (_: {
+    preCheck = "ulimit -v 8388608"; # limit vram to 8gb
+  });
+
+  # builds, but cachix will fail to run beyond "cachix --help" (when starting several threads?)
+  hedgehog_ghc865_limitstack = haskell.packages.ghc865.hedgehog.overrideAttrs (_: {
+    preCheck = ''
+      ulimit -v 8388608 # limit vram to 8gb
+      ulimit -s 1024 # limit stack to 1mb
+    '';
+  });
+}
+```
+**Expected behavior**
+
+`cachix` and other packages build and work.
+
+**Metadata**
+```
+% git rev-parse HEAD
+10bfa0159c2f5941057420283adac2ed0ddc274e
+```
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.25, NixOS, 20.09.git.cab6b019b17 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86496
