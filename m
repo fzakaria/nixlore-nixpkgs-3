@@ -1,30 +1,32 @@
-From: "abangser" <abangser@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Desktop entry won't open bluejeans
-Date: Fri, 01 May 2020 22:26:40 +0000
-Message-ID: <86498.c622592632@nixpkgs.nixlore.dev>
-In-Reply-To: <86498@nixpkgs.nixlore.dev>
-References: <86498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: 1.8.6 -> 1.9.0
+Date: Fri, 01 May 2020 22:30:48 +0000
+Message-ID: <86503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86498#issuecomment-622592632
-X-GitHub-Login: abangser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86503
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nearly! It successfully loads the app and asks for login. But the login does not launch the google SSO browser page (as it does on my ubuntu machine). 
+###### Motivation for this change
+Changelog: https://github.com/gopasspw/gopass/releases/tag/v1.9.0
 
-One thing I noticed in that command is the UNFREE bit. I mistakenly left out this bit of my config that I shared earlier in the issue:
-```
-    nixpkgs.config = {
-      allowUnfree = true;
+###### Things done
 
-      packageOverrides = pkgs: {
-        nur = import (builtins.fetchTarball "https://github.com/nix-community/NUR/archive/master.tar.gz") {
-          inherit pkgs;
-        };
-      };
-    };
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-But it is a VERY early days config so if it helps this is the file: https://github.com/abangser/machine_setup/blob/master/configuration.nix
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86503
+base-commit: bd6736965a900e591cf78e1d96d132170feb8a7c
