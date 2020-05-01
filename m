@@ -1,35 +1,15 @@
-From: "John Ericson" <git@JohnEricson.me>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] mkDerivation mesonFlags: Fix arm cpu families
-Date: Fri, 01 May 2020 07:32:05 +0000
-Message-ID: <86442.patch.05d26adb0ad9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_061/100]_Merge_pull_request_#85844_from_virusdave/dnicpo?= =?utf-8?q?nski/scratch/better=5Fsd=E2=80=A6?=
+Date: Fri, 01 May 2020 07:32:06 +0000
+Message-ID: <86442.patch.317702e28d58@nixpkgs.nixlore.dev>
 In-Reply-To: <86442@nixpkgs.nixlore.dev>
 References: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/05d26adb0ad90ec17ad38a0ed638e9be33cbc7c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/317702e28d5824b1fd688a25fb05c7cfa90968f0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my haste to unbreak eval, I screwed up and got the bit-widths,
-backwards.
----
- pkgs/stdenv/generic/make-derivation.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index b06541a7e413..09879451d8e4 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -257,8 +257,8 @@ in rec {
-           mesonFlags = if mesonFlags == null then null else let
-             # See https://mesonbuild.com/Reference-tables.html#cpu-families
-             cpuFamily = platform: with platform;
--              /**/ if isAarch64 then "arm"
--              else if isAarch32 then "aarch64"
-+              /**/ if isAarch32 then "arm"
-+              else if isAarch64 then "aarch64"
-               else if isx86_32  then "x86"
-               else if isx86_64  then "x86_64"
-               else platform.parsed.cpu.family + builtins.toString platform.parsed.cpu.bits;
+[nixlore: commit 317702e28d5824b1fd688a25fb05c7cfa90968f0 is a merge and has no patch of its own.]
