@@ -1,38 +1,37 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] woeusb: remove p7zip
-Date: Fri, 01 May 2020 20:07:30 +0000
-Message-ID: <86497.patch.5f465429f7fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] jetbrains: remove p7zip from nativeBuildInputs
+Date: Fri, 01 May 2020 20:07:31 +0000
+Message-ID: <86497.patch.9ccf08104572@nixpkgs.nixlore.dev>
 In-Reply-To: <86497@nixpkgs.nixlore.dev>
 References: <86497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86497/commits/5f465429f7fe431ac1d1f81fe16b2c6b45acb849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86497/commits/9ccf0810457282456dab89ec41ca2231097b8838
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/woeusb/default.nix | 4 ++--
+ pkgs/applications/editors/jetbrains/common.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/woeusb/default.nix b/pkgs/tools/misc/woeusb/default.nix
-index 4c235b4866f2..991ab6224907 100644
---- a/pkgs/tools/misc/woeusb/default.nix
-+++ b/pkgs/tools/misc/woeusb/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, autoreconfHook, makeWrapper
--, coreutils, dosfstools, findutils, gawk, gnugrep, grub2_light, ncurses, ntfs3g, parted, p7zip, utillinux, wget
-+, coreutils, dosfstools, findutils, gawk, gnugrep, grub2_light, ncurses, ntfs3g, parted, utillinux, wget
- , wxGTK30 }:
+diff --git a/pkgs/applications/editors/jetbrains/common.nix b/pkgs/applications/editors/jetbrains/common.nix
+index cb732d076f2a..07776bebe425 100644
+--- a/pkgs/applications/editors/jetbrains/common.nix
++++ b/pkgs/applications/editors/jetbrains/common.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, makeDesktopItem, makeWrapper, patchelf, p7zip
++{ stdenv, lib, makeDesktopItem, makeWrapper, patchelf
+ , coreutils, gnugrep, which, git, unzip, libsecret, libnotify
+ }:
  
- stdenv.mkDerivation rec {
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-     # should be patched with a less useless default PATH, but for now
-     # we add everything we need manually.
-     wrapProgram "$out/bin/woeusb" \
--      --set PATH '${stdenv.lib.makeBinPath [ coreutils dosfstools findutils gawk gnugrep grub2_light ncurses ntfs3g parted utillinux wget p7zip ]}'
-+      --set PATH '${stdenv.lib.makeBinPath [ coreutils dosfstools findutils gawk gnugrep grub2_light ncurses ntfs3g parted utillinux wget ]}'
-   '';
+@@ -26,7 +26,7 @@ with stdenv; lib.makeOverridable mkDerivation rec {
+     '';
+   };
  
-   doInstallCheck = true;
+-  nativeBuildInputs = [ makeWrapper patchelf p7zip unzip ];
++  nativeBuildInputs = [ makeWrapper patchelf unzip ];
+ 
+   patchPhase = lib.optionalString (!stdenv.isDarwin) ''
+       get_file_size() {
