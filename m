@@ -1,31 +1,38 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] woeusb,jetbrains,ark: prune p7zip
-Date: Fri, 01 May 2020 20:07:29 +0000
-Message-ID: <86497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] woeusb: remove p7zip
+Date: Fri, 01 May 2020 20:07:30 +0000
+Message-ID: <86497.patch.5f465429f7fe@nixpkgs.nixlore.dev>
+In-Reply-To: <86497@nixpkgs.nixlore.dev>
+References: <86497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86497/commits/5f465429f7fe431ac1d1f81fe16b2c6b45acb849
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86497
-base-commit: 4b942e88cb4907037912b63aa030169bca95bc5e
+ pkgs/tools/misc/woeusb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/woeusb/default.nix b/pkgs/tools/misc/woeusb/default.nix
+index 4c235b4866f2..991ab6224907 100644
+--- a/pkgs/tools/misc/woeusb/default.nix
++++ b/pkgs/tools/misc/woeusb/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, makeWrapper
+-, coreutils, dosfstools, findutils, gawk, gnugrep, grub2_light, ncurses, ntfs3g, parted, p7zip, utillinux, wget
++, coreutils, dosfstools, findutils, gawk, gnugrep, grub2_light, ncurses, ntfs3g, parted, utillinux, wget
+ , wxGTK30 }:
+ 
+ stdenv.mkDerivation rec {
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     # should be patched with a less useless default PATH, but for now
+     # we add everything we need manually.
+     wrapProgram "$out/bin/woeusb" \
+-      --set PATH '${stdenv.lib.makeBinPath [ coreutils dosfstools findutils gawk gnugrep grub2_light ncurses ntfs3g parted utillinux wget p7zip ]}'
++      --set PATH '${stdenv.lib.makeBinPath [ coreutils dosfstools findutils gawk gnugrep grub2_light ncurses ntfs3g parted utillinux wget ]}'
+   '';
+ 
+   doInstallCheck = true;
