@@ -1,31 +1,49 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] darwin.cctools: split man output
-Date: Fri, 01 May 2020 07:31:06 +0000
-Message-ID: <86442.patch.3e880bad79d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] bintools-wrapper: only propagate .info output if it exists in the original
+Date: Fri, 01 May 2020 07:31:07 +0000
+Message-ID: <86442.patch.c450617f99ed@nixpkgs.nixlore.dev>
 In-Reply-To: <86442@nixpkgs.nixlore.dev>
 References: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/3e880bad79d2cef9afc02db6d635e30479f18418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/c450617f99ede98b7641eb77e60b17ca1812dbb8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/cctools/port.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/bintools-wrapper/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
-index 368f29380646..e73d185fc414 100644
---- a/pkgs/os-specific/darwin/cctools/port.nix
-+++ b/pkgs/os-specific/darwin/cctools/port.nix
-@@ -28,7 +28,7 @@ let
-       sha256 = "0h8b1my0wf1jyjq63wbiqkl2clgxsf87f6i4fjhqs431fzlq8sac";
-     };
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 84020505a635..5cc99c6412a7 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -85,7 +85,7 @@ stdenv.mkDerivation {
  
--    outputs = [ "out" "dev" ];
-+    outputs = [ "out" "dev" "man" ];
+   inherit targetPrefix infixSalt;
  
-     nativeBuildInputs = [ autoconf automake libtool autoreconfHook ];
-     buildInputs = [ libuuid ]
+-  outputs = [ "out" ] ++ optionals propagateDoc [ "man" "info" ];
++  outputs = [ "out" ] ++ optionals propagateDoc ([ "man" ] ++ optional (bintools ? info) "info");
+ 
+   passthru = {
+     inherit bintools libc nativeTools nativeLibc nativePrefix;
+@@ -259,14 +259,15 @@ stdenv.mkDerivation {
+       printWords ${bintools_bin} ${if libc == null then "" else libc_bin} > $out/nix-support/propagated-user-env-packages
+     ''
+ 
+-    + optionalString propagateDoc ''
++    + optionalString propagateDoc (''
+       ##
+       ## Man page and info support
+       ##
+ 
+       ln -s ${bintools.man} $man
++    '' + optionalString (bintools ? info) ''
+       ln -s ${bintools.info} $info
+-    ''
++    '')
+ 
+     + ''
+       ##
