@@ -1,36 +1,44 @@
-From: "Victor SENE" <victor@sene.ovh>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcube: 1.4.3 -> 1.4.4
-Date: Fri, 01 May 2020 15:24:45 +0000
-Message-ID: <86483.patch.df89e3e65881@nixpkgs.nixlore.dev>
-In-Reply-To: <86483@nixpkgs.nixlore.dev>
-References: <86483@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/systemd.nix:_don=E2=80=99t_require_online?= =?utf-8?q?_for_multi-user.target?=
+Date: Fri, 01 May 2020 15:24:46 +0000
+Message-ID: <86273.c622432531@nixpkgs.nixlore.dev>
+In-Reply-To: <86273@nixpkgs.nixlore.dev>
+References: <86273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86483/commits/df89e3e658810358938152eb62f592eca29aabb1
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86273#issuecomment-622432531
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/roundcube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reverted in 15d761a525a:
 
-diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
-index 939424ff2bfd..a1dc25e6e28e 100644
---- a/pkgs/servers/roundcube/default.nix
-+++ b/pkgs/servers/roundcube/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "roundcube";
--  version = "1.4.3";
-+  version = "1.4.4";
- 
-   src = fetchurl {
-     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
--    sha256 = "1gsl9rpdkv388i6zvciladhb15fw94a8xjyh4ai1664nkwl51wi4";
-+    sha256 = "1my726p0wmsn21nbdsjx02h6hnbh8nidzipzdy0gk0qgda1j729b";
-   };
- 
-   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
+```
+    Revert "nixos/systemd.nix: don’t require online for multi-user.target"
+    
+    This reverts commit 764c8203b833176d546395a5c1adf193a9ca73f8.
+    
+    While this is desireable in principle, some of our modules and services
+    fail during service startup if no network is available don't currently
+    properly set Wants=network-online.target.
+    
+    If nothing pulls in this target anymore, systemd won't try to reach it.
+    
+    We have many VM tests waiting for `network-online.target`, and after
+    764c8203b833176d546395a5c1adf193a9ca73f8 fail with the following error
+    message:
+    
+    ```
+    error: unit "network-online.target" is inactive and there are no pending jobs
+    ```
+    
+    Most likely, test scripts shouldn't wait for `network-online.target` in
+    first place (as `network-online.target` says nothing about whether a
+    service has been started), but instead, the script should wait for the
+    network ports of the corresponding service to be open.
+    
+    Let's revert this for now, and re-apply in a draft PR, fixing the tests
+    before merging it back in.
+
+```
