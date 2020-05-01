@@ -1,15 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.19.1.2645 -> 1.19.2.2737
-Date: Fri, 01 May 2020 08:34:23 +0000
-Message-ID: <86327.merged.1588322063@nixpkgs.nixlore.dev>
-In-Reply-To: <86327@nixpkgs.nixlore.dev>
-References: <86327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.core_extended: remove at 112.24.00
+Date: Fri, 01 May 2020 08:36:05 +0000
+Message-ID: <86444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86327
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86444
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b006cd3bf38d177509907efeaec4e2094fba610.
+###### Motivation for this change
+
+This is a legacy version for OCaml 4.02
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86444
+base-commit: 8b006cd3bf38d177509907efeaec4e2094fba610
