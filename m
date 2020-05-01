@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: run nginx-config-reload as the nginx user and group
-Date: Fri, 01 May 2020 17:14:08 +0000
-Message-ID: <85820.c622476707@nixpkgs.nixlore.dev>
-In-Reply-To: <85820@nixpkgs.nixlore.dev>
-References: <85820@nixpkgs.nixlore.dev>
+Subject: Re: Terminator is not rendering URLs with links
+Date: Fri, 01 May 2020 17:33:57 +0000
+Message-ID: <86049.c622484443@nixpkgs.nixlore.dev>
+In-Reply-To: <86049@nixpkgs.nixlore.dev>
+References: <86049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85820#issuecomment-622476707
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86049#issuecomment-622484443
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing the reload behaviour needs a bit more work - I wrote down something in https://github.com/NixOS/nixpkgs/issues/49528#issuecomment-622196884.
+As far as I know the stable channel is on a fixed 6-month (approx.) release cycle, so I would expect this change to go into nixos-20.09. See https://nixos.wiki/wiki/Nix_channels. But it should get from master into an unstable channel a lot sooner. Maybe https://discourse.nixos.org/t/nixpkgs-flow-from-master-to-channel/4727 explains things better?
