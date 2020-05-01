@@ -1,31 +1,27 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/geoclue2: add network-online.target as wanted by geoclue2
-Date: Fri, 01 May 2020 06:14:00 +0000
-Message-ID: <86437.patch.4b1ba9ecd947@nixpkgs.nixlore.dev>
-In-Reply-To: <86437@nixpkgs.nixlore.dev>
-References: <86437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-bad: fix compilation with opencv 4.3
+Date: Fri, 01 May 2020 06:30:16 +0000
+Message-ID: <86405.rc418434416@nixpkgs.nixlore.dev>
+In-Reply-To: <86405.patch.e7d3d3b51f0a@nixpkgs.nixlore.dev>
+References: <86405@nixpkgs.nixlore.dev> <86405.patch.e7d3d3b51f0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86437/commits/4b1ba9ecd94711b4620bdec80928e444ea1eb466
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86405#discussion_r418434416
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktops/geoclue2.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+> @@ -104,6 +104,7 @@ in stdenv.mkDerivation rec {
+>        sha256 = "0l1f6kqcl04q7w12a2b4qibcvjz6gqhs0csdv2wbvfd6zndpjm6p";
+>      })
+>      ./fix_pkgconfig_includedir.patch
+> +    ./opencv-4.3.patch
 
-diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-index 542b2ead4104..14101a15913e 100644
---- a/nixos/modules/services/desktops/geoclue2.nix
-+++ b/nixos/modules/services/desktops/geoclue2.nix
-@@ -217,6 +217,8 @@ in
-         # we can't be part of a system service, and the agent should
-         # be okay with the main service coming and going
-         wantedBy = [ "default.target" ];
-+        wants = [ "network-online.target" ];
-+
-         serviceConfig = {
-           Type = "exec";
-           ExecStart = "${package}/libexec/geoclue-2.0/demos/agent";
+```
+(fetchpatch {
+  url = "https://gitlab.freedesktop.org/gstreamer/gst-plugins-bad/-/commit/93af23258922d60b7281c380da3db99e358a5711.patch";
+  sha256 = "<REPLACE_ME>";
+})
+```
