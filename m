@@ -1,112 +1,46 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "alebon" <alebon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terminator: 1.91 -> 1.92
-Date: Fri, 01 May 2020 11:31:36 +0000
-Message-ID: <86462.patch.2a42030e55ac@nixpkgs.nixlore.dev>
-In-Reply-To: <86462@nixpkgs.nixlore.dev>
-References: <86462@nixpkgs.nixlore.dev>
+Subject: PHP Module Rdkafka
+Date: Fri, 01 May 2020 11:32:03 +0000
+Message-ID: <86463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86462/commits/2a42030e55acf6f5e2be002b6bbb7c99c2834f61
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86463
+X-GitHub-Login: alebon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/terminator/default.nix | 54 +++++++++++++++----
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 44 insertions(+), 12 deletions(-)
+**Project description**
+_Providing the librdkafka module for php_
 
-diff --git a/pkgs/applications/misc/terminator/default.nix b/pkgs/applications/misc/terminator/default.nix
-index ea73d5cbb68a..f59b534a9c6c 100644
---- a/pkgs/applications/misc/terminator/default.nix
-+++ b/pkgs/applications/misc/terminator/default.nix
-@@ -1,24 +1,56 @@
--{ stdenv, fetchurl, python2, keybinder3, intltool, file, gtk3, gobject-introspection
--, libnotify, wrapGAppsHook, vte
-+{ stdenv
-+, fetchFromGitHub
-+, python
-+, keybinder3
-+, intltool
-+, file
-+, gtk3
-+, gobject-introspection
-+, libnotify
-+, wrapGAppsHook
-+, vte
- }:
- 
--python2.pkgs.buildPythonApplication rec {
-+python.pkgs.buildPythonApplication rec {
-   name = "terminator-${version}";
--  version = "1.91";
-+  version = "1.92";
- 
--  src = fetchurl {
--    url = "https://launchpad.net/terminator/gtk3/${version}/+download/${name}.tar.gz";
--    sha256 = "95f76e3c0253956d19ceab2f8da709a496f1b9cf9b1c5b8d3cd0b6da3cc7be69";
-+  src = fetchFromGitHub {
-+    owner = "gnome-terminator";
-+    repo = "terminator";
-+    rev = "bb24273eb40dc5eac97de74064488701fa40a743";
-+    sha256 = "105f660wzf9cpn24xzwaaa09igg5h3qhchafv190v5nqck6g1ssh";
-   };
- 
--  nativeBuildInputs = [ file intltool wrapGAppsHook gobject-introspection ];
--  buildInputs = [ gtk3 vte libnotify keybinder3
-+  nativeBuildInputs = [
-+    file
-+    intltool
-+    gobject-introspection
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-     gobject-introspection # Temporary fix, see https://github.com/NixOS/nixpkgs/issues/56943
-+    keybinder3
-+    libnotify
-+    python
-+    vte
-+  ];
-+
-+  propagatedBuildInputs = with python.pkgs; [
-+    configobj
-+    dbus-python
-+    pygobject3
-+    psutil
-+    pycairo
-   ];
--  propagatedBuildInputs = with python2.pkgs; [ pygobject3 psutil pycairo ];
- 
-   postPatch = ''
-     patchShebangs .
-+    # dbus-python is correctly passed in propagatedBuildInputs, but for some reason setup.py complains.
-+    # The wrapped terminator has the correct path added, so ignore this.
-+    substituteInPlace setup.py --replace "'dbus-python'," ""
-   '';
- 
-   checkPhase = ''
-@@ -33,7 +65,7 @@ python2.pkgs.buildPythonApplication rec {
-       quadkonsole, etc. in that the main focus is arranging terminals in grids
-       (tabs is the most common default method, which Terminator also supports).
-     '';
--    homepage = "https://gnometerminator.blogspot.no/p/introduction.html";
-+    homepage = "https://github.com/gnome-terminator/terminator";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ bjornfor ];
-     platforms = platforms.linux;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e7dd8d50444d..59922f5ff98b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22034,7 +22034,7 @@ in
- 
-   terminal-notifier = callPackage ../applications/misc/terminal-notifier {};
- 
--  terminator = callPackage ../applications/misc/terminator { };
-+  terminator = callPackage ../applications/misc/terminator { python = python3; };
- 
-   terminus = callPackage ../applications/misc/terminus { };
- 
+I tried to use the existing build suport (https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/build-pecl.nix) and install the rdkafka module in the same manner. I am still new to nix and couldn't figure out how to make it work in a way so the header files (which are checked/required? during phpize) are not on the path.
+
+I'm not sure if it really needs to be an official package. But would be nice to have some kind of guidance on how to create this kind of packages.
+
+I ended up with the following error and gave up :/:
+
+```
+checking for rdkafka support... yes, shared
+checking for librdkafka/rdkafka.h" in default path... not found
+```
+
+And I used the following package definition:
+
+```
+ phpRdkafka = buildPecl {
+   version = "3.0.3";
+   pname = "rdkafka";
+
+   sha256 = "0lwhdh3nqqgxbm5f6r7661ybigrgi114z6y7l9y9dj25hx27vrii";
+
+   buildInputs = [ pkgs.php72 pkgs.rdkafka ];
+   doCheck = false;
+   checkTarget = "test";
+   checkFlagsArray = ["REPORT_EXIT_STATUS=1" "NO_INTERACTION=1"];
+   makeFlags = [ "phpincludedir=$(dev)/include" ];
+   outputs = [ "out" "dev" ];
+};
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86463
