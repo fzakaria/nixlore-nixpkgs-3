@@ -1,15 +1,46 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Merge staging-next into staging
-Date: Fri, 01 May 2020 07:32:25 +0000
-Message-ID: <86442.patch.d09c1bc5b3b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] cups: 2.3.1 -> 2.3.3
+Date: Fri, 01 May 2020 07:32:26 +0000
+Message-ID: <86442.patch.4ea28e76c23d@nixpkgs.nixlore.dev>
 In-Reply-To: <86442@nixpkgs.nixlore.dev>
 References: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/d09c1bc5b3b16174f4a4be5ea4aaa776cd1c0b0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/4ea28e76c23d0d7ebbdb3196a8cbd9089bef02de
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d09c1bc5b3b16174f4a4be5ea4aaa776cd1c0b0e is a merge and has no patch of its own.]
+https://github.com/apple/cups/releases/tag/v2.3.3
+
+Fixes:
+
+https://nvd.nist.gov/vuln/detail/CVE-2019-8842
+https://nvd.nist.gov/vuln/detail/CVE-2020-3898
+---
+ pkgs/misc/cups/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index b16c0645cda8..8736edd0e61b 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   pname = "cups";
+ 
+   # After 2.2.6, CUPS requires headers only available in macOS 10.12+
+-  version = if stdenv.isDarwin then "2.2.6" else "2.3.1";
++  version = if stdenv.isDarwin then "2.2.6" else "2.3.3";
+ 
+   passthru = { inherit version; };
+ 
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     url = "https://github.com/apple/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
+     sha256 = if version == "2.2.6"
+              then "16qn41b84xz6khrr2pa2wdwlqxr29rrrkjfi618gbgdkq9w5ff20"
+-             else "1kkpmj17205j8w9hdff2bfpk6lwdmr3gx0j4r35nhgvya24rvjhv";
++             else "1vpk0b2vq830f8fvf9z8qjsm5k141i7pi8djbinpnr78pi4dj7r6";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
