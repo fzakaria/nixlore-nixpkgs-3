@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apitrace: fix to find OpenGL libraries
-Date: Fri, 01 May 2020 23:23:17 +0000
-Message-ID: <86475.rc418777111@nixpkgs.nixlore.dev>
-In-Reply-To: <86475.rc418719949@nixpkgs.nixlore.dev>
-References: <86475@nixpkgs.nixlore.dev> <86475.rc418719949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jackett: 0.14.365 -> 0.16.175, add aarch64 support
+Date: Fri, 01 May 2020 23:29:48 +0000
+Message-ID: <86431.c622610215@nixpkgs.nixlore.dev>
+In-Reply-To: <86431@nixpkgs.nixlore.dev>
+References: <86431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86475#discussion_r418777111
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86431#issuecomment-622610215
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/apitrace/default.nix b/pkgs/applications/graphics/apitrace/default.nix
-> @@ -15,7 +15,31 @@ stdenv.mkDerivation rec {
-> [...]
-> +    # Apitrace wraps some program. For some reason, they are not able to find
-> +    # the OpenGL driver anymore.
-> +    # We add back the position of the driver to the library search path.
-> +    # Adding the path for path 32 and 64 bits have no impact on the closure and
-> +    # is simpler because at build time of api trace, we don't know if the
-> +    # traced program will be 64 or 32 bits.
-> +    wrapProgram $out/bin/apitrace \
-> +      --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib:/run/opengl-driver-32/lib"
-
-Or what do you invoke when using this package? Is it `qapitrace`, which might clear `LD_LIBRARY_PATH`?
+Thanks @offlinehacker!
