@@ -1,15 +1,31 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 3.5.385850.0413 -> 5.0.398100.0427
-Date: Fri, 01 May 2020 20:27:45 +0000
-Message-ID: <86255.c622553715@nixpkgs.nixlore.dev>
-In-Reply-To: <86255@nixpkgs.nixlore.dev>
-References: <86255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keybase,kbfs,keybase-gui: 5.3.1 -> 5.4.2
+Date: Fri, 01 May 2020 21:10:43 +0000
+Message-ID: <86185.c622569871@nixpkgs.nixlore.dev>
+In-Reply-To: <86185@nixpkgs.nixlore.dev>
+References: <86185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86255#issuecomment-622553715
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86185#issuecomment-622569871
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I see you merged but did not backport (yet) to 19.09 / 20.03 despite what you said. Is that on purpose, or just something forgotten about as we all regularly do?
+@bennofs I switched to base32 for the hash. I think this PR is ready. I've been using this version of Keybase for 5 days using an overlay:
+
+```nix
+{ config, ... }:
+{
+  nixpkgs.overlays = [
+    (self: super: let
+      url = https://github.com/NixOS/nixpkgs/archive/3d067a7539860593cf60785e09d270c3c66c721f.tar.gz;
+      unstable = import (fetchTarball url) { config = config.nixpkgs.config; };
+    in {
+      keybase = unstable.keybase;
+      keybase-gui = unstable.keybase-gui;
+      kbfs = unstable.kbfs;
+    })
+  ];
+}
+```
