@@ -1,48 +1,32 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] darwin.cctools: install ar man pages
-Date: Fri, 01 May 2020 07:31:09 +0000
-Message-ID: <86442.patch.c00ad799a084@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] libcbor: Fix pkgconfig being placed correctly
+Date: Fri, 01 May 2020 07:31:10 +0000
+Message-ID: <86442.patch.3ec47a7bb0b2@nixpkgs.nixlore.dev>
 In-Reply-To: <86442@nixpkgs.nixlore.dev>
 References: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/c00ad799a084ec2896ebfefff3ae6b31eade49d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/3ec47a7bb0b297bb6159a17c34f6f4945a7f765b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the distribution they are located in a separate directory from the
-others and the standard installation doesn't process them.
+Fixes #85932
 ---
- pkgs/os-specific/darwin/cctools/port.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libcbor/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
-index e73d185fc414..0c25f225291e 100644
---- a/pkgs/os-specific/darwin/cctools/port.nix
-+++ b/pkgs/os-specific/darwin/cctools/port.nix
-@@ -1,4 +1,5 @@
- { stdenv, fetchFromGitHub, autoconf, automake, libtool, autoreconfHook
-+, installShellFiles
- , libcxxabi, libuuid
- , libobjc ? null, maloader ? null
- , enableTapiSupport ? true, libtapi
-@@ -30,7 +31,7 @@ let
+diff --git a/pkgs/development/libraries/libcbor/default.nix b/pkgs/development/libraries/libcbor/default.nix
+index 7067caa42c0c..9b6a54d92f97 100644
+--- a/pkgs/development/libraries/libcbor/default.nix
++++ b/pkgs/development/libraries/libcbor/default.nix
+@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
  
-     outputs = [ "out" "dev" "man" ];
+   doCheck = false; # needs "-DWITH_TESTS=ON", but fails w/compilation error
  
--    nativeBuildInputs = [ autoconf automake libtool autoreconfHook ];
-+    nativeBuildInputs = [ autoconf automake libtool autoreconfHook installShellFiles ];
-     buildInputs = [ libuuid ]
-       ++ stdenv.lib.optionals stdenv.isDarwin [ libcxxabi libobjc ]
-       ++ stdenv.lib.optional enableTapiSupport libtapi;
-@@ -88,6 +89,8 @@ let
-       pushd include
-       make DSTROOT=$out/include RC_OS=common install
-       popd
++  cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
 +
-+      installManPage ar/ar.{1,5}
-     '';
+   NIX_CFLAGS_COMPILE = "-fno-lto";
  
-     passthru = {
+   meta = with stdenv.lib; {
