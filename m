@@ -1,49 +1,51 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] bintools-wrapper: only propagate .info output if it exists in the original
-Date: Fri, 01 May 2020 07:31:07 +0000
-Message-ID: <86442.patch.c450617f99ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] darwin.binutils.bintools: propagate man pages from cctools
+Date: Fri, 01 May 2020 07:31:08 +0000
+Message-ID: <86442.patch.125c469d3ee8@nixpkgs.nixlore.dev>
 In-Reply-To: <86442@nixpkgs.nixlore.dev>
 References: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/c450617f99ede98b7641eb77e60b17ca1812dbb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/125c469d3ee8ee6d4aea285e0aff456031435572
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/os-specific/darwin/binutils/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 84020505a635..5cc99c6412a7 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -85,7 +85,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
+index e31f9b91f97d..fad33b21d046 100644
+--- a/pkgs/os-specific/darwin/binutils/default.nix
++++ b/pkgs/os-specific/darwin/binutils/default.nix
+@@ -16,7 +16,7 @@ in
+ stdenv.mkDerivation {
+   pname = "${targetPrefix}cctools-binutils-darwin";
+   inherit (cctools) version;
+-  outputs = [ "out" "info" "man" ];
++  outputs = [ "out" "man" ];
+   buildCommand = ''
+     mkdir -p $out/bin $out/include
  
-   inherit targetPrefix infixSalt;
+@@ -42,12 +42,13 @@ stdenv.mkDerivation {
  
--  outputs = [ "out" ] ++ optionals propagateDoc [ "man" "info" ];
-+  outputs = [ "out" ] ++ optionals propagateDoc ([ "man" ] ++ optional (bintools ? info) "info");
+     ln -s ${cctools}/libexec $out/libexec
+ 
+-    mkdir -p "$info/nix-support" "$man/nix-support"
+-    printWords ${binutils-unwrapped.info} \
+-      >> $info/nix-support/propagated-build-inputs
+-    # FIXME: cctools missing man pages
+-    printWords ${binutils-unwrapped.man} \
+-      >> $man/nix-support/propagated-build-inputs
++    mkdir -p "$man"/share/man/man{1,5}
++    for i in ${builtins.concatStringsSep " " cmds}; do
++      for path in "${cctools.man}"/share/man/man?/$i.*; do
++        dest_path="$man''${path#${cctools.man}}"
++        ln -sv "$path" "$dest_path"
++      done
++    done
+   '';
  
    passthru = {
-     inherit bintools libc nativeTools nativeLibc nativePrefix;
-@@ -259,14 +259,15 @@ stdenv.mkDerivation {
-       printWords ${bintools_bin} ${if libc == null then "" else libc_bin} > $out/nix-support/propagated-user-env-packages
-     ''
- 
--    + optionalString propagateDoc ''
-+    + optionalString propagateDoc (''
-       ##
-       ## Man page and info support
-       ##
- 
-       ln -s ${bintools.man} $man
-+    '' + optionalString (bintools ? info) ''
-       ln -s ${bintools.info} $info
--    ''
-+    '')
- 
-     + ''
-       ##
