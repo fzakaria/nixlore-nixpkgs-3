@@ -1,16 +1,15 @@
-From: "6AA4FD" <6AA4FD@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP]: NixOS: (Jack / Pro) Audio Infrastructure
-Date: Tue, 28 Apr 2020 22:45:39 +0000
-Message-ID: <71283.c620894235@nixpkgs.nixlore.dev>
-In-Reply-To: <71283@nixpkgs.nixlore.dev>
-References: <71283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.vterm: fix dynamic library and autoloaders
+Date: Fri, 01 May 2020 13:04:13 +0000
+Message-ID: <71347.c622379611@nixpkgs.nixlore.dev>
+In-Reply-To: <71347@nixpkgs.nixlore.dev>
+References: <71347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71283#issuecomment-620894235
-X-GitHub-Login: 6AA4FD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71347#issuecomment-622379611
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- pkgs.jack2 is now on 1.9.14
-- Currently working on porting musnix kernel (RT patch, custom options). Is it reasonable for us to  support only our own rt kernel, or should we try to provide end-users a kernelPatch to apply to the stable one?
+If anyone else comes across this PR with the same issue I just had, you need to purge `.emacs.d/elpa/$ver/$branch/vterm-*` or else Spacemacs will still try to use its local vterm despite this fix.
