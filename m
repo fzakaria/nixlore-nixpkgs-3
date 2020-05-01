@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yabai: init at 2.1.2
-Date: Thu, 30 Apr 2020 16:00:40 +0000
-Message-ID: <73260.c621945755@nixpkgs.nixlore.dev>
-In-Reply-To: <73260@nixpkgs.nixlore.dev>
-References: <73260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernix: v0.2.0
+Date: Fri, 01 May 2020 04:40:19 +0000
+Message-ID: <73385.merged.1588308019@nixpkgs.nixlore.dev>
+In-Reply-To: <73385@nixpkgs.nixlore.dev>
+References: <73385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73260#issuecomment-621945755
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73385
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cmacrae sounds like a good idea :+1:
+Merged into master as 38230fe3b1fa31bdaaa5af143636a763cc851476.
