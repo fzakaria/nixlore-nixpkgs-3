@@ -1,32 +1,29 @@
-From: "Marek Fajkus" <marek.faj@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elmPackages.elm-format: fix build
-Date: Fri, 01 May 2020 23:13:15 +0000
-Message-ID: <86505.patch.8ab6aee3fc4f@nixpkgs.nixlore.dev>
-In-Reply-To: <86505@nixpkgs.nixlore.dev>
-References: <86505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apitrace: fix to find OpenGL libraries
+Date: Fri, 01 May 2020 23:21:33 +0000
+Message-ID: <86475.rc418776764@nixpkgs.nixlore.dev>
+In-Reply-To: <86475.rc418719949@nixpkgs.nixlore.dev>
+References: <86475@nixpkgs.nixlore.dev> <86475.rc418719949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86505/commits/8ab6aee3fc4fa3d4f7e3041b7c2b0e9d49acba16
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86475#discussion_r418776764
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves issue from 7d30b4d1b57fc6fb11b0b34aea9fd313d40447d4 commit
----
- pkgs/development/compilers/elm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/graphics/apitrace/default.nix b/pkgs/applications/graphics/apitrace/default.nix
+> @@ -15,7 +15,31 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # Apitrace wraps some program. For some reason, they are not able to find
+> +    # the OpenGL driver anymore.
+> +    # We add back the position of the driver to the library search path.
+> +    # Adding the path for path 32 and 64 bits have no impact on the closure and
+> +    # is simpler because at build time of api trace, we don't know if the
+> +    # traced program will be 64 or 32 bits.
+> +    wrapProgram $out/bin/apitrace \
+> +      --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib:/run/opengl-driver-32/lib"
 
-diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-index 069769dbd5ea..625d7adab411 100644
---- a/pkgs/development/compilers/elm/default.nix
-+++ b/pkgs/development/compilers/elm/default.nix
-@@ -39,7 +39,7 @@ let
-               # Tests are failing after upgrade to ghc881.
-               # Cause is probably just a minor change in stdout output
-               # see https://github.com/avh4/elm-format/pull/640
--              # doCheck = false;
-+              doCheck = false;
-               jailbreak = true;
-             }));
- 
+Hmm - there has been a bit of back and forth on having these OpenGL paths in `LD_LIBRARY_PATH` vs. `RUNPATH`, but once opengl is enabled, these global variables should be set.
+
+I can't see how this wrapper script should change the behaviour, if it's also set on your global system. Can you confirm if this is the case on your system?
