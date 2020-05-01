@@ -1,23 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests: add systemd-networkd-ipv6-prefix-delegation
-Date: Fri, 01 May 2020 13:49:56 +0000
-Message-ID: <86471.rc418548926@nixpkgs.nixlore.dev>
-In-Reply-To: <86471.patch.47529bcf7ffe@nixpkgs.nixlore.dev>
-References: <86471@nixpkgs.nixlore.dev> <86471.patch.47529bcf7ffe@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] procs: 0.10.0 -> 0.10.1
+Date: Fri, 01 May 2020 13:50:50 +0000
+Message-ID: <86472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86471#discussion_r418548926
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86472
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix b/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
-> @@ -0,0 +1,295 @@
-> +# This test verifies that we can request and assign IPv6 prefixes from upstream
-> +# (e.g. ISP) routers.
-> +# The setup contains of three VMs. One for the ISP, as your residential router
+###### Motivation for this change
+https://github.com/dalance/procs/releases/tag/v0.10.1
 
-```suggestion
-# The setup consists of three VMs. One for the ISP, as your residential router
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86472
+base-commit: ac1f36ca1683a01d09ee5754fb96a160201362ad
