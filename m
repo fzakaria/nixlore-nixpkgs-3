@@ -1,58 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radare2 with Ghidra
-Date: Fri, 01 May 2020 10:47:37 +0000
-Message-ID: <86448.c622340842@nixpkgs.nixlore.dev>
-In-Reply-To: <86448@nixpkgs.nixlore.dev>
-References: <86448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kops: fix hash
+Date: Fri, 01 May 2020 10:49:02 +0000
+Message-ID: <86457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86448#issuecomment-622340842
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86457
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried this one:
-```
-$ git clone https://github.com/radareorg/r2ghidra-dec
-$ cd r2ghidra-dec
-$ git submodule update --init
-$ cat > shell.nix <<EOF
-with import <nixpkgs> {};
-stdenv.mkDerivation {
-  name = "env";
-  buildInputs = [
-    radare2
-  ];
-  nativeBuildInputs = [
-    cmake bison flex
-    pkgconfig
-  ];
-}
-EOF
-$ nix-shell
-$ mkdir build
-$ cd build
-$ cmake ..
-$ make -j$(nproc)
-```
-It still does not compile. I assume the radare2 version in our repos is too old:
-```
-/home/joerg/git/r2ghidra-dec/src/R2TypeFactory.cpp: In member function ‘Datatype* R2TypeFactory::queryR2(const string&, std::set<std::__cxx11::basic_string<char> >&)’:
-/home/joerg/git/r2ghidra-dec/src/R2TypeFactory.cpp:157:8: error: ‘R_TYPE_TYPEDEF’ was not declared in this scope
-  157 |   case R_TYPE_TYPEDEF:
-      |        ^~~~~~~~~~~~~~
-/home/joerg/git/r2ghidra-dec/src/R2Scope.cpp: In member function ‘virtual bool R2Scope::isNameUsed(const string&) const’:
-/home/joerg/git/r2ghidra-dec/src/R2Scope.cpp:590:6: error: ‘r_anal_get_function_byname’ was not declared in this scope; did you mean ‘r_anal_get_function_at’?
-  590 |  if (r_anal_get_function_byname(core->anal, name.c_str()))
-      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
-      |      r_anal_get_function_at
-make[2]: *** [CMakeFiles/core_ghidra.dir/build.make:132: CMakeFiles/core_ghidra.dir/src/R2TypeFactory.cpp.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[2]: *** [CMakeFiles/core_ghidra.dir/build.make:119: CMakeFiles/core_ghidra.dir/src/R2Scope.cpp.o] Error 1
-make[2]: Leaving directory '/home/joerg/git/r2ghidra-dec/build'
-make[1]: *** [CMakeFiles/Makefile2:145: CMakeFiles/core_ghidra.dir/all] Error 2
-make[1]: Leaving directory '/home/joerg/git/r2ghidra-dec/build'
-make: *** [Makefile:147: all] Error 2
-make: Leaving directory '/home/joerg/git/r2ghidra-dec/build'
-```
+As seen on https://hydra.nixos.org/build/118009308
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86457
+base-commit: 4e14ff6eac2b7e786a4a8aee532e14c017cec30c
