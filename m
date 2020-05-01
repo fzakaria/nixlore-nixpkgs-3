@@ -1,19 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.owl: unbreak by reversing previous edits
-Date: Fri, 01 May 2020 08:42:39 +0000
-Message-ID: <86425.r404071823@nixpkgs.nixlore.dev>
-In-Reply-To: <86425@nixpkgs.nixlore.dev>
-References: <86425@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/systemd.nix:_don=E2=80=99t_require_online?= =?utf-8?q?_for_multi-user.target?=
+Date: Fri, 01 May 2020 08:43:43 +0000
+Message-ID: <86273.c622303833@nixpkgs.nixlore.dev>
+In-Reply-To: <86273@nixpkgs.nixlore.dev>
+References: <86273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86425#pullrequestreview-404071823
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86273#issuecomment-622303833
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don’t know enough about BLAS to comment about `openblasCompat`, but at least, this builds and runs fine…
-
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+`multi-user.target` should pull in `network.target` so it shouldn't be necessary. This fix is actually wrong. It should instead have been: `systemd.targets.network.wantedBy = [ "multi-user.target" ];`
