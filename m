@@ -1,65 +1,27 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gitui: init at 0.2.0
-Date: Fri, 01 May 2020 14:29:19 +0000
-Message-ID: <86477.patch.b503187046fa@nixpkgs.nixlore.dev>
-In-Reply-To: <86477@nixpkgs.nixlore.dev>
-References: <86477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: add systemd-networkd-ipv6-prefix-delegation
+Date: Fri, 01 May 2020 14:31:48 +0000
+Message-ID: <86471.rc418566888@nixpkgs.nixlore.dev>
+In-Reply-To: <86471.patch.47529bcf7ffe@nixpkgs.nixlore.dev>
+References: <86471@nixpkgs.nixlore.dev> <86471.patch.47529bcf7ffe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86477/commits/b503187046faf8bb5f96d4c1ca5ece36e4ff08e6
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86471#discussion_r418566888
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/default.nix                 |  4 ++++
- .../git-and-tools/gitui/default.nix           | 24 +++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/version-management/git-and-tools/gitui/default.nix
+> diff --git a/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix b/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
+> @@ -0,0 +1,298 @@
+> [...]
+> +              { addressConfig.Address = "FD42::1/128"; }
+> +            ];
+> +          };
+> +        };
+> +      };
+> +
+> +      # make the network-online target a requirement, we wait for it in our test script
+> +      systemd.targets.network-online.wantedBy = [ "multi-user.target" ];
 
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index 4d6b0511a2ab..c591ef554ee4 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -173,6 +173,10 @@ let
- 
-   gitstatus = callPackage ./gitstatus { };
- 
-+  gitui = callPackage ./gitui {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   grv = callPackage ./grv { };
- 
-   hub = callPackage ./hub { };
-diff --git a/pkgs/applications/version-management/git-and-tools/gitui/default.nix b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-new file mode 100644
-index 000000000000..f215b7986f89
---- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, rustPlatform, fetchFromGitHub, libiconv, Security }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "gitui";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "extrawurst";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "06x4a7ynq6vznjwdm0dhzlj9353skxz65xabwr5xxa85zp2a7vcm";
-+  };
-+
-+  cargoSha256 = "08z3z1m0ik62gzj146a4imk4xx5n8sbvjs0w7gkclvlsvm9dp8q4";
-+
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Blazing fast terminal-ui for git written in rust";
-+    homepage = "https://github.com/extrawurst/gitui";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ filalex77 ];
-+  };
-+}
+Hrm, I don't see us waiting for `router`'s `multi-user.target` anywhere in the test script, we wait for `systemd-networkd`, which should already be part of `multi-user.target` - we might just want to drop this line, and wait for `router` to reach `systemd-networkd.service`, and later `network-online.target` in the test script.
