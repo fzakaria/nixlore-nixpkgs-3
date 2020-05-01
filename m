@@ -1,37 +1,48 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Bernardo Meurer" <meurerbernardo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] zoom-us: 3.5.359165.0223 -> 3.5.359539.0224
-Date: Fri, 01 May 2020 22:15:36 +0000
-Message-ID: <86502.patch.2c49f4d53348@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] zoom-us: add qtgraphicaleffects dependency
+Date: Fri, 01 May 2020 22:15:37 +0000
+Message-ID: <86502.patch.378e31ce5d02@nixpkgs.nixlore.dev>
 In-Reply-To: <86502@nixpkgs.nixlore.dev>
 References: <86502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86502/commits/2c49f4d53348cf91d2c234d1e1e67e4e09538c5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86502/commits/378e31ce5d02f4155b311ac87c34cbbb65132889
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8f3f727e06b65631561dfb38924819d801a76b9e)
+(cherry picked from commit 33c04eac64f32eae3ca3c18c2a4785fd464ab105)
 ---
- .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/zoom-us/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 4047968cf621..25e273bda51e 100644
+index 25e273bda51e..87e9ec6ccf9f 100644
 --- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -14,11 +14,11 @@ assert pulseaudioSupport -> libpulseaudio != null;
- let
-   inherit (stdenv.lib) concatStringsSep makeBinPath optional;
+@@ -2,8 +2,9 @@
+ , fetchFromGitHub
+ # Dynamic libraries
+ , dbus, glib, libGL, libX11, libXfixes, libuuid, libxcb, qtbase, qtdeclarative
+-, qtimageformats, qtlocation, qtquickcontrols, qtquickcontrols2, qtscript, qtsvg
+-, qttools, qtwayland, qtwebchannel, qtwebengine
++, qtgraphicaleffects, qtimageformats, qtlocation, qtquickcontrols
++, qtquickcontrols2, qtscript, qtsvg , qttools, qtwayland, qtwebchannel
++, qtwebengine
+ # Runtime
+ , coreutils, libjpeg_turbo, pciutils, procps, utillinux
+ , pulseaudioSupport ? true, libpulseaudio ? null
+@@ -39,9 +40,9 @@ in mkDerivation {
+   nativeBuildInputs = [ autoPatchelfHook ];
  
--  version = "3.5.359165.0223";
-+  version = "3.5.359539.0224";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.tar.xz";
--      sha256 = "19x8qypqlq3yxs05vzmjdbn6qd60zrqjn0s4n10cnfzl21vf6d44";
-+      sha256 = "1n6rcsl86150y2dzkcgy5rzdij0d6ib3nvg4dz4a4dkyhq5hbla2";
-     };
-   };
+   buildInputs = [
+-    dbus glib libGL libX11 libXfixes libuuid libxcb libjpeg_turbo
+-    qtbase qtdeclarative qtlocation qtquickcontrols qtquickcontrols2 qtscript
+-    qtwebchannel qtwebengine qtimageformats qtsvg qttools qtwayland
++    dbus glib libGL libX11 libXfixes libuuid libxcb libjpeg_turbo qtbase
++    qtdeclarative qtgraphicaleffects qtlocation qtquickcontrols qtquickcontrols2
++    qtscript qtwebchannel qtwebengine qtimageformats qtsvg qttools qtwayland
+   ];
  
+   runtimeDependencies = optional pulseaudioSupport libpulseaudio;
