@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heatseeker: fix finding stty
-Date: Fri, 01 May 2020 22:23:21 +0000
-Message-ID: <84662.merged.1588371801@nixpkgs.nixlore.dev>
-In-Reply-To: <84662@nixpkgs.nixlore.dev>
-References: <84662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] herbstluftwm: 0.7.2 -> 0.8.1
+Date: Fri, 01 May 2020 22:48:55 +0000
+Message-ID: <84853.merged.1588373335@nixpkgs.nixlore.dev>
+In-Reply-To: <84853@nixpkgs.nixlore.dev>
+References: <84853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84662
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84853
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd6736965a900e591cf78e1d96d132170feb8a7c.
+Merged into master as dabc99063e01aabf6ec4af0b2df9dbe14769f54a.
