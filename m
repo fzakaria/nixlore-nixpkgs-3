@@ -1,66 +1,29 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: improve setup hook
-Date: Fri, 01 May 2020 18:58:00 +0000
-Message-ID: <86491.patch.517df5a104b6@nixpkgs.nixlore.dev>
-In-Reply-To: <86491@nixpkgs.nixlore.dev>
-References: <86491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/acme: update documentation
+Date: Fri, 01 May 2020 19:23:38 +0000
+Message-ID: <86347.rc418697616@nixpkgs.nixlore.dev>
+In-Reply-To: <86347.patch.037ef70d5cba@nixpkgs.nixlore.dev>
+References: <86347@nixpkgs.nixlore.dev> <86347.patch.037ef70d5cba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86491/commits/517df5a104b63556a4acc84b32f42cdd9f256729
-X-GitHub-Login: Xe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86347#discussion_r418697616
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add packages installed in a sub-directory of site-lisp, such as
-  mu4e, to EMACSLOADPATH.
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -87,13 +87,13 @@ let
+> [...]
+>              "mydomain.org" = null;
+>            }
+>          '';
+>          description = ''
+> -          A list of extra domain names, which are included in the one certificate to be issued, with their
+> -          own server roots if needed.
+> +          A list of extra domain names, which are included in the one certificate to be issued.
+> +          Setting a distinct server root is deprecated and not functional in 20.03+
 
-- Add ELPA packages to EMACSLOADPATH.
+This might be off-topic for this PR, but on top of this message, could we generate a eval-time warning using the assertion module https://github.com/NixOS/nixpkgs/blob/b67bc34d4e3de1e89b8bb7cd6e375ba44f1ae8ca/nixos/modules/misc/assertions.nix#L21 if `acmeRoot!=null` here?
 
-- Add each package only once to EMACSLOADPATH. Before, each package
-  would typically be added twice for each transitive dependency
-  leading to a huge variable for a package having many dependencies.
-
-Fixed #78680
-
-(cherry picked from commit 2d2de743d0ece3931c01a04043c218b76dfc5cf6)
----
- pkgs/build-support/emacs/setup-hook.sh | 24 ++++++++----------------
- 1 file changed, 8 insertions(+), 16 deletions(-)
-
-diff --git a/pkgs/build-support/emacs/setup-hook.sh b/pkgs/build-support/emacs/setup-hook.sh
-index 83e995631b3e..8f074e0b406c 100644
---- a/pkgs/build-support/emacs/setup-hook.sh
-+++ b/pkgs/build-support/emacs/setup-hook.sh
-@@ -1,23 +1,15 @@
--addToEmacsLoadPath() {
--  local lispDir="$1"
--  if [[ -d $lispDir && ${EMACSLOADPATH-} != *"$lispDir":* ]] ; then
--    # It turns out, that the trailing : is actually required
--    # see https://www.gnu.org/software/emacs/manual/html_node/elisp/Library-Search.html
--    export EMACSLOADPATH="$lispDir:${EMACSLOADPATH-}"
--  fi
--}
--
- addEmacsVars () {
--  addToEmacsLoadPath "$1/share/emacs/site-lisp"
--
--  # Add sub paths to the Emacs load path if it is a directory
--  # containing .el files. This is necessary to build some packages,
--  # e.g., using trivialBuild.
-   for lispDir in \
-+      "$1/share/emacs/site-lisp" \
-       "$1/share/emacs/site-lisp/"* \
-       "$1/share/emacs/site-lisp/elpa/"*; do
--    if [[ -d $lispDir && "$(echo "$lispDir"/*.el)" ]] ; then
--      addToEmacsLoadPath "$lispDir"
-+    # Add the path to the Emacs load path if it is a directory
-+    # containing .el files and it has not already been added to the
-+    # load path.
-+    if [[ -d $lispDir && "$(echo "$lispDir"/*.el)" && ${EMACSLOADPATH-} != *"$lispDir":* ]] ; then
-+      # It turns out, that the trailing : is actually required
-+      # see https://www.gnu.org/software/emacs/manual/html_node/elisp/Library-Search.html
-+      export EMACSLOADPATH="$lispDir:${EMACSLOADPATH-}"
-     fi
-   done
- }
+Do we plan to backport this commit to 19.09? If not, I think this is safe to assume this option is deprecated and not functional, hence dropping the `in 20.03+` part of this message.
