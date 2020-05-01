@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.qtconsole: 4.6.0 -> 4.7.2
-Date: Fri, 01 May 2020 07:31:29 +0000
-Message-ID: <86442.patch.5cfd19274b7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.reikna: 0.7.4 -> 0.7.5
+Date: Fri, 01 May 2020 07:31:30 +0000
+Message-ID: <86442.patch.d2e945428ddf@nixpkgs.nixlore.dev>
 In-Reply-To: <86442@nixpkgs.nixlore.dev>
 References: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/5cfd19274b7e9c66d1c3a5524cb46edf70e03586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/d2e945428ddfed461dd25ee4026d0aa54f21e34d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qtconsole/default.nix | 4 ++--
+ pkgs/development/python-modules/reikna/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtconsole/default.nix b/pkgs/development/python-modules/qtconsole/default.nix
-index abf5509056d4..0305b7c3be57 100644
---- a/pkgs/development/python-modules/qtconsole/default.nix
-+++ b/pkgs/development/python-modules/qtconsole/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/reikna/default.nix b/pkgs/development/python-modules/reikna/default.nix
+index 611bdd669015..ebe3dc772d72 100644
+--- a/pkgs/development/python-modules/reikna/default.nix
++++ b/pkgs/development/python-modules/reikna/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "qtconsole";
--  version = "4.6.0";
-+  version = "4.7.2";
+   pname = "reikna";
+-  version = "0.7.4";
++  version = "0.7.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "654f423662e7dfe6a9b26fac8ec76aedcf742c339909ac49f1f0c1a1b744bcd1";
-+    sha256 = "d7834598825169fc322390fdfd96bf791833ded21bf22803f083662edbbf3d75";
+-    sha256 = "52bbce24fa1fd7bb950d38ce9b60f497dd00ac6b26688d80ab9bce709f063e71";
++    sha256 = "d01f4264c8379ef2962a93aacb002d491b92ef9b5b22b45f77e7821dfa87bef7";
    };
  
-   checkInputs = [ nose ] ++ lib.optionals isPy27 [mock];
+   checkInputs = [ sphinx pytestcov pytest ];
