@@ -1,42 +1,33 @@
-From: "Steve Purcell" <steve@sanityinc.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jackett: 0.14.365 -> 0.16.175
-Date: Fri, 01 May 2020 02:35:11 +0000
-Message-ID: <86431.patch.c10f382b097c@nixpkgs.nixlore.dev>
-In-Reply-To: <86431@nixpkgs.nixlore.dev>
-References: <86431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsass: fix unpacking on ZFS Nix store with normalization=formD
+Date: Fri, 01 May 2020 02:55:07 +0000
+Message-ID: <86432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86431/commits/c10f382b097c7d1b38450c12b79850d099a21cb2
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86432
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jackett/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+using a /nix/store over a ZFS  dataset using normalization=formD breaks the libsass unpacking, which contains two directories whose names have the same normalization
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 7e268316db67..aaa762836bdd 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jackett";
--  version = "0.14.365";
-+  version = "0.16.175";
- 
-   src = {
-     x86_64-linux = fetchurl {
-       url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.LinuxAMDx64.tar.gz";
--      sha512 = "28dgaap4aj1ldcfr0lzgz2aq1lbk8vlgbmjwfg4m4s4rlmiadw6wkxy9w7h4fq7gqbj51q8xxqz6y50jfzn124bs9wgi8br4lk3hsw3";
-+      sha512 = "269n84qc8sfrmnidgrjywanbqr65mhkmk24dlqfi17pi0l27wi4fc4qmnjj683xwprz5hqjsmkqf963pbx4k3jaz0rp0jnizan91wij";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.LinuxARM64.tar.gz";
--      sha512 = "0kv95yg775lq7lgc4b75rdqfsyzfcj2a1bj0cmhzpjk4sbsg3jayqgjzbhl5h79r9si1y8b7lg8ffl2j83rwap8wyq1dqdjls4savfb";
-+      sha512 = "0dmyhprd2vi2z9q5g79psqgsc3w0zdac4s6k20rngi8jxm5jgphzrzcic4rgdijyryap99my619k447w701a08vh9sfcfk0fjg9pgwb";
-     };
-   }."${stdenv.targetPlatform.system}" or (throw "Missing hash for host system: ${stdenv.targetPlatform.system}");
- 
+###### Things done
+Use tar options to exclude the colliding paths.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86432
+base-commit: 5445b8d8d09b4fde038fc71b2178d68a82a884e7
