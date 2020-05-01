@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/systemd.nix:_don=E2=80=99t_require_online?= =?utf-8?q?_for_multi-user.target?=
-Date: Fri, 01 May 2020 15:04:00 +0000
-Message-ID: <86273.c622424122@nixpkgs.nixlore.dev>
-In-Reply-To: <86273@nixpkgs.nixlore.dev>
-References: <86273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: refactor pnames and derivations headers
+Date: Fri, 01 May 2020 15:17:25 +0000
+Message-ID: <86430.c622429522@nixpkgs.nixlore.dev>
+In-Reply-To: <86430@nixpkgs.nixlore.dev>
+References: <86430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86273#issuecomment-622424122
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86430#issuecomment-622429522
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir I was thinking the same thing with
-
-> I wonder how many services will get a changed behavior (undesirable) from online not being requried for multi-user.target.
-
-TBH, I think reverts are more peaceful on master and then recombine the changes.
+Sounds reasonable, though can't quite remember what's the convention with the unstable bit (ie. should it be part of the name or version).
