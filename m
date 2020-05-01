@@ -1,38 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/release-notes: mention new man.generateCaches option
-Date: Fri, 01 May 2020 17:40:09 +0000
-Message-ID: <86489.patch.4dd95c0cfc19@nixpkgs.nixlore.dev>
-In-Reply-To: <86489@nixpkgs.nixlore.dev>
-References: <86489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: init at 2.4.3
+Date: Fri, 01 May 2020 17:40:35 +0000
+Message-ID: <86411.c622487161@nixpkgs.nixlore.dev>
+In-Reply-To: <86411@nixpkgs.nixlore.dev>
+References: <86411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86489/commits/4dd95c0cfc19bf7c4b9e5b5f3098d6b28d503037
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86411#issuecomment-622487161
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2009.xml | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Just double checking.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 9bbbecc05692..31cabce1d536 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -110,6 +110,15 @@ systemd.services.mysql.serviceConfig.ReadWritePaths = [ "/var/data" ];
- </programlisting>
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      Two new option <link linkend="opt-documentation.man.generateCaches">documentation.man.generateCaches</link>
-+      has been added to automatically generate the <literal>man-db</literal> caches, which are needed by utilities
-+      like <command>whatis</command> and <command>apropos</command>. The caches are generated during the build of
-+      the NixOS configuration: since this can be expensive when a large number of packages are installed, the
-+      feature is disabled by default.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+We don't differentiate os versions, that would mean we'd have to build everything separately for each supported version. For most things we ensure builds don't use symbols that are not available on all supported versions, but frameworks are impure which means this can happen.
