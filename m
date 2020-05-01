@@ -1,78 +1,39 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitaly: 12.8.9 -> 12.8.10
-Date: Fri, 01 May 2020 11:31:13 +0000
-Message-ID: <86461.patch.24d07de7dfc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitlab: 12.8.9 -> 12.8.10
+Date: Fri, 01 May 2020 11:31:14 +0000
+Message-ID: <86461.patch.a73c7cbd588c@nixpkgs.nixlore.dev>
 In-Reply-To: <86461@nixpkgs.nixlore.dev>
 References: <86461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86461/commits/24d07de7dfc25ea7f748868438fe6dce58695a7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86461/commits/a73c7cbd588c8d895be5875c7f2f8dd74e03b5de
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9eb6dc762f67d09e4598ee2e35070821590e68dc)
+(cherry picked from commit fdd0d0de1f0cc35937296ccee4bc6c99f63f657b)
 ---
- .../version-management/gitlab/gitaly/Gemfile.lock             | 4 ++--
- .../applications/version-management/gitlab/gitaly/default.nix | 4 ++--
- pkgs/applications/version-management/gitlab/gitaly/gemset.nix | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/version-management/gitlab/data.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/Gemfile.lock b/pkgs/applications/version-management/gitlab/gitaly/Gemfile.lock
-index e3f7865226a2..0c125f5a0bf9 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/Gemfile.lock
-+++ b/pkgs/applications/version-management/gitlab/gitaly/Gemfile.lock
-@@ -114,7 +114,7 @@ GEM
-     minitest (5.14.0)
-     msgpack (1.3.1)
-     multipart-post (2.0.0)
--    nokogiri (1.10.7)
-+    nokogiri (1.10.9)
-       mini_portile2 (~> 2.4.0)
-     nokogumbo (1.5.0)
-       nokogiri
-@@ -242,4 +242,4 @@ DEPENDENCIES
-   webmock (~> 3.4.0)
- 
- BUNDLED WITH
--   1.17.3
-+   2.1.4
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index cc271714bac0..4a426ae6b7aa 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -19,14 +19,14 @@ let
-       };
-   };
- in buildGoPackage rec {
--  version = "12.8.9";
-+  version = "12.8.10";
-   pname = "gitaly";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitaly";
-     rev = "v${version}";
--    sha256 = "06q1km2pigpl4yxl8pkzdy2yxzvsfm6n5r3kmd8h19j3sc6imbmh";
-+    sha256 = "1vhnpyggh2ch93i75np11rjzvq8d6pwv2kzvwh7ak3fa02w9qdfs";
-   };
- 
-   # Fix a check which assumes that hook files are writeable by their
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/gemset.nix b/pkgs/applications/version-management/gitlab/gitaly/gemset.nix
-index d91c84b1fa29..7719a90abb5d 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/gemset.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/gemset.nix
-@@ -515,10 +515,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0r0qpgf80h764k176yr63gqbs2z0xbsp8vlvs2a79d5r9vs83kln";
-+      sha256 = "12j76d0bp608932xkzmfi638c7aqah57l437q8494znzbj610qnm";
-       type = "gem";
-     };
--    version = "1.10.7";
-+    version = "1.10.9";
-   };
-   nokogumbo = {
-     dependencies = ["nokogiri"];
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index c651e8bab92c..d3f2db5e5ad2 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,11 +1,11 @@
+ {
+-  "version": "12.8.9",
+-  "repo_hash": "07vayjy3020hapbdx2wiv91g9xrfmvngbyj05hs2p0p3gwj6g2a4",
++  "version": "12.8.10",
++  "repo_hash": "1njkihj66d8fnk1l0r5pys38akf5srqlrgj2hzc68l5m8d51dk15",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v12.8.9-ee",
++  "rev": "v12.8.10-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "12.8.9",
++    "GITALY_SERVER_VERSION": "12.8.10",
+     "GITLAB_PAGES_VERSION": "1.16.0",
+     "GITLAB_SHELL_VERSION": "11.0.0",
+     "GITLAB_WORKHORSE_VERSION": "8.21.2"
