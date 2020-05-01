@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Modify buildGoModules to use -mod=vendor instead of the go package cache.
-Date: Fri, 01 May 2020 12:27:29 +0000
-Message-ID: <86376.c622368061@nixpkgs.nixlore.dev>
-In-Reply-To: <86376@nixpkgs.nixlore.dev>
-References: <86376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] p7zip: fix two CVEs and mark as insecure
+Date: Fri, 01 May 2020 12:29:39 +0000
+Message-ID: <86417.c622368675@nixpkgs.nixlore.dev>
+In-Reply-To: <86417@nixpkgs.nixlore.dev>
+References: <86417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376#issuecomment-622368061
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86417#issuecomment-622368675
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I split out the composable deps fetchers discussion to keep this PR on topic.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/p7zip-and-possible-rces/6951/4
