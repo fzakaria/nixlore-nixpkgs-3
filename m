@@ -1,38 +1,37 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] libssh: 0.8.8 -> 0.8.9
-Date: Fri, 01 May 2020 07:31:43 +0000
-Message-ID: <86442.patch.ddf043849371@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] libfido2: make builds reproducible
+Date: Fri, 01 May 2020 07:31:44 +0000
+Message-ID: <86442.patch.f05a209e34eb@nixpkgs.nixlore.dev>
 In-Reply-To: <86442@nixpkgs.nixlore.dev>
 References: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/ddf043849371b348437e444c7e7df5d2b18a963b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/f05a209e34ebf92b6017d5314d648bc0972272d2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-1730.
-Release notes: https://www.libssh.org/2020/04/09/libssh-0-9-4-and-libssh-0-8-9-security-release/
 ---
- pkgs/development/libraries/libssh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libfido2/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/libssh/default.nix b/pkgs/development/libraries/libssh/default.nix
-index bf6e0a491f2f..c6accad9c3c8 100644
---- a/pkgs/development/libraries/libssh/default.nix
-+++ b/pkgs/development/libraries/libssh/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
+index 30ecdda3da2c..b062b10732e2 100644
+--- a/pkgs/development/libraries/libfido2/default.nix
++++ b/pkgs/development/libraries/libfido2/default.nix
+@@ -22,6 +22,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [ hidapi libcbor openssl ]
+     ++ stdenv.lib.optionals stdenv.isLinux [ udev ];
  
- stdenv.mkDerivation rec {
-   pname = "libssh";
--  version = "0.8.8";
-+  version = "0.8.9";
- 
-   src = fetchurl {
-     url = "https://www.libssh.org/files/0.8/${pname}-${version}.tar.xz";
--    sha256 = "1qk5bm9r6199jbfk54f8w24vkl52051g8s3kmq4z2kdc6vbpy4jb";
-+    sha256 = "09b8w9m5qiap8wbvz4613nglsynpk8hn0q9b929ny2y4l2fy2nc5";
-   };
- 
-   postPatch = ''
++  patches = [
++    # make build reproducible
++    (fetchpatch {
++      url = "https://github.com/Yubico/libfido2/commit/e79f7d7996e70d6b2ae9826fce81d61659cab4f6.patch";
++      sha256 = "0jwg69f95qqf0ym24q1ka50d3d3338cyw4fdfzpw4sab0shiaq9v";
++    })
++  ];
++
+   cmakeFlags = [
+     "-DUDEV_RULES_DIR=${placeholder "out"}/etc/udev/rules.d"
+     "-DUSE_HIDAPI=1"
