@@ -1,46 +1,45 @@
-From: "Dave Nicponski" <dev.Nicponski.Dave@dev.bwater.com>
+From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] xcbuild: add compatibility support for exporting sdk info
-Date: Fri, 01 May 2020 07:32:03 +0000
-Message-ID: <86442.patch.c3c3f68020af@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] meson: Fix cross
+Date: Fri, 01 May 2020 07:32:04 +0000
+Message-ID: <86442.patch.38b084f621b5@nixpkgs.nixlore.dev>
 In-Reply-To: <86442@nixpkgs.nixlore.dev>
 References: <86442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/c3c3f68020af668e0c9ce3c93077e5f1fcafc87b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86442/commits/38b084f621b51c721341331ae13e321010d8eebb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Real" xcodebuild allows using `xcodebuild -version -sdk` without
-an sdk version argument, which will dump sdk info for all the
-installed sdks.
-
-Bazel"s "xcode cc toolchain setup on mac" process uses this
-to determine which SDK version is actually installed.  This
-change allows using a nix-supplied pinned compiler and build
-system under bazel.
+The old `CC=.. CXX= .. meson ...` env var hack I removed in
+3c00ca03a251693e58eb4e3c247ee1f640215783 had a side effect of ensuring
+that Meson always had access to a native C compiler, which unforunately
+it expects in most cases. Thankfully, that will be fixed soon.
 ---
- pkgs/development/tools/xcbuild/wrapper.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/tools/build-managers/meson/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/tools/xcbuild/wrapper.nix b/pkgs/development/tools/xcbuild/wrapper.nix
-index cd7b86163667..861ef0fc8473 100644
---- a/pkgs/development/tools/xcbuild/wrapper.nix
-+++ b/pkgs/development/tools/xcbuild/wrapper.nix
-@@ -110,11 +110,15 @@ runCommand "xcodebuild-${xcbuild.version}" {
-   mkdir -p $out/Applications/Xcode.app/Contents
-   ln -s $out $out/Applications/Xcode.app/Contents/Developer
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index 3809d19e7d0c..0eae4215d46a 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -3,6 +3,7 @@
+ , stdenv
+ , writeTextDir
+ , substituteAll
++, pkgsHostHost
+ }:
  
-+  # The native xcodebuild command supports an invocation like "xcodebuild -version -sdk" without specifying the specific SDK, so we simulate this by
-+  # detecting this case and simulating the output; printing the header and appending the normal output via appending the sdk version to the positional
-+  # arguments we pass through to the wrapped xcodebuild.
-   makeWrapper ${xcbuild}/bin/xcodebuild $out/bin/xcodebuild \
-     --add-flags "-xcconfig ${xcconfig}" \
-     --add-flags "DERIVED_DATA_DIR=." \
-     --set DEVELOPER_DIR "$out" \
-     --set SDKROOT ${sdkName} \
-+    --run '[ "$#" -eq 2 ] && [ "$1" = "-version" ] && [ "$2" = "-sdk" ] && echo ${sdkName}.sdk - macOS ${sdkVer} \(macosx${sdkVer}\) && set -- "$@" "${sdkName}"' \
-     --run '[ "$1" = "-version" ] && [ "$#" -eq 1 ] && (echo Xcode ${xcodeVer}; echo Build version ${sdkBuildVersion}) && exit 0' \
-     --run '[ "$1" = "-license" ] && exit 0'
+ python3Packages.buildPythonApplication rec {
+@@ -58,6 +59,10 @@ python3Packages.buildPythonApplication rec {
  
+   setupHook = ./setup-hook.sh;
+ 
++  # Ensure there will always be a native C compiler when meson is used, as a
++  # workaround until https://github.com/mesonbuild/meson/pull/6512 lands.
++  depsHostHostPropagated = [ pkgsHostHost.stdenv.cc ];
++
+   # 0.45 update enabled tests but they are failing
+   doCheck = false;
+   # checkInputs = [ ninja pkgconfig ];
