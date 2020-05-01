@@ -1,15 +1,15 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apitrace: fix to find OpenGL libraries
-Date: Fri, 01 May 2020 18:38:40 +0000
-Message-ID: <86475.c622510072@nixpkgs.nixlore.dev>
-In-Reply-To: <86475@nixpkgs.nixlore.dev>
-References: <86475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxinator: 1.1.4 -> 2.0.0
+Date: Fri, 01 May 2020 18:43:32 +0000
+Message-ID: <86334.c622511837@nixpkgs.nixlore.dev>
+In-Reply-To: <86334@nixpkgs.nixlore.dev>
+References: <86334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86475#issuecomment-622510072
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86334#issuecomment-622511837
+X-GitHub-Login: cust0dian-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue with oborg is now fixed. @zimbatm @flokli could you review?
+@GrahamcOfBorg eval
