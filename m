@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Gnome shell 3.36.2
-Date: Fri, 01 May 2020 18:02:09 +0000
-Message-ID: <86406.c622495777@nixpkgs.nixlore.dev>
-In-Reply-To: <86406@nixpkgs.nixlore.dev>
-References: <86406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doas: init
+Date: Fri, 01 May 2020 18:02:14 +0000
+Message-ID: <86488.c622495800@nixpkgs.nixlore.dev>
+In-Reply-To: <86488@nixpkgs.nixlore.dev>
+References: <86488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86406#issuecomment-622495777
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86488#issuecomment-622495800
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just did a quick mod of your what-changed so it would produce markdown instead of terminal stuff. Might be nice with a flag for link style, was sorta meaning to make pr.
+@ofborg test doas
