@@ -1,15 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[19.09]_dnsmasq:_2.80_=E2=86=92_2.81?=
-Date: Fri, 01 May 2020 01:59:35 +0000
-Message-ID: <86280.merged.1588298375@nixpkgs.nixlore.dev>
-In-Reply-To: <86280@nixpkgs.nixlore.dev>
-References: <86280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jackett: 0.14.365 -> 0.16.175, add aarch64 support
+Date: Fri, 01 May 2020 02:35:09 +0000
+Message-ID: <86431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86280
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86431
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-19.09 as 8e9448d60d9d8a0b277f9b5adc40f7da618b6cd7.
+###### Motivation for this change
+
+The existing jackett derivation installed the x86_64 binary on all Linux platforms, and was thus broken on aarch64, e.g. Raspberry Pi. The upstream project provides ARM64 Linux binaries: this change adds support for those, and also bumps the packaged version to the latest upstream release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86431
+base-commit: 38230fe3b1fa31bdaaa5af143636a763cc851476
