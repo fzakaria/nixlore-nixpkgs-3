@@ -1,10 +1,10 @@
 From: "abangser" <abangser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Desktop entry won't open bluejeans
-Date: Fri, 01 May 2020 20:20:55 +0000
-Message-ID: <86498@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2020 20:20:57 +0000
+Message-ID: <86499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86499
 X-GitHub-Login: abangser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -254,4 +254,4 @@ module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/86498
+GitHub: https://github.com/NixOS/nixpkgs/issues/86499
