@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: init at 482
-Date: Thu, 30 Apr 2020 20:37:49 +0000
-Message-ID: <84117.c622097076@nixpkgs.nixlore.dev>
-In-Reply-To: <84117@nixpkgs.nixlore.dev>
-References: <84117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glew: 2.1.0 -> 2.2.0
+Date: Fri, 01 May 2020 07:03:56 +0000
+Message-ID: <84365.merged.1588316636@nixpkgs.nixlore.dev>
+In-Reply-To: <84365@nixpkgs.nixlore.dev>
+References: <84365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#issuecomment-622097076
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84365
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/could-weve-implemented-multi-output-packages-better/6597/6
+Merged into staging as 56de5bed5f1e8af8db7893fb3b456184bf1b63a2.
