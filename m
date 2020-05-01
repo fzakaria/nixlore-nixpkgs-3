@@ -1,32 +1,65 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitui: init at 0.2.0
-Date: Fri, 01 May 2020 14:29:18 +0000
-Message-ID: <86477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.gitui: init at 0.2.0
+Date: Fri, 01 May 2020 14:29:19 +0000
+Message-ID: <86477.patch.b503187046fa@nixpkgs.nixlore.dev>
+In-Reply-To: <86477@nixpkgs.nixlore.dev>
+References: <86477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86477/commits/b503187046faf8bb5f96d4c1ca5ece36e4ff08e6
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/extrawurst/gitui/releases/tag/v0.2.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86477
-base-commit: 3a13939765796aed80545ef1cfacd70aca4ad653
+ .../git-and-tools/default.nix                 |  4 ++++
+ .../git-and-tools/gitui/default.nix           | 24 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/gitui/default.nix
+
+diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+index 4d6b0511a2ab..c591ef554ee4 100644
+--- a/pkgs/applications/version-management/git-and-tools/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/default.nix
+@@ -173,6 +173,10 @@ let
+ 
+   gitstatus = callPackage ./gitstatus { };
+ 
++  gitui = callPackage ./gitui {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   grv = callPackage ./grv { };
+ 
+   hub = callPackage ./hub { };
+diff --git a/pkgs/applications/version-management/git-and-tools/gitui/default.nix b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
+new file mode 100644
+index 000000000000..f215b7986f89
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, rustPlatform, fetchFromGitHub, libiconv, Security }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "gitui";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "extrawurst";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "06x4a7ynq6vznjwdm0dhzlj9353skxz65xabwr5xxa85zp2a7vcm";
++  };
++
++  cargoSha256 = "08z3z1m0ik62gzj146a4imk4xx5n8sbvjs0w7gkclvlsvm9dp8q4";
++
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
++
++  meta = with stdenv.lib; {
++    description = "Blazing fast terminal-ui for git written in rust";
++    homepage = "https://github.com/extrawurst/gitui";
++    license = licenses.mit;
++    maintainers = with maintainers; [ filalex77 ];
++  };
++}
