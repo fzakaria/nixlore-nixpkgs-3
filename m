@@ -1,25 +1,48 @@
-From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
+From: "neumantm" <neumantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxinator: 1.1.4 -> 2.0.0
-Date: Fri, 01 May 2020 14:55:18 +0000
-Message-ID: <86334.rc418577506@nixpkgs.nixlore.dev>
-In-Reply-To: <86334.patch.7259b4ce1211@nixpkgs.nixlore.dev>
-References: <86334@nixpkgs.nixlore.dev> <86334.patch.7259b4ce1211@nixpkgs.nixlore.dev>
+Subject: [enhancement] docker-containers module: add wanted-by option
+Date: Fri, 01 May 2020 15:00:00 +0000
+Message-ID: <86481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86334#discussion_r418577506
-X-GitHub-Login: cust0dian-old
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86481
+X-GitHub-Login: neumantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tmuxinator/default.nix b/pkgs/tools/misc/tmuxinator/default.nix
-> @@ -37,6 +37,12 @@ buildRubyGem rec {
->  
->    propagatedBuildInputs = [ erubis thor xdg ];
->  
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  postInstall = ''
-> +    installShellCompletion $GEM_HOME/gems/${gemName}-${version}/completion/tmuxinator.{bash,zsh,fish}
+**Describe the bug**
+It would be great if the submodule for the docker-containers module would have a wanted-by option which sets the wanted-by option of the corresponding systemd service.
 
-Not 100% sure getting to gem source via `$GEM_HOME/gems/${gemName}-${version}/` is _the_ way to do it (decided to use this approach as I've seen it in other places)
+The default of this option should be set to `[ "multi-user.target" ]` to maintain the current behavior as the new default behavior.
+
+**To Reproduce**
+Define a docker-container with a wantedBy option:
+
+```
+docker-containers = {
+  myContainer = {
+    image = "debian";
+    wantedBy = [];
+  };
+};
+```
+
+**Expected behavior**
+The above example should create a systemd service, which is not enabled.
+
+**Additional context**
+This would be useful to me, as I like to define services, which I can start when I need them, but don't auto start. For example a automatic text correction server a text editor can connect to via a TCP Port.
+
+**Notify maintainers**
+@benley 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: virtualisation/docker-containers
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86481
