@@ -1,30 +1,32 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: update documentation
-Date: Fri, 01 May 2020 19:34:50 +0000
-Message-ID: <86347.rc418702164@nixpkgs.nixlore.dev>
-In-Reply-To: <86347.patch.c9f6e5f161f6@nixpkgs.nixlore.dev>
-References: <86347@nixpkgs.nixlore.dev> <86347.patch.c9f6e5f161f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php.extensions.rdkafka: init at 4.0.3
+Date: Fri, 01 May 2020 19:35:21 +0000
+Message-ID: <86492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86347#discussion_r418702164
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86492
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.xml b/nixos/modules/security/acme.xml
-> @@ -6,92 +6,249 @@
-> [...]
-> +  renewal using the ACME protocol. Any provider can be used, but by default
-> +  NixOS uses Let's Encrypt. The alternative ACME client <literal>lego</literal>
-> +  is used under the hood.
-> + </para>
-> + <para>
-> +  Automatic cert validation and configuration for Apache and Nginx virtual
-> +  hosts is included in NixOS, however if you would like to generate a wildcard
-> +  cert or you are not using a web server you will have to configure DNS
+###### Motivation for this change
+Added by request from @alebon. This fixes  #86463
 
-```suggestion
-  cert or you are not using a web server you will have to use a DNS
-```
-Style nitpick, feel free to ignore if you don't like it.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86492
+base-commit: 2608a278ffbbffa586483279fa5d27fe40db1a85
