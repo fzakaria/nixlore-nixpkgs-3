@@ -1,29 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jameica: 2.8.4 -> 2.8.6
-Date: Fri, 01 May 2020 00:21:34 +0000
-Message-ID: <86427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jameica: fix .desktop file
+Date: Fri, 01 May 2020 00:21:35 +0000
+Message-ID: <86427.patch.7b596ae198c4@nixpkgs.nixlore.dev>
+In-Reply-To: <86427@nixpkgs.nixlore.dev>
+References: <86427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86427/commits/7b596ae198c442eb6876d2017888c9a98e8f3454
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+/nix/store/5cqxx71wam21ayzpc32m8irvsdnxdwla-jameica.desktop/share/applications/jameica.desktop:
+warning: value "Application;Office;" for key "Categories" in group
+"Desktop Entry" contains a deprecated value "Application"
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86427
-base-commit: c8420c5ebbd976074ad3c251e7aa5a74d6d5a795
+ pkgs/applications/office/jameica/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/jameica/default.nix b/pkgs/applications/office/jameica/default.nix
+index be630920268a..5d5727e35161 100644
+--- a/pkgs/applications/office/jameica/default.nix
++++ b/pkgs/applications/office/jameica/default.nix
+@@ -17,7 +17,7 @@ let
+     comment = "Free Runtime Environment for Java Applications.";
+     desktopName = "Jameica";
+     genericName = "Jameica";
+-    categories = "Application;Office;";
++    categories = "Office;";
+   };
+ in
+ stdenv.mkDerivation rec {
