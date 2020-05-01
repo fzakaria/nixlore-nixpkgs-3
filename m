@@ -1,25 +1,29 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xonsh: source NixOS environment
-Date: Fri, 01 May 2020 08:35:27 +0000
-Message-ID: <84330.c622301311@nixpkgs.nixlore.dev>
-In-Reply-To: <84330@nixpkgs.nixlore.dev>
-References: <84330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab-runner: support multiple services
+Date: Fri, 01 May 2020 09:23:10 +0000
+Message-ID: <84139.rc418475326@nixpkgs.nixlore.dev>
+In-Reply-To: <84139.patch.3853c2711126@nixpkgs.nixlore.dev>
+References: <84139@nixpkgs.nixlore.dev> <84139.patch.3853c2711126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84330#issuecomment-622301311
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#discussion_r418475326
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you have no objections I'm going to merge this:
+> diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+> @@ -1,160 +1,493 @@
+> [...]
+> 
+> -        <option>configFile</option> takes precedence over <option>configOptions</option>.
+> +        <option>configFile</option> takes precedence over <option>services</option>.
+> +        <option>checkInterval</option> and <option>concurrent</option> will be ignored too.
+> 
+> -        Warning: Not using <option>configFile</option> will potentially result in secrets
+> -        leaking into the WORLD-READABLE nix store.
+> +        Warning: Do NOT use this option unless forced,
 
-Me? Despite my warning in the PR description, I have no objections to merging this, or I would have filed it as WIP PR instead of regular PR.
+what do you mean with "forced" here? under gunpoint? :P 
 
-The warning is just there to manage expectations. :wink:
-
-> it's already an improvement over the current state of xonsh.
-
-That's my take, too, @rnhmjoj. :shipit: Let's ship it!
-
-Should it be backported to 20.03 or would that be too surprising a change?
+do we want to add a deprecation warning to this option?
