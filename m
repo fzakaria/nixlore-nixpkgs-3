@@ -1,63 +1,37 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/steam: init
-Date: Fri, 01 May 2020 14:53:03 +0000
-Message-ID: <86480.patch.1e98e895fa2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] doc/steam: add docs about new steam module
+Date: Fri, 01 May 2020 14:53:04 +0000
+Message-ID: <86480.patch.bee2b91b7f3d@nixpkgs.nixlore.dev>
 In-Reply-To: <86480@nixpkgs.nixlore.dev>
 References: <86480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480/commits/1e98e895fa2cddaa8542954d53b8d75a903e684d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480/commits/bee2b91b7f3d33b5b5f5963753a364ef99a037fc
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix    |  1 +
- nixos/modules/programs/steam.nix | 25 +++++++++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 nixos/modules/programs/steam.nix
+ doc/builders/packages/steam.xml | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 585cef9b42ec..08a5f32c4c94 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -156,6 +156,7 @@
-   ./programs/ssmtp.nix
-   ./programs/sysdig.nix
-   ./programs/systemtap.nix
-+  ./programs/steam.nix
-   ./programs/sway.nix
-   ./programs/system-config-printer.nix
-   ./programs/thefuck.nix
-diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-new file mode 100644
-index 000000000000..3c919c47a0c6
---- /dev/null
-+++ b/nixos/modules/programs/steam.nix
-@@ -0,0 +1,25 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.programs.steam;
-+in {
-+  options.programs.steam.enable = mkEnableOption "steam";
-+
-+  config = mkIf cfg.enable {
-+    hardware.opengl = { # this fixes the "glXChooseVisual failed" bug, context: https://github.com/NixOS/nixpkgs/issues/47932
-+      enable = true;
-+      driSupport32Bit = true;
-+    };
-+
-+    # optionally enable 32bit pulseaudio support if pulseaudio is enabled
-+    hardware.pulseaudio.support32Bit = config.hardware.pulseaudio.enable;
-+
-+    hardware.steam-hardware.enable = true;
-+
-+    environment.systemPackages = [ pkgs.steam ];
-+  };
-+
-+  meta.maintainers = with maintainers; [ mkg20001 ];
-+}
+diff --git a/doc/builders/packages/steam.xml b/doc/builders/packages/steam.xml
+index 8dfede59ac1b..59673328bace 100644
+--- a/doc/builders/packages/steam.xml
++++ b/doc/builders/packages/steam.xml
+@@ -45,13 +45,7 @@
+   <title>How to play</title>
+ 
+   <para>
+-   For 64-bit systems it's important to have
+-<programlisting>hardware.opengl.driSupport32Bit = true;</programlisting>
+-   in your <filename>/etc/nixos/configuration.nix</filename>. You'll also need
+-<programlisting>hardware.pulseaudio.support32Bit = true;</programlisting>
+-   if you are using PulseAudio - this will enable 32bit ALSA apps integration. To use the Steam controller or other Steam supported controllers such as the DualShock 4 or Nintendo Switch Pro, you need to add
+-<programlisting>hardware.steam-hardware.enable = true;</programlisting>
+-   to your configuration.
++   Use <programlisting>programs.steam.enable = true;</programlisting> if you want to add steam to systemPackages and also enable a few workarrounds aswell as Steam controller support or other Steam supported controllers such as the DualShock 4 or Nintendo Switch Pr.
+   </para>
+  </section>
+ 
