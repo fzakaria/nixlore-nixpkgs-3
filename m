@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Terminator is not rendering URLs with links
-Date: Fri, 01 May 2020 18:05:37 +0000
-Message-ID: <86049.c622497089@nixpkgs.nixlore.dev>
-In-Reply-To: <86049@nixpkgs.nixlore.dev>
-References: <86049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.stylish-haskell: fix broken dependencies
+Date: Fri, 01 May 2020 18:20:30 +0000
+Message-ID: <85656.merged.1588357230@nixpkgs.nixlore.dev>
+In-Reply-To: <85656@nixpkgs.nixlore.dev>
+References: <85656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86049#issuecomment-622497089
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85656
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, backport PR opened as #86490.
+Merged into release-20.03 as 0602ea9eca871a384c932fb443bf61aa79fb7143.
