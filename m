@@ -1,30 +1,35 @@
-From: "masipcat" <masipcat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Phosh - Mobile-friendly replacement for the GNOME shell
-Date: Sat, 02 May 2020 17:51:03 +0000
-Message-ID: <72715.c622990515@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2020 18:13:11 +0000
+Message-ID: <72715.c622993416@nixpkgs.nixlore.dev>
 In-Reply-To: <72715@nixpkgs.nixlore.dev>
 References: <72715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72715#issuecomment-622990515
-X-GitHub-Login: masipcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72715#issuecomment-622993416
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @jtojnar .
+@masipcat  Few things I noticed:
 
-Last week I started playing with Mobile NixOS on my PinePhone. I managed to build latest kernel 5.6 (PR is coming) and run gnome. I'd want to run Phosh and I've been trying for almost a week to build latest version. I used your PR as a base and after some changes and hacks, I have something that builds successfully but fails on runtime. I'm stuck with these errors:
+1. These are the default phases so you can remove them:
 
-```
-[jordi@nixos:~] startphosh
-libEGL warning: DRI2: failed to authenticate
-
-(phoc:1101): phoc-wlroots-CRITICAL **: 18:48:33.329: [xwaylad/sockets.c:63] Failed to bind socker @/tmp/.X11-unix/X0: Address already in use
-
-(phoc:1101): GLib-GIO-ERROR **: 18.48.33.360: Settings schema 'sm.puri.phoc' is not installed
+```nix
+  configurePhase = "meson build --prefix=$out";
+  buildPhase = "ninja -C build";
+  installPhase = "ninja -C build install";
 ```
 
-I tried setting the path to `sm.puri.phoc` manually on `XDG_DATA_DIRS` but doesn't work. [Here](https://github.com/NixOS/nixpkgs/files/4568437/config.zip) is the `configuration.nix` and the derivations I'm using to test it. Could you take a look please? 
+2. Meson can use `cmake` for finding dependencies but it is generally not necessary.
 
-Thank you in advance!
+3. I could not build phoc on account of it not being able to find wlroots but I would guess the `gschemas.compiled` file is not generated. Maybe try adding
+
+```
+  postInstall = ''
+    glib-compile-schemas "$out"/share/glib-2.0/schemas
+  '';
+```
+
+I am beginning to lean torwards setting `DESTDIR=/` and creating a setup hook to compile the schemas automatically but until then, we will need to do that manually.
