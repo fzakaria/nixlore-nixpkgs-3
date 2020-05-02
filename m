@@ -1,15 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/networkd: update configuration options
-Date: Fri, 01 May 2020 11:49:25 +0000
-Message-ID: <82026.merged.1588333765@nixpkgs.nixlore.dev>
-In-Reply-To: <82026@nixpkgs.nixlore.dev>
-References: <82026@nixpkgs.nixlore.dev>
+Subject: Re: meta.timeout has no effect with nix-build
+Date: Sat, 02 May 2020 12:24:19 +0000
+Message-ID: <81963.c622945714@nixpkgs.nixlore.dev>
+In-Reply-To: <81963@nixpkgs.nixlore.dev>
+References: <81963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82026
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81963#issuecomment-622945714
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a98d10850870bbf3d091f364659006cbeb8ec58.
+> > I think meta.timeout only works on Hydra.
+>
+>If that is the case, it would be nice to add this feature also to other tools
+or at least document that this setting is only used by Hydra.
+
+Maybe file a Nix issue?
