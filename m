@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcec: 4.0.4 -> 4.0.5
-Date: Sat, 02 May 2020 23:46:19 +0000
-Message-ID: <86608.c623030354@nixpkgs.nixlore.dev>
-In-Reply-To: <86608@nixpkgs.nixlore.dev>
-References: <86608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.binwalk: remove p7zip from propagatedBuildInputs
+Date: Sat, 02 May 2020 23:50:49 +0000
+Message-ID: <86621.c623030676@nixpkgs.nixlore.dev>
+In-Reply-To: <86621@nixpkgs.nixlore.dev>
+References: <86621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86608#issuecomment-623030354
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86621#issuecomment-623030676
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @matthewbauer @peterhoeg @dasj19 @xfix FYI `kodi` is currently broken on `master`. Seems to be simple issue with `cmake` not picking up `xrandr`.
+I also opened https://github.com/ReFirmLabs/binwalk/issues/460 to inform binwalk about this.
