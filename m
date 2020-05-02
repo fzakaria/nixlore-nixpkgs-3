@@ -1,35 +1,39 @@
-From: "kraem" <kraem@users.noreply.github.com>
+From: "kraem" <ebrin.ronnie@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux: version bumps (5.6.9 & 5.4.37)
-Date: Sat, 02 May 2020 09:06:40 +0000
-Message-ID: <86560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux: 5.4.36 -> 5.4.37
+Date: Sat, 02 May 2020 09:06:41 +0000
+Message-ID: <86560.patch.edbfb673b750@nixpkgs.nixlore.dev>
+In-Reply-To: <86560@nixpkgs.nixlore.dev>
+References: <86560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86560/commits/edbfb673b7507db4b5ed39d6ba3bc46500e6f9ed
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-linux: `5.6.8` -> `5.6.9`
-linux: `5.4.36` -> `5.4.37`
-
-###### Things done
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86560
-base-commit: b45e6f22f36115624b6b8661de00c6a96724a32f
+ pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
+index 2672a239e3bb..fa8de4e86405 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.4.36";
++  version = "5.4.37";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "13avfvimjyg4lhj9micgib9bb5qpx11cja5liypid0rf2acfmymr";
++    sha256 = "0kmn4aviqxmmjqmxaibx63vqfn8dablilxrx1gxvl3p6cj03l1nw";
+   };
+ } // (args.argsOverride or {}))
