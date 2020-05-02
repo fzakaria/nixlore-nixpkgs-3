@@ -1,31 +1,55 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-lfs: install man pages
-Date: Sat, 02 May 2020 02:42:44 +0000
-Message-ID: <86514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-lfs: install man pages
+Date: Sat, 02 May 2020 02:42:45 +0000
+Message-ID: <86514.patch.ae04f8efae4c@nixpkgs.nixlore.dev>
+In-Reply-To: <86514@nixpkgs.nixlore.dev>
+References: <86514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86514/commits/ae04f8efae4ca978253dc251ec26d31dab34d86a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86514
-base-commit: 5dbc4f7fda6609d14a871e5dabb4c81c25cc9d91
+ .../version-management/git-lfs/default.nix     | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
+index eca841350deb..86d9ac90d8f1 100644
+--- a/pkgs/applications/version-management/git-lfs/default.nix
++++ b/pkgs/applications/version-management/git-lfs/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, buildGoModule, fetchFromGitHub }:
++{ stdenv, buildGoPackage, fetchFromGitHub, ronn, installShellFiles }:
+ 
+-buildGoModule rec {
++buildGoPackage rec {
+   pname = "git-lfs";
+   version = "2.10.0";
+ 
+@@ -11,10 +11,22 @@ buildGoModule rec {
+     sha256 = "1y5ryk0iz5g5sqaw79ml6fr5kvjgzcah481pk5qmnb2ipb1xlng9";
+   };
+ 
+-  modSha256 = "1rvvgyg4gqbli4pwfnmyz59gf14k7925mdqj6ykp542gwnsjgjp2";
++  goPackagePath = "github.com/git-lfs/git-lfs";
++
++  nativeBuildInputs = [ ronn installShellFiles ];
++
++  buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/config.Vendor=${version} -X ${goPackagePath}/config.GitCommit=${src.rev}" ];
+ 
+   subPackages = [ "." ];
+ 
++  postBuild = ''
++    make -C go/src/${goPackagePath} man
++  '';
++
++  postInstall = ''
++    installManPage man/*.1 man/*.5
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Git extension for versioning large files";
+     homepage    = "https://git-lfs.github.com/";
