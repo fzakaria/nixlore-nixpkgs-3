@@ -1,19 +1,43 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kasimon" <kasimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayfire: init at 0.4.0
-Date: Sat, 02 May 2020 18:35:15 +0000
-Message-ID: <86569.c622996127@nixpkgs.nixlore.dev>
-In-Reply-To: <86569@nixpkgs.nixlore.dev>
-References: <86569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sooperlooper: Add alsa library build dependency
+Date: Sat, 02 May 2020 18:43:49 +0000
+Message-ID: <86607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86569#issuecomment-622996127
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86607
+X-GitHub-Login: kasimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! I’ve been working on this for the past few days as well. I opened a PR with my implementation as #86606. My version also has support for installing Wayfire plugins, which by the looks of things this one lacks.
+###### Motivation for this change
 
-How do you want to go forward from here? Should we maybe look at each other’s PRs and see if we can combine efforts? I think it would make sense to use my PR as a base because of the plugin support.
+Currently, sooperlooper is built without alsa support:
 
-Does wf-shell work in this PR? If so, how did you get around the hard-coded Wayfire prefix for plugins?
+    checking alsa/asoundlib.h usability... no
+    checking alsa/asoundlib.h presence... no
+    checking for alsa/asoundlib.h... no
+
+This causes sooperlooper to have no midi ports, which prevents it from being controlled by a hardware midi controller.
+
+###### Things done
+
+This change adds alsaLib as a build dependency. With this change the package is build with support for alsa midi ports.
+
+This is my very first nixpkgs pull request, if anything is suboptimal I will happily fix it. Just give me a note.
+
+I have built and tested the package on nixOS 20.03 without problems. The change should not affect any other package.
+
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86607
+base-commit: f4558a9ac3fecd88fe3886b80a6c51903f60a64c
