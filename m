@@ -1,18 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcec: 4.0.4 -> 5.0.0
-Date: Sat, 02 May 2020 16:26:03 +0000
-Message-ID: <86591.c622979035@nixpkgs.nixlore.dev>
-In-Reply-To: <86591@nixpkgs.nixlore.dev>
-References: <86591@nixpkgs.nixlore.dev>
+Subject: fontconfig: Enable color emoji as a fallback
+Date: Sat, 02 May 2020 16:29:57 +0000
+Message-ID: <86601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86591#issuecomment-622979035
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86601
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't merge because of incompatibility with `kodi`. We should update to `4.0.5` instead. Maybe I'll file a PR today.
+**Describe the bug**
+Without this config, many emoji are rendered as black-and-white. This makes me sad.
 
-https://github.com/Pulse-Eight/libcec/releases/tag/libcec-5.0.0
-> not compatible with Kodi 18.x.
+Enter https://github.com/stove-panini/fontconfig-emoji - see the readme for a full breakdown.
+
+To make it work best, the DejaVu font needs to be disabled, because it has B&W emoji embedded. [Vera](https://en.wikipedia.org/wiki/Bitstream_Vera#Licensing_and_expansion) doesn't, and it is an ancestor of DejaVu, so that could be used as a replacement for the default system font.
+
+So this issue is about if this config should be included by default and if DejaVu should be replaced as a default font.
+
+IMHO, NixOS should default to configurations that most people would pick, and I'd argue that the most common way to see emoji nowadays is in full color. 
+
+@jtojnar @matthewbauer 
+
+Maintainer information:
+```yaml
+module: fonts
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86601
