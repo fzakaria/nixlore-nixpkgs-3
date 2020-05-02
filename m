@@ -1,45 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmfile: 0.106.3 -> 0.114.0
-Date: Sat, 02 May 2020 11:33:06 +0000
-Message-ID: <86573.patch.a9ce47ad8f88@nixpkgs.nixlore.dev>
-In-Reply-To: <86573@nixpkgs.nixlore.dev>
-References: <86573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] x264: unset AS for aarch32 as well
+Date: Sat, 02 May 2020 11:41:26 +0000
+Message-ID: <86574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86573/commits/a9ce47ad8f881fff31cfe10fb5a15e839019bd6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86574
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helmfile/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
-index 1318ff003de3..628ae10f11b7 100644
---- a/pkgs/applications/networking/cluster/helmfile/default.nix
-+++ b/pkgs/applications/networking/cluster/helmfile/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildGoModule, fetchFromGitHub, makeWrapper, kubernetes-helm, ... }:
- 
--let version = "0.106.3"; in
-+let version = "0.114.0"; in
- 
- buildGoModule {
-   pname = "helmfile";
-@@ -10,12 +10,12 @@ buildGoModule {
-     owner = "roboll";
-     repo = "helmfile";
-     rev = "v${version}";
--    sha256 = "0pwkkgdcj9vx6nk574iaqwn074qfpgqd1c44d3kr3xdbac89yfyf";
-+    sha256 = "0486wcfizi8xljr29mznc4p11ggz4rvk5n53qvb30f7ry4ncc8n5";
-   };
- 
-   goPackagePath = "github.com/roboll/helmfile";
- 
--  modSha256 = "1yv2b44qac0rms66v0qg13wsga0di6hwxa4dh2l0b1xvaf75ysay";
-+  modSha256 = "0j7w12rrnsv2h5v0bqh6sjq9anm51zs0p3nzlhwsksw9c98r9avk";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Fixes `armv7l` build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Checked with `nix-build --check -A pkgs.x264`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86574
+base-commit: 1f4f3f346d3cc6c77579a49af01e8a42894d254a
