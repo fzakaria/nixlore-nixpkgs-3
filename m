@@ -1,39 +1,87 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] php.buildPecl: Make it possible for PECLs to depend on other PECLs, fix apcu_bc and couchbase
-Date: Sat, 02 May 2020 21:42:37 +0000
-Message-ID: <86614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] php.buildPecl: Allow PECLs to depend on other PECLs
+Date: Sat, 02 May 2020 21:42:38 +0000
+Message-ID: <86614.patch.9f09253e521b@nixpkgs.nixlore.dev>
+In-Reply-To: <86614@nixpkgs.nixlore.dev>
+References: <86614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86614/commits/9f09253e521bbddabd6a7faf5803fffceba7b03c
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-- Some PECLs depend on other PECLs and, like internal PHP extension dependencies, need to be loaded in the correct order. This makes this possible by adding the argument `peclDeps` to `buildPecl`, which adds the extension to `buildInputs` and is treated the same way as
-`internalDeps` when the extension config is generated.
-
-- Fix an issue brought up in #86463, where the `apcu_bc` extension isn't loaded correctly since it produces a `.so` with a different name than the extension name. Also, the `apcu` extension has to be loaded and loaded prior to loading this extension.
-
-- The `couchbase` extension depends on the `igbinary` PECL which needs to be loaded and loaded prior to it. It also seems like the `pcs` extension isn't actually needed - it at least builds and loads without it. Since the `pcs` extension dependency was the reason `couchbase` didn't build on
-PHP 7.4 it now does. I don't have any couchbase testing setup, though, so I can't verify that the extension _really_ works - if anyone does, help with testing would be greatly appreciated.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Some PECLs depend on other PECLs and, like internal PHP extension
+dependencies, need to be loaded in the correct order. This makes this
+possible by adding the argument "peclDeps" to buildPecl, which adds
+the extension to buildInputs and is treated the same way as
+internalDeps when the extension config is generated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86614
-base-commit: d373d80b1207d52621961b16aa4a3438e4f98167
+ pkgs/build-support/build-pecl.nix             | 4 +++-
+ pkgs/development/interpreters/php/default.nix | 8 ++++----
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/build-pecl.nix b/pkgs/build-support/build-pecl.nix
+index f43205f24c5c..d75d3cf943a0 100644
+--- a/pkgs/build-support/build-pecl.nix
++++ b/pkgs/build-support/build-pecl.nix
+@@ -3,6 +3,7 @@
+ { pname
+ , version
+ , internalDeps ? []
++, peclDeps ? []
+ , buildInputs ? []
+ , nativeBuildInputs ? []
+ , postPhpize ? ""
+@@ -16,11 +17,12 @@
+ 
+ stdenv.mkDerivation (args // {
+   name = "php-${pname}-${version}";
++  extensionName = pname;
+ 
+   inherit src;
+ 
+   nativeBuildInputs = [ autoreconfHook re2c ] ++ nativeBuildInputs;
+-  buildInputs = [ php ] ++ buildInputs;
++  buildInputs = [ php ] ++ peclDeps ++ buildInputs;
+ 
+   makeFlags = [ "EXTENSION_DIR=$(out)/lib/php/extensions" ] ++ makeFlags;
+ 
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index ac0ab2196afa..8ccb0e546410 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -67,7 +67,7 @@ let
+               getDepsRecursively = extensions:
+                 let
+                   deps = lib.concatMap
+-                           (ext: ext.internalDeps or [])
++                           (ext: (ext.internalDeps or []) ++ (ext.peclDeps or []))
+                            extensions;
+                 in
+                   if ! (deps == []) then
+@@ -86,12 +86,12 @@ let
+                   (map (ext:
+                     let
+                       extName = getExtName ext;
++                      phpDeps = (ext.internalDeps or []) ++ (ext.peclDeps or []);
+                       type = "${lib.optionalString (ext.zendExtension or false) "zend_"}extension";
+                     in
+                       lib.nameValuePair extName {
+                         text = "${type}=${ext}/lib/php/extensions/${extName}.so";
+-                        deps = lib.optionals (ext ? internalDeps)
+-                          (map getExtName ext.internalDeps);
++                        deps = map getExtName phpDeps;
+                       })
+                     (enabledExtensions ++ (getDepsRecursively enabledExtensions)));
+ 
+@@ -112,7 +112,7 @@ let
+                   phpIni = "${phpWithExtensions}/lib/php.ini";
+                   unwrapped = php;
+                   tests = nixosTests.php;
+-                  inherit (php-packages) packages extensions;
++                  inherit (php-packages) packages extensions buildPecl;
+                   meta = php.meta // {
+                     outputsToInstall = [ "out" ];
+                   };
