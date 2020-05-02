@@ -1,15 +1,24 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin-abc: 0.21.3 -> 0.21.5
-Date: Sat, 02 May 2020 08:46:20 +0000
-Message-ID: <86517.merged.1588409180@nixpkgs.nixlore.dev>
-In-Reply-To: <86517@nixpkgs.nixlore.dev>
-References: <86517@nixpkgs.nixlore.dev>
+Subject: Re: Bluetooth (bluez) + pulseaudio doesn't support hot swap audio
+Date: Sat, 02 May 2020 08:50:34 +0000
+Message-ID: <86441.c622896075@nixpkgs.nixlore.dev>
+In-Reply-To: <86441@nixpkgs.nixlore.dev>
+References: <86441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86517
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86441#issuecomment-622896075
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b45e6f22f36115624b6b8661de00c6a96724a32f.
+Maybe something interesting will come up in:
+
+```
+journalctl --user pulseaudio.service
+```
+
+Open in 1 terminal, while in another you:
+
+1. `systemctl --user restart pulseaudio`
+2. Connect to the bluetooth speaker and reproduce that state where you have to restart pulseaudio.
