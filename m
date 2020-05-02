@@ -2,14 +2,14 @@ From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] init meshio at 4.0.12 and init pygmsh at 6.1.1
 Date: Sat, 02 May 2020 07:10:33 +0000
-Message-ID: <86518.c622769847@nixpkgs.nixlore.dev>
+Message-ID: <86518.reopened.1588403433@nixpkgs.nixlore.dev>
 In-Reply-To: <86518@nixpkgs.nixlore.dev>
 References: <86518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86518#issuecomment-622769847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86518
 X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There we go.
+Reopened.
