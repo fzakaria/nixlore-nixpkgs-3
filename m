@@ -1,97 +1,39 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to build SciPy with lapack-reference
-Date: Sat, 02 May 2020 21:25:58 +0000
-Message-ID: <86613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] php.buildPecl: Make it possible for PECLs to depend on other PECLs, fix apcu_bc and couchbase
+Date: Sat, 02 May 2020 21:42:37 +0000
+Message-ID: <86614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86613
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86614
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-It's impossible to build SciPy (or NumPy) with netlib.org's BLAS currently using the new BLAS/LAPACK switching mechanism.
 
-SciPy won't build and NumPy does not detect any BLAS/LAPACK.
+###### Motivation for this change
+- Some PECLs depend on other PECLs and, like internal PHP extension dependencies, need to be loaded in the correct order. This makes this possible by adding the argument `peclDeps` to `buildPecl`, which adds the extension to `buildInputs` and is treated the same way as
+`internalDeps` when the extension config is generated.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Pin yourself to `nixos-unstable-small` (rev: `3b00e78e63b6539369821660245cd579f6723b58"`, latest available at the moment.)
-2. Switch using LAPACK/BLAS switching mechanism to `lapack-reference` (i.e. netlib.org)
-3. Build: `python.withPackages (ps: [ps.numpy ps.scipy])`.
+- Fix an issue brought up in #86463, where the `apcu_bc` extension isn't loaded correctly since it produces a `.so` with a different name than the extension name. Also, the `apcu` extension has to be loaded and loaded prior to loading this extension.
 
-Quick `nix-shell` snippet:
-```nix
-let ourNixpkgs = 
-  builtins.fetchGit {
-  # Descriptive name to make the store path easier to identify
-  name = "nixos-unstable-small-2020-05-02";
-  url = "https://github.com/nixos/nixpkgs-channels/";
-  # Commit hash for nixos-unstable as of 2020-05-02
-  # `git ls-remote https://github.com/nixos/nixpkgs-channels nixos-unstable`
-  ref = "refs/heads/nixos-unstable-small";
-  rev = "3b00e78e63b6539369821660245cd579f6723b58";
-};
-in
-{ blasProvider ? "openblasCompat"
-, lapackProvider ? blasProvider
-, pkgs ? import ourNixpkgs {
-  config.allowUnfree = blasProvider == "mkl";
-  overlays = [(self: super: {
-      blas = super.blas.override {
-        blasProvider = super.${blasProvider};
-      };
-      lapack = super.lapack.override {
-        lapackProvider = super.${lapackProvider};
-      };
-    })];
-}
-, pythonPackageName ? "python3"
-, python ? pkgs.${pythonPackageName}}:
-rec {
-  pythonDependencies = (python.withPackages
-  (ps: [
-    ps.numpy
-    ps.scipy
-  ]));
+- The `couchbase` extension depends on the `igbinary` PECL which needs to be loaded and loaded prior to it. It also seems like the `pcs` extension isn't actually needed - it at least builds and loads without it. Since the `pcs` extension dependency was the reason `couchbase` didn't build on
+PHP 7.4 it now does. I don't have any couchbase testing setup, though, so I can't verify that the extension _really_ works - if anyone does, help with testing would be greatly appreciated.
 
-  shell = pkgs.mkShell {
-    buildInputs = with pkgs; [
-      pythonDependencies
-    ];
-  };
-};
-```
+###### Things done
 
-Now, you can test with `nix-shell $THE_FILE -A shell --argstr blasProvider "lapack-reference"`.
-
-**Expected behavior**
-An environment with SciPy/NumPy compiled against netlib.org's BLAS.
-
-**Additional context**
-Recent PRs have been made (#85799) notably to fix ongoing issues with BLAS, that might be a regression or this scenario has not been tested yet.
-
-**Notify maintainers**
-@matthewbauer @FRidh @bhipple (according to what I've seen on the PRs).
-
-**Metadata**
-(not really relevant but well, I follow instructions)
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.8-arch1-1, Arch Linux, noversion`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixpkgs-20.09pre221715.5f814bf9cc4"`
- - channels(raito): `"nixpkgs-20.09pre221715.5f814bf9cc4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-attribute: lapack-reference
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/86613
+GitHub: https://github.com/NixOS/nixpkgs/pull/86614
+base-commit: d373d80b1207d52621961b16aa4a3438e4f98167
