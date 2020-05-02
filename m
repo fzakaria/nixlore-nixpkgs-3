@@ -1,37 +1,64 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] php.extensions.pcs: Mark broken in 7.3, add tokenizer dependency
-Date: Sat, 02 May 2020 21:42:40 +0000
-Message-ID: <86614.patch.2f1f359692a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] php.extensions.couchbase: Fix build and runtime loading
+Date: Sat, 02 May 2020 21:42:41 +0000
+Message-ID: <86614.patch.fa4c995d0e80@nixpkgs.nixlore.dev>
 In-Reply-To: <86614@nixpkgs.nixlore.dev>
 References: <86614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86614/commits/2f1f359692a4af926f5e39653e7ea06f29a4c485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86614/commits/fa4c995d0e8031be38c226284e45fb7d5a97e9a1
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pcs extension fails to load at runtime with PHP 7.3, so let's mark
-it broken from 7.3 onwards. It also depends on the tokenizer internal
-extension.
+The couchbase extension depends on the igbinary PECL which needs to be
+loaded and loaded prior to it. It also seems like the pcs extension
+isn't actually needed - it at least builds and loads without it. Since
+the pcs extension dependency was the reason couchbase didn't build on
+PHP 7.4 it now does, so let's unmark it broken.
 ---
- pkgs/top-level/php-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/php-packages.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 73d436c80776..1f49a145c694 100644
+index 1f49a145c694..ff9e96f8b971 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -562,8 +562,10 @@ in
+@@ -346,13 +346,6 @@ in
+       version = "2.6.1";
+       pname = "couchbase";
  
-       sha256 = "0d4p1gpl8gkzdiv860qzxfz250ryf0wmjgyc8qcaaqgkdyh5jy5p";
+-      buildInputs = [
+-        pkgs.libcouchbase
+-        pkgs.zlib
+-        php.extensions.igbinary
+-        php.extensions.pcs
+-      ];
+-
+       src = pkgs.fetchFromGitHub {
+         owner = "couchbase";
+         repo = "php-couchbase";
+@@ -361,7 +354,14 @@ in
+       };
  
-+      internalDeps = [ php.extensions.tokenizer ];
+       configureFlags = [ "--with-couchbase" ];
 +
++      buildInputs = [
++        pkgs.libcouchbase
++        pkgs.zlib
++      ];
+       internalDeps = [ php.extensions.json ];
++      peclDeps = [ php.extensions.igbinary ];
++
+       patches = [
+         (pkgs.writeText "php-couchbase.patch" ''
+           --- a/config.m4
+@@ -388,7 +388,6 @@ in
+       ];
+ 
        meta.maintainers = lib.teams.php.members;
 -      meta.broken = isPhp74; # Build error
-+      meta.broken = isPhp73; # Runtime failure on 7.3, build error on 7.4
      };
  
-     pdo_oci = buildPecl rec {
+     event = buildPecl {
