@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-udeps: 0.1.10 -> 0.1.11
-Date: Sat, 02 May 2020 04:15:41 +0000
-Message-ID: <86526.patch.45f542970d2c@nixpkgs.nixlore.dev>
-In-Reply-To: <86526@nixpkgs.nixlore.dev>
-References: <86526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] directfb: fix build on 32-bit arm with glibc >= 2.28
+Date: Sat, 02 May 2020 04:17:34 +0000
+Message-ID: <86527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86526/commits/45f542970d2c596d60ae0054a31a9c9a1e253744
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86527
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-udeps/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/cargo-udeps/default.nix b/pkgs/development/tools/rust/cargo-udeps/default.nix
-index ca347ca22dee..a6089ffeac2d 100644
---- a/pkgs/development/tools/rust/cargo-udeps/default.nix
-+++ b/pkgs/development/tools/rust/cargo-udeps/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-udeps";
--  version = "0.1.10";
-+  version = "0.1.11";
- 
-   src = fetchFromGitHub {
-     owner = "est31";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1xmlpn4j5lhbzd9icb3nga5irfknmxfml9sn677d9z6fwfjfpa0l";
-+    sha256 = "1drz0slv33p4spm52sb5lnmpb83q8l7k3cvp0zcsinbjv8glvvnv";
-   };
- 
--  cargoSha256 = "1si95pdhbi6pa94gh9vip95n37im6kcfsgslpnibck2157pg4la6";
-+  cargoSha256 = "13ynab3s563n2xwkls7nmksis0ngx5klw9wc9bpnxgc5na9k84ll";
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
+Build fix. Most platforms don't build the affected module, but I've included the patch on all platforms so that it doesn't rot.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86527
+base-commit: 5dbc4f7fda6609d14a871e5dabb4c81c25cc9d91
