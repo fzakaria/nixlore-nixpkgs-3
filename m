@@ -1,15 +1,22 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] genpass: init at 0.4.1
-Date: Sat, 02 May 2020 00:44:46 +0000
-Message-ID: <86504.r404483417@nixpkgs.nixlore.dev>
-In-Reply-To: <86504@nixpkgs.nixlore.dev>
-References: <86504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doas: init
+Date: Sat, 02 May 2020 00:54:25 +0000
+Message-ID: <86488.rc418801108@nixpkgs.nixlore.dev>
+In-Reply-To: <86488.patch.446fb0097af6@nixpkgs.nixlore.dev>
+References: <86488@nixpkgs.nixlore.dev> <86488.patch.446fb0097af6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86504#pullrequestreview-404483417
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86488#discussion_r418801108
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -67,6 +67,7 @@ in
+>    deluge = handleTest ./deluge.nix {};
+>    dhparams = handleTest ./dhparams.nix {};
+>    dnscrypt-proxy2 = handleTestOn ["x86_64-linux"] ./dnscrypt-proxy2.nix {};
+> +  doas = handleTestOn ["x86_64-linux"] ./doas.nix {};
+
+Is there any reason for the test to be x86-64 only? The sudo one isn't.
