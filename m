@@ -1,25 +1,34 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell: to-do list of potentially out-dated overrides
-Date: Sat, 02 May 2020 03:20:38 +0000
-Message-ID: <86500.c622661252@nixpkgs.nixlore.dev>
-In-Reply-To: <86500@nixpkgs.nixlore.dev>
-References: <86500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] init meshio at 4.0.12 and init pygmsh at 6.1.1
+Date: Sat, 02 May 2020 03:20:51 +0000
+Message-ID: <86518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86500#issuecomment-622661252
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86518
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nixpkgs/pkgs/development/haskell-modules/configuration-nix.nix
-> Line 685 in 4b942e8
-> https://github.com/spacchetti/spago/issues/510 
+###### Motivation for this change
+Add packages.
 
-I'm not sure exactly what to do about this.
+Thanks to `energizer` on IRC for the help with `meshio`.
 
-The upstream issue was closed because it is meant to work the way they have it working, so it is something we have to workaround in nixpkgs.  I think it is nice to have the issue linked there to give some context why we have to do this hacky thing.
+###### Things done
 
-Although if you'd like to remove the issue link, I'd be fine with that as well.  What we are doing should be explained in our code as well.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I checked this off, given that I think we should keep in the link, but if you want to keep it unchecked, please feel free to uncheck this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86518
+base-commit: 921a4ec9c173ca18e824eb97774c2d6dc3e0a2e4
