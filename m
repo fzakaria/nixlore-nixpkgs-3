@@ -1,35 +1,32 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Benjamin Herr" <ben@0x539.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] silence warning from #63103 in encrypted-devices.nix
-Date: Sat, 02 May 2020 10:45:44 +0000
-Message-ID: <86567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] silence warning from #63103 in encrypted-devices.nix
+Date: Sat, 02 May 2020 10:45:45 +0000
+Message-ID: <86567.patch.4a41762c515e@nixpkgs.nixlore.dev>
+In-Reply-To: <86567@nixpkgs.nixlore.dev>
+References: <86567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86567/commits/4a41762c515e9bcf5074e262ccbc43c7f107aa20
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #80504.
-
-###### Motivation for this change
-
-At least one 20.03 user was confused by the warning they didn't cause.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 0f5acc5ebe23e3c3d315900cf840d2ce0595d0d7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86567
-base-commit: 9c4b22793ee2ff61615acf65f0903280c9b542f5
+ nixos/modules/tasks/encrypted-devices.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/encrypted-devices.nix b/nixos/modules/tasks/encrypted-devices.nix
+index 2c9231f55236..bc0933f16fec 100644
+--- a/nixos/modules/tasks/encrypted-devices.nix
++++ b/nixos/modules/tasks/encrypted-devices.nix
+@@ -65,7 +65,7 @@ in
+     boot.initrd = {
+       luks = {
+         devices =
+-          map (dev: { name = dev.encrypted.label; device = dev.encrypted.blkDev; } ) keylessEncDevs;
++          builtins.listToAttrs (map (dev: { name = dev.encrypted.label; value = { device = dev.encrypted.blkDev; }; }) keylessEncDevs);
+         forceLuksSupportInInitrd = true;
+       };
+       postMountCommands =
