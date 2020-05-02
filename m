@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdfonts: reuse individual fonts
-Date: Sat, 02 May 2020 08:54:21 +0000
-Message-ID: <86459.c622900821@nixpkgs.nixlore.dev>
-In-Reply-To: <86459@nixpkgs.nixlore.dev>
-References: <86459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python: introduce NIX_PYTHONPREFIX in order to set site.PREFIXES (20.03 backport)
+Date: Sat, 02 May 2020 08:59:56 +0000
+Message-ID: <86487.merged.1588409996@nixpkgs.nixlore.dev>
+In-Reply-To: <86487@nixpkgs.nixlore.dev>
+References: <86487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86459#issuecomment-622900821
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86487
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another option would be to add those to top-level in all-packages.nix. I noticed that there already is terminus-nerdfont and inconsolata-nerdfont.
-
-Oh no please don't do that! These were temporary "fixes" (kept for backwards compatibility) to the problem that nerdfonts were much more annoying to install before https://github.com/NixOS/nixpkgs/pull/84858 . Thanks to you that change is taken once step further :).
+Merged into staging-20.03 as 9c3d0d4d9a45734addacfb5bd28c575f6b5cbc7e.
