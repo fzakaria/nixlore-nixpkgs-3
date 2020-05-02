@@ -1,40 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] endless-sky: 0.9.11 -> 0.9.12
-Date: Sat, 02 May 2020 08:07:35 +0000
-Message-ID: <86552.patch.d3427273e954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endless-sky: 0.9.11 -> 0.9.12
+Date: Sat, 02 May 2020 08:10:08 +0000
+Message-ID: <86552.r404509750@nixpkgs.nixlore.dev>
 In-Reply-To: <86552@nixpkgs.nixlore.dev>
 References: <86552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86552/commits/d3427273e954ac2ba4e0d9f2b2e67ae47d18b227
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86552#pullrequestreview-404509750
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/endless-sky/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/games/endless-sky/default.nix b/pkgs/games/endless-sky/default.nix
-index f0950cf4d349..76ab6542a7f3 100644
---- a/pkgs/games/endless-sky/default.nix
-+++ b/pkgs/games/endless-sky/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- let
--  version = "0.9.11";
-+  version = "0.9.12";
- 
- in
- stdenv.mkDerivation {
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-     owner = "endless-sky";
-     repo = "endless-sky";
-     rev = "v${version}";
--    sha256 = "0f4svg448bg8qx49f8fr8l4yzks7an6673jwgva15p3zzfxy6w03";
-+    sha256 = "1hly68ljm7yv01jfxyr7g6jivhj0igg6xx7vi92zqymick0hlh7a";
-   };
- 
-   enableParallelBuilding = true;
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
