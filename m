@@ -1,17 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git man page references files that do not exist
-Date: Sat, 02 May 2020 07:19:53 +0000
-Message-ID: <86022.c622781229@nixpkgs.nixlore.dev>
-In-Reply-To: <86022@nixpkgs.nixlore.dev>
-References: <86022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Init privacyIDEA packages and modules
+Date: Sat, 02 May 2020 11:31:59 +0000
+Message-ID: <85687.rc418947363@nixpkgs.nixlore.dev>
+In-Reply-To: <85687.patch.f1f0e82c5093@nixpkgs.nixlore.dev>
+References: <85687@nixpkgs.nixlore.dev> <85687.patch.f1f0e82c5093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86022#issuecomment-622781229
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85687#discussion_r418947363
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe a split output will be more appropriate... Debian splits it:
+> diff --git a/pkgs/development/python-modules/flask-versioned/default.nix b/pkgs/development/python-modules/flask-versioned/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    sha256 = "1wim9hvx7lxzfg35c0nc7p34j4vw9mzisgijlz4ibgykah4g1y37";
+> +  };
+> +
+> +  propagatedBuildInputs = [ flask ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Flask plugin to rewrite file paths to add version info";
+> +    homepage = https://github.com/pilt/flask-versioned;
 
-https://packages.debian.org/sid/all/git-doc/filelist
+Please put the URL in the `homepage` field into quotes (RFC45).
