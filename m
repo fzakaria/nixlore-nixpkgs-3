@@ -1,17 +1,33 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fontconfig: Enable color emoji as a fallback
-Date: Sat, 02 May 2020 22:19:07 +0000
-Message-ID: <86601.c623022835@nixpkgs.nixlore.dev>
-In-Reply-To: <86601@nixpkgs.nixlore.dev>
-References: <86601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] latte-dock: 0.9.10 -> 0.9.11
+Date: Sat, 02 May 2020 22:22:06 +0000
+Message-ID: <86617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86601#issuecomment-623022835
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86617
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes the link i gave renders color emoji for me on Chrome and on my android phone. If you have B&W emoji, you now know which problem I'd like to fix ;)
+###### Motivation for this change
+Update latte-dock.
 
-Your example link specifically uses an emoji font, which is not the case most of the web.
+###### Things done
+Version bump
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86617
+base-commit: d6fcf36e47839eea3acb854c2831b49b6aa03d98
