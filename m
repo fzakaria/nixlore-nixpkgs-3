@@ -1,25 +1,21 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslinux: add uefi support
-Date: Sat, 02 May 2020 09:50:36 +0000
-Message-ID: <85094.rc418938336@nixpkgs.nixlore.dev>
-In-Reply-To: <85094.patch.a09878c20568@nixpkgs.nixlore.dev>
-References: <85094@nixpkgs.nixlore.dev> <85094.patch.a09878c20568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ACME test cleanups
+Date: Sat, 02 May 2020 11:33:19 +0000
+Message-ID: <85503.c622939509@nixpkgs.nixlore.dev>
+In-Reply-To: <85503@nixpkgs.nixlore.dev>
+References: <85503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85094#discussion_r418938336
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85503#issuecomment-622939509
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
-> @@ -1,14 +1,16 @@
-> -{ stdenv, fetchFromRepoOrCz, fetchurl, nasm, perl, python3, libuuid, mtools, makeWrapper }:
-> +{ stdenv, fetchgit, fetchurl, fetchpatch, nasm, perl, python3, libuuid, mtools, makeWrapper }:
->  
->  stdenv.mkDerivation {
-> -  name = "syslinux-2019-02-07";
-> +  pname = "syslinux";
-> +  version = "2019-02-07";
+@emilazy  This did a great work on making the acme server infrastructure reusable for other vm tests that also involve acme certificates! :heart: 
 
-Sorry, last thing, the version should be `version = "unstable-20190207";`
+Do you have any plans on moving more of the tooling into `common/acme/*`?
+
+I could imagine the `acme` and `dnsserver` machine configurations being moved there entirely, and `networking.nameservers = lib.mkForce [ nodes.dnsserver.config.networking.primaryIPAddress ];` also being part of `./common/acme/client`.
+
+Once the acme tooling is easy usable elsewhere, we could then stop setting `enableACME` to false in some other VM tests.
