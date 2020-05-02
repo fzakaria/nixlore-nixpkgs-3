@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libosmium: 2.15.4 -> 2.15.5
-Date: Sat, 02 May 2020 15:26:36 +0000
-Message-ID: <86597.patch.bcebd1969ae4@nixpkgs.nixlore.dev>
-In-Reply-To: <86597@nixpkgs.nixlore.dev>
-References: <86597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: CONFIG_HIDRAW=y
+Date: Sat, 02 May 2020 15:39:52 +0000
+Message-ID: <86598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86597/commits/bcebd1969ae4314ea53184855f7676409407f1de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86598
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libosmium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libosmium/default.nix b/pkgs/development/libraries/libosmium/default.nix
-index e6abe620aaf0..29edf37d80ef 100644
---- a/pkgs/development/libraries/libosmium/default.nix
-+++ b/pkgs/development/libraries/libosmium/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libosmium";
--  version = "2.15.4";
-+  version = "2.15.5";
- 
-   src = fetchFromGitHub {
-     owner = "osmcode";
-     repo = "libosmium";
-     rev = "v${version}";
--    sha256 = "0mlcvqrhp40bzj5r5j9nfc5vbis8hmzcq9xi8jylkciyydaynhz4";
-+    sha256 = "1f21dzzkxzi74hv17fs9kb2w6indqvvm4lkxclz4j4x98k8q3n59";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+The linux kernel [arm64 default config](https://github.com/torvalds/linux/blob/master/arch/arm64/configs/defconfig) doesn't include HIDRAW. The kernel docs list this option as "If unsure, say Y". It's been enabled in x86_64 since [12 years ago](https://github.com/torvalds/linux/commit/622e3f28e50fe30cc199c735440cd7c75e0033b0). It's also been in [OpenWRT](https://dev.archive.openwrt.org/ticket/11145.html) for 5 years. I'm not sure why it's not on by default for arm64.
+
+Motivation for this change is feature parity between platforms. I was able to do hidraw input on my desktop and on rpi4 (with rpi kernel), but not an rpi3 with linuxPackages built for aarch64.
+
+That said, I'm not very knowledgeable about kernel modules, and the warning on top of `common-config.nix` sounds scary :) so I'd appreciate someone with more experience weighing in if this is as harmless as it looks, or if we should be more careful with the change.
+
+I tested this by enabling HIDRAW via kernelPatches, works as expected.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86598
+base-commit: 31eb2eff1b6531587e4297c5f54d963b9b870473
