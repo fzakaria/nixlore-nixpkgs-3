@@ -1,53 +1,35 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wxGTK31: fails with `with Gtk2 = false;`
-Date: Sat, 02 May 2020 19:30:00 +0000
-Message-ID: <86609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sooperlooper: unstable-2016-07-19 -> unstable-2019-09-30
+Date: Sat, 02 May 2020 19:45:55 +0000
+Message-ID: <86610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86609
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86610
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-building `wxGTK31 { withGtk2 = false; }` fails
-after af87f13d0c9ace72a46553de1208755fb52aaa22 by @lovesegfault in #85802
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build -E '(import ./. {}).wxGTK31.override { withGtk2 = false; }'`
+Version update + added alsaLib and fftw dependencies
 
-**Additional context**
+Supersedes https://github.com/NixOS/nixpkgs/pull/86607
 
-current failure
-```
-configure: error:
-The development files for GTK+ were not found. For GTK+ 2, please
-ensure that pkg-config is in the path and that gtk+-2.0.pc is
-installed. For GTK+ 1.2 please check that gtk-config is in the path,
-and that the version is 1.2.3 or above. Also check that the
-libraries returned by 'pkg-config gtk+-2.0 --libs' or 'gtk-config
---libs' are in the LD_LIBRARY_PATH or equivalent.
-```
-This prevents `kicad-unstable` from building (i think this is the only package using wxGTK31 without gtk2)
+###### Things done
 
-updating `gtk 3.x` to `3.24.20` also fails, but with more colours
-
-3.24.20 failure
-```
-meson.build:990:0: ERROR: Program(s) ['check-version.py'] not found or not executable
-```
-**Notify maintainers**
-@vcunat @lethalman @worldofpeace @7c6f434c
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: wxGTK31
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/86609
+GitHub: https://github.com/NixOS/nixpkgs/pull/86610
+base-commit: e9e2f81590b1f1d306af328d03e6ab209ccb2a89
