@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circleci-cli: 0.1.6949 -> 0.1.7179
-Date: Sat, 02 May 2020 05:08:42 +0000
-Message-ID: <86536.patch.516d984343c6@nixpkgs.nixlore.dev>
-In-Reply-To: <86536@nixpkgs.nixlore.dev>
-References: <86536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/steam: init
+Date: Sat, 02 May 2020 05:08:55 +0000
+Message-ID: <86480.rc418901541@nixpkgs.nixlore.dev>
+In-Reply-To: <86480.rc418900430@nixpkgs.nixlore.dev>
+References: <86480@nixpkgs.nixlore.dev> <86480.rc418900430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86536/commits/516d984343c64ed648290b7122b423c7f838743c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480#discussion_r418901541
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/circleci-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  config = mkIf cfg.enable {
+> +    hardware.opengl = { # glXchooseVisual failed https://github.com/NixOS/nixpkgs/issues/47932
+> +      enable = true;
+> +      driSupport32Bit = true;
+> +    };
+> +
+> +    # optionally enable 32bit pulseaudio support if pulseaudio is enabled
+> +    hardware.pulseaudio.support32Bit = true;
 
-diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
-index fde1c68d34d0..5b3b728ea986 100644
---- a/pkgs/development/tools/misc/circleci-cli/default.nix
-+++ b/pkgs/development/tools/misc/circleci-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "circleci-cli";
--  version = "0.1.6949";
-+  version = "0.1.7179";
- 
-   src = fetchFromGitHub {
-     owner = "CircleCI-Public";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0r64m4lcm9w0rzi61rsi3sm719ydwiv5axxnikwhzmvkdz0rd7dq";
-+    sha256 = "0md6y2rnzhkpxc2pm3c46jrhwicrswy9qlr6a4mmvpjq1imj1hjq";
-   };
- 
--  modSha256 = "199ai38knp50mjjhddjd70qfwx63c69rf7ddw4hpzgx5cm5a04q2";
-+  modSha256 = "169d0mm52l6w6jln5ak6zkh97q65m9jpg3bm8qll6sfrmrnfncfi";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X github.com/CircleCI-Public/circleci-cli/version.Version=${version}" ];
- 
+Alternatively, you could just enable pulseaudio too. Is there any reason why you might not want pulse if you use Steam?
