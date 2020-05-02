@@ -1,15 +1,43 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bats: 1.1.0 -> 1.2.0
-Date: Sat, 02 May 2020 10:54:01 +0000
-Message-ID: <86513.merged.1588416841@nixpkgs.nixlore.dev>
-In-Reply-To: <86513@nixpkgs.nixlore.dev>
-References: <86513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.11.1 -> 0.12.0
+Date: Sat, 02 May 2020 10:57:05 +0000
+Message-ID: <86511.c622935119@nixpkgs.nixlore.dev>
+In-Reply-To: <86511@nixpkgs.nixlore.dev>
+References: <86511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86513
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86511#issuecomment-622935119
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5958dd0e25c5827f30df55ddacaee0df1d4ea0a0.
+```sh
+$ /nix/store/pacx0l3sibn7cv8lk75drkbxf27iz7fw-atlantis-0.12.0/bin/atlantis help
+Terraform Pull Request Automation
+
+Usage:
+  atlantis [command]
+
+Available Commands:
+  help        Help about any command
+  server      Start the atlantis server
+  testdrive   Start a guided tour of Atlantis
+  version     Print the current Atlantis version
+
+Flags:
+  -h, --help   help for atlantis
+
+Use "atlantis [command] --help" for more information about a command.
+```
+
+binary is present and runs
+
+```sh
+$ tree /nix/store/pacx0l3sibn7cv8lk75drkbxf27iz7fw-atlantis-0.12.0/
+/nix/store/pacx0l3sibn7cv8lk75drkbxf27iz7fw-atlantis-0.12.0/
+└── bin
+    └── atlantis
+```
+
+Amount of files is what is expected (only the binary under `bin`)
