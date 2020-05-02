@@ -1,17 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: refactor pnames and derivations headers
-Date: Sat, 02 May 2020 16:40:18 +0000
-Message-ID: <86430.c622981031@nixpkgs.nixlore.dev>
-In-Reply-To: <86430@nixpkgs.nixlore.dev>
-References: <86430@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect rendering of services.picom.settings in configuration.nix man page
+Date: Sat, 02 May 2020 16:46:39 +0000
+Message-ID: <86402.c622981844@nixpkgs.nixlore.dev>
+In-Reply-To: <86402@nixpkgs.nixlore.dev>
+References: <86402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86430#issuecomment-622981031
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86402#issuecomment-622981844
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes that is an argument for having it in `name` but I consider `parseDrvName` a hack (either Nix cares about package versions, and then it should support `version` attribute, or it does not, and versions should be handled only in Nixpkgs and `builtins.parseDrvName` removed, see https://github.com/NixOS/nixos-homepage/issues/306#issuecomment-605781929 for more discussion) so maybe we should not worry about it too much.
+Thank you for opening an issue, I did notice this a while ago but I had forgotten about it.
 
-Until this issue is resolved, I am uncertain which variant should we promote. Maybe we can side-step it by recommending `2020-03-13-unstable` in versions.
+The type is actually correct: these `settings` options are inherently complex because they map a subset of Nix to a configuration format (JSON, INI, etc.). When you unfold their type (which is what the manual shows) it can get really complicated or even infinite if the type is recursive. 
+The problem is the readily solved manually adding a meaningful description instead of letting ~Gollum~ Nix generate one.
+
+This brings us to the second issue: the "sss" come from the implementation of the `listOf` type description, which is something like this
+```
+listOf = type: {
+  ...
+  description = "list of ${type.description}s"
+}
+```
+This works as inteded for the simple case of a "primitive" type like `listOf int`, which gives "a list of ints" but produces `list of list of list ofs intsss` when nested multiple times.
+As you said, this could be addressed by moving away from the current natural language kind of description to something more structured, using brackets. I'm not so sure about this, though.
+
+Currently I'm working on a cleanup of the picom module, when done the description would read
+
+![picom.settings](https://user-images.githubusercontent.com/2817565/80870183-2109bc00-8ca5-11ea-969a-6e6ee2ecdcde.png)
