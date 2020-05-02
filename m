@@ -1,58 +1,32 @@
-From: "Karsten Heymann" <karsten.heymann@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sooperlooper: Add alsa library build dependency
-Date: Sat, 02 May 2020 18:43:50 +0000
-Message-ID: <86607.patch.f824c77cf20b@nixpkgs.nixlore.dev>
-In-Reply-To: <86607@nixpkgs.nixlore.dev>
-References: <86607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcec: 4.0.4 -> 4.0.5
+Date: Sat, 02 May 2020 19:09:48 +0000
+Message-ID: <86608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86607/commits/f824c77cf20bcd9d114b0d966d6874559073714b
-X-GitHub-Login: kasimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86608
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, sooperlooper is built without alsa support:
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/86591
 
-    checking alsa/asoundlib.h usability... no
-    checking alsa/asoundlib.h presence... no
-    checking for alsa/asoundlib.h... no
+###### Things done
 
-This causes sooperlooper to have no midi ports, which prevents it from
-being controlled by a hardware midi controller.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This change adds alsaLib as a build dependency. With this change the package
-is build with support for alsa midi ports.
-
-This is my very first nixpkgs pull request, if anything is suboptimal I will
-happily fix it.
 ---
- pkgs/applications/audio/sooperlooper/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/audio/sooperlooper/default.nix b/pkgs/applications/audio/sooperlooper/default.nix
-index 3fb111db8517..24c5d16552a2 100644
---- a/pkgs/applications/audio/sooperlooper/default.nix
-+++ b/pkgs/applications/audio/sooperlooper/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchFromGitHub, liblo, libxml2, libjack2, libsndfile, wxGTK, libsigcxx
- , libsamplerate, rubberband, pkgconfig, libtool, gettext, ncurses, which
- , autoreconfHook
-+, alsaLib
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "sooperlooper-git";
--  version = "2016-07-19";
-+  version = "2016-07-19.1";
- 
-   src = fetchFromGitHub {
-     owner = "essej";
-@@ -24,6 +25,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     liblo libxml2 libjack2 libsndfile wxGTK libsigcxx
-     libsamplerate rubberband gettext ncurses
-+    alsaLib
-   ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/86608
+base-commit: c46b55e640054c889a17bd7528f9b9e419b8da87
