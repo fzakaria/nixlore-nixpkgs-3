@@ -1,19 +1,27 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlantis: 0.11.1 -> 0.12.0
-Date: Sat, 02 May 2020 10:58:50 +0000
-Message-ID: <86511.r404518957@nixpkgs.nixlore.dev>
-In-Reply-To: <86511@nixpkgs.nixlore.dev>
-References: <86511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doas: init
+Date: Sat, 02 May 2020 11:18:22 +0000
+Message-ID: <86488.rc418945958@nixpkgs.nixlore.dev>
+In-Reply-To: <86488.patch.446fb0097af6@nixpkgs.nixlore.dev>
+References: <86488@nixpkgs.nixlore.dev> <86488.patch.446fb0097af6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86511#pullrequestreview-404518957
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86488#discussion_r418945958
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
+> @@ -0,0 +1,266 @@
+> [...]
+> +
+> +    environment.systemPackages = [
+> +      doas
+> +    ];
+> +
+> +    security.pam.services.doas = {
+> +      allowNullPassword = true;
+> +      sshAgentAuth = true;
 
-LGTM
-
-Reviewed-by: jpotier <jpotier@users.noreply.github.com>
+`sshAgentAuth` should not be enabled by default?
