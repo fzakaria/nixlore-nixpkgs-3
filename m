@@ -1,17 +1,29 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth (bluez) + pulseaudio doesn't support hot swap audio
-Date: Sat, 02 May 2020 00:25:35 +0000
-Message-ID: <86441.c622630116@nixpkgs.nixlore.dev>
-In-Reply-To: <86441@nixpkgs.nixlore.dev>
-References: <86441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] genpass: init at 0.4.1
+Date: Sat, 02 May 2020 00:42:07 +0000
+Message-ID: <86504.rc418795347@nixpkgs.nixlore.dev>
+In-Reply-To: <86504.patch.bd2928af83fb@nixpkgs.nixlore.dev>
+References: <86504@nixpkgs.nixlore.dev> <86504.patch.bd2928af83fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86441#issuecomment-622630116
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86504#discussion_r418795347
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think bluetooth with pulseaudio ever did this by default [1].
+> diff --git a/pkgs/tools/security/genpass/default.nix b/pkgs/tools/security/genpass/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "genpass";
+> +  version = "0.4.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cyplo";
+> +    repo = pname;
+> +    rev = "v" + version;
 
-[1] https://wiki.archlinux.org/index.php/PulseAudio#Switch_on_connect
+```suggestion
+    rev = "v${version}";
+```
