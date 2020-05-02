@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: 9.4.25.v20191220 -> 9.4.26.v20200117
-Date: Sat, 02 May 2020 08:15:26 +0000
-Message-ID: <79527.merged.1588407326@nixpkgs.nixlore.dev>
-In-Reply-To: <79527@nixpkgs.nixlore.dev>
-References: <79527@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant service fails when going out of sleep
+Date: Sat, 02 May 2020 12:56:55 +0000
+Message-ID: <79514.c622949692@nixpkgs.nixlore.dev>
+In-Reply-To: <79514@nixpkgs.nixlore.dev>
+References: <79514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79527
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79514#issuecomment-622949692
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc74bdedaea4963f96c65a9e7110e6fe8376a89a.
+Maybe you'll have better luck with iwd? https://nixos.org/nixos/options.html#iwd
