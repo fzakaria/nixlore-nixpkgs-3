@@ -1,53 +1,15 @@
-From: "Keshav Kini" <keshav.kini@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] afio: package has moved to GitHub
-Date: Sat, 02 May 2020 20:40:47 +0000
-Message-ID: <86611.patch.70b4e2640302@nixpkgs.nixlore.dev>
-In-Reply-To: <86611@nixpkgs.nixlore.dev>
-References: <86611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wayfire: init at 0.6.0
+Date: Sat, 02 May 2020 20:41:05 +0000
+Message-ID: <86606.c623010474@nixpkgs.nixlore.dev>
+In-Reply-To: <86606@nixpkgs.nixlore.dev>
+References: <86606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86611/commits/70b4e2640302b85dfa7ac711b86a2589e0f7411a
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86606#issuecomment-623010474
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old homepage and src URLs no longer exist.  The author of the package
-confirms on GitHub that GitHub is now the official homepage (see
-kholtman/afio#12).
----
- pkgs/tools/archivers/afio/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/archivers/afio/default.nix b/pkgs/tools/archivers/afio/default.nix
-index e2fe3d90ee6c..3b4eb6a5ea56 100644
---- a/pkgs/tools/archivers/afio/default.nix
-+++ b/pkgs/tools/archivers/afio/default.nix
-@@ -1,12 +1,14 @@
--{ stdenv, fetchurl } :
-+{ stdenv, fetchFromGitHub } :
- 
- stdenv.mkDerivation rec {
-   version = "2.5.2";
-   pname = "afio";
- 
--  src = fetchurl {
--    url = "http://members.chello.nl/~k.holtman/${pname}-${version}.tgz";
--    sha256 = "1fa29wlqv76hzf8bxp1qpza1r23pm2f3m7rcf0jpwm6z150s2k66";
-+  src = fetchFromGitHub {
-+    owner = "kholtman";
-+    repo = "afio";
-+    rev = "v${version}";
-+    sha256 = "1vbxl66r5rp5a1qssjrkfsjqjjgld1cq57c871gd0m4qiq9rmcfy";
-   };
- 
-   /*
-@@ -18,7 +20,7 @@ stdenv.mkDerivation rec {
-   installFlags = [ "DESTDIR=$(out)" ];
- 
-   meta = {
--    homepage = "http://members.chello.nl/~k.holtman/afio.html";
-+    homepage = "https://github.com/kholtman/afio";
-     description = "Fault tolerant cpio archiver targeting backups";
-     platforms = stdenv.lib.platforms.all;
-     /*
+I’ve realised that wcm will need to be wrapped too, so I’d like to come up with some nice function that maybe gives you an attrset with wlc and wayfire packages, both wrapped with the right environment variables set.  The hard part is coming up with a name…
