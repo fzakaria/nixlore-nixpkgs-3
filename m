@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catcli: 0.5.13 -> 0.6.0
-Date: Sat, 02 May 2020 14:19:30 +0000
-Message-ID: <86529.merged.1588429170@nixpkgs.nixlore.dev>
-In-Reply-To: <86529@nixpkgs.nixlore.dev>
-References: <86529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump powershell
+Date: Sat, 02 May 2020 14:20:07 +0000
+Message-ID: <86423.c622960833@nixpkgs.nixlore.dev>
+In-Reply-To: <86423@nixpkgs.nixlore.dev>
+References: <86423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86529
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86423#issuecomment-622960833
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44ec2c42b070cceb687b196eea29a09a10113764.
+Hi, thanks for this. Sorry I couldn't look earlier (Might sound luddite but I don't check email regularly ... :(  )
