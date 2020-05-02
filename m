@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forked-daapd: init at 27.2
-Date: Sat, 02 May 2020 11:34:18 +0000
-Message-ID: <85550.r404520975@nixpkgs.nixlore.dev>
-In-Reply-To: <85550@nixpkgs.nixlore.dev>
-References: <85550@nixpkgs.nixlore.dev>
+Subject: Re: Unexposed taskwarrior theme files
+Date: Sat, 02 May 2020 11:57:53 +0000
+Message-ID: <85444.c622942427@nixpkgs.nixlore.dev>
+In-Reply-To: <85444@nixpkgs.nixlore.dev>
+References: <85444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85550#pullrequestreview-404520975
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85444#issuecomment-622942427
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I install taskwarrior via `environment.systemPackages` and I have the themes installed at `/run/current-system/sw/share/doc/task`.
