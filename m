@@ -1,24 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth (bluez) + pulseaudio doesn't support hot swap audio
-Date: Sat, 02 May 2020 08:50:34 +0000
-Message-ID: <86441.c622896075@nixpkgs.nixlore.dev>
-In-Reply-To: <86441@nixpkgs.nixlore.dev>
-References: <86441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 12.9.9 -> 13.0.3
+Date: Sat, 02 May 2020 08:52:24 +0000
+Message-ID: <86550.r404512162@nixpkgs.nixlore.dev>
+In-Reply-To: <86550@nixpkgs.nixlore.dev>
+References: <86550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86441#issuecomment-622896075
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86550#pullrequestreview-404512162
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe something interesting will come up in:
+Approved.
 
-```
-journalctl --user pulseaudio.service
-```
+* Builds
+* Tested loading and saving a drawio file.
 
-Open in 1 terminal, while in another you:
-
-1. `systemctl --user restart pulseaudio`
-2. Connect to the bluetooth speaker and reproduce that state where you have to restart pulseaudio.
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
