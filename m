@@ -1,31 +1,51 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] 1password: 0.9.4 -> 0.10.0
-Date: Sat, 02 May 2020 22:50:19 +0000
-Message-ID: <86618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _1password: 0.9.4 -> 0.10.0
+Date: Sat, 02 May 2020 22:50:20 +0000
+Message-ID: <86618.patch.92205ad66040@nixpkgs.nixlore.dev>
+In-Reply-To: <86618@nixpkgs.nixlore.dev>
+References: <86618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86618/commits/92205ad660404b41b6a3d389e1a1dc213ca5952e
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86618
-base-commit: f2d1041b6b5ba35662d1ffd53d2cdfd89951807e
+ pkgs/applications/misc/1password/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+index b27569a8a30c..010e9ae7a502 100644
+--- a/pkgs/applications/misc/1password/default.nix
++++ b/pkgs/applications/misc/1password/default.nix
+@@ -2,24 +2,24 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "1password";
+-  version = "0.9.4";
++  version = "0.10.0";
+   src =
+     if stdenv.hostPlatform.system == "i686-linux" then
+       fetchzip {
+         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_386_v${version}.zip";
+-        sha256 = "0hgvcm42035fs2qhhvycppcrqgya98rmkk347j3hyj1m6kqxi99c";
++        sha256 = "07j11ikd0rzsj4d8rv74rfy497svq6l2q94ndf3b0a0mr8riyazj";
+         stripRoot = false;
+       }
+     else if stdenv.hostPlatform.system == "x86_64-linux" then
+       fetchzip {
+         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_amd64_v${version}.zip";
+-        sha256 = "1fvl078kgpvzjr3jfp8zbajzsiwrcm33b7lqksxgcy30paqw6737";
++        sha256 = "177cl4x7rj3d74kzrpmiwps5n31axmlhqdwrdpkmay2gk9inswbs";
+         stripRoot = false;
+       }
+     else if stdenv.hostPlatform.system == "x86_64-darwin" then
+       fetchurl {
+         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_darwin_amd64_v${version}.pkg";
+-        sha256 = "0fzbfxsgf0s93kg647zla9n9k5adnfb57dcwwnibs6lq5k63h8mj";
++        sha256 = "13yxmnh77g6zvl2gqf77m5i3v5706p2plgbgsn5hqrrf3g8ql63b";
+       }
+     else throw "Architecture not supported";
+ 
