@@ -1,20 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 12.9.9 -> 13.0.3
-Date: Sat, 02 May 2020 08:52:24 +0000
-Message-ID: <86550.r404512162@nixpkgs.nixlore.dev>
-In-Reply-To: <86550@nixpkgs.nixlore.dev>
-References: <86550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfonts: reuse individual fonts
+Date: Sat, 02 May 2020 08:54:21 +0000
+Message-ID: <86459.c622900821@nixpkgs.nixlore.dev>
+In-Reply-To: <86459@nixpkgs.nixlore.dev>
+References: <86459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86550#pullrequestreview-404512162
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86459#issuecomment-622900821
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Another option would be to add those to top-level in all-packages.nix. I noticed that there already is terminus-nerdfont and inconsolata-nerdfont.
 
-* Builds
-* Tested loading and saving a drawio file.
-
-Reviewed-by: danieldk <danieldk@users.noreply.github.com>
+Oh no please don't do that! These were temporary "fixes" (kept for backwards compatibility) to the problem that nerdfonts were much more annoying to install before https://github.com/NixOS/nixpkgs/pull/84858 . Thanks to you that change is taken once step further :).
