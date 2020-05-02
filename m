@@ -1,27 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apitrace: fix to find OpenGL libraries
-Date: Sat, 02 May 2020 14:50:45 +0000
-Message-ID: <86475.rc418967449@nixpkgs.nixlore.dev>
-In-Reply-To: <86475.patch.dcba727d0d15@nixpkgs.nixlore.dev>
-References: <86475@nixpkgs.nixlore.dev> <86475.patch.dcba727d0d15@nixpkgs.nixlore.dev>
+Subject: Re: Octave 5.2.0 fails to build after latest update of dependencies: relink 'libinterp/liboctinterp.la' with the above command before installing it
+Date: Sat, 02 May 2020 14:53:25 +0000
+Message-ID: <86284.c622966023@nixpkgs.nixlore.dev>
+In-Reply-To: <86284@nixpkgs.nixlore.dev>
+References: <86284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86475#discussion_r418967449
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86284#issuecomment-622966023
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/apitrace/default.nix b/pkgs/applications/graphics/apitrace/default.nix
-> @@ -15,7 +15,42 @@ stdenv.mkDerivation rec {
-> [...]
-> +    done
-> +
-> +    # Theses open the OpenGL driver at runtime, but it is not listed as NEEDED libraries. They need
-> +    # a reference to libglvnd and libGL.
-> +    for i in $out/bin/eglretrace $out/bin/glretrace
-> +    do
-> +      echo "Patching RPath for $i"
-> +      patchelf --set-rpath "${stdenv.lib.makeLibraryPath [libglvnd libGL]}:$(patchelf --print-rpath $i)" $i
+>`nix-build '<nixpkgs>' -A octaveFull --check` just failed with a different error this time:
+>
+>```bash
+>patching script interpreter paths in /nix/store/7jm8w4qx7akhk8drk12qxaxdf3mvzj3q-octave-5.2.0
+>checking for references to /build/ in /nix/store/7jm8w4qx7akhk8drk12qxaxdf3mvzj3q-octave-5.2.0...
+>postPatchMkspecs
+>postPatchMkspecs
+>derivation '/nix/store/iy8dpkxzpwh8g2yqmxyp5j7s4fl62p54-octave-5.2.0.drv' may not be deterministic: output '/nix/store/7jm8w4qx7akhk8drk12qxaxdf3mvzj3q-octave-5.2.0' differs
+>error: build of '/nix/store/iy8dpkxzpwh8g2yqmxyp5j7s4fl62p54-octave-5.2.0.drv' failed
+>```
+That's actually success, but the build is non-deterministic (which is worse than deterministic, of course, but still a smaller problem)
 
-We might only need `libglvnd` here - `${libGL}/lib` is just a symlink to `${libglvnd}/lib`.
+OK, so I guess I have learned that overriding Python using `withPackages` in Octave build would need some effort to work (but also doesn't solve any practical problem as wrapping is obviously more efficient)
+
+Thanks for the update.
