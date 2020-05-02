@@ -1,32 +1,21 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "akamaus" <akamaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldgallery: init at 2.0
-Date: Sat, 02 May 2020 16:15:13 +0000
-Message-ID: <86599.rc418976982@nixpkgs.nixlore.dev>
-In-Reply-To: <86599.patch.0f005c213275@nixpkgs.nixlore.dev>
-References: <86599@nixpkgs.nixlore.dev> <86599.patch.0f005c213275@nixpkgs.nixlore.dev>
+Subject: Re: loginctl attach fails with "Could not attach device: Read-only file system" message
+Date: Sat, 02 May 2020 16:22:17 +0000
+Message-ID: <86581.c622978554@nixpkgs.nixlore.dev>
+In-Reply-To: <86581@nixpkgs.nixlore.dev>
+References: <86581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86599#discussion_r418976982
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86581#issuecomment-622978554
+X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/ldgallery/viewer/generate.sh b/pkgs/tools/graphics/ldgallery/viewer/generate.sh
-> @@ -0,0 +1,23 @@
-> [...]
-> +  --node-env ../../../../development/node-packages/node-env.nix \
-> +  --development \
-> +  --input ./package.json \
-> +  --lock ./package-lock.json \
-> +  --output node-packages.nix \
-> +  --composition node-composition.nix
-> +
-> +rm package.json package-lock.json
+I think it's ok for these rules to be persistent. Basically you arrange your input devices and gpus to different seats once and then work for long time in this setting.
 
-Here I have two problems that prevent me from simply adding the "viewer" part to the common list of node packages in pkgs/development/node-packages/node-packages-12.json:
+>Care to open a discussion upstream?
 
-* node2nix/npm doesn't allow importing projects from a sub-directory in a repository (https://github.com/svanderburg/node2nix/issues/177), so I have to manually extract the package.json and package-lock.json files and run node2nix on those.
-* Building the package (which uses TypeScript and WebPack) also requires downloading development dependencies with the "--development" option when calling node2nix, which isn't used for the common list of node packages.
+You mean persistent vs ephemeral? I guess It's a question of usability and I have no experience with multiseat.
 
-Keeping this package separate with a generate.sh script seems to be an acceptable option to work around those issues.
+BTW, in the meanwhile I tried a dirty hack of remounting /nix/store rw. To my surprise, problem persists.
