@@ -1,44 +1,37 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] php.extensions.apcu_bc: Fix runtime loading
-Date: Sat, 02 May 2020 21:42:39 +0000
-Message-ID: <86614.patch.295fc2996d57@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] php.extensions.pcs: Mark broken in 7.3, add tokenizer dependency
+Date: Sat, 02 May 2020 21:42:40 +0000
+Message-ID: <86614.patch.2f1f359692a4@nixpkgs.nixlore.dev>
 In-Reply-To: <86614@nixpkgs.nixlore.dev>
 References: <86614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86614/commits/295fc2996d57ffef5154e7a632826e08f895a3c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86614/commits/2f1f359692a4af926f5e39653e7ea06f29a4c485
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix an issue brought up in #86463, where the apcu_bc extension isn't
-loaded correctly since it produces a .so with a different name than
-the extension name. Also, the apcu extension has to be loaded and
-loaded prior to loading this extension.
+The pcs extension fails to load at runtime with PHP 7.3, so let's mark
+it broken from 7.3 onwards. It also depends on the tokenizer internal
+extension.
 ---
- pkgs/top-level/php-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/top-level/php-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 9532f113ae3d..73d436c80776 100644
+index 73d436c80776..1f49a145c694 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -320,11 +320,16 @@ in
+@@ -562,8 +562,10 @@ in
  
-       sha256 = "0ma00syhk2ps9k9p02jz7rii6x3i2p986il23703zz5npd6y9n20";
+       sha256 = "0d4p1gpl8gkzdiv860qzxfz250ryf0wmjgyc8qcaaqgkdyh5jy5p";
  
-+      peclDeps = [ php.extensions.apcu ];
-+
-       buildInputs = [
--        php.extensions.apcu
-         pcre'
-       ];
- 
-+      postInstall = ''
-+        mv $out/lib/php/extensions/apc.so $out/lib/php/extensions/apcu_bc.so
-+      '';
++      internalDeps = [ php.extensions.tokenizer ];
 +
        meta.maintainers = lib.teams.php.members;
+-      meta.broken = isPhp74; # Build error
++      meta.broken = isPhp73; # Runtime failure on 7.3, build error on 7.4
      };
  
+     pdo_oci = buildPecl rec {
