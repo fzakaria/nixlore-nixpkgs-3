@@ -1,29 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Octave 5.2.0 fails to build after latest update of dependencies: relink 'libinterp/liboctinterp.la' with the above command before installing it
-Date: Sat, 02 May 2020 14:53:25 +0000
-Message-ID: <86284.c622966023@nixpkgs.nixlore.dev>
-In-Reply-To: <86284@nixpkgs.nixlore.dev>
-References: <86284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doas: init
+Date: Sat, 02 May 2020 15:01:04 +0000
+Message-ID: <86488.rc418968509@nixpkgs.nixlore.dev>
+In-Reply-To: <86488.rc418946261@nixpkgs.nixlore.dev>
+References: <86488@nixpkgs.nixlore.dev> <86488.rc418946261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86284#issuecomment-622966023
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86488#discussion_r418968509
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->`nix-build '<nixpkgs>' -A octaveFull --check` just failed with a different error this time:
->
->```bash
->patching script interpreter paths in /nix/store/7jm8w4qx7akhk8drk12qxaxdf3mvzj3q-octave-5.2.0
->checking for references to /build/ in /nix/store/7jm8w4qx7akhk8drk12qxaxdf3mvzj3q-octave-5.2.0...
->postPatchMkspecs
->postPatchMkspecs
->derivation '/nix/store/iy8dpkxzpwh8g2yqmxyp5j7s4fl62p54-octave-5.2.0.drv' may not be deterministic: output '/nix/store/7jm8w4qx7akhk8drk12qxaxdf3mvzj3q-octave-5.2.0' differs
->error: build of '/nix/store/iy8dpkxzpwh8g2yqmxyp5j7s4fl62p54-octave-5.2.0.drv' failed
->```
-That's actually success, but the build is non-deterministic (which is worse than deterministic, of course, but still a smaller problem)
+> diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
+> @@ -0,0 +1,266 @@
+> [...]
+> +      default = true;
+> +      description = ''
+> +        Whether users of the `wheel` group must
+> +        provide a password to run commands as super user via <command>doas</command>.
+> +      '';
+> +    };
+> +
+> +    configFile = mkOption {
 
-OK, so I guess I have learned that overriding Python using `withPackages` in Octave build would need some effort to work (but also doesn't solve any practical problem as wrapping is obviously more efficient)
+The simplest answer is: the `sudo` module had both, and all I did was copy-paste the module and apply liberal changes to it. So, they'll interact the same way that `sudo`'s `extraConfig` and `configFile` do. That is to say: I don't really know how they interact, precisely; however, considering its presence in the `sudo` module, I assume there are no notable problems with this approach.
 
-Thanks for the update.
+I think it would be nice to be mostly uniform with the `sudo` module so it's *almost* a drop-in replacement, but I don't have strong feelings about it. Feel free to sway me :)
