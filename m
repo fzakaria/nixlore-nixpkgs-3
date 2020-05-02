@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wayfire: init at 0.6.0
-Date: Sat, 02 May 2020 20:41:05 +0000
-Message-ID: <86606.c623010474@nixpkgs.nixlore.dev>
-In-Reply-To: <86606@nixpkgs.nixlore.dev>
-References: <86606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [20.03] keybase,kbfs,keybase-gui: 5.0.0 -> 5.4.2
+Date: Sat, 02 May 2020 20:59:26 +0000
+Message-ID: <86604.c623012508@nixpkgs.nixlore.dev>
+In-Reply-To: <86604@nixpkgs.nixlore.dev>
+References: <86604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86606#issuecomment-623010474
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86604#issuecomment-623012508
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve realised that wcm will need to be wrapped too, so I’d like to come up with some nice function that maybe gives you an attrset with wlc and wayfire packages, both wrapped with the right environment variables set.  The hard part is coming up with a name…
+I just built this on nixos with sandboxing and verified that kbfs, keybase, keybase-gui and the keybase daemon are working as expected.
