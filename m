@@ -1,15 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intermodal: init at 0.1.7
-Date: Sat, 02 May 2020 05:05:44 +0000
-Message-ID: <86479.merged.1588395944@nixpkgs.nixlore.dev>
-In-Reply-To: <86479@nixpkgs.nixlore.dev>
-References: <86479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/steam: init
+Date: Sat, 02 May 2020 05:06:00 +0000
+Message-ID: <86480.rc418900430@nixpkgs.nixlore.dev>
+In-Reply-To: <86480.patch.1e98e895fa2c@nixpkgs.nixlore.dev>
+References: <86480@nixpkgs.nixlore.dev> <86480.patch.1e98e895fa2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86479
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480#discussion_r418900430
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0461d873ce0c2020aca2241526364a0c7c511f0.
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  config = mkIf cfg.enable {
+> +    hardware.opengl = { # glXchooseVisual failed https://github.com/NixOS/nixpkgs/issues/47932
+> +      enable = true;
+> +      driSupport32Bit = true;
+> +    };
+> +
+> +    # optionally enable 32bit pulseaudio support if pulseaudio is enabled
+> +    hardware.pulseaudio.support32Bit = true;
+
+```suggestion
+    hardware.pulseaudio.support32Bit = config.hardware.pulseaudio.enable;
+```
+
+Most people will probably have it enabled anyways if they use steam but this would be more consistent
