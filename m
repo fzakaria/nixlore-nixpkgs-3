@@ -1,33 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnupg: disable ldap support on darwin
-Date: Sat, 02 May 2020 22:11:06 +0000
-Message-ID: <86616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] apr-util: only enable ldap support by default on linux
+Date: Sat, 02 May 2020 22:11:07 +0000
+Message-ID: <86616.patch.1f2ccb280098@nixpkgs.nixlore.dev>
+In-Reply-To: <86616@nixpkgs.nixlore.dev>
+References: <86616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86616/commits/1f2ccb28009801a51b21267f4abc6912a14ea197
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-I personally don't think this should be enabled by default, but on other platforms like darwin ldap support isn't really relevant.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86616
-base-commit: d6fcf36e47839eea3acb854c2831b49b6aa03d98
+ pkgs/development/libraries/apr-util/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/apr-util/default.nix b/pkgs/development/libraries/apr-util/default.nix
+index ba12e2d0385a..ab3b371d535a 100644
+--- a/pkgs/development/libraries/apr-util/default.nix
++++ b/pkgs/development/libraries/apr-util/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, makeWrapper, apr, expat, gnused
+ , sslSupport ? true, openssl
+ , bdbSupport ? true, db
+-, ldapSupport ? !stdenv.isCygwin, openldap
++, ldapSupport ? !stdenv.isLinux, openldap
+ , libiconv
+ , cyrus_sasl, autoreconfHook
+ }:
