@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ezquake: 3.1 -> 3.2
-Date: Sat, 02 May 2020 08:26:46 +0000
-Message-ID: <86555.patch.013f9780ec49@nixpkgs.nixlore.dev>
-In-Reply-To: <86555@nixpkgs.nixlore.dev>
-References: <86555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init meshio at 4.0.12 and init pygmsh at 6.1.1
+Date: Sat, 02 May 2020 08:27:10 +0000
+Message-ID: <86518.c622865874@nixpkgs.nixlore.dev>
+In-Reply-To: <86518@nixpkgs.nixlore.dev>
+References: <86518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86555/commits/013f9780ec4933a076f8890171e1786d6abb597e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86518#issuecomment-622865874
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/ezquake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/ezquake/default.nix b/pkgs/games/ezquake/default.nix
-index 86db4a3209e8..83dadb7192cb 100644
---- a/pkgs/games/ezquake/default.nix
-+++ b/pkgs/games/ezquake/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ezquake";
--  version = "3.1";
-+  version = "3.2";
- 
-   src = fetchFromGitHub {
-     owner = "ezQuake";
-     repo = pname + "-source";
-     rev = version;
--    sha256 = "0375jndynhkl59m80fhmq12v5g24zy16c7ly08h004cmjzqsikn4";
-+    sha256 = "11kyrqpc8w393kvfz2p2h2m7k8rm4w644m86w733b8w157f2fsk0";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+`gmsh` should be a runtime dependency of this package, but regardless of which of [these](https://nixos.org/nixpkgs/manual/#ssec-stdenv-dependencies) I add it to, 
+```
+nix-shell -I nixpkgs=../nixpkgs -p 'python3.withPackages(ps: with ps; [ pygmsh pytest ])' --run pytest
+```
+seems to fail whereas 
+```
+nix-shell -I nixpkgs=../nixpkgs -p 'python3.withPackages(ps: with ps; [ pygmsh pytest ])' gmsh --run pytest
+``` 
+passes all tests. How do I include this as a runtime dependency?
