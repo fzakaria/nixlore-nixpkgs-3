@@ -1,33 +1,38 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "Alexandre Peyroux" <alex@px.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmTools.diskImageFuns.debian9x86_64: update source url
-Date: Sat, 02 May 2020 11:49:07 +0000
-Message-ID: <86575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmTools.diskImageFuns.debian9x86_64: update source url
+Date: Sat, 02 May 2020 11:49:08 +0000
+Message-ID: <86575.patch.26d4764a5fca@nixpkgs.nixlore.dev>
+In-Reply-To: <86575@nixpkgs.nixlore.dev>
+References: <86575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86575/commits/26d4764a5fca8d3670921c73fa8551b453888873
 X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use mirror:// syntax and use a more recent Packages.xz.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86575
-base-commit: 1f4f3f346d3cc6c77579a49af01e8a42894d254a
+ pkgs/build-support/vm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index f86e33713840..b4d5f03c11ce 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1030,11 +1030,11 @@ rec {
+     };
+ 
+     debian9x86_64 = {
+-      name = "debian-9.8-stretch-amd64";
+-      fullName = "Debian 9.8 Stretch (amd64)";
++      name = "debian-9.12-stretch-amd64";
++      fullName = "Debian 9.12 Stretch (amd64)";
+       packagesList = fetchurl {
+-        url = "http://snapshot.debian.org/archive/debian/20190503T090946Z/dists/stretch/main/binary-amd64/Packages.xz";
+-        sha256 = "01q00nl47p12n7wx0xclx59wf3zlkzrgj3zxpshyvb91xdnw5sh6";
++        url = "mirror://debian/dists/stretch/main/binary-amd64/Packages.xz";
++        sha256 = "00950vx4xqi69li4f2r29yxl3gn1dhbvwlqrkr7ck6vjwb2q927c";
+       };
+       urlPrefix = "mirror://debian";
+       packages = commonDebianPackages;
