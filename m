@@ -1,33 +1,34 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] exiv2, jsoncpp: fix build on 32-bit arm
-Date: Sat, 02 May 2020 04:37:59 +0000
-Message-ID: <86531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] exiv2: fix build on 32-bit arm
+Date: Sat, 02 May 2020 04:38:00 +0000
+Message-ID: <86531.patch.4d387bbf04d4@nixpkgs.nixlore.dev>
+In-Reply-To: <86531@nixpkgs.nixlore.dev>
+References: <86531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86531/commits/4d387bbf04d444ef4189587c25cd7b38038fb90d
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Easy fixes I found while working on 32-bit arm.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86531
-base-commit: 8bc9fd2559de4ce4e04894c4a2b007fede6b9502
+ pkgs/development/libraries/exiv2/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
+index a192a4c2cab6..8a6dfd1983ef 100644
+--- a/pkgs/development/libraries/exiv2/default.nix
++++ b/pkgs/development/libraries/exiv2/default.nix
+@@ -79,8 +79,9 @@ stdenv.mkDerivation rec {
+     mkdir ../test/tmp
+     export LD_LIBRARY_PATH="$(realpath ../build/lib)"
+ 
+-    # Fix tests on Aarch64
+-    ${stdenv.lib.optionalString stdenv.isAarch64 ''
++    ${stdenv.lib.optionalString (stdenv.isAarch64 || stdenv.isAarch32) ''
++      # Fix tests on arm
++      # https://github.com/Exiv2/exiv2/issues/933
+       rm -f ../tests/bugfixes/github/test_CVE_2018_12265.py
+     ''}
+ 
