@@ -1,44 +1,31 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bats: fixup readlink reference
-Date: Sat, 02 May 2020 02:32:53 +0000
-Message-ID: <86513.patch.727d9317fb46@nixpkgs.nixlore.dev>
-In-Reply-To: <86513@nixpkgs.nixlore.dev>
-References: <86513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git-lfs: install man pages
+Date: Sat, 02 May 2020 02:42:44 +0000
+Message-ID: <86514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86513/commits/727d9317fb465b2a9eb275a996bd449d118f2946
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86514
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `readlink -f` requires coreutils, on platforms like darwin where
-this isn't the GNU variant by default it would fail outide of a
-nix-shell.
----
- pkgs/development/interpreters/bats/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
-index 07b84247ef20..bbc38e515424 100644
---- a/pkgs/development/interpreters/bats/default.nix
-+++ b/pkgs/development/interpreters/bats/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchzip, gnugrep }:
-+{ stdenv, fetchzip, coreutils, gnugrep }:
- 
- stdenv.mkDerivation rec {
-   pname = "bats";
-@@ -11,7 +11,11 @@ stdenv.mkDerivation rec {
- 
-   patchPhase = ''
-     patchShebangs ./install.sh
--    substituteInPlace ./libexec/bats-core/bats-format-tap-stream --replace grep ${gnugrep}/bin/grep
-+
-+    substituteInPlace ./libexec/bats-core/bats \
-+        --replace 'type -p greadlink readlink' 'type -p ${coreutils}/bin/readlink'
-+    substituteInPlace ./libexec/bats-core/bats-format-tap-stream \
-+        --replace grep ${gnugrep}/bin/grep
-   '';
- 
-   installPhase = "./install.sh $out";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86514
+base-commit: 5dbc4f7fda6609d14a871e5dabb4c81c25cc9d91
