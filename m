@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pick-colour-picker: icon missing
-Date: Sat, 02 May 2020 12:42:01 +0000
-Message-ID: <78484.c622947785@nixpkgs.nixlore.dev>
-In-Reply-To: <78484@nixpkgs.nixlore.dev>
-References: <78484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: Rudimentary documentation for Subversion-inside-Apache HTTP.
+Date: Sat, 02 May 2020 14:21:57 +0000
+Message-ID: <78168.c622961087@nixpkgs.nixlore.dev>
+In-Reply-To: <78168@nixpkgs.nixlore.dev>
+References: <78168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78484#issuecomment-622947785
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78168#issuecomment-622961087
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also the *icons packages such as `breeze-icons` which may help.
+Rebased off master. Someone else needs to decide where it goes. I thought the idea was to move stuff off the wiki and onto maintained documentation?
