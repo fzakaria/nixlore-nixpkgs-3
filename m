@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawio: 12.9.9 -> 13.0.3
-Date: Sat, 02 May 2020 07:07:09 +0000
-Message-ID: <86550.patch.44dd05c5f955@nixpkgs.nixlore.dev>
-In-Reply-To: <86550@nixpkgs.nixlore.dev>
-References: <86550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init meshio at 4.0.12 and init pygmsh at 6.1.1
+Date: Sat, 02 May 2020 07:10:33 +0000
+Message-ID: <86518.c622769847@nixpkgs.nixlore.dev>
+In-Reply-To: <86518@nixpkgs.nixlore.dev>
+References: <86518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86550/commits/44dd05c5f9554cacc07887f5359010bbf6a48ca4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86518#issuecomment-622769847
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/drawio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-index aa1ac0f26208..8281596374cc 100644
---- a/pkgs/applications/graphics/drawio/default.nix
-+++ b/pkgs/applications/graphics/drawio/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drawio";
--  version = "12.9.9";
-+  version = "13.0.3";
- 
-   src = fetchurl {
-     url = "https://github.com/jgraph/drawio-desktop/releases/download/v${version}/draw.io-x86_64-${version}.rpm";
--    sha256 = "07lx99fd4vkgdhagshzawrh8ncbv19hvxjpzgd3yjdj0nalvmxin";
-+    sha256 = "104pfwipm8ch9xqlsz1gh18icr1p6i3n4c77bbdjakxcy4s5n7sg";
-   };
- 
-   nativeBuildInputs = [
+There we go.
