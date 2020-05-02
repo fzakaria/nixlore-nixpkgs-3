@@ -1,27 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doas: init
-Date: Sat, 02 May 2020 17:07:53 +0000
-Message-ID: <86488.rc418982628@nixpkgs.nixlore.dev>
-In-Reply-To: <86488.rc418945958@nixpkgs.nixlore.dev>
-References: <86488@nixpkgs.nixlore.dev> <86488.rc418945958@nixpkgs.nixlore.dev>
+Subject: Re: After upgrade to NixOS 20.03, desktop session "none+xmonad" does not reset root window
+Date: Sat, 02 May 2020 17:11:13 +0000
+Message-ID: <86338.c622985191@nixpkgs.nixlore.dev>
+In-Reply-To: <86338@nixpkgs.nixlore.dev>
+References: <86338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86488#discussion_r418982628
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86338#issuecomment-622985191
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
-> @@ -0,0 +1,266 @@
-> [...]
-> +
-> +    environment.systemPackages = [
-> +      doas
-> +    ];
-> +
-> +    security.pam.services.doas = {
-> +      allowNullPassword = true;
-> +      sshAgentAuth = true;
-
-I pushed a commit removing this, but then went back and noticed that the `sudo` module [does indeed set `sshAgentAuth` to true](https://github.com/NixOS/nixpkgs/blob/cb1f1b42602a2655df69d7690f428b4d8467901a/nixos/modules/security/sudo.nix#L215)... Thoughts?
+I have realised that XMonad/X11 is working, it just appears to have hung because the login screen stays up instead of being replaced by the default black background. I have updated the issue report to reflect this.
