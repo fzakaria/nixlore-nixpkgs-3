@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure-lsp: 20200412T033138 -> 20200413T141742
-Date: Sat, 02 May 2020 05:42:14 +0000
-Message-ID: <86539.patch.9e94dd69d91f@nixpkgs.nixlore.dev>
-In-Reply-To: <86539@nixpkgs.nixlore.dev>
-References: <86539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directfb: fix build on 32-bit arm with glibc >= 2.28
+Date: Sat, 02 May 2020 05:42:15 +0000
+Message-ID: <86527.merged.1588398135@nixpkgs.nixlore.dev>
+In-Reply-To: <86527@nixpkgs.nixlore.dev>
+References: <86527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86539/commits/9e94dd69d91fd5c2816194b3328cf92818b51ff5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86527
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/clojure-lsp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index cd805069df56..a29af8b60ebc 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clojure-lsp";
--  version = "20200412T033138";
-+  version = "20200413T141742";
- 
-   src = fetchurl {
-     url = "https://github.com/snoe/clojure-lsp/releases/download/release-${version}/${pname}";
--    sha256 = "19i6sikg5x5qzcbakzbiqbcy5q2srqk6ihpmb3l90n1p4jn4605c";
-+    sha256 = "0bgyl791l8qaja9p22p77llis39kgdm8x1djz1dm8iy6qn22hm1y";
-   };
- 
-   dontUnpack = true;
+Merged into master as 285bd2642bf66662c919e6d9fd91c28f82cb2a75.
