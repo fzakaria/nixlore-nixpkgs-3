@@ -1,32 +1,17 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apitrace: fix to find OpenGL libraries
-Date: Sat, 02 May 2020 12:32:08 +0000
-Message-ID: <86475.rc418953383@nixpkgs.nixlore.dev>
-In-Reply-To: <86475.rc418719949@nixpkgs.nixlore.dev>
-References: <86475@nixpkgs.nixlore.dev> <86475.rc418719949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zeek: add zeek module and fix zeekctl to deploy it.
+Date: Sat, 02 May 2020 12:46:11 +0000
+Message-ID: <86494.c622948268@nixpkgs.nixlore.dev>
+In-Reply-To: <86494@nixpkgs.nixlore.dev>
+References: <86494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86475#discussion_r418953383
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86494#issuecomment-622948268
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/apitrace/default.nix b/pkgs/applications/graphics/apitrace/default.nix
-> @@ -15,7 +15,31 @@ stdenv.mkDerivation rec {
-> [...]
-> +    # Apitrace wraps some program. For some reason, they are not able to find
-> +    # the OpenGL driver anymore.
-> +    # We add back the position of the driver to the library search path.
-> +    # Adding the path for path 32 and 64 bits have no impact on the closure and
-> +    # is simpler because at build time of api trace, we don't know if the
-> +    # traced program will be 64 or 32 bits.
-> +    wrapProgram $out/bin/apitrace \
-> +      --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib:/run/opengl-driver-32/lib"
+@GTrunSec I appreciate you put in so much work into that. I hope to be able to free up some time to help debug this during the next couple of days.
 
-There is no more wrapper for `LD_LIBRARY_PATH`. I'm overriding the `rpath` with the `/run/opengl-driver` path. I don't really understand why this is needed, but considering that:
-- It fixs it
-- It does not increase the runtime closure
-- I don't see how it can break anything.
-
-I do think not fully understanding the problem is fine ;)
+I suspect the error you get is a result of zeekctl trying to create a folder in the `PREFIX` where zeek is installed, which in case of nixos is in the store, which is mounted read-only by default.
