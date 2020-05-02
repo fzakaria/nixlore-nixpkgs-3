@@ -1,33 +1,36 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "Lana Black" <lanablack@amok.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] latte-dock: 0.9.10 -> 0.9.11
-Date: Sat, 02 May 2020 22:22:06 +0000
-Message-ID: <86617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] latte-dock: 0.9.10 -> 0.9.11
+Date: Sat, 02 May 2020 22:22:07 +0000
+Message-ID: <86617.patch.1cfe6aeca60c@nixpkgs.nixlore.dev>
+In-Reply-To: <86617@nixpkgs.nixlore.dev>
+References: <86617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86617/commits/1cfe6aeca60cd8e04a6fac6a7977a76a91ff7eb7
 X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update latte-dock.
-
-###### Things done
-Version bump
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86617
-base-commit: d6fcf36e47839eea3acb854c2831b49b6aa03d98
+ pkgs/applications/misc/latte-dock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/latte-dock/default.nix b/pkgs/applications/misc/latte-dock/default.nix
+index 3fc5099acc2c..424da3ad3605 100644
+--- a/pkgs/applications/misc/latte-dock/default.nix
++++ b/pkgs/applications/misc/latte-dock/default.nix
+@@ -3,11 +3,11 @@
+ 
+ mkDerivation rec {
+   pname = "latte-dock";
+-  version = "0.9.10";
++  version = "0.9.11";
+ 
+   src = fetchurl {
+     url = "https://download.kde.org/stable/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "11s9fslr33h3ic14ifr43jphf68jpny8jmhvmrrwcz6w0p3falzw";
++    sha256 = "0x7a93a7axsa0fzpbkkv1z722k9za4p51xcpzdpnh5ih1zij0csi";
+     name = "${pname}-${version}.tar.xz";
+   };
+ 
