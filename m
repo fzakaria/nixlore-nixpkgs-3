@@ -1,31 +1,33 @@
-From: "Richard Marko" <srk@48.io>
+From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x264: unset AS for aarch32 as well
-Date: Sat, 02 May 2020 11:41:27 +0000
-Message-ID: <86574.patch.d26cb1f116cd@nixpkgs.nixlore.dev>
-In-Reply-To: <86574@nixpkgs.nixlore.dev>
-References: <86574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmTools.diskImageFuns.debian9x86_64: update source url
+Date: Sat, 02 May 2020 11:49:07 +0000
+Message-ID: <86575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86574/commits/d26cb1f116cd89f776470459a1f3c395f7c0afb8
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86575
+X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/x264/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/x264/default.nix b/pkgs/development/libraries/x264/default.nix
-index 49797b5dd759..532278ee5663 100644
---- a/pkgs/development/libraries/x264/default.nix
-+++ b/pkgs/development/libraries/x264/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "lib" "dev" ];
- 
--  preConfigure = lib.optionalString (stdenv.buildPlatform.isx86_64 || stdenv.hostPlatform.isi686) ''
-+  preConfigure = lib.optionalString (stdenv.buildPlatform.isx86_64 || stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isAarch32) ''
-     # `AS' is set to the binutils assembler, but we need nasm
-     unset AS
-   '' + lib.optionalString (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isAarch32) ''
+Use mirror:// syntax and use a more recent Packages.xz.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86575
+base-commit: 1f4f3f346d3cc6c77579a49af01e8a42894d254a
