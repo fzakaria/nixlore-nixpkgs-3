@@ -1,26 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] genpass: init at 0.4.1
-Date: Sat, 02 May 2020 16:20:42 +0000
-Message-ID: <86504.r404540922@nixpkgs.nixlore.dev>
-In-Reply-To: <86504@nixpkgs.nixlore.dev>
-References: <86504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: refactor pnames and derivations headers
+Date: Sat, 02 May 2020 16:40:18 +0000
+Message-ID: <86430.c622981031@nixpkgs.nixlore.dev>
+In-Reply-To: <86430@nixpkgs.nixlore.dev>
+References: <86430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86504#pullrequestreview-404540922
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86430#issuecomment-622981031
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yes that is an argument for having it in `name` but I consider `parseDrvName` a hack (either Nix cares about package versions, and then it should support `version` attribute, or it does not, and versions should be handled only in Nixpkgs and `builtins.parseDrvName` removed, see https://github.com/NixOS/nixos-homepage/issues/306#issuecomment-605781929 for more discussion) so maybe we should not worry about it too much.
 
-Diff LGTM. Binary displays help and does indeed generate passwords/phrases.
-
-```
-[1 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/86504
-1 package built:
-genpass
-```
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+Until this issue is resolved, I am uncertain which variant should we promote. Maybe we can side-step it by recommending `2020-03-13-unstable` in versions.
