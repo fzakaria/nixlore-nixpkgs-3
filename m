@@ -1,12 +1,12 @@
 From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apitrace: fix to find OpenGL libraries
-Date: Sat, 02 May 2020 09:38:24 +0000
-Message-ID: <86475.rc418937069@nixpkgs.nixlore.dev>
-In-Reply-To: <86475.rc418719949@nixpkgs.nixlore.dev>
-References: <86475@nixpkgs.nixlore.dev> <86475.rc418719949@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2020 09:38:46 +0000
+Message-ID: <86475.rc418937123@nixpkgs.nixlore.dev>
+In-Reply-To: <86475.rc418725957@nixpkgs.nixlore.dev>
+References: <86475@nixpkgs.nixlore.dev> <86475.rc418725957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86475#discussion_r418937069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86475#discussion_r418937123
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/graphics/apitrace/default.nix b/pkgs/applications/graphics/apitrace/default.nix
 > @@ -15,7 +15,31 @@ stdenv.mkDerivation rec {
 > [...]
-> +    # Apitrace wraps some program. For some reason, they are not able to find
-> +    # the OpenGL driver anymore.
-> +    # We add back the position of the driver to the library search path.
-> +    # Adding the path for path 32 and 64 bits have no impact on the closure and
-> +    # is simpler because at build time of api trace, we don't know if the
-> +    # traced program will be 64 or 32 bits.
-> +    wrapProgram $out/bin/apitrace \
 > +      --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib:/run/opengl-driver-32/lib"
+> +
+> +    # {e}glretrace dynamically open the OpenGL driver at runtime, so they need
+> +    # a reference to libglvnd and libGL.
+> +    wrapProgram $out/bin/eglretrace \
+> +      --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [libglvnd libGL]}"
+> +    wrapProgram $out/bin/glretrace \
+> +      --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [libglvnd libGL]}"
 
-I'm invoking `apitrace`. Neither `LD_LIBRARY_PATH` nor `RUNPATH` are set on a nixos-unstable system. There is nothing related to `opengl` in the `env`.
-
-The current situation is that for some OpenGL binaries are wrapped using `addOpenGLRunpath`. But for reasons that I don't understand, `apitrace` breaks this.
-
-I'll do more investigation.
+Good point. I'll fix that.
