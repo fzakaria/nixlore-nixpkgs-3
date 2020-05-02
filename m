@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.version: change pre-git to post-git on the release branch
-Date: Sat, 02 May 2020 18:51:12 +0000
-Message-ID: <86313.c622997974@nixpkgs.nixlore.dev>
-In-Reply-To: <86313@nixpkgs.nixlore.dev>
-References: <86313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doas: init
+Date: Sat, 02 May 2020 18:55:29 +0000
+Message-ID: <86488.rc418994495@nixpkgs.nixlore.dev>
+In-Reply-To: <86488.patch.446fb0097af6@nixpkgs.nixlore.dev>
+References: <86488@nixpkgs.nixlore.dev> <86488.patch.446fb0097af6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86313#issuecomment-622997974
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86488#discussion_r418994495
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace: Ah, thanks to https://github.com/NixOS/nixpkgs/pull/86368 I see the document is [here](https://github.com/NixOS/nixpkgs/blob/c46b55e640054c889a17bd7528f9b9e419b8da87/nixos/doc/manual/development/releases.xml).
+> diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
+> @@ -0,0 +1,265 @@
+> [...]
+> +
+> +  ###### interface
+> +
+> +  options.security.doas = {
+> +
+> +    enable = mkOption {
+> +      type = with types; bool;
+> +      default = true;
+
+We should default to `false`.
