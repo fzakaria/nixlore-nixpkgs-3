@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblcf: 0.6.1 -> 0.6.2
-Date: Sat, 02 May 2020 14:59:18 +0000
-Message-ID: <86594.patch.90ffb0717ed0@nixpkgs.nixlore.dev>
-In-Reply-To: <86594@nixpkgs.nixlore.dev>
-References: <86594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockertools: Add a buildLayeredImageWithNixDb function
+Date: Sat, 02 May 2020 15:00:29 +0000
+Message-ID: <86595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86594/commits/90ffb0717ed0e9f6ac8c9823f270576d11aed078
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86595
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liblcf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is analogous to `buildImageWithNixDb` but instead uses `buildLayeredImage` under the hood.
 
-diff --git a/pkgs/development/libraries/liblcf/default.nix b/pkgs/development/libraries/liblcf/default.nix
-index 25762573a1f4..82ac1b3144ea 100644
---- a/pkgs/development/libraries/liblcf/default.nix
-+++ b/pkgs/development/libraries/liblcf/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liblcf";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "EasyRPG";
-     repo = "liblcf";
-     rev = version;
--    sha256 = "18kx9h004bncyi0hbj6vrc7f4k8l1rwp96cwncv3xm0lwspj0vyl";
-+    sha256 = "0b0bz9ydpc98mxbg78bgf8kil85kxyqgkzxgsjq7awzmyw7f3c1c";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86595
+base-commit: 0ce784464065cd288f1599d1525b998ed29f2cfc
