@@ -1,87 +1,44 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] php.buildPecl: Allow PECLs to depend on other PECLs
-Date: Sat, 02 May 2020 21:42:38 +0000
-Message-ID: <86614.patch.9f09253e521b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] php.extensions.apcu_bc: Fix runtime loading
+Date: Sat, 02 May 2020 21:42:39 +0000
+Message-ID: <86614.patch.295fc2996d57@nixpkgs.nixlore.dev>
 In-Reply-To: <86614@nixpkgs.nixlore.dev>
 References: <86614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86614/commits/9f09253e521bbddabd6a7faf5803fffceba7b03c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86614/commits/295fc2996d57ffef5154e7a632826e08f895a3c5
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some PECLs depend on other PECLs and, like internal PHP extension
-dependencies, need to be loaded in the correct order. This makes this
-possible by adding the argument "peclDeps" to buildPecl, which adds
-the extension to buildInputs and is treated the same way as
-internalDeps when the extension config is generated.
+Fix an issue brought up in #86463, where the apcu_bc extension isn't
+loaded correctly since it produces a .so with a different name than
+the extension name. Also, the apcu extension has to be loaded and
+loaded prior to loading this extension.
 ---
- pkgs/build-support/build-pecl.nix             | 4 +++-
- pkgs/development/interpreters/php/default.nix | 8 ++++----
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ pkgs/top-level/php-packages.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/build-pecl.nix b/pkgs/build-support/build-pecl.nix
-index f43205f24c5c..d75d3cf943a0 100644
---- a/pkgs/build-support/build-pecl.nix
-+++ b/pkgs/build-support/build-pecl.nix
-@@ -3,6 +3,7 @@
- { pname
- , version
- , internalDeps ? []
-+, peclDeps ? []
- , buildInputs ? []
- , nativeBuildInputs ? []
- , postPhpize ? ""
-@@ -16,11 +17,12 @@
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 9532f113ae3d..73d436c80776 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -320,11 +320,16 @@ in
  
- stdenv.mkDerivation (args // {
-   name = "php-${pname}-${version}";
-+  extensionName = pname;
+       sha256 = "0ma00syhk2ps9k9p02jz7rii6x3i2p986il23703zz5npd6y9n20";
  
-   inherit src;
++      peclDeps = [ php.extensions.apcu ];
++
+       buildInputs = [
+-        php.extensions.apcu
+         pcre'
+       ];
  
-   nativeBuildInputs = [ autoreconfHook re2c ] ++ nativeBuildInputs;
--  buildInputs = [ php ] ++ buildInputs;
-+  buildInputs = [ php ] ++ peclDeps ++ buildInputs;
++      postInstall = ''
++        mv $out/lib/php/extensions/apc.so $out/lib/php/extensions/apcu_bc.so
++      '';
++
+       meta.maintainers = lib.teams.php.members;
+     };
  
-   makeFlags = [ "EXTENSION_DIR=$(out)/lib/php/extensions" ] ++ makeFlags;
- 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index ac0ab2196afa..8ccb0e546410 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -67,7 +67,7 @@ let
-               getDepsRecursively = extensions:
-                 let
-                   deps = lib.concatMap
--                           (ext: ext.internalDeps or [])
-+                           (ext: (ext.internalDeps or []) ++ (ext.peclDeps or []))
-                            extensions;
-                 in
-                   if ! (deps == []) then
-@@ -86,12 +86,12 @@ let
-                   (map (ext:
-                     let
-                       extName = getExtName ext;
-+                      phpDeps = (ext.internalDeps or []) ++ (ext.peclDeps or []);
-                       type = "${lib.optionalString (ext.zendExtension or false) "zend_"}extension";
-                     in
-                       lib.nameValuePair extName {
-                         text = "${type}=${ext}/lib/php/extensions/${extName}.so";
--                        deps = lib.optionals (ext ? internalDeps)
--                          (map getExtName ext.internalDeps);
-+                        deps = map getExtName phpDeps;
-                       })
-                     (enabledExtensions ++ (getDepsRecursively enabledExtensions)));
- 
-@@ -112,7 +112,7 @@ let
-                   phpIni = "${phpWithExtensions}/lib/php.ini";
-                   unwrapped = php;
-                   tests = nixosTests.php;
--                  inherit (php-packages) packages extensions;
-+                  inherit (php-packages) packages extensions buildPecl;
-                   meta = php.meta // {
-                     outputsToInstall = [ "out" ];
-                   };
