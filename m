@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccls: 0.20190823.5 -> 0.20190823.6
-Date: Sat, 02 May 2020 09:30:01 +0000
-Message-ID: <86530.merged.1588411801@nixpkgs.nixlore.dev>
-In-Reply-To: <86530@nixpkgs.nixlore.dev>
-References: <86530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] libvorbis: fix 404'ing patch
+Date: Sat, 02 May 2020 09:30:18 +0000
+Message-ID: <86485.merged.1588411818@nixpkgs.nixlore.dev>
+In-Reply-To: <86485@nixpkgs.nixlore.dev>
+References: <86485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86530
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86485
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be34264c59471d5f576bc710cc6aa851bcf6f77c.
+Merged into staging-20.03 as 354beb85c5b401cf269f7f92959f1df4d35f03a0.
