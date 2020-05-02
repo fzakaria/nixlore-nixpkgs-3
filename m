@@ -1,42 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmailctl: 0.6.0 -> 0.7.0
-Date: Sat, 02 May 2020 10:46:28 +0000
-Message-ID: <86568.patch.6fcc3c8d3d01@nixpkgs.nixlore.dev>
-In-Reply-To: <86568@nixpkgs.nixlore.dev>
-References: <86568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wayfire: init at 0.4.0
+Date: Sat, 02 May 2020 10:54:36 +0000
+Message-ID: <86569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86568/commits/6fcc3c8d3d01bbe6ffa06fb896530391bb7a4388
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86569
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/gmailctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/gmailctl/default.nix b/pkgs/applications/networking/gmailctl/default.nix
-index ea387dad4243..a7dc6fe1550d 100644
---- a/pkgs/applications/networking/gmailctl/default.nix
-+++ b/pkgs/applications/networking/gmailctl/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "gmailctl";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "mbrt";
-     repo = "gmailctl";
-     rev = "v${version}";
--    sha256 = "0g581gdkib7bj86blpm8skjvbnivmzh9ddikxai9hr5qq231j1pb";
-+    sha256 = "08q4yjfbwlldirf3j5db18l8kn6sf288wd364s50jlcx2ka8w50j";
-   };
- 
--  modSha256 = "0pv3lhzl96ygzh9y01hi9klrrk403ii92imr9yrbimaf7rsvyvjp";
-+  modSha256 = "1c7dk6l8lkq2j04cp5g97hwkwfmmyn5r0vpr5zpavvalxgjidsf4";
- 
-   meta = with stdenv.lib; {
-     description = "Declarative configuration for Gmail filters";
+I would like to try this wm!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+This is a re-worked version of #76759
+@Thra11 @primeos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86569
+base-commit: 5958dd0e25c5827f30df55ddacaee0df1d4ea0a0
