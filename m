@@ -1,47 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k9s: 0.18.1 -> 0.19.4
-Date: Sat, 02 May 2020 12:38:45 +0000
-Message-ID: <86579.patch.bab472ba3922@nixpkgs.nixlore.dev>
-In-Reply-To: <86579@nixpkgs.nixlore.dev>
-References: <86579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x264: unset AS for aarch32 as well
+Date: Sat, 02 May 2020 12:40:31 +0000
+Message-ID: <86574.rc418954247@nixpkgs.nixlore.dev>
+In-Reply-To: <86574.patch.d26cb1f116cd@nixpkgs.nixlore.dev>
+References: <86574@nixpkgs.nixlore.dev> <86574.patch.d26cb1f116cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86579/commits/bab472ba3922013ef6db5ff48dca1a78bede5fba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86574#discussion_r418954247
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k9s/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/x264/default.nix b/pkgs/development/libraries/x264/default.nix
+> @@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "lib" "dev" ];
+>  
+> -  preConfigure = lib.optionalString (stdenv.buildPlatform.isx86_64 || stdenv.hostPlatform.isi686) ''
+> +  preConfigure = lib.optionalString (stdenv.buildPlatform.isx86_64 || stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isAarch32) ''
+>      # `AS' is set to the binutils assembler, but we need nasm
+>      unset AS
+>    '' + lib.optionalString (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isAarch32) ''
 
-diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-index 1cf76e1cff30..a51d1afb3674 100644
---- a/pkgs/applications/networking/cluster/k9s/default.nix
-+++ b/pkgs/applications/networking/cluster/k9s/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "k9s";
--  version = "0.18.1";
-+  version = "0.19.4";
- 
-   src = fetchFromGitHub {
-     owner  = "derailed";
-     repo   = "k9s";
-     rev    = "v${version}";
--    sha256 = "0a5x4yamvx2qlwngfvainbhplwp0hqwgvdqlj2jbrbz4hfhr1l59";
-+    sha256 = "1ya3lrw31pxd1rxzf88l5hzilaxwrng1a3ibawgn57my333hrmf6";
-   };
- 
-   buildFlagsArray = ''
-@@ -18,7 +18,7 @@ buildGoModule rec {
-       -X github.com/derailed/k9s/cmd.commit=${src.rev}
-   '';
- 
--  modSha256 = "0wpf6iyq6p3a8azdkn17gdp01wq9khyzr1bab6qgvsnsnhnjzcky";
-+  modSha256 = "11jxyzajlk6b5j19sg1kjr7qdzpxkwjwrvyhx9mwy6jb5sgqbzv8";
- 
-   meta = with stdenv.lib; {
-     description = "Kubernetes CLI To Manage Your Clusters In Style.";
+Should we remove `stdenv.hostPlatform.isAarch32` from this code branch if it is already handled above?
+
+Or is that intended?
