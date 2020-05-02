@@ -1,38 +1,59 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "setzer22" <setzer22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leo-editor: 6.2 -> 6.2.1
-Date: Sat, 02 May 2020 13:45:27 +0000
-Message-ID: <86587.patch.abca59259eef@nixpkgs.nixlore.dev>
-In-Reply-To: <86587@nixpkgs.nixlore.dev>
-References: <86587@nixpkgs.nixlore.dev>
+Subject: Steam: Cannot install due to HTTP 404 errors
+Date: Sat, 02 May 2020 13:49:33 +0000
+Message-ID: <86588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86587/commits/abca59259eef0c9e91c66dc464101866b315ba8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86588
+X-GitHub-Login: setzer22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/leo-editor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+I've tried to install steam, both from the 20.03 and unstable channels. In both cases I get errors when the builder tries to download files from URLs starting with `https://public.abbradar.moe/steamrt/...`
 
-diff --git a/pkgs/applications/editors/leo-editor/default.nix b/pkgs/applications/editors/leo-editor/default.nix
-index f7c6d80dbf1a..f09fd2ec2779 100644
---- a/pkgs/applications/editors/leo-editor/default.nix
-+++ b/pkgs/applications/editors/leo-editor/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "leo-editor";
--  version = "6.2";
-+  version = "6.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "leo-editor";
-     repo = "leo-editor";
-     rev = version;
--    sha256 = "07f10qwvi3p7bskzxnx5rlhlfrh7rx8v0xdlc4vs2271438j1j2z";
-+    sha256 = "1s9jvxwzsl32clp78g92nq9p2byf08libr5widl1jnkv1cpkbvh9";
-   };
- 
-   dontBuild = true;
+```
+trying https://public.abbradar.moe/steamrt/pool/main/s/steam-runtime-tools/libsteam-runtime-tools-0-helpers_0.20200109.0-0+steamrt1.1+srt1_amd64.deb
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404 
+error: cannot download libsteam-runtime-tools-0-helpers.deb from any mirror
+
+trying https://public.abbradar.moe/steamrt/pool/main/s/steam-runtime-tools/libsteam-runtime-tools-0-helpers_0.20200109.0-0+steamrt1.1+srt1_i386.deb
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404 
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404 Not Found
+
+trying https://public.abbradar.moe/steamrt/pool/main/s/steam-runtime-tools/libsteam-runtime-tools-0-relocatable-libs_0.20200109.0-0+steamrt1.1+srt1_amd64.deb
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404 Not Found
+
+trying https://public.abbradar.moe/steamrt/pool/main/s/steam-runtime-tools/libsteam-runtime-tools-0-relocatable-libs_0.20200109.0-0+steamrt1.1+srt1_i386.deb
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Add `steam` to environment.systemPackages
+2. Run `nixos-rebuild switch`
+
+**Expected behavior**
+Steam should be installed
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.35, NixOS, 20.03.1619.ab3adfe1c76 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.03.1619.ab3adfe1c76"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+**NOTE:** I'm using the stable channel. The unstable channel is obtained using fetchTarball at https://github.com/NixOS/nixpkgs-channels/archive/nixos-unstable.tar.gz as described in: https://stackoverflow.com/questions/48831392/how-to-add-nixos-unstable-channel-declaratively-in-configuration-nix  and the tarball was downloaded right now at the time of submitting the issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86588
