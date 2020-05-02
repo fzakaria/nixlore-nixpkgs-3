@@ -1,27 +1,35 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/steam: init
-Date: Sat, 02 May 2020 09:01:43 +0000
-Message-ID: <86480.rc418933855@nixpkgs.nixlore.dev>
-In-Reply-To: <86480.rc418900430@nixpkgs.nixlore.dev>
-References: <86480@nixpkgs.nixlore.dev> <86480.rc418900430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfonts: reuse individual fonts
+Date: Sat, 02 May 2020 09:05:49 +0000
+Message-ID: <86459.rc418934221@nixpkgs.nixlore.dev>
+In-Reply-To: <86459.patch.5c158af459f8@nixpkgs.nixlore.dev>
+References: <86459@nixpkgs.nixlore.dev> <86459.patch.5c158af459f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480#discussion_r418933855
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86459#discussion_r418934221
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/data/fonts/nerdfonts/default.nix b/pkgs/data/fonts/nerdfonts/default.nix
+> @@ -25,33 +26,97 @@ let
 > [...]
-> +  config = mkIf cfg.enable {
-> +    hardware.opengl = { # glXchooseVisual failed https://github.com/NixOS/nixpkgs/issues/47932
-> +      enable = true;
-> +      driSupport32Bit = true;
-> +    };
-> +
-> +    # optionally enable 32bit pulseaudio support if pulseaudio is enabled
-> +    hardware.pulseaudio.support32Bit = true;
+> +  # This package is just a thin symlink join which wraps the separate font
+> +  # packages under the same store path.
+> +  name = "nerdfonts-${version}";
+> +  paths = lib.attrValues fontPkgs;
+> +  # Make each font available also as attributes of nerdfonts package. That is,
+> +  # individual font packages can be accessed as nerdfonts._3270,
+> +  # nerdfonts.agave, nerdfonts.anonymous-pro and so on.
+> +  passthru = fontPkgs;
 
-I don't see any. Some people insist on ALSA, that might be the only one I can think of.
+Interesting.... This doesn't really work if you try e.g:
+
+```
+nix-build -A nerdfonts.agave
+```
+
+And you haven't built `nerdfonts` with "Agave" ever..
+
+I'm afraid this also explains the issue of these fonts not found in `nix search -u nerdfonts`.
