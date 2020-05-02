@@ -1,15 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aflplusplus: 2.59c -> 2.64c
-Date: Sat, 02 May 2020 12:21:04 +0000
-Message-ID: <85950.c622945279@nixpkgs.nixlore.dev>
-In-Reply-To: <85950@nixpkgs.nixlore.dev>
-References: <85950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svgwrite: update to 1.4
+Date: Sat, 02 May 2020 14:04:33 +0000
+Message-ID: <85763.c622958766@nixpkgs.nixlore.dev>
+In-Reply-To: <85763@nixpkgs.nixlore.dev>
+References: <85763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85950#issuecomment-622945279
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85763#issuecomment-622958766
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As for `afl-clang` I think they discontinued it because `afl-clang-fast` was better in every way and now they just symlink to `afl-clang-fast` it for compatibility.
+Updated, please merge.
+I still don't understand why there are many other packages in nixpkgs using `disabledIf` in the same way that I did before.
