@@ -1,18 +1,15 @@
-From: "KaneTW" <KaneTW@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nvidia_x11 uses non-standard ICD filename
-Date: Sat, 02 May 2020 23:27:16 +0000
-Message-ID: <86620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] steam: update generated runtime dependencies
+Date: Sat, 02 May 2020 23:34:26 +0000
+Message-ID: <86619.merged.1588462466@nixpkgs.nixlore.dev>
+In-Reply-To: <86619@nixpkgs.nixlore.dev>
+References: <86619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86620
-X-GitHub-Login: KaneTW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86619
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvidia_x11 uses a non-standard ICD filename: nvidia.json instead of nvidia_icd.json. This breaks applications that rely on nvidia_icd.json existing (e.g. NixGL).
-
-https://github.com/NixOS/nixpkgs/blob/f2d1041b6b5ba35662d1ffd53d2cdfd89951807e/pkgs/os-specific/linux/nvidia-x11/builder.sh#L76
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86620
+Merged into release-20.03 as bb33bca4aefacdcc52261708262d4f00429d875c.
