@@ -1,35 +1,62 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] wayfire: init at 0.6.0
-Date: Sat, 02 May 2020 18:31:10 +0000
-Message-ID: <86606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] wf-config: init at 0.6.0
+Date: Sat, 02 May 2020 18:31:11 +0000
+Message-ID: <86606.patch.febdd0582e98@nixpkgs.nixlore.dev>
+In-Reply-To: <86606@nixpkgs.nixlore.dev>
+References: <86606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86606/commits/febdd0582e98fbb207ddc098460d161636d3aecd
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I’ve been working this for the past few days independently of #86569, which I just saw. We should compare the two and see if we can combine approaches.
-
-The major difference is that this PR supports Wayfire plugins through a standard Nixpkgs-style `wayfire.withPackages` interface. Upstream Wayfire only works if plugins are installed into Wayfire’s prefix, which isn’t really an option for us, at least with arbitrary plugins. But the good news is they understand the problem, and are willing to accept my patches. So everything that’s a patch in this PR should hopefully be part of the next Wayfire release, at which point these patches can all be dropped.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86606
-base-commit: c60bf872c4adf69f6e675903cda0de95abbd74f2
+ .../window-managers/wayfire/wf-config.nix     | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/wayfire/wf-config.nix
+
+diff --git a/pkgs/applications/window-managers/wayfire/wf-config.nix b/pkgs/applications/window-managers/wayfire/wf-config.nix
+new file mode 100644
+index 000000000000..00a4404c1d4e
+--- /dev/null
++++ b/pkgs/applications/window-managers/wayfire/wf-config.nix
+@@ -0,0 +1,23 @@
++{ stdenv, lib, fetchurl, meson, ninja, pkg-config, glm, libevdev, libxml2 }:
++
++stdenv.mkDerivation rec {
++  pname = "wf-config";
++  version = "0.6.0";
++
++  src = fetchurl {
++    url = "https://github.com/WayfireWM/wf-config/releases/download/${version}/wf-config-${version}.tar.xz";
++    sha256 = "1a5aqybhbp9dp4jygrm3gbkdap5qbd52y6ihfr4rm1cj37sckcn0";
++  };
++
++  nativeBuildInputs = [ meson ninja pkg-config ];
++  buildInputs = [ libevdev libxml2 ];
++  propagatedBuildInputs = [ glm ];
++
++  meta = with lib; {
++    homepage = "https://github.com/WayfireWM/wf-config";
++    description = "Library for managing configuration files, written for Wayfire";
++    license = licenses.mit;
++    maintainers = with maintainers; [ qyliss wucke13 ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c9b4e34c0aec..d9984135e240 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24700,6 +24700,8 @@ in
+   way-cooler = throw ("way-cooler is abandoned by its author: " +
+     "https://way-cooler.org/blog/2020/01/09/way-cooler-post-mortem.html");
+ 
++  wf-config = callPackage ../applications/window-managers/wayfire/wf-config.nix { };
++
+   waypipe = callPackage ../applications/networking/remote/waypipe { };
+ 
+   wayv = callPackage ../tools/X11/wayv {};
