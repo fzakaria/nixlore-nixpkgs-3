@@ -1,32 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect rendering of services.picom.settings in configuration.nix man page
-Date: Sat, 02 May 2020 16:46:39 +0000
-Message-ID: <86402.c622981844@nixpkgs.nixlore.dev>
-In-Reply-To: <86402@nixpkgs.nixlore.dev>
-References: <86402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doas: init
+Date: Sat, 02 May 2020 17:07:53 +0000
+Message-ID: <86488.rc418982628@nixpkgs.nixlore.dev>
+In-Reply-To: <86488.rc418945958@nixpkgs.nixlore.dev>
+References: <86488@nixpkgs.nixlore.dev> <86488.rc418945958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86402#issuecomment-622981844
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86488#discussion_r418982628
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for opening an issue, I did notice this a while ago but I had forgotten about it.
+> diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
+> @@ -0,0 +1,266 @@
+> [...]
+> +
+> +    environment.systemPackages = [
+> +      doas
+> +    ];
+> +
+> +    security.pam.services.doas = {
+> +      allowNullPassword = true;
+> +      sshAgentAuth = true;
 
-The type is actually correct: these `settings` options are inherently complex because they map a subset of Nix to a configuration format (JSON, INI, etc.). When you unfold their type (which is what the manual shows) it can get really complicated or even infinite if the type is recursive. 
-The problem is the readily solved manually adding a meaningful description instead of letting ~Gollum~ Nix generate one.
-
-This brings us to the second issue: the "sss" come from the implementation of the `listOf` type description, which is something like this
-```
-listOf = type: {
-  ...
-  description = "list of ${type.description}s"
-}
-```
-This works as inteded for the simple case of a "primitive" type like `listOf int`, which gives "a list of ints" but produces `list of list of list ofs intsss` when nested multiple times.
-As you said, this could be addressed by moving away from the current natural language kind of description to something more structured, using brackets. I'm not so sure about this, though.
-
-Currently I'm working on a cleanup of the picom module, when done the description would read
-
-![picom.settings](https://user-images.githubusercontent.com/2817565/80870183-2109bc00-8ca5-11ea-969a-6e6ee2ecdcde.png)
+I pushed a commit removing this, but then went back and noticed that the `sudo` module [does indeed set `sshAgentAuth` to true](https://github.com/NixOS/nixpkgs/blob/cb1f1b42602a2655df69d7690f428b4d8467901a/nixos/modules/security/sudo.nix#L215)... Thoughts?
