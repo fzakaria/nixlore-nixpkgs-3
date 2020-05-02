@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catcli: 0.5.13 -> 0.6.0
-Date: Sat, 02 May 2020 04:31:33 +0000
-Message-ID: <86529.patch.dd394109ba61@nixpkgs.nixlore.dev>
-In-Reply-To: <86529@nixpkgs.nixlore.dev>
-References: <86529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 0.13.5b -> 0.13.6
+Date: Sat, 02 May 2020 04:32:51 +0000
+Message-ID: <86524.merged.1588393971@nixpkgs.nixlore.dev>
+In-Reply-To: <86524@nixpkgs.nixlore.dev>
+References: <86524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86529/commits/dd394109ba61d390c5bfbb932eefa2da30b8816e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86524
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/catcli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/catcli/default.nix b/pkgs/tools/filesystems/catcli/default.nix
-index 4ac6c1d5b21e..25de04467ef9 100644
---- a/pkgs/tools/filesystems/catcli/default.nix
-+++ b/pkgs/tools/filesystems/catcli/default.nix
-@@ -7,13 +7,13 @@
- buildPythonApplication rec {
- 
-   pname = "catcli";
--  version = "0.5.13";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "deadc0de6";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "04mrkqmm2c8fhi1h1hddc4yh3dqhcvkmcwzhj0ggn34v7wavgb5i";
-+    sha256 = "0myhvflph4fayl2bg8m9a7prh5pcnvnb75p0jb4jpmbx7jyn7ihp";
-   };
- 
-   propagatedBuildInputs = [ docopt anytree ];
+Merged into master as 692710d96a5d73be8ac3cc055770cb4a046fda1b.
