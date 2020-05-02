@@ -1,17 +1,15 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] magic-vlsi: init at 8.3.5
-Date: Sat, 02 May 2020 17:51:41 +0000
-Message-ID: <86101.r404547493@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2020 17:51:42 +0000
+Message-ID: <86101.merged.1588441902@nixpkgs.nixlore.dev>
 In-Reply-To: <86101@nixpkgs.nixlore.dev>
 References: <86101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86101#pullrequestreview-404547493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86101
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+Merged into master as 6b21541772e4aca27087b4ac3f6a161f320fae56.
