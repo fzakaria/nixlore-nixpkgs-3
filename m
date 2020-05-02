@@ -1,46 +1,27 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth (bluez) + pulseaudio doesn't support hot swap audio
-Date: Sat, 02 May 2020 09:21:05 +0000
-Message-ID: <86441.c622924753@nixpkgs.nixlore.dev>
-In-Reply-To: <86441@nixpkgs.nixlore.dev>
-References: <86441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfonts: reuse individual fonts
+Date: Sat, 02 May 2020 09:22:35 +0000
+Message-ID: <86459.r404512922@nixpkgs.nixlore.dev>
+In-Reply-To: <86459@nixpkgs.nixlore.dev>
+References: <86459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86441#issuecomment-622924753
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86459#pullrequestreview-404512922
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Initial pulsaudio logs
-```
-May 02 11:10:47 mdedetrich-nixos-laptop systemd[1369]: Starting Sound Service...
-May 02 11:10:48 mdedetrich-nixos-laptop systemd[1369]: Started Sound Service.
-May 02 11:10:48 mdedetrich-nixos-laptop pulseaudio[1393]: E: [pulseaudio] backend-ofono.c: Failed to register as a handsfree audio agent with ofono: org.freedesktop.DBus>
-May 02 11:16:13 mdedetrich-nixos-laptop systemd[1369]: Stopping Sound Service...
-May 02 11:16:13 mdedetrich-nixos-laptop systemd[1369]: pulseaudio.service: Succeeded.
-May 02 11:16:13 mdedetrich-nixos-laptop systemd[1369]: Stopped Sound Service.
-May 02 11:16:13 mdedetrich-nixos-laptop systemd[1369]: Starting Sound Service...
-May 02 11:16:13 mdedetrich-nixos-laptop systemd[1369]: Started Sound Service.
-May 02 11:16:13 mdedetrich-nixos-laptop pulseaudio[5882]: E: [pulseaudio] backend-ofono.c: Failed to register as a handsfree audio agent with ofono: org.freedesktop.DBus
-```
-2. After `systemctl --user restart pulseaudio`
-```
-May 02 11:17:05 mdedetrich-nixos-laptop pulseaudio[6068]: E: [pulseaudio] backend-ofono.c: Failed to register as a handsfree audio agent with ofono: org.freedesktop.DBus>
-May 02 11:18:07 mdedetrich-nixos-laptop systemd[1369]: Stopping Sound Service...
-May 02 11:18:07 mdedetrich-nixos-laptop systemd[1369]: pulseaudio.service: Succeeded.
-May 02 11:18:07 mdedetrich-nixos-laptop systemd[1369]: Stopped Sound Service.
-May 02 11:18:07 mdedetrich-nixos-laptop systemd[1369]: Starting Sound Service...
-May 02 11:18:07 mdedetrich-nixos-laptop systemd[1369]: Started Sound Service.
-```
-3. After connecting bluetooth device and doing `systemctl --user daemon-reload; systemctl --user restart pulseaudio`
-```
-May 02 11:18:33 mdedetrich-nixos-laptop systemd[1369]: Stopping Sound Service...
-May 02 11:18:33 mdedetrich-nixos-laptop systemd[1369]: pulseaudio.service: Succeeded.
-May 02 11:18:33 mdedetrich-nixos-laptop systemd[1369]: Stopped Sound Service.
-May 02 11:18:33 mdedetrich-nixos-laptop systemd[1369]: Starting Sound Service...
-May 02 11:18:33 mdedetrich-nixos-laptop systemd[1369]: Started Sound Service.
-May 02 11:18:33 mdedetrich-nixos-laptop pulseaudio[6534]: E: [pulseaudio] backend-ofono.c: Failed to register as a handsfree audio agent with ofono: org.freedesktop.DBus>
-```
+@jluttine I have mixed feelings now regarding this PR... I didn't mind it much in it's previous state where the only real change was to use `symlinkJoin` and to reuse font packages. Considering what I commented at the review, I think you have 3 options:
 
-Basically there is nothing special in the logs. When you restart pulseaudio, it just restarts with nothing new. Also nothing occurs in pulseaudio logs when you connect the bluetooth device.
+1. Close the PR (do nothing).
+2. Revert it back to use `symlinkJoin` - in the form in which I approved it initially.
+3. Write an even broader change that will make `nerdfonts` be an attribute set such as `pythonPackages`.
+
+But, if you'll go with (3), you'll have to come up with a dictionary such as the one I wrote I don't like, and I doubt you'll find an elegant way to automate it's creation such as in https://github.com/NixOS/nixpkgs/pull/84979#issuecomment-612439962 .
+
+Regarding the initial motivation for this PR:
+
+> Previous implementation installed all selected fonts under the same store path and created a new store path for each different selection of fonts. Therefore, when making changes to fonts argument, a new path containing all the selected fonts was created. This causes unnecessary re-building of fonts and disk space usage.
+
+I'm just curios, are you sharing these nerdfonts derivations between machines and selecting different but exclusive fonts between each of these machines? When I think about it, I don't even see the `symlinkJoin` implementation making a big difference for the average user. I mean if you just add a `nerdfonts.override` derivation in your [`fonts.fonts`](https://nixos.org/nixos/options.html#fonts.fonts) and leave it there..
