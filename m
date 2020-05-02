@@ -1,15 +1,21 @@
-From: "ch1bo" <ch1bo@users.noreply.github.com>
+From: "lazamar" <lazamar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slock: cannot disable the out-of-memory killer for this process
-Date: Thu, 16 Apr 2020 09:06:09 +0000
-Message-ID: <9656.c614517899@nixpkgs.nixlore.dev>
-In-Reply-To: <9656@nixpkgs.nixlore.dev>
-References: <9656@nixpkgs.nixlore.dev>
+Subject: Re: No way to install/use a specific package version?
+Date: Sat, 02 May 2020 13:05:10 +0000
+Message-ID: <9682.c622950735@nixpkgs.nixlore.dev>
+In-Reply-To: <9682@nixpkgs.nixlore.dev>
+References: <9682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9656#issuecomment-614517899
-X-GitHub-Login: ch1bo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9682#issuecomment-622950735
+X-GitHub-Login: lazamar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I just aliased / updated my keybindings it to use `sudo slock` instead. Please shout at me if this is a bad way of dealing with this or when there is a proper nix-way to this :smile:
+# Finding what older versions are available
+
+I've found that pinning the revision hash solves the problem of how to **use** an older package version, but leaves the question of how to **find** the revision that contains the version I want.
+
+If the current version of a package is broken I want to use the previous one, but I found no way other than going through nixpkgs' git history to find what revision had the package version I wanted. 
+
+To solve that I wrote a tool to search all versions of a package that were ever available in a channel, what revision they can be found in, and what command to use to install them https://lazamar.co.uk/nix-versions/
