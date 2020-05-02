@@ -1,30 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] genpass: init at 0.4.1
-Date: Sat, 02 May 2020 15:15:28 +0000
-Message-ID: <86504.rc418970100@nixpkgs.nixlore.dev>
-In-Reply-To: <86504.patch.bd2928af83fb@nixpkgs.nixlore.dev>
-References: <86504@nixpkgs.nixlore.dev> <86504.patch.bd2928af83fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apitrace: fix to find OpenGL libraries
+Date: Sat, 02 May 2020 15:38:47 +0000
+Message-ID: <86475.rc418972749@nixpkgs.nixlore.dev>
+In-Reply-To: <86475.rc418967449@nixpkgs.nixlore.dev>
+References: <86475@nixpkgs.nixlore.dev> <86475.rc418967449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86504#discussion_r418970100
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86475#discussion_r418972749
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/genpass/default.nix b/pkgs/tools/security/genpass/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/applications/graphics/apitrace/default.nix b/pkgs/applications/graphics/apitrace/default.nix
+> @@ -15,7 +15,42 @@ stdenv.mkDerivation rec {
 > [...]
-> +  cargoSha256 = "1p6l64s9smhwka8bh3pamqimamxziad859i62nrmxzqc49nq5s7m";
+> +    done
 > +
-> +  buildInputs = [
-> +    git
-> +    openssl
-> +    pkgconfig
-> +  ];
-> +
+> +    # Theses open the OpenGL driver at runtime, but it is not listed as NEEDED libraries. They need
+> +    # a reference to libglvnd and libGL.
+> +    for i in $out/bin/eglretrace $out/bin/glretrace
+> +    do
+> +      echo "Patching RPath for $i"
+> +      patchelf --set-rpath "${stdenv.lib.makeLibraryPath [libglvnd libGL]}:$(patchelf --print-rpath $i)" $i
 
-```suggestion
-```
-
-I was able to build without these. (Also should be removed from the top of the file.)
+Done.
