@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svgwrite: update to 1.4
-Date: Sat, 02 May 2020 14:15:09 +0000
-Message-ID: <85763.c622960167@nixpkgs.nixlore.dev>
-In-Reply-To: <85763@nixpkgs.nixlore.dev>
-References: <85763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat-extras: init at 20200408
+Date: Sat, 02 May 2020 14:17:55 +0000
+Message-ID: <85982.merged.1588429075@nixpkgs.nixlore.dev>
+In-Reply-To: <85982@nixpkgs.nixlore.dev>
+References: <85982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85763#issuecomment-622960167
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85982
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those are bindings that are built using a different builder than `buildPython*`. The reason why they use `disabledIf` is because that's the only option. The reason `buildPython*` should not use it is because these attributes are part of the expression and thus best kept in the expression.
+Merged into master as 9c6022896f00e823bd70092772eedadb07439bd1.
