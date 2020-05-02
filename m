@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.binwalk: remove p7zip from propagatedBuildInputs
-Date: Sat, 02 May 2020 23:40:46 +0000
-Message-ID: <86621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python.pkgs.binwalk: remove p7zip from propagatedBuildInputs
+Date: Sat, 02 May 2020 23:40:47 +0000
+Message-ID: <86621.patch.9a2ec56ad458@nixpkgs.nixlore.dev>
+In-Reply-To: <86621@nixpkgs.nixlore.dev>
+References: <86621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86621/commits/9a2ec56ad4587b3aa3777e6fd480980c4d51b292
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,28 @@ It was marked as insecure in aa80b4780d849a00d86c28d6b3c78a777dd02e9a
 
 `binwalk` might loose the possibility to extract some binary formats,
 but it's better than running it on untrusted imput.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86621
-base-commit: 440110b83ffe8391e726dfa8efa83c229372a779
+ pkgs/development/python-modules/binwalk/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
+index 97c6b957a437..e8a20b6df47d 100644
+--- a/pkgs/development/python-modules/binwalk/default.nix
++++ b/pkgs/development/python-modules/binwalk/default.nix
+@@ -7,7 +7,6 @@
+ , gzip
+ , bzip2
+ , gnutar
+-, p7zip
+ , cabextract
+ , lzma
+ , nose
+@@ -29,7 +28,7 @@ buildPythonPackage {
+     sha256 = "1bxgj569fzwv6jhcbl864nmlsi9x1k1r20aywjxc8b9b1zgqrlvc";
+   };
+ 
+-  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract lzma pycrypto ]
++  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar cabextract lzma pycrypto ]
+   ++ stdenv.lib.optional visualizationSupport pyqtgraph;
+ 
+   # setup.py only installs version.py during install, not test
