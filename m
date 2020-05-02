@@ -1,48 +1,49 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] minio: 2020-03-25T07-03-04Z -> 2020-05-01T22-19-14Z
-Date: Sat, 02 May 2020 03:43:27 +0000
-Message-ID: <86522.patch.3699d2d1dd38@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] minio-client: 2020-04-04T05-28-55Z -> 2020-04-25T00-43-23Z
+Date: Sat, 02 May 2020 03:43:28 +0000
+Message-ID: <86522.patch.d7e1e8467ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <86522@nixpkgs.nixlore.dev>
 References: <86522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86522/commits/3699d2d1dd38608f6efee5056d6800983b7ff693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86522/commits/d7e1e8467ae7434b3362655ae5261408df6723bd
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/minio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/minio-client/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 953cc9fb77cd..237193692d71 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -2,21 +2,21 @@
+diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
+index 3bd03f385646..0649eb021720 100644
+--- a/pkgs/tools/networking/minio-client/default.nix
++++ b/pkgs/tools/networking/minio-client/default.nix
+@@ -2,22 +2,20 @@
  
  buildGoModule rec {
-   pname = "minio";
--  version = "2020-03-25T07-03-04Z";
-+  version = "2020-05-01T22-19-14Z";
+   pname = "minio-client";
+-  version = "2020-04-04T05-28-55Z";
++  version = "2020-04-25T00-43-23Z";
  
    src = fetchFromGitHub {
      owner = "minio";
-     repo = "minio";
+     repo = "mc";
      rev = "RELEASE.${version}";
--    sha256 = "0xdflc7pfx1misbh695x8kmqpysi5iydsarr9mwmjragf5b1kbl5";
-+    sha256 = "0yyq5j82rcl8yhn2jg8sjfxii6kzbrbmxvb05yiwv7p0q42ag5rn";
+-    sha256 = "09z28fq492d4l0089d1knq4zah9p2b212pkz777vznw9lzfqqip8";
++    sha256 = "0ff2fyr3787zp0lpgbph064am33py2wzjikzmxd3zwp3y0dic770";
    };
  
--  modSha256 = "09kbibsfa7qq55paqr7wcs4gpwk6g5pknc5fjssmd12nm2cji96k";
-+  modSha256 = "1g5vwllxpiy4qlfhn3v5k6sn4g4qpbv0hpg32y1vi2q342lag116";
+-  modSha256 = "0cv824ar5ifsg93sylrfjmax6zqm5073y95hqqfcc1dfp0mv2ki3";
++  modSha256 = "1bcz7jchfnglypr2md9hhqbvcbghic2yp6njdrx3m5nqhylypzfx";
  
    subPackages = [ "." ];
  
-   buildFlagsArray = [''-ldflags=
--    -X github.com/minio/minio/cmd.Version=${version}
-+    -s -w -X github.com/minio/minio/cmd.Version=${version}
-   ''];
+-  preBuild = ''
+-    buildFlagsArray+=("-ldflags=-X github.com/minio/mc/cmd.Version=${version}")
+-  '';
++  buildFlagsArray = [ "-ldflags=-s -w -X github.com/minio/mc/cmd.Version=${version}" ];
  
    meta = with stdenv.lib; {
+     homepage = "https://github.com/minio/mc";
