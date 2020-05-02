@@ -1,35 +1,53 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "Keshav Kini" <keshav.kini@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] afio: package has moved to GitHub
-Date: Sat, 02 May 2020 20:40:46 +0000
-Message-ID: <86611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] afio: package has moved to GitHub
+Date: Sat, 02 May 2020 20:40:47 +0000
+Message-ID: <86611.patch.70b4e2640302@nixpkgs.nixlore.dev>
+In-Reply-To: <86611@nixpkgs.nixlore.dev>
+References: <86611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86611/commits/70b4e2640302b85dfa7ac711b86a2589e0f7411a
 X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The old homepage and src URLs no longer exist.  The author of the package
 confirms on GitHub that GitHub is now the official homepage (see
 kholtman/afio#12).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86611
-base-commit: d6fcf36e47839eea3acb854c2831b49b6aa03d98
+ pkgs/tools/archivers/afio/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/archivers/afio/default.nix b/pkgs/tools/archivers/afio/default.nix
+index e2fe3d90ee6c..3b4eb6a5ea56 100644
+--- a/pkgs/tools/archivers/afio/default.nix
++++ b/pkgs/tools/archivers/afio/default.nix
+@@ -1,12 +1,14 @@
+-{ stdenv, fetchurl } :
++{ stdenv, fetchFromGitHub } :
+ 
+ stdenv.mkDerivation rec {
+   version = "2.5.2";
+   pname = "afio";
+ 
+-  src = fetchurl {
+-    url = "http://members.chello.nl/~k.holtman/${pname}-${version}.tgz";
+-    sha256 = "1fa29wlqv76hzf8bxp1qpza1r23pm2f3m7rcf0jpwm6z150s2k66";
++  src = fetchFromGitHub {
++    owner = "kholtman";
++    repo = "afio";
++    rev = "v${version}";
++    sha256 = "1vbxl66r5rp5a1qssjrkfsjqjjgld1cq57c871gd0m4qiq9rmcfy";
+   };
+ 
+   /*
+@@ -18,7 +20,7 @@ stdenv.mkDerivation rec {
+   installFlags = [ "DESTDIR=$(out)" ];
+ 
+   meta = {
+-    homepage = "http://members.chello.nl/~k.holtman/afio.html";
++    homepage = "https://github.com/kholtman/afio";
+     description = "Fault tolerant cpio archiver targeting backups";
+     platforms = stdenv.lib.platforms.all;
+     /*
