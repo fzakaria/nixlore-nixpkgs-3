@@ -1,17 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: loginctl attach fails with "Could not attach device: Read-only file system" message
-Date: Sat, 02 May 2020 16:43:18 +0000
-Message-ID: <86581.c622981422@nixpkgs.nixlore.dev>
-In-Reply-To: <86581@nixpkgs.nixlore.dev>
-References: <86581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pylibftdi: point to correct libusb library
+Date: Sat, 02 May 2020 17:22:35 +0000
+Message-ID: <86602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86581#issuecomment-622981422
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86602
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Warning: my multiseat knowledge is almost 10 years old and comes from a time before `loginctl` and `seatctl` were considered usable for the most part... everything was managed through `xorg.conf` and `kdm`/`gdm` configuration files.
+###### Motivation for this change
+@veprbl I missed this issue before. libusb library is `libusb-1.0.so`. libftdi is fine.
 
-@akamaus you're right in that most people probably want persistent settings. On NixOS ideally we would want to declaratively configure multiseat through `configuration.nix` instead of imperatively through `loginctl`, but it would be nice if `logintl` still worked (though the results were ephemeral).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86602
+base-commit: 06bed53569019c2feda939f6214b2f2ba22b3f6b
