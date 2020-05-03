@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-telegram-bot: 12.3.0 -> 12.7
-Date: Sun, 03 May 2020 18:51:59 +0000
-Message-ID: <86652.c623161731@nixpkgs.nixlore.dev>
-In-Reply-To: <86652@nixpkgs.nixlore.dev>
-References: <86652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosmium: 2.15.4 -> 2.15.5
+Date: Sun, 03 May 2020 18:55:05 +0000
+Message-ID: <86597.merged.1588532105@nixpkgs.nixlore.dev>
+In-Reply-To: <86597@nixpkgs.nixlore.dev>
+References: <86597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86652#issuecomment-623161731
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86597
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-squashed and merged
+Merged into master as dd359b31a79387bd11b3a91ca51df968a0b471b5.
