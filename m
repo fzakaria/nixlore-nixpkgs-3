@@ -1,23 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS is not overriding/specializing a systemd template unit file
-Date: Sat, 02 May 2020 12:29:42 +0000
-Message-ID: <80933.c622946285@nixpkgs.nixlore.dev>
-In-Reply-To: <80933@nixpkgs.nixlore.dev>
-References: <80933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] softmaker-office: 972 -> 974
+Date: Sun, 03 May 2020 11:51:42 +0000
+Message-ID: <80793.c623098004@nixpkgs.nixlore.dev>
+In-Reply-To: <80793@nixpkgs.nixlore.dev>
+References: <80793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80933#issuecomment-622946285
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80793#issuecomment-623098004
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://unix.stackexchange.com/a/468067/135796
+> I am starting to think it might be better to yank Softmaker Office/FreeOffice from master and move this to NUR instead. It simply breaks too often to have these packages in your system configuration.
+> 
+> @romildo any opinions?
 
-In order to debug your issue reliably, you can:
-
-```
-systemctl show my.service | grep ExecStart
-```
-
-And this should give you the final ExecStart systemd will eventually use.
+Even if moved to NUR, the issue will persist. Someone would have to keep the check sums updated. I think I would keep it at nixpkgs and continue to fix it as new versions are released.
