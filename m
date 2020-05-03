@@ -1,23 +1,24 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build SciPy with lapack-reference
-Date: Sun, 03 May 2020 20:03:43 +0000
-Message-ID: <86613.c623172409@nixpkgs.nixlore.dev>
-In-Reply-To: <86613@nixpkgs.nixlore.dev>
-References: <86613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Add missing dependency on gnugrep
+Date: Sun, 03 May 2020 20:05:35 +0000
+Message-ID: <86662.c623172663@nixpkgs.nixlore.dev>
+In-Reply-To: <86662@nixpkgs.nixlore.dev>
+References: <86662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86613#issuecomment-623172409
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86662#issuecomment-623172663
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `openblas` is the default on 64-bit, openblasCompat on 32:
-> https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/alternatives/lapack/default.nix#L4
-> 
-> This is what Hydra is currently testing for scipy. From my end I'm just using either openblas or mkl, but if you're willing to support the netlib blas I'd be happy to review/test a PR. What's the draw over just using openblas?
+This change doesn't look like it should fix the issue. Did it actually fix it in practice?
 
-I'm doing cross-tests between those implementations and their impact on the end-results.
-I know very well that netlib is super slow, but my computations are not that heavy, I'm more interested into the correctness.
+The reason I don't think it fixes the issue is because the grep issue is a runtime dependency (in the wrapper script), and you added it as a buildInput only... but a buildInput doesn't end up as a runtime dependency unless there's a reference to it in one of the output artifacts.
+This is described [in this nix pill](https://nixos.org/nixos/nix-pills/automatic-runtime-dependencies.html#idm140737320206512).
 
-Strange @ openblas, I have to check again, I have a 64 bits system but openblasCompat is the only one working, when openblas is failing due to assert isLP64 something something.
+Because of that, I think you'll also want to add an explicit reference to the gnugrep derivation. Specifically, the following line could be changed to add the runtime reference:
+
+https://github.com/NixOS/nixpkgs/blob/20eff68d97e0c8924f0bd9f62ce131230632a034/pkgs/applications/networking/browsers/chromium/default.nix#L186
+
+If we change that to `${gnugrep}/bin/grep` instead of `grep`, that should result in the wrapper script having the full derivation path for grep, and thus result in the automatic runtime dependency stuff to pick up the need for gnugrep.
