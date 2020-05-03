@@ -1,13 +1,13 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bashtop: init at 0.8.23
-Date: Sun, 03 May 2020 21:20:41 +0000
-Message-ID: <86673.rc419161897@nixpkgs.nixlore.dev>
-In-Reply-To: <86673.patch.ddaa1ccaa421@nixpkgs.nixlore.dev>
-References: <86673@nixpkgs.nixlore.dev> <86673.patch.ddaa1ccaa421@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2020 21:28:24 +0000
+Message-ID: <86673.rc419162797@nixpkgs.nixlore.dev>
+In-Reply-To: <86673.rc419161897@nixpkgs.nixlore.dev>
+References: <86673@nixpkgs.nixlore.dev> <86673.rc419161897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86673#discussion_r419161897
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86673#discussion_r419162797
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ bash_5 curl lm_sensors procps-ng sysstat ];
 
-```suggestion
-  buildInputs = [ bash_5 curl lm_sensors procps sysstat ];
-```
-
-Sorry, forgot to suggest this change, too.
+And I forgot to try building it. Thanks!
