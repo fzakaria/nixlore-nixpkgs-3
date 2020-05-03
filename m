@@ -1,22 +1,30 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prosody: add MUC extraConfig + fixes
-Date: Sun, 03 May 2020 22:11:31 +0000
-Message-ID: <86649.rc419167623@nixpkgs.nixlore.dev>
-In-Reply-To: <86649.rc419167126@nixpkgs.nixlore.dev>
-References: <86649@nixpkgs.nixlore.dev> <86649.rc419167126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/picom: cleanup
+Date: Sun, 03 May 2020 22:18:15 +0000
+Message-ID: <86678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86649#discussion_r419167623
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86678
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-> @@ -792,6 +797,8 @@ in
->  
->        https_ports = ${toLua cfg.httpsPorts}
->  
-> +      ${ cfg.extraConfig }
+###### Motivation for this change
+Fix the ugly type in #86402 and clean up the module.
 
-Not OP, but this makes impossible for the generic `extraConfig` to be interpreted as part of the MUC component config. It does make sense.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested Picom with various configuration in a VM
+- [x] Built manual
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86678
+base-commit: 54f1145424f5aed1b5ac486d199144eecd50f865
