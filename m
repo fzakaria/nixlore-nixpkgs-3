@@ -1,15 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: Add PHP section to index
-Date: Sun, 03 May 2020 09:46:38 +0000
-Message-ID: <86401.merged.1588499198@nixpkgs.nixlore.dev>
-In-Reply-To: <86401@nixpkgs.nixlore.dev>
-References: <86401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doas: init
+Date: Sun, 03 May 2020 09:53:23 +0000
+Message-ID: <86488.rc419078420@nixpkgs.nixlore.dev>
+In-Reply-To: <86488.rc419025351@nixpkgs.nixlore.dev>
+References: <86488@nixpkgs.nixlore.dev> <86488.rc419025351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86401
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86488#discussion_r419078420
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 776f12b39ec436ea31c57ecf755464b175d765d9.
+> diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
+> @@ -0,0 +1,259 @@
+> [...]
+> +        [
+> +          # Allow execution of any command by all users in group doas,
+> +          # requiring a password.
+> +          { groups = [ "doas" ]; noPass = false; }
+> +
+> +          # Allow execution of "/home/root/secret.sh" by user `backup`, `database`
+> +          # and the group with GID `1006` without a password.
+> +          { users = [ "backup" "database" ]; groups = [ 1006 ];
+
+Looks great. :)
