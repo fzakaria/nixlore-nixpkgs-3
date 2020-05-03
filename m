@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy2: 2.0.0-rc.1 -> 2.0.0-rc.3
-Date: Sun, 03 May 2020 21:59:37 +0000
-Message-ID: <86674.merged.1588543177@nixpkgs.nixlore.dev>
-In-Reply-To: <86674@nixpkgs.nixlore.dev>
-References: <86674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prosody: add MUC extraConfig + fixes
+Date: Sun, 03 May 2020 22:05:21 +0000
+Message-ID: <86649.rc419167126@nixpkgs.nixlore.dev>
+In-Reply-To: <86649.patch.ce0c39be0b40@nixpkgs.nixlore.dev>
+References: <86649@nixpkgs.nixlore.dev> <86649.patch.ce0c39be0b40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86674
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86649#discussion_r419167126
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fa970a74d4f1f8d1eee2ec867e00dfdcf89fbb7.
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -792,6 +797,8 @@ in
+>  
+>        https_ports = ${toLua cfg.httpsPorts}
+>  
+> +      ${ cfg.extraConfig }
+
+Can you explain why this had to be moved before the muc definition?
