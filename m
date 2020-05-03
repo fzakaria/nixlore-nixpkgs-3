@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] steam: update generated runtime dependencies
-Date: Sun, 03 May 2020 08:31:41 +0000
-Message-ID: <86619.c623074601@nixpkgs.nixlore.dev>
-In-Reply-To: <86619@nixpkgs.nixlore.dev>
-References: <86619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: CONFIG_HIDRAW=y
+Date: Sun, 03 May 2020 08:48:46 +0000
+Message-ID: <86598.c623076558@nixpkgs.nixlore.dev>
+In-Reply-To: <86598@nixpkgs.nixlore.dev>
+References: <86598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86619#issuecomment-623074601
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86598#issuecomment-623076558
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@atemu right :-/ I added another backport PR https://github.com/NixOS/nixpkgs/pull/86636
+This may not be a regression, I'm just building the unmodified arm64 4.4 kernel to compare (and the fact that it wasn't in the cache is a strong suggestion that it's broken anyway). In that case I'd be all for merging this.
