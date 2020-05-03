@@ -1,24 +1,22 @@
-From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protonmail-bridge: 1.2.3-1 -> 1.2.6-1
-Date: Sun, 03 May 2020 16:52:29 +0000
-Message-ID: <84430.rc419129723@nixpkgs.nixlore.dev>
-In-Reply-To: <84430.rc418946598@nixpkgs.nixlore.dev>
-References: <84430@nixpkgs.nixlore.dev> <84430.rc418946598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hactool: init at 1.3.3
+Date: Sun, 03 May 2020 17:54:01 +0000
+Message-ID: <84494.r404642244@nixpkgs.nixlore.dev>
+In-Reply-To: <84494@nixpkgs.nixlore.dev>
+References: <84494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84430#discussion_r419129723
-X-GitHub-Login: CloudArtAdmins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84494#pullrequestreview-404642244
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
-> @@ -16,7 +16,7 @@ in mkDerivation {
->  
->    src = fetchurl {
->      url = "https://protonmail.com/download/protonmail-bridge_${version}_amd64.deb";
-> -    sha256 = "032ggk9fvd19fbsqkzwzwh0hpyg8gpkrin71di7zsx6ias5innw1";
-> +    sha256 = "34fdc917fb2c6f06ec6c6a71041f31ad3599b4ee5556e09ad919c36d71eac247";
+Approved.
 
-No worries.
-Most people hadn't.
+LGTM
+
+Result of nixpkgs-review pr 84494 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- hactool
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
