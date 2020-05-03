@@ -1,38 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/34] gnome3.gnome-music: 3.36.1 -> 3.36.2
-Date: Sun, 03 May 2020 16:04:56 +0000
-Message-ID: <86661.patch.248c0c999c9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/34] gnome3.gnome-weather: 3.36.0 -> 3.36.1
+Date: Sun, 03 May 2020 16:04:57 +0000
+Message-ID: <86661.patch.8838812ef5dc@nixpkgs.nixlore.dev>
 In-Reply-To: <86661@nixpkgs.nixlore.dev>
 References: <86661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86661/commits/248c0c999c9a66d5f1cf01aa0db04a6d3cbdd715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86661/commits/8838812ef5dc73596d08b505286985b829cb2f04
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/gnome-music/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/apps/gnome-weather/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
-index 9de452404ce0..26cebe076ea4 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
-@@ -30,13 +30,13 @@
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix b/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
+index 407f25165327..84be3f527434 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
+@@ -3,11 +3,11 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "gnome-music";
--  version = "3.36.1";
-+  version = "3.36.2";
- 
-   format = "other";
+ stdenv.mkDerivation rec {
+   pname = "gnome-weather";
+-  version = "3.36.0";
++  version = "3.36.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0cn33r9v2raizq1b8s7s0kb506y91iarc0knm0sljcsqs4qgd03v";
-+    sha256 = "19c2x7h9gq4kh4995y1qcn5pyry4x04lh5n7md0q33zsxcx43bdb";
+     url = "mirror://gnome/sources/gnome-weather/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "15ahfgqj0rz16y2bdxb7sa4b3b3larg8hn3b41pc5ddnwf9x63zi";
++    sha256 = "11z75ky6xp9hx7lm24xng7ydr20bzh4d6p9sbi9c8ccz2m3fdrk8";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ pkgconfig meson ninja wrapGAppsHook python3 ];
