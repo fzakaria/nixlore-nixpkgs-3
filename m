@@ -1,40 +1,43 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.wordfreq: 2.2.0 -> 2.3.2
-Date: Sun, 03 May 2020 18:15:16 +0000
-Message-ID: <86664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.langcodes: 1.4.1 -> 2.0.0
+Date: Sun, 03 May 2020 18:15:17 +0000
+Message-ID: <86664.patch.dbeb35714a75@nixpkgs.nixlore.dev>
+In-Reply-To: <86664@nixpkgs.nixlore.dev>
+References: <86664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86664/commits/dbeb35714a757167495cf2b2a56260e586421ea7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed it was broken when reviewing another PR
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-https://github.com/NixOS/nixpkgs/pull/86664
-1 package failed to build:
-python38Packages.wordfreq
-
-3 package built:
-python37Packages.langcodes python37Packages.wordfreq python38Packages.langcodes
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86664
-base-commit: daa0dfe4f44fb6dbd489b2c9ba4f6936cad5f704
+ pkgs/development/python-modules/langcodes/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/langcodes/default.nix b/pkgs/development/python-modules/langcodes/default.nix
+index 4426e9cb9a88..f5686c1afb40 100644
+--- a/pkgs/development/python-modules/langcodes/default.nix
++++ b/pkgs/development/python-modules/langcodes/default.nix
+@@ -8,17 +8,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "langcodes";
+-  version = "1.4.1";
++  version = "2.0.0";
++  disabled = pythonOlder "3.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1axdiva2qglsjmnx2ak7i6hm0yhp6kbc4lcsgn8ckwy0nq1z3kr2";
++    sha256 = "0xszgmydymzhb0dhx5qvdn3x5z477ld0paw17lwwhlrxffkq5jxz";
+   };
+ 
+   propagatedBuildInputs = [ marisa-trie ];
+ 
+-  disabled = pythonOlder "3.3";
+-
+   checkInputs = [ nose ];
+ 
+   checkPhase = ''
