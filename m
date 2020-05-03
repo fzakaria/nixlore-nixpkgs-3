@@ -1,15 +1,15 @@
-From: "reanimus" <reanimus@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/acme: force-renewing certificates is unreasonably difficult
-Date: Sun, 03 May 2020 00:17:21 +0000
-Message-ID: <81634.c623033016@nixpkgs.nixlore.dev>
-In-Reply-To: <81634@nixpkgs.nixlore.dev>
-References: <81634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytorch-bin: init at 1.4.0
+Date: Sun, 03 May 2020 00:20:28 +0000
+Message-ID: <81996.closed.1588465228@nixpkgs.nixlore.dev>
+In-Reply-To: <81996@nixpkgs.nixlore.dev>
+References: <81996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81634#issuecomment-623033016
-X-GitHub-Login: reanimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81996
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changing the ACME server endpoint is also a scenario leading to a forced reload due to acme not noticing the change, too.
+Closed without merging.
