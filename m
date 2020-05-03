@@ -1,60 +1,44 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.prosodyMysql: fix
-Date: Sun, 03 May 2020 13:54:13 +0000
-Message-ID: <86649.patch.96146a947678@nixpkgs.nixlore.dev>
-In-Reply-To: <86649@nixpkgs.nixlore.dev>
-References: <86649@nixpkgs.nixlore.dev>
+Subject: lxd 4.0.1: Unable to access `/usr/share/misc/usb.ids`
+Date: Sun, 03 May 2020 14:01:52 +0000
+Message-ID: <86650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86649/commits/96146a947678aaef6ba1ec5b8887cc79a70603ca
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86650
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 8aea5288 xmpp-sendmessage.nix tests MUC and HTTP upload,
-change the test to reflect this.
----
- nixos/tests/xmpp/prosody-mysql.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+**Describe the bug**
+I recognized a change where lxd accesses `/usr/share/misc/usb.ids` which is not available on NixOS that way.
+see https://github.com/lxc/lxd/commit/d590fd4e5eae7f9b793db7fb2cdae71727ae6711
 
-diff --git a/nixos/tests/xmpp/prosody-mysql.nix b/nixos/tests/xmpp/prosody-mysql.nix
-index 0507227021b2..9a00bcabf389 100644
---- a/nixos/tests/xmpp/prosody-mysql.nix
-+++ b/nixos/tests/xmpp/prosody-mysql.nix
-@@ -6,6 +6,11 @@ import ../make-test-python.nix {
-       environment.systemPackages = [
-         (pkgs.callPackage ./xmpp-sendmessage.nix { connectTo = nodes.server.config.networking.primaryIPAddress; })
-       ];
-+      networking.extraHosts = ''
-+        ${nodes.server.config.networking.primaryIPAddress} example.com
-+        ${nodes.server.config.networking.primaryIPAddress} conference.example.com
-+        ${nodes.server.config.networking.primaryIPAddress} uploads.example.com
-+      '';
-     };
-     server = { config, pkgs, ... }: {
-       nixpkgs.overlays = [
-@@ -18,6 +23,8 @@ import ../make-test-python.nix {
-       ];
-       networking.extraHosts = ''
-         ${config.networking.primaryIPAddress} example.com
-+        ${config.networking.primaryIPAddress} conference.example.com
-+        ${config.networking.primaryIPAddress} uploads.example.com
-       '';
-       networking.firewall.enable = false;
-       services.prosody = {
-@@ -39,6 +46,14 @@ import ../make-test-python.nix {
-           domain = "example.com";
-           enabled = true;
-         };
-+        muc = [
-+          {
-+            domain = "conference.example.com";
-+          }
-+        ];
-+        uploadHttp = {
-+          domain = "uploads.example.com";
-+        };
-       };
-     };
-     mysql = { config, pkgs, ... }: {
+**To Reproduce**
+Currently I cannot reproduce the problem. But I got some error message mentioning that lxc was unable to load that file.
+
+**Notify maintainers**
+@fpletz @wucke13
+
+**Metadata**
+```
+ asbachb@nixos  ~/dev/src/nix/nixpkgs   lxd-usb.ids ●  nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.35, NixOS, 20.03.1619.ab3adfe1c76 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.03.1619.ab3adfe1c76, nixos-unstable-20.09pre223023.fce7562cf46"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86650
