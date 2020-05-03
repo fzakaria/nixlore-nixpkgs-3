@@ -1,28 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kismet: 2016-07-R1 -> 2020-04-R2
-Date: Sun, 03 May 2020 19:02:22 +0000
-Message-ID: <86648.r404647647@nixpkgs.nixlore.dev>
-In-Reply-To: <86648@nixpkgs.nixlore.dev>
-References: <86648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xp-pen-g430: rename to pentablet-driver & 20190820 -> 1.2.13.1
+Date: Sun, 03 May 2020 19:14:42 +0000
+Message-ID: <86666.rc419146622@nixpkgs.nixlore.dev>
+In-Reply-To: <86666.patch.daf860d9fe9d@nixpkgs.nixlore.dev>
+References: <86666@nixpkgs.nixlore.dev> <86666.patch.daf860d9fe9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86648#pullrequestreview-404647647
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86666#discussion_r419146622
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/drivers/pentablet-driver/default.nix b/pkgs/misc/drivers/pentablet-driver/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, mkDerivation, fetchzip, autoPatchelfHook, libusb1, libX11, libXtst, qtbase, libglvnd }:
+> +
+> +mkDerivation rec {
 
-LGTM
-shows usage
-
-```
-https://github.com/NixOS/nixpkgs/pull/86648
-1 package built:
-kismet
-```
-
-I'm not sure what to do with the python package either, but apparently this bump doesn't affect it
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Replace `mkDerivation` with `stdenv.mkDerivation` and you can drop the `mkDerivation` from the first line
