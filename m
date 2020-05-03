@@ -1,13 +1,13 @@
-From: "gamb" <gamb@users.noreply.github.com>
+From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] protonmail-bridge: 1.2.3-1 -> 1.2.6-1
-Date: Sun, 03 May 2020 16:49:06 +0000
-Message-ID: <84430.rc419129294@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2020 16:52:29 +0000
+Message-ID: <84430.rc419129723@nixpkgs.nixlore.dev>
 In-Reply-To: <84430.rc418946598@nixpkgs.nixlore.dev>
 References: <84430@nixpkgs.nixlore.dev> <84430.rc418946598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84430#discussion_r419129294
-X-GitHub-Login: gamb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84430#discussion_r419129723
+X-GitHub-Login: CloudArtAdmins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "032ggk9fvd19fbsqkzwzwh0hpyg8gpkrin71di7zsx6ias5innw1";
 > +    sha256 = "34fdc917fb2c6f06ec6c6a71041f31ad3599b4ee5556e09ad919c36d71eac247";
 
-Cheers @privateseabass hadn't realized that was an option.
+No worries.
+Most people hadn't.
