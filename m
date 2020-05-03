@@ -1,40 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/34] gnome3.gnome-flashback: 3.36.1 -> 3.36.3
-Date: Sun, 03 May 2020 16:05:18 +0000
-Message-ID: <86661.patch.fb62f5c024d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/34] gnome3.quadrapassel: 3.36.00 -> 3.36.02
+Date: Sun, 03 May 2020 16:05:19 +0000
+Message-ID: <86661.patch.8f5f7c82b544@nixpkgs.nixlore.dev>
 In-Reply-To: <86661@nixpkgs.nixlore.dev>
 References: <86661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86661/commits/fb62f5c024d07edbb3587acd8ecf4375d9f7210d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86661/commits/8f5f7c82b5444b72a81f8201dbc7d04448246538
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/games/quadrapassel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
-index 1fea28d24de0..cde21551a8a3 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
-@@ -30,7 +30,7 @@
+diff --git a/pkgs/desktops/gnome-3/games/quadrapassel/default.nix b/pkgs/desktops/gnome-3/games/quadrapassel/default.nix
+index 474ee5823a7f..a4c139f0671c 100644
+--- a/pkgs/desktops/gnome-3/games/quadrapassel/default.nix
++++ b/pkgs/desktops/gnome-3/games/quadrapassel/default.nix
+@@ -6,11 +6,11 @@
  
- let
-   pname = "gnome-flashback";
--  version = "3.36.1";
-+  version = "3.36.3";
+ stdenv.mkDerivation rec {
+   pname = "quadrapassel";
+-  version = "3.36.00";
++  version = "3.36.02";
  
-   # From data/sessions/Makefile.am
-   requiredComponentsCommon = [
-@@ -61,7 +61,7 @@ let
+   src = fetchurl {
+     url = "mirror://gnome/sources/quadrapassel/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1xk9x1pp71armj47vxja7fsj6gs116kcjkd8xgwf8wi4zr4kgx7g";
++    sha256 = "0c80pzipxricyh4wydffsc94wj6ymnanqr9bg6wdx51hz1mmmilb";
+   };
  
-     src = fetchurl {
-       url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--      sha256 = "16gknn5mj29i8svlncarj92qi0swdlziggxpg9rryqslsy896a2x";
-+      sha256 = "19y1a4kq6db6a19basss76l4rypiz0lwr32ajli1ra1d1yj9xfid";
-     };
- 
-     # make .desktop Execs absolute
+   nativeBuildInputs = [
