@@ -1,34 +1,48 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caddy2: 2.0.0-rc.1 -> 2.0.0-rc.3
-Date: Sun, 03 May 2020 20:54:38 +0000
-Message-ID: <86674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caddy2: 2.0.0-rc.1 -> 2.0.0-rc.3
+Date: Sun, 03 May 2020 20:54:39 +0000
+Message-ID: <86674.patch.9739d7e34a96@nixpkgs.nixlore.dev>
+In-Reply-To: <86674@nixpkgs.nixlore.dev>
+References: <86674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86674/commits/9739d7e34a96762679a7cb2f3cb0cd7ad4f4b06d
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Should be the last pre-release before v2.0.0 is out.
-
-https://github.com/caddyserver/caddy/releases/tag/v2.0.0-rc.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86674
-base-commit: 4d7dab000097017c37d80ee79b3d2df631df2834
+ pkgs/servers/caddy/v2.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/caddy/v2.nix b/pkgs/servers/caddy/v2.nix
+index 35c1f497850a..599e2e8c9066 100644
+--- a/pkgs/servers/caddy/v2.nix
++++ b/pkgs/servers/caddy/v2.nix
+@@ -1,10 +1,8 @@
+-{ stdenv, callPackage, buildGoModule, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub }:
+ 
+ buildGoModule rec {
+   pname = "caddy";
+-  version = "2.0.0-rc.1";
+-
+-  goPackagePath = "github.com/caddyserver/caddy";
++  version = "2.0.0-rc.3";
+ 
+   subPackages = [ "cmd/caddy" ];
+ 
+@@ -12,9 +10,10 @@ buildGoModule rec {
+     owner = "caddyserver";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0ir394nmdrqvslghqky4d2py65ff77fqsp0nmxdlsdps49szwh7h";
++    sha256 = "1jsjh8q5wsnp7j7r1rlnw0w4alihpcmpmlpqncmhik10f6v7xm3y";
+   };
+-  modSha256 = "0sqnw81l73gssnpd4dsl3vd10584riq0417z4dvbhjnc8b3z4xwv";
++
++  modSha256 = "0n0k0w9y2z87z6m6j3sxsgqn9sm82rdcqpdck236fxj23k4akyp6";
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://caddyserver.com";
