@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sweethome3d: 6.2 -> 6.3
-Date: Sun, 03 May 2020 13:30:35 +0000
-Message-ID: <85500.c623110702@nixpkgs.nixlore.dev>
-In-Reply-To: <85500@nixpkgs.nixlore.dev>
-References: <85500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cmake paths patch 1/? (boost, aws-sdk-cpp)
+Date: Sun, 03 May 2020 15:56:00 +0000
+Message-ID: <85254.c623131082@nixpkgs.nixlore.dev>
+In-Reply-To: <85254@nixpkgs.nixlore.dev>
+References: <85254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85500#issuecomment-623110702
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85254#issuecomment-623131082
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse it's 'equally broken' for me on 6.2 and 6.3, so I'd say the update and the mesa problem are independent
+Just wanted to say that both this and https://github.com/NixOS/nixpkgs/pull/73940 _work_, as mentioned in #85922 . What I've found out today though, was that with the workaround supplied at: https://github.com/NixOS/nixpkgs/pull/85922#issuecomment-619075044
+
+Makes (e.g) `mtxclient` reference `boost.dev`. With either this or the other patch, it doesn't.
