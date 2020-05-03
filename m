@@ -1,33 +1,34 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfwm4: 4.14.0 -> 4.14.2
-Date: Sun, 03 May 2020 14:50:19 +0000
-Message-ID: <86655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfwm4: 4.14.0 -> 4.14.2
+Date: Sun, 03 May 2020 14:50:20 +0000
+Message-ID: <86655.patch.42b7f86b6f91@nixpkgs.nixlore.dev>
+In-Reply-To: <86655@nixpkgs.nixlore.dev>
+References: <86655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86655/commits/42b7f86b6f91d91bdb37430ecd6bcf3a9fe9de26
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [4.14.2](https://gitlab.xfce.org/xfce/xfwm4/-/blob/bb38fd909ad59b03aa3446799380a897a7ac481f/NEWS)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86655
-base-commit: fa0849d02308ea4d0b646f6fffff07cd042ab810
+ pkgs/desktops/xfce/core/xfwm4/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfwm4/default.nix b/pkgs/desktops/xfce/core/xfwm4/default.nix
+index ed77699f191e..1d119014cab6 100644
+--- a/pkgs/desktops/xfce/core/xfwm4/default.nix
++++ b/pkgs/desktops/xfce/core/xfwm4/default.nix
+@@ -5,9 +5,9 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "xfwm4";
+-  version = "4.14.0"; # TODO: remove xfce4-14 alias when this gets bumped
++  version = "4.14.2";
+ 
+-  sha256 = "1z5aqij2d8n9wnha88b0qzkvss54jvqs8w1w5m3mzjl4c9mn9n8m";
++  sha256 = "1zzc4q1j55hjljksmlyghk58bx7kxyq3scihsr9zgyqc24ww1ks3";
+ 
+   nativeBuildInputs = [ exo librsvg ];
+ 
