@@ -1,60 +1,26 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/picom: document breaking change in release notes
-Date: Sun, 03 May 2020 22:18:17 +0000
-Message-ID: <86678.patch.027d4e639a66@nixpkgs.nixlore.dev>
-In-Reply-To: <86678@nixpkgs.nixlore.dev>
-References: <86678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prosody: add MUC extraConfig + fixes
+Date: Sun, 03 May 2020 22:21:11 +0000
+Message-ID: <86649.rc419168386@nixpkgs.nixlore.dev>
+In-Reply-To: <86649.rc419167126@nixpkgs.nixlore.dev>
+References: <86649@nixpkgs.nixlore.dev> <86649.rc419167126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86678/commits/027d4e639a665a13827852bc4b1b80f706b274b2
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86649#discussion_r419168386
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/configuration/xfce.xml    | 10 +++++-----
- nixos/doc/manual/release-notes/rl-2009.xml |  9 +++++++++
- 2 files changed, 14 insertions(+), 5 deletions(-)
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -792,6 +797,8 @@ in
+>  
+>        https_ports = ${toLua cfg.httpsPorts}
+>  
+> +      ${ cfg.extraConfig }
 
-diff --git a/nixos/doc/manual/configuration/xfce.xml b/nixos/doc/manual/configuration/xfce.xml
-index ebf1f493c5ce..abcf5f648a48 100644
---- a/nixos/doc/manual/configuration/xfce.xml
-+++ b/nixos/doc/manual/configuration/xfce.xml
-@@ -16,11 +16,11 @@
-   effects, some example settings:
- <programlisting>
- <link linkend="opt-services.picom.enable">services.picom</link> = {
--  <link linkend="opt-services.picom.enable">enable</link>          = true;
--  <link linkend="opt-services.picom.fade">fade</link>            = true;
--  <link linkend="opt-services.picom.inactiveOpacity">inactiveOpacity</link> = "0.9";
--  <link linkend="opt-services.picom.shadow">shadow</link>          = true;
--  <link linkend="opt-services.picom.fadeDelta">fadeDelta</link>       = 4;
-+  <link linkend="opt-services.picom.enable">enable</link> = true;
-+  <link linkend="opt-services.picom.fade">fade</link> = true;
-+  <link linkend="opt-services.picom.inactiveOpacity">inactiveOpacity</link> = 0.9;
-+  <link linkend="opt-services.picom.shadow">shadow</link> = true;
-+  <link linkend="opt-services.picom.fadeDelta">fadeDelta</link> = 4;
- };
- </programlisting>
-  </para>
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 78b8eee47efe..ff5c55000e31 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -311,6 +311,15 @@ php.override {
-      <manvolnum>5</manvolnum></citerefentry> for details.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      In the <literal>picom</literal> module, several options that accepted
-+      floating point numbers encoded as strings (for example
-+      <xref linkend="opt-services.picom.activeOpacity"/>) have been changed
-+      to the (relatively) new native <literal>float</literal> type. To migrate
-+      your configuration simply remove the quotes around the numbers.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+From [the manual](https://prosody.im/doc/configure#overview):
+> The configuration is divided into two parts. The first part is known as the "global" section. All settings here apply to the whole server, and are the default for all virtual hosts.
+> The second half of the file is a series of VirtualHost and Component definitions. Settings under each VirtualHost or Component line apply only to that host.
+
+When `cfg.extraConfig` is rendered after the muc definition then it only applies to that muc and not globally, which is not how it behaved before and probably not what you want.
