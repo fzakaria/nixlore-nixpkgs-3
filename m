@@ -1,26 +1,34 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
-Date: Sun, 03 May 2020 09:42:22 +0000
-Message-ID: <84826.c623082692@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2020 22:19:06 +0000
+Message-ID: <84826.c623191463@nixpkgs.nixlore.dev>
 In-Reply-To: <84826@nixpkgs.nixlore.dev>
 References: <84826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-623082692
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-623191463
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I like where this is going. The more data we have in a software-consumable format, the more tooling we can develop around it. After all, software is a force multiplier and we should take advantage of this as much as possible.
+Regarding software heritage and hashed mirrors, the only thing that's truly necessary is to avoid `outputHashMode = recursive`, which is not compatible at all with any type of mirroring, and relies on the build tools to produce the src directory (instead of a simple fetch).  
 
-To go down your idea, we would start storing a subset of each package registry. The subset would be all the (name, version) tuples dependencies that applications depend on. Eg:
-`pkgs/registries/crates.io/<name>-<version>.json`.
+For the Rust platform, for instance, you merely need this single tarball to build ripgrep:
 
-(the reason to create separate files is so that loading a single rust application doesn't require to parse all the crates.io dependencies. And it also minimized git merge issues)
+```console
+$ nix-build -A ripgrep.cargoDeps
+/nix/store/q7wr64657jx4dp6b2zq05vsxg0vvlp85-ripgrep-12.0.1-vendor.tar.gz
 
-Then on the leaf node, on the application level, the lock file would be translated to a list of references to those .json (or .toml or whatever) files.
+$ ls -lh /nix/store/q7wr64657jx4dp6b2zq05vsxg0vvlp85-ripgrep-12.0.1-vendor.tar.gz
+-r--r--r-- 2 root root 16M Dec 31  1969 /nix/store/q7wr64657jx4dp6b2zq05vsxg0vvlp85-ripgrep-12.0.1-vendor.tar.gz
+```
+Producing it requires a full Cargo setup and your Cargo.lock file, but once you've done it you can stick it on a hashed mirror or the software heritage and future builders/installers never need to hit the internet or execute cargo at all.  This is ideal, since cargo itself does some direct internet access to find the repo metadata.  
 
-We would need a tool that automates the creation of those files, and garbage-collects when references to them are being lost.
+I'd like to do the same with Bazel, since mirroring src packages for it is a nightmare otherwise.  Go is much less of a problem because it's simpler and the goproxy hooks already "just work", but it might not be unreasonable to do there.
 
-Once we have that we can start writing tools to push version bounds around. We could, for example, assuming semver, bump tiny versions to compress the dependencies. When a package is marked as insecure it will become easier to bump all the programs that depend on it. ...
+---
+
+A related consideration is that upstream Go/Rust ecosystems are heavily leaning on static linkage with lockfiles for library dependencies.  If we decide we want a consistent distribution approach for library versions, we're swimming against the current here.
+
+In the case of Rust there's potentially something to be gained here, since the compilation is slow and CPU/RAM intensive; but in the case of Go the builds are so fast already that the simple solution of duplicating compilation of libraries seems like a non-issue.
