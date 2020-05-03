@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpcg: init at 3.1
-Date: Sat, 02 May 2020 18:42:15 +0000
-Message-ID: <86132.merged.1588444935@nixpkgs.nixlore.dev>
-In-Reply-To: <86132@nixpkgs.nixlore.dev>
-References: <86132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linux_*_hardened: refactor update script
+Date: Sun, 03 May 2020 01:09:20 +0000
+Message-ID: <86074.c623037289@nixpkgs.nixlore.dev>
+In-Reply-To: <86074@nixpkgs.nixlore.dev>
+References: <86074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86132
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86074#issuecomment-623037289
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4558a9ac3fecd88fe3886b80a6c51903f60a64c.
+Rebased, and included a PyGithub version bump; now passes type-checking with the nixpkgs version!
