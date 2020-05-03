@@ -1,17 +1,17 @@
-From: "xiorcale" <xiorcale@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ephemeral: 6.3.3 -> 6.4.1
-Date: Sun, 03 May 2020 19:27:26 +0000
-Message-ID: <86553.r404649676@nixpkgs.nixlore.dev>
-In-Reply-To: <86553@nixpkgs.nixlore.dev>
-References: <86553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: update generated runtime dependencies
+Date: Sun, 03 May 2020 19:31:37 +0000
+Message-ID: <86358.c623167707@nixpkgs.nixlore.dev>
+In-Reply-To: <86358@nixpkgs.nixlore.dev>
+References: <86358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86553#pullrequestreview-404649676
-X-GitHub-Login: xiorcale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86358#issuecomment-623167707
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Why don't we use the `steamrt-images` snapshots hosted here: https://repo.steampowered.com/steamrt-images-scout/snapshots/
 
-Reviewed-by: xiorcale <xiorcale@users.noreply.github.com>
+It should be a lot easier to maintain going forward, as we would just dump the image in a directory instead of needing to fetch each steamrt package individually.
