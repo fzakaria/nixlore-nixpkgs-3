@@ -1,41 +1,79 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/prosody: add MUC extraConfig + fixes
-Date: Sun, 03 May 2020 13:54:11 +0000
-Message-ID: <86649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/prosody: add MUC extraConfig, fix extraConfig order
+Date: Sun, 03 May 2020 13:54:12 +0000
+Message-ID: <86649.patch.ce0c39be0b40@nixpkgs.nixlore.dev>
+In-Reply-To: <86649@nixpkgs.nixlore.dev>
+References: <86649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86649/commits/ce0c39be0b40c38e8f7927d0fb0cfabac378ea93
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the work in #86067 @NinjaTrappeur, even though it probably wasn't the goal it makes the Jitsi Meet module compose better with user-defined Prosody configuration! I'd like to propose for a few modifications in this PR:
+Add extraConfig option for the muc submodule.
 
-* move the main `extraConfig` before the component definitions in the config file, so that it actually [applies globally](https://prosody.im/doc/configure#overview) instead of to the http_upload component
-* add `extraConfig` option to the MUC submodule so that it's possible to provide additional options (like `storage` or `admins`)
-* fix `nixos/tests/xmpp/prosod-mysql.nix`
+Also move the global extraConfig before all components and
+virtualhosts, because the manual states:
 
-cc @flokli
+    The configuration is divided into two parts. The first part is known as
+    the "global" section. All settings here apply to the whole server, and
+    are the default for all virtual hosts.
 
-###### Motivation for this change
+    The second half of the file is a series of VirtualHost and Component
+    definitions. Settings under each VirtualHost or Component line apply
+    only to that host.
 
-Mostly #82920.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Before, if at least one muc was defined, or uploadHttp enabled, the
+global extraConfig would end up after "muc" or "http_upload" component
+making it apply to that component only and not globally.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86649
-base-commit: 3fa970a74d4f1f8d1eee2ec867e00dfdcf89fbb7
+ nixos/modules/services/networking/prosody.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index 9825613d809f..cdd341c9fb62 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -382,6 +382,11 @@ let
+         default = "en";
+         description = "Default room language.";
+       };
++      extraConfig = mkOption {
++        type = types.lines;
++        default = "";
++        description = "Additional MUC specific configuration";
++      };
+     };
+   };
+ 
+@@ -792,6 +797,8 @@ in
+ 
+       https_ports = ${toLua cfg.httpsPorts}
+ 
++      ${ cfg.extraConfig }
++
+       ${lib.concatMapStrings (muc: ''
+         Component ${toLua muc.domain} "muc"
+             modules_enabled = { "muc_mam"; ${optionalString muc.vcard_muc ''"vcard_muc";'' } }
+@@ -809,8 +816,8 @@ in
+             muc_room_default_change_subject = ${toLua muc.roomDefaultChangeSubject}
+             muc_room_default_history_length = ${toLua muc.roomDefaultHistoryLength}
+             muc_room_default_language = ${toLua muc.roomDefaultLanguage}
+-
+-          '') cfg.muc}
++            ${ muc.extraConfig }
++        '') cfg.muc}
+ 
+       ${ lib.optionalString (cfg.uploadHttp != null) ''
+         Component ${toLua cfg.uploadHttp.domain} "http_upload"
+@@ -820,8 +827,6 @@ in
+             http_upload_path = ${toLua cfg.uploadHttp.httpUploadPath}
+       ''}
+ 
+-      ${ cfg.extraConfig }
+-
+       ${ lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: ''
+         VirtualHost "${v.domain}"
+           enabled = ${boolToString v.enabled};
