@@ -1,38 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/34] gnome3.dconf-editor: 3.36.0 -> 3.36.2
-Date: Sun, 03 May 2020 16:04:59 +0000
-Message-ID: <86661.patch.e11decf5f0a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/34] gnome3.eog: 3.36.1 -> 3.36.2
+Date: Sun, 03 May 2020 16:05:00 +0000
+Message-ID: <86661.patch.15f68ad5c868@nixpkgs.nixlore.dev>
 In-Reply-To: <86661@nixpkgs.nixlore.dev>
 References: <86661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86661/commits/e11decf5f0a5043cb99bb42d7280c346f30585b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86661/commits/15f68ad5c86845c9442767ef18d9723795fe333d
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/dconf-editor/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/eog/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/dconf-editor/default.nix b/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
-index ba8a85352fd0..860b7b957b97 100644
---- a/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
-+++ b/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/eog/default.nix b/pkgs/desktops/gnome-3/core/eog/default.nix
+index d7a4b32f785c..db15cf2555c8 100644
+--- a/pkgs/desktops/gnome-3/core/eog/default.nix
++++ b/pkgs/desktops/gnome-3/core/eog/default.nix
+@@ -4,13 +4,13 @@
  
  let
-   pname = "dconf-editor";
--  version = "3.36.0";
+   pname = "eog";
+-  version = "3.36.1";
 +  version = "3.36.2";
  in stdenv.mkDerivation rec {
    name = "${pname}-${version}";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "14q678bwgmhzmi7565xhhw51y8b0pv3cqh0f411qwzwif1bd1vkj";
-+    sha256 = "1iz1ngb26llhqnm2s4p55ysvnav41iv0fx0pbw98k181gy3cikpd";
+-    sha256 = "15cwghcbx9x1xmv1dwmwcdxplnhf25w6f4dhx8hk6fjymaks2m74";
++    sha256 = "135pw7ifr585grz1rbmynyyrmhd8w880pilg7c4nvq58jl16n1aw";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ meson ninja pkgconfig gettext itstool wrapGAppsHook libxml2 gobject-introspection python3 ];
