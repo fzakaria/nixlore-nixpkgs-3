@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kasimon" <kasimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unar: 1.10.1 -> 1.10.7
-Date: Sun, 03 May 2020 05:03:42 +0000
-Message-ID: <86628.c623054618@nixpkgs.nixlore.dev>
-In-Reply-To: <86628@nixpkgs.nixlore.dev>
-References: <86628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sooperlooper: unstable-2016-07-19 -> unstable-2019-09-30
+Date: Sun, 03 May 2020 05:39:35 +0000
+Message-ID: <86610.c623057812@nixpkgs.nixlore.dev>
+In-Reply-To: <86610@nixpkgs.nixlore.dev>
+References: <86610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86628#issuecomment-623054618
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86610#issuecomment-623057812
+X-GitHub-Login: kasimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/p7zip-and-possible-rces/6951/10
+@prusnak I have built and tested your change and as far as I can tell it works great. Thank you for taking care of the issue so fast!
