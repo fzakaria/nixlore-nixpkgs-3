@@ -1,15 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wxGTK31: fails with `with Gtk2 = false;`
-Date: Sun, 03 May 2020 07:57:39 +0000
-Message-ID: <86609.closed.1588492659@nixpkgs.nixlore.dev>
-In-Reply-To: <86609@nixpkgs.nixlore.dev>
-References: <86609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean: 3.9.0 -> 3.10.0
+Date: Sun, 03 May 2020 08:10:47 +0000
+Message-ID: <86629.merged.1588493447@nixpkgs.nixlore.dev>
+In-Reply-To: <86629@nixpkgs.nixlore.dev>
+References: <86629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86609
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86629
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f6048691b3165a4bb82ece8df3df5469643d9ba7.
