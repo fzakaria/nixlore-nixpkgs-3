@@ -1,19 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/acme: change default keyType to ec256
-Date: Sun, 03 May 2020 01:03:14 +0000
-Message-ID: <83121.c623036786@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2020 05:44:22 +0000
+Message-ID: <83121.r404583815@nixpkgs.nixlore.dev>
 In-Reply-To: <83121@nixpkgs.nixlore.dev>
 References: <83121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83121#issuecomment-623036786
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83121#pullrequestreview-404583815
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/acme 
+Approved.
 
-It'd be nice to get this merged; lego seems to just be waiting on a major version bump to switch, and in the meantime the major performance disadvantages I mentioned in [my original comment](https://github.com/NixOS/nixpkgs/pull/83121#issue-391959210) apply to everyone using the default NixOS ACME TLS setup. Being able to serve dual ECDSA/RSA setups for legacy clients is both possible to set up now that the patch splitting certificates into their own directories has been merged, and an orthogonal issue to this default setting which is also used for e.g. ACME account keys.
+I agree with the proposed change. As someone that works professionally in the infosec field, I would personally use P-256 and think it is the correct default.
 
-I don't believe this is a breaking change for us since it won't affect existing account and TLS keys, merely the default of newly-generated ones.
+Reviewed-by: andrew-d <andrew-d@users.noreply.github.com>
