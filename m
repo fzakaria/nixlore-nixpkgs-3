@@ -1,26 +1,15 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prosody: add MUC extraConfig + fixes
-Date: Sun, 03 May 2020 22:21:19 +0000
-Message-ID: <86649.rc419168393@nixpkgs.nixlore.dev>
-In-Reply-To: <86649.rc419167219@nixpkgs.nixlore.dev>
-References: <86649@nixpkgs.nixlore.dev> <86649.rc419167219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-workspace: 0.5.0 -> 0.6.0
+Date: Sun, 03 May 2020 22:21:20 +0000
+Message-ID: <86670.merged.1588544480@nixpkgs.nixlore.dev>
+In-Reply-To: <86670@nixpkgs.nixlore.dev>
+References: <86670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86649#discussion_r419168393
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86670
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/xmpp/prosody-mysql.nix b/nixos/tests/xmpp/prosody-mysql.nix
-> @@ -6,6 +6,11 @@ import ../make-test-python.nix {
->        environment.systemPackages = [
->          (pkgs.callPackage ./xmpp-sendmessage.nix { connectTo = nodes.server.config.networking.primaryIPAddress; })
->        ];
-> +      networking.extraHosts = ''
-> +        ${nodes.server.config.networking.primaryIPAddress} example.com
-> +        ${nodes.server.config.networking.primaryIPAddress} conference.example.com
-> +        ${nodes.server.config.networking.primaryIPAddress} uploads.example.com
-> +      '';
-
-Done, PTAL.
+Merged into master as 37c55ee095cf0a427f5c79157e797b3330ce64a9.
