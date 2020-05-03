@@ -1,32 +1,16 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libguestfs-with-appliance does a build while it can wrap
-Date: Sun, 03 May 2020 07:37:54 +0000
-Message-ID: <86633@nixpkgs.nixlore.dev>
+Subject: Re: wxGTK31: fails with `with Gtk2 = false;`
+Date: Sun, 03 May 2020 07:57:39 +0000
+Message-ID: <86609.c623071072@nixpkgs.nixlore.dev>
+In-Reply-To: <86609@nixpkgs.nixlore.dev>
+References: <86609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86633
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86609#issuecomment-623071072
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-`libguestfs` has a separate `libguestfs-appliance` as well as a `libguestfs-with-appliance` attribute. The first one is built by Hydra and the second one is trivial; the third one does a full build.
-
-Instead, why not make `libguestfs-with-appliance` be something like
-
-```sh
-#!/bin/sh
-export LIBGUESTFS_PATH=${libguestfs-appliance}
-${libguestfs}/bin/guestmount "$@"
-```
-
-no rebuild needed.
-
-This works for me in my tiny test but I don't know about further implications, I only use libguestfs for this one guestmount command.
-
-Thoughts @volth ?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86633
+that indeed fixed it
+i failed to check our staging :(
