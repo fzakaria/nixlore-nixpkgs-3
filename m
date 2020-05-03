@@ -1,57 +1,92 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/cri-o: default to upstream pause
-Date: Sun, 03 May 2020 08:49:24 +0000
-Message-ID: <86637.patch.efa149a74471@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] buildah: add wrapper
+Date: Sun, 03 May 2020 08:49:25 +0000
+Message-ID: <86637.patch.1742309dc088@nixpkgs.nixlore.dev>
 In-Reply-To: <86637@nixpkgs.nixlore.dev>
 References: <86637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86637/commits/efa149a744712a31393ae5559f89bc4acd94132e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86637/commits/1742309dc088e7c224a0aece6e329b02da87c337
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/cri-o.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/development/tools/buildah/wrapper.nix | 52 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  3 +-
+ 2 files changed, 54 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/buildah/wrapper.nix
 
-diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-index 04f3c66915ef..f267c97b1788 100644
---- a/nixos/modules/virtualisation/cri-o.nix
-+++ b/nixos/modules/virtualisation/cri-o.nix
-@@ -37,15 +37,17 @@ in
-     };
+diff --git a/pkgs/development/tools/buildah/wrapper.nix b/pkgs/development/tools/buildah/wrapper.nix
+new file mode 100644
+index 000000000000..bdc48bd6b1f7
+--- /dev/null
++++ b/pkgs/development/tools/buildah/wrapper.nix
+@@ -0,0 +1,52 @@
++{ buildah-unwrapped
++, runCommand
++, makeWrapper
++, lib
++, extraPackages ? []
++, buildah
++, runc # Default container runtime
++, crun # Container runtime (default with cgroups v2 for podman/buildah)
++, conmon # Container runtime monitor
++, slirp4netns # User-mode networking for unprivileged namespaces
++, fuse-overlayfs # CoW for images, much faster than default vfs
++, utillinux # nsenter
++, cni-plugins # not added to path
++, iptables
++}:
++
++let
++  buildah = buildah-unwrapped;
++
++  binPath = lib.makeBinPath ([
++    runc
++    crun
++    conmon
++    slirp4netns
++    fuse-overlayfs
++    utillinux
++    iptables
++  ] ++ extraPackages);
++
++in runCommand buildah.name {
++  name = "${buildah.pname}-wrapper-${buildah.version}";
++  inherit (buildah) pname version;
++
++  meta = builtins.removeAttrs buildah.meta [ "outputsToInstall" ];
++
++  outputs = [
++    "out"
++    "man"
++  ];
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++} ''
++  ln -s ${buildah.man} $man
++
++  mkdir -p $out/bin
++  ln -s ${buildah-unwrapped}/share $out/share
++  makeWrapper ${buildah-unwrapped}/bin/buildah $out/bin/buildah \
++    --prefix PATH : ${binPath}
++''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a34a6981ec43..56c98a6c4512 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1369,7 +1369,8 @@ in
  
-     pauseImage = mkOption {
--      type = types.str;
--      default = "k8s.gcr.io/pause:3.2";
--      description = "Pause image for pod sandboxes to be used";
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = "Override the default pause image for pod sandboxes";
-+      example = [ "k8s.gcr.io/pause:3.2" ];
-     };
+   btfs = callPackage ../os-specific/linux/btfs { };
  
-     pauseCommand = mkOption {
--      type = types.str;
--      default = "/pause";
--      description = "Pause command to be executed";
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = "Override the default pause command";
-+      example = [ "/pause" ];
-     };
+-  buildah = callPackage ../development/tools/buildah { };
++  buildah = callPackage ../development/tools/buildah/wrapper.nix { };
++  buildah-unwrapped = callPackage ../development/tools/buildah { };
  
-     runtime = mkOption {
-@@ -88,8 +90,8 @@ in
-       storage_driver = "${cfg.storageDriver}"
+   buildkit = callPackage ../development/tools/buildkit { };
  
-       [crio.image]
--      pause_image = "${cfg.pauseImage}"
--      pause_command = "${cfg.pauseCommand}"
-+      ${optionalString (cfg.pauseImage != null) ''pause_image = "${cfg.pauseImage}"''}
-+      ${optionalString (cfg.pauseCommand != null) ''pause_command = "${cfg.pauseCommand}"''}
- 
-       [crio.network]
-       plugin_dirs = ["${pkgs.cni-plugins}/bin/"]
