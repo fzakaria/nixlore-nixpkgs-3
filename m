@@ -1,21 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xp-pen-g430: rename to pentablet-driver & 20190820 -> 1.2.13.1
-Date: Sun, 03 May 2020 19:15:29 +0000
-Message-ID: <86666.r404648755@nixpkgs.nixlore.dev>
-In-Reply-To: <86666@nixpkgs.nixlore.dev>
-References: <86666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeDotElm: fix
+Date: Sun, 03 May 2020 19:17:37 +0000
+Message-ID: <86667.c623165505@nixpkgs.nixlore.dev>
+In-Reply-To: <86667@nixpkgs.nixlore.dev>
+References: <86667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86666#pullrequestreview-404648755
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86667#issuecomment-623165505
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Maybe also add the following to the `pkgs/top-level/aliases.nix`:
-
-```
-xp-pen-g430 = pentablet-driver; # added 2020-05-03
-```
+@grahamcofborg build elmPackages.elm
