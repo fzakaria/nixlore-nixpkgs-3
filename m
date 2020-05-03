@@ -1,22 +1,31 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] b4: init at 0.4.0
-Date: Sun, 03 May 2020 21:17:31 +0000
-Message-ID: <86558.rc419161541@nixpkgs.nixlore.dev>
-In-Reply-To: <86558.rc419144638@nixpkgs.nixlore.dev>
-References: <86558@nixpkgs.nixlore.dev> <86558.rc419144638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashtop: init at 0.8.23
+Date: Sun, 03 May 2020 21:20:41 +0000
+Message-ID: <86673.rc419161897@nixpkgs.nixlore.dev>
+In-Reply-To: <86673.patch.ddaa1ccaa421@nixpkgs.nixlore.dev>
+References: <86673@nixpkgs.nixlore.dev> <86673.patch.ddaa1ccaa421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86558#discussion_r419161541
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86673#discussion_r419161897
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -490,6 +490,8 @@ in {
->  
->    azure-multiapi-storage = callPackage ../development/python-modules/azure-multiapi-storage { };
->  
-> +  b4 = callPackage ../applications/version-management/git-and-tools/b4 { };
+> diff --git a/pkgs/tools/system/bashtop/default.nix b/pkgs/tools/system/bashtop/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "aristocratos";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0y6yxm2vmbz0373cfdl6mjh8vhs0r0wcng82n304klx90qxg3ljp";
+> +  };
+> +
+> +  buildInputs = [ bash_5 curl lm_sensors procps-ng sysstat ];
 
-It is a application though, a commandline utility.
+```suggestion
+  buildInputs = [ bash_5 curl lm_sensors procps sysstat ];
+```
+
+Sorry, forgot to suggest this change, too.
