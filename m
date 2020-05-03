@@ -1,18 +1,23 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build SciPy with lapack-reference
-Date: Sun, 03 May 2020 18:04:27 +0000
-Message-ID: <86613.c623154036@nixpkgs.nixlore.dev>
-In-Reply-To: <86613@nixpkgs.nixlore.dev>
-References: <86613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.watchdog: 0.9.0 -> 0.10.2
+Date: Sun, 03 May 2020 18:11:17 +0000
+Message-ID: <86625.r404643579@nixpkgs.nixlore.dev>
+In-Reply-To: <86625@nixpkgs.nixlore.dev>
+References: <86625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86613#issuecomment-623154036
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86625#pullrequestreview-404643579
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`openblas` is the default on 64-bit, openblasCompat on 32:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/alternatives/lapack/default.nix#L4
+getting a few regressions, the biggest being `python3Packages.hupper`
 
-This is what Hydra is currently testing for scipy.  From my end I'm just using either openblas or mkl, but if you're willing to support the netlib blas I'd be happy to review/test a PR.  What's the draw over just using openblas?
+```
+20 packages failed to build:
+buildbot buildbot-full buildbot-ui datasette devpi-client devpi-server hovercraft python37Packages.cornice python37Packages.hupper python37Packages.pyjade python37Packages.pyramid python37Packages.pyramid_beaker python37Packages.pyramid_chameleon python37Packages.pyramid_exclog python37Packages.pyramid_hawkauth python37Packages.pyramid_jinja2 python37Packages.pyramid_mako python37Packages.pyramid_multiauth python37Packages.sentry-sdk topydo
+
+37 packages built:
+maestral maestral-gui markdown-pp pympress python27Packages.easywatch python27Packages.hupper python27Packages.lektor python27Packages.pytest-watch python27Packages.staticjinja python27Packages.watchdog python37Packages.Nikola python37Packages.easywatch python37Packages.lektor python37Packages.pytest-watch spyder python37Packages.staticjinja python37Packages.watchdog python38Packages.buildbot python38Packages.buildbot-full python38Packages.buildbot-ui python38Packages.cornice python38Packages.easywatch python38Packages.hupper python38Packages.lektor python38Packages.pyjade python38Packages.pyramid python38Packages.pyramid_beaker python38Packages.pyramid_chameleon python38Packages.pyramid_exclog python38Packages.pyramid_hawkauth python38Packages.pyramid_jinja2 python38Packages.pyramid_mako python38Packages.pyramid_multiauth python38Packages.pytest-watch python38Packages.staticjinja python38Packages.watchdog streamlit
+```
