@@ -1,72 +1,31 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "ktor" <ktor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/cri-o: copy upstream config
-Date: Sun, 03 May 2020 08:12:16 +0000
-Message-ID: <86634.patch.a44b3b6afc32@nixpkgs.nixlore.dev>
-In-Reply-To: <86634@nixpkgs.nixlore.dev>
-References: <86634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cnijfilter2: 5.70 -> 5.90
+Date: Sun, 03 May 2020 08:22:07 +0000
+Message-ID: <86635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86634/commits/a44b3b6afc32849533052528c976c8e23ea7ed92
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86635
+X-GitHub-Login: ktor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/cri-o.nix | 29 ++++++++------------------
- 1 file changed, 9 insertions(+), 20 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-index 89ba9c3c6636..2af4214302d6 100644
---- a/nixos/modules/virtualisation/cri-o.nix
-+++ b/nixos/modules/virtualisation/cri-o.nix
-@@ -4,6 +4,11 @@ with lib;
- 
- let
-   cfg = config.virtualisation.cri-o;
-+
-+  # Copy configuration files to avoid having the entire sources in the system closure
-+  copyFile = filePath: pkgs.runCommandNoCC (builtins.unsafeDiscardStringContext (builtins.baseNameOf filePath)) {} ''
-+    cp ${filePath} $out
-+  '';
- in
- {
-   imports = [
-@@ -45,9 +50,9 @@ in
-   config = mkIf cfg.enable {
-     environment.systemPackages = with pkgs;
-       [ cri-o cri-tools conmon iptables runc utillinux ];
--    environment.etc."crictl.yaml".text = ''
--      runtime-endpoint: unix:///var/run/crio/crio.sock
--    '';
-+
-+    environment.etc."crictl.yaml".source = copyFile "${pkgs.cri-o.src}/crictl.yaml";
-+
-     environment.etc."crio/crio.conf".text = ''
-       [crio]
-       storage_driver = "${cfg.storageDriver}"
-@@ -66,23 +71,7 @@ in
-       manage_network_ns_lifecycle = true
-     '';
- 
--    environment.etc."cni/net.d/20-cri-o-bridge.conf".text = ''
--      {
--        "cniVersion": "0.3.1",
--        "name": "crio-bridge",
--        "type": "bridge",
--        "bridge": "cni0",
--        "isGateway": true,
--        "ipMasq": true,
--        "ipam": {
--          "type": "host-local",
--          "subnet": "10.88.0.0/16",
--          "routes": [
--              { "dst": "0.0.0.0/0" }
--          ]
--        }
--      }
--    '';
-+    environment.etc."cni/net.d/10-crio-bridge.conf".source = copyFile "${pkgs.cri-o.src}/contrib/cni/10-crio-bridge.conf";
- 
-     # Enable common /etc/containers configuration
-     virtualisation.containers.enable = true;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`) - tested the driver with **Canon PIXMA G5040**
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86635
+base-commit: 213be768b9c7ef7604f75bf0d2c450c063ad8cfb
