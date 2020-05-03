@@ -1,36 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/34] gnome3.gnome-mahjongg: 3.36.1 -> 3.36.2
-Date: Sun, 03 May 2020 16:05:14 +0000
-Message-ID: <86661.patch.a8e6db6d3e4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/34] gnome3.gnome-taquin: 3.36.0 -> 3.36.2
+Date: Sun, 03 May 2020 16:05:15 +0000
+Message-ID: <86661.patch.98a13130dbcf@nixpkgs.nixlore.dev>
 In-Reply-To: <86661@nixpkgs.nixlore.dev>
 References: <86661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86661/commits/a8e6db6d3e4bf5315ecfcdf5580a72c74b840356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86661/commits/98a13130dbcfe920515c1e9e95b30ffd7d27805b
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/games/gnome-mahjongg/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/games/gnome-taquin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/games/gnome-mahjongg/default.nix b/pkgs/desktops/gnome-3/games/gnome-mahjongg/default.nix
-index 701008f0c36d..fc706b89f1dc 100644
---- a/pkgs/desktops/gnome-3/games/gnome-mahjongg/default.nix
-+++ b/pkgs/desktops/gnome-3/games/gnome-mahjongg/default.nix
+diff --git a/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix b/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix
+index f50969eb52e4..ad549a7c6829 100644
+--- a/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix
++++ b/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix
 @@ -5,11 +5,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-mahjongg";
--  version = "3.36.1";
+   pname = "gnome-taquin";
+-  version = "3.36.0";
 +  version = "3.36.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-mahjongg/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1a5h55amr0pab36y2iqm6ynv6mmb8al1b92rfk18wzfcfz7mhxzd";
-+    sha256 = "15xfp2acqdnn0pcwg5d77dpv758jjyclwb042wm12gg07rbg3s6j";
+     url = "mirror://gnome/sources/gnome-taquin/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "16ss2d8s6glb3k0wnb5ihmbqvk9i1yi18wv9hzgxfyhs1rvk496f";
++    sha256 = "0pi8kxici7p3jys8673ib0kigpif4mfkq0zlq48rsibhdqfhrlij";
    };
  
    passthru = {
