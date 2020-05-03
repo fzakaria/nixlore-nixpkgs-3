@@ -1,15 +1,23 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: CONFIG_HIDRAW=y
-Date: Sun, 03 May 2020 08:48:46 +0000
-Message-ID: <86598.c623076558@nixpkgs.nixlore.dev>
-In-Reply-To: <86598@nixpkgs.nixlore.dev>
-References: <86598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] cri-o, buildah: add wrappers
+Date: Sun, 03 May 2020 08:49:21 +0000
+Message-ID: <86637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86598#issuecomment-623076558
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86637
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may not be a regression, I'm just building the unmodified arm64 4.4 kernel to compare (and the fact that it wasn't in the cache is a strong suggestion that it's broken anyway). In that case I'd be all for merging this.
+~~Opened as a draft, waiting for other changes to land in master.~~
+
+~~Having a wrapper might be preferred but for now I'd rather that we merge this and reevaluate if we end up adding more packages.~~
+
+Ended up being easier to add the wrapper.
+
+cc @NixOS/podman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86637
+base-commit: 2892a24695f1f7bb7031b4647914c129071432d9
