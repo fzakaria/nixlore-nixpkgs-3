@@ -1,36 +1,35 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-telegram-bot: mark python2 as unsupported
-Date: Sun, 03 May 2020 19:29:12 +0000
-Message-ID: <86668.patch.5cb3501a37c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-telegram-bot: set --with-upstream-urllib3 properly, add workaround
+Date: Sun, 03 May 2020 19:29:13 +0000
+Message-ID: <86668.patch.cc97e9d7f0d8@nixpkgs.nixlore.dev>
 In-Reply-To: <86668@nixpkgs.nixlore.dev>
 References: <86668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86668/commits/5cb3501a37c2a89c2f0ce30ddb882bbc9b1da8da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86668/commits/cc97e9d7f0d89aaf75d6d9e1394d8d7dc18f9b83
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-telegram-bot/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/python-telegram-bot/default.nix          | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
-index 28541372c5e4..30caa0f3d6a6 100644
+index 30caa0f3d6a6..f36f82395685 100644
 --- a/pkgs/development/python-modules/python-telegram-bot/default.nix
 +++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
-@@ -7,11 +7,13 @@
- , urllib3
- , tornado
- , pytest
-+, isPy3k
- }:
+@@ -23,7 +23,11 @@ buildPythonPackage rec {
+   checkInputs = [ pytest ];
+   propagatedBuildInputs = [ certifi future urllib3 tornado decorator ];
  
- buildPythonPackage rec {
-   pname = "python-telegram-bot";
-   version = "12.7";
-+  disabled = !isPy3k;
+-  pipInstallFlags = "--install-option '--with-upstream-urllib3'";
++  # --with-upstream-urllib3 is not working properly
++  postPatch = ''
++    rm -rf telegram/vendor
++  '';
++  setupPyGlobalFlags = "--with-upstream-urllib3";
  
-   src = fetchPypi {
-     inherit pname version;
+   # tests not included with release
+   doCheck = false;
