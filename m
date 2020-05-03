@@ -1,180 +1,62 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.ghcide: Fix ghcide and hie-bios
-Date: Sun, 03 May 2020 15:18:53 +0000
-Message-ID: <86659.patch.4363f710e383@nixpkgs.nixlore.dev>
-In-Reply-To: <86659@nixpkgs.nixlore.dev>
-References: <86659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxd: added patch for fixing path `/usr/share/misc/usb.ids`
+Date: Sun, 03 May 2020 15:24:19 +0000
+Message-ID: <86660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86659/commits/4363f710e38384c9ff1f553ab05549a5a1ce868e
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86660
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix  | 15 ++++++
- .../configuration-hackage2nix.yaml            |  4 +-
- .../haskell-modules/configuration-nix.nix     |  2 +
- .../haskell-modules/hackage-packages.nix      | 54 +++++++++++++++++--
- 4 files changed, 68 insertions(+), 7 deletions(-)
+closes #86650
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1f5a6089cd97..1359103d2a5d 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1440,6 +1440,21 @@ self: super: {
-     HsYAML = self.HsYAML_0_2_1_0;
-   };
- 
-+  # Needed for ghcide
-+  haskell-lsp_0_19_0_0 = super.haskell-lsp_0_19_0_0.override {
-+    haskell-lsp-types = self.haskell-lsp-types_0_19_0_0;
-+  };
-+
-+  # this will probably need to get updated with every ghcide update,
-+  # we need an override because ghcide is tracking haskell-lsp closely.
-+  ghcide = dontCheck (super.ghcide.override rec {
-+    haskell-lsp-types = self.haskell-lsp-types_0_19_0_0;
-+    haskell-lsp = self.haskell-lsp_0_19_0_0;
-+    regex-tdfa = self.regex-tdfa_1_3_1_0;
-+    haddock-library = self.haddock-library_1_8_0;
-+  });
-+
-+
-   # 20.03 broken packages
- 
-   envy-extensible = markBroken super.envy-extensible;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index afc9c43a75c9..b8d8bfc627fc 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2523,6 +2523,8 @@ extra-packages:
-   - happy <1.19.6                       # newer versions break Agda
-   - happy == 1.19.9                     # for purescript
-   - haskell-gi-overloading == 0.0       # gi-* packages use this dependency to disable overloading support
-+  - haskell-lsp == 0.19.*               # required for ghcide
-+  - haskell-lsp-types == 0.19.*         # required for ghcide
-   - haskell-src-exts == 1.19.*          # required by hindent and structured-haskell-mode
-   - hinotify == 0.3.9                   # for xmonad-0.26: https://github.com/kolmodin/hinotify/issues/29
-   - hoogle == 5.0.14                    # required by hie-hoogle
-@@ -5056,7 +5058,6 @@ broken-packages:
-   - ghci-lib
-   - ghci-ng
-   - ghci-pretty
--  - ghcide
-   - ghcjs-base-stub
-   - ghcjs-dom-jsffi
-   - ghcjs-fetch
-@@ -5806,7 +5807,6 @@ broken-packages:
-   - hiccup
-   - hichi
-   - hid-examples
--  - hie-bios
-   - hie-core
-   - hieraclus
-   - hierarchical-clustering
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index bc78409b3ec0..8be40425bef0 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -688,4 +688,6 @@ self: super: builtins.intersectAttrs super {
-   # checks SQL statements at compile time, and so requires a running PostgreSQL
-   # database to run it's test suite
-   postgresql-typed = dontCheck super.postgresql-typed;
-+
-+  hie-bios = dontCheck super.hie-bios;
- }
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 9bf660173a07..ca40de633ae7 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -96013,8 +96013,6 @@ self: {
-        ];
-        description = "The core of an IDE";
-        license = stdenv.lib.licenses.asl20;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "ghcjs-ajax" = callPackage
-@@ -107671,7 +107669,6 @@ self: {
-        testToolDepends = [ hspec-discover ];
-        description = "Library exposing some functionality of Haddock";
-        license = stdenv.lib.licenses.bsd2;
--       hydraPlatforms = stdenv.lib.platforms.none;
-      }) {};
- 
-   "haddock-test" = callPackage
-@@ -112103,6 +112100,37 @@ self: {
-        license = stdenv.lib.licenses.mit;
-      }) {};
- 
-+  "haskell-lsp_0_19_0_0" = callPackage
-+    ({ mkDerivation, aeson, async, attoparsec, base, bytestring
-+    , containers, data-default, directory, filepath, hashable
-+    , haskell-lsp-types, hslogger, hspec, hspec-discover, lens, mtl
-+    , network-uri, QuickCheck, quickcheck-instances, rope-utf16-splay
-+    , sorted-list, stdenv, stm, temporary, text, time
-+    , unordered-containers
-+    }:
-+    mkDerivation {
-+      pname = "haskell-lsp";
-+      version = "0.19.0.0";
-+      sha256 = "91885a0707e977ca4e6ab2bda4af3cc0ab5d7394e34c970d93e8e5d158965532";
-+      isLibrary = true;
-+      isExecutable = true;
-+      libraryHaskellDepends = [
-+        aeson async attoparsec base bytestring containers data-default
-+        directory filepath hashable haskell-lsp-types hslogger lens mtl
-+        network-uri rope-utf16-splay sorted-list stm temporary text time
-+        unordered-containers
-+      ];
-+      testHaskellDepends = [
-+        aeson base bytestring containers data-default directory filepath
-+        hashable hspec lens network-uri QuickCheck quickcheck-instances
-+        rope-utf16-splay sorted-list stm text
-+      ];
-+      testToolDepends = [ hspec-discover ];
-+      homepage = "https://github.com/alanz/haskell-lsp";
-+      description = "Haskell library for the Microsoft Language Server Protocol";
-+      license = stdenv.lib.licenses.mit;
-+    }) {};
-+
-   "haskell-lsp_0_20_0_1" = callPackage
-     ({ mkDerivation, aeson, async, attoparsec, base, bytestring
-      , containers, data-default, directory, filepath, hashable
-@@ -112190,6 +112218,24 @@ self: {
-        hydraPlatforms = stdenv.lib.platforms.none;
-      }) {};
- 
-+  "haskell-lsp-types_0_19_0_0" = callPackage
-+    ({ mkDerivation, aeson, base, bytestring, data-default, deepseq
-+    , filepath, hashable, lens, network-uri, scientific, stdenv, text
-+    , unordered-containers
-+    }:
-+    mkDerivation {
-+      pname = "haskell-lsp-types";
-+      version = "0.19.0.0";
-+      sha256 = "a942ab1e504d8ae61b586c9b048e3b1422ab793bd908062332180af01beb3921";
-+      libraryHaskellDepends = [
-+        aeson base bytestring data-default deepseq filepath hashable lens
-+        network-uri scientific text unordered-containers
-+      ];
-+      homepage = "https://github.com/alanz/haskell-lsp";
-+      description = "Haskell library for the Microsoft Language Server Protocol, data types";
-+      license = stdenv.lib.licenses.mit;
-+    }) {};
-+
-   "haskell-menu" = callPackage
-     ({ mkDerivation, base, containers }:
-      mkDerivation {
-@@ -120259,8 +120305,6 @@ self: {
-        ];
-        description = "Set up a GHC API session";
-        license = stdenv.lib.licenses.bsd3;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "hie-core" = callPackage
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+```
+ ✘ asbachb@nixos  ~/dev/src/nix/nixpkgs   lxd-usb.ids  nix-shell -p nixpkgs-review --run "nixpkgs-review wip"
+these paths will be fetched (0.03 MiB download, 0.13 MiB unpacked):
+  /nix/store/c0j7hbxbffh08la9bp90dxqx8s1xm1xp-nixpkgs-review-2.3.0
+copying path '/nix/store/c0j7hbxbffh08la9bp90dxqx8s1xm1xp-nixpkgs-review-2.3.0' from 'https://cache.nixos.org'...
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
+remote: Enumerating objects: 246, done.
+remote: Counting objects: 100% (246/246), done.
+remote: Compressing objects: 100% (12/12), done.
+remote: Total 395 (delta 238), reused 234 (delta 234), pack-reused 149
+Receiving objects: 100% (395/395), 342.44 KiB | 1.25 MiB/s, done.
+Resolving deltas: 100% (289/289), completed with 129 local objects.
+From https://github.com/NixOS/nixpkgs
+   776f12b39ec..65d4935c0d0  master     -> refs/nixpkgs-review/0
+$ git worktree add /home/asbachb/.cache/nixpkgs-review/rev-5857a17f403105246cc5ac13b206a059215e8703-dirty/nixpkgs 65d4935c0d0cc67e2c22911150bfda8fb597c12d
+Preparing worktree (detached HEAD 65d4935c0d0)
+Updating files: 100% (21630/21630), done.
+HEAD is now at 65d4935c0d0 jsoncpp: fix build on 32-bit arm
+$ nix-env -f /home/asbachb/.cache/nixpkgs-review/rev-5857a17f403105246cc5ac13b206a059215e8703-dirty/nixpkgs -qaP --xml --out-path --show-trace
+No diff detected, stopping review...
+$ git worktree prune
+```
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+```
+asbachb@nixos  ~/dev/src/nix/nixpkgs   lxd-usb.ids  nix-shell -I nixpkgs=/home/asbachb/dev/src/nix/nixpkgs -p lxd     
+
+[nix-shell:~/dev/src/nix/nixpkgs]$ lxc --version
+4.0.1
+
+[nix-shell:~/dev/src/nix/nixpkgs]$ lxd --version
+4.0.1
+```
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86660
+base-commit: 22ff6140c80b4077a3816540d36383eebf14a819
