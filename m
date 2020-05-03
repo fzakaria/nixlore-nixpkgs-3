@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 1.15 -> 1.23
-Date: Sun, 03 May 2020 17:33:55 +0000
-Message-ID: <86565.merged.1588527235@nixpkgs.nixlore.dev>
-In-Reply-To: <86565@nixpkgs.nixlore.dev>
-References: <86565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-compat: 1.0.20200426 -> 1.0.20200429
+Date: Sun, 03 May 2020 17:38:14 +0000
+Message-ID: <86605.r404640959@nixpkgs.nixlore.dev>
+In-Reply-To: <86605@nixpkgs.nixlore.dev>
+References: <86605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86565
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86605#pullrequestreview-404640959
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30fcf9b3cc3423447f4c60d146e0c6cbe92e3958.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
