@@ -1,37 +1,49 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nicotine-plus: 1.4.1 -> unstable-2020-05-24
-Date: Sun, 03 May 2020 23:02:34 +0000
-Message-ID: <86683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xvfb_run: fix on darwin
+Date: Sun, 03 May 2020 23:02:35 +0000
+Message-ID: <86683.patch.34b954132057@nixpkgs.nixlore.dev>
+In-Reply-To: <86683@nixpkgs.nixlore.dev>
+References: <86683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86683/commits/34b9541320573a523c9e514ec85a00be4144b393
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Includes port to Python 3 and GTK+ 3/PyGObject; see https://github.com/Nicotine-Plus/nicotine-plus/pull/106 for details.
-
-This unstable version identifies itself as 1.4.3, and is planned to be released as 2.0.0 after it has had more fixes and testing through the official upstream PPA. The codebase is old and flaky to begin with, and there have been several unrelated bug fixes in the years since the last stable release, so I think it's worth updating to be able to use non-obsolescent versions of the core dependencies, and have nixos-unstable users help shake out any remaining issues with the port.  I verified that searching and downloading seem to work fine.
-
-Drop the rename of the executable to `nicotine-plus`, as the test depends on the executable name and there doesn't seem to be any strong reason to diverge from upstream here (the original Nicotine is long dead). This is technically a breaking change, so it might be best to include a symlink at `$out/bin/nicotine-plus` temporarily.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+utillinux is used only for mcookie, which can be replaced with `openssl
+rand -hex 16`, per https://bugs.freedesktop.org/show_bug.cgi?id=7052.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86683
-base-commit: a1d501b87e4028369b0e2b5f37634dc86d1a0db0
+ pkgs/tools/misc/xvfb-run/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/xvfb-run/default.nix b/pkgs/tools/misc/xvfb-run/default.nix
+index 889ab823a9c0..c8b59d948df4 100644
+--- a/pkgs/tools/misc/xvfb-run/default.nix
++++ b/pkgs/tools/misc/xvfb-run/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, makeWrapper, xorgserver, getopt
+-, xauth, utillinux, which, fontsConf, gawk, coreutils }:
++, xauth, openssl, which, fontsConf, gawk, coreutils }:
+ let
+   xvfb_run = fetchurl {
+     name = "xvfb-run";
+@@ -17,13 +17,15 @@ stdenv.mkDerivation {
+ 
+     chmod a+x $out/bin/xvfb-run
+     patchShebangs $out/bin/xvfb-run
++    substituteInPlace $out/bin/xvfb-run \
++      --replace '$(mcookie)' '$(${openssl}/bin/openssl rand -hex 16)'
+     wrapProgram $out/bin/xvfb-run \
+       --set FONTCONFIG_FILE "${fontsConf}" \
+-      --prefix PATH : ${stdenv.lib.makeBinPath [ getopt xorgserver xauth which utillinux gawk coreutils ]}
++      --prefix PATH : ${stdenv.lib.makeBinPath [ getopt xorgserver xauth which gawk coreutils ]}
+   '';
+ 
+   meta = with stdenv.lib; {
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.gpl2;
+   };
+ }
