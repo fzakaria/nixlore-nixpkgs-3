@@ -1,29 +1,32 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xp-pen-g430: rename to pentablet-driver & 20190820 -> 1.2.13.1
-Date: Sun, 03 May 2020 19:50:57 +0000
-Message-ID: <86666.rc419150991@nixpkgs.nixlore.dev>
-In-Reply-To: <86666.rc419150777@nixpkgs.nixlore.dev>
-References: <86666@nixpkgs.nixlore.dev> <86666.rc419150777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bandwhich: 0.13.0 -> 0.14.0
+Date: Sun, 03 May 2020 19:51:31 +0000
+Message-ID: <86669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86666#discussion_r419150991
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86669
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26346,7 +26346,9 @@ in
->  
->    bcompare = libsForQt5.callPackage ../applications/version-management/bcompare {};
->  
-> -  xp-pen-g430 = libsForQt5.callPackage ../misc/drivers/xp-pen-g430 {};
-> +  pentablet-driver = libsForQt5.callPackage ../misc/drivers/pentablet-driver { };
-> +
-> +  xp-pen-g430 = pentablet-driver; # Renamed on 2020-05-03
+###### Motivation for this change
+https://github.com/imsnif/bandwhich/releases/tag/0.14.0
 
-Another option is to add there the following:
+###### Things done
 
-```
-xp-pen-g430 = throw "xp-pen-g430 was renamed to pentablet-driver"; # added 2020-05-03
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86669
+base-commit: 20eff68d97e0c8924f0bd9f62ce131230632a034
