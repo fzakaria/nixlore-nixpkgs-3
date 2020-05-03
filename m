@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "snicket2100" <snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nginx: change log and cache directories
-Date: Sun, 03 May 2020 18:56:34 +0000
-Message-ID: <85862.r404647177@nixpkgs.nixlore.dev>
-In-Reply-To: <85862@nixpkgs.nixlore.dev>
-References: <85862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whsniff: init
+Date: Sun, 03 May 2020 19:13:34 +0000
+Message-ID: <85573.rc419146443@nixpkgs.nixlore.dev>
+In-Reply-To: <85573.rc414930708@nixpkgs.nixlore.dev>
+References: <85573@nixpkgs.nixlore.dev> <85573.rc414930708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#pullrequestreview-404647177
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85573#discussion_r419146443
+X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7102,6 +7102,12 @@
+> [...]
+>      name = "Serguei Narojnyi";
+>    };
+> +  snicket2100 = {
+> +    email = "57048005+snicket2100@users.noreply.github.com";
+> +    github = "snicket2100";
+> +    githubId = 57048005;
+> +    name = "snicket2100";
+> +  };
 
-I'm not an nginx user, but diff LGTM
-
-also, tests pass.
-
-I would like a few other reviews though, seeing as nginx is a pretty critical package.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@jonringer fixed
