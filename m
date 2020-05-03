@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 1.4.1 -> 1.4.3
+Subject: Re: [PATCH 0/1] mutt: 1.13.5 -> 1.14.0
 Date: Sun, 03 May 2020 11:15:49 +0000
-Message-ID: <86627.c623093623@nixpkgs.nixlore.dev>
-In-Reply-To: <86627@nixpkgs.nixlore.dev>
-References: <86627@nixpkgs.nixlore.dev>
+Message-ID: <86640.c623093627@nixpkgs.nixlore.dev>
+In-Reply-To: <86640@nixpkgs.nixlore.dev>
+References: <86640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86627#issuecomment-623093623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86640#issuecomment-623093627
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
