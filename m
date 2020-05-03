@@ -1,10 +1,12 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aria2: add libaria2 support
-Date: Sun, 03 May 2020 20:09:34 +0000
-Message-ID: <86671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aria2: add libaria2 support
+Date: Sun, 03 May 2020 20:09:35 +0000
+Message-ID: <86671.patch.020d0bfe1aec@nixpkgs.nixlore.dev>
+In-Reply-To: <86671@nixpkgs.nixlore.dev>
+References: <86671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86671/commits/020d0bfe1aec36a170f31e1239493946fe216735
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 This changes the derivation to be a multi output derivation
 and at the same time builds the binary against the shared libaria2.
-
-###### Motivation for this change
-
-Make `libaria2` available for other packages and at the same time use it in the `aria2c` binary.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86671
-base-commit: 20eff68d97e0c8924f0bd9f62ce131230632a034
+ pkgs/tools/networking/aria2/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/aria2/default.nix b/pkgs/tools/networking/aria2/default.nix
+index 6c596e77af88..5ede0db598c9 100644
+--- a/pkgs/tools/networking/aria2/default.nix
++++ b/pkgs/tools/networking/aria2/default.nix
+@@ -20,7 +20,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [ openssl c-ares libxml2 sqlite zlib libssh2 ] ++
+     stdenv.lib.optional stdenv.isDarwin Security;
+ 
+-  configureFlags = [ "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt" ];
++  outputs = [ "bin" "dev" "out" "doc" "man" ];
++
++  configureFlags = [
++    "--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt"
++    "--enable-libaria2"
++  ];
+ 
+   prePatch = ''
+     patchShebangs doc/manual-src/en/mkapiref.py
