@@ -1,22 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hactool: init at 1.3.3
-Date: Sun, 03 May 2020 17:54:01 +0000
-Message-ID: <84494.r404642244@nixpkgs.nixlore.dev>
-In-Reply-To: <84494@nixpkgs.nixlore.dev>
-References: <84494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 6.2.3 -> 7.0.0
+Date: Sun, 03 May 2020 18:44:05 +0000
+Message-ID: <84454.rc419142891@nixpkgs.nixlore.dev>
+In-Reply-To: <84454.rc404263377@nixpkgs.nixlore.dev>
+References: <84454@nixpkgs.nixlore.dev> <84454.rc404263377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84494#pullrequestreview-404642244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84454#discussion_r419142891
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
+> @@ -27,20 +27,30 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +    cp -r * $pslibs
+> +
+> +	  rm $pslibs/libcrypto.so.1.0.0
+> +	  rm $pslibs/libssl.so.1.0.0
+> +
+> +	  patchelf --replace-needed libcrypto.so.1.0.0 libcrypto.so.1.1 $pslibs/libmi.so
+> +	  patchelf --replace-needed libssl.so.1.0.0 libssl.so.1.1 $pslibs/libmi.so
 
-LGTM
-
-Result of nixpkgs-review pr 84494 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- hactool
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+see #86423
