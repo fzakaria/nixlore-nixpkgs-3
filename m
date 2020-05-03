@@ -1,36 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/34] gnome3.gnome-contacts: 3.36 -> 3.36.1
-Date: Sun, 03 May 2020 16:05:01 +0000
-Message-ID: <86661.patch.74a92c3732e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/34] gnome3.gnome-control-center: 3.36.1 -> 3.36.2
+Date: Sun, 03 May 2020 16:05:02 +0000
+Message-ID: <86661.patch.747799f7d1b8@nixpkgs.nixlore.dev>
 In-Reply-To: <86661@nixpkgs.nixlore.dev>
 References: <86661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86661/commits/74a92c3732e096ddfbc49b5c8c2ff999ab756730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86661/commits/747799f7d1b810c754476d07712d7b999be1f55d
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-contacts/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-control-center/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-index 97abd746e1b9..6e933e7b9af0 100644
---- a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+index e4efcae889a4..79d28ae8ced8 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+@@ -68,11 +68,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-contacts";
--  version = "3.36";
-+  version = "3.36.1";
+   pname = "gnome-control-center";
+-  version = "3.36.1";
++  version = "3.36.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-contacts/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0yvgsfmqm8dxbhay12m20xp6qi9v31wwyv1gz4fx7j4kklhd5jzf";
-+    sha256 = "0qb2kgyk6f6wr129a0gzhvpy5wdjpwjbksxyfs6zxv183jl9s73z";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1466swjyw5vjym001qda94x6sisd4xhpyb6vq91grhkyzwf2vqzk";
++    sha256 = "05vqhj5z4w4vaphp541zxxkx6x781m371l2gqnq2vhnnqvqfz9g0";
    };
  
-   propagatedUserEnvPkgs = [ evolution-data-server ];
+   nativeBuildInputs = [
