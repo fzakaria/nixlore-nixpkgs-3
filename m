@@ -1,37 +1,33 @@
-From: "Pawel Kruszewski" <kruszewsky@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnijfilter2: 5.70 -> 5.90
-Date: Sun, 03 May 2020 08:22:08 +0000
-Message-ID: <86635.patch.40fa456abbc7@nixpkgs.nixlore.dev>
-In-Reply-To: <86635@nixpkgs.nixlore.dev>
-References: <86635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [20.03] steam: fix more of generated runtime dependencies
+Date: Sun, 03 May 2020 08:31:11 +0000
+Message-ID: <86636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86635/commits/40fa456abbc79da257a568c267f7845d50d9d257
-X-GitHub-Login: ktor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86636
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/drivers/cnijfilter2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/cups/drivers/cnijfilter2/default.nix b/pkgs/misc/cups/drivers/cnijfilter2/default.nix
-index 364a7336bf30..cab60b228e87 100644
---- a/pkgs/misc/cups/drivers/cnijfilter2/default.nix
-+++ b/pkgs/misc/cups/drivers/cnijfilter2/default.nix
-@@ -4,11 +4,11 @@
- stdenv.mkDerivation {
-   pname = "cnijfilter2";
- 
--  version = "5.70";
-+  version = "5.90";
- 
-   src = fetchzip {
--    url = "http://gdlp01.c-wss.com/gds/0/0100009930/01/cnijfilter2-source-5.70-1.tar.gz";
--    sha256 = "045zjsmaidn1m44ki6m1018gjzbj77gm234n5i2lshxpbzpyh0is";
-+    url = "https://gdlp01.c-wss.com/gds/4/0100010484/01/cnijfilter2-source-5.90-1.tar.gz";
-+    sha256 = "1bwyv9s6xv18xxp3m04a5fyh628nzcjdjvsgmgqndnk7832h5ani";
-   };
- 
-   buildInputs = [
+PR #86619 did not contain all the necessary changes
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86636
+base-commit: b5c1b6b0ec6158ed8196eca492916a01e27eeda9
