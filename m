@@ -1,42 +1,79 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] salt: 2019.2.0 -> 2019.2.4
-Date: Sun, 03 May 2020 14:23:40 +0000
-Message-ID: <86653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salt: 2019.2.0 -> 2019.2.4
+Date: Sun, 03 May 2020 14:23:41 +0000
+Message-ID: <86653.patch.b5a4c50e31b2@nixpkgs.nixlore.dev>
+In-Reply-To: <86653@nixpkgs.nixlore.dev>
+References: <86653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86653/commits/b5a4c50e31b27a041f992acb3c87aae510fa736d
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes CVE-2020-11651 and CVE-2020-11652, see also #85561.
-
-###### Things done
-nixpkgs-review failed, I guess `release-20.03` is currently broken. The same patch worked for 19.09 in #86651.
-```sh
-$ nix-env -f /home/sebi/.cache/nixpkgs-review/rev-b5a4c50e31b27a041f992acb3c87aae510fa736d/nixpkgs -qaP --xml --out-path --show-trace --meta
-error: while querying the derivation named 'lambdabot-5.2':
-while evaluating the attribute 'buildInputs' of the derivation 'lambdabot-5.2' at /home/sebi/.cache/nixpkgs-review/rev-b5a4c50e31b27a041f992acb3c87aae510fa736d/nixpkgs/pkgs/development/haskell-modules/generic-builder.nix:291:3:
-while evaluating the attribute 'propagatedBuildInputs' of the derivation 'lambdabot-core-5.2' at /home/sebi/.cache/nixpkgs-review/rev-b5a4c50e31b27a041f992acb3c87aae510fa736d/nixpkgs/pkgs/development/haskell-modules/generic-builder.nix:291:3:
-while evaluating 'getOutput' at /home/sebi/.cache/nixpkgs-review/rev-b5a4c50e31b27a041f992acb3c87aae510fa736d/nixpkgs/lib/attrsets.nix:464:23, called from undefined position:
-while evaluating anonymous function at /home/sebi/.cache/nixpkgs-review/rev-b5a4c50e31b27a041f992acb3c87aae510fa736d/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:156:17, called from undefined position:
-attribute 'hslogger_1_3_0_0' missing, at /home/sebi/.cache/nixpkgs-review/rev-b5a4c50e31b27a041f992acb3c87aae510fa736d/nixpkgs/pkgs/development/haskell-modules/configuration-common.nix:1215:114
-Nothing changed
-```
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes CVE-2020-11651 and CVE-2020-11652
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86653
-base-commit: c0137ebba713c9f7dbb575645ede8128b823be86
+ pkgs/tools/admin/salt/default.nix | 33 +++++++++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
+index c94686c93c16..07c9df549bf2 100644
+--- a/pkgs/tools/admin/salt/default.nix
++++ b/pkgs/tools/admin/salt/default.nix
+@@ -1,21 +1,40 @@
+ {
+-  stdenv, pythonPackages, openssl,
++  stdenv, python2, openssl,
+ 
+   # Many Salt modules require various Python modules to be installed,
+   # passing them in this array enables Salt to find them.
+   extraInputs ? []
+ }:
+ 
+-pythonPackages.buildPythonApplication rec {
++let
++
++  py = python2.override {
++    packageOverrides = self: super: {
++      pyyaml = super.pyyaml.overridePythonAttrs (
++        oldAttrs: rec {
++          version = "3.13";
++          src = oldAttrs.src.override {
++            inherit version;
++            sha256 = "1gx603g484z46cb74j9rzr6sjlh2vndxayicvlyhxdz98lhhkwry";
++          };
++          postPatch = "rm ext/_yaml.c";
++          doCheck = false;
++        }
++      );
++    };
++  };
++
++in
++py.pkgs.buildPythonApplication rec {
+   pname = "salt";
+-  version = "2019.2.0";
++  version = "2019.2.4";
+ 
+-  src = pythonPackages.fetchPypi {
++  src = py.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "1kgn3lway0zwwysyzpphv05j4xgxk92dk4rv1vybr2527wmvp5an";
++    sha256 = "0ir8gmir4jl21v252vxwgjaskj15wlkhp715jn7h1jb1vfairsxg";
+   };
+ 
+-  propagatedBuildInputs = with pythonPackages; [
++  propagatedBuildInputs = with py.pkgs; [
+     jinja2
+     markupsafe
+     msgpack
+@@ -24,8 +43,6 @@ pythonPackages.buildPythonApplication rec {
+     pyzmq
+     requests
+     tornado_4
+-  ] ++ stdenv.lib.optionals (!pythonPackages.isPy3k) [
+-    futures
+   ] ++ extraInputs;
+ 
+   patches = [ ./fix-libcrypto-loading.patch ];
