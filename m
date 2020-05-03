@@ -1,49 +1,47 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xvfb_run: fix on darwin
-Date: Sun, 03 May 2020 23:02:35 +0000
-Message-ID: <86683.patch.34b954132057@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.miniupnpc: inherit from miniupnpc_2
+Date: Sun, 03 May 2020 23:02:36 +0000
+Message-ID: <86683.patch.637df7cd2fda@nixpkgs.nixlore.dev>
 In-Reply-To: <86683@nixpkgs.nixlore.dev>
 References: <86683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86683/commits/34b9541320573a523c9e514ec85a00be4144b393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86683/commits/637df7cd2fda4cbea1c19b0cce3f033f712548fd
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-utillinux is used only for mcookie, which can be replaced with `openssl
-rand -hex 16`, per https://bugs.freedesktop.org/show_bug.cgi?id=7052.
+This should hopefully fix the build on Darwin.
 ---
- pkgs/tools/misc/xvfb-run/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/miniupnpc/default.nix           | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/misc/xvfb-run/default.nix b/pkgs/tools/misc/xvfb-run/default.nix
-index 889ab823a9c0..c8b59d948df4 100644
---- a/pkgs/tools/misc/xvfb-run/default.nix
-+++ b/pkgs/tools/misc/xvfb-run/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, makeWrapper, xorgserver, getopt
--, xauth, utillinux, which, fontsConf, gawk, coreutils }:
-+, xauth, openssl, which, fontsConf, gawk, coreutils }:
- let
-   xvfb_run = fetchurl {
-     name = "xvfb-run";
-@@ -17,13 +17,15 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/python-modules/miniupnpc/default.nix b/pkgs/development/python-modules/miniupnpc/default.nix
+index b3c559c84622..6ac2cb4c07df 100644
+--- a/pkgs/development/python-modules/miniupnpc/default.nix
++++ b/pkgs/development/python-modules/miniupnpc/default.nix
+@@ -1,18 +1,14 @@
+-{ stdenv, buildPythonPackage, fetchPypi }:
++{ lib, buildPythonPackage, miniupnpc_2 }:
  
-     chmod a+x $out/bin/xvfb-run
-     patchShebangs $out/bin/xvfb-run
-+    substituteInPlace $out/bin/xvfb-run \
-+      --replace '$(mcookie)' '$(${openssl}/bin/openssl rand -hex 16)'
-     wrapProgram $out/bin/xvfb-run \
-       --set FONTCONFIG_FILE "${fontsConf}" \
--      --prefix PATH : ${stdenv.lib.makeBinPath [ getopt xorgserver xauth which utillinux gawk coreutils ]}
-+      --prefix PATH : ${stdenv.lib.makeBinPath [ getopt xorgserver xauth which gawk coreutils ]}
-   '';
+ buildPythonPackage rec {
+   pname = "miniupnpc";
+-  version = "2.0.2";
  
-   meta = with stdenv.lib; {
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     license = licenses.gpl2;
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0ca94zz7sr2x57j218aypxqcwkr23n8js30f3yrvvqbg929nr93y";
+-  };
++  inherit (miniupnpc_2) version src nativeBuildInputs patches doCheck;
+ 
+-  meta = with stdenv.lib; {
++  meta = {
+     description = "miniUPnP client";
+     homepage = "http://miniupnp.free.fr/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ peterhoeg ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ peterhoeg ];
    };
  }
