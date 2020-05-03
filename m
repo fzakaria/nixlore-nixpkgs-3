@@ -1,17 +1,16 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslinux: add uefi support
-Date: Sat, 02 May 2020 23:31:47 +0000
-Message-ID: <85094.c623029229@nixpkgs.nixlore.dev>
-In-Reply-To: <85094@nixpkgs.nixlore.dev>
-References: <85094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php.extensions.sqlsrv: 5.8.0 -> 5.8.1
+Date: Sun, 03 May 2020 01:41:47 +0000
+Message-ID: <85319.c623040349@nixpkgs.nixlore.dev>
+In-Reply-To: <85319@nixpkgs.nixlore.dev>
+References: <85319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85094#issuecomment-623029229
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85319#issuecomment-623040349
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->   Should I maybe put these changes in a separate commit?
-
-We normally do these minor cleanups when the package is being touched anyway.
+@GrahamcOfBorg build php72.extensions.pdo_sqlsrv php73.extensions.pdo_sqlsrv php74.extensions.pdo_sqlsrv
+@GrahamcOfBorg build php72.extensions.sqlsrv php73.extensions.sqlsrv php74.extensions.sqlsrv
