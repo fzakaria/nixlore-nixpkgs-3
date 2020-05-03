@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] enlightenment.efl: 1.23.3 -> 1.24.0; new test module
-Date: Sun, 03 May 2020 19:09:42 +0000
-Message-ID: <86519.r404647972@nixpkgs.nixlore.dev>
-In-Reply-To: <86519@nixpkgs.nixlore.dev>
-References: <86519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ephemeral: 6.3.3 -> 6.4.1
+Date: Sun, 03 May 2020 19:27:26 +0000
+Message-ID: <86553.r404649676@nixpkgs.nixlore.dev>
+In-Reply-To: <86553@nixpkgs.nixlore.dev>
+References: <86553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86519#pullrequestreview-404647972
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86553#pullrequestreview-404649676
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for `python-modules`, generally you will import the individual python package, instead of pulling them off of the `python.pkgs` attr. Allows for overriding that one package.
+Approved.
+
+Reviewed-by: xiorcale <xiorcale@users.noreply.github.com>
