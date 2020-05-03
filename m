@@ -1,15 +1,17 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "pmyjavec" <pmyjavec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.bigstring: init at 0.2
-Date: Mon, 27 Apr 2020 10:28:21 +0000
-Message-ID: <74819.merged.1587983301@nixpkgs.nixlore.dev>
-In-Reply-To: <74819@nixpkgs.nixlore.dev>
-References: <74819@nixpkgs.nixlore.dev>
+Subject: Re: services.xserver.libinput: Allow configuration by input type
+Date: Sun, 03 May 2020 02:05:14 +0000
+Message-ID: <75007.c623042300@nixpkgs.nixlore.dev>
+In-Reply-To: <75007@nixpkgs.nixlore.dev>
+References: <75007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74819
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75007#issuecomment-623042300
+X-GitHub-Login: pmyjavec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce6dbccdfb0f111097b6d986f1e38dc26f78f319.
+Just to second @zackelan it was quite unusual to boot my 20.03 for the first time and some how my mouse scroller was backwards. I guess 2020 is _alost_ the year of the Linux desktop :+1:
+
+The release has been great so far though :100:
