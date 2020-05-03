@@ -1,30 +1,35 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wordfreq: 2.2.0 -> 2.3.2
-Date: Sun, 03 May 2020 18:19:07 +0000
-Message-ID: <86664.c623156478@nixpkgs.nixlore.dev>
-In-Reply-To: <86664@nixpkgs.nixlore.dev>
-References: <86664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.secure: disable for python2, not supported
+Date: Sun, 03 May 2020 18:28:38 +0000
+Message-ID: <86665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86664#issuecomment-623156478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86665
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python38 still fails due to mecab-python3
+###### Motivation for this change
+Noticed it was broken reviewing another package
 ```
-builder for '/nix/store/w7kkhar1vjl8a8hnssdgxkxdc3av107n-python3.8-mecab-python3-0.996.3.drv' failed with exit code 1; last 10 log lines:
-  creating build/temp.linux-x86_64-3.8/src
-  creating build/temp.linux-x86_64-3.8/src/MeCab
-  gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC -I/nix/store/dsv05prb956b1a8z132504wr3ar443r7-mecab-0.996/include -I/nix/store/dplyazkw1b1qs6azc9xxrvz3ib26j9ds-python3-3.8.2/include/python3.8 -c src/MeCab/MeCab_wrap.cpp -o build/temp.linux-x86_64-3.8/src/MeCab/MeCab_wrap.o -Wno-unused-variable
-  src/MeCab/MeCab_wrap.cpp: In function ‘void SwigPyStaticVar_dealloc(PyDescrObject*)’:
-  src/MeCab/MeCab_wrap.cpp:3120:3: error: ‘_PyObject_GC_UNTRACK’ was not declared in this scope; did you mean ‘PyObject_GC_UnTrack’?
-   3120 |   _PyObject_GC_UNTRACK(descr);
-        |   ^~~~~~~~~~~~~~~~~~~~
-        |   PyObject_GC_UnTrack
-  error: command 'gcc' failed with exit status 1
-  builder for '/nix/store/w7kkhar1vjl8a8hnssdgxkxdc3av107n-python3.8-mecab-python3-0.996.3.drv' failed with exit code 1
-cannot build derivation '/nix/store/lqgkbk1lykppz8wl6h9wdvvm14g4h979-python3.8-wordfreq-2.3.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/y8q5yk9mjjbymkbx0amrf116pwfid3vr-env.drv': 1 dependencies couldn't be built
+Processing ./secure-0.2.1-py2-none-any.whl
+ERROR: Package 'secure' requires a different Python: 2.7.18 not in '>=3'
 ```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86665
+base-commit: daa0dfe4f44fb6dbd489b2c9ba4f6936cad5f704
