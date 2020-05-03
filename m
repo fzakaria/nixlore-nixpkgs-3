@@ -1,27 +1,30 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linux_*_hardened: refactor update script
-Date: Sun, 03 May 2020 11:55:58 +0000
-Message-ID: <86074.rc419092790@nixpkgs.nixlore.dev>
-In-Reply-To: <86074.rc419057036@nixpkgs.nixlore.dev>
-References: <86074@nixpkgs.nixlore.dev> <86074.rc419057036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-flash: init at 0.8.0
+Date: Sun, 03 May 2020 12:02:55 +0000
+Message-ID: <86221.rc419093656@nixpkgs.nixlore.dev>
+In-Reply-To: <86221.patch.943b7425848c@nixpkgs.nixlore.dev>
+References: <86221@nixpkgs.nixlore.dev> <86221.patch.943b7425848c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86074#discussion_r419092790
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86221#discussion_r419093656
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
-> @@ -0,0 +1,272 @@
+> diff --git a/pkgs/development/tools/rust/cargo-flash/default.nix b/pkgs/development/tools/rust/cargo-flash/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +HARDENED_PATCHES_PATH = HERE / "patches.json"
-> +MIN_KERNEL_VERSION: Version = [4, 14]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "cargo-flash";
+> +  version = "0.6.0";
 > +
-> +
-> +def run(*args: Union[str, Path]) -> subprocess.CompletedProcess[bytes]:
-> +    try:
-> +        return subprocess.run(
-> +            args, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+> +  src = fetchFromGitHub {
+> +    owner = "probe-rs";
+> +    repo = pname;
+> +    rev = "v" + version;
 
-Done, thanks for the suggestion!
+Suggested change:
+```suggestion
+    rev = "v${version}";
+```
