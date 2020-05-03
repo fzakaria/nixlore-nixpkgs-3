@@ -1,17 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
-Date: Sat, 02 May 2020 10:15:42 +0000
-Message-ID: <84826.c622930624@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2020 09:42:22 +0000
+Message-ID: <84826.c623082692@nixpkgs.nixlore.dev>
 In-Reply-To: <84826@nixpkgs.nixlore.dev>
 References: <84826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-622930624
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-623082692
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's just putting all expressions for all the packages in the same file.
+@FRidh I like where this is going. The more data we have in a software-consumable format, the more tooling we can develop around it. After all, software is a force multiplier and we should take advantage of this as much as possible.
 
-What I tried to point out is that they put not only end user programs there but the modules themselves ([e.g](https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/golang.scm?id=073c64dc792c79c2a988edae9f4e568d3b09f3b5#n461)).
+To go down your idea, we would start storing a subset of each package registry. The subset would be all the (name, version) tuples dependencies that applications depend on. Eg:
+`pkgs/registries/crates.io/<name>-<version>.json`.
+
+(the reason to create separate files is so that loading a single rust application doesn't require to parse all the crates.io dependencies. And it also minimized git merge issues)
+
+Then on the leaf node, on the application level, the lock file would be translated to a list of references to those .json (or .toml or whatever) files.
+
+We would need a tool that automates the creation of those files, and garbage-collects when references to them are being lost.
+
+Once we have that we can start writing tools to push version bounds around. We could, for example, assuming semver, bump tiny versions to compress the dependencies. When a package is marked as insecure it will become easier to bump all the programs that depend on it. ...
