@@ -1,34 +1,38 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia_x11: fix vulkan icd filename
-Date: Mon, 04 May 2020 20:12:29 +0000
-Message-ID: <86834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia_x11: fix vulkan icd filename
+Date: Mon, 04 May 2020 20:12:30 +0000
+Message-ID: <86834.patch.0f322400ea57@nixpkgs.nixlore.dev>
+In-Reply-To: <86834@nixpkgs.nixlore.dev>
+References: <86834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86834/commits/0f322400ea579452a10e524aa72f034172fbf9db
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't tested, which is why it's a draft right now.
-
-###### Motivation for this change
-Resolves https://github.com/NixOS/nixpkgs/issues/86620
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86834
-base-commit: a6b361d6276b7c413ffea0a28a1a3259d2275e2e
+ pkgs/os-specific/linux/nvidia-x11/builder.sh | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index dbe18ace40a2..5baa4aa51e59 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -84,8 +84,14 @@ installPhase() {
+             else
+                 sed -E "s#(libGLX_nvidia)#$i/lib/\\1#" nvidia_icd.json > nvidia_icd.json.fixed
+             fi
+-            install -Dm644 nvidia_icd.json.fixed $i/share/vulkan/icd.d/nvidia.json
++
++            if [ "$system" = "i686-linux" ]; then
++                install -Dm644 nvidia_icd.json.fixed $i/share/vulkan/icd.d/nvidia_icd.i686.json
++            else
++                install -Dm644 nvidia_icd.json.fixed $i/share/vulkan/icd.d/nvidia_icd.json
++            fi
+         fi
++
+         if [ -e nvidia_layers.json ]; then
+             sed -E "s#(libGLX_nvidia)#$i/lib/\\1#" nvidia_layers.json > nvidia_layers.json.fixed
+             install -Dm644 nvidia_layers.json.fixed $i/share/vulkan/implicit_layer.d/nvidia_layers.json
