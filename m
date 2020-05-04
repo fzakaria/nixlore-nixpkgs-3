@@ -1,63 +1,32 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nodePackages: move some packages to central node-packages-v10.json
-Date: Mon, 04 May 2020 13:44:07 +0000
-Message-ID: <86776.patch.6ca4ccb32e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] lumo: fix missing broken dependency
+Date: Mon, 04 May 2020 13:44:08 +0000
+Message-ID: <86776.patch.465e05fd5857@nixpkgs.nixlore.dev>
 In-Reply-To: <86776@nixpkgs.nixlore.dev>
 References: <86776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86776/commits/6ca4ccb32e526ca8276a7f5126b828f2c15dc8ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86776/commits/465e05fd58570040ea65b9660bdf17819183f5d6
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+repository no longer exists
 ---
- .../node-packages/node-packages-v10.json            | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/development/interpreters/clojurescript/lumo/package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
-index 9ea5b2ec15d9..a6c1773a820f 100644
---- a/pkgs/development/node-packages/node-packages-v10.json
-+++ b/pkgs/development/node-packages/node-packages-v10.json
-@@ -11,11 +11,13 @@
- , "@webassemblyjs/wast-refmt"
- , "alloy"
- , "asar"
-+, "base16-builder"
- , "bash-language-server"
- , "bower"
- , "bower2nix"
- , "browserify"
- , "castnow"
-+, {"@google/clasp": "2.3.0"}
- , "clean-css"
- , "coc-css"
- , "coc-emmet"
-@@ -55,15 +57,26 @@
- , "cordova"
- , "cpy-cli"
- , "create-cycle-app"
-+, "create-elm-app"
- , "create-react-app"
- , "create-react-native-app"
-+, { "cryptpad": "git+https://github.com/xwiki-labs/cryptpad.git#3.13.0" }
- , "csslint"
- , "dat"
- , "dhcp"
- , "dnschain"
- , "dockerfile-language-server-nodejs"
- , "elasticdump"
-+, "elm-analyse"
-+, "elm-coverage"
-+, "elm-doc-preview"
-+, "elm-live"
- , "elm-oracle"
-+, "@elm-tooling/elm-language-server"
-+, "elm-test"
-+, "elm-upgrade"
-+, "elm-verify-examples"
-+, "elm-xref"
- , "emoj"
- , "emojione"
- , "eslint"
+diff --git a/pkgs/development/interpreters/clojurescript/lumo/package.json b/pkgs/development/interpreters/clojurescript/lumo/package.json
+index acfd5c4ed498..8098171858ce 100644
+--- a/pkgs/development/interpreters/clojurescript/lumo/package.json
++++ b/pkgs/development/interpreters/clojurescript/lumo/package.json
+@@ -27,7 +27,7 @@
+     "glob": "^7.1.3",
+     "gunzip-maybe": "^1.4.1",
+     "insert-module-globals": "^7.2.0",
+-    "jszip": "2.x",
++    "jszip": "^3.4.0",
+     "mkdirp": "^1.0.3",
+     "ncp": "^2.0.0",
+     "node-fetch": "^2.2.1",
