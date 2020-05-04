@@ -1,19 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thin-provisioning-tools: 0.7.6 -> 0.8.5
-Date: Mon, 04 May 2020 16:01:03 +0000
-Message-ID: <62700.c623552116@nixpkgs.nixlore.dev>
-In-Reply-To: <62700@nixpkgs.nixlore.dev>
-References: <62700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove Voxelands package
+Date: Mon, 04 May 2020 19:39:29 +0000
+Message-ID: <62849.c623664402@nixpkgs.nixlore.dev>
+In-Reply-To: <62849@nixpkgs.nixlore.dev>
+References: <62849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62700#issuecomment-623552116
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62849#issuecomment-623664402
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR has conflicts. Can you please rebase to resolve those?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Also, could you add yourself as maintainer & squash upgrade commits?
-
-Currently not able to run ``nixpkgs-review`` on this due to out-of-date branch, I think.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/148
