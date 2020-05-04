@@ -1,17 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: refactor pnames and derivations headers
-Date: Mon, 04 May 2020 12:03:13 +0000
-Message-ID: <86430.c623423134@nixpkgs.nixlore.dev>
-In-Reply-To: <86430@nixpkgs.nixlore.dev>
-References: <86430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/acme: update documentation
+Date: Mon, 04 May 2020 12:10:33 +0000
+Message-ID: <86347.r404928299@nixpkgs.nixlore.dev>
+In-Reply-To: <86347@nixpkgs.nixlore.dev>
+References: <86347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86430#issuecomment-623423134
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86347#pullrequestreview-404928299
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Until this issue is resolved, I am uncertain which variant should we promote. Maybe we can side-step it by recommending `2020-03-13-unstable` in versions.
+Approved.
 
-1+
+Reviewed-by: picnoir <picnoir@users.noreply.github.com>
