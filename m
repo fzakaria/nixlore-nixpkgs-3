@@ -1,13 +1,13 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meli: init at alpha-0.5.1
-Date: Mon, 04 May 2020 20:56:05 +0000
-Message-ID: <76519.rc419722861@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2020 21:07:18 +0000
+Message-ID: <76519.rc419729061@nixpkgs.nixlore.dev>
 In-Reply-To: <76519.rc419641248@nixpkgs.nixlore.dev>
 References: <76519@nixpkgs.nixlore.dev> <76519.rc419641248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76519#discussion_r419722861
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76519#discussion_r419729061
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  cargoSha256 = "sha256:040dfr09bg5z5pn68dy323hcppd599d3f6k7zxqw5f8n4whnlc9y";
 
-AFAIK it's not current best practice. At the very least, it's extra noise/repetition with the name already being cargoSha256.
+Okay, fixed it.
