@@ -1,34 +1,96 @@
-From: "BenBals" <BenBals@users.noreply.github.com>
+From: "Ben Justus Bals" <benbals@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] squeak: 4.10.2.2614 -> 202003021730
-Date: Mon, 04 May 2020 08:36:21 +0000
-Message-ID: <86741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] squeak: 4.10.2.2614 -> 202003021730
+Date: Mon, 04 May 2020 08:36:22 +0000
+Message-ID: <86741.patch.af2e47605b32@nixpkgs.nixlore.dev>
+In-Reply-To: <86741@nixpkgs.nixlore.dev>
+References: <86741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86741/commits/af2e47605b326ae117c80939f42b73620b4100a7
 X-GitHub-Login: BenBals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The Squeak package has not been updated for quite some time. I have updated it to use the opensmalltalk repo where the current Squeak development happens.
-
-This is my first substantial contribution. I am happy to receive feedback and improve it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86741
-base-commit: 197b48bc8d6c75966b0edc26769a617038bb7a78
+ pkgs/development/compilers/squeak/default.nix | 59 +++++++++++++------
+ 1 file changed, 40 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/compilers/squeak/default.nix b/pkgs/development/compilers/squeak/default.nix
+index c8379fe90909..9687d84d64ed 100644
+--- a/pkgs/development/compilers/squeak/default.nix
++++ b/pkgs/development/compilers/squeak/default.nix
+@@ -1,33 +1,54 @@
+-{ stdenv, fetchurl, cmake, coreutils, dbus, freetype, glib, gnused
+-, libpthreadstubs, pango, pkgconfig, libpulseaudio, which }:
++{ stdenv, fetchFromGitHub, lib, alsaLib, autoconf, automake, bash, clang, coreutils
++, freetype, git, glib, libpulseaudio, libtool, libuuid, makeWrapper, openssl
++, pango, perl, xorg }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "squeak";
+-  version = "4.10.2.2614";
++  version = "202003021730";
+ 
+-  src = fetchurl {
++  src = fetchFromGitHub {
++    owner="OpenSmalltalk";
++    repo="opensmalltalk-vm";
++    rev="${version}";
+     sha256 = "0bpwbnpy2sb4gylchfx50sha70z36bwgdxraym4vrr93l8pd3dix";
+-    url = "http://squeakvm.org/unix/release/Squeak-${version}-src.tar.gz";
+   };
+ 
+-  buildInputs = [ coreutils dbus freetype glib gnused libpthreadstubs
+-    pango libpulseaudio which ];
+-  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [
++    alsaLib
++    autoconf
++    automake
++    bash
++    clang
++    coreutils
++    freetype
++    git
++    glib
++    libpulseaudio
++    libtool
++    makeWrapper
++    openssl
++    pango
++    perl
++  ];
+ 
+-  postPatch = ''
+-    for i in squeak.in squeak.sh.in; do
+-      substituteInPlace unix/cmake/$i --replace "PATH=" \
+-        "PATH=${stdenv.lib.makeBinPath [ coreutils gnused which ]} #"
+-    done
+-  '';
++  ldLibraryPath = stdenv.lib.makeLibraryPath  [
++    libuuid
++    xorg.libX11
++  ];
+ 
+-  configurePhase = ''
+-    unix/cmake/configure --prefix=$out --enable-mpg-{mmx,pthreads}
++  buildPhase = ''
++   find . -type f -exec sed -i -e 's/\/usr\/bin\/env/${lib.escape ["/"] coreutils.outPath}\/bin\/env/g' {} \;
++   ./scripts/updateSCCSVersions
++   cd build.linux64x64/squeak.cog.spur/build.debug
++   printf "\n" | ./mvm
++   make
+   '';
+ 
+-  enableParallelBuilding = true;
+-
+-  hardeningDisable = [ "format" ];
++  installPhase = ''
++    mkdir -p $out/bin
++    cp -a . $out/bin
++    wrapProgram "$out/bin/squeak" --prefix LD_LIBRARY_PATH ${ldLibraryPath}
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "Smalltalk programming language and environment";
