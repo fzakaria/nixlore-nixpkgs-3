@@ -1,27 +1,24 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/make-ext4-fs: use mkfs.ext4 instead of cptofs
-Date: Mon, 04 May 2020 17:59:17 +0000
-Message-ID: <82718.rc419621828@nixpkgs.nixlore.dev>
-In-Reply-To: <82718.rc419612046@nixpkgs.nixlore.dev>
-References: <82718@nixpkgs.nixlore.dev> <82718.rc419612046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
+Date: Mon, 04 May 2020 19:01:15 +0000
+Message-ID: <82920.c623645643@nixpkgs.nixlore.dev>
+In-Reply-To: <82920@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82718#discussion_r419621828
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-623645643
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
-> @@ -37,32 +37,28 @@ pkgs.stdenv.mkDerivation {
-> [...]
-> +
-> +      # Also include a manifest of the closures in a format suitable for nix-store --load-db
-> +      cp ${sdClosureInfo}/registration ./rootImage/nix-path-registration
-> +
-> +      echo "copying store paths for image..."
-> +      cp -a $(cat ${sdClosureInfo}/store-paths) -t ./rootImage/nix/store/
-> +
-> +      echo "copying files for image..."
+Pushed:
+* Rebased on top of @NinjaTrappeur's #86067 which should make Jitsi Meet work a bit better with Prosody instance shared for other use.
+* Split off JiCoFo to a separate module. Even though 99 % of users will want to run it on the same host as Prosody, this has two advantages:
+  * Less complexity in `jitsi-meet.nix` and coupling of the two modules through a defined set of options.
+  * `jitsi-meet.nix` now acts purely as an "integration" module that configures other "service" modules. Should make it easier to integrate them in a different way if one desires.
+* Secrets for the "service" modules are now configured using the `passwordFile` pattern, i.e. you provide a path to file containing the secret. The "integration" module generates these files for you, unless you want to explicitly set videobridge password for connecting multiple videobridges to one Prosody instance. This change does not require any action if you're upgrading from previous version of this PR.
+* Self-signed prosody certificate is now generated using `openssl` instead of `prosodyctl cert generate` and it is now not needed to regenerate the cert. ACME integration is still on TODO list.
+* `services.jitsi-meet.extraConfig` option was added to allow injecting javascript for bridge selection logic (cc @ArdaXi)
 
-Removed.
+According to https://github.com/jitsi/jitsi-meet/blob/master/doc/scalable-installation.md#jitsi-videobridge2 it should be no longer needed to configure IP addresses when running behind NAT - can someone confirm this please?
