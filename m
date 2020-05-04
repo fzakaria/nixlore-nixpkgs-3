@@ -1,41 +1,62 @@
 From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] gerbil-unstable: 2020-02-27 -> 2020-05-17
-Date: Mon, 04 May 2020 20:59:50 +0000
-Message-ID: <86843.patch.756c8a27d97e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gerbilPackages.gerbil-utils: init at 2020-05-16
+Date: Mon, 04 May 2020 20:59:51 +0000
+Message-ID: <86843.patch.f9360e7974e6@nixpkgs.nixlore.dev>
 In-Reply-To: <86843@nixpkgs.nixlore.dev>
 References: <86843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86843/commits/756c8a27d97efc87eaf65402f83495df949bf179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86843/commits/f9360e7974e6cb57d99995dbffabaef863c3917d
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gerbil/unstable.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../compilers/gerbil/gerbil-support.nix       |  1 +
+ .../compilers/gerbil/gerbil-utils.nix         | 24 +++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/compilers/gerbil/gerbil-utils.nix
 
-diff --git a/pkgs/development/compilers/gerbil/unstable.nix b/pkgs/development/compilers/gerbil/unstable.nix
-index d14b4f7d349b..e8bf18a64299 100644
---- a/pkgs/development/compilers/gerbil/unstable.nix
-+++ b/pkgs/development/compilers/gerbil/unstable.nix
-@@ -1,13 +1,13 @@
- { callPackage, fetchFromGitHub, gambit-unstable, gambit-support, coreutils, bash }:
- 
--callPackage ./build.nix {
--  version = "unstable-2020-02-27";
--  git-version = "0.16-DEV-493-g1ffb74db";
-+callPackage ./build.nix rec {
-+  version = "unstable-2020-05-17";
-+  git-version = "0.16-1-g36a31050";
-   src = fetchFromGitHub {
-     owner = "vyzo";
-     repo = "gerbil";
--    rev = "1ffb74db5ffd49b4bad751586cef5e619c891d41";
--    sha256 = "1szmdp8lvy5gpcwn5bpa7x383m6vywl35xa7hz9a5vs1rq4w2097";
-+    rev = "36a31050f6c80e7e1a49dfae96a57b2ad0260698";
-+    sha256 = "0k3fypam9qx110sjxgzxa1mdf5b631w16s9p5v37cb8ll26vqfiv";
+diff --git a/pkgs/development/compilers/gerbil/gerbil-support.nix b/pkgs/development/compilers/gerbil/gerbil-support.nix
+index af83cfa4a600..4e94b6e65de1 100644
+--- a/pkgs/development/compilers/gerbil/gerbil-support.nix
++++ b/pkgs/development/compilers/gerbil/gerbil-support.nix
+@@ -4,6 +4,7 @@
+ rec {
+   # Gerbil libraries
+   gerbilPackages-unstable = {
++    gerbil-utils = callPackage ./gerbil-utils.nix { };
    };
-   inherit gambit-support;
-   gambit = gambit-unstable;
+ 
+   # Use this function in any package that uses Gerbil libraries, to define the GERBIL_LOADPATH.
+diff --git a/pkgs/development/compilers/gerbil/gerbil-utils.nix b/pkgs/development/compilers/gerbil/gerbil-utils.nix
+new file mode 100644
+index 000000000000..075a63d7bf4c
+--- /dev/null
++++ b/pkgs/development/compilers/gerbil/gerbil-utils.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
++
++gerbil-support.gerbilPackage {
++  pname = "gerbil-utils";
++  version = "unstable-2020-05-17";
++  git-version = "33ef720";
++  package = "clan";
++  gerbil = gerbil-unstable;
++  gambit-params = gambit-support.unstable-params;
++  version-path = "";
++  src = fetchFromGitHub {
++    owner = "fare";
++    repo = "gerbil-utils";
++    rev = "33ef720799ba98dc9eec773c662f070af4bac016";
++    sha256 = "0dsb97magbxzjqqfzwq4qwf7i80llv0s1dsy9nkzkvkq8drxlmqf";
++  };
++  meta = {
++    description = "Gerbil Clan: Community curated Collection of Common Utilities";
++    homepage    = "https://github.com/fare/gerbil-utils";
++    license     = lib.licenses.lgpl21;
++    platforms   = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ fare ];
++  };
++}
