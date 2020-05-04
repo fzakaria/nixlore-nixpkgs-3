@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nginx: change log and cache directories
-Date: Mon, 04 May 2020 13:49:48 +0000
-Message-ID: <85862.rc419450616@nixpkgs.nixlore.dev>
-In-Reply-To: <85862.rc419325924@nixpkgs.nixlore.dev>
-References: <85862@nixpkgs.nixlore.dev> <85862.rc419325924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: 20200417 -> 20200424
+Date: Mon, 04 May 2020 14:21:04 +0000
+Message-ID: <85959.c623493692@nixpkgs.nixlore.dev>
+In-Reply-To: <85959@nixpkgs.nixlore.dev>
+References: <85959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#discussion_r419450616
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85959#issuecomment-623493692
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -68,6 +68,14 @@ stdenv.mkDerivation {
-> [...]
-> +    "--http-log-path=/var/log/nginx/access.log"
-> +    "--error-log-path=/var/log/nginx/error.log"
-> +    "--pid-path=/var/log/nginx/nginx.pid"
-> +    "--http-client-body-temp-path=/var/cache/nginx/client_body"
-> +    "--http-proxy-temp-path=/var/cache/nginx/proxy"
-> +    "--http-fastcgi-temp-path=/var/cache/nginx/fastcgi"
-> +    "--http-uwsgi-temp-path=/var/cache/nginx/uwsgi"
-> +    "--http-scgi-temp-path=/var/cache/nginx/scgi"
-
-After restarting `nginx`, the `cache` directory in `/tmp` will be deleted.
+@Ma27 given the fix is now part `neomutt-20200501`, do you want to bump 20.03 to it, or should we keep it?
