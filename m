@@ -1,32 +1,78 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vhd2vl: init
-Date: Mon, 04 May 2020 17:42:15 +0000
-Message-ID: <86807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vhd2vl: init at unstable-2018-09-01
+Date: Mon, 04 May 2020 17:42:16 +0000
+Message-ID: <86807.patch.38aadfbbad49@nixpkgs.nixlore.dev>
+In-Reply-To: <86807@nixpkgs.nixlore.dev>
+References: <86807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86807/commits/38aadfbbad493465323cf9295b87dc6084c973ad
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds [vhd2vl](https://github.com/ldoolitt/vhd2vl), a vhdl to verilog converter.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86807
-base-commit: 75397cc0ccd417c5ad73002e5e8033ee384d1d8a
+ .../science/electronics/vhd2vl/default.nix    | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/science/electronics/vhd2vl/default.nix
+
+diff --git a/pkgs/applications/science/electronics/vhd2vl/default.nix b/pkgs/applications/science/electronics/vhd2vl/default.nix
+new file mode 100644
+index 000000000000..43dfdcabd02f
+--- /dev/null
++++ b/pkgs/applications/science/electronics/vhd2vl/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv
++, fetchFromGitHub
++, bison
++, flex
++, verilog
++}:
++
++stdenv.mkDerivation rec {
++  pname = "vhd2vl";
++  version = "unstable-2018-09-01";
++
++  src = fetchFromGitHub {
++    owner = "ldoolitt";
++    repo = pname;
++    rev = "37e3143395ce4e7d2f2e301e12a538caf52b983c";
++    sha256 = "17va2pil4938j8c93anhy45zzgnvq3k71a7glj02synfrsv6fs8n";
++  };
++
++  nativeBuildInputs = [
++    bison
++    flex
++  ];
++
++  buildInputs = [
++    verilog
++  ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp src/vhd2vl $out/bin/
++  '';
++
++  meta = with stdenv.lib; {
++    description = "VHDL to Verilog converter";
++    homepage = "https://github.com/ldoolitt/vhd2vl";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ matthuszagh ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cfea73736d6e..6bf66bad11b5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7242,6 +7242,8 @@ in
+ 
+   verilog = callPackage ../applications/science/electronics/verilog {};
+ 
++  vhd2vl = callPackage ../applications/science/electronics/vhd2vl { };
++
+   video2midi = callPackage ../tools/audio/video2midi {
+     pythonPackages = python3Packages;
+   };
