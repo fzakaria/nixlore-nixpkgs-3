@@ -1,23 +1,33 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates]: Fix ghcide
-Date: Mon, 04 May 2020 13:43:17 +0000
-Message-ID: <86765.rc419445808@nixpkgs.nixlore.dev>
-In-Reply-To: <86765.rc419395227@nixpkgs.nixlore.dev>
-References: <86765@nixpkgs.nixlore.dev> <86765.rc419395227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nodePackages: remove decentral node-packages.json files
+Date: Mon, 04 May 2020 13:44:06 +0000
+Message-ID: <86776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86765#discussion_r419445808
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86776
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -97368,8 +97368,6 @@ self: {
->         ];
->         description = "The core of an IDE";
->         license = stdenv.lib.licenses.asl20;
-> -       hydraPlatforms = stdenv.lib.platforms.none;
-> -       broken = true;
+###### Motivation for this change
 
-Maybe I should have trodden the middleground there? Let me know what you think.
+- reduce expression size of npm.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86776
+base-commit: 77c3d140b7287cb82b833c84272844e3422ca569
