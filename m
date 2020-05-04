@@ -1,19 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zef: 0.8.3 -> 0.8.4
-Date: Mon, 04 May 2020 11:37:14 +0000
-Message-ID: <86762.r404907649@nixpkgs.nixlore.dev>
-In-Reply-To: <86762@nixpkgs.nixlore.dev>
-References: <86762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashtop: init at 0.8.23
+Date: Mon, 04 May 2020 11:37:28 +0000
+Message-ID: <86673.c623412505@nixpkgs.nixlore.dev>
+In-Reply-To: <86673@nixpkgs.nixlore.dev>
+References: <86673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86762#pullrequestreview-404907649
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86673#issuecomment-623412505
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+Can make a feature request for a .desktop launcher file?
