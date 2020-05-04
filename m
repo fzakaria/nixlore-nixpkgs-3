@@ -1,38 +1,34 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex-mpv-shim: 1.7.14 -> 1.7.16
-Date: Mon, 04 May 2020 02:12:04 +0000
-Message-ID: <86705.patch.7f5eee6a110b@nixpkgs.nixlore.dev>
-In-Reply-To: <86705@nixpkgs.nixlore.dev>
-References: <86705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitqlient: init at 1.1.0
+Date: Mon, 04 May 2020 02:13:10 +0000
+Message-ID: <86706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86705/commits/7f5eee6a110b588c686c9341945487314aebbff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86706
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/plex-mpv-shim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fixes: #86702.
 
-diff --git a/pkgs/applications/video/plex-mpv-shim/default.nix b/pkgs/applications/video/plex-mpv-shim/default.nix
-index df72e200e62a..268905e3a4c0 100644
---- a/pkgs/applications/video/plex-mpv-shim/default.nix
-+++ b/pkgs/applications/video/plex-mpv-shim/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonApplication rec {
-   pname = "plex-mpv-shim";
--  version = "1.7.14";
-+  version = "1.7.16";
- 
-   src = fetchFromGitHub {
-     owner = "iwalton3";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1rjifqvs59w2aacfird02myqfd34qadhacj9zpy5xjz25x410zza";
-+    sha256 = "1pnbdxaqnliwqfvv08gi7gdcvflg5vcbgk4g0fw75prgw54vnd9a";
-   };
- 
-   propagatedBuildInputs = [ mpv requests python-mpv-jsonipc ];
+Seems to build, launch, run okay. Going to test for a bit, maybe wait for the actual 1.1.0 release and then mark this as not-Draft.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86706
+base-commit: 703231836e1e14d77d3ee0fb4b6099fb6c7b444c
