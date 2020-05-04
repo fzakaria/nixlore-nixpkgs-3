@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silicon: 0.3.0 -> 0.3.1
-Date: Mon, 04 May 2020 10:56:48 +0000
-Message-ID: <86740.merged.1588589808@nixpkgs.nixlore.dev>
-In-Reply-To: <86740@nixpkgs.nixlore.dev>
-References: <86740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 1.3.1 -> 1.4.1
+Date: Mon, 04 May 2020 10:56:59 +0000
+Message-ID: <86745.c623396524@nixpkgs.nixlore.dev>
+In-Reply-To: <86745@nixpkgs.nixlore.dev>
+References: <86745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86740
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86745#issuecomment-623396524
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aa3bc34b60ac93ec6f57ede26086086e51e0e27.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/146
