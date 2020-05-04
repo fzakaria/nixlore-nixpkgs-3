@@ -1,27 +1,22 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] haskellPackages.ghcide: Fix build
-Date: Mon, 04 May 2020 11:36:46 +0000
-Message-ID: <86659.rc419373535@nixpkgs.nixlore.dev>
-In-Reply-To: <86659.rc419365757@nixpkgs.nixlore.dev>
-References: <86659@nixpkgs.nixlore.dev> <86659.rc419365757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
+Date: Mon, 04 May 2020 11:37:12 +0000
+Message-ID: <86699.rc419373721@nixpkgs.nixlore.dev>
+In-Reply-To: <86699.patch.1c8851e1889f@nixpkgs.nixlore.dev>
+References: <86699@nixpkgs.nixlore.dev> <86699.patch.1c8851e1889f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86659#discussion_r419373535
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86699#discussion_r419373721
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1440,6 +1440,21 @@ self: super: {
-> [...]
-> +  haskell-lsp_0_19_0_0 = super.haskell-lsp_0_19_0_0.override {
-> +    haskell-lsp-types = super.haskell-lsp-types_0_19_0_0;
-> +  };
-> +
-> +  # this will probably need to get updated with every ghcide update,
-> +  # we need an override because ghcide is tracking haskell-lsp closely.
-> +  ghcide = dontCheck (super.ghcide.override rec {
-> +    haskell-lsp-types = super.haskell-lsp-types_0_19_0_0;
+> diff --git a/maintainers/scripts/regenerate-hackage-packages.sh b/maintainers/scripts/regenerate-hackage-packages.sh
+> @@ -0,0 +1,12 @@
+> +#! /usr/bin/env nix-shell
+> +#! nix-shell -i bash -p coreutils
 
-Since there are no overrides for lsp-types in the file, I didn‘t  think it was necessary. But yes, it makes sense, when the package breaks and needs to overriden manually.
+I'm not super familiar with the nix-shell scripts in nixpkgs, but shouldn't this ideally pass `-I nixpkgs=../../.` to `nix-shell` here so that a known version of `bash` and `coreutils` are being used?
+
+Similarly, `hackage2nix` and `hackage` could probably be pulled from nixpkgs in a similar fashion.  No need to explicitly call `nix-build` in the script, right?
