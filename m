@@ -1,15 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: init at 1.7.8
-Date: Mon, 04 May 2020 18:26:02 +0000
-Message-ID: <85492.c623628412@nixpkgs.nixlore.dev>
-In-Reply-To: <85492@nixpkgs.nixlore.dev>
-References: <85492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdegraphics-thumbnailers: Add patch for thumbnail.so hang.
+Date: Mon, 04 May 2020 19:27:43 +0000
+Message-ID: <85494.c623658541@nixpkgs.nixlore.dev>
+In-Reply-To: <85494@nixpkgs.nixlore.dev>
+References: <85494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85492#issuecomment-623628412
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85494#issuecomment-623658541
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #69384
+Changed to fetchpatch.
