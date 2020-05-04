@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.requests: 2.22.0 -> 2.23.0; pythonPackages.pyyaml: 5.2 -> 5.3.1
-Date: Mon, 04 May 2020 02:13:38 +0000
-Message-ID: <84755.closed.1588558418@nixpkgs.nixlore.dev>
-In-Reply-To: <84755@nixpkgs.nixlore.dev>
-References: <84755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CLIHelpers: init at 1.8
+Date: Mon, 04 May 2020 02:34:07 +0000
+Message-ID: <84831.c623231759@nixpkgs.nixlore.dev>
+In-Reply-To: <84831@nixpkgs.nixlore.dev>
+References: <84831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84755
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84831#issuecomment-623231759
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build perlPackages.CLIHelpers perldevelPackages.CLIHelpers
