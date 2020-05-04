@@ -1,12 +1,12 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nginx: change log and cache directories
-Date: Mon, 04 May 2020 13:44:10 +0000
-Message-ID: <85862.rc419446541@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2020 13:49:48 +0000
+Message-ID: <85862.rc419450616@nixpkgs.nixlore.dev>
 In-Reply-To: <85862.rc419325924@nixpkgs.nixlore.dev>
 References: <85862@nixpkgs.nixlore.dev> <85862.rc419325924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#discussion_r419446541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#discussion_r419450616
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "--http-uwsgi-temp-path=/var/cache/nginx/uwsgi"
 > +    "--http-scgi-temp-path=/var/cache/nginx/scgi"
 
-Probably. I did not come across in practice.
+After restarting `nginx`, the `cache` directory in `/tmp` will be deleted.
