@@ -1,19 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: wrapper: add libva to libs
-Date: Mon, 04 May 2020 10:36:36 +0000
-Message-ID: <81917.r404873685@nixpkgs.nixlore.dev>
-In-Reply-To: <81917@nixpkgs.nixlore.dev>
-References: <81917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonic-pi: 3.1.0 -> 3.2.0
+Date: Mon, 04 May 2020 15:10:07 +0000
+Message-ID: <82043.c623521799@nixpkgs.nixlore.dev>
+In-Reply-To: <82043@nixpkgs.nixlore.dev>
+References: <82043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81917#pullrequestreview-404873685
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82043#issuecomment-623521799
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM :) But I'll leave the final decision and merging up to @andir since he's the maintainer.
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+Tested an works for me, but there have been 2 minor releases since. Do you mind updating to `v3.2.2`?
