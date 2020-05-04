@@ -1,12 +1,12 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitqlient: init at 1.1.0
-Date: Mon, 04 May 2020 15:31:01 +0000
-Message-ID: <86706.rc419524279@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2020 15:32:37 +0000
+Message-ID: <86706.rc419525441@nixpkgs.nixlore.dev>
 In-Reply-To: <86706.patch.f1836038d876@nixpkgs.nixlore.dev>
 References: <86706@nixpkgs.nixlore.dev> <86706.patch.f1836038d876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86706#discussion_r419524279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86706#discussion_r419525441
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/version-management/gitqlient/default.nix b/pkgs/applications/version-management/gitqlient/default.nix
 > @@ -0,0 +1,34 @@
-> +{ stdenv, mkDerivation, fetchFromGitHub
+> [...]
+> +    repo = "GitQlient";
+> +    rev = "v${version}";
+> +    sha256 = "1x3i2w2xdvq7fknrpdcqsmf8bp9s9w8hyw2f3c3fvpyrhmm5ck28";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  buildInputs = [ qtbase ];
+> +  nativeBuildInputs = [ qmake ];
 
-Remove `stdenv`
+Not sure if these 2 lines are required when you use `libsForQt5` in `all-packages.nix`.
