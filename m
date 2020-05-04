@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrot: 1.2 -> 1.3
-Date: Mon, 04 May 2020 07:53:23 +0000
-Message-ID: <86734.patch.c45df838a954@nixpkgs.nixlore.dev>
-In-Reply-To: <86734@nixpkgs.nixlore.dev>
-References: <86734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pytest: 5.3.5 -> 5.4.1
+Date: Mon, 04 May 2020 07:53:55 +0000
+Message-ID: <86735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86734/commits/c45df838a95466335f873ee4980c0b9ac31179e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86735
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/scrot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+attempt at  #83675 again, this time giving a month for the ecosystem to adjust.
 
-diff --git a/pkgs/tools/graphics/scrot/default.nix b/pkgs/tools/graphics/scrot/default.nix
-index 56df615e5750..f9042645be0b 100644
---- a/pkgs/tools/graphics/scrot/default.nix
-+++ b/pkgs/tools/graphics/scrot/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "scrot";
--  version = "1.2";
-+  version = "1.3";
- 
-   src = fetchFromGitHub {
-     owner = "resurrecting-open-source-projects";
-     repo = pname;
-     rev = version;
--    sha256 = "08gkdby0ysx2mki57z81zlm7vfnq9c1gq692xw67cg5vv2p3320w";
-+    sha256 = "0x70hd59ik37kqd8xqpwrz46np01jv324iz28x2s0kk36d7sblsj";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook autoconf-archive ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86735
+base-commit: 2099ca6782608074718789d418e4463c5d7d4449
