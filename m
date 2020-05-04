@@ -1,19 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/documentation: add option to generate caches
-Date: Mon, 04 May 2020 07:37:35 +0000
-Message-ID: <86489.c623306806@nixpkgs.nixlore.dev>
-In-Reply-To: <86489@nixpkgs.nixlore.dev>
-References: <86489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zeek: add zeek module and fix zeekctl to deploy it.
+Date: Mon, 04 May 2020 07:55:15 +0000
+Message-ID: <86494.c623314518@nixpkgs.nixlore.dev>
+In-Reply-To: <86494@nixpkgs.nixlore.dev>
+References: <86494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86489#issuecomment-623306806
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86494#issuecomment-623314518
+X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some notes:
+@tobim 
+- I have no idea how to fix this issue for Zeekctl. 
 
-- I tried to avoid using `symlinkJoin` by dumping all the paths in a `man.conf` inside the `runCommandLocal` and calling `mandb -C man.con`. However it kept overwriting the index for each path so that the index only contained the pages of the very last package.
+> if we did not solve the Zeekctl problem which running on NixOS(sandbox mode). I'm going to write a Systemd of Zeek for NixOS that can be running with some arguments of the interface instead of zeekctl to deploy it.
 
-- Maybe the patch should use a custom name instead of `man_db.conf` if we want to avoid indexing non-Nix packages on the system. I'm not sure whether this is expected or advisable.
+- One of another  solution  which **Without Zeekctl deploy**
+- systemd workindDirecotry /var/lib/zeek/logs
+```.
+../scripts/run-zeek -1 -i eno1 -U .status -p zeekctl -p zeekctl-live -p standalone -p local -p zeek local.zeek zeekctl zeekctl/standalone zeekctl/auto
+```
+![image](https://user-images.githubusercontent.com/21156405/80946406-d9695a00-8da2-11ea-9d61-c751ab0c969f.png)
