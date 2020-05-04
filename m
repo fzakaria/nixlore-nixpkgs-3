@@ -1,28 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nginx: change log and cache directories
-Date: Mon, 04 May 2020 11:13:06 +0000
-Message-ID: <85862.rc419362903@nixpkgs.nixlore.dev>
-In-Reply-To: <85862.rc419325924@nixpkgs.nixlore.dev>
-References: <85862@nixpkgs.nixlore.dev> <85862.rc419325924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker-containers: Rename to virtualisation.oci-containers.containers
+Date: Mon, 04 May 2020 13:04:10 +0000
+Message-ID: <85933.merged.1588597450@nixpkgs.nixlore.dev>
+In-Reply-To: <85933@nixpkgs.nixlore.dev>
+References: <85933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#discussion_r419362903
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85933
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -68,6 +68,14 @@ stdenv.mkDerivation {
-> [...]
-> +    "--http-log-path=/var/log/nginx/access.log"
-> +    "--error-log-path=/var/log/nginx/error.log"
-> +    "--pid-path=/var/log/nginx/nginx.pid"
-> +    "--http-client-body-temp-path=/var/cache/nginx/client_body"
-> +    "--http-proxy-temp-path=/var/cache/nginx/proxy"
-> +    "--http-fastcgi-temp-path=/var/cache/nginx/fastcgi"
-> +    "--http-uwsgi-temp-path=/var/cache/nginx/uwsgi"
-> +    "--http-scgi-temp-path=/var/cache/nginx/scgi"
-
-Thanks for clarification @Izorkin!
-I assume a `cache` directory was selected over `/tmp` because the lack of `PrivateTmp`?
+Merged into master as 4cbadd36838b729c1121226efd3aaa6d6abda020.
