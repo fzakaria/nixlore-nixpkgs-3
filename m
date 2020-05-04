@@ -1,13 +1,13 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/lib/make-ext4-fs: use mkfs.ext4 instead of cptofs
-Date: Mon, 04 May 2020 17:43:52 +0000
-Message-ID: <82718.rc419612046@nixpkgs.nixlore.dev>
-In-Reply-To: <82718.patch.9ac1ab10c963@nixpkgs.nixlore.dev>
-References: <82718@nixpkgs.nixlore.dev> <82718.patch.9ac1ab10c963@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2020 17:48:06 +0000
+Message-ID: <82718.rc419614610@nixpkgs.nixlore.dev>
+In-Reply-To: <82718.rc419612046@nixpkgs.nixlore.dev>
+References: <82718@nixpkgs.nixlore.dev> <82718.rc419612046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82718#discussion_r419612046
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82718#discussion_r419614610
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      echo "copying files for image..."
 
-What "files"?
+I have no idea, this is copypaste from old version. Should i remove this line? It's not really informative.
