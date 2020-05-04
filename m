@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meli: init at alpha-0.5.1
-Date: Mon, 04 May 2020 19:17:30 +0000
-Message-ID: <76519.rc419668339@nixpkgs.nixlore.dev>
-In-Reply-To: <76519.rc419641248@nixpkgs.nixlore.dev>
-References: <76519@nixpkgs.nixlore.dev> <76519.rc419641248@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2020 19:22:32 +0000
+Message-ID: <76519.rc419671131@nixpkgs.nixlore.dev>
+In-Reply-To: <76519.patch.4752e21de0c6@nixpkgs.nixlore.dev>
+References: <76519@nixpkgs.nixlore.dev> <76519.patch.4752e21de0c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76519#discussion_r419668339
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76519#discussion_r419671131
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/mailreaders/meli/default.nix b/pkgs/applications/networking/mailreaders/meli/default.nix
 > @@ -0,0 +1,50 @@
 > [...]
+> +    gzip < meli.conf.5 > $out/share/man/man5/meli.conf.5.gz
+> +  '';
 > +
-> +  src = fetchgit {
-> +    url = "https://git.meli.delivery/meli/meli.git";
-> +    rev = "${version}";
-> +    sha256 = "sha256:1y5567hdm1s2s272drxvmp6x4y1jpyl7423iz58hgqcsjm9085zv";
-> +  };
-> +
-> +  cargoSha256 = "sha256:040dfr09bg5z5pn68dy323hcppd599d3f6k7zxqw5f8n4whnlc9y";
+> +  meta = with stdenv.lib; {
+> +    description = "Experimental terminal mail client aiming for configurability and extensibility with sane defaults";
+> +    homepage = "https://meli.delivery";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ "0x4A6F" matthiasbeyer erictapen ];
 
-I already count more than 300 instances of SRI hashes in Nixpkgs `master` so I thought it would be safe to start using them. Could you share your rationale?
+Should be maintainers."0x4A6F".
