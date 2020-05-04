@@ -1,10 +1,12 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmux: 3.1a -> 3.1b
-Date: Mon, 04 May 2020 08:56:10 +0000
-Message-ID: <86742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmux: 3.1a -> 3.1b
+Date: Mon, 04 May 2020 08:56:11 +0000
+Message-ID: <86742.patch.6f0289ef9631@nixpkgs.nixlore.dev>
+In-Reply-To: <86742@nixpkgs.nixlore.dev>
+References: <86742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86742/commits/6f0289ef9631017aad311a12abf63a8133ef6323
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +17,30 @@ From the changelog:
     * Fix build on systems without sys/queue.h.
     * Fix crash when allow-rename is on and an empty name is set.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/tools/misc/tmux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Should probably be backported to stable.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/86742
-base-commit: 0a115f808755ad6eec5eb7742c71d02e4d0f9d9f
+diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+index 4d17768b8dcd..12ea456b9f7e 100644
+--- a/pkgs/tools/misc/tmux/default.nix
++++ b/pkgs/tools/misc/tmux/default.nix
+@@ -21,7 +21,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "tmux";
+-  version = "3.1a";
++  version = "3.1b";
+ 
+   outputs = [ "out" "man" ];
+ 
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     owner = "tmux";
+     repo = "tmux";
+     rev = version;
+-    sha256 = "1j85d5mj7zf3k17wsrm45m79ygc6dljc4as3crvp12r45k8xg9k6";
++    sha256 = "0jvyq4r691bn0wsr8i6c0q0lzss25vm9nx8sv3fhw9cs63ncq04y";
+   };
+ 
+   nativeBuildInputs = [
