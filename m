@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mpvScripts.mpris: 0.4 -> 0.5
-Date: Mon, 04 May 2020 12:33:38 +0000
-Message-ID: <86124.rc419401363@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2020 12:34:45 +0000
+Message-ID: <86124.rc419401989@nixpkgs.nixlore.dev>
 In-Reply-To: <86124.rc419342375@nixpkgs.nixlore.dev>
 References: <86124@nixpkgs.nixlore.dev> <86124.rc419342375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86124#discussion_r419401363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86124#discussion_r419401989
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/hoyon/mpv-mpris/pull/38.patch";
 
-:+1:. Didn't imagine the commit URL won't disappear ever.
+I mean, for e.g, the previous last commit of this PR is still alive: https://github.com/NixOS/nixpkgs/commit/595ad51476b3847a46eff4c638aa2635a8be1d8f.patch
