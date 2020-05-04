@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nginx: change log and cache directories
-Date: Mon, 04 May 2020 11:08:11 +0000
-Message-ID: <85862.rc419360758@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2020 11:13:06 +0000
+Message-ID: <85862.rc419362903@nixpkgs.nixlore.dev>
 In-Reply-To: <85862.rc419325924@nixpkgs.nixlore.dev>
 References: <85862@nixpkgs.nixlore.dev> <85862.rc419325924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#discussion_r419360758
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#discussion_r419362903
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    "--http-uwsgi-temp-path=/var/cache/nginx/uwsgi"
 > +    "--http-scgi-temp-path=/var/cache/nginx/scgi"
 
- These folders use nginx only:
-http://nginx.org/r/fastcgi_temp_path
-http://nginx.org/r/scgi_temp_path
-http://nginx.org/r/uwsgi_temp_path
+Thanks for clarification @Izorkin!
+I assume a `cache` directory was selected over `/tmp` because the lack of `PrivateTmp`?
