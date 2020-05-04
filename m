@@ -1,66 +1,86 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racket: 7.6 -> 7.7
-Date: Mon, 04 May 2020 02:57:24 +0000
-Message-ID: <86710.patch.eafd5b4d1ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <86710@nixpkgs.nixlore.dev>
-References: <86710@nixpkgs.nixlore.dev>
+Subject: network-setup.service failed during boot with RTNETLINK answers: Network is down
+Date: Mon, 04 May 2020 03:02:48 +0000
+Message-ID: <86711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86710/commits/eafd5b4d1ba8d59d4b3c64ef3e648283e4a4d536
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86711
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/racket/default.nix | 9 +++------
- pkgs/development/interpreters/racket/minimal.nix | 2 +-
- 2 files changed, 4 insertions(+), 7 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 725b1d5106df..1db01c0d7758 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -46,7 +46,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "racket";
--  version = "7.6"; # always change at once with ./minimal.nix
-+  version = "7.7"; # always change at once with ./minimal.nix
- 
-   src = (stdenv.lib.makeOverridable ({ name, sha256 }:
-     fetchurl {
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-     }
-   )) {
-     name = "${pname}-${version}";
--    sha256 = "0yagy7qrnz96gwafnj3whh2vs54788k1ci3vkm100h68gsw638b8";
-+    sha256 = "0cx5h3k0n58cb442qzp3jlc7n1b9dbaxv9blg2rjil2rn119yrb2";
-   };
- 
-   FONTCONFIG_FILE = fontsConf;
-@@ -82,10 +82,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   shared = if stdenv.isDarwin then "dylib" else "shared";
--  configureFlags = [ "--enable-${shared}"  "--enable-lt=${libtool}/bin/libtool"
--                     # The following flag is a temporary workaround for an upstream bug:
--                     #   https://github.com/racket/racket/issues/3046
--                     "--enable-useprefix" ]
-+  configureFlags = [ "--enable-${shared}"  "--enable-lt=${libtool}/bin/libtool" ]
-                    ++ stdenv.lib.optional disableDocs [ "--disable-docs" ]
-                    ++ stdenv.lib.optional stdenv.isDarwin [ "--enable-xonx" ];
- 
-diff --git a/pkgs/development/interpreters/racket/minimal.nix b/pkgs/development/interpreters/racket/minimal.nix
-index 9e817b760003..a4a7a5c12cd4 100644
---- a/pkgs/development/interpreters/racket/minimal.nix
-+++ b/pkgs/development/interpreters/racket/minimal.nix
-@@ -5,7 +5,7 @@ racket.overrideAttrs (oldAttrs: rec {
-   name = "racket-minimal-${oldAttrs.version}";
-   src = oldAttrs.src.override {
-     inherit name;
--    sha256 = "0id094q9024hj2n3907l7dblp3iix1v5289xzskmh5c26xfygp9y";
-+    sha256 = "1lxcd4ix8q3089xql48hwccxvcpkinfxwxnc6fhcjdgzqcyxh3ln";
-   };
- 
-   meta = oldAttrs.meta // {
+On a host with static networking, the `network-setup` service failed during boot with the following error:
+```
+May 04 04:00:44 host1 zdb7ar17yd7jfshpvnw62ask04iz6sx4-unit-script-network-setup-start[2604]: RTNETLINK answers: Network is down
+May 04 04:00:44 host1 systemd[1]: network-setup.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+```
+**Expected behavior**
+
+The `network-setup.service` systemd unit should not fail during boot.
+
+**Additional context**
+
+My `network-setup.service` unit has the following contents:
+```
+[Unit]
+After=network-pre.target systemd-udevd.service systemd-sysctl.service
+Before=network.target shutdown.target
+ConditionCapability=CAP_NET_ADMIN
+Conflicts=shutdown.target
+DefaultDependencies=false
+Description=Networking Setup
+PartOf=network-addresses-enp2s0.service
+Wants=network.target
+
+[Service]
+Environment="LOCALE_ARCHIVE=/nix/store/yyx02r3bp750h1r06637wbahnrfvngvl-glibc-locales-2.30/lib/locale/locale-archive"
+Environment="PATH=(...)"
+Environment="TZDIR=/nix/store/0mpmbpxhads74gchcs5nwxsl2im66g9a-tzdata-2019c/share/zoneinfo"
+
+ExecStart=/nix/store/zdb7ar17yd7jfshpvnw62ask04iz6sx4-unit-script-network-setup-start 
+RemainAfterExit=true
+Type=oneshot
+```
+The `ExecStart` script has the following contents:
+```
+#! /nix/store/9si14qjcz8072c0v42zbkglq08s2cg04-bash-4.4-p23/bin/bash -e
+# Set the static DNS configuration, if given.
+/nix/store/b6lyc2fbjik0sq2jkjhfa927z1lkx05q-openresolv-3.10.0/sbin/resolvconf -m 1 -a static <<EOF
+domain example.com
+nameserver 127.0.0.1
+EOF
+
+# Set the default gateway.
+ip route replace 192.168.1.1 dev enp2s0  proto static
+ip route replace default  via "192.168.1.1"  dev enp2s0 proto static
+```
+It seems that it was the first `ip route` command that failed, probably due to `enp2s0` still being down while booting.
+
+AFAICT this happened due to a race condition between the `network-setup.service` and the `sys-subsystem-net-devices-enp2s0.device` systemd units, i.e. `network-setup` seems to run before the device is up, although I haven't tested this theory.
+
+**Notify maintainers**
+Not sure who I should notify, but I guess @nh2, @domenkozar, @fpletz, @aszlig and @basvandijk should know something due to 07e0c0e0a2f237639600f2a0d62f6eac748b1e6e.
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.38, NixOS, 20.03.git.020b2319a0a (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - nixpkgs: `/nixdev/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+  - nixos/modules/tasks/network-interfaces-scripted.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86711
