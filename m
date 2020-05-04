@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omnisharp-roslyn: 1.34.15 -> 1.35.0
-Date: Mon, 04 May 2020 02:08:56 +0000
-Message-ID: <86704.patch.2d54d3c7beeb@nixpkgs.nixlore.dev>
-In-Reply-To: <86704@nixpkgs.nixlore.dev>
-References: <86704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex-mpv-shim: 1.7.14 -> 1.7.16
+Date: Mon, 04 May 2020 02:12:03 +0000
+Message-ID: <86705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86704/commits/2d54d3c7beeb5ba29353b32b9715ed84b43ce0d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86705
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/omnisharp-roslyn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update `plex-mpv-shim` to latest stable.
 
-diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
-index 5daeb384cc51..a81b7133e92f 100644
---- a/pkgs/development/tools/omnisharp-roslyn/default.nix
-+++ b/pkgs/development/tools/omnisharp-roslyn/default.nix
-@@ -7,11 +7,11 @@
- stdenv.mkDerivation rec {
- 
-   pname = "omnisharp-roslyn";
--  version = "1.34.15";
-+  version = "1.35.0";
-   
-   src = fetchurl {
-     url = "https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v${version}/omnisharp-mono.tar.gz";
--    sha256 = "16wjp89lzg33cap99jv1vgqvdx0y0xvb892fpihwg62iafh10b8m";
-+    sha256 = "191jiyw6kx1rw241bg9nv5splfpz6ny90g9yf28cd0xwpx978p83";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86705
+base-commit: d9b517fab9fda31e96ab4614877c2c0fecf1e9a2
