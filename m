@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add support for PEP 513 "manylinux1" wheels
-Date: Wed, 29 Apr 2020 10:41:24 +0000
-Message-ID: <71935.c621121223@nixpkgs.nixlore.dev>
-In-Reply-To: <71935@nixpkgs.nixlore.dev>
-References: <71935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [backport] nixos-rebuild: support sudo + --target-host
+Date: Mon, 04 May 2020 19:25:13 +0000
+Message-ID: <71707.c623657352@nixpkgs.nixlore.dev>
+In-Reply-To: <71707@nixpkgs.nixlore.dev>
+References: <71707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71935#issuecomment-621121223
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71707#issuecomment-623657352
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/mach-nix-create-python-environments-quick-and-easy/6858/16
+Can you link PRs that this backports? Other than #71849
