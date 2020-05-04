@@ -1,35 +1,33 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modules/filesystems/zfs: use current kernel
-Date: Mon, 04 May 2020 20:20:47 +0000
-Message-ID: <86835.patch.a1eb19586363@nixpkgs.nixlore.dev>
-In-Reply-To: <86835@nixpkgs.nixlore.dev>
-References: <86835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.async: remove at 112.24.00
+Date: Mon, 04 May 2020 20:22:17 +0000
+Message-ID: <86836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86835/commits/a1eb19586363a789693e8429632b106f87d65802
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86836
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems/zfs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 43347161a84c..af4dfcbc649c 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -22,10 +22,10 @@ let
-   kernel = config.boot.kernelPackages;
- 
-   packages = if config.boot.zfs.enableUnstable then {
--    zfs = kernel.zfsUnstable;
-+    zfs = kernel.zfsUnstable.override { kernel = kernel.kernel; };
-     zfsUser = pkgs.zfsUnstable;
-   } else {
--    zfs = kernel.zfs;
-+    zfs = kernel.zfs.override { kernel = kernel.kernel; };
-     zfsUser = pkgs.zfs;
-   };
- 
+This is a legacy version for OCaml 4.02
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86836
+base-commit: 2e3ae5411705d2aad07a818fa73682b3fa6cd5fc
