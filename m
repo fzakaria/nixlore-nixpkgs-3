@@ -1,15 +1,17 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mf-install
-Date: Mon, 04 May 2020 02:25:30 +0000
-Message-ID: <86370.c623230249@nixpkgs.nixlore.dev>
-In-Reply-To: <86370@nixpkgs.nixlore.dev>
-References: <86370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump powershell
+Date: Mon, 04 May 2020 04:05:24 +0000
+Message-ID: <86423.r404700629@nixpkgs.nixlore.dev>
+In-Reply-To: <86423@nixpkgs.nixlore.dev>
+References: <86423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86370#issuecomment-623230249
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86423#pullrequestreview-404700629
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the straight talk, @Atemu!
+Approved.
+
+Reviewed-by: SRGOM <SRGOM@users.noreply.github.com>
