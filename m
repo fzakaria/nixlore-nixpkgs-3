@@ -1,15 +1,21 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmux: install manpages
-Date: Mon, 04 May 2020 18:41:40 +0000
-Message-ID: <86296.c623636260@nixpkgs.nixlore.dev>
-In-Reply-To: <86296@nixpkgs.nixlore.dev>
-References: <86296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] cups: 2.3.1 -> 2.3.3
+Date: Mon, 04 May 2020 19:29:30 +0000
+Message-ID: <86455.r405282812@nixpkgs.nixlore.dev>
+In-Reply-To: <86455@nixpkgs.nixlore.dev>
+References: <86455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86296#issuecomment-623636260
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86455#pullrequestreview-405282812
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @doronbehar, I agree this should be closed in favor of the other issues/pull requests. I did not notice these before. Thank you for your work on our documentation system!
+Approved.
+
+* [x] reviewed the diff and commit messages
+* [x] made sure ofBorg build succeeded for all applicable platforms. **Don't know how to trigger for Darwin, but that part was unchanged.**
+* [x] run nix-review for a reasonable amount of time without any failures (or marked preexisting failures as broken). **Run for ~60 mins, and didn't finish downloading all the dependencies...**
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
