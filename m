@@ -1,32 +1,22 @@
-From: "Ben" <benbals+accounts@posteo.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update pkgs/development/compilers/squeak/default.nix
-Date: Mon, 04 May 2020 08:36:25 +0000
-Message-ID: <86741.patch.53b3cd86caaa@nixpkgs.nixlore.dev>
-In-Reply-To: <86741@nixpkgs.nixlore.dev>
-References: <86741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperrogue: 11.3f -> 11.3l
+Date: Mon, 04 May 2020 08:39:01 +0000
+Message-ID: <86576.r404799346@nixpkgs.nixlore.dev>
+In-Reply-To: <86576@nixpkgs.nixlore.dev>
+References: <86576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86741/commits/53b3cd86caaaa5d255441bfd24c4472972ecdd37
-X-GitHub-Login: BenBals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86576#pullrequestreview-404799346
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/compilers/squeak/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/squeak/default.nix b/pkgs/development/compilers/squeak/default.nix
-index 10b28aa16575..c394f4e478a7 100644
---- a/pkgs/development/compilers/squeak/default.nix
-+++ b/pkgs/development/compilers/squeak/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner="OpenSmalltalk";
-     repo="opensmalltalk-vm";
-     rev="${version}";
--    sha256 = "0qxnmw5q836m09y7pkii1dwkjsjwa86pyhwxj11hxsf815r15c0v";
-+    sha256 = "1cs0vmza1nq03i5f6w3j6l78j76qwlmc2aakvc10ivmy4vknglmc";
-   };
- 
-   buildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 86576 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- hyperrogue
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
