@@ -1,15 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser crashes opening about:support and shows "Gah! tab crashed" (nixos-20.03)
-Date: Mon, 04 May 2020 20:12:02 +0000
-Message-ID: <86356.c623680395@nixpkgs.nixlore.dev>
-In-Reply-To: <86356@nixpkgs.nixlore.dev>
-References: <86356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom: 7.5 -> 8
+Date: Mon, 04 May 2020 21:54:52 +0000
+Message-ID: <86456.r405376107@nixpkgs.nixlore.dev>
+In-Reply-To: <86456@nixpkgs.nixlore.dev>
+References: <86456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86356#issuecomment-623680395
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86456#pullrequestreview-405376107
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that at this point it'd be appropriate to revert the commit that added hardened alloc support, with a note as to why, maybe opening an issue to track work (if anyone cares) to make hardened malloc work with tbb/firefox.
+Approved.
+
+Been using this fine last few days.
+
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
