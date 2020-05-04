@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drill: init at 0.5.0
-Date: Mon, 04 May 2020 00:37:00 +0000
-Message-ID: <85320.merged.1588552620@nixpkgs.nixlore.dev>
-In-Reply-To: <85320@nixpkgs.nixlore.dev>
-References: <85320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sweethome3d: 6.2 -> 6.3
+Date: Mon, 04 May 2020 00:52:21 +0000
+Message-ID: <85500.merged.1588553541@nixpkgs.nixlore.dev>
+In-Reply-To: <85500@nixpkgs.nixlore.dev>
+References: <85500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85320
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85500
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbdb6eee5b10917f95f9918023e2c62e744023a5.
+Merged into master as 79683938a262c8513e72565bfae7e0ba721871ea.
