@@ -1,22 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden_rs-vault: 2.13.2 -> 2.13.2b
-Date: Mon, 04 May 2020 08:18:32 +0000
-Message-ID: <86521.r404786347@nixpkgs.nixlore.dev>
-In-Reply-To: <86521@nixpkgs.nixlore.dev>
-References: <86521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump powershell
+Date: Mon, 04 May 2020 08:20:29 +0000
+Message-ID: <86423.r404787512@nixpkgs.nixlore.dev>
+In-Reply-To: <86423@nixpkgs.nixlore.dev>
+References: <86423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86521#pullrequestreview-404786347
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86423#pullrequestreview-404787512
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+I see in `vi` `doInstallCheck` and an `installCheck` added. Approved.
 
-Result of nixpkgs-review pr 86521 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- bitwarden_rs-vault
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: SRGOM <SRGOM@users.noreply.github.com>
