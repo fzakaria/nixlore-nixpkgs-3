@@ -1,15 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] opencv: rename and default to opencv4
-Date: Mon, 04 May 2020 21:23:25 +0000
-Message-ID: <86808.c623713722@nixpkgs.nixlore.dev>
-In-Reply-To: <86808@nixpkgs.nixlore.dev>
-References: <86808@nixpkgs.nixlore.dev>
+Subject: syslinux broken on i686, blocking nixos-unstable
+Date: Mon, 04 May 2020 21:24:49 +0000
+Message-ID: <86846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86808#issuecomment-623713722
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86846
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build retroshare
+**Describe the bug**
+https://hydra.nixos.org/build/118203954/nixlog/2
+
+**To Reproduce**
+`nix-build nixos/release-combined.nix --arg supportedSystems '["i686-linux"]' -A nixpkgs.syslinux`
+
+Bisect reveals a09878c2056867fea2fa74914d6af8570cdfd870 #85094 as the cause
+
+cc @ajs124 @peterhoeg :wave:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86846
