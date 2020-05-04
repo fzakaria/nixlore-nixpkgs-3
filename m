@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] opencv: rename and default to opencv4
-Date: Mon, 04 May 2020 17:47:51 +0000
-Message-ID: <86808.c623608338@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2020 17:50:39 +0000
+Message-ID: <86808.c623609764@nixpkgs.nixlore.dev>
 In-Reply-To: <86808@nixpkgs.nixlore.dev>
 References: <86808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86808#issuecomment-623608338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86808#issuecomment-623609764
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build frei0r
+@GrahamcOfBorg build handbrake
