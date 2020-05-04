@@ -1,15 +1,22 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cri-o: copy upstream config
-Date: Mon, 04 May 2020 13:22:50 +0000
-Message-ID: <86634.merged.1588598570@nixpkgs.nixlore.dev>
-In-Reply-To: <86634@nixpkgs.nixlore.dev>
-References: <86634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfsam-basic: 4.1.2 -> 4.1.3
+Date: Mon, 04 May 2020 13:23:10 +0000
+Message-ID: <86719.r404981378@nixpkgs.nixlore.dev>
+In-Reply-To: <86719@nixpkgs.nixlore.dev>
+References: <86719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86634
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86719#pullrequestreview-404981378
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1ae5f864a55d562c7f0126ddf891b8beaa6c1ce.
+Approved.
+
+* [x] reviewed the diff and commit messages
+* [x] made sure ofBorg build succeeded for all applicable platforms
+* [x] ran nix-review without any failures
+* [x] ran and tested the binaries
+
+Reviewed-by: 1000101 <1000101@users.noreply.github.com>
