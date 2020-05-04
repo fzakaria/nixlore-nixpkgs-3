@@ -1,21 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.FileMap and dep
-Date: Mon, 04 May 2020 11:50:07 +0000
-Message-ID: <84600.r404914991@nixpkgs.nixlore.dev>
-In-Reply-To: <84600@nixpkgs.nixlore.dev>
-References: <84600@nixpkgs.nixlore.dev>
+Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
+Date: Mon, 04 May 2020 12:31:59 +0000
+Message-ID: <84826.c623435808@nixpkgs.nixlore.dev>
+In-Reply-To: <84826@nixpkgs.nixlore.dev>
+References: <84826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84600#pullrequestreview-404914991
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-623435808
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Update PerlIO::Layers to 0.012
-
-LGTM
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+For rust there might a new solution https://github.com/kolloch/crate2nix/issues/102 eventually.
