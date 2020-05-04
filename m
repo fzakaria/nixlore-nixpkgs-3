@@ -1,45 +1,31 @@
-From: "Daniel KT" <dan@koumbit.org>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linode-cli: pin linode openapi version
-Date: Mon, 04 May 2020 18:59:49 +0000
-Message-ID: <86823.patch.362a0a2eea14@nixpkgs.nixlore.dev>
-In-Reply-To: <86823@nixpkgs.nixlore.dev>
-References: <86823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kloak: init at v0.2
+Date: Mon, 04 May 2020 19:02:39 +0000
+Message-ID: <86824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86823/commits/362a0a2eea14b5c754cdbdc213824101fe6c9dc5
-X-GitHub-Login: tshaynik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86824
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pull linode openapi spec from a fixed version in github, and so the
-sha256 hash will not break on each new release of the api spec.
+###### Motivation for this change
 
-Replaced the hash for the openapi spec with a working hash.
+###### Things done
 
-Attempting to install linode-cli was failing, with the following
-message:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-hash mismatch in fixed-output derivation '/nix/store/px3cdbcb84bvw6xslr1k6hszyxpdis6j-openapi.yaml':
-  wanted: sha256:1l2fahdcmv7sp1qkwr5nv2vls8fypvlybwylqfzhyjmn7jqkw4hq
-  got:    sha256:03ngzbq24zazfqmfd7xjmxixkcb9vv1jgamplsj633j7sjj708s0
-cannot build derivation '/nix/store/49xrq47id66kwszyaqg1qapknc3i8mmx-linode-cli-2.14.1.drv': 1 dependencies couldn't be built
 ---
- pkgs/tools/virtualization/linode-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
-index bcb0c545d455..c16eb003d8d4 100644
---- a/pkgs/tools/virtualization/linode-cli/default.nix
-+++ b/pkgs/tools/virtualization/linode-cli/default.nix
-@@ -13,8 +13,8 @@
- let
- 
-   spec = fetchurl {
--    url = "https://developers.linode.com/api/docs/v4/openapi.yaml";
--    sha256 = "1l2fahdcmv7sp1qkwr5nv2vls8fypvlybwylqfzhyjmn7jqkw4hq";
-+    url = "https://raw.githubusercontent.com/linode/linode-api-docs/v4.63.1/openapi.yaml";
-+    sha256 = "03ngzbq24zazfqmfd7xjmxixkcb9vv1jgamplsj633j7sjj708s0";
-   };
- 
- in
+GitHub: https://github.com/NixOS/nixpkgs/pull/86824
+base-commit: 98c9ae41de70a724517f64c0a39d4c5f68373a7c
