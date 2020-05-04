@@ -1,27 +1,34 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "BenBals" <BenBals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] haskellPackages.ghcide: Fix build
-Date: Mon, 04 May 2020 08:35:50 +0000
-Message-ID: <86659.rc419285797@nixpkgs.nixlore.dev>
-In-Reply-To: <86659.rc419185801@nixpkgs.nixlore.dev>
-References: <86659@nixpkgs.nixlore.dev> <86659.rc419185801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] squeak: 4.10.2.2614 -> 202003021730
+Date: Mon, 04 May 2020 08:36:21 +0000
+Message-ID: <86741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86659#discussion_r419285797
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86741
+X-GitHub-Login: BenBals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1440,6 +1440,27 @@ self: super: {
-> [...]
-> +    } {};
-> +    haskell-lsp = super.callHackageDirect {
-> +      pkg = "haskell-lsp";
-> +      ver = "0.19.0.0";
-> +      sha256 = "1v0r57g2dhradnjnvp40jmv5swawg9k3d735kj50dca1gbx66y0c";
-> +    } {
-> +      inherit haskell-lsp-types;
-> +    };
+###### Motivation for this change
+The Squeak package has not been updated for quite some time. I have updated it to use the opensmalltalk repo where the current Squeak development happens.
 
-Mind you. Probably it won‘t get overwritten on stable anymore. But I also need a solution that works on the haskell-updates branch.
+This is my first substantial contribution. I am happy to receive feedback and improve it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86741
+base-commit: 197b48bc8d6c75966b0edc26769a617038bb7a78
