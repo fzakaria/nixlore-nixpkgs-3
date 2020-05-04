@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Convert::Bencode: init at 1.03
-Date: Mon, 04 May 2020 00:53:05 +0000
-Message-ID: <86141.merged.1588553585@nixpkgs.nixlore.dev>
-In-Reply-To: <86141@nixpkgs.nixlore.dev>
-References: <86141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass-ui: init at 0.7.0
+Date: Mon, 04 May 2020 01:52:30 +0000
+Message-ID: <86169.c623224998@nixpkgs.nixlore.dev>
+In-Reply-To: <86169@nixpkgs.nixlore.dev>
+References: <86169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86141
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86169#issuecomment-623224998
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66bc668b7f48e42fe6f94ad9c611a8826376e520.
+@prusnak : Done.
