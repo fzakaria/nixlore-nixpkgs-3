@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nginx: change log and cache directories
-Date: Mon, 04 May 2020 13:40:57 +0000
-Message-ID: <85862.rc419444145@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2020 13:44:10 +0000
+Message-ID: <85862.rc419446541@nixpkgs.nixlore.dev>
 In-Reply-To: <85862.rc419325924@nixpkgs.nixlore.dev>
 References: <85862@nixpkgs.nixlore.dev> <85862.rc419325924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#discussion_r419444145
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#discussion_r419446541
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "--http-uwsgi-temp-path=/var/cache/nginx/uwsgi"
 > +    "--http-scgi-temp-path=/var/cache/nginx/scgi"
 
-So they're not in `/run` or `/tmp`, as they can grow very large?
+Probably. I did not come across in practice.
