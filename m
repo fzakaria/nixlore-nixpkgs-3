@@ -1,15 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [20.03] steam: fix more of generated runtime dependencies
-Date: Mon, 04 May 2020 09:57:29 +0000
-Message-ID: <86636.c623370860@nixpkgs.nixlore.dev>
-In-Reply-To: <86636@nixpkgs.nixlore.dev>
-References: <86636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pt2-clone: 1.07 -> 1.12
+Date: Mon, 04 May 2020 09:57:42 +0000
+Message-ID: <86723.r404850214@nixpkgs.nixlore.dev>
+In-Reply-To: <86723@nixpkgs.nixlore.dev>
+References: <86723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86636#issuecomment-623370860
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86723#pullrequestreview-404850214
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/86749
+Approved.
+
+Diff looks good, the program works
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
