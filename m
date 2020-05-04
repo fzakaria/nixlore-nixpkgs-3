@@ -1,25 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates]: Fix ghcide
-Date: Mon, 04 May 2020 13:33:20 +0000
-Message-ID: <86765.rc419438797@nixpkgs.nixlore.dev>
-In-Reply-To: <86765.rc419395227@nixpkgs.nixlore.dev>
-References: <86765@nixpkgs.nixlore.dev> <86765.rc419395227@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to update because it can't download relevant files
+Date: Mon, 04 May 2020 13:38:35 +0000
+Message-ID: <86749.c623469530@nixpkgs.nixlore.dev>
+In-Reply-To: <86749@nixpkgs.nixlore.dev>
+References: <86749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86765#discussion_r419438797
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86749#issuecomment-623469530
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -97368,8 +97368,6 @@ self: {
->         ];
->         description = "The core of an IDE";
->         license = stdenv.lib.licenses.asl20;
-> -       hydraPlatforms = stdenv.lib.platforms.none;
-> -       broken = true;
+https://github.com/NixOS/nixpkgs/pull/86619 actually.
 
-Okay, I uploaded a new version without any changes to `haskell-packages.nix`.
-
-But now you can‘t test it …
+Also, see https://github.com/NixOS/nixpkgs/issues/86588
