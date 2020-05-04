@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mpvScripts.mpris: 0.4 -> 0.5
-Date: Mon, 04 May 2020 10:27:07 +0000
-Message-ID: <86124.rc419342375@nixpkgs.nixlore.dev>
-In-Reply-To: <86124.patch.b0ac6a009b5e@nixpkgs.nixlore.dev>
-References: <86124@nixpkgs.nixlore.dev> <86124.patch.b0ac6a009b5e@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2020 10:28:21 +0000
+Message-ID: <86124.rc419342967@nixpkgs.nixlore.dev>
+In-Reply-To: <86124.rc419342375@nixpkgs.nixlore.dev>
+References: <86124@nixpkgs.nixlore.dev> <86124.rc419342375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86124#discussion_r419342375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86124#discussion_r419342967
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/hoyon/mpv-mpris/pull/38.patch";
 
-```suggestion
-      url = "https://github.com/hoyon/mpv-mpris/commit/5e00f275a666cc1aea1e93ae46f888293c6e502d.patch";
-```
+The pull request might change. The commit won't.
