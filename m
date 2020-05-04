@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use https for nixos.org and hydra.nixos.org
-Date: Mon, 04 May 2020 05:14:13 +0000
-Message-ID: <85516.r404712621@nixpkgs.nixlore.dev>
-In-Reply-To: <85516@nixpkgs.nixlore.dev>
-References: <85516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nat: substitute iptables for compat under nftables
+Date: Mon, 04 May 2020 05:28:48 +0000
+Message-ID: <85462.c623264404@nixpkgs.nixlore.dev>
+In-Reply-To: <85462@nixpkgs.nixlore.dev>
+References: <85462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85516#pullrequestreview-404712621
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85462#issuecomment-623264404
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff LGTM, no objections in 2 weeks
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/145
