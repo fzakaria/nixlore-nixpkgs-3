@@ -1,23 +1,19 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "hlandau" <hlandau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: Add basic test
-Date: Mon, 04 May 2020 20:44:02 +0000
-Message-ID: <85029.rc419716388@nixpkgs.nixlore.dev>
-In-Reply-To: <85029.rc419666569@nixpkgs.nixlore.dev>
-References: <85029@nixpkgs.nixlore.dev> <85029.rc419666569@nixpkgs.nixlore.dev>
+Subject: Re: mingw: mcfgthreads is broken
+Date: Mon, 04 May 2020 23:05:08 +0000
+Message-ID: <84754.c623753486@nixpkgs.nixlore.dev>
+In-Reply-To: <84754@nixpkgs.nixlore.dev>
+References: <84754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85029#discussion_r419716388
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84754#issuecomment-623753486
+X-GitHub-Login: hlandau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -189,9 +189,14 @@ let
->            mkdir /boot/grub
->            echo '(hd0) /dev/vda' > /boot/grub/device.map
->  
-> -          # Install GRUB and generate the GRUB boot menu.
-> +          # Install bootloader
-
-Rearranged comments to make this more clear.
+Changing to `x86_64-w64-mingw32` works:
+```
+nix-shell -p '(import <nixpkgs> { crossSystem = { config = "x86_64-w64-mingw32"; libc = "msvcrt"; }; }).hello'
+```
+nixpkgs now correctly errors on `x86_64-pc-mingw`, so closing this.
