@@ -1,24 +1,23 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stella: 6.1.1 -> 6.1.2
-Date: Mon, 04 May 2020 13:41:39 +0000
-Message-ID: <86743.r404997579@nixpkgs.nixlore.dev>
-In-Reply-To: <86743@nixpkgs.nixlore.dev>
-References: <86743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates]: Fix ghcide
+Date: Mon, 04 May 2020 13:43:17 +0000
+Message-ID: <86765.rc419445808@nixpkgs.nixlore.dev>
+In-Reply-To: <86765.rc419395227@nixpkgs.nixlore.dev>
+References: <86765@nixpkgs.nixlore.dev> <86765.rc419395227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86743#pullrequestreview-404997579
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86765#discussion_r419445808
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -97368,8 +97368,6 @@ self: {
+>         ];
+>         description = "The core of an IDE";
+>         license = stdenv.lib.licenses.asl20;
+> -       hydraPlatforms = stdenv.lib.platforms.none;
+> -       broken = true;
 
-* [x] reviewed the diff and commit messages
-* [x] made sure ofBorg build succeeded for all applicable platforms
-* [x] ran nix-review without any failures
-* [x] ran and tested the binaries
-
-What an absolutely amazing piece of software!!!
-
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+Maybe I should have trodden the middleground there? Let me know what you think.
