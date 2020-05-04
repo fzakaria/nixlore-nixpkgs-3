@@ -1,22 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfsam-basic: 4.1.2 -> 4.1.3
-Date: Mon, 04 May 2020 13:23:10 +0000
-Message-ID: <86719.r404981378@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2020 13:25:35 +0000
+Message-ID: <86719.merged.1588598735@nixpkgs.nixlore.dev>
 In-Reply-To: <86719@nixpkgs.nixlore.dev>
 References: <86719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86719#pullrequestreview-404981378
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86719
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-* [x] reviewed the diff and commit messages
-* [x] made sure ofBorg build succeeded for all applicable platforms
-* [x] ran nix-review without any failures
-* [x] ran and tested the binaries
-
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+Merged into master as 24c87b0b1aa9b34d249d84a7cc24f027533605df.
