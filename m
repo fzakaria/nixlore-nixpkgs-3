@@ -1,34 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.softlayer: disable python2
-Date: Mon, 04 May 2020 18:15:46 +0000
-Message-ID: <86813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.softlayer: disable python2
+Date: Mon, 04 May 2020 18:15:47 +0000
+Message-ID: <86813.patch.2728ee8c63f4@nixpkgs.nixlore.dev>
+In-Reply-To: <86813@nixpkgs.nixlore.dev>
+References: <86813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86813/commits/2728ee8c63f4f6ceb66c714f1a3b32ac2a56d759
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it failing when reviewing #86735
-
 ERROR: Package 'SoftLayer' requires a different Python: 2.7.18 not in '>=3.5'
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86813
-base-commit: d3dc37ac775a8853d345ef5b42604b28c63bc3d2
+ pkgs/development/python-modules/softlayer/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/softlayer/default.nix b/pkgs/development/python-modules/softlayer/default.nix
+index 93b0e309b7c4..3c2a5e2a356d 100644
+--- a/pkgs/development/python-modules/softlayer/default.nix
++++ b/pkgs/development/python-modules/softlayer/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, isPy27
+ , ptable
+ , click
+ , requests
+@@ -17,6 +18,7 @@
+ buildPythonPackage rec {
+   pname = "softlayer-python";
+   version = "5.8.4";
++  disabled = isPy27;
+ 
+   propagatedBuildInputs = [ ptable click requests prompt_toolkit pygments urllib3 ];
+ 
