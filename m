@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
-Date: Sun, 03 May 2020 15:46:25 +0000
-Message-ID: <22789.c623129821@nixpkgs.nixlore.dev>
-In-Reply-To: <22789@nixpkgs.nixlore.dev>
-References: <22789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Replacing modules
+Date: Mon, 04 May 2020 21:08:44 +0000
+Message-ID: <22764.c623706938@nixpkgs.nixlore.dev>
+In-Reply-To: <22764@nixpkgs.nixlore.dev>
+References: <22764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#issuecomment-623129821
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22764#issuecomment-623706938
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping ^^
+Note that with https://github.com/NixOS/nixpkgs/pull/76857 `disabledModules` now works recursively, meaning any `imports` by any disabled modules are ignored.
