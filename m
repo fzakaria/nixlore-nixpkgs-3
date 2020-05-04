@@ -1,46 +1,27 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmux: 3.1a -> 3.1b
-Date: Mon, 04 May 2020 08:56:11 +0000
-Message-ID: <86742.patch.6f0289ef9631@nixpkgs.nixlore.dev>
-In-Reply-To: <86742@nixpkgs.nixlore.dev>
-References: <86742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] haskellPackages.ghcide: Fix build
+Date: Mon, 04 May 2020 08:57:01 +0000
+Message-ID: <86659.rc419297049@nixpkgs.nixlore.dev>
+In-Reply-To: <86659.rc419185801@nixpkgs.nixlore.dev>
+References: <86659@nixpkgs.nixlore.dev> <86659.rc419185801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86742/commits/6f0289ef9631017aad311a12abf63a8133ef6323
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86659#discussion_r419297049
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the changelog:
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1440,6 +1440,27 @@ self: super: {
+> [...]
+> +    } {};
+> +    haskell-lsp = super.callHackageDirect {
+> +      pkg = "haskell-lsp";
+> +      ver = "0.19.0.0";
+> +      sha256 = "1v0r57g2dhradnjnvp40jmv5swawg9k3d735kj50dca1gbx66y0c";
+> +    } {
+> +      inherit haskell-lsp-types;
+> +    };
 
-    * Fix build on systems without sys/queue.h.
-    * Fix crash when allow-rename is on and an empty name is set.
-
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/tools/misc/tmux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
-index 4d17768b8dcd..12ea456b9f7e 100644
---- a/pkgs/tools/misc/tmux/default.nix
-+++ b/pkgs/tools/misc/tmux/default.nix
-@@ -21,7 +21,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "tmux";
--  version = "3.1a";
-+  version = "3.1b";
- 
-   outputs = [ "out" "man" ];
- 
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     owner = "tmux";
-     repo = "tmux";
-     rev = version;
--    sha256 = "1j85d5mj7zf3k17wsrm45m79ygc6dljc4as3crvp12r45k8xg9k6";
-+    sha256 = "0jvyq4r691bn0wsr8i6c0q0lzss25vm9nx8sv3fhw9cs63ncq04y";
-   };
- 
-   nativeBuildInputs = [
+Thanks for the feedback. I guess I figured out that I also need to add it to extra-packages in the hackage2nix.yaml so that it does not get overriden.
