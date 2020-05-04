@@ -1,24 +1,19 @@
-From: "dimasivan" <dimasivan@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Node.js module PM2
-Date: Mon, 04 May 2020 20:31:23 +0000
-Message-ID: <86838@nixpkgs.nixlore.dev>
+Subject: Re: systemd-tmpfiles /tmp cleanup surprises applications and cannot easily be overridden
+Date: Mon, 04 May 2020 20:31:26 +0000
+Message-ID: <86600.c623689395@nixpkgs.nixlore.dev>
+In-Reply-To: <86600@nixpkgs.nixlore.dev>
+References: <86600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86838
-X-GitHub-Login: dimasivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86600#issuecomment-623689395
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
- _Production process manager for Node.js applications with a built-in load balancer._
+There's quite some distros (RHEL, CentOS, Ubuntu, …) that also [remove contents in `/tmp` regularily](https://serverfault.com/questions/377348/when-does-tmp-get-cleared/377349), not just on boot, so I wouldn't consider occasional cleaning up of `/tmp` that unusual.
 
-**Metadata**
+I didn't check how these scripts would behave in your `/tmp/ourservice/ourprogram-temp` scenario, but if you create multiple files a directory structure, and these stay around for longer than 10 days, I wouldn't consider them temporary, but "state", or "runtime files" (so they'd belong to `/var/lib/$myservice`, or `/run/$myservice` IMHO) ;-)
 
-* homepage URL: https://pm2.keymetrics.io/
-* source URL: https://github.com/Unitech/pm2
-* license: [gnu-apgl](https://github.com/Unitech/pm2/blob/master/GNU-AGPL-3.0.txt)
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86838
+We might want to make `q` overridable with `q!` upstream, or if that doesn't fly, document how to override the systemd-provided tmpfiles.
