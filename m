@@ -1,35 +1,32 @@
-From: "Ingo Blechschmidt" <iblech@web.de>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuxpaint: install desktop file
-Date: Mon, 04 May 2020 19:57:40 +0000
-Message-ID: <86829.patch.faec169f0d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <86829@nixpkgs.nixlore.dev>
-References: <86829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] podman: Don't symlink the $bin output
+Date: Mon, 04 May 2020 20:00:02 +0000
+Message-ID: <86830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86829/commits/faec169f0d0beb660ec6a2cea452c38e5430cdf8
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86830
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/tuxpaint/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
+If we do it propagates and ends up in $PATH inside nix-shell
 
-diff --git a/pkgs/games/tuxpaint/default.nix b/pkgs/games/tuxpaint/default.nix
-index b9d7f1b8c286..30b0e16291fd 100644
---- a/pkgs/games/tuxpaint/default.nix
-+++ b/pkgs/games/tuxpaint/default.nix
-@@ -30,6 +30,12 @@ stdenv.mkDerivation rec {
-   };
- 
-   postInstall = ''
-+    # Install desktop file
-+    mkdir -p $out/share/applications
-+    cp hildon/tuxpaint.xpm $out/share/pixmaps
-+    sed -e "s+Exec=tuxpaint+Exec=$out/bin/tuxpaint+" < src/tuxpaint.desktop > $out/share/applications/tuxpaint.desktop
-+ 
-+    # Install stamps
-     tar xzf $stamps
-     cd tuxpaint-stamps-2014.08.23
-     make install-all PREFIX=$out
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86830
+base-commit: be3387abef19c0c128020ea0ab45e1dca9277d52
