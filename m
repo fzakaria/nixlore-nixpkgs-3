@@ -1,21 +1,23 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
-Date: Mon, 04 May 2020 13:58:53 +0000
-Message-ID: <84826.c623480943@nixpkgs.nixlore.dev>
-In-Reply-To: <84826@nixpkgs.nixlore.dev>
-References: <84826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: Add basic test
+Date: Mon, 04 May 2020 19:14:11 +0000
+Message-ID: <85029.rc419666569@nixpkgs.nixlore.dev>
+In-Reply-To: <85029.patch.37676e77cb5a@nixpkgs.nixlore.dev>
+References: <85029@nixpkgs.nixlore.dev> <85029.patch.37676e77cb5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-623480943
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85029#discussion_r419666569
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is trading potential bugs for potential security issues, which is a massive problem with these lock formats.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -189,9 +189,14 @@ let
+>            mkdir /boot/grub
+>            echo '(hd0) /dev/vda' > /boot/grub/device.map
+>  
+> -          # Install GRUB and generate the GRUB boot menu.
+> +          # Install bootloader
 
-We've talked about this before in https://github.com/NixOS/nixpkgs/pull/76646#issuecomment-570001476 and I'm still of the opinion that they are good because we can package things _correctly_.
-That doesn't mean we need to use the upstream lock-files.
-
-We could add a generic "re-locking" `passthru` attribute that https://github.com/ryantm/nixpkgs-update (or some other update mechanism) is aware of so it knows how to re-lock a dependency graph.
-Correctness is an important factor to consider.
+So this is not grub-specific anymore? I still see grub-specifics above…
