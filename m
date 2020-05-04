@@ -1,40 +1,27 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Sylk: 2.6.1 -> 2.7.0
-Date: Mon, 04 May 2020 16:20:17 +0000
-Message-ID: <86796.patch.00713dfd6651@nixpkgs.nixlore.dev>
-In-Reply-To: <86796@nixpkgs.nixlore.dev>
-References: <86796@nixpkgs.nixlore.dev>
+Subject: nixos/modules/security/acme: Specify SyslogIdentifier= for systemd services
+Date: Mon, 04 May 2020 16:20:35 +0000
+Message-ID: <86797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86796/commits/00713dfd665114f98d93a32941e6558dc2a18202
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86797
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/Sylk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+By default, systemd services for the ACME modules log messages with a cumbersome `SYSLOG_IDENTIFIER` such as:
+- `0z8ay39fv3nq5sry037gkh0ir25yqng0-unit-script-acme-selfsigned-example.com-start`.
+-  `6nbb5ilfs4lw8dp940w1wr4i0581v6a7-acme-start`
 
-diff --git a/pkgs/applications/networking/Sylk/default.nix b/pkgs/applications/networking/Sylk/default.nix
-index 64e0a9dcba27..7079e3afa9a6 100644
---- a/pkgs/applications/networking/Sylk/default.nix
-+++ b/pkgs/applications/networking/Sylk/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "Sylk";
--  version = "2.6.1";
-+  version = "2.7.0";
- in
- 
- appimageTools.wrapType2 rec {
-@@ -10,7 +10,7 @@ appimageTools.wrapType2 rec {
- 
-   src = fetchurl {
-     url = "http://download.ag-projects.com/Sylk/Sylk-${version}-x86_64.AppImage";
--    hash = "sha256:0417qk925k7p3fiq1zha9al86jrz6mqspda7mi3h9blpbyvlcy7w";
-+    hash = "sha256:0xjg9j69yj06ys8229x6mwsjlk3mvxi8gnr2kymx0vhhg1zvqi1k";
-   };
- 
-   profile = ''
+Could we specify an explicit `SyslogIdentifier=` with [`systemd.services.<name>.serviceConfig`](https://nixos.org/nixos/manual/options.html#opt-systemd.services._name_.serviceConfig) to use easier to use identifiers such as :
+- `acme-selfsigned-example.com`
+- `acme-example.com`
+
+I suggest this because of an undesired behavior in systemd (<https://github.com/systemd/systemd/issues/2913>). Some journal fields such as `_SYSTEMD_UNIT` are not consistently attached to the journal logs making it difficult to work with the journal.
+
+Notify maintainers
+@abbradar @fpletz @globin @m1cr0man
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86797
