@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dramaturg" <dramaturg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joker: 0.15.0 -> 0.15.3
-Date: Tue, 05 May 2020 12:19:47 +0000
-Message-ID: <86932.patch.28bea1138582@nixpkgs.nixlore.dev>
-In-Reply-To: <86932@nixpkgs.nixlore.dev>
-References: <86932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
+Date: Tue, 05 May 2020 12:19:50 +0000
+Message-ID: <86927.rc420065065@nixpkgs.nixlore.dev>
+In-Reply-To: <86927.rc420059485@nixpkgs.nixlore.dev>
+References: <86927@nixpkgs.nixlore.dev> <86927.rc420059485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86932/commits/28bea113858231fa98f1f1ee12bf2817eae8be72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420065065
+X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/joker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    mv go/bin/cli go/bin/exo
+> +  '';
+> +
+> +  meta = {
+> +    description = "Command-line tool for everything at Exoscale: compute, storage, dns";
+> +    homepage = https://github.com/exoscale/cli;
+> +    license = stdenv.lib.licenses.asl20;
+> +    maintainers = [ "Sebastian Krohn <sebastian.krohn@exoscale.ch>" ];
 
-diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
-index b176c55cbfd1..39588a0c363b 100644
---- a/pkgs/development/interpreters/joker/default.nix
-+++ b/pkgs/development/interpreters/joker/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "joker";
--  version = "0.15.0";
-+  version = "0.15.3";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "candid82";
-     repo = "joker";
--    sha256 = "03lbvxmkn0rr7yv7kj6c4dh4zayiwbhrkqbz2m22dw568rjbp8az";
-+    sha256 = "1pxj6flyhf522zjab1dfvxfajyx3v3rzs7l8ma7ma6b8zmwp2wdn";
-   };
- 
--  modSha256 = "1mylgim9nm0v5wybgzi74nqzmvzwzws0027wzl86dbj5id83ab9v";
-+  modSha256 = "165mjfjk4x95ckw7wg96bg9pzb3297sggnip38nz2jxxbqr0ff8b";
- 
-   preBuild = ''
-     go generate ./...
+I'm not and that is me. :-)
