@@ -1,31 +1,37 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pydicom: 1.4.1 -> 1.4.2
-Date: Tue, 05 May 2020 03:26:03 +0000
-Message-ID: <86870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pydicom: 1.4.1 -> 1.4.2
+Date: Tue, 05 May 2020 03:26:04 +0000
+Message-ID: <86870.patch.5d88b43f5828@nixpkgs.nixlore.dev>
+In-Reply-To: <86870@nixpkgs.nixlore.dev>
+References: <86870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86870/commits/5d88b43f58286592433f0be11f0966c3bc0a14d6
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86870
-base-commit: 74fe0103928f51a57a6e961d2a1e5df1e014bf53
+ pkgs/development/python-modules/pydicom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
+index 339775c2f54f..6f4e4c97fd1c 100644
+--- a/pkgs/development/python-modules/pydicom/default.nix
++++ b/pkgs/development/python-modules/pydicom/default.nix
+@@ -8,12 +8,12 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.4.1";
++  version = "1.4.2";
+   pname = "pydicom";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0ki4736h6mp77733rsrwicl8pyig39idywzcmwvw3nzi2r1yc7w8";
++    sha256 = "1483hv74fhfk4q18r4rda7yixqqdxrd1djzp3492s81ykxd4k24l";
+   };
+ 
+   propagatedBuildInputs = [ numpy pillow ];
