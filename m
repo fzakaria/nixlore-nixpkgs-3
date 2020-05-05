@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] groovy: 3.0.2 -> 3.0.3
-Date: Tue, 05 May 2020 11:28:57 +0000
-Message-ID: <86925.patch.e337e01dde2e@nixpkgs.nixlore.dev>
-In-Reply-To: <86925@nixpkgs.nixlore.dev>
-References: <86925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
+Date: Tue, 05 May 2020 11:33:08 +0000
+Message-ID: <86900.rc420041031@nixpkgs.nixlore.dev>
+In-Reply-To: <86900.rc420024923@nixpkgs.nixlore.dev>
+References: <86900@nixpkgs.nixlore.dev> <86900.rc420024923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86925/commits/e337e01dde2effb46211ae5feeb02adbb9aba0d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#discussion_r420041031
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/groovy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/sql/mariadb/cmake-disable-auth-pam-testing.patch b/pkgs/servers/sql/mariadb/cmake-disable-auth-pam-testing.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> +index a556b870..918a26f9 100644
+> +--- a/plugin/auth_pam/CMakeLists.txt
+> ++++ b/plugin/auth_pam/CMakeLists.txt
+> +@@ -22,7 +22,6 @@ IF(HAVE_PAM_APPL_H)
+> +                    COMPONENT Server)
+> +   ENDIF()
+> +   IF(TARGET auth_pam OR TARGET auth_pam_v1)
+> +-    ADD_SUBDIRECTORY(testing)
 
-diff --git a/pkgs/development/interpreters/groovy/default.nix b/pkgs/development/interpreters/groovy/default.nix
-index 1572f5e4be2c..97e997bdd693 100644
---- a/pkgs/development/interpreters/groovy/default.nix
-+++ b/pkgs/development/interpreters/groovy/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "groovy";
--  version = "3.0.2";
-+  version = "3.0.3";
- 
-   src = fetchurl {
-     url = "http://dl.bintray.com/groovy/maven/apache-groovy-binary-${version}.zip";
--    sha256 = "1ddw3fqrmwh4w6z6xgck4jhmq33rwgbmpjw07g12ri1vgw4xks9w";
-+    sha256 = "0xdm70b61pdj8z3g08az16y9b6cpz5hv7iwvwfyfyxrjdi47h419";
-   };
- 
-   buildInputs = [ unzip makeWrapper ];
+Singly. This patch remove directories `./result/OFF/suite/plugins/pam` and files `pam_mariadb_mtr.so`, `mariadb_mtr`. https://jira.mariadb.org/browse/MDEV-21654
