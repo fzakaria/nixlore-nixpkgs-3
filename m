@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazarus: 2.0.6 -> 2.0.8
-Date: Tue, 05 May 2020 19:17:08 +0000
-Message-ID: <86976.patch.3cb887902a92@nixpkgs.nixlore.dev>
-In-Reply-To: <86976@nixpkgs.nixlore.dev>
-References: <86976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: Adapt to buildGoModule output naming scheme
+Date: Tue, 05 May 2020 19:17:31 +0000
+Message-ID: <86977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86976/commits/3cb887902a926813d7b594dc9dfffc2c813d06dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86977
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/fpc/lazarus.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Turns out there's another rebase artifact in #85521 - since switch to `buildGoModule` `$bin` output does not exist anymore, use `$out` instead
 
-diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
-index 923d8d342513..5947b572cec0 100644
---- a/pkgs/development/compilers/fpc/lazarus.nix
-+++ b/pkgs/development/compilers/fpc/lazarus.nix
-@@ -4,11 +4,11 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "lazarus";
--  version = "2.0.6";
-+  version = "2.0.8";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/lazarus/Lazarus%20Zip%20_%20GZip/Lazarus%20${version}/lazarus-${version}.tar.gz";
--    sha256 = "0v1ax6039nm2bksh646znrkah20ak2zmhaz5p3mz2p60y2qazkc2";
-+    sha256 = "1iciqydb0miqdrh89aj59gy7kfcwikkycqssq9djcqsw1ql3gc4h";
-   };
- 
-   buildInputs = [
+cc @andir
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86977
+base-commit: 6ca94ab1ea0c50cbe01c14d79c9c7c95b495b972
