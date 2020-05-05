@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] enlightenment.efl: 1.23.3 -> 1.24.0; new test module
-Date: Tue, 05 May 2020 04:04:33 +0000
-Message-ID: <86519.c623846585@nixpkgs.nixlore.dev>
-In-Reply-To: <86519@nixpkgs.nixlore.dev>
-References: <86519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-bad: fix compilation with opencv 4.3
+Date: Tue, 05 May 2020 04:23:56 +0000
+Message-ID: <86405.c623850214@nixpkgs.nixlore.dev>
+In-Reply-To: <86405@nixpkgs.nixlore.dev>
+References: <86405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86519#issuecomment-623846585
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86405#issuecomment-623850214
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fixup should be squashed into the `pythonPackages.python-efl: 1.23.0 -> 1.24.0` commit
+@Mic92 anything else needed ? thx
