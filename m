@@ -1,44 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some packages will no longer build with Inkscape 1.0
-Date: Tue, 05 May 2020 11:57:40 +0000
-Message-ID: <86930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
+Date: Tue, 05 May 2020 12:04:51 +0000
+Message-ID: <86927.rc420057070@nixpkgs.nixlore.dev>
+In-Reply-To: <86927.patch.5e337ad90bfc@nixpkgs.nixlore.dev>
+References: <86927@nixpkgs.nixlore.dev> <86927.patch.5e337ad90bfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86930
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420057070
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After https://github.com/NixOS/nixpkgs/pull/85169, these packages will no longer build:
+> diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +let
+> +  version = "1.12.0";
+> +  rev = "4b82b898b56ea238eb80ac38da40dc8a460a7de7";
+> +in
+> +buildGo114Package {
+> +  name = "exoscale-cli-${version}";
+> +
+> +  src = fetchgit {
 
-- [ ] adapta-gtk-theme
-- [ ] arx-libertatis – https://github.com/arx/ArxLibertatis/pull/256, https://github.com/dm0-/ArxLibertatis/commit/60faf97edaba362ba1a8e1280766e102e48c7726#diff-15a99766ff4ff7cc41f6b4c436ceb63f
-- [x] emojione fixed by https://github.com/NixOS/nixpkgs/pull/97862
-- [ ] gnome3.gnome-documents – https://gitlab.gnome.org/GNOME/gnome-documents/-/merge_requests/31
-- [ ] mojave-gtk-theme
-- [ ] numix-solarized-gtk-theme
-- [x] plata-theme
-- [x] pantheon.elementary-icon-theme https://github.com/NixOS/nixpkgs/pull/87136
-- [ ] dblatex https://sourceforge.net/p/dblatex/dblatex/merge-requests/4/
-- [x] twemoji-color-font – https://github.com/eosrei/twemoji-color-font/pull/82 & https://github.com/eosrei/twemoji-color-font/pull/90, fixed by https://github.com/NixOS/nixpkgs/pull/97862
-- [x] wpa_supplicant_gui – http://lists.infradead.org/pipermail/hostap/2020-May/041659.html, fixed in 219382bf283
-- [ ] arc-theme
-- [ ] bibata-cursors
-- [ ] bibata-extra-cursors
-- [ ] bibata-cursors-translucent
-- [ ] capitaine-cursors
-- [ ] fim
-- [ ] mate-utils
-- [x] numix-cursor-theme
-- [ ] pop-gtk-theme
-
-Please help creating patches and adding them to nixpkgs.
-
-_Originally posted by @jtojnar in https://github.com/NixOS/nixpkgs/pull/85169#issuecomment-623995720_
-
-cc `lib.concatMapStringsSep ", " (m: "@${m.github}") (lib.unique (lib.concatMap (p: p.meta.maintainers or []) [adapta-gtk-theme arx-libertatis emojione gnome3.gnome-documents mojave-gtk-theme numix-solariz`:
-@romildo, @rnhmjoj, @abbradar, @hedning, @jtojnar, @worldofpeace, @offlinehacker, @tadfisher, @infinisil, @fgaz
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86930
+```suggestion
+  src = fetchFromGitHub {
+```
