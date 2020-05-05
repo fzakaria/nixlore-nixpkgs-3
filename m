@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
-Date: Tue, 05 May 2020 12:11:11 +0000
-Message-ID: <86927.rc420060451@nixpkgs.nixlore.dev>
-In-Reply-To: <86927.rc420059485@nixpkgs.nixlore.dev>
-References: <86927@nixpkgs.nixlore.dev> <86927.rc420059485@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 12:13:57 +0000
+Message-ID: <86927.rc420061829@nixpkgs.nixlore.dev>
+In-Reply-To: <86927.rc420058753@nixpkgs.nixlore.dev>
+References: <86927@nixpkgs.nixlore.dev> <86927.rc420058753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420060451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420061829
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
 > @@ -0,0 +1,33 @@
 > [...]
-> +    mv go/bin/cli go/bin/exo
-> +  '';
+> +  rev = "4b82b898b56ea238eb80ac38da40dc8a460a7de7";
+> +in
+> +buildGo114Package {
+> +  name = "exoscale-cli-${version}";
 > +
-> +  meta = {
-> +    description = "Command-line tool for everything at Exoscale: compute, storage, dns";
-> +    homepage = https://github.com/exoscale/cli;
-> +    license = stdenv.lib.licenses.asl20;
-> +    maintainers = [ "Sebastian Krohn <sebastian.krohn@exoscale.ch>" ];
+> +  src = fetchgit {
+> +    url = "https://github.com/exoscale/cli.git";
+> +    rev = "${rev}";
 
-this meta key is supposed to be the "downstream" maintainer - you.
+More complete:
+
+```suggestion
+    owner = "exoscale";
+    repo = "cli";
+    rev = "v${version}";
+```
