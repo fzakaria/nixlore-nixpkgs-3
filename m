@@ -1,21 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
-Date: Tue, 05 May 2020 16:59:34 +0000
-Message-ID: <86699.rc420264421@nixpkgs.nixlore.dev>
-In-Reply-To: <86699.rc419810102@nixpkgs.nixlore.dev>
-References: <86699@nixpkgs.nixlore.dev> <86699.rc419810102@nixpkgs.nixlore.dev>
+Subject: Re: nvidia_x11 uses non-standard ICD filename
+Date: Tue, 05 May 2020 17:02:15 +0000
+Message-ID: <86620.c624180239@nixpkgs.nixlore.dev>
+In-Reply-To: <86620@nixpkgs.nixlore.dev>
+References: <86620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86699#discussion_r420264421
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86620#issuecomment-624180239
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/all-cabal-hashes.json b/pkgs/development/haskell-modules/all-cabal-hashes.json
-> @@ -0,0 +1,6 @@
-> +{
-> +    "owner": "commercialhaskell",
-> +    "repo": "all-cabal-hashes",
-
-Great find! I changed the scripts to use that.
+So I'll keep the file as `nvidia_icd.json` if it's bundled while for `i686-linux`, I'll create `nvidia-icd.i686.json`. I'm not sure if there's a point for creating both files for x86_64 since the file contents are the same.
