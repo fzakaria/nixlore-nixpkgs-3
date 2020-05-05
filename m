@@ -1,21 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geos: 3.8.0 -> 3.8.1
-Date: Tue, 05 May 2020 09:36:33 +0000
-Message-ID: <86871.r405631726@nixpkgs.nixlore.dev>
-In-Reply-To: <86871@nixpkgs.nixlore.dev>
-References: <86871@nixpkgs.nixlore.dev>
+Subject: Re: shellFor with callCabal2nix puts all the package's src into the store instead of just package.yaml
+Date: Tue, 05 May 2020 09:37:57 +0000
+Message-ID: <86775.c623955350@nixpkgs.nixlore.dev>
+In-Reply-To: <86775@nixpkgs.nixlore.dev>
+References: <86775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86871#pullrequestreview-405631726
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86775#issuecomment-623955350
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`python38Packages.aplpy` and `python38Packages.imgaug` can build fine locally, and `python38Packages.apache-airflow` is already broken on master (no new breakage here).
-
-All good for me.
-
-Reviewed-by: lsix <lsix@users.noreply.github.com>
+Ah, I certainly wasn't proposing that change as the correct solution! It was merely to demonstrate that the undesirable behaviour is caused (at least in part) by that function.
