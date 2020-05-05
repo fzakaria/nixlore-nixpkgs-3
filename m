@@ -1,38 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-soundcloud: 2.1.0 -> 3.0.0
-Date: Tue, 05 May 2020 23:07:04 +0000
-Message-ID: <87020.patch.c35349cd30da@nixpkgs.nixlore.dev>
-In-Reply-To: <87020@nixpkgs.nixlore.dev>
-References: <87020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 81.0.4044.129 -> 81.0.4044.138
+Date: Tue, 05 May 2020 23:16:22 +0000
+Message-ID: <87021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87020/commits/c35349cd30da690e16adac973afc31be3a1a4f76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87021
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/soundcloud.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://chromereleases.googleblog.com/2020/05/stable-channel-update-for-desktop.html
 
-diff --git a/pkgs/applications/audio/mopidy/soundcloud.nix b/pkgs/applications/audio/mopidy/soundcloud.nix
-index 8002feb0f901..ac9a8cf34cd1 100644
---- a/pkgs/applications/audio/mopidy/soundcloud.nix
-+++ b/pkgs/applications/audio/mopidy/soundcloud.nix
-@@ -2,13 +2,13 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "mopidy-soundcloud";
--  version = "2.1.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "mopidy";
-     repo = "mopidy-soundcloud";
-     rev = "v${version}";
--    sha256 = "131qdm9i0j3ayff0js11qcmbjv50ws5s6iiqr6x5b66ymjl4scfv";
-+    sha256 = "008bx1f63507gjihfib96294igzx6gy6briq3adr8sim1ypmvw38";
-   };
- 
-   propagatedBuildInputs = [ mopidy ];
+This update includes 3 security fixes.
+
+CVEs: CVE-2020-6831 CVE-2020-6464
+
+###### Testing status
+
+| platform | attribute | status | tester |
+| --- | --- | --- | --- |
+| x86_64 | chromium | :heavy_check_mark: | @danielfullmer |
+| x86_64 | nixosTests.chromium | :heavy_check_mark: | @danielfullmer  |
+| x86_64 | google-chrome | :heavy_check_mark: | @primeos |
+| aarch64 | chromium | :heavy_check_mark: | @thefloweringash |
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87021
+base-commit: d8f894d9aef680a21f03246ddcba69788cfb930c
