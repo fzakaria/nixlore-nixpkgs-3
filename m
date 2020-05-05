@@ -1,37 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbake: 2.6.4 -> 2.6.5
-Date: Tue, 05 May 2020 13:07:06 +0000
-Message-ID: <86941.patch.ca141f7191cc@nixpkgs.nixlore.dev>
-In-Reply-To: <86941@nixpkgs.nixlore.dev>
-References: <86941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: move systemd-provided NSS modules to systemd module
+Date: Tue, 05 May 2020 13:10:50 +0000
+Message-ID: <86940.rc420095992@nixpkgs.nixlore.dev>
+In-Reply-To: <86940.patch.c0995d22eed1@nixpkgs.nixlore.dev>
+References: <86940@nixpkgs.nixlore.dev> <86940.patch.c0995d22eed1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86941/commits/ca141f7191cc382bed30127684ce508482a6dc2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86940#discussion_r420095992
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jbake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -827,6 +827,27 @@ in
+> [...]
+> +    # Systemd provides various NSS modules to look up dynamic users, locally
+> +    # configured IP adresses and local container hostnames.
+> +    # On NixOS, these can only be passed to the NSS system via nscd (and its
+> +    # LD_LIBRARY_PATH), which is why it's usually a very good idea to have nscd
+> +    # enabled (also see the config.nscd.enable description).
+> +    # While there is already an assertion in place complaining loudly about
+> +    # having nssModules configured and nscd disabled, for some reason we still
+> +    # check for nscd being enabled before adding to nssModules.
 
-diff --git a/pkgs/development/tools/jbake/default.nix b/pkgs/development/tools/jbake/default.nix
-index 79054c7f667b..ad127b94960f 100644
---- a/pkgs/development/tools/jbake/default.nix
-+++ b/pkgs/development/tools/jbake/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchzip, makeWrapper, jre }:
- 
- stdenv.mkDerivation rec {
--  version = "2.6.4";
-+  version = "2.6.5";
-   pname = "jbake";
- 
-   src = fetchzip {
-     url = "https://dl.bintray.com/jbake/binary/${pname}-${version}-bin.zip";
--    sha256 = "0zgp0wwxxmi13v5q5jvr610igx2vxg0bwck9j1imnn9ciakg1aaw";
-+    sha256 = "0ripayv1vf4f4ylxr7h9kad2xhy3y98ca8s4p38z7dn8l47zg0qw";
-   };
- 
-   buildInputs = [ makeWrapper jre ];
+@florianjacob as the author of e370e97f3dab410ac460af3cb9974b8df7b3214d, can you elaborate on why we silently disable these nss modules if nscd is disabled, even though there's an assertion in https://github.com/NixOS/nixpkgs/pull/86940/files#diff-5796c52b71eee35842f408f4126430d6R126-R127 which should complain if nss modules are present, but nscd disabled (so nssModules are not respected)?
+
+Maybe instead of silently ignoring these (and breaking dynamic user support, as well as other NSS modules), can't we ask the user to `mkForce system.nssModules = []` in the assertion message if they really doesn't want any external NSS modules?
