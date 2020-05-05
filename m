@@ -1,27 +1,174 @@
-From: "dramaturg" <dramaturg@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
-Date: Tue, 05 May 2020 22:16:49 +0000
-Message-ID: <86927.rc420439524@nixpkgs.nixlore.dev>
-In-Reply-To: <86927.rc420059485@nixpkgs.nixlore.dev>
-References: <86927@nixpkgs.nixlore.dev> <86927.rc420059485@nixpkgs.nixlore.dev>
+Subject: Behavior of `overridePythonAttrs` in `nix-shell`
+Date: Tue, 05 May 2020 22:18:30 +0000
+Message-ID: <87012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420439524
-X-GitHub-Login: dramaturg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87012
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    mv go/bin/cli go/bin/exo
-> +  '';
-> +
-> +  meta = {
-> +    description = "Command-line tool for everything at Exoscale: compute, storage, dns";
-> +    homepage = https://github.com/exoscale/cli;
-> +    license = stdenv.lib.licenses.asl20;
-> +    maintainers = [ "Sebastian Krohn <sebastian.krohn@exoscale.ch>" ];
+## Issue description
 
-The bot is not happy with that. Do I need to create a separate PR for that?
+In section "Overriding Python packages" of the nixpkgs documentation it is said that
+
+> The buildPythonPackage function has a overridePythonAttrs method that can be used to override the package. In the following example we create an environment where we have the blaze package using an older version of pandas. We override first the Python interpreter and pass packageOverrides which contains the overrides for packages in the package set.
+
+But the behavior is not consistent when using `nix-shell` with this.
+
+### Steps to reproduce
+
+The following steps should be reproduced on a set of packages in which the version of `dask` is not 2.15.0, which the current master holds.
+
+First look at this definition, using `overridePythonAttrs`:
+```nix
+{ pkgs ? import <nixpkgs> {} }:
+let python =
+  let packageOverrides = self: super: {
+    dask = super.dask.overridePythonAttrs (old: rec {
+      version = "2.15.0";
+      src = super.fetchPypi {
+        pname = "dask";
+        inherit version;
+        sha256 = "17bca7rdrkvwf8yib7g58hsd7yrmfaslnq10vm9sw9lzcyszl7li";
+      };
+      doCheck = false;
+    });
+  };
+  in pkgs.python3.override {
+    inherit packageOverrides;
+    self = python;
+  };
+in
+python.pkgs.buildPythonPackage rec {
+  pname = "test";
+  version = "0.1";
+  src = ./.;
+  propagatedBuildInputs = [python.pkgs.dask];
+}
+```
+The version of `dask` in the environment created by `nix-shell` for this definition is still not 2.15.0:
+```
+$ ls
+default.nix
+$ nix-shell
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing setuptools-build-hook
+Using setuptoolsBuildPhase
+Using setuptoolsShellHook
+Sourcing pip-install-hook
+Using pipInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing setuptools-check-hook
+Using setuptoolsCheckPhase
+Executing setuptoolsShellHook
+Finished executing setuptoolsShellHook
+
+[nix-shell:...]# python
+Python 3.7.6 (default, Dec 18 2019, 19:23:55)
+[GCC 9.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import dask
+>>> dask.__file__
+'/nix/store/qy6bnk7kgd21f2a7ymwwvknp9sxpfix2-python3.7-dask-2.15.0/lib/python3.7/site-packages/dask/__init__.py'
+>>>
+
+[nix-shell:...]# cat /nix/store/qy6bnk7kgd21f2a7ymwwvknp9sxpfix2-python3.7-dask-2.15.0/lib/python3.7/site-packages/dask/_version.py
+def get_versions(): return {'dirty': False, 'error': None, 'full-revisionid': None, 'version': '2.10.1'}
+```
+Note in the above output how the path is named `python3.7-dask-2.15.0` but the actual version is 2.10.1.
+
+The expected behavior, i.e. installing version 2.15.0 instead, can be achieved by `buildPythonPackage` as in this definition:
+```nix
+{ pkgs ? import <nixpkgs> {} }:
+let python =
+  let packageOverrides = self: super: {
+    dask = super.buildPythonPackage rec {
+      pname = "dask";
+      version = "2.15.0";
+      src = super.fetchPypi {
+        inherit pname version;
+        sha256 = "17bca7rdrkvwf8yib7g58hsd7yrmfaslnq10vm9sw9lzcyszl7li";
+      };
+      checkInputs = with pkgs.python3.pkgs; [ pytest ];
+      propagatedBuildInputs = with pkgs.python3.pkgs; [
+        bokeh cloudpickle dill fsspec numpy pandas partd toolz
+      ];
+      doCheck = false;
+    };
+  };
+  in pkgs.python3.override {
+    inherit packageOverrides;
+    self = python;
+  };
+in
+python.pkgs.buildPythonPackage rec {
+  pname = "test";
+  version = "0.1";
+  src = ./.;
+  propagatedBuildInputs = [python.pkgs.dask];
+}
+```
+With this definition, the version of `dask` in the created environment is expected:
+```
+$ ls
+default.nix
+$ nix-shell
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing setuptools-build-hook
+Using setuptoolsBuildPhase
+Using setuptoolsShellHook
+Sourcing pip-install-hook
+Using pipInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing setuptools-check-hook
+Using setuptoolsCheckPhase
+Executing setuptoolsShellHook
+Finished executing setuptoolsShellHook
+[nix-shell:...]# python
+Python 3.7.6 (default, Dec 18 2019, 19:23:55)
+[GCC 9.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import dask
+>>> dask.__file__
+'/nix/store/wrkfsa8mxvyghgyq17w074qmqqil8158-python3.7-dask-2.15.0/lib/python3.7/site-packages/dask/__init__.py'
+>>>
+
+[nix-shell:...]# cat /nix/store/wrkfsa8mxvyghgyq17w074qmqqil8158-python3.7-dask-2.15.0/lib/python3.7/site-pa
+ckages/dask/_version.py
+
+# This file was generated by 'versioneer.py' (0.16) from
+# revision-control system data, or from the parent directory name of an
+# unpacked source archive. Distribution tarballs contain a pre-generated copy
+# of this file.
+
+import json
+import sys
+
+version_json = '''
+{
+ "dirty": false,
+ "error": null,
+ "full-revisionid": "61eadd440736a5c46a0197450a5072646af916a2",
+ "version": "2.15.0"
+}
+'''  # END VERSION_JSON
+
+
+def get_versions():
+    return json.loads(version_json)
+```
+The effect of the first definition seems to be broken for `nix-shell`, or it should be stated explicitly and clear in the documentation. How do you think?
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87012
