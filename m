@@ -1,8 +1,8 @@
 From: "mothsART" <mothsART@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gspeech: init at 0.9.2
-Date: Tue, 05 May 2020 19:36:19 +0000
-Message-ID: <86641.closed.1588707379@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 19:37:35 +0000
+Message-ID: <86641.reopened.1588707455@nixpkgs.nixlore.dev>
 In-Reply-To: <86641@nixpkgs.nixlore.dev>
 References: <86641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
