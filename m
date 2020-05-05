@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] systemd: build with cryptsetup support, add cryptsetup generators
-Date: Tue, 05 May 2020 14:57:07 +0000
-Message-ID: <66856.rc420175622@nixpkgs.nixlore.dev>
-In-Reply-To: <66856.rc419663424@nixpkgs.nixlore.dev>
-References: <66856@nixpkgs.nixlore.dev> <66856.rc419663424@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 17:50:54 +0000
+Message-ID: <66856.rc420296569@nixpkgs.nixlore.dev>
+In-Reply-To: <66856.r406020984@nixpkgs.nixlore.dev>
+References: <66856@nixpkgs.nixlore.dev> <66856.r406020984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66856#discussion_r420175622
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66856#discussion_r420296569
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-> @@ -10,39 +10,37 @@ stdenv.mkDerivation {
+> @@ -64,30 +62,22 @@ stdenv.mkDerivation {
 > [...]
-> +    sed -i /DEFAULT_PROFILE_DIR/d conf/Makefile.in
-> +    substituteInPlace scripts/lvm2_activation_generator_systemd_red_hat.c \
-> +      --replace /usr/bin/udevadm /run/current-system/systemd/bin/udevadm
->  
-> -  # https://github.com/NixOS/nixpkgs/pull/52597
-> -  # gcc: error: ../../device_mapper/libdevice-mapper.a: No such file or directory
-> -  enableParallelBuilding = false;
-> +    substituteInPlace make.tmpl.in --replace "@systemdsystemunitdir@" "${placeholder "out"}/lib/systemd/system"
+> -    '' + stdenv.lib.optionalString (systemd != null) ''
+> -      # Systemd stuff
+> -      mkdir -p $out/etc/systemd/system $out/lib/systemd/system-generators
+> -      cp scripts/blk_availability_systemd_red_hat.service $out/etc/systemd/system
+> -      cp scripts/lvm2_activation_generator_systemd_red_hat $out/lib/systemd/system-generators
+> -    '';
+> +  installTargets = [ "install" ]
+> +                   ++ stdenv.lib.optionals (udev != null) [ "install_systemd_generators" "install_systemd_units" "install_tmpfiles_configuration"];
 
-You're right. pushed a fixup commit.
+This line deserves a break ;)
