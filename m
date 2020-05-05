@@ -1,54 +1,78 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nixos/avahi: move nss database configuration into avahi module
-Date: Tue, 05 May 2020 22:35:51 +0000
-Message-ID: <87016.patch.fd21793de61b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] nixos/samba: move nss database configuration into samba module
+Date: Tue, 05 May 2020 22:35:52 +0000
+Message-ID: <87016.patch.1fb6c37597d1@nixpkgs.nixlore.dev>
 In-Reply-To: <87016@nixpkgs.nixlore.dev>
 References: <87016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016/commits/fd21793de61bacf8893d7c5f6e7fdd3c76855dfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016/commits/1fb6c37597d12e209798ded07f8c122839b8db67
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/nsswitch.nix                  | 3 ---
- nixos/modules/services/networking/avahi-daemon.nix | 4 ++++
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ nixos/modules/config/nsswitch.nix             | 22 +++++--------------
+ .../services/network-filesystems/samba.nix    |  1 +
+ 2 files changed, 7 insertions(+), 16 deletions(-)
 
 diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
-index 465c910d95b6..556ae3951f74 100644
+index 556ae3951f74..fd8425bfa2ee 100644
 --- a/nixos/modules/config/nsswitch.nix
 +++ b/nixos/modules/config/nsswitch.nix
-@@ -9,15 +9,12 @@ let
-   # only with nscd up and running we can load NSS modules that are not integrated in NSS
-   canLoadExternalModules = config.services.nscd.enable;
-   # XXX Move these to their respective modules
--  nssmdns = canLoadExternalModules && config.services.avahi.nssmdns;
-   nsswins = canLoadExternalModules && config.services.samba.nsswins;
+@@ -4,20 +4,7 @@
  
-   hostArray = mkMerge [
-     (mkBefore [ "files" ])
--    (mkIf nssmdns [ "mdns_minimal [NOTFOUND=return]" ])
-     (mkIf nsswins [ "wins" ])
-     (mkAfter [ "dns" ])
--    (mkIf nssmdns (mkOrder 1501 [ "mdns" ])) # 1501 to ensure it's after dns
-   ];
+ with lib;
  
- in {
-diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
-index ddcfe3d77e2f..c876b252e8cd 100644
---- a/nixos/modules/services/networking/avahi-daemon.nix
-+++ b/nixos/modules/services/networking/avahi-daemon.nix
-@@ -238,6 +238,10 @@ in
-     users.groups.avahi = {};
+-let
+-
+-  # only with nscd up and running we can load NSS modules that are not integrated in NSS
+-  canLoadExternalModules = config.services.nscd.enable;
+-  # XXX Move these to their respective modules
+-  nsswins = canLoadExternalModules && config.services.samba.nsswins;
+-
+-  hostArray = mkMerge [
+-    (mkBefore [ "files" ])
+-    (mkIf nsswins [ "wins" ])
+-    (mkAfter [ "dns" ])
+-  ];
+-
+-in {
++{
+   options = {
  
-     system.nssModules = optional cfg.nssmdns pkgs.nssmdns;
-+    system.nssDatabases.hosts = optionals cfg.nssmdns (mkMerge [
-+      [ "mdns_minimal [NOTFOUND=return]" ]
-+      (mkOrder 1501 [ "mdns" ]) # 1501 to ensure it's after dns
-+    ]);
+     # NSS modules.  Hacky!
+@@ -109,7 +96,7 @@ in {
+     assertions = [
+       {
+         # generic catch if the NixOS module adding to nssModules does not prevent it with specific message.
+-        assertion = config.system.nssModules.path != "" -> canLoadExternalModules;
++        assertion = config.system.nssModules.path != "" -> config.services.nscd.enable;
+         message = "Loading NSS modules from path ${config.system.nssModules.path} requires nscd being enabled.";
+       }
+     ];
+@@ -134,7 +121,10 @@ in {
+       passwd = mkBefore [ "files" ];
+       group = mkBefore [ "files" ];
+       shadow = mkBefore [ "files" ];
+-      hosts = hostArray;
++      hosts = mkMerge [
++        (mkBefore [ "files" ])
++        (mkAfter [ "dns" ])
++      ];
+       services = mkBefore [ "files" ];
+     };
+   };
+diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+index a115590ccaa0..08c912e0fcd4 100644
+--- a/nixos/modules/services/network-filesystems/samba.nix
++++ b/nixos/modules/services/network-filesystems/samba.nix
+@@ -224,6 +224,7 @@ in
+       (mkIf cfg.enable {
  
-     environment.systemPackages = [ pkgs.avahi ];
+         system.nssModules = optional cfg.nsswins samba;
++        system.nssDatabases.hosts = optional cfg.nsswins "wins";
  
+         systemd = {
+           targets.samba = {
