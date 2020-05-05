@@ -1,16 +1,17 @@
-From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add mirror for Flash Player plugin files
-Date: Sun, 26 Apr 2020 20:36:29 +0000
-Message-ID: <59276.c619621188@nixpkgs.nixlore.dev>
-In-Reply-To: <59276@nixpkgs.nixlore.dev>
-References: <59276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpack-convert: 1.0.1 -> 1.0.2
+Date: Tue, 05 May 2020 05:33:33 +0000
+Message-ID: <59438.c623864254@nixpkgs.nixlore.dev>
+In-Reply-To: <59438@nixpkgs.nixlore.dev>
+References: <59438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59276#issuecomment-619621188
-X-GitHub-Login: AleXoundOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59438#issuecomment-623864254
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was hit again (had to _re-pin_ on top of f63bc540cbd).
-Btw, what is the reason not to populate https://cache.nixos.org with store paths of unfree derivations?
+This PR appears to be over a year old, so I am going to go ahead and close it.
+
+But if you'd still like to see this fixed up, please feel free to open a new PR against the current `haskell-updates` branch.
