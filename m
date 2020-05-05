@@ -1,58 +1,36 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: QT Webengine fails to compile on MacOS
-Date: Tue, 05 May 2020 14:37:09 +0000
-Message-ID: <86949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golangci-lint: 1.25.1 -> 1.26.0
+Date: Tue, 05 May 2020 14:52:37 +0000
+Message-ID: <86950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86949
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86950
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Bug Description
 
-The `qtwebengine` component of the `qt5Full` derivation fails to compile on MacOS.
-But in two ways, and I can't tell what causes one or the other to trigger.
+###### Motivation for this change
 
-#### 1st Way
-```
-/nix/store/4p3bds5cknzwg72np1rzyn3jq0962z84-bash-4.4-p23/bin/bash:
-  ../../../../../../../nix/store/1ngwf6wvh9hf1vz3h2h5znqi90fa86q1-clang-wrapper-7.1.0/bin/clang++:
-  No such file or directory
-```
-On command: https://gist.github.com/jakubgs/7e2dceb9f3a9d454cec2d9affd662107
+Also adding some ldflags for the version.
 
-#### 2nd Way
-```
-/bin/sh: ../../../../../../../nix/store/1ngwf6wvh9hf1vz3h2h5znqi90fa86q1-clang-wrapper-7.1.0/bin/clang:
-  /nix/store/4p3bds5cknzwg72np1rzyn3jq0962z84-bash-4.4-p23/bin/bash:
-  bad interpreter: No such file or directory
-```
-On command: https://gist.github.com/jakubgs/e6d02a8277cabd283c36457d59055b86
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-### Steps to Reproduce
+###### Things done
 
-1. Use the `unstable` channel
-2. Run `nix-env -iA nixpkgs.qt5.qtwebengine`
-3. See compilation failure
-
-### Expected behavior
-Compiles.
-
-### Notify maintainers
-@matthewbauer 
-
-### Metadata
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.4.0, macOS 10.15.4`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.4`
- - channels(jenkins): `"nixpkgs-20.09pre221814.10100a97c89"`
- - nixpkgs: `/Users/jenkins/.nix-defexpr/channels/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/86949
+GitHub: https://github.com/NixOS/nixpkgs/pull/86950
+base-commit: 694ac1b127ce34fb3bf5890232e1375b3911867c
