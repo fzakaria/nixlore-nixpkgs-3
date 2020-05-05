@@ -1,22 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fira-code-symbols: 20160811 -> 20191205
-Date: Tue, 05 May 2020 13:09:26 +0000
-Message-ID: <75034.r405756817@nixpkgs.nixlore.dev>
-In-Reply-To: <75034@nixpkgs.nixlore.dev>
-References: <75034@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 14:01:42 +0000
+Message-ID: <75034.rc420133156@nixpkgs.nixlore.dev>
+In-Reply-To: <75034.rc420086505@nixpkgs.nixlore.dev>
+References: <75034@nixpkgs.nixlore.dev> <75034.rc420086505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75034#pullrequestreview-405756817
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75034#discussion_r420133156
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/data/fonts/fira-code/symbols.nix b/pkgs/data/fonts/fira-code/symbols.nix
+> @@ -1,26 +1,36 @@
+> [...]
+>  
+> -fetchzip {
+> -  name = "fira-code-symbols-20160811";
+> +let pythonEnv = python3.withPackages (p: [ p.fontforge ]);
+> +in stdenv.mkDerivation {
+> +  name = "fira-code-symbols-20191205";
+> +  # https://gist.github.com/xieve/d5a01cc59896c3973cb16df9ba8d30d4
+> +  src = ./fira_code_patch.py;
 
-Thanks for making your first contribution! This looks like a great first contribution. Most of the notes here are style/documentation-related.
-
-A few other side notes:
-* Make sure your commits & contributions fit CONTRIBUTING.md (specifically, squash the fira-code-symbols commits together)
-* I'm not 100% sure the python script should be linked as source.
-* Python environment looks a little funky, see comments.
+Agreed. `fetchurl` using the gist commit is better.
