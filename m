@@ -1,38 +1,38 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] nixos/nsswitch cleanup nss modules
-Date: Tue, 05 May 2020 22:35:46 +0000
-Message-ID: <87016@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] nixos/sssd: add to system.nssDatabases.group too
+Date: Tue, 05 May 2020 22:35:47 +0000
+Message-ID: <87016.patch.ecf327d697f4@nixpkgs.nixlore.dev>
+In-Reply-To: <87016@nixpkgs.nixlore.dev>
+References: <87016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016/commits/ecf327d697f477f903980295a9ba0a00301f9ecc
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This moves the remaining NSS modules to their corresponding modules, and contains some follow-up fixes, where we missed adding to the `group` database (as the `passwdArray` was used both for `system.nssDatabases.passed` and `system.nssDatabases.group`).
-
-It also removes the conditional loading of systemd nss modules, as requested in https://github.com/NixOS/nixpkgs/pull/86940#discussion_r420122114.
-
-closes #86350.
-
-###### Motivation for this change
-#86350
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+nixos/modules/config/nsswitch.nix uses `passwdArray` for both `passwd`
+and `group`, but when moving this into the sss module in
+edddc7c82a848f1b1f23344a338b5d56b38178c0, it didn't get split
+appropriately.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87016
-base-commit: 1d02247644a43bd71897dc9fafacf7cb94b37d40
+ nixos/modules/services/misc/sssd.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
+index 77f6ccfe64f0..fbee02b8e244 100644
+--- a/nixos/modules/services/misc/sssd.nix
++++ b/nixos/modules/services/misc/sssd.nix
+@@ -76,9 +76,10 @@ in {
+ 
+       system.nssModules = optional cfg.enable pkgs.sssd;
+       system.nssDatabases = {
++        group = [ "sss" ];
+         passwd = [ "sss" ];
+-        shadow = [ "sss" ];
+         services = [ "sss" ];
++        shadow = [ "sss" ];
+       };
+       services.dbus.packages = [ pkgs.sssd ];
+     })
