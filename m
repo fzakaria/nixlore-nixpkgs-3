@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Tue, 05 May 2020 21:29:47 +0000
-Message-ID: <76653.rc420418070@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 21:45:09 +0000
+Message-ID: <76653.rc420425531@nixpkgs.nixlore.dev>
 In-Reply-To: <76653.rc420383967@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev> <76653.rc420383967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r420418070
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r420425531
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +A derivation can then be written using `agda.mkDerivation`. This has similar arguments to `stdenv.mkDerivation` with the following exceptions:
 > ++ The `buildInputsAgda` should be used for agda library dependencies.
 
-Let's consider typical options for `buildInputs`. You could do it during evaluation by evaluating a predicate like `(p: p ? everythingFile)`, or you could add a `setupHook` in `Agda.mkDerivation` in which Agda derivations will populate some shell variable (":" separated string or a bash array). Latter option should allow a single derivation to potentially provide several libraries.
+I don't understand the `setupHook` thing at all I'm afraid. Are you suggesting populating some shell variable and then trying to get agda to use that shell variable when building? I'm not sure this will work
