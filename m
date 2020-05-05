@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird graphical glitches
-Date: Tue, 05 May 2020 11:40:31 +0000
-Message-ID: <86212.c624004102@nixpkgs.nixlore.dev>
-In-Reply-To: <86212@nixpkgs.nixlore.dev>
-References: <86212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Update Haskell package set to LTS 15.10 (plus other fixes)
+Date: Tue, 05 May 2020 16:42:44 +0000
+Message-ID: <86116.c624166456@nixpkgs.nixlore.dev>
+In-Reply-To: <86116@nixpkgs.nixlore.dev>
+References: <86116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86212#issuecomment-624004102
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86116#issuecomment-624166456
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marius851000: my guess is that you haven't updated the non-working games to a version built against newer nixpkgs, ideally the same as your system.  (The discourse post shows older mesa versions than 20.x, BTW.)
-
-EDIT: previous post shows how to have use old mesa compiled against your current nixpkgs: https://github.com/NixOS/nixpkgs/issues/86212#issuecomment-621328430
+We'll merge https://github.com/NixOS/nixpkgs/pull/86961 next week.
