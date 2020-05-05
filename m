@@ -1,27 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netris: init at 0.52
-Date: Tue, 05 May 2020 16:43:13 +0000
-Message-ID: <85382.rc420252227@nixpkgs.nixlore.dev>
-In-Reply-To: <85382.rc419395908@nixpkgs.nixlore.dev>
-References: <85382@nixpkgs.nixlore.dev> <85382.rc419395908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] forked-daapd: init at 27.2
+Date: Tue, 05 May 2020 17:16:03 +0000
+Message-ID: <85550.c624189371@nixpkgs.nixlore.dev>
+In-Reply-To: <85550@nixpkgs.nixlore.dev>
+References: <85550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85382#discussion_r420252227
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85550#issuecomment-624189371
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/netris/default.nix b/pkgs/games/netris/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    sha256 = "0gmxbpn50pnffidwjchkzph9rh2jm4wfq7hj8msp5vhdq5h0z9hm";
-> +  };
-> +
-> +  buildInputs = [
-> +    ncurses
-> +  ];
-> +
-> +  configurePhase = ''
-
-got it, thanks! :-)
+This PR has way too many options. Check out https://github.com/NixOS/rfcs/pull/42
