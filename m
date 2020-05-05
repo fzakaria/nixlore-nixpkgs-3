@@ -1,35 +1,53 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wxsqlite3: 3.3.1 -> 4.5.1
-Date: Tue, 05 May 2020 17:46:20 +0000
-Message-ID: <86969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wxsqlite3: 3.3.1 -> 4.5.1
+Date: Tue, 05 May 2020 17:46:21 +0000
+Message-ID: <86969.patch.bece8c0db2df@nixpkgs.nixlore.dev>
+In-Reply-To: <86969@nixpkgs.nixlore.dev>
+References: <86969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86969/commits/bece8c0db2df4031d5e0800a56a823fd8ad91d8a
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version update
-
-Includes also package cleanup for wxsqliteplus (https://github.com/NixOS/nixpkgs/issues/77238)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86969
-base-commit: 73dc3fc400141176138c95ea9c3f28750b2608e6
+ .../development/libraries/wxsqlite3/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
+index 70b650eecb1f..9bea7f5e848b 100644
+--- a/pkgs/development/libraries/wxsqlite3/default.nix
++++ b/pkgs/development/libraries/wxsqlite3/default.nix
+@@ -1,20 +1,23 @@
+-{ stdenv, fetchFromGitHub, wxGTK, sqlite
+-, darwin }:
++{ stdenv
++, fetchFromGitHub
++, autoreconfHook
++, wxGTK
++, sqlite
++, darwin
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wxsqlite3";
+-  version = "3.3.1";
++  version = "4.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "utelle";
+     repo = "wxsqlite3";
+     rev = "v${version}";
+-    sha1 = "bb8p58g88nkdcsj3h4acx7h925n2cy9g";
++    sha256 = "0090f7r3blks18vifkna4l890fwaya58ajh9qblbw9065zj5hrm3";
+   };
+ 
+-  preBuild = stdenv.lib.optionalString stdenv.isDarwin ''
+-    cp build28/Info.plist.in build28/wxmac.icns build/
+-  '';
++  nativeBuildInputs = [ autoreconfHook ];
+ 
+   buildInputs = [ wxGTK sqlite ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa darwin.stubs.setfile darwin.stubs.rez darwin.stubs.derez ];
