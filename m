@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Update Haskell package set to LTS 15.10 (plus other fixes)
-Date: Tue, 05 May 2020 16:42:44 +0000
-Message-ID: <86116.c624166456@nixpkgs.nixlore.dev>
-In-Reply-To: <86116@nixpkgs.nixlore.dev>
-References: <86116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_10: 1.10.2 -> 1.10.3
+Date: Tue, 05 May 2020 18:12:58 +0000
+Message-ID: <86103.r406037517@nixpkgs.nixlore.dev>
+In-Reply-To: <86103@nixpkgs.nixlore.dev>
+References: <86103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86116#issuecomment-624166456
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86103#pullrequestreview-406037517
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'll merge https://github.com/NixOS/nixpkgs/pull/86961 next week.
+Approved.
+
+leaf dependency pantheon.nixpkgs-github-update also seems to work
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
