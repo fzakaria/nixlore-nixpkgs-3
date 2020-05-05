@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ansible:_v2.9.2_=E2=86=92_v2.9.7,_v2.8.7_?= =?utf-8?q?=E2=86=92_v2.8.11,_v2.7.15_=E2=86=92_v2.7.17?=
-Date: Tue, 05 May 2020 19:44:36 +0000
-Message-ID: <86980.merged.1588707876@nixpkgs.nixlore.dev>
-In-Reply-To: <86980@nixpkgs.nixlore.dev>
-References: <86980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: fix gtk wrapper
+Date: Tue, 05 May 2020 19:45:44 +0000
+Message-ID: <86960.rc420363099@nixpkgs.nixlore.dev>
+In-Reply-To: <86960.patch.d2ce9cdf4bb3@nixpkgs.nixlore.dev>
+References: <86960@nixpkgs.nixlore.dev> <86960.patch.d2ce9cdf4bb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86980
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86960#discussion_r420363099
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb264a949d08189ce21d1a5e1d03ec0f752732be.
+> diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
+> @@ -2,7 +2,7 @@
+>  , sway-unwrapped, swaybg
+>  , makeWrapper, symlinkJoin, writeShellScriptBin
+>  , withBaseWrapper ? true, extraSessionCommands ? "", dbus
+> -, withGtkWrapper ? false, wrapGAppsHook, gdk-pixbuf
+
+is sway being built without `gdk-pixbuf` support https://github.com/swaywm/sway/blob/876bc9e44c41661664aceee3cf4585b1586afbd9/meson_options.txt#L7?
+You also need `librsvg` https://github.com/swaywm/sway/issues/3559#issuecomment-459989696, if you want svg support.
