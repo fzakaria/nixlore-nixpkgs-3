@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shellFor with callCabal2nix puts all the package's src into the store instead of just package.yaml
-Date: Tue, 05 May 2020 02:58:21 +0000
-Message-ID: <86775.c623807970@nixpkgs.nixlore.dev>
-In-Reply-To: <86775@nixpkgs.nixlore.dev>
-References: <86775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] podman: Don't symlink the $bin output
+Date: Tue, 05 May 2020 03:12:07 +0000
+Message-ID: <86830.c623810312@nixpkgs.nixlore.dev>
+In-Reply-To: <86830@nixpkgs.nixlore.dev>
+References: <86830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86775#issuecomment-623807970
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86830#issuecomment-623810312
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a repro case: https://github.com/expipiplus1/nix-repro-86775
+Changes look good ~~but now the wrapper conflicts with staging-next.~~
