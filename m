@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Tue, 05 May 2020 22:12:16 +0000
-Message-ID: <76653.rc420437538@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 22:16:51 +0000
+Message-ID: <76653.rc420439532@nixpkgs.nixlore.dev>
 In-Reply-To: <76653.rc420376730@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev> <76653.rc420376730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r420437538
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r420439532
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pkgs = [ agda.standard-library ];
 > +  homeLibraries = "path/to/my/package.agda-lib";
 
-I don't think it's a good idea to introduce such an interface. At the very least you should not advertise it on the very first page of the agda manual, before covering how to do the "proper" pure packaging.
+I seem to remember thinking that this was important at some point, though it seems less so now. @laMudri  @turion do you have any thoughts on this?
