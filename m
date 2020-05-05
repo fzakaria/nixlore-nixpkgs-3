@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lv2: 1.16.0 -> 1.18.0
-Date: Tue, 05 May 2020 20:10:20 +0000
-Message-ID: <86985.patch.02065f4298f6@nixpkgs.nixlore.dev>
-In-Reply-To: <86985@nixpkgs.nixlore.dev>
-References: <86985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [haskell-updates] haskellPackages.hlint: Fix build
+Date: Tue, 05 May 2020 20:10:36 +0000
+Message-ID: <86986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86985/commits/02065f4298f6dcefef1a97643b75b6fc12ea2db2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86986
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/lv2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/audio/lv2/default.nix b/pkgs/development/libraries/audio/lv2/default.nix
-index e415aa5e4f23..bb2645beda7f 100644
---- a/pkgs/development/libraries/audio/lv2/default.nix
-+++ b/pkgs/development/libraries/audio/lv2/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lv2";
--  version = "1.16.0";
-+  version = "1.18.0";
- 
-   src = fetchurl {
-     url = "https://lv2plug.in/spec/${pname}-${version}.tar.bz2";
--    sha256 = "1ppippbpdpv13ibs06b0bixnazwfhiw0d0ja6hx42jnkgdyp5hyy";
-+    sha256 = "0gs7401xz23q9vajqr31aa2db8dvssgyh5zrvr4ipa6wig7yb8wh";
-   };
- 
-   nativeBuildInputs = [ pkgconfig wafHook ];
+ hlint 3.0 is shiny and new and is very picky in its dependencies.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86986
+base-commit: d06c4b89b34f2b8922294060a1284c11a8afafb2
