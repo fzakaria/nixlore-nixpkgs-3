@@ -1,20 +1,35 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python37Packages.tensorflow.x86_64-darwin fails to build
-Date: Tue, 05 May 2020 17:42:25 +0000
-Message-ID: <86968.c624204644@nixpkgs.nixlore.dev>
-In-Reply-To: <86968@nixpkgs.nixlore.dev>
-References: <86968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wxsqlite3: 3.3.1 -> 4.5.1
+Date: Tue, 05 May 2020 17:46:20 +0000
+Message-ID: <86969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86968#issuecomment-624204644
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86969
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't seem to add labels here, but this is a macOS/darwin-specific bug.
+###### Motivation for this change
 
-When I asked on the IRC, @LnL7 said:
-> hmm, I think we only have en_US.UTF-8 available in the build
+Version update
 
-...which would certainly explain these sorts of failures, but I'm not really sure how to translate that into something actionable in a PR.
+Includes also package cleanup for wxsqliteplus (https://github.com/NixOS/nixpkgs/issues/77238)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86969
+base-commit: 73dc3fc400141176138c95ea9c3f28750b2608e6
