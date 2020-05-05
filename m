@@ -1,27 +1,22 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
-Date: Tue, 05 May 2020 11:15:40 +0000
-Message-ID: <86900.rc420032885@nixpkgs.nixlore.dev>
-In-Reply-To: <86900.patch.6ac9a9fcb483@nixpkgs.nixlore.dev>
-References: <86900@nixpkgs.nixlore.dev> <86900.patch.6ac9a9fcb483@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 11:16:09 +0000
+Message-ID: <86900.rc420033090@nixpkgs.nixlore.dev>
+In-Reply-To: <86900.patch.da08b22e1aa4@nixpkgs.nixlore.dev>
+References: <86900@nixpkgs.nixlore.dev> <86900.patch.da08b22e1aa4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#discussion_r420032885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#discussion_r420033090
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mariadb/cmake-disable-auth-pam-testing.patch b/pkgs/servers/sql/mariadb/cmake-disable-auth-pam-testing.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index a556b870..918a26f9 100644
-> +--- a/plugin/auth_pam/CMakeLists.txt
-> ++++ b/plugin/auth_pam/CMakeLists.txt
-> +@@ -22,7 +22,6 @@ IF(HAVE_PAM_APPL_H)
-> +                    COMPONENT Server)
-> +   ENDIF()
-> +   IF(TARGET auth_pam OR TARGET auth_pam_v1)
-> +-    ADD_SUBDIRECTORY(testing)
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -87,7 +87,6 @@ in
+>              datadir = /var/lib/mysql
+>              bind-address = 127.0.0.1
+>              port = 3336
+> -            plugin-load-add = auth_socket.so
 
-Please don't just simply disable tests, or worse, add patches disabling tests without any comment on why this is necessary.
+Is `auth_socket.so` now included?
