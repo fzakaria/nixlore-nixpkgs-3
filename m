@@ -1,23 +1,21 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/sshd: Specify SyslogIdentifier= for the systemd service
-Date: Tue, 05 May 2020 09:36:10 +0000
-Message-ID: <86915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: 3.8.0 -> 3.8.1
+Date: Tue, 05 May 2020 09:36:33 +0000
+Message-ID: <86871.r405631726@nixpkgs.nixlore.dev>
+In-Reply-To: <86871@nixpkgs.nixlore.dev>
+References: <86871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86915
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86871#pullrequestreview-405631726
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, the systemd service for the SSH module can log messages with a cumbersome `SYSLOG_IDENTIFIER` such as `chdv2q2p98w22r9jzrhyfd5l22143mq8-unit-script-sshd-pre-start`.
+Approved.
 
-Could we specify an explicit `SyslogIdentifier=` with [`systemd.services.<name>.serviceConfig`](https://nixos.org/nixos/manual/options.html#opt-systemd.services._name_.serviceConfig) to use an easier to use identifier such as `sshd`?
+`python38Packages.aplpy` and `python38Packages.imgaug` can build fine locally, and `python38Packages.apache-airflow` is already broken on master (no new breakage here).
 
-I suggest this because of an undesired behavior in systemd (<https://github.com/systemd/systemd/issues/2913>). Some journal fields such as `_SYSTEMD_UNIT` are not consistently attached to the journal logs making it difficult to work with the journal.
+All good for me.
 
-Notify maintainers
-@edolstra @danbst
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86915
+Reviewed-by: lsix <lsix@users.noreply.github.com>
