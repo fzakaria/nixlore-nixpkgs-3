@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] firefox 75.0 -> 76.0
-Date: Tue, 05 May 2020 15:01:53 +0000
-Message-ID: <86788.c624108708@nixpkgs.nixlore.dev>
-In-Reply-To: <86788@nixpkgs.nixlore.dev>
-References: <86788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: tune generic-builder for more parallel build performance
+Date: Tue, 05 May 2020 15:03:59 +0000
+Message-ID: <86948.r405879391@nixpkgs.nixlore.dev>
+In-Reply-To: <86948@nixpkgs.nixlore.dev>
+References: <86948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86788#issuecomment-624108708
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86948#pullrequestreview-405879391
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not surprising that there are multiple "critical" vulnerabilities fixed: https://www.mozilla.org/en-US/security/advisories/mfsa2020-16/
+This looks sensible to me, but one question:
 
-EDIT: link to beautiful version of release notes, for completeness: https://www.mozilla.org/en-US/firefox/76.0/releasenotes/
+If it is done at the `ghcWithPackages` level, do/can/will we also have the ability to override it per Haskell package? I am suspecting that there might be certain large packages for which we may need to tune down `-j` or `-A` to not consume too much memory on builders that have less than the casual 3 TB RAM.
