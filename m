@@ -1,24 +1,17 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd: use global proxy config in systemd-importd
-Date: Tue, 05 May 2020 15:08:46 +0000
-Message-ID: <75487.rc420184324@nixpkgs.nixlore.dev>
-In-Reply-To: <75487.rc418096016@nixpkgs.nixlore.dev>
-References: <75487@nixpkgs.nixlore.dev> <75487.rc418096016@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 15:09:54 +0000
+Message-ID: <75487.c624113441@nixpkgs.nixlore.dev>
+In-Reply-To: <75487@nixpkgs.nixlore.dev>
+References: <75487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75487#discussion_r420184324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75487#issuecomment-624113441
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -990,6 +992,7 @@ in
->      systemd.targets.remote-fs.unitConfig.X-StopOnReconfiguration = true;
->      systemd.targets.network-online.wantedBy = [ "multi-user.target" ];
->      systemd.services.systemd-binfmt.wants = [ "proc-sys-fs-binfmt_misc.mount" ];
-> +    systemd.services.systemd-importd.environment = proxy_env;
+Can you change the base to `master` and rebase?
 
-I don't know TBH - quickly looking at it, it seems this uses openssl, not libcurl.
-
-Let's only add it for importd for now - we can always add later.
+`nixos-unstable` is a channel, PRs don't go there.
