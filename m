@@ -1,15 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "zhenyavinogradov" <zhenyavinogradov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages-wasm: 1.0 -> 1.1
-Date: Tue, 05 May 2020 05:23:49 +0000
-Message-ID: <86803.c623862213@nixpkgs.nixlore.dev>
-In-Reply-To: <86803@nixpkgs.nixlore.dev>
-References: <86803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pyln-client: init at 0.8.0
+Date: Tue, 05 May 2020 05:32:32 +0000
+Message-ID: <86882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86803#issuecomment-623862213
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86882
+X-GitHub-Login: zhenyavinogradov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/WebAssembly/spec/releases/tag/opam-1.1.1
+###### Motivation for this change
+
+pyln-client is a client library for lightningd daemon: https://pypi.org/project/pyln-client/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86882
+base-commit: d8cf47589028f8d285f20ae1b7cf8e306a0e4b2d
