@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fastai,fastai2: init at 1.0.60, 2020-03-01
-Date: Mon, 04 May 2020 21:59:48 +0000
-Message-ID: <81999.closed.1588629588@nixpkgs.nixlore.dev>
-In-Reply-To: <81999@nixpkgs.nixlore.dev>
-References: <81999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonic-pi: 3.1.0 -> 3.2.0
+Date: Tue, 05 May 2020 14:58:17 +0000
+Message-ID: <82043.c624106464@nixpkgs.nixlore.dev>
+In-Reply-To: <82043@nixpkgs.nixlore.dev>
+References: <82043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81999
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82043#issuecomment-624106464
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated to 3.2.2
