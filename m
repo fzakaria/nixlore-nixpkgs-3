@@ -1,51 +1,102 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos/mysql: add release notes
-Date: Tue, 05 May 2020 07:56:54 +0000
-Message-ID: <86900.patch.a4c7e0f502be@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] nixos/tests/mariadb-galera-mariabackup: fix test script
+Date: Tue, 05 May 2020 07:56:55 +0000
+Message-ID: <86900.patch.963259d4ed34@nixpkgs.nixlore.dev>
 In-Reply-To: <86900@nixpkgs.nixlore.dev>
 References: <86900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900/commits/a4c7e0f502be64f326339d9ed609d24e99b594ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900/commits/963259d4ed340c00a0494de29a20d0da4185f0fa
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+MariaDB 10.4 introduces a number of changes to the authentication
+process, intended to make things easier and more intuitive.
 ---
- nixos/doc/manual/release-notes/rl-2009.xml | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ .../mysql/mariadb-galera-mariabackup.nix      | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 315a2eaeacb6..c52fbdfebe9d 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -61,6 +61,28 @@
-       This is to make it possible to use <literal>podman</literal> instead of <literal>docker</literal>.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      MariaDB has been updated to 10.4, MariaDB Galera to 26.4.
-+      Before you upgrade, it would be best to take a backup of your database.
-+      For MariaDB Galera Cluster, see <link xlink:href="https://mariadb.com/kb/en/upgrading-from-mariadb-103-to-mariadb-104-with-galera-cluster/">Upgrading
-+      from MariaDB 10.3 to MariaDB 10.4 with Galera Cluster</link> instead.
-+      Before doing the upgrade read <link xlink:href="https://mariadb.com/kb/en/upgrading-from-mariadb-103-to-mariadb-104/#incompatible-changes-between-103-and-104">Incompatible
-+      Changes Between 10.3 and 10.4</link>.
-+      After the upgrade you will need to run <literal>mysql_upgrade</literal>.
-+      MariaDB 10.4 introduces a number of changes to the authentication process, intended to make things easier and more
-+      intuitive. See <link xlink:href="https://mariadb.com/kb/en/authentication-from-mariadb-104/">Authentication from MariaDB 10.4</link>.
-+      unix_socket auth plugin does not use a password, and uses the connecting user's UID instead. When a new MariaDB data directory is initialized, two MariaDB users are
-+      created and can be used with new unix_socket auth plugin, as well as traditional mysql_native_password plugin: root@localhost and mysql@localhost. To actually use 
-+      the traditional mysql_native_password plugin method, one must run the following:
-+<programlisting>
-+services.mysql.initialScript = pkgs.writeText "mariadb-init.sql" ''
-+  ALTER USER root@localhost IDENTIFIED VIA mysql_native_password USING PASSWORD("verysecret");
-+'';
-+</programlisting>
-+      When MariaDB data directory is just upgraded (not initialized), the users are not created or modified.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+diff --git a/nixos/tests/mysql/mariadb-galera-mariabackup.nix b/nixos/tests/mysql/mariadb-galera-mariabackup.nix
+index 9b94ae7048cb..cae55878060c 100644
+--- a/nixos/tests/mysql/mariadb-galera-mariabackup.nix
++++ b/nixos/tests/mysql/mariadb-galera-mariabackup.nix
+@@ -55,7 +55,7 @@ in {
+           };
+           galera = {
+             wsrep_on = "ON";
+-            wsrep_debug = "OFF";
++            wsrep_debug = "NONE";
+             wsrep_retry_autocommit = "3";
+             wsrep_provider = "${pkgs.mariadb-galera}/lib/galera/libgalera_smm.so";
+             wsrep_cluster_address = "gcomm://";
+@@ -102,7 +102,7 @@ in {
+           };
+           galera = {
+             wsrep_on = "ON";
+-            wsrep_debug = "OFF";
++            wsrep_debug = "NONE";
+             wsrep_retry_autocommit = "3";
+             wsrep_provider = "${pkgs.mariadb-galera}/lib/galera/libgalera_smm.so";
+             wsrep_cluster_address = "gcomm://galera_01,galera_02,galera_03";
+@@ -149,7 +149,7 @@ in {
+           };
+           galera = {
+             wsrep_on = "ON";
+-            wsrep_debug = "OFF";
++            wsrep_debug = "NONE";
+             wsrep_retry_autocommit = "3";
+             wsrep_provider = "${pkgs.mariadb-galera}/lib/galera/libgalera_smm.so";
+             wsrep_cluster_address = "gcomm://galera_01,galera_02,galera_03";
+@@ -184,17 +184,17 @@ in {
+     galera_03.wait_for_unit("mysql")
+     galera_03.wait_for_open_port(3306)
+     galera_02.succeed(
+-        "sudo -u testuser mysql -u root -e 'use testdb; select test_id from db1;' -N | grep 37"
++        "sudo -u testuser mysql -u testuser -e 'use testdb; select test_id from db1;' -N | grep 37"
+     )
+     galera_02.succeed(
+-        "sudo -u testuser mysql -u root -e 'use testdb; create table db2 (test_id INT, PRIMARY KEY (test_id)) ENGINE = InnoDB;'"
++        "sudo -u testuser mysql -u testuser -e 'use testdb; create table db2 (test_id INT, PRIMARY KEY (test_id)) ENGINE = InnoDB;'"
+     )
+     galera_02.succeed("systemctl stop mysql")
+     galera_01.succeed(
+         "sudo -u testuser mysql -u testuser -e 'use testdb; insert into db2 values (38);'"
+     )
+     galera_03.succeed(
+-        "sudo -u testuser mysql -u root -e 'use testdb; create table db3 (test_id INT, PRIMARY KEY (test_id)) ENGINE = InnoDB;'"
++        "sudo -u testuser mysql -u testuser -e 'use testdb; create table db3 (test_id INT, PRIMARY KEY (test_id)) ENGINE = InnoDB;'"
+     )
+     galera_01.succeed(
+         "sudo -u testuser mysql -u testuser -e 'use testdb; insert into db3 values (39);'"
+@@ -202,22 +202,22 @@ in {
+     galera_02.succeed("systemctl start mysql")
+     galera_02.wait_for_open_port(3306)
+     galera_02.succeed(
+-        "sudo -u testuser mysql -u root -e 'show status' -N | grep 'wsrep_cluster_size.*3'"
++        "sudo -u testuser mysql -u testuser -e 'show status' -N | grep 'wsrep_cluster_size.*3'"
+     )
+     galera_03.succeed(
+-        "sudo -u testuser mysql -u root -e 'show status' -N | grep 'wsrep_local_state_comment.*Synced'"
++        "sudo -u testuser mysql -u testuser -e 'show status' -N | grep 'wsrep_local_state_comment.*Synced'"
+     )
+     galera_01.succeed(
+-        "sudo -u testuser mysql -u root -e 'use testdb; select test_id from db3;' -N | grep 39"
++        "sudo -u testuser mysql -u testuser -e 'use testdb; select test_id from db3;' -N | grep 39"
+     )
+     galera_02.succeed(
+-        "sudo -u testuser mysql -u root -e 'use testdb; select test_id from db2;' -N | grep 38"
++        "sudo -u testuser mysql -u testuser -e 'use testdb; select test_id from db2;' -N | grep 38"
+     )
+     galera_03.succeed(
+-        "sudo -u testuser mysql -u root -e 'use testdb; select test_id from db1;' -N | grep 37"
++        "sudo -u testuser mysql -u testuser -e 'use testdb; select test_id from db1;' -N | grep 37"
+     )
+     galera_01.succeed("sudo -u testuser mysql -u testuser -e 'use testdb; drop table db3;'")
+-    galera_02.succeed("sudo -u testuser mysql -u root -e 'use testdb; drop table db2;'")
+-    galera_03.succeed("sudo -u testuser mysql -u root -e 'use testdb; drop table db1;'")
++    galera_02.succeed("sudo -u testuser mysql -u testuser -e 'use testdb; drop table db2;'")
++    galera_03.succeed("sudo -u testuser mysql -u testuser -e 'use testdb; drop table db1;'")
+   '';
+ })
