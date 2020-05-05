@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: 1.14.1 -> 1.14.2
-Date: Tue, 05 May 2020 10:06:27 +0000
-Message-ID: <86916.patch.d5dd42ca504f@nixpkgs.nixlore.dev>
-In-Reply-To: <86916@nixpkgs.nixlore.dev>
-References: <86916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] opencv: rename and default to opencv4
+Date: Tue, 05 May 2020 10:09:35 +0000
+Message-ID: <86808.c623968355@nixpkgs.nixlore.dev>
+In-Reply-To: <86808@nixpkgs.nixlore.dev>
+References: <86808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86916/commits/d5dd42ca504f2c93e1dbce24b50841530047a5d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86808#issuecomment-623968355
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
-index cf5c878d9c8b..9ee5b6fa6242 100644
---- a/pkgs/development/compilers/go/1.14.nix
-+++ b/pkgs/development/compilers/go/1.14.nix
-@@ -30,11 +30,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.14.1";
-+  version = "1.14.2";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "0xkna02clggcdgl5xxwani62krnf64x6p3hk9k5v9ldh2lhmglia";
-+    sha256 = "0z3zxsnhmsxplnwfw1l9gr6jgglwp50sr3p5njknv9i6jzk89plq";
-   };
- 
-   # perl is used for testing go vet
+@GrahamcOfBorg build olive-editor
