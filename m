@@ -1,40 +1,59 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "akotulski" <akotulski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: v4.3.0 -> v4.4.0
-Date: Tue, 05 May 2020 21:06:13 +0000
-Message-ID: <86999.patch.29f44d005e66@nixpkgs.nixlore.dev>
-In-Reply-To: <86999@nixpkgs.nixlore.dev>
-References: <86999@nixpkgs.nixlore.dev>
+Subject: fwupd in nixos-20.03 is failing to apply some capsules
+Date: Tue, 05 May 2020 21:06:54 +0000
+Message-ID: <87000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86999/commits/29f44d005e662cdc110d5eda1c66f369f0d56121
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87000
+X-GitHub-Login: akotulski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2020-11713
-(cherry picked from commit 6baa4e74bfacf406f463f7ada4132e029341b18b)
----
- pkgs/development/libraries/wolfssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Release in the stable branch is looping when applying capsule and failing.
+It's a known issue that was fixed in the subsequent release (version 1.3.8)
+https://github.com/fwupd/fwupd/issues/1756
+https://github.com/fwupd/fwupd/issues/1764
 
-diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
-index 438b40d91404..2815520f5179 100644
---- a/pkgs/development/libraries/wolfssl/default.nix
-+++ b/pkgs/development/libraries/wolfssl/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wolfssl";
--  version = "4.3.0";
-+  version = "4.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     rev = "v${version}-stable";
--    sha256 = "1gd613k4qh9yhl0d8yh0flqn2cvm9qb5pp2p0khk31b1fh1p4vin";
-+    sha256 = "1bgkxqgxwa5dvi7fkna64wpcs552f3yxvs6fh6d32v7vg88vpfx9";
-   };
- 
-   configureFlags = [ "--enable-all" ];
+**To Reproduce**
+I ran following commands on my thinkpad t470s
+1. `fwdupdmgr update`
+2. restart computer and boot into firmware update
+3. fwdupd got stuck and didn't apply the upgrade
+
+**Expected behavior**
+The fwdupd should finish
+
+**Additional context**
+I used fwupd from unstable and it succeeded (version 1.4)
+```
+nixpkgs.config.packageOverrides = pkgs: { fwupd = unstable.fwupd;}
+```
+
+**Notify maintainers**
+@jtojnar 
+
+**Metadata**
+```
+[:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.35, NixOS, 20.03.1619.ab3adfe1c76 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(akotulski): `"nixos-unstable-20.09pre223023.fce7562cf46"`
+ - channels(root): `"home-manager-20.03, nixos-20.03.1619.ab3adfe1c76, nixos-hardware, nixos-unstable-20.09pre223023.fce7562cf46"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87000
