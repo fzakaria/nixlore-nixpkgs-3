@@ -1,31 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.sysdig: 0.26.6 -> 0.26.7
-Date: Tue, 05 May 2020 10:22:39 +0000
-Message-ID: <86918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.sysdig: 0.26.6 -> 0.26.7
+Date: Tue, 05 May 2020 10:22:40 +0000
+Message-ID: <86918.patch.330693c50205@nixpkgs.nixlore.dev>
+In-Reply-To: <86918@nixpkgs.nixlore.dev>
+References: <86918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86918/commits/330693c50205a398c35f45a09ff5d0bba07f489c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86918
-base-commit: 9cd820f0bc4e2d6665760817092def645a64652f
+ pkgs/os-specific/linux/sysdig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+index b0becd82d19f..59577eb8d519 100644
+--- a/pkgs/os-specific/linux/sysdig/default.nix
++++ b/pkgs/os-specific/linux/sysdig/default.nix
+@@ -5,13 +5,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   pname = "sysdig";
+-  version = "0.26.6";
++  version = "0.26.7";
+ 
+   src = fetchFromGitHub {
+     owner = "draios";
+     repo = "sysdig";
+     rev = version;
+-    sha256 = "1rw9s5lamr02036z26vfmnp5dnn97f00hcnp4xv6gdxim6rpmbz7";
++    sha256 = "09m6j2cl70jxb0k4ydsgrida381bipf0v026xz661152cy23r3ff";
+   };
+ 
+   nativeBuildInputs = [ cmake perl ];
