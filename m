@@ -1,38 +1,34 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dablin: 1.12.0 -> 1.13.0
-Date: Tue, 05 May 2020 22:26:27 +0000
-Message-ID: <87013.patch.d833b20737aa@nixpkgs.nixlore.dev>
-In-Reply-To: <87013@nixpkgs.nixlore.dev>
-References: <87013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf: 3.7 -> 3.8
+Date: Tue, 05 May 2020 22:27:03 +0000
+Message-ID: <87014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87013/commits/d833b20737aa78017bb8b7bb9a1c9c28cbde744e
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87014
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/dablin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is needed by newer versions of `tensorflow` and other ML tools, so we
+should start working on an upgrade of the default versoin in the distribution.
 
-diff --git a/pkgs/applications/radio/dablin/default.nix b/pkgs/applications/radio/dablin/default.nix
-index d365596b9c30..287649ddbe1e 100644
---- a/pkgs/applications/radio/dablin/default.nix
-+++ b/pkgs/applications/radio/dablin/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dablin";
--  version = "1.12.0";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "Opendigitalradio";
-     repo = "dablin";
-     rev = version;
--    sha256 = "0d514ixz062xyyh4k3laxwhn3k3a1l4jq4w7rxf8x46d3743zrf7";
-+    sha256 = "0143jnhwwh4din6mlrkbm8m2wm8vnrlk0yk9r5qcvj70r2314bgq";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87014
+base-commit: 18a6a7783bde81ce166be250835fd3e3914dd004
