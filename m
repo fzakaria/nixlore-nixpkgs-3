@@ -1,12 +1,12 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] systemd: build with cryptsetup support, add cryptsetup generators
-Date: Tue, 05 May 2020 17:56:09 +0000
-Message-ID: <66856.rc420299766@nixpkgs.nixlore.dev>
-In-Reply-To: <66856.patch.29941db6bd33@nixpkgs.nixlore.dev>
-References: <66856@nixpkgs.nixlore.dev> <66856.patch.29941db6bd33@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 17:56:53 +0000
+Message-ID: <66856.rc420300233@nixpkgs.nixlore.dev>
+In-Reply-To: <66856.rc420299766@nixpkgs.nixlore.dev>
+References: <66856@nixpkgs.nixlore.dev> <66856.rc420299766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66856#discussion_r420299766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66856#discussion_r420300233
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    system_config_printer = system-config-printer;  # added 2016-01-03
 > +  systemd-cryptsetup-generator = throw "included into a generic systemd already"; # added 2020-04-30
 
-Shouldn't this be `already included in a generic systemd build`?
+This should communicate the attribute name where the throw is coming from.
