@@ -1,38 +1,64 @@
-From: "toonn" <toonn@toonn.io>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wire-desktop: mac 3.16.3630 -> 3.17.3666
-Date: Tue, 05 May 2020 20:42:28 +0000
-Message-ID: <86992.patch.00e56f998bba@nixpkgs.nixlore.dev>
-In-Reply-To: <86992@nixpkgs.nixlore.dev>
-References: <86992@nixpkgs.nixlore.dev>
+Subject: platformio package broken (on hardened NixOS)
+Date: Tue, 05 May 2020 20:43:00 +0000
+Message-ID: <86993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86992/commits/00e56f998bba59eed4b24312a85628add15f479c
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86993
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b408b8c8e498f132dc13a5841948f942653f0165)
----
- .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index aed465d0311a..fc84bb7144ec 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -20,12 +20,12 @@ let
-   pname = "wire-desktop";
- 
-   version = {
--    x86_64-darwin = "3.16.3630";
-+    x86_64-darwin = "3.17.3666";
-     x86_64-linux = "3.17.2924";
-   }.${system} or throwSystem;
- 
-   sha256 = {
--    x86_64-darwin = "1lnjn45bhd36n9xgx6xx9cggwivvkr2s6r4zai2dwg0aac1bywr5";
-+    x86_64-darwin = "0r3ckfrdx0ah6wn364ii1q1laya2nmmfz9jsikc6ss28lijb6ipn";
-     x86_64-linux = "16f8zawdx7dyrb8hp3fd2j821jj7jlan60knmdlrrk84phlc9ldd";
-   }.${system} or throwSystem;
- 
+The platformio package seems to be broken.
+
+Running the `pio` or `platformio` command after creating a shell `nix-shell -p platformio` creates the following crash:
+```
+** Message: 18:50:17.956: Requires Linux version >= 3.19 built with CONFIG_USER_NS
+** Message: 18:50:17.959: Run: sudo sysctl -w kernel.unprivileged_userns_clone=1
+
+** (process:6731): ERROR **: 18:50:17.960: main: unshare: Operation not permitted
+Trace/breakpoint trap (core dumped)
+```
+**Expected behavior**
+
+For the `pio` command, I expected the help text for the command.
+
+**Additional context**
+
+It seems like this might have to do with the hardening features of NixOS hardened.
+I don't want to disable these features, because they're set to protect my system against attacks.
+
+https://security.stackexchange.com/questions/209529/what-does-enabling-kernel-unprivileged-userns-clone-do
+
+I looked at this briefly, but I'm not yet sure if it's platformio itself doing this or if the wrapping does something that might cause this.
+
+**Notify maintainers**
+
+The original maintainers don't seem to be maintaining this anymore, so I tagged the last/common committers. Let me know if you're interested in looking into this, otherwise I'll remove the mention.
+
+@dotlambda @peterhoeg @fpletz @geistesk
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.7-hardened, NixOS, 20.09pre223023.fce7562cf46 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(rick): `""`
+ - channels(root): `"nixos-20.09pre223023.fce7562cf46, nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86993
