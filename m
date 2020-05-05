@@ -1,12 +1,12 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Tue, 05 May 2020 22:16:51 +0000
-Message-ID: <76653.rc420439532@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 22:27:54 +0000
+Message-ID: <76653.rc420443945@nixpkgs.nixlore.dev>
 In-Reply-To: <76653.rc420376730@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev> <76653.rc420376730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r420439532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r420443945
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pkgs = [ agda.standard-library ];
 > +  homeLibraries = "path/to/my/package.agda-lib";
 
-I seem to remember thinking that this was important at some point, though it seems less so now. @laMudri  @turion do you have any thoughts on this?
+I think it was included as using master versions of libraries is quite common in Agda, and you preferably don't want to rebuild these every time you use them
