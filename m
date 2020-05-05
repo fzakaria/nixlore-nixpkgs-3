@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Mon, 04 May 2020 19:41:03 +0000
-Message-ID: <82920.c623665197@nixpkgs.nixlore.dev>
-In-Reply-To: <82920@nixpkgs.nixlore.dev>
-References: <82920@nixpkgs.nixlore.dev>
+Subject: Re: Package request: onionshare
+Date: Tue, 05 May 2020 15:41:46 +0000
+Message-ID: <83029.closed.1588693306@nixpkgs.nixlore.dev>
+In-Reply-To: <83029@nixpkgs.nixlore.dev>
+References: <83029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-623665197
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83029
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there is a v4l2loopback option that helps with Chromium. Look in v4l2loopback issue tracker or something. (Sorry, on mobile.)
+Closed.
