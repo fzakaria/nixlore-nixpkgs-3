@@ -1,35 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glusterfs: 7.4 -> 7.5
-Date: Tue, 05 May 2020 08:42:31 +0000
-Message-ID: <86905.patch.2e00c42891c9@nixpkgs.nixlore.dev>
-In-Reply-To: <86905@nixpkgs.nixlore.dev>
-References: <86905@nixpkgs.nixlore.dev>
+Subject: gnujump: crashes with segmentation fault
+Date: Tue, 05 May 2020 08:44:38 +0000
+Message-ID: <86906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86905/commits/2e00c42891c9e114b86be7b17f512ce4a7260aef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86906
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/glusterfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+gnujump immediately crashes with a segmentation fault after starting. Before the crash, for a short time a black window opens.
 
-diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
-index 5cc6e5c156b2..fa7574767d88 100644
---- a/pkgs/tools/filesystems/glusterfs/default.nix
-+++ b/pkgs/tools/filesystems/glusterfs/default.nix
-@@ -15,10 +15,10 @@ let
-     #       The command
-     #         find /nix/store/...-glusterfs-.../ -name '*.py' -executable
-     #       can help with finding new Python scripts.
--    version = "7.4";
-+    version = "7.5";
-     name="${baseName}-${version}";
-     url="https://github.com/gluster/glusterfs/archive/v${version}.tar.gz";
--    sha256 = "1f7z1dacnx7pd3ri4nka6851fzhdfandbf94blds8bqfqc1263h6";
-+    sha256 = "1zahld2v1y920i0p25zcn15a593g3bl5sgnmhkdmn7kvk7mx4p93";
-   };
- 
-   buildInputs = [
+**To Reproduce**
+Steps to reproduce the behavior:
+1. nix-shell -p gnujump --run gnujump
+
+**Expected behavior**
+gnujump should not crash.
+
+**Screenshots**
+[video here](https://www.speicherleck.de/iblech/stuff/gnujump-crashes.mkv)
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+@fgaz 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.5, NixOS, 20.09pre222244.22a3bf9fb9e (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.09pre222244.22a3bf9fb9e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: 
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86906
