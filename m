@@ -1,12 +1,12 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Tue, 05 May 2020 21:06:08 +0000
-Message-ID: <76653.rc420406305@nixpkgs.nixlore.dev>
-In-Reply-To: <76653.rc420376730@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev> <76653.rc420376730@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 21:06:39 +0000
+Message-ID: <76653.rc420406579@nixpkgs.nixlore.dev>
+In-Reply-To: <76653.rc420380579@nixpkgs.nixlore.dev>
+References: <76653@nixpkgs.nixlore.dev> <76653.rc420380579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r420406305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r420406579
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,85 @@
 > [...]
 > +```
-> +
-> +If you want to use a library in your home directory (for instance if it doesn't have a nix derivation or is a development version) then an attribute set can be passed into `agda.withPackages` with the following arguments:
-> +
+> +name: my-library
+> +include: .
+> +depends: standard-library
 > +```
-> +agda.withPackages {
-> +  pkgs = [ agda.standard-library ];
-> +  homeLibraries = "path/to/my/package.agda-lib";
+> +- Create the file `~/.agda/defaults` and add any libraries you want to use by default.
+> +
+> +More information can be found [here](https://agda.readthedocs.io/en/v2.6.0.1/tools/package-system.html).
 
-It does do this.
+Have just realised the version on the link is out of date as well
