@@ -1,35 +1,38 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wire-desktop: linux 3.17.2924 -> 3.18.2925, mac 3.17.3666 -> 3.18.3728
-Date: Tue, 05 May 2020 20:44:25 +0000
-Message-ID: <86994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wire-desktop: linux 3.17.2924 -> 3.18.2925
+Date: Tue, 05 May 2020 20:44:26 +0000
+Message-ID: <86994.patch.5d0d3ef8e6bc@nixpkgs.nixlore.dev>
+In-Reply-To: <86994@nixpkgs.nixlore.dev>
+References: <86994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86994/commits/5d0d3ef8e6bcddfd24a67c2314ac6a39d72d52f2
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 84b510775c93a27895a1d2debc3fd7d1583005e6)
-
-###### Motivation for this change
-
-Backport of #86991
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 3e2b6b99bff59aac7e2c961802583d350106192e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86994
-base-commit: 2f9bafaca90acd010cccd0e79e5f27aa7537957e
+ .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index 55a596b3ab29..d478b856381c 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -19,12 +19,12 @@ let
+ 
+   version = {
+     x86_64-darwin = "3.16.3630";
+-    x86_64-linux = "3.16.2923";
++    x86_64-linux = "3.18.2925";
+   }.${system} or throwSystem;
+ 
+   sha256 = {
+     x86_64-darwin = "1lnjn45bhd36n9xgx6xx9cggwivvkr2s6r4zai2dwg0aac1bywr5";
+-    x86_64-linux = "0c8jmlsg2gnxsvly04xj1al80nj52rg4czfdha58sg14x14lyspz";
++    x86_64-linux = "01g39hncj1w0zyfrzv4mgv8npwvx0g0lw99azyai99877b30bm8j";
+   }.${system} or throwSystem;
+ 
+   meta = with stdenv.lib; {
