@@ -1,31 +1,31 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/icingaweb2: Fix php extensions package
-Date: Tue, 05 May 2020 13:39:56 +0000
-Message-ID: <86945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/icingaweb2: Fix php extensions package
+Date: Tue, 05 May 2020 13:39:57 +0000
+Message-ID: <86945.patch.1e1857a9ef8c@nixpkgs.nixlore.dev>
+In-Reply-To: <86945@nixpkgs.nixlore.dev>
+References: <86945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86945/commits/1e1857a9ef8c7fe78df216c29e6848b6945c9ec1
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86945
-base-commit: 5a2e2d77e1d866d0de2cebb03d5c960d4e6c7832
+ nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix b/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
+index d9ad7e9e3d39..bd8e4f065da6 100644
+--- a/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
++++ b/nixos/modules/services/web-apps/icingaweb2/icingaweb2.nix
+@@ -168,7 +168,7 @@ in {
+       ${poolName} = {
+         user = "icingaweb2";
+         phpOptions = ''
+-          extension = ${pkgs.phpPackages.imagick}/lib/php/extensions/imagick.so
++          extension = ${pkgs.phpExtensions.imagick}/lib/php/extensions/imagick.so
+           date.timezone = "${cfg.timezone}"
+         '';
+         settings = mapAttrs (name: mkDefault) {
