@@ -1,17 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.re2: remove at 112.06.00
-Date: Tue, 05 May 2020 20:06:43 +0000
-Message-ID: <86965.r406116562@nixpkgs.nixlore.dev>
-In-Reply-To: <86965@nixpkgs.nixlore.dev>
-References: <86965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monitor: 0.7.1 -> 0.7.2
+Date: Tue, 05 May 2020 20:09:09 +0000
+Message-ID: <86983.c624279559@nixpkgs.nixlore.dev>
+In-Reply-To: <86983@nixpkgs.nixlore.dev>
+References: <86983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86965#pullrequestreview-406116562
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86983#issuecomment-624279559
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> (As a side note, I changed my GitHub username without thinking about the side effect it would have on the nixpkgs I maintain. Should I make a pull request to update it, or leave it as it is now ?
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+It would be great if that attribute was the same as your github username.
