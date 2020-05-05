@@ -1,17 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fprintd, libfprint : update to 1.90.1
-Date: Mon, 04 May 2020 10:25:47 +0000
-Message-ID: <75435.c623383459@nixpkgs.nixlore.dev>
-In-Reply-To: <75435@nixpkgs.nixlore.dev>
-References: <75435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: use global proxy config in systemd-importd
+Date: Tue, 05 May 2020 15:08:46 +0000
+Message-ID: <75487.rc420184324@nixpkgs.nixlore.dev>
+In-Reply-To: <75487.rc418096016@nixpkgs.nixlore.dev>
+References: <75487@nixpkgs.nixlore.dev> <75487.rc418096016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75435#issuecomment-623383459
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75487#discussion_r420184324
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is marked "Works for me" by me, on thinkpad t490s, I had to upgrade my firmware for the fingerprint also (https://github.com/fwupd/fwupd/wiki/LVFS-Testing-remote).. but otherwise... works great...
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -990,6 +992,7 @@ in
+>      systemd.targets.remote-fs.unitConfig.X-StopOnReconfiguration = true;
+>      systemd.targets.network-online.wantedBy = [ "multi-user.target" ];
+>      systemd.services.systemd-binfmt.wants = [ "proc-sys-fs-binfmt_misc.mount" ];
+> +    systemd.services.systemd-importd.environment = proxy_env;
 
-Yes, for some synaptics peripherals, the firmware is not yet out of LVFS testing.
+I don't know TBH - quickly looking at it, it seems this uses openssl, not libcurl.
+
+Let's only add it for importd for now - we can always add later.
