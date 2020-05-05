@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: 1.3.1 -> 1.3.2
-Date: Tue, 05 May 2020 05:20:01 +0000
-Message-ID: <86857.c623861414@nixpkgs.nixlore.dev>
-In-Reply-To: <86857@nixpkgs.nixlore.dev>
-References: <86857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages-wasm: 1.0 -> 1.1
+Date: Tue, 05 May 2020 05:23:49 +0000
+Message-ID: <86803.c623862213@nixpkgs.nixlore.dev>
+In-Reply-To: <86803@nixpkgs.nixlore.dev>
+References: <86803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86857#issuecomment-623861414
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86803#issuecomment-623862213
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and add `autoreconfHook` to `nativeBuildInputs`.
+https://github.com/WebAssembly/spec/releases/tag/opam-1.1.1
