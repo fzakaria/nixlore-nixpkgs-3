@@ -1,40 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gucharmap: 13.0.0 -> 13.0.2
-Date: Tue, 05 May 2020 05:54:27 +0000
-Message-ID: <86885.patch.e144df7e78ef@nixpkgs.nixlore.dev>
-In-Reply-To: <86885@nixpkgs.nixlore.dev>
-References: <86885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] ceph: 14.2.8 -> 14.2.9
+Date: Tue, 05 May 2020 05:56:30 +0000
+Message-ID: <86886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86885/commits/e144df7e78efc74d039a1f8147a3ac105c7bdd69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86886
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/gucharmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit 8a4fcfd48714fbef16068c5886288a724f5b2d06)
+Backport of #86798
 
-diff --git a/pkgs/desktops/gnome-3/core/gucharmap/default.nix b/pkgs/desktops/gnome-3/core/gucharmap/default.nix
-index 927d70345e77..fe24ac8708a0 100644
---- a/pkgs/desktops/gnome-3/core/gucharmap/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gucharmap/default.nix
-@@ -44,7 +44,7 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "gucharmap";
--  version = "13.0.0";
-+  version = "13.0.2";
- 
-   outputs = [ "out" "lib" "dev" "devdoc" ];
- 
-@@ -53,7 +53,7 @@ in stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = pname;
-     rev = version;
--    sha256 = "17arjigs1lw1h428s9g171n0idrpf9ks23sndldsik1zvvwzlldh";
-+    sha256 = "099za9mc6qdq9pwcbjp3d7hxjbaa43vk2w9qw4yiyswl1xq3jw62";
-   };
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86886
+base-commit: e5cb3ef6a13057e5431323e3d78ffc0a98c7b88e
