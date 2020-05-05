@@ -1,40 +1,34 @@
 From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/pantheon: enabling Pantheon takes over defaultSession
-Date: Tue, 05 May 2020 08:47:31 +0000
-Message-ID: <86907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pantheon: mkDefault value for defaultSession
+Date: Tue, 05 May 2020 08:49:10 +0000
+Message-ID: <86908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86908
 X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Pantheon basically forces `defaultSession` to _pantheon_. User must use `lib.mkForce` to override which is an antipattern.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-services.xserver.desktopManager.pantheon.enable = true;
-services.xserver.displayManager.defaultSession = "<not_pantheon>";
-```
-```
-error: The option `services.xserver.displayManager.defaultSession' has conflicting definitions, in `/etc/nixos/xserver.nix' and `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/desktop-managers/pantheon.nix'.
-```
-**Expected behavior**
-`<not_pantheon>` is set as default session
+Fixes https://github.com/NixOS/nixpkgs/issues/86907
+###### Things done
 
-**Notify maintainers**
-@worldofpeace
+Set `defaultSession` using `mkDefault`, not directly, to prevent conflicts.
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-module: pantheon.nix
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/86907
+GitHub: https://github.com/NixOS/nixpkgs/pull/86908
+base-commit: cc91092f7747305646c6f9bff0efb7aeb8afd1bb
