@@ -1,23 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: fix gtk wrapper
-Date: Tue, 05 May 2020 19:33:00 +0000
-Message-ID: <86960.rc420356155@nixpkgs.nixlore.dev>
-In-Reply-To: <86960.rc420345396@nixpkgs.nixlore.dev>
-References: <86960@nixpkgs.nixlore.dev> <86960.rc420345396@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[20.03]_ansible:_v2.8.7_=E2=86=92_v2.8.11,_v2.7.15_?= =?utf-8?q?=E2=86=92_v2.7.17?=
+Date: Tue, 05 May 2020 19:34:40 +0000
+Message-ID: <86981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86960#discussion_r420356155
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86981
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
-> @@ -30,15 +30,17 @@ in symlinkJoin {
->    paths = (optional withBaseWrapper baseWrapper)
->      ++ [ sway-unwrapped ];
->  
-> -  nativeBuildInputs = [ makeWrapper ]
-> -    ++ (optional withGtkWrapper wrapGAppsHook);
+###### Motivation for this change
 
-I've tried a lot of combination to make this works, I'll try to revert this part.
+Backport of #86980
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86981
+base-commit: b273af18687b002381afe937bc1747b37e8e2508
