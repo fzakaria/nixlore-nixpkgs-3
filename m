@@ -1,34 +1,35 @@
-From: "dramaturg" <dramaturg@users.noreply.github.com>
+From: "Sebastian Krohn" <seb@ds.ag>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] exoscale-cli: init at 1.12.0
-Date: Tue, 05 May 2020 11:50:21 +0000
-Message-ID: <86927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dramaturg
+Date: Tue, 05 May 2020 11:50:22 +0000
+Message-ID: <86927.patch.1a6a810d26cc@nixpkgs.nixlore.dev>
+In-Reply-To: <86927@nixpkgs.nixlore.dev>
+References: <86927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927/commits/1a6a810d26ccb0821b0c3000eb771583603d2646
 X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Add a derivation the Exoscales cli tool
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86927
-base-commit: e8c9a804c0bf719f287d2edbef8dbcedb65108d1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4154b2721179..ab57dead5999 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2038,6 +2038,12 @@
+     githubId = 108501;
+     name = "David Pflug";
+   };
++  dramaturg = {
++    email = "seb@ds.ag";
++    github = "dramaturg";
++    githubId = 472846;
++    name = "Sebastian Krohn";
++  };
+   drets = {
+     email = "dmitryrets@gmail.com";
+     github = "drets";
