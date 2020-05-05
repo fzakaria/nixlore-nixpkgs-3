@@ -1,27 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frozen-bubble: install desktop file
-Date: Tue, 05 May 2020 10:20:24 +0000
-Message-ID: <86914.rc420005530@nixpkgs.nixlore.dev>
-In-Reply-To: <86914.rc419988833@nixpkgs.nixlore.dev>
-References: <86914@nixpkgs.nixlore.dev> <86914.rc419988833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.14.1 -> 1.14.2
+Date: Tue, 05 May 2020 10:21:21 +0000
+Message-ID: <86916.c623972980@nixpkgs.nixlore.dev>
+In-Reply-To: <86916@nixpkgs.nixlore.dev>
+References: <86916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86914#discussion_r420005530
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86916#issuecomment-623972980
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/frozen-bubble/default.nix b/pkgs/games/frozen-bubble/default.nix
-> @@ -16,6 +16,27 @@ perlPackages.buildPerlModule {
-> [...]
-> +    Exec=$out/bin/frozen-bubble
-> +    Icon=frozen-bubble
-> +    Terminal=false
-> +    X-MultipleArgs=false
-> +    Type=Application
-> +    Categories=Game;ArcadeGame;
-> +    Keywords=game;bubbles;pop;
-> +    EOF
-
-nix has a `makeDesktopItem` utility to generate desktop entries when upstream hasn't any.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/84801
