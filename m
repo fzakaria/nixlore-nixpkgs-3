@@ -1,27 +1,33 @@
-From: "dramaturg" <dramaturg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
-Date: Tue, 05 May 2020 12:46:06 +0000
-Message-ID: <86927.rc420080316@nixpkgs.nixlore.dev>
-In-Reply-To: <86927.rc420059627@nixpkgs.nixlore.dev>
-References: <86927@nixpkgs.nixlore.dev> <86927.rc420059627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-notifyd: 0.6.0 -> 0.6.1
+Date: Tue, 05 May 2020 12:50:29 +0000
+Message-ID: <86937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420080316
-X-GitHub-Login: dramaturg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86937
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    url = "https://github.com/exoscale/cli.git";
-> +    rev = "${rev}";
-> +    sha256 = "04ym7mfv565icj3lmd2nrvq9asawwmmzg09681pj9py61ws56bxr";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  goPackagePath = "github.com/exoscale/cli";
-> +  subPackages = [ "." ];
+###### Motivation for this change
 
-Doesn't look like it - if I remove this it dumps other binaries (doc) in the resulting `bin/`
+Update to version [0.6.1](https://gitlab.xfce.org/apps/xfce4-notifyd/-/tags/xfce4-notifyd-0.6.1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86937
+base-commit: bc6bad222e6d52491a2c4c8c95c598bf73e7949e
