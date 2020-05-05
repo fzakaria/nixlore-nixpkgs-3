@@ -1,32 +1,88 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.heudiconv: init at 0.8.0
-Date: Tue, 05 May 2020 19:56:28 +0000
-Message-ID: <86984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.heudiconv: init at 0.8.0
+Date: Tue, 05 May 2020 19:56:29 +0000
+Message-ID: <86984.patch.34450eb89a70@nixpkgs.nixlore.dev>
+In-Reply-To: <86984@nixpkgs.nixlore.dev>
+References: <86984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86984/commits/34450eb89a702dafca8e033639057d9377c39b5d
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  One of the CLI scripts (`heudiconv_monitor`) is not working.  It is possible to get this to work by adding the `inotify` package (dsoprea/PyInotify) to Nixpkgs, but this fails some tests and so is perhaps not working correctly, and anyway examining the optional vs mandatory dependencies for `heudiconv` and those used only by this script and its tests suggests `heudiconv_monitor` is optional anyway.
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86984
-base-commit: 4ad2e1c92e6c8cf3702785d9d28f580625f19eb0
+ .../python-modules/heudiconv/default.nix      | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/heudiconv/default.nix
+
+diff --git a/pkgs/development/python-modules/heudiconv/default.nix b/pkgs/development/python-modules/heudiconv/default.nix
+new file mode 100644
+index 000000000000..57451251f4a0
+--- /dev/null
++++ b/pkgs/development/python-modules/heudiconv/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, isPy27
++, pytest
++, mock
++, dcm2niix
++, nibabel
++, pydicom
++, nipype
++, dcmstack
++, etelemetry
++, filelock
++}:
++
++buildPythonPackage rec {
++  version = "0.8.0";
++  pname = "heudiconv";
++
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    #sha256 = "0gzqqa4pzhywdbvks2qjniwhr89sgipl5k7h9hcjs7cagmy9gb05";
++    sha256 = "1r6y93125mc84c09970ifps5xysp8ffp62rwlzili3q2k1m3fh4v";
++  };
++
++  postPatch = ''
++    # doesn't exist as a separate package with Python 3:
++    substituteInPlace heudiconv/info.py --replace "'pathlib'," ""
++  '';
++
++  propagatedBuildInputs = [
++    dcm2niix nibabel pydicom nipype dcmstack etelemetry filelock
++  ];
++
++  checkInputs = [ dcm2niix pytest mock ];
++
++  # test_monitor and test_dlad require 'inotify' and 'datalad' respectively,
++  # and these aren't in Nixpkgs
++  checkPhase = "pytest -k 'not test_dlad and not test_monitor' heudiconv/tests";
++
++  meta = with stdenv.lib; {
++    homepage = https://heudiconv.readthedocs.io;
++    description = "Flexible DICOM converter for organizing imaging data";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5548f8c75a7d..2dcf5666abd4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2915,6 +2915,8 @@ in {
+ 
+   helpdev = callPackage ../development/python-modules/helpdev { };
+ 
++  heudiconv = callPackage ../development/python-modules/heudiconv { };
++
+   hickle = callPackage ../development/python-modules/hickle { };
+ 
+   hiro = callPackage ../development/python-modules/hiro {};
