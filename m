@@ -1,23 +1,15 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/postgresql: Specify SyslogIdentifier= for the systemd service
-Date: Tue, 05 May 2020 09:02:08 +0000
-Message-ID: <86911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] opencv: rename and default to opencv4
+Date: Tue, 05 May 2020 09:09:50 +0000
+Message-ID: <86808.c623943476@nixpkgs.nixlore.dev>
+In-Reply-To: <86808@nixpkgs.nixlore.dev>
+References: <86808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86911
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86808#issuecomment-623943476
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, the systemd service for the PostgreSQL module logs messages with a cumbersome `SYSLOG_IDENTIFIER` such as `01vhcnp2c1jr9vyla2qlqnc35lc3jv1b-unit-script-postgresql-start`.
-
-Could we specify an explicit `SyslogIdentifier=` with [`systemd.services.<name>.serviceConfig`](https://nixos.org/nixos/manual/options.html#opt-systemd.services._name_.serviceConfig) to use an easier to use identifier such as `postgresql`?
-
-I suggest this because of an undesired behavior in systemd (<https://github.com/systemd/systemd/issues/2913>). Some journal fields such as `_SYSTEMD_UNIT` are not consistently attached to the journal logs making it difficult to work with the journal.
-
-Notify maintainers
-@thoughtpolice @danbst
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86911
+@GrahamcOfBorg build libsForQt5.openbr
