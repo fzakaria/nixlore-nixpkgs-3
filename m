@@ -1,36 +1,101 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Guillaume Bouchard" <guillaume.bouchard@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] binutils: 2.31.1 -> 2.34
-Date: Tue, 05 May 2020 15:59:37 +0000
-Message-ID: <86954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] binutils: 2.31.1 -> 2.33.1
+Date: Tue, 05 May 2020 15:59:38 +0000
+Message-ID: <86954.patch.f1bada765eb4@nixpkgs.nixlore.dev>
+In-Reply-To: <86954@nixpkgs.nixlore.dev>
+References: <86954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86954/commits/f1bada765eb4dd08bd052c2aff7d49b42c30f220
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Trying #85951 again as it had to be reverted.
+- I've removed the stack of patch linked to
+https://sourceware.org/bugzilla/show_bug.cgi?id=23428 . The associated
+issue says it is closed and targeted for 2.32.
 
-cc. @flokli @pbogdan @thefloweringash
+- I've ugraded the "no_plugin" patch. The logic changed in
+https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=commitdiff;h=41f37a6fb71f2a3de388108f5cdfca9cbe6e9d51
+and I tried to keep the same logic by disabling everything.
 
-Closes #78204
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It closes https://github.com/NixOS/nixpkgs/issues/78197
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86954
-base-commit: b57016c8c88bdf46883062272baa9bba58b42f94
+ .../tools/misc/binutils/default.nix           | 10 ++-----
+ .../tools/misc/binutils/no-plugins.patch      | 26 ++++++++++---------
+ 2 files changed, 16 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index cd05ea354ca2..e1ff92d00f4a 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -16,7 +16,7 @@ let
+   # Remove gold-symbol-visibility patch when updating, the proper fix
+   # is now upstream.
+   # https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=commitdiff;h=330b90b5ffbbc20c5de6ae6c7f60c40fab2e7a4f;hp=99181ccac0fc7d82e7dabb05dc7466e91f1645d3
+-  version = "2.31.1";
++  version = "2.33.1";
+   basename = "binutils";
+   # The targetPrefix prepended to binary names to allow multiple binuntils on the
+   # PATH to both be usable.
+@@ -31,7 +31,7 @@ let
+   # HACK to ensure that we preserve source from bootstrap binutils to not rebuild LLVM
+   normal-src = stdenv.__bootPackages.binutils-unwrapped.src or (fetchurl {
+     url = "mirror://gnu/binutils/${basename}-${version}.tar.bz2";
+-    sha256 = "1l34hn1zkmhr1wcrgf0d4z7r3najxnw3cx2y2fk7v55zjlk3ik7z";
++    sha256 = "1cmd0riv37bqy9mwbg6n3523qgr8b3bbm5kwj19sjrasl4yq9d0c";
+   });
+ in
+ 
+@@ -68,12 +68,6 @@ stdenv.mkDerivation {
+   [
+     # https://sourceware.org/bugzilla/show_bug.cgi?id=22868
+     ./gold-symbol-visibility.patch
+-
+-    # https://sourceware.org/bugzilla/show_bug.cgi?id=23428
+-    # un-break features so linking against musl doesn't produce crash-only binaries
+-    ./0001-x86-Add-a-GNU_PROPERTY_X86_ISA_1_USED-note-if-needed.patch
+-    ./0001-x86-Properly-merge-GNU_PROPERTY_X86_ISA_1_USED.patch
+-    ./0001-x86-Properly-add-X86_ISA_1_NEEDED-property.patch
+   ] ++ lib.optional stdenv.targetPlatform.isiOS ./support-ios.patch;
+ 
+   outputs = [ "out" "info" "man" ];
+diff --git a/pkgs/development/tools/misc/binutils/no-plugins.patch b/pkgs/development/tools/misc/binutils/no-plugins.patch
+index 9624b7976b70..68cf51b7dd3c 100644
+--- a/pkgs/development/tools/misc/binutils/no-plugins.patch
++++ b/pkgs/development/tools/misc/binutils/no-plugins.patch
+@@ -1,19 +1,21 @@
+-diff -ru binutils-2.27-orig/bfd/plugin.c binutils-2.27/bfd/plugin.c
+---- binutils-2.27-orig/bfd/plugin.c	2016-10-14 17:46:30.791315555 +0200
+-+++ binutils-2.27/bfd/plugin.c	2016-10-14 17:46:38.583298765 +0200
+-@@ -333,6 +333,7 @@
++diff --git a/bfd/plugin.c b/bfd/plugin.c
++index 537ab60311..bfe7957f96 100644
++--- a/bfd/plugin.c
+++++ b/bfd/plugin.c
++@@ -386,6 +386,7 @@ load_plugin (bfd *abfd)
+    if (plugin_program_name == NULL)
+      return found;
+  
+ +#if 0
+-   plugin_dir = concat (BINDIR, "/../lib/bfd-plugins", NULL);
+-   p = make_relative_prefix (plugin_program_name,
+- 			    BINDIR,
+-@@ -364,6 +365,7 @@
+-   free (p);
+-   if (d)
+-     closedir (d);
++   /* Try not to search the same dir twice, by looking at st_dev and
++      st_ino for the dir.  If we are on a file system that always sets
++      st_ino to zero or the actual st_ino is zero we might waste some
++@@ -437,7 +438,7 @@ load_plugin (bfd *abfd)
++       if (found)
++ 	break;
++     }
++-
+ +#endif
+- 
+    return found;
+  }
++ 
