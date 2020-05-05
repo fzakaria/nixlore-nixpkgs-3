@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
-Date: Tue, 05 May 2020 12:09:25 +0000
-Message-ID: <86927.rc420059485@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 12:09:37 +0000
+Message-ID: <86927.rc420059627@nixpkgs.nixlore.dev>
 In-Reply-To: <86927.patch.5e337ad90bfc@nixpkgs.nixlore.dev>
 References: <86927@nixpkgs.nixlore.dev> <86927.patch.5e337ad90bfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420059485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420059627
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
 > @@ -0,0 +1,33 @@
 > [...]
-> +    mv go/bin/cli go/bin/exo
-> +  '';
+> +    url = "https://github.com/exoscale/cli.git";
+> +    rev = "${rev}";
+> +    sha256 = "04ym7mfv565icj3lmd2nrvq9asawwmmzg09681pj9py61ws56bxr";
+> +    fetchSubmodules = true;
+> +  };
 > +
-> +  meta = {
-> +    description = "Command-line tool for everything at Exoscale: compute, storage, dns";
-> +    homepage = https://github.com/exoscale/cli;
-> +    license = stdenv.lib.licenses.asl20;
-> +    maintainers = [ "Sebastian Krohn <sebastian.krohn@exoscale.ch>" ];
+> +  goPackagePath = "github.com/exoscale/cli";
+> +  subPackages = [ "." ];
 
-Aren't you in `maintainers/maintainer-list.nix`?
+Isn't it the default?
