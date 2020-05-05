@@ -1,23 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] opencv: rename and default to opencv4
-Date: Tue, 05 May 2020 10:22:18 +0000
-Message-ID: <86808.c623973381@nixpkgs.nixlore.dev>
-In-Reply-To: <86808@nixpkgs.nixlore.dev>
-References: <86808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.sysdig: 0.26.6 -> 0.26.7
+Date: Tue, 05 May 2020 10:22:39 +0000
+Message-ID: <86918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86808#issuecomment-623973381
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86918
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2Packages.pytmx python37Packages.pytmx python38Packages.pytmx
+###### Motivation for this change
 
-@GrahamcOfBorg build python2Packages.remotecv python37Packages.remotecv python38Packages.remotecv
+###### Things done
 
-@GrahamcOfBorg build python37Packages.baselines
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-@GrahamcOfBorg build python37Packages.rl-coach python38Packages.rl-coach
-
-@GrahamcOfBorg build python37Packages.roboschool python38Packages.roboschool
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86918
+base-commit: 9cd820f0bc4e2d6665760817092def645a64652f
