@@ -1,32 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dablin: 1.12.0 -> 1.13.0
-Date: Tue, 05 May 2020 22:26:26 +0000
-Message-ID: <87013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dablin: 1.12.0 -> 1.13.0
+Date: Tue, 05 May 2020 22:26:27 +0000
+Message-ID: <87013.patch.d833b20737aa@nixpkgs.nixlore.dev>
+In-Reply-To: <87013@nixpkgs.nixlore.dev>
+References: <87013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87013/commits/d833b20737aa78017bb8b7bb9a1c9c28cbde744e
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Tested with eti-cmdline tools + RTL-SDR
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87013
-base-commit: e2e54225bf2bc273b6225dfcf857f61e9c6b45d7
+ pkgs/applications/radio/dablin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/radio/dablin/default.nix b/pkgs/applications/radio/dablin/default.nix
+index d365596b9c30..287649ddbe1e 100644
+--- a/pkgs/applications/radio/dablin/default.nix
++++ b/pkgs/applications/radio/dablin/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dablin";
+-  version = "1.12.0";
++  version = "1.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Opendigitalradio";
+     repo = "dablin";
+     rev = version;
+-    sha256 = "0d514ixz062xyyh4k3laxwhn3k3a1l4jq4w7rxf8x46d3743zrf7";
++    sha256 = "0143jnhwwh4din6mlrkbm8m2wm8vnrlk0yk9r5qcvj70r2314bgq";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
