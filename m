@@ -1,38 +1,32 @@
-From: "toonn" <toonn@toonn.io>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wire-desktop: mac 3.17.3666 -> 3.18.3728
-Date: Tue, 05 May 2020 20:44:27 +0000
-Message-ID: <86994.patch.44170df29d06@nixpkgs.nixlore.dev>
-In-Reply-To: <86994@nixpkgs.nixlore.dev>
-References: <86994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ulauncher: 5.7.3 -> 5.7.5
+Date: Tue, 05 May 2020 20:49:08 +0000
+Message-ID: <86995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86994/commits/44170df29d06fad24748b625d7a52a6c4af66b26
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86995
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9535a4370b08175947ea06871c3f548dbb6aa94b)
----
- .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fixed PR for updating ulauncher (see #86756)
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index d478b856381c..65a8dbdf52ea 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -18,12 +18,12 @@ let
-   pname = "wire-desktop";
- 
-   version = {
--    x86_64-darwin = "3.16.3630";
-+    x86_64-darwin = "3.18.3728";
-     x86_64-linux = "3.18.2925";
-   }.${system} or throwSystem;
- 
-   sha256 = {
--    x86_64-darwin = "1lnjn45bhd36n9xgx6xx9cggwivvkr2s6r4zai2dwg0aac1bywr5";
-+    x86_64-darwin = "0xi3k95yw59xsfavncc1giwxlwjz26z34qm3i604ksjjalvpzy5l";
-     x86_64-linux = "01g39hncj1w0zyfrzv4mgv8npwvx0g0lw99azyai99877b30bm8j";
-   }.${system} or throwSystem;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86995
+base-commit: 19d2c0601bfdf9aec5636c79b0ed49672c0325b3
