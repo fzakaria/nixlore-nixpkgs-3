@@ -1,49 +1,32 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify-tui: 0.18.0 -> 0.19.0
-Date: Tue, 05 May 2020 13:05:34 +0000
-Message-ID: <86939.patch.6898f4936b88@nixpkgs.nixlore.dev>
-In-Reply-To: <86939@nixpkgs.nixlore.dev>
-References: <86939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/systemd: move systemd-provided NSS modules to systemd module
+Date: Tue, 05 May 2020 13:07:02 +0000
+Message-ID: <86940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86939/commits/6898f4936b885710ad890d60bb9dbd1a1adf5370
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86940
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/spotify-tui/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
+#86350
 
-diff --git a/pkgs/applications/audio/spotify-tui/default.nix b/pkgs/applications/audio/spotify-tui/default.nix
-index d29e9e33568b..91acab353892 100644
---- a/pkgs/applications/audio/spotify-tui/default.nix
-+++ b/pkgs/applications/audio/spotify-tui/default.nix
-@@ -2,20 +2,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "spotify-tui";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "Rigellute";
-     repo = "spotify-tui";
-     rev = "v${version}";
--    sha256 = "15icg332iyacdn4ydr4nivblayg4xkcnjh4f0sjnhj4q173v8fq2";
-+    sha256 = "1bdcfkfbvvn262p4j0nb4kvjzzgrvn3kxlif48yipqkkykzsgz6g";
-   };
- 
--  cargoSha256 = "0rw8pj74k88rvcr18837g356lwsn2vdq384yma9df462xd2cw823";
-+  cargoSha256 = "13v2ilmfs9468kavlx6wrsp0dscppxbxgygwpdd35p5hq3vnhl7k";
- 
--  nativeBuildInputs = [ pkgconfig ] ++ stdenv.lib.optionals stdenv.isLinux [ python3 ];
--  buildInputs = [ openssl ]
--    ++ stdenv.lib.optional stdenv.isLinux libxcb
-+  nativeBuildInputs = stdenv.lib.optionals stdenv.isLinux [ pkgconfig python3 ];
-+  buildInputs = [ ]
-+    ++ stdenv.lib.optionals stdenv.isLinux [ openssl libxcb ]
-     ++ stdenv.lib.optionals stdenv.isDarwin [ AppKit Security ];
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86940
+base-commit: 5a2e2d77e1d866d0de2cebb03d5c960d4e6c7832
