@@ -1,29 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "HugoReeves" <HugoReeves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpvScripts.mpris: 0.4 -> 0.5
-Date: Tue, 05 May 2020 20:50:10 +0000
-Message-ID: <86124.rc420397572@nixpkgs.nixlore.dev>
-In-Reply-To: <86124.patch.b0ac6a009b5e@nixpkgs.nixlore.dev>
-References: <86124@nixpkgs.nixlore.dev> <86124.patch.b0ac6a009b5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ipfs: 0.4.23 -> 0.5.0
+Date: Tue, 05 May 2020 22:18:31 +0000
+Message-ID: <86242.rc420440239@nixpkgs.nixlore.dev>
+In-Reply-To: <86242.patch.496899068e92@nixpkgs.nixlore.dev>
+References: <86242@nixpkgs.nixlore.dev> <86242.patch.496899068e92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86124#discussion_r420397572
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86242#discussion_r420440239
+X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/mpris.nix b/pkgs/applications/video/mpv/scripts/mpris.nix
-> @@ -1,28 +1,42 @@
-> [...]
->      rev = version;
-> -    sha256 = "1fr3jvja8s2gdpx8qyk9r17977flms3qpm8zci62nd9r5wjdvr5i";
-> +    sha256 = "07p6li5z38pkfd40029ag2jqx917vyl3ng5p2i4v5a0af14slcnk";
->    };
-> +  # Enables to "make SCRIPTS_DIR=... install" https://github.com/hoyon/mpv-mpris/pull/38
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/hoyon/mpv-mpris/commit/5e00f275a666cc1aea1e93ae46f888293c6e502d.patch";
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -38,7 +38,6 @@ let
+>      wants = [ "ipfs-init.service" ];
+>      # NB: migration must be performed prior to pre-start, else we get the failure message!
+>      preStart = ''
+> -      ipfs repo fsck # workaround for BUG #4212 (https://github.com/ipfs/go-ipfs/issues/4214)
 
-```suggestion
-      url = "https://github.com/hoyon/mpv-mpris/commit/f1482350868bf20e4575f923943ec998469b255e.patch";
-```
+This should likely be amended to `preStart = optionalString cfg.autoMount ''`
