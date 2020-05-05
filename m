@@ -1,32 +1,50 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "Aaron Janse" <aaron@ajanse.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ulauncher: 5.7.3 -> 5.7.5
-Date: Tue, 05 May 2020 20:49:08 +0000
-Message-ID: <86995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ulauncher: 5.7.3 -> 5.7.5
+Date: Tue, 05 May 2020 20:49:09 +0000
+Message-ID: <86995.patch.78e2e5b40da4@nixpkgs.nixlore.dev>
+In-Reply-To: <86995@nixpkgs.nixlore.dev>
+References: <86995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86995/commits/78e2e5b40da401eb0c868d112a265f7d2c48afc3
 X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixed PR for updating ulauncher (see #86756)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86995
-base-commit: 19d2c0601bfdf9aec5636c79b0ed49672c0325b3
+ pkgs/applications/misc/ulauncher/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
+index 34ca82b8d04c..264971d57eef 100644
+--- a/pkgs/applications/misc/ulauncher/default.nix
++++ b/pkgs/applications/misc/ulauncher/default.nix
+@@ -19,13 +19,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "ulauncher";
+-  version = "5.7.3";
++  version = "5.7.5";
+ 
+   disabled = python3Packages.isPy27;
+ 
+   src = fetchurl {
+     url = "https://github.com/Ulauncher/Ulauncher/releases/download/${version}/ulauncher_${version}.tar.gz";
+-    sha256 = "0wq2zsq3496fjfg89q01dsm7sb7kv92sycvqm6ad8z1z2kpisrbh";
++    sha256 = "0xzxyd6qk9v0plh18pgyfrizryklmwi8h3bbvllf5azbqgma29xi";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [
+@@ -99,8 +99,11 @@ python3Packages.buildPythonApplication rec {
+     runHook postCheck
+   '';
+ 
++  # explanation of $GDK_PIXBUF_MODULE_FILE
++  # https://github.com/NixOS/nixpkgs/issues/13537#issuecomment-332327760
+   preFixup = ''
+     gappsWrapperArgs+=(--prefix PATH : "${stdenv.lib.makeBinPath [ wmctrl ]}")
++    gappsWrapperArgs+=(--prefix GDK_PIXBUF_MODULE_FILE : "$(echo ${librsvg.out}/lib/gdk-pixbuf-2.0/*/loaders.cache)")
+   '';
+ 
+   meta = with stdenv.lib; {
