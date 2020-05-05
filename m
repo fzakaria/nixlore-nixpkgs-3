@@ -1,33 +1,33 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] nixos/sssd remove redundant condition
-Date: Tue, 05 May 2020 22:35:56 +0000
-Message-ID: <87016.patch.90bc3ec9b97e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] nixos/nsswitch: improve error message
+Date: Tue, 05 May 2020 22:35:57 +0000
+Message-ID: <87016.patch.23ba50611321@nixpkgs.nixlore.dev>
 In-Reply-To: <87016@nixpkgs.nixlore.dev>
 References: <87016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016/commits/90bc3ec9b97ef3fb0ea6f34916bea1db780f110f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016/commits/23ba50611321035e02f5bfc2f5f809600ccc2f7b
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is all inside a global cfg.enable conditional, so we don't need to
-check here again.
+Show the config option triggering the assertion, so people don't
+necessary lookup the nixpkgs source code.
 ---
- nixos/modules/services/misc/sssd.nix | 2 +-
+ nixos/modules/config/nsswitch.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
-index b9b1b13d7f94..3da99a3b38c1 100644
---- a/nixos/modules/services/misc/sssd.nix
-+++ b/nixos/modules/services/misc/sssd.nix
-@@ -69,7 +69,7 @@ in {
-         mode = "0400";
-       };
+diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
+index 9d1b67d3bbf3..d19d35a48906 100644
+--- a/nixos/modules/config/nsswitch.nix
++++ b/nixos/modules/config/nsswitch.nix
+@@ -99,7 +99,7 @@ with lib;
+         # If disabling nscd is really necessary, it's still possible to opt out
+         # by forcing config.system.nssModules to [].
+         assertion = config.system.nssModules.path != "" -> config.services.nscd.enable;
+-        message = "Loading NSS modules from path ${config.system.nssModules.path} requires nscd being enabled.";
++        message = "Loading NSS modules from system.nssModules (${config.system.nssModules.path}), requires services.nscd.enable being set to true.";
+       }
+     ];
  
--      system.nssModules = optional cfg.enable pkgs.sssd;
-+      system.nssModules = pkgs.sssd;
-       system.nssDatabases = {
-         group = [ "sss" ];
-         passwd = [ "sss" ];
