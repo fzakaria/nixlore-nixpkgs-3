@@ -1,15 +1,17 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Weird graphical glitches
-Date: Tue, 05 May 2020 11:18:50 +0000
-Message-ID: <86212.c623995575@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 11:40:31 +0000
+Message-ID: <86212.c624004102@nixpkgs.nixlore.dev>
 In-Reply-To: <86212@nixpkgs.nixlore.dev>
 References: <86212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86212#issuecomment-623995575
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86212#issuecomment-624004102
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made a bisect, and the first version with problem is b5c1cb2e8a934980efa0c47e13da202f01b38f6b , that upgraded mesa from 19.3.3 to 20.0.1
+@marius851000: my guess is that you haven't updated the non-working games to a version built against newer nixpkgs, ideally the same as your system.  (The discourse post shows older mesa versions than 20.x, BTW.)
+
+EDIT: previous post shows how to have use old mesa compiled against your current nixpkgs: https://github.com/NixOS/nixpkgs/issues/86212#issuecomment-621328430
