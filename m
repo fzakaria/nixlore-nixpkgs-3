@@ -1,37 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kpcli: 3.3 -> 3.4
-Date: Tue, 05 May 2020 18:58:17 +0000
-Message-ID: <86974.patch.0decfd91b442@nixpkgs.nixlore.dev>
-In-Reply-To: <86974@nixpkgs.nixlore.dev>
-References: <86974@nixpkgs.nixlore.dev>
+Subject: Re: Some packages will no longer build with Inkscape 1.0
+Date: Tue, 05 May 2020 19:01:34 +0000
+Message-ID: <86930.c624245563@nixpkgs.nixlore.dev>
+In-Reply-To: <86930@nixpkgs.nixlore.dev>
+References: <86930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86974/commits/0decfd91b4425365796577d19534cf19b1aadd60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86930#issuecomment-624245563
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kpcli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/kpcli/default.nix b/pkgs/tools/security/kpcli/default.nix
-index f56bd59cd9af..09916f85f9e6 100644
---- a/pkgs/tools/security/kpcli/default.nix
-+++ b/pkgs/tools/security/kpcli/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, makeWrapper, perl, perlPackages }:
- 
- stdenv.mkDerivation rec {
--  version = "3.3";
-+  version = "3.4";
-   pname = "kpcli";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/kpcli/${pname}-${version}.pl";
--    sha256 = "1z6dy70d3ag16vgzzafcnxb8gap3wahfmy4vd22fpgbrdd6riph4";
-+    sha256 = "0s46cni16ph93havmkrlai3k13mdppyca1s2bqm751a6rirmsgj0";
-   };
- 
-   buildInputs = [ makeWrapper perl ];
+What is the fix for the individual packages: just remove the `-z` or `--without-gui` option from the command line invocation of `inkscape`?
