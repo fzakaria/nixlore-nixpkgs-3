@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetds: 1.1.26 -> 1.1.33
-Date: Tue, 05 May 2020 04:16:52 +0000
-Message-ID: <86865.r405483515@nixpkgs.nixlore.dev>
-In-Reply-To: <86865@nixpkgs.nixlore.dev>
-References: <86865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enet: 1.3.14 -> 1.3.15
+Date: Tue, 05 May 2020 04:19:07 +0000
+Message-ID: <86854.r405483964@nixpkgs.nixlore.dev>
+In-Reply-To: <86854@nixpkgs.nixlore.dev>
+References: <86854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86865#pullrequestreview-405483515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86854#pullrequestreview-405483964
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Approved.
 
 LGTM
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/86865
-3 packages failed to build:
-python27Packages.pymssql python37Packages.pymssql python38Packages.pymssql
-
-14 packages built:
-check-mssql-health freetds perl528Packages.DBDsybase perl530Packages.DBDsybase pgloader php72Extensions.pdo_dblib php73Extensions.pdo_dblib phpExtensions.pdo_dblib postgresqlPackages.tds_fdw python27Packages.python-sybase rubyPackages.tiny_tds rubyPackages_2_5.tiny_tds rubyPackages_2_7.tiny_tds sqsh
-```
+Result of nixpkgs-review pr 86854 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
+- allegro5
+- dolphinEmuMaster
+- dwarf-fortress-packages.dwarf-fortress-full
+- enet
+- moonlight-embedded
+- stuntrally
+- superTuxKart
+- zeroad
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
