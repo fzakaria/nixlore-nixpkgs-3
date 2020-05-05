@@ -1,23 +1,22 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] systemd: build with cryptsetup support, add cryptsetup generators
-Date: Tue, 05 May 2020 19:51:51 +0000
-Message-ID: <66856.rc420366360@nixpkgs.nixlore.dev>
-In-Reply-To: <66856.rc420299434@nixpkgs.nixlore.dev>
-References: <66856@nixpkgs.nixlore.dev> <66856.rc420299434@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 19:51:54 +0000
+Message-ID: <66856.rc420366387@nixpkgs.nixlore.dev>
+In-Reply-To: <66856.rc420299766@nixpkgs.nixlore.dev>
+References: <66856@nixpkgs.nixlore.dev> <66856.rc420299766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66856#discussion_r420366360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66856#discussion_r420366387
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -168,12 +173,14 @@ in stdenv.mkDerivation {
->      export LC_ALL="en_US.UTF-8";
->      # FIXME: patch this in systemd properly (and send upstream).
->      # already fixed in f00929ad622c978f8ad83590a15a765b4beecac9: (u)mount
-> -    for i in src/remount-fs/remount-fs.c src/core/mount.c src/core/swap.c src/fsck/fsck.c units/emergency.service.in units/rescue.service.in src/journal/cat.c src/shutdown/shutdown.c src/nspawn/nspawn.c src/shared/generator.c units/systemd-logind.service.in units/systemd-nspawn@.service.in; do
-> +    for i in src/cryptsetup/cryptsetup-generator.c src/remount-fs/remount-fs.c src/core/mount.c src/core/swap.c src/fsck/fsck.c units/emergency.service.in units/rescue.service.in src/journal/cat.c src/shutdown/shutdown.c src/nspawn/nspawn.c src/shared/generator.c units/systemd-logind.service.in units/systemd-nspawn@.service.in; do
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -540,6 +540,8 @@ mapAliases ({
+>    surf-webkit2 = surf; # added 2017-04-02
+>    sup = throw "deprecated in 2019-09-10: abandoned by upstream";
+>    system_config_printer = system-config-printer;  # added 2016-01-03
+> +  systemd-cryptsetup-generator = throw "included into a generic systemd already"; # added 2020-04-30
 
-done :-)
+done.
