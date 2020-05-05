@@ -1,46 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] opencv: rename and default to opencv4
-Date: Tue, 05 May 2020 10:54:28 +0000
-Message-ID: <86808.c623986246@nixpkgs.nixlore.dev>
-In-Reply-To: <86808@nixpkgs.nixlore.dev>
-References: <86808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.toggl-cli: relax click version dependency
+Date: Tue, 05 May 2020 10:56:43 +0000
+Message-ID: <86921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86808#issuecomment-623986246
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86921
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To make the checks visible after all the fixes have been commited, I'm executing all of the builds here once more:
+fixes build problem by substituting click==7.0 with click>=7.0.
 
-@GrahamcOfBorg build frei0r
-@GrahamcOfBorg build handbrake
-@GrahamcOfBorg build tambura shotcut soundkonverter ffmpeg-full
-@GrahamcOfBorg build ffmpeg-full
-@GrahamcOfBorg build retroshare
-@GrahamcOfBorg build shotcut
-@GrahamcOfBorg build soundkonverter
-@GrahamcOfBorg build synfigstudio
-@GrahamcOfBorg build saga
-@GrahamcOfBorg build kdenlive
-@GrahamcOfBorg build manim
-@GrahamcOfBorg build mlt
-@GrahamcOfBorg build hydron
-@GrahamcOfBorg build meguca
-@GrahamcOfBorg build libsForQt5.openbr
-@GrahamcOfBorg build liquidsoap
-@GrahamcOfBorg build printrun
-@GrahamcOfBorg build pfstools
-@GrahamcOfBorg build openmvs
-@GrahamcOfBorg build p2pvc
-@GrahamcOfBorg build olive-editor
-@GrahamcOfBorg build python2Packages.gym python37Packages.gym python38Packages.gym
-@GrahamcOfBorg build python2Packages.pydub python37Packages.pydub python38Packages.pydub
-@GrahamcOfBorg build python2Packages.pyglet python37Packages.pyglet python38Packages.pyglet
-@GrahamcOfBorg build python2Packages.pytmx python37Packages.pytmx python38Packages.pytmx
-@GrahamcOfBorg build python2Packages.remotecv python37Packages.remotecv python38Packages.remotecv
-@GrahamcOfBorg build python37Packages.baselines
-~~GrahamcOfBorg build python37Packages.rl-coach python38Packages.rl-coach~~ (broken but not marked as so)
-@GrahamcOfBorg build python37Packages.roboschool python38Packages.roboschool
-@GrahamcOfBorg build python37Packages.moderngl-window
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86921
+base-commit: 499b5feac9dfad6706519b123ce201defd74b2ea
