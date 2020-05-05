@@ -1,37 +1,28 @@
-From: "toonn" <toonn@toonn.io>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wire-desktop: mac 3.16.3630 -> 3.17.3666
-Date: Tue, 05 May 2020 20:40:48 +0000
-Message-ID: <86991.patch.b408b8c8e498@nixpkgs.nixlore.dev>
-In-Reply-To: <86991@nixpkgs.nixlore.dev>
-References: <86991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: move systemd-provided NSS modules to systemd module
+Date: Tue, 05 May 2020 20:41:51 +0000
+Message-ID: <86940.rc420393009@nixpkgs.nixlore.dev>
+In-Reply-To: <86940.rc420374190@nixpkgs.nixlore.dev>
+References: <86940@nixpkgs.nixlore.dev> <86940.rc420374190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86991/commits/b408b8c8e498f132dc13a5841948f942653f0165
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86940#discussion_r420393009
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+> @@ -138,6 +138,10 @@ in
+>  
+>      users.users.resolved.group = "systemd-resolve";
+>  
+> +    # add resolve to nss hosts database if enabled and nscd enabled
+> +    # system.nssModules is configured in nixos/modules/system/boot/systemd.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index aed465d0311a..fc84bb7144ec 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -20,12 +20,12 @@ let
-   pname = "wire-desktop";
- 
-   version = {
--    x86_64-darwin = "3.16.3630";
-+    x86_64-darwin = "3.17.3666";
-     x86_64-linux = "3.17.2924";
-   }.${system} or throwSystem;
- 
-   sha256 = {
--    x86_64-darwin = "1lnjn45bhd36n9xgx6xx9cggwivvkr2s6r4zai2dwg0aac1bywr5";
-+    x86_64-darwin = "0r3ckfrdx0ah6wn364ii1q1laya2nmmfz9jsikc6ss28lijb6ipn";
-     x86_64-linux = "16f8zawdx7dyrb8hp3fd2j821jj7jlan60knmdlrrk84phlc9ldd";
-   }.${system} or throwSystem;
- 
+`dns` is still added with `(mkAfter [ "dns" ])` - try `nix-build nixos/tests/networking.nix --arg networkd true -A dhcpOneIf.driver && result/bin/nixos-run-vms` and `cat /etc/nsswitch.conf` on the client:
+
+```
+cat /etc/nsswitch.conf | grep hosts
+hosts:    files mymachines resolve [!UNAVAIL=return] dns myhostname
+```
