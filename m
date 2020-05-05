@@ -1,17 +1,43 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ksevelyar" <ksevelyar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub efi fails on latest nixos-unstable
-Date: Wed, 29 Apr 2020 22:00:09 +0000
-Message-ID: <61718.c621487975@nixpkgs.nixlore.dev>
-In-Reply-To: <61718@nixpkgs.nixlore.dev>
-References: <61718@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pi-hole
+Date: Tue, 05 May 2020 08:48:30 +0000
+Message-ID: <61617.c623934193@nixpkgs.nixlore.dev>
+In-Reply-To: <61617@nixpkgs.nixlore.dev>
+References: <61617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-621487975
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61617#issuecomment-623934193
+X-GitHub-Login: ksevelyar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Any updates? I would consider assisting, or packaging this myself if not.
 
-https://discourse.nixos.org/t/good-filesystem-for-the-nix-store/3566/10
+Could you explain why you want pi-hole? Why you don't want to use plain dnsmasq? Is it dashboard or performance?
+
+```
+ services.dnsmasq.enable = true;
+  services.dnsmasq.extraConfig = ''
+    domain-needed
+    bogus-priv
+    no-resolv
+
+    server=208.67.220.220
+    server=8.8.4.4
+    
+    listen-address=::1,127.0.0.1,192.168.0.1
+    bind-interfaces
+    
+    cache-size=10000
+    log-queries
+    log-facility=/tmp/ad-block.log
+    local-ttl=300
+
+    conf-file=/etc/nixos/assets/hosts-blocklists/domains.txt
+    addn-hosts=/etc/nixos/assets/hosts-blocklists/hostnames.txt
+  '';
+```
+https://github.com/ksevelyar/dotfiles/blob/b633fa5b725988c8b521e5f99984e25bc13be1e5/modules/router.nix#L36-L55
+
+https://github.com/notracking/hosts-blocklists
