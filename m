@@ -1,35 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] facter: 3.14.9 -> 3.14.10
-Date: Tue, 05 May 2020 04:26:41 +0000
-Message-ID: <86877.patch.5ea27b03f3c4@nixpkgs.nixlore.dev>
-In-Reply-To: <86877@nixpkgs.nixlore.dev>
-References: <86877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: fix vulkan icd filename
+Date: Tue, 05 May 2020 04:33:00 +0000
+Message-ID: <86834.c623851851@nixpkgs.nixlore.dev>
+In-Reply-To: <86834@nixpkgs.nixlore.dev>
+References: <86834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86877/commits/5ea27b03f3c4f8bcce7a8fe62ed5abfe991cace7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86834#issuecomment-623851851
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/facter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+❯  tree /nix/store/7gzpbpxx607s2avdxfmly880w1rqgifk-nvidia-x11-440.82-5.6.10/share/vulkan
+/nix/store/7gzpbpxx607s2avdxfmly880w1rqgifk-nvidia-x11-440.82-5.6.10/share/vulkan
+├── icd.d
+│   └── nvidia_icd.x86_64.json
+└── implicit_layer.d
+    └── nvidia_layers.json
 
-diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
-index d6f7a782824d..0d2d704ea6c2 100644
---- a/pkgs/tools/system/facter/default.nix
-+++ b/pkgs/tools/system/facter/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "facter";
--  version = "3.14.9";
-+  version = "3.14.10";
- 
-   src = fetchFromGitHub {
--    sha256 = "1c8g4fg8c9x816xx3m33njfn9h6ksl8g4rmc20y39v1y9jn72vxk";
-+    sha256 = "0yblz8k30kv9jpfs6bd0hcx5nfr23l7nxyw0q7p7c4ygkx3mb1ji";
-     rev = version;
-     repo = pname;
-     owner = "puppetlabs";
+2 directories, 2 files
+```
