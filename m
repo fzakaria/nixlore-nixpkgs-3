@@ -1,25 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p7zip: fix two CVEs and mark as insecure
-Date: Tue, 05 May 2020 11:25:36 +0000
-Message-ID: <86417.rc420037396@nixpkgs.nixlore.dev>
-In-Reply-To: <86417.patch.aa80b4780d84@nixpkgs.nixlore.dev>
-References: <86417@nixpkgs.nixlore.dev> <86417.patch.aa80b4780d84@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] enlightenment.efl: 1.23.3 -> 1.24.0; new test module
+Date: Tue, 05 May 2020 11:53:02 +0000
+Message-ID: <86519.c624009504@nixpkgs.nixlore.dev>
+In-Reply-To: <86519@nixpkgs.nixlore.dev>
+References: <86519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86417#discussion_r420037396
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86519#issuecomment-624009504
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/p7zip/default.nix b/pkgs/tools/archivers/p7zip/default.nix
-> @@ -49,6 +57,11 @@ stdenv.mkDerivation rec {
->      description = "A port of the 7-zip archiver";
->      platforms = stdenv.lib.platforms.unix;
->      maintainers = [ stdenv.lib.maintainers.raskin ];
-> +    knownVulnerabilities = [
-> +      # p7zip is abandoned, according to this thread on its forums:
-> +      # https://sourceforge.net/p/p7zip/discussion/383043/thread/fa143cf2/#1817
-> +      "p7zip is abandoned and may not receive important security fixes"
+> The fixup should be squashed into the `pythonPackages.python-efl: 1.23.0 -> 1.24.0` commit
 
-Are there any `known` security vulnerabilities though right now?
+Done.
