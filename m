@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgdiplus: 6.0.4 -> 6.0.5
-Date: Tue, 05 May 2020 16:34:48 +0000
-Message-ID: <86959.patch.b0c8c241475f@nixpkgs.nixlore.dev>
-In-Reply-To: <86959@nixpkgs.nixlore.dev>
-References: <86959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sway: fix gtk wrapper
+Date: Tue, 05 May 2020 16:39:35 +0000
+Message-ID: <86960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86959/commits/b0c8c241475f70332b537497e5657397711dddab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86960
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgdiplus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libgdiplus/default.nix b/pkgs/development/libraries/libgdiplus/default.nix
-index 075742e31393..1ff02a8709d4 100644
---- a/pkgs/development/libraries/libgdiplus/default.nix
-+++ b/pkgs/development/libraries/libgdiplus/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgdiplus";
--  version = "6.0.4";
-+  version = "6.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "mono";
-     repo = "libgdiplus";
-     rev = version;
--    sha256 = "1pf3yhwq9qk0w3yv9bb8qlwwqkffg7xb4sgc8yqdnn6pa56i3vmn";
-+    sha256 = "1387lgph5r17viv3rkf5hbksdn435njzmra7s17q0nzk2mkkm68c";
-   };
- 
-   NIX_LDFLAGS = "-lgif";
+The GTK Sway wrapper is broken, to make it works I had to:
+
+ - Add `gtk3` and `glib` in the `buildInputs`
+ - Triggers `gappsWrapperArgsHook` manually
+
+This should fix #67704
+
+cc @primeos @ymarkus
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86960
+base-commit: 4ad2e1c92e6c8cf3702785d9d28f580625f19eb0
