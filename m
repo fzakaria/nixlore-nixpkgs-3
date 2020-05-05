@@ -1,24 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslinux: add uefi support
-Date: Tue, 05 May 2020 02:11:39 +0000
-Message-ID: <85094.rc419829138@nixpkgs.nixlore.dev>
-In-Reply-To: <85094.patch.a09878c20568@nixpkgs.nixlore.dev>
-References: <85094@nixpkgs.nixlore.dev> <85094.patch.a09878c20568@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fetchurl:_don=E2=80=99t_run_=E2=80=98postFetch?= =?utf-8?q?=E2=80=99_on_hashed-mirrors?=
+Date: Tue, 05 May 2020 02:44:59 +0000
+Message-ID: <85410.r405464993@nixpkgs.nixlore.dev>
+In-Reply-To: <85410@nixpkgs.nixlore.dev>
+References: <85410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85094#discussion_r419829138
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85410#pullrequestreview-405464993
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
-> @@ -48,6 +50,10 @@ stdenv.mkDerivation {
->      # fix tests
->      substituteInPlace tests/unittest/include/unittest/unittest.h \
->        --replace /usr/include/ ""
-> +
-> +    # Hack to get `gcc -m32' to work without having 32-bit Glibc headers.
-> +    mkdir gnu-efi/inc/ia32/gnu
+Approved.
 
-Is it possible to use gnu-efi from the nixpkgs package instead of a submodule?
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
