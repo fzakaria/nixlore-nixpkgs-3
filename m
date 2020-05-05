@@ -1,19 +1,19 @@
-From: "reanimus" <reanimus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duosec: fix module [20.03]
-Date: Tue, 05 May 2020 22:18:57 +0000
-Message-ID: <87006.c624336551@nixpkgs.nixlore.dev>
-In-Reply-To: <87006@nixpkgs.nixlore.dev>
-References: <87006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib-networking: 2.64.1 -> 2.64.2
+Date: Tue, 05 May 2020 22:23:14 +0000
+Message-ID: <86888.r406196851@nixpkgs.nixlore.dev>
+In-Reply-To: <86888@nixpkgs.nixlore.dev>
+References: <86888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87006#issuecomment-624336551
-X-GitHub-Login: reanimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86888#pullrequestreview-406196851
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse it's an internet-facing server so I'd prefer to be safe. thanks for the heads up.
+Approved.
 
-I just tested `nixos-rebuild build` with your branch and it no longer errors out. I checked `result/etc/duo/pam_duo.conf` and it has the expected content.
+Changes :woman_shrugging:  https://gitlab.gnome.org/GNOME/glib-networking/-/commit/4741ab834ee47c2c513c8ae90738b8a8b4d83cf9
 
-This looks fine. I'll see about cherry-picking the module now. Thanks!
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
