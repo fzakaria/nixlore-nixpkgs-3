@@ -1,34 +1,31 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] haskell-hlint: drop obsolete override for ghc-8.10.x
-Date: Tue, 05 May 2020 16:41:37 +0000
-Message-ID: <86961.patch.2a60d7246558@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] all-cabal-hashes: update to Hackage at 2020-05-08T08:52:23Z
+Date: Tue, 05 May 2020 16:41:38 +0000
+Message-ID: <86961.patch.93c48507c99d@nixpkgs.nixlore.dev>
 In-Reply-To: <86961@nixpkgs.nixlore.dev>
 References: <86961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86961/commits/2a60d7246558b160156510d8f3d101bd8743eb38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86961/commits/93c48507c99d23e625aa9c207a505bc141e5c7ad
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/configuration-ghc-8.10.x.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/data/misc/hackage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index ff5f1e55063d..9053d2d9e0d2 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -133,11 +133,6 @@ self: super: {
-     sha256 = "0lhs4vx5qg5ldhnyb9z7k0jmxhmd2f34x4xbwv6vsljs9vr02pd8";
-   });
+diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+index 3c1b436fe32f..e937f3a0f702 100644
+--- a/pkgs/data/misc/hackage/default.nix
++++ b/pkgs/data/misc/hackage/default.nix
+@@ -1,6 +1,6 @@
+ { fetchurl }:
  
--  # https://github.com/ndmitchell/hlint/issues/959
--  hlint = super.hlint.override {
--    ghc-lib-parser-ex = addBuildDepend super.ghc-lib-parser-ex super.ghc-lib-parser;
--  };
--
-   # https://github.com/commercialhaskell/pantry/issues/21
-   pantry = appendPatch super.pantry (pkgs.fetchpatch {
-     name = "add-cabal-3.2.x-support.patch";
+ fetchurl {
+-  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/9d50cd974714cdcfdaabd089923b571a66bae55a.tar.gz";
+-  sha256 = "1hv4pxp47850l36ci2ywmc75c95fvdqr3swz9qymy25gd6rbfs9f";
++  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/a734b1438c8379ed3945412538ff4ec49823564c.tar.gz";
++  sha256 = "0y1y818n10fh0qq7cg67p9l293js78fyahk5f6s9w3c21xn9wn8r";
+ }
