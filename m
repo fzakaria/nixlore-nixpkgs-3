@@ -1,12 +1,12 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Tue, 05 May 2020 21:08:43 +0000
-Message-ID: <76653.rc420407558@nixpkgs.nixlore.dev>
-In-Reply-To: <76653.rc420383967@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev> <76653.rc420383967@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2020 21:16:44 +0000
+Message-ID: <76653.rc420411597@nixpkgs.nixlore.dev>
+In-Reply-To: <76653.rc420385047@nixpkgs.nixlore.dev>
+References: <76653@nixpkgs.nixlore.dev> <76653.rc420385047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r420407558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r420411597
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
 > @@ -0,0 +1,85 @@
 > [...]
-> +}
-> +```
-> +
-> +## Writing Agda packages
-> +To write a nix derivation for an agda library, first check that the library has a `*.agda-lib` file.
 > +
 > +A derivation can then be written using `agda.mkDerivation`. This has similar arguments to `stdenv.mkDerivation` with the following exceptions:
 > ++ The `buildInputsAgda` should be used for agda library dependencies.
+> ++ `everythingFile` can be used to specify the location of the `Everything.agda` file, defaulting to `./Everything.agda`. If this file does not exist then either it should be patched in or the `buildPhase` should be overridden (see below).
+> ++ `libraryName` should be the name that appears in the `*.agda-lib` file, defaulting to `pname`.
+> ++ `libraryFile` should be the file name of the `*.agda-lib` file, defaulting to `${libraryName}.agda-lib`.
+> +
+> +The build phase for `agda.mkDerivation` simply runs `agda` on the `Everything.agda` file. If something else is needed to build the package (e.g. `make`) then the `buildPhase` should be overridden (or a `preBuild` or `configurePhase` can be used if there are steps that need to be done prior to checking the `Everything.agda` file). A version of `agda` with the libraries `buildInputsAgda` is available during the build phase. The install phase simply copies all `.agda`, `.agdai` and `.agda-lib` files to the output directory. Again, this can be overridden.
 
-I'm not sure there is a way to recognise agda libraries at the moment, could add a flag like the old builder had. I'm not really sure on the naming, would `agdaBuildInputs` be more in line with the rest of nixpkgs
+Agda with access to the libraries in `buildInputsAgda` is available to the build script (as a `buildInput`
