@@ -1,15 +1,36 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stella: 6.1.1 -> 6.1.2
-Date: Tue, 05 May 2020 21:06:06 +0000
-Message-ID: <86743.c624306102@nixpkgs.nixlore.dev>
-In-Reply-To: <86743@nixpkgs.nixlore.dev>
-References: <86743@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[20.03]_wolfssl:_v4.3.0_=E2=86=92_v4.4.0?=
+Date: Tue, 05 May 2020 21:06:12 +0000
+Message-ID: <86999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86743#issuecomment-624306102
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86999
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@1000101 wonderful, isn't it?
+###### Motivation for this change
+
+Backport #86997
+
+Fixes: CVE-2020-11713
+(cherry picked from commit 6baa4e74bfacf406f463f7ada4132e029341b18b)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86999
+base-commit: 5e6916fbfee11c4804205e1cea0ae526f3958d64
