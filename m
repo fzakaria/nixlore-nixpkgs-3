@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.sysdig: 0.26.6 -> 0.26.7
-Date: Tue, 05 May 2020 10:23:19 +0000
-Message-ID: <86918.c623973801@nixpkgs.nixlore.dev>
-In-Reply-To: <86918@nixpkgs.nixlore.dev>
-References: <86918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] opencv: rename and default to opencv4
+Date: Tue, 05 May 2020 10:26:14 +0000
+Message-ID: <86808.c623974972@nixpkgs.nixlore.dev>
+In-Reply-To: <86808@nixpkgs.nixlore.dev>
+References: <86808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86918#issuecomment-623973801
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86808#issuecomment-623974972
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has fixes for linux 5.6
+@GrahamcOfBorg build python37Packages.moderngl-window
