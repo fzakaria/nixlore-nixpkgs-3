@@ -1,34 +1,25 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "dramaturg" <dramaturg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.xfce4-notifyd: 0.6.0 -> 0.6.1
-Date: Tue, 05 May 2020 12:50:30 +0000
-Message-ID: <86937.patch.4a86636d3317@nixpkgs.nixlore.dev>
-In-Reply-To: <86937@nixpkgs.nixlore.dev>
-References: <86937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
+Date: Tue, 05 May 2020 12:50:33 +0000
+Message-ID: <86927.rc420083058@nixpkgs.nixlore.dev>
+In-Reply-To: <86927.rc420058016@nixpkgs.nixlore.dev>
+References: <86927@nixpkgs.nixlore.dev> <86927.rc420058016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86937/commits/4a86636d33176294b8b883ebb8cd980b5e3efa86
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420083058
+X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenv, fetchurl, buildGo114Package, substituteAll, fetchgit }:
+> +
+> +let
+> +  version = "1.12.0";
+> +  rev = "4b82b898b56ea238eb80ac38da40dc8a460a7de7";
+> +in
+> +buildGo114Package {
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-index 40d9c188fa3d..c9a614888404 100644
---- a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-@@ -4,9 +4,9 @@
- mkXfceDerivation {
-   category = "apps";
-   pname = "xfce4-notifyd";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
--  sha256 = "03lw7zil6pwvx537ibqrynxjz7d6iq6in7vdskrnnn16kfg6hjg2";
-+  sha256 = "18d2q5b54df8j2281lash8gm0826c6apn39q4igfz2zfcyqjh1if";
- 
-   buildInputs = [ exo gtk3 glib libnotify libxfce4ui libxfce4util xfce4-panel xfconf ];
- 
+The tool is developed and built with go 1.14 so I wanted to ensure this derivation is in line with that.
