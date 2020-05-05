@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avfs: 1.1.1 -> 1.1.2
+Subject: Re: [PATCH 0/1] abcl: 1.6.0 -> 1.6.1
 Date: Tue, 05 May 2020 02:56:40 +0000
-Message-ID: <86787.r405467438@nixpkgs.nixlore.dev>
-In-Reply-To: <86787@nixpkgs.nixlore.dev>
-References: <86787@nixpkgs.nixlore.dev>
+Message-ID: <86793.r405467439@nixpkgs.nixlore.dev>
+In-Reply-To: <86793@nixpkgs.nixlore.dev>
+References: <86793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86787#pullrequestreview-405467438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86793#pullrequestreview-405467439
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,7 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 86787 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-- avfs
-- deepin.dde-file-manager
-- deepin.startdde
+Result of nixpkgs-review pr 86793 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- abcl
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
