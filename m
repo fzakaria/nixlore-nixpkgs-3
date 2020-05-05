@@ -1,15 +1,15 @@
-From: "Hodapp87" <Hodapp87@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: 2018-07-01 -> 2020-02-15
-Date: Tue, 05 May 2020 02:38:17 +0000
-Message-ID: <83711.c623804559@nixpkgs.nixlore.dev>
-In-Reply-To: <83711@nixpkgs.nixlore.dev>
-References: <83711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runInLinuxVM, test-driver: disable vmx cpu feature for guest vm
+Date: Tue, 05 May 2020 15:59:39 +0000
+Message-ID: <83920.c624142643@nixpkgs.nixlore.dev>
+In-Reply-To: <83920@nixpkgs.nixlore.dev>
+References: <83920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83711#issuecomment-623804559
-X-GitHub-Login: Hodapp87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83920#issuecomment-624142643
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I approved the changes myself. Merge is probably still waiting on you to fix the merge conflicts
+It is already auto detected by qemu, but the thing is it can crash on different qemu/kvm (kernel) versions in some circumstances, like I had. I think extended CPU features should be explicitly enabled, as host CPU can vary and can result in unexpected behavior.
