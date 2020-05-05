@@ -1,29 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
-Date: Tue, 05 May 2020 13:37:41 +0000
-Message-ID: <86927.rc420114959@nixpkgs.nixlore.dev>
-In-Reply-To: <86927.rc420059627@nixpkgs.nixlore.dev>
-References: <86927@nixpkgs.nixlore.dev> <86927.rc420059627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/icingaweb2: Fix php extensions package
+Date: Tue, 05 May 2020 13:39:56 +0000
+Message-ID: <86945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420114959
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86945
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    url = "https://github.com/exoscale/cli.git";
-> +    rev = "${rev}";
-> +    sha256 = "04ym7mfv565icj3lmd2nrvq9asawwmmzg09681pj9py61ws56bxr";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  goPackagePath = "github.com/exoscale/cli";
-> +  subPackages = [ "." ];
+###### Motivation for this change
 
-Yea I encountered such issue as well once... I'd add a comment right above this that explains this. What I did back when I encountered this is:
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/fa0849d02308ea4d0b646f6fffff07cd042ab810/pkgs/servers/gotify/default.nix#L41-L43
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86945
+base-commit: 5a2e2d77e1d866d0de2cebb03d5c960d4e6c7832
