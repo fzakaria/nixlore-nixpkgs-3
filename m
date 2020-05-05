@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "simonvpe" <simonvpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg_turbo: fix race in tests
-Date: Tue, 05 May 2020 08:53:24 +0000
-Message-ID: <86898.merged.1588668804@nixpkgs.nixlore.dev>
-In-Reply-To: <86898@nixpkgs.nixlore.dev>
-References: <86898@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install steam
+Date: Tue, 05 May 2020 08:58:32 +0000
+Message-ID: <86892.c623938785@nixpkgs.nixlore.dev>
+In-Reply-To: <86892@nixpkgs.nixlore.dev>
+References: <86892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86898
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86892#issuecomment-623938785
+X-GitHub-Login: simonvpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 969ae819f943ff4300d7eb9d9831fb5998b59ddc.
+> Hey @simonvpe, this has already been reported and is fixed in #86619. You just need to wait for the next channel-bump on either 20-03 or unstable.
+
+@maralorn Ah, thank you! How do I monitor which commits get promoted to unstable?
