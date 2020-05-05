@@ -1,64 +1,35 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: platformio package broken (on hardened NixOS)
-Date: Tue, 05 May 2020 20:43:00 +0000
-Message-ID: <86993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wire-desktop: linux 3.17.2924 -> 3.18.2925, mac 3.17.3666 -> 3.18.3728
+Date: Tue, 05 May 2020 20:44:25 +0000
+Message-ID: <86994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86993
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86994
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+(cherry picked from commit 84b510775c93a27895a1d2debc3fd7d1583005e6)
 
-The platformio package seems to be broken.
+###### Motivation for this change
 
-Running the `pio` or `platformio` command after creating a shell `nix-shell -p platformio` creates the following crash:
-```
-** Message: 18:50:17.956: Requires Linux version >= 3.19 built with CONFIG_USER_NS
-** Message: 18:50:17.959: Run: sudo sysctl -w kernel.unprivileged_userns_clone=1
+Backport of #86991
 
-** (process:6731): ERROR **: 18:50:17.960: main: unshare: Operation not permitted
-Trace/breakpoint trap (core dumped)
-```
-**Expected behavior**
+###### Things done
 
-For the `pio` command, I expected the help text for the command.
-
-**Additional context**
-
-It seems like this might have to do with the hardening features of NixOS hardened.
-I don't want to disable these features, because they're set to protect my system against attacks.
-
-https://security.stackexchange.com/questions/209529/what-does-enabling-kernel-unprivileged-userns-clone-do
-
-I looked at this briefly, but I'm not yet sure if it's platformio itself doing this or if the wrapping does something that might cause this.
-
-**Notify maintainers**
-
-The original maintainers don't seem to be maintaining this anymore, so I tagged the last/common committers. Let me know if you're interested in looking into this, otherwise I'll remove the mention.
-
-@dotlambda @peterhoeg @fpletz @geistesk
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.7-hardened, NixOS, 20.09pre223023.fce7562cf46 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(rick): `""`
- - channels(root): `"nixos-20.09pre223023.fce7562cf46, nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/86993
+GitHub: https://github.com/NixOS/nixpkgs/pull/86994
+base-commit: 2f9bafaca90acd010cccd0e79e5f27aa7537957e
