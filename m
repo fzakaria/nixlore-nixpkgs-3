@@ -1,23 +1,17 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdagent: fixing 90s timeout on shutdown
-Date: Wed, 06 May 2020 07:56:29 +0000
-Message-ID: <85853.rc420607740@nixpkgs.nixlore.dev>
-In-Reply-To: <85853.rc420557992@nixpkgs.nixlore.dev>
-References: <85853@nixpkgs.nixlore.dev> <85853.rc420557992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Get rid of go 1.13
+Date: Wed, 06 May 2020 08:50:37 +0000
+Message-ID: <86036.c624522257@nixpkgs.nixlore.dev>
+In-Reply-To: <86036@nixpkgs.nixlore.dev>
+References: <86036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85853#discussion_r420607740
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86036#issuecomment-624522257
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/spice-vdagent/default.nix b/pkgs/applications/virtualization/spice-vdagent/default.nix
-> @@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
->      sha256 = "0n9k2kna2gd1zi6jv45zsp2jlv439nz5l5jjijirxqaycwi74srf";
->    };
->    NIX_CFLAGS_COMPILE = [ "-Wno-error=address-of-packed-member" ];
-> +  patchFlags = [ "-uNp1" ];
-> +  patches = [ ./timeout.diff ];
+I didn't expect Go 1.14 to have as many regressions. Usually Go is pretty good about keeping back-compat compared to other languages. For other languages, we usually keep a few versions around as well.
 
-force push that suggestion.
+@c00w can you link to the revert PR?
