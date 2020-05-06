@@ -1,67 +1,53 @@
-From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
+From: "Keshav Kini" <keshav.kini@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] schismtracker: 20120105 -> 20190805 (#76725)
-Date: Wed, 06 May 2020 07:39:16 +0000
-Message-ID: <87067.patch.d6fcf36e4783@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] afio: package has moved to GitHub
+Date: Wed, 06 May 2020 07:39:17 +0000
+Message-ID: <87067.patch.70b4e2640302@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/d6fcf36e47839eea3acb854c2831b49b6aa03d98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/70b4e2640302b85dfa7ac711b86a2589e0f7411a
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The old homepage and src URLs no longer exist.  The author of the package
+confirms on GitHub that GitHub is now the official homepage (see
+kholtman/afio#12).
 ---
- .../audio/schismtracker/default.nix           | 29 +++++++++----------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+ pkgs/tools/archivers/afio/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/audio/schismtracker/default.nix b/pkgs/applications/audio/schismtracker/default.nix
-index b50dd78ff1ac..36125489e3a2 100644
---- a/pkgs/applications/audio/schismtracker/default.nix
-+++ b/pkgs/applications/audio/schismtracker/default.nix
-@@ -1,30 +1,29 @@
--{ stdenv, fetchurl, alsaLib, python, SDL }:
-+{ stdenv, fetchFromGitHub
-+, autoreconfHook
-+, alsaLib, python, SDL }:
+diff --git a/pkgs/tools/archivers/afio/default.nix b/pkgs/tools/archivers/afio/default.nix
+index e2fe3d90ee6c..3b4eb6a5ea56 100644
+--- a/pkgs/tools/archivers/afio/default.nix
++++ b/pkgs/tools/archivers/afio/default.nix
+@@ -1,12 +1,14 @@
+-{ stdenv, fetchurl } :
++{ stdenv, fetchFromGitHub } :
  
  stdenv.mkDerivation rec {
--  version = "20120105";
-   pname = "schismtracker";
-+  version = "20190805";
+   version = "2.5.2";
+   pname = "afio";
  
 -  src = fetchurl {
--    url = "http://schismtracker.org/dl/${pname}-${version}.tar.bz2";
--    sha256 = "1ny7wv2wxm1av299wvpskall6438wjjpadphmqc7c0h6d0zg5kii";
+-    url = "http://members.chello.nl/~k.holtman/${pname}-${version}.tgz";
+-    sha256 = "1fa29wlqv76hzf8bxp1qpza1r23pm2f3m7rcf0jpwm6z150s2k66";
 +  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0qqps20vvn3rgpg8174bjrrm38gqcci2z5z4c1r1vhbccclahgsd";
++    owner = "kholtman";
++    repo = "afio";
++    rev = "v${version}";
++    sha256 = "1vbxl66r5rp5a1qssjrkfsjqjjgld1cq57c871gd0m4qiq9rmcfy";
    };
  
--  preConfigure = ''
--    # Build fails on Linux with windres.
--    export ac_cv_prog_ac_ct_WINDRES=
--  '';
--
-   configureFlags = [ "--enable-dependency-tracking" ];
+   /*
+@@ -18,7 +20,7 @@ stdenv.mkDerivation rec {
+   installFlags = [ "DESTDIR=$(out)" ];
  
--  buildInputs = [ alsaLib python SDL ];
-+  nativeBuildInputs = [ autoreconfHook python ];
- 
--  enableParallelBuilding = true;
-+  buildInputs = [ alsaLib SDL ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Music tracker application, free reimplementation of Impulse Tracker";
-     homepage = "http://schismtracker.org/";
--    license = stdenv.lib.licenses.gpl2;
-+    license = licenses.gpl2;
-     platforms = [ "x86_64-linux" "i686-linux" ];
--    maintainers = [ stdenv.lib.maintainers.ftrvxmtrx ];
-+    maintainers = with maintainers; [ ftrvxmtrx ];
-   };
- }
+   meta = {
+-    homepage = "http://members.chello.nl/~k.holtman/afio.html";
++    homepage = "https://github.com/kholtman/afio";
+     description = "Fault tolerant cpio archiver targeting backups";
+     platforms = stdenv.lib.platforms.all;
+     /*
