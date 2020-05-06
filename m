@@ -1,29 +1,17 @@
-From: "dramaturg" <dramaturg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
-Date: Wed, 06 May 2020 11:26:39 +0000
-Message-ID: <86927.rc420718118@nixpkgs.nixlore.dev>
-In-Reply-To: <86927.rc420569489@nixpkgs.nixlore.dev>
-References: <86927@nixpkgs.nixlore.dev> <86927.rc420569489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.ldap: remove
+Date: Wed, 06 May 2020 11:34:16 +0000
+Message-ID: <87004.c624596833@nixpkgs.nixlore.dev>
+In-Reply-To: <87004@nixpkgs.nixlore.dev>
+References: <87004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420718118
-X-GitHub-Login: dramaturg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87004#issuecomment-624596833
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  # ensures only the cli binary is built and we don't clutter bin/ with submodules
-> +  subPackages = [ "." ];
-> +
-> +  # we need to rename the resulting binary but can't use buildFlags with -o here
-> +  # because these are passed to "go install" which does not recognize -o
-> +  postBuild = ''
-> +    mv go/bin/cli go/bin/exo
+As per https://github.com/NixOS/nixpkgs/issues/86305#issuecomment-624595960, if there's a more simpler way to test basic functionality, such a VM test would help to verify (some) things are still working. 
 
-`$out` doesn't exist `postInstall` - maybe something with the way go packages are built?
-
-`ls: cannot access '/nix/store/g4ynb45r7w04phmwlw10mgqj0rhz59k8-exoscale-cli-1.12.0': No such file or directory`
+Would you be willing to add a simple VM test on top?
