@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-utils: restore `beforePlugins` option
-Date: Wed, 06 May 2020 23:04:31 +0000
-Message-ID: <87127.merged.1588806271@nixpkgs.nixlore.dev>
-In-Reply-To: <87127@nixpkgs.nixlore.dev>
-References: <87127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.123.0 -> 0.124.0
+Date: Wed, 06 May 2020 23:07:38 +0000
+Message-ID: <87133.merged.1588806458@nixpkgs.nixlore.dev>
+In-Reply-To: <87133@nixpkgs.nixlore.dev>
+References: <87133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87127
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87133
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a12092b6213ad576304ba3d898f42094d321aa93.
+Merged into master as efd676ad34606071cb07ae2463b920e83bb52328.
