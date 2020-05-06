@@ -1,27 +1,39 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
-Date: Wed, 06 May 2020 06:22:43 +0000
-Message-ID: <86927.rc420567879@nixpkgs.nixlore.dev>
-In-Reply-To: <86927.patch.1a6a810d26cc@nixpkgs.nixlore.dev>
-References: <86927@nixpkgs.nixlore.dev> <86927.patch.1a6a810d26cc@nixpkgs.nixlore.dev>
+Subject: Re: platformio package broken (on hardened NixOS)
+Date: Wed, 06 May 2020 06:24:02 +0000
+Message-ID: <86993.c624464260@nixpkgs.nixlore.dev>
+In-Reply-To: <86993@nixpkgs.nixlore.dev>
+References: <86993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420567879
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86993#issuecomment-624464260
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2038,6 +2038,12 @@
->      githubId = 108501;
->      name = "David Pflug";
->    };
-> +  dramaturg = {
-> +    email = "seb@ds.ag";
-> +    github = "dramaturg";
-> +    githubid = 472846;
+Yeah, it does work in that case. So this means I can't use platformio without compromising my security? I've tried with sudo, but if I try to setup a new project I'm not sure where it ends up. Of course, using sudo is not a preferable solution either.
 
-```suggestion
-    githubId = 472846;
 ```
+$ sudo pio project init --board d1_mini
+
+The current working directory / will be used for the project.
+
+The next files/directories have been created in /
+include - Put project header files here
+lib - Put here project specific (private) libraries
+src - Put project source files here
+platformio.ini - Project Configuration File
+
+Project has been successfully initialized! Useful commands:
+`pio run` - process/build project from the current directory
+`pio run --target upload` or `pio run -t upload` - upload firmware to a target
+`pio run --target clean` - clean project (remove compiled files)
+`pio run --help` - additional information
+```
+
+I guess I can temporarily enable the unprivileged userns clone when I want to use platformio, but it's a workaround at best.
+
+The message comes from [here](https://github.com/NixOS/nixpkgs/blob/54eb2d10184124a8bd6cc01ff815c30aa8aebf35/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c#L111), indeed from the fhsenv.
+
+I guess this isn't resolved then, but I'm also unsure if anything can be done about it or that I should just tread carefully whenever using any package that creates an fhsenv.
