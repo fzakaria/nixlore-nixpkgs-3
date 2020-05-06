@@ -1,37 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "helinko" <helinko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.aiohttp-socks: 0.3.7 -> 0.3.9
-Date: Wed, 06 May 2020 14:22:25 +0000
-Message-ID: <87105.patch.1dcc0f370b19@nixpkgs.nixlore.dev>
-In-Reply-To: <87105@nixpkgs.nixlore.dev>
-References: <87105@nixpkgs.nixlore.dev>
+Subject: zap fails to start
+Date: Wed, 06 May 2020 14:28:01 +0000
+Message-ID: <87106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87105/commits/1dcc0f370b192d8eefe70a14408fe46d47a7cec3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87106
+X-GitHub-Login: helinko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiohttp-socks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+The package `zap` for ZAProxy seems to be broken. It's at least missing Java in the path, but even after installing `jre` or `jdk` separately it just starts up a grey screen with no errors to the console.
 
-diff --git a/pkgs/development/python-modules/aiohttp-socks/default.nix b/pkgs/development/python-modules/aiohttp-socks/default.nix
-index 392c77036ca3..7b0bfe80684a 100644
---- a/pkgs/development/python-modules/aiohttp-socks/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-socks/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "aiohttp-socks";
--  version = "0.3.7";
-+  version = "0.3.9";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "aiohttp_socks";
--    sha256 = "00zqlkhfrp1jczgjppaksriidyfshnj0jvrcryn1x77dmy73m023";
-+    sha256 = "1mn2ng66951mri49f99zh3660j83kvqhr6dpx90s9fkjwk83hmjy";
-   };
- 
-   propagatedBuildInputs = [ aiohttp attrs ];
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install zap
+2. Run it simply as `zap`
+
+**Notify maintainers**
+
+@mogorman
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.35, NixOS, 20.03.1619.ab3adfe1c76 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.03.1619.ab3adfe1c76"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: zap
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87106
