@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.tyxml: 4.3.0 -> 4.4.0
-Date: Wed, 06 May 2020 05:36:02 +0000
-Message-ID: <87057.patch.f014f4093bff@nixpkgs.nixlore.dev>
-In-Reply-To: <87057@nixpkgs.nixlore.dev>
-References: <87057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/shells-environment: Add environment.homeLocalBinInPath
+Date: Wed, 06 May 2020 05:57:56 +0000
+Message-ID: <87058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87057/commits/f014f4093bffd1ac58af744f7fd3099c7d55f5cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87058
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/tyxml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/tyxml/default.nix b/pkgs/development/ocaml-modules/tyxml/default.nix
-index 0d0d43229f89..5d5e7dedd233 100644
---- a/pkgs/development/ocaml-modules/tyxml/default.nix
-+++ b/pkgs/development/ocaml-modules/tyxml/default.nix
-@@ -2,11 +2,11 @@
- 
- buildDunePackage rec {
-   pname = "tyxml";
--  version = "4.3.0";
-+  version = "4.4.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ocsigen/tyxml/releases/download/${version}/tyxml-${version}.tbz";
--    sha256 = "1hxzppfvsdls2y8qiwvz31hmffzh2hgglf01am1vzf2f31mxf6vf";
-+    sha256 = "0c150h2f4c4id73ickkdqkir3jya66m6c7f5jxlp4caw9bfr8qsi";
-   };
- 
-   propagatedBuildInputs = [ uutf re ];
+`~/.local/bin` is a common place to put arbitrary user scripts that's replacing the old `~/bin`. This commit makes it easy to add that directory to the user's `PATH`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87058
+base-commit: ee8cde8d1cc4faea6502ffac90af20bfe86328a2
