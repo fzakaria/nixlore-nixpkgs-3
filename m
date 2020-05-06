@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] Gnome 3.36.2
-Date: Wed, 06 May 2020 21:05:20 +0000
-Message-ID: <86661.c624890723@nixpkgs.nixlore.dev>
-In-Reply-To: <86661@nixpkgs.nixlore.dev>
-References: <86661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacebar: init at v0.5.0
+Date: Wed, 06 May 2020 22:02:15 +0000
+Message-ID: <86556.c624914506@nixpkgs.nixlore.dev>
+In-Reply-To: <86556@nixpkgs.nixlore.dev>
+References: <86556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86661#issuecomment-624890723
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86556#issuecomment-624914506
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not yet, we haven't upgrade gdm yet. I would guess it won't be a problem, but absolutely something to watch out for.
+Sorry to tag @ryantm @Lassulus @LnL7, hope you don't mind 😊 Just thought I'd get some names on this, as nobody was suggested for review. I'd appreciate a review here if some of you have time 🙏
