@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.EasyProcess: 0.2.8 -> 0.2.10
-Date: Wed, 06 May 2020 17:00:49 +0000
-Message-ID: <87104.r406810724@nixpkgs.nixlore.dev>
-In-Reply-To: <87104@nixpkgs.nixlore.dev>
-References: <87104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.bitstruct: 8.8.1 -> 8.10.0
+Date: Wed, 06 May 2020 17:01:53 +0000
+Message-ID: <87099.r406811584@nixpkgs.nixlore.dev>
+In-Reply-To: <87099@nixpkgs.nixlore.dev>
+References: <87099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87104#pullrequestreview-406810724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87099#pullrequestreview-406811584
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,14 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 87104 [1](https://github.com/Mic92/nixpkgs-review)  18 packages built:
-- i3-wk-switch  - python27Packages.EasyProcess  - python27Packages.pyscreenshot  - python27Packages.pytest-xvfb  - python27Packages.virtual-display  - python37Packages.EasyProcess  - python37Packages.i3ipc  - python37Packages.py3status  - python37Packages.pyscreenshot  - python37Packages.pytest-xvfb  - python37Packages.virtual-display  - python38Packages.EasyProcess  - python38Packages.i3ipc  - python38Packages.py3status  - python38Packages.pyscreenshot  - python38Packages.pytest-xvfb  - python38Packages.virtual-display  - raiseorlaunch
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/87099
+2 packages failed to build:
+python38Packages.canmatrix python38Packages.canopen
+
+16 packages built:
+google-music-scripts python27Packages.bitstruct python27Packages.canmatrix python27Packages.canopen python37Packages.audio-metadata python37Packages.bitstruct python37Packages.canmatrix python37Packages.canopen python37Packages.google-music python37Packages.google-music-proto python37Packages.google-music-utils python38Packages.audio-metadata python38Packages.bitstruct python38Packages.google-music python38Packages.google-music-proto python38Packages.google-music-utils
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
