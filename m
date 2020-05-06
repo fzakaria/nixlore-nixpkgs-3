@@ -1,51 +1,65 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] _1password: 0.9.4 -> 0.10.0
-Date: Wed, 06 May 2020 07:37:47 +0000
-Message-ID: <87067.patch.92205ad66040@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] gitAndTools.gitui: init at 0.2.0
+Date: Wed, 06 May 2020 07:37:48 +0000
+Message-ID: <87067.patch.b503187046fa@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/92205ad660404b41b6a3d389e1a1dc213ca5952e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/b503187046faf8bb5f96d4c1ca5ece36e4ff08e6
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/1password/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../git-and-tools/default.nix                 |  4 ++++
+ .../git-and-tools/gitui/default.nix           | 24 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/gitui/default.nix
 
-diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
-index b27569a8a30c..010e9ae7a502 100644
---- a/pkgs/applications/misc/1password/default.nix
-+++ b/pkgs/applications/misc/1password/default.nix
-@@ -2,24 +2,24 @@
+diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+index 4d6b0511a2ab..c591ef554ee4 100644
+--- a/pkgs/applications/version-management/git-and-tools/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/default.nix
+@@ -173,6 +173,10 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "1password";
--  version = "0.9.4";
-+  version = "0.10.0";
-   src =
-     if stdenv.hostPlatform.system == "i686-linux" then
-       fetchzip {
-         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_386_v${version}.zip";
--        sha256 = "0hgvcm42035fs2qhhvycppcrqgya98rmkk347j3hyj1m6kqxi99c";
-+        sha256 = "07j11ikd0rzsj4d8rv74rfy497svq6l2q94ndf3b0a0mr8riyazj";
-         stripRoot = false;
-       }
-     else if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchzip {
-         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_amd64_v${version}.zip";
--        sha256 = "1fvl078kgpvzjr3jfp8zbajzsiwrcm33b7lqksxgcy30paqw6737";
-+        sha256 = "177cl4x7rj3d74kzrpmiwps5n31axmlhqdwrdpkmay2gk9inswbs";
-         stripRoot = false;
-       }
-     else if stdenv.hostPlatform.system == "x86_64-darwin" then
-       fetchurl {
-         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_darwin_amd64_v${version}.pkg";
--        sha256 = "0fzbfxsgf0s93kg647zla9n9k5adnfb57dcwwnibs6lq5k63h8mj";
-+        sha256 = "13yxmnh77g6zvl2gqf77m5i3v5706p2plgbgsn5hqrrf3g8ql63b";
-       }
-     else throw "Architecture not supported";
+   gitstatus = callPackage ./gitstatus { };
  
++  gitui = callPackage ./gitui {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   grv = callPackage ./grv { };
+ 
+   hub = callPackage ./hub { };
+diff --git a/pkgs/applications/version-management/git-and-tools/gitui/default.nix b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
+new file mode 100644
+index 000000000000..f215b7986f89
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, rustPlatform, fetchFromGitHub, libiconv, Security }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "gitui";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "extrawurst";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "06x4a7ynq6vznjwdm0dhzlj9353skxz65xabwr5xxa85zp2a7vcm";
++  };
++
++  cargoSha256 = "08z3z1m0ik62gzj146a4imk4xx5n8sbvjs0w7gkclvlsvm9dp8q4";
++
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
++
++  meta = with stdenv.lib; {
++    description = "Blazing fast terminal-ui for git written in rust";
++    homepage = "https://github.com/extrawurst/gitui";
++    license = licenses.mit;
++    maintainers = with maintainers; [ filalex77 ];
++  };
++}
