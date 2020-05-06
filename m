@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs2nix: update to fix org elpa update script
-Date: Wed, 06 May 2020 19:49:56 +0000
-Message-ID: <87125.c624854220@nixpkgs.nixlore.dev>
-In-Reply-To: <87125@nixpkgs.nixlore.dev>
-References: <87125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcher: 1.5.60 -> 1.5.86
+Date: Wed, 06 May 2020 19:49:58 +0000
+Message-ID: <87130.c624854237@nixpkgs.nixlore.dev>
+In-Reply-To: <87130@nixpkgs.nixlore.dev>
+References: <87130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87125#issuecomment-624854220
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87130#issuecomment-624854237
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this!
+Included in https://github.com/NixOS/nixpkgs/pull/86228
