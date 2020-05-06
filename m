@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: container with privateNetwork fails to start if name is too long
-Date: Wed, 06 May 2020 20:44:17 +0000
-Message-ID: <38509.c624881040@nixpkgs.nixlore.dev>
-In-Reply-To: <38509@nixpkgs.nixlore.dev>
-References: <38509@nixpkgs.nixlore.dev>
+Subject: Re: `host` fails on 18.03
+Date: Wed, 06 May 2020 21:58:34 +0000
+Message-ID: <38072.c624913027@nixpkgs.nixlore.dev>
+In-Reply-To: <38072@nixpkgs.nixlore.dev>
+References: <38072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38509#issuecomment-624881040
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38072#issuecomment-624913027
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is. We can lift the limit now probably.
+`host` seems to work fine on 20.03, can we close this? Thanks!
