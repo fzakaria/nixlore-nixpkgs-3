@@ -1,41 +1,44 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mu: allow configuring the BatchSize
-Date: Wed, 06 May 2020 07:07:01 +0000
-Message-ID: <87063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mu: allow configuring the BatchSize
+Date: Wed, 06 May 2020 07:07:02 +0000
+Message-ID: <87063.patch.b96db456f5f6@nixpkgs.nixlore.dev>
+In-Reply-To: <87063@nixpkgs.nixlore.dev>
+References: <87063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87063/commits/b96db456f5f662ede17d4ec9301f2e174cde0876
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-mu can in some scenarios use quite a bit of memory and no longer
-supports a runtime parameter to adjust the memory use.
-
-This change allows one to override the batch size if needed.
-
-With few reverse dependencies, it shouldn't be an issue to compile this
-locally but by default we don't change anything and stick to upstream.
-
-ref: https://github.com/djcb/mu/issues/1653
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87063
-base-commit: 026073e57ebcc3d9b314339bd8b5a847013f795c
+ pkgs/tools/networking/mu/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
+index c103637c6858..79c314f9860a 100644
+--- a/pkgs/tools/networking/mu/default.nix
++++ b/pkgs/tools/networking/mu/default.nix
+@@ -1,7 +1,8 @@
+ { stdenv, fetchFromGitHub, sqlite, pkgconfig, autoreconfHook, pmccabe
+ , xapian, glib, gmime3, texinfo , emacs, guile
+ , gtk3, webkitgtk, libsoup, icu
+-, withMug ? false }:
++, withMug ? false
++, batchSize ? null }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mu";
+@@ -14,6 +15,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1i9chd8ks1q4g5pyscsir6pw4kahkx3k8ckzbi8j3gr6jz1qzzsg";
+   };
+ 
++  postPatch = stdenv.lib.optionalString (batchSize != null) ''
++    sed -i lib/mu-store.cc --regexp-extended \
++      -e 's@(constexpr auto BatchSize).*@\1 = ${toString batchSize};@'
++  '';
++
+   buildInputs = [
+     sqlite xapian glib gmime3 texinfo emacs guile libsoup icu
+   ] ++ stdenv.lib.optionals withMug [ gtk3 webkitgtk ];
