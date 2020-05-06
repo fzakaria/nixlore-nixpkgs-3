@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] closurecompiler: 20200315 -> 20200406
-Date: Wed, 06 May 2020 00:06:53 +0000
-Message-ID: <86814.merged.1588723613@nixpkgs.nixlore.dev>
-In-Reply-To: <86814@nixpkgs.nixlore.dev>
-References: <86814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 81.0.4044.129 -> 81.0.4044.138
+Date: Wed, 06 May 2020 00:09:52 +0000
+Message-ID: <87021.c624372027@nixpkgs.nixlore.dev>
+In-Reply-To: <87021@nixpkgs.nixlore.dev>
+References: <87021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86814
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87021#issuecomment-624372027
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dc30731f32d8f4b3a9e11d01839bec17bd79a06.
+Built and tested `nixosTests.chromium` and `chromium` briefly on `x86_64-linux`.
