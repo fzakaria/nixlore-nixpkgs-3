@@ -1,54 +1,35 @@
-From: "newskooler" <newskooler@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot find `~/.config/nixpkgs/config.nix` by following the documentation in `python.section.md`
-Date: Wed, 06 May 2020 13:10:45 +0000
-Message-ID: <87094@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_wordpress:_5.4_=E2=86=92_5.4.1?=
+Date: Wed, 06 May 2020 13:13:38 +0000
+Message-ID: <87095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87094
-X-GitHub-Login: newskooler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87095
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I am trying to follow the documentation for Python as described here:
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md
-however, after I run `nix-env -if build.nix` I do not understand what does it mean that
+###### Motivation for this change
 
-> Environment defined in `~/.config/nixpkgs/config.nix`
+https://wordpress.org/support/wordpress-version/version-5-4-1/
 
-Such file does not exist in my system.
+Fixes: CVE-2020-11030, CVE-2020-11029, CVE-2020-11028, CVE-2020-11027, CVE-2020-11026, CVE-2020-11025
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Create a file, e.g. `build.nix`, with the following expression:
-```
-with import <nixpkgs> {};
+###### Things done
 
-python35.withPackages (ps: with ps; [ numpy toolz ])
-```
-2. and install it in your profile with: `nix-env -if build.nix`
-
-**Expected behavior**
-I am not sure what I expect, since I am following the guide and trying to learn.
-I guess if since the guide says:
-
-> Environment defined in `~/.config/nixpkgs/config.nix`
-
-I expect to see such as file defining some environment.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0-66-generic, Ubuntu, 18.04.3 LTS (Bionic Beaver)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixpkgs-20.09pre221814.10100a97c89"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-P.S. Any lead that can help me solve this issue would be appreciated (thing to read, etc). I already read the Nix Manual and other python related pages. My end goal is to lean how to build a python environment with some packages inside it via nix. Then to enter ("switch on") that environment and work from it.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87094
+GitHub: https://github.com/NixOS/nixpkgs/pull/87095
+base-commit: cd06f640c900c74526b6f6d2a543fa9de4147fe7
