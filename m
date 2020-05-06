@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
-Date: Tue, 05 May 2020 23:28:01 +0000
-Message-ID: <85169.c624358698@nixpkgs.nixlore.dev>
-In-Reply-To: <85169@nixpkgs.nixlore.dev>
-References: <85169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdegraphics-thumbnailers: Add patch for thumbnail.so hang.
+Date: Wed, 06 May 2020 00:19:45 +0000
+Message-ID: <85494.c624374772@nixpkgs.nixlore.dev>
+In-Reply-To: <85494@nixpkgs.nixlore.dev>
+References: <85494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#issuecomment-624358698
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85494#issuecomment-624374772
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil fixed in e9bc6e3
+I would really appreciate a backport of this too...
