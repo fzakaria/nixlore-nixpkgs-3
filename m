@@ -1,25 +1,34 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mxnet: use openblas, fix build
-Date: Wed, 06 May 2020 18:34:54 +0000
-Message-ID: <87118.rc421006878@nixpkgs.nixlore.dev>
-In-Reply-To: <87118.rc420987322@nixpkgs.nixlore.dev>
-References: <87118@nixpkgs.nixlore.dev> <87118.rc420987322@nixpkgs.nixlore.dev>
+Subject: Alacritty icon corruption in KDE plasma (white triangle)
+Date: Wed, 06 May 2020 18:41:03 +0000
+Message-ID: <87128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87118#discussion_r421006878
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87128
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
-> @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ cmake perl ];
->  
-> -  buildInputs = [ opencv3 gtest blas ]
-> +  buildInputs = [ opencv3 gtest openblas ]
+**Describe the bug**
+KDE has trouble with some SVGs, particularly the one bundled in alacritty.
 
-> is there any need for the actual blas package/attr set? Seems to build fine with only the provider
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install alacritty
 
-Not actually sure ... in principle it might be sufficient to just pass in `blas.provider`, but it seems reasonable to expose the meta-package as well, as that has the actual public API shared objects defined.
+**Expected behavior**
+The icon was properly rendered.
+
+**Screenshots**
+ See picture of gwenview vs. inkscape vs icon in my taskbar.
+
+![Screenshot_20200506_012705](https://user-images.githubusercontent.com/13316262/81215341-0d54a300-8f8e-11ea-8c24-c5b001c3672a.png)
+
+**Additional context**
+It seems alacritty bundles a png for KDE, as well as a high compat svg, I'm currently trying to make an overlay to fix this.
+
+See: https://github.com/alacritty/alacritty/pull/2843
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87128
