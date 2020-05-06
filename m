@@ -1,33 +1,49 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/shells-environment: Add environment.homeLocalBinInPath
-Date: Wed, 06 May 2020 05:57:56 +0000
-Message-ID: <87058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/shells-environment: Add environment.homeLocalBinInPath
+Date: Wed, 06 May 2020 05:57:57 +0000
+Message-ID: <87058.patch.2480e46fbbda@nixpkgs.nixlore.dev>
+In-Reply-To: <87058@nixpkgs.nixlore.dev>
+References: <87058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87058/commits/2480e46fbbdafe3e5458e7418296bf0349c69121
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`~/.local/bin` is a common place to put arbitrary user scripts that's replacing the old `~/bin`. This commit makes it easy to add that directory to the user's `PATH`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87058
-base-commit: ee8cde8d1cc4faea6502ffac90af20bfe86328a2
+ nixos/modules/config/shells-environment.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+index a0a20228a742..522a8302cd1d 100644
+--- a/nixos/modules/config/shells-environment.nix
++++ b/nixos/modules/config/shells-environment.nix
+@@ -126,6 +126,14 @@ in
+       type = types.bool;
+     };
+ 
++    environment.homeLocalBinInPath = mkOption {
++      description = ''
++        Include ~/.local/bin/ in $PATH.
++      '';
++      default = false;
++      type = types.bool;
++    };
++
+     environment.binsh = mkOption {
+       default = "${config.system.build.binsh}/bin/sh";
+       defaultText = "\${config.system.build.binsh}/bin/sh";
+@@ -198,6 +206,11 @@ in
+           # ~/bin if it exists overrides other bin directories.
+           export PATH="$HOME/bin:$PATH"
+         ''}
++
++        ${optionalString cfg.homeLocalBinInPath ''
++          # ~/.local/bin if it exists overrides other bin directories.
++          export PATH="$HOME/.local/bin:$PATH"
++        ''}
+       '';
+ 
+     system.activationScripts.binsh = stringAfter [ "stdio" ]
