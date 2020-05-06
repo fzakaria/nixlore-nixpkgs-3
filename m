@@ -1,38 +1,37 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] ccls: 0.20190823.5 -> 0.20190823.6
-Date: Wed, 06 May 2020 07:37:54 +0000
-Message-ID: <87067.patch.0a07e153a084@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] checkstyle: 8.31 -> 8.32
+Date: Wed, 06 May 2020 07:37:55 +0000
+Message-ID: <87067.patch.e6691a40182e@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/0a07e153a084201cb55f5c08c03d812c20639789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/e6691a40182ed21fbdcdd53a448f347cff58da8d
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/ccls/default.nix | 4 ++--
+ pkgs/development/tools/analysis/checkstyle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/ccls/default.nix b/pkgs/development/tools/misc/ccls/default.nix
-index cb5653583fd7..ba57ef561f3e 100644
---- a/pkgs/development/tools/misc/ccls/default.nix
-+++ b/pkgs/development/tools/misc/ccls/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/tools/analysis/checkstyle/default.nix b/pkgs/development/tools/analysis/checkstyle/default.nix
+index 539c2f7d1910..3367588bb3b9 100644
+--- a/pkgs/development/tools/analysis/checkstyle/default.nix
++++ b/pkgs/development/tools/analysis/checkstyle/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, makeWrapper, jre }:
  
  stdenv.mkDerivation rec {
-   pname = "ccls";
--  version = "0.20190823.5";
-+  version = "0.20190823.6";
+-  version = "8.31";
++  version = "8.32";
+   pname = "checkstyle";
  
-   src = fetchFromGitHub {
-     owner = "MaskRay";
-     repo = "ccls";
-     rev = version;
--    sha256 = "0b2pkpzn576b92zcxpwchpkyw2fww6s69818rx4g9z34kzm35zy5";
-+    sha256 = "11h5nwk4qqshf3i8yr4bxpnvmidrhkzd0zxhf1xqv8cv6r08k47f";
+   src = fetchurl {
+     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
+-    sha256 = "03dn07lissr2dkhi44wlkrbsby4zfvwai8gykc3xjgs46jy05rf8";
++    sha256 = "18ahdphxfcfi2vghl11kmj089hyh9iawll3cwxrqsdqak0748ijs";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [ makeWrapper ];
