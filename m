@@ -1,53 +1,36 @@
-From: "Keshav Kini" <keshav.kini@gmail.com>
+From: "Lana Black" <lanablack@amok.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] afio: package has moved to GitHub
-Date: Wed, 06 May 2020 07:39:17 +0000
-Message-ID: <87067.patch.70b4e2640302@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] latte-dock: 0.9.10 -> 0.9.11
+Date: Wed, 06 May 2020 07:39:18 +0000
+Message-ID: <87067.patch.1cfe6aeca60c@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/70b4e2640302b85dfa7ac711b86a2589e0f7411a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/1cfe6aeca60cd8e04a6fac6a7977a76a91ff7eb7
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old homepage and src URLs no longer exist.  The author of the package
-confirms on GitHub that GitHub is now the official homepage (see
-kholtman/afio#12).
 ---
- pkgs/tools/archivers/afio/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/latte-dock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/archivers/afio/default.nix b/pkgs/tools/archivers/afio/default.nix
-index e2fe3d90ee6c..3b4eb6a5ea56 100644
---- a/pkgs/tools/archivers/afio/default.nix
-+++ b/pkgs/tools/archivers/afio/default.nix
-@@ -1,12 +1,14 @@
--{ stdenv, fetchurl } :
-+{ stdenv, fetchFromGitHub } :
+diff --git a/pkgs/applications/misc/latte-dock/default.nix b/pkgs/applications/misc/latte-dock/default.nix
+index 3fc5099acc2c..424da3ad3605 100644
+--- a/pkgs/applications/misc/latte-dock/default.nix
++++ b/pkgs/applications/misc/latte-dock/default.nix
+@@ -3,11 +3,11 @@
  
- stdenv.mkDerivation rec {
-   version = "2.5.2";
-   pname = "afio";
+ mkDerivation rec {
+   pname = "latte-dock";
+-  version = "0.9.10";
++  version = "0.9.11";
  
--  src = fetchurl {
--    url = "http://members.chello.nl/~k.holtman/${pname}-${version}.tgz";
--    sha256 = "1fa29wlqv76hzf8bxp1qpza1r23pm2f3m7rcf0jpwm6z150s2k66";
-+  src = fetchFromGitHub {
-+    owner = "kholtman";
-+    repo = "afio";
-+    rev = "v${version}";
-+    sha256 = "1vbxl66r5rp5a1qssjrkfsjqjjgld1cq57c871gd0m4qiq9rmcfy";
+   src = fetchurl {
+     url = "https://download.kde.org/stable/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "11s9fslr33h3ic14ifr43jphf68jpny8jmhvmrrwcz6w0p3falzw";
++    sha256 = "0x7a93a7axsa0fzpbkkv1z722k9za4p51xcpzdpnh5ih1zij0csi";
+     name = "${pname}-${version}.tar.xz";
    };
  
-   /*
-@@ -18,7 +20,7 @@ stdenv.mkDerivation rec {
-   installFlags = [ "DESTDIR=$(out)" ];
- 
-   meta = {
--    homepage = "http://members.chello.nl/~k.holtman/afio.html";
-+    homepage = "https://github.com/kholtman/afio";
-     description = "Fault tolerant cpio archiver targeting backups";
-     platforms = stdenv.lib.platforms.all;
-     /*
