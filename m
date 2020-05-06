@@ -1,17 +1,32 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnijfilter-common: add generic build method for Canon printer drivers (help needed)
-Date: Wed, 06 May 2020 16:20:39 +0000
-Message-ID: <87083.c624747925@nixpkgs.nixlore.dev>
-In-Reply-To: <87083@nixpkgs.nixlore.dev>
-References: <87083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conan: 1.24.0 -> 1.25.0
+Date: Wed, 06 May 2020 16:21:33 +0000
+Message-ID: <87114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87083#issuecomment-624747925
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87114
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `-lcnbpcmcm`
+###### Motivation for this change
+While investigating build failures in #87100, found that ``conan`` had been updated.
 
-The error must be that some environment variable is not set. The correct library name should be e.g. `-lcnbpcmcm402`, where 402 corresponds to some model id. I guess this works in the `nix-shell` because it persists some environment variables differently?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`). Tested with ``$ conan``
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87114
+base-commit: d3a972ddb2c991adbaf4330c1cfd89d97b1a0391
