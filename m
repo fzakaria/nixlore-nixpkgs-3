@@ -1,32 +1,42 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emplace: 0.2.21 -> 0.3.1
-Date: Wed, 06 May 2020 11:46:15 +0000
-Message-ID: <87085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emplace: 0.2.21 -> 0.3.1
+Date: Wed, 06 May 2020 11:46:16 +0000
+Message-ID: <87085.patch.10a1a3782f14@nixpkgs.nixlore.dev>
+In-Reply-To: <87085@nixpkgs.nixlore.dev>
+References: <87085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87085/commits/10a1a3782f142c547c2b73171ee405171be2da35
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/tversteeg/emplace/releases/tag/v0.3.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87085
-base-commit: 274a62a2beced120c4dab20704d2879b2387fdad
+ pkgs/tools/package-management/emplace/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/emplace/default.nix b/pkgs/tools/package-management/emplace/default.nix
+index 8041264341c8..4c5917776914 100644
+--- a/pkgs/tools/package-management/emplace/default.nix
++++ b/pkgs/tools/package-management/emplace/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "emplace";
+-  version = "0.2.21";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tversteeg";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "07h4ngn0ypjfhipb13lw56can6zcpiglzaqii1yy1avqwc4rjsln";
++    sha256 = "0wg8wavbs063dnpjia7wd60nf97v7pl4lm6s9xndpai1r1c99c2d";
+   };
+ 
+-  cargoSha256 = "12znw98jf1sy3iz6lrwdxya9rvwskc3yjkqir3xjfxw99w2jsiqb";
++  cargoSha256 = "0igq8aml22c26w43zgk2gii8yl8mhs8ikfh0bn32ajwigqfk4vaq";
+ 
+   meta = with lib; {
+     description = "Mirror installed software on multiple machines";
