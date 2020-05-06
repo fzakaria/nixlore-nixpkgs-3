@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mxnet: use openblas, fix build
-Date: Wed, 06 May 2020 18:31:38 +0000
-Message-ID: <87118.rc421004843@nixpkgs.nixlore.dev>
-In-Reply-To: <87118.rc420987322@nixpkgs.nixlore.dev>
-References: <87118@nixpkgs.nixlore.dev> <87118.rc420987322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2020.5 -> 1.2020.8
+Date: Wed, 06 May 2020 18:31:44 +0000
+Message-ID: <87077.merged.1588789904@nixpkgs.nixlore.dev>
+In-Reply-To: <87077@nixpkgs.nixlore.dev>
+References: <87077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87118#discussion_r421004843
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87077
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
-> @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ cmake perl ];
->  
-> -  buildInputs = [ opencv3 gtest blas ]
-> +  buildInputs = [ opencv3 gtest openblas ]
-
-oh, linking maybe
+Merged into master as e71e2c630fa552c1c580f18e44134e73076383cf.
