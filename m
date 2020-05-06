@@ -1,47 +1,82 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] icu67: init at 67.1
-Date: Wed, 06 May 2020 07:37:43 +0000
-Message-ID: <87067.patch.878ed3e2b5c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] pjsip: enable and fix darwin build
+Date: Wed, 06 May 2020 07:37:44 +0000
+Message-ID: <87067.patch.7e23a6021d7b@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/878ed3e2b5c66e5e31352b6b8e64f08e6a13ea31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/7e23a6021d7bcab107d826e2241e268de519fcfa
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/unicode-org/icu/releases/tag/release-67-1
 ---
- pkgs/development/libraries/icu/67.nix | 4 ++++
- pkgs/top-level/all-packages.nix       | 5 +++++
- 2 files changed, 9 insertions(+)
- create mode 100644 pkgs/development/libraries/icu/67.nix
+ .../applications/networking/pjsip/default.nix | 21 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 2 files changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/icu/67.nix b/pkgs/development/libraries/icu/67.nix
-new file mode 100644
-index 000000000000..23a1069ea14f
---- /dev/null
-+++ b/pkgs/development/libraries/icu/67.nix
-@@ -0,0 +1,4 @@
-+import ./base.nix {
-+  version = "67.1";
-+  sha256 = "1p6mhvxl0xr2n0g6xdps3mwzwlv6mjsz3xlpm793p9aiybb0ra4l";
-+}
+diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
+index 6ac2e89cf40e..7319dd4a44fa 100644
+--- a/pkgs/applications/networking/pjsip/default.nix
++++ b/pkgs/applications/networking/pjsip/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, openssl, libsamplerate, alsaLib }:
++{ stdenv, fetchFromGitHub, openssl, libsamplerate, alsaLib, AppKit }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pjsip";
+@@ -11,12 +11,19 @@ stdenv.mkDerivation rec {
+     sha256 = "1aklicpgwc88578k03i5d5cm5h8mfm7hmx8vfprchbmaa2p8f4z0";
+   };
+ 
+-  patches = [ ./fix-aarch64.patch ];
++  patches = [
++    ./fix-aarch64.patch
++  ];
+ 
+-  buildInputs = [ openssl libsamplerate alsaLib ];
++  buildInputs = [ openssl libsamplerate ]
++    ++ stdenv.lib.optional stdenv.isLinux alsaLib
++    ++ stdenv.lib.optional stdenv.isDarwin AppKit;
+ 
+   preConfigure = ''
+     export LD=$CC
++  '' # Fixed on master, remove with 2.11
++     + stdenv.lib.optionalString stdenv.isDarwin ''
++    NIX_CFLAGS_COMPILE+=" -framework Security"
+   '';
+ 
+   postInstall = ''
+@@ -29,11 +36,11 @@ stdenv.mkDerivation rec {
+   # We need the libgcc_s.so.1 loadable (for pthread_cancel to work)
+   dontPatchELF = true;
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "A multimedia communication library written in C, implementing standard based protocols such as SIP, SDP, RTP, STUN, TURN, and ICE";
+     homepage = "https://pjsip.org/";
+-    license = stdenv.lib.licenses.gpl2Plus;
+-    maintainers = with stdenv.lib.maintainers; [olynch];
+-    platforms = with stdenv.lib.platforms; linux;
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ olynch ];
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f3386883d1a..c096df4cfe8f 100644
+index 4ed077889041..f07162a0e1a6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12184,6 +12184,11 @@ in
-     }));
-   icu66 = callPackage ../development/libraries/icu/66.nix ({
-     nativeBuildRoot = buildPackages.icu66.override { buildRootOnly = true; };
-+  } // (stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
-+      stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
-+  }));
-+  icu67 = callPackage ../development/libraries/icu/67.nix ({
-+    nativeBuildRoot = buildPackages.icu67.override { buildRootOnly = true; };
-   } // (stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
-       stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
-     }));
+@@ -25764,7 +25764,9 @@ in
+ 
+   physlock = callPackage ../misc/screensavers/physlock { };
+ 
+-  pjsip = callPackage ../applications/networking/pjsip { };
++  pjsip = callPackage ../applications/networking/pjsip {
++    inherit (darwin.apple_sdk.frameworks) AppKit;
++  };
+ 
+   pounce = callPackage ../servers/pounce { };
+ 
