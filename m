@@ -1,21 +1,33 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mxnet: use openblas, fix build
-Date: Wed, 06 May 2020 18:04:22 +0000
-Message-ID: <87118.r406859219@nixpkgs.nixlore.dev>
-In-Reply-To: <87118@nixpkgs.nixlore.dev>
-References: <87118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emacs2nix: update to fix org elpa update script
+Date: Wed, 06 May 2020 18:10:40 +0000
+Message-ID: <87125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87118#pullrequestreview-406859219
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87125
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-We should keep using the virtual package, so that if someone overlays `mkl` as the `blas` implementation `mxnet` will pick it up correctly.  
+Updating emacs2nix to pick up https://github.com/ttuegel/emacs2nix/commit/d4c52a7b22b0622aecf0b0d59941a4a2b250617c. This should fix https://github.com/nix-community/emacs-overlay/blob/8a24b86c799c386b264a4d2846846d43b75afaa3/default.nix#L98.
 
-Sometimes, we need the specific provider package in buildInputs as well, to get things like cmake hooks or path searches working.  The way to do that is to also add `blas.provider` to the `buildInputs`, which will cleanly and consistently handle the choice.
+###### Things done
 
-CC @matthewbauer I'm pretty sure the above is correct; I had to do something similar for `pytorch`.  Perhaps we should add to the manual?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87125
+base-commit: 50aba11b976a1a5b77366809d811b6db2e71e32c
