@@ -1,23 +1,26 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/tests: add check mariadb galera cluster
-Date: Wed, 06 May 2020 12:31:33 +0000
-Message-ID: <84136.rc420752679@nixpkgs.nixlore.dev>
-In-Reply-To: <84136.rc420747942@nixpkgs.nixlore.dev>
-References: <84136@nixpkgs.nixlore.dev> <84136.rc420747942@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2020 13:31:47 +0000
+Message-ID: <84136.rc420792035@nixpkgs.nixlore.dev>
+In-Reply-To: <84136.patch.300c3f99905a@nixpkgs.nixlore.dev>
+References: <84136@nixpkgs.nixlore.dev> <84136.patch.300c3f99905a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84136#discussion_r420752679
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84136#discussion_r420792035
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-> @@ -101,6 +101,15 @@ common = rec { # attributes common to both builds
->  
->    passthru.mysqlVersion = "5.7";
->  
-> +  passthru.tests = {
-> +    mariadb-galera-mariabackup = nixosTests.mariadb-galera-mariabackup;
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -197,9 +198,10 @@ in
+>    munin = handleTest ./munin.nix {};
+>    mutableUsers = handleTest ./mutable-users.nix {};
+>    mxisd = handleTest ./mxisd.nix {};
+> -  mysql = handleTest ./mysql.nix {};
+> -  mysqlBackup = handleTest ./mysql-backup.nix {};
+> -  mysqlReplication = handleTest ./mysql-replication.nix {};
+> +  mysql = handleTest ./mysql/mysql.nix {};
+> +  mysql-autobackup = handleTest ./mysql/mysql-autobackup.nix {};
 
-Fixed.
+This file does unfortunately not exists. You renamed it to `./mysql/automysqlbackup.nix`.
