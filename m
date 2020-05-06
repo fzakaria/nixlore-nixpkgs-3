@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Damien/riot 1.6
-Date: Wed, 06 May 2020 20:37:11 +0000
-Message-ID: <87135.c624877533@nixpkgs.nixlore.dev>
-In-Reply-To: <87135@nixpkgs.nixlore.dev>
-References: <87135@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wordpress:_5.4_=E2=86=92_5.4.1?=
+Date: Wed, 06 May 2020 20:39:15 +0000
+Message-ID: <87095.c624878650@nixpkgs.nixlore.dev>
+In-Reply-To: <87095@nixpkgs.nixlore.dev>
+References: <87095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87135#issuecomment-624877533
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87095#issuecomment-624878650
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. Was a fairly trivial update of a leaf-package :)
+@GrahamcOfBorg test wordpress
