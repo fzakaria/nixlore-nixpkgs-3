@@ -1,42 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] gotestsum: 0.4.1 -> 0.4.2
-Date: Wed, 06 May 2020 07:38:26 +0000
-Message-ID: <87067.patch.e9fa3d7e6362@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] hcxtools: 6.0.1 -> 6.0.2
+Date: Wed, 06 May 2020 07:38:27 +0000
+Message-ID: <87067.patch.4d13fd46253f@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/e9fa3d7e63621e6db05901f0213fcea44464a759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/4d13fd46253fef975e02db5f7e308fb54dc4cc39
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/gotestsum/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/hcxtools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/gotestsum/default.nix b/pkgs/development/tools/gotestsum/default.nix
-index 45629338d9ea..3dd7fb9e3523 100644
---- a/pkgs/development/tools/gotestsum/default.nix
-+++ b/pkgs/development/tools/gotestsum/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/security/hcxtools/default.nix b/pkgs/tools/security/hcxtools/default.nix
+index 84517ce2bd8b..5634ee6cff06 100644
+--- a/pkgs/tools/security/hcxtools/default.nix
++++ b/pkgs/tools/security/hcxtools/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "gotestsum";
--  version = "0.4.1";
-+  version = "0.4.2";
+ stdenv.mkDerivation rec {
+   pname = "hcxtools";
+-  version = "6.0.1";
++  version = "6.0.2";
  
    src = fetchFromGitHub {
-     owner = "gotestyourself";
-     repo = "gotestsum";
-     rev = "v${version}";
--    sha256 = "1wllcmc2c8ch2ggknhxwgdm6g70ppmxr492kbxvlbwif9p6ms0ci";
-+    sha256 = "0zifha3mj7386q2accrdmd8qniingadxz1v8vg4mciwi723msr44";
+     owner = "ZerBea";
+     repo = pname;
+     rev = version;
+-    sha256 = "0r7pjz89chgb7zl2pqgw3zb1z8cgwp0nxmqvmkv0jn1m9dw3f44f";
++    sha256 = "0a36184igdgs2h83zr4zihc5acps91ipmgph37jakvzwrsn64ma6";
    };
  
--  modSha256 = "08vil1jb7dpkld59b6qhsfh9cx450vbgfaji7777immzsd1azf4m";
-+  modSha256 = "10zkk4zqla5yqs5sq2qc7x1vhadfyd1l7s29xyjmg4grs8iimk2j";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
- 
+   buildInputs = [ curl openssl zlib ];
