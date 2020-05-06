@@ -1,22 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.ldap: remove
-Date: Wed, 06 May 2020 12:58:04 +0000
-Message-ID: <87004.rc420768920@nixpkgs.nixlore.dev>
-In-Reply-To: <87004.rc420737881@nixpkgs.nixlore.dev>
-References: <87004@nixpkgs.nixlore.dev> <87004.rc420737881@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2020 12:58:52 +0000
+Message-ID: <87004.c624633615@nixpkgs.nixlore.dev>
+In-Reply-To: <87004@nixpkgs.nixlore.dev>
+References: <87004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87004#discussion_r420768920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87004#issuecomment-624633615
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -164,7 +164,6 @@ in
->    kubernetes.rbac = handleTestOn ["x86_64-linux"] ./kubernetes/rbac.nix {};
->    latestKernel.hardened = handleTest ./hardened.nix { latestKernel = true; };
->    latestKernel.login = handleTest ./login.nix { latestKernel = true; };
-> -  ldap = handleTest ./ldap.nix {};
-
-OK
+@Mic92 I pushed a new commit that only removes the broken VM tests, and adds you as a maintainer to the `openldap` module. The `openldap.nix` vm test is left as it is (and was all the time)
