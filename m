@@ -1,42 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] circleci-cli: 0.1.6949 -> 0.1.7179
-Date: Wed, 06 May 2020 07:37:56 +0000
-Message-ID: <87067.patch.516d984343c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] clojure-lsp: 20200412T033138 -> 20200413T141742
+Date: Wed, 06 May 2020 07:37:57 +0000
+Message-ID: <87067.patch.9e94dd69d91f@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/516d984343c64ed648290b7122b423c7f838743c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/9e94dd69d91fd5c2816194b3328cf92818b51ff5
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/circleci-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/clojure-lsp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
-index fde1c68d34d0..5b3b728ea986 100644
---- a/pkgs/development/tools/misc/circleci-cli/default.nix
-+++ b/pkgs/development/tools/misc/circleci-cli/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
+index cd805069df56..a29af8b60ebc 100644
+--- a/pkgs/development/tools/misc/clojure-lsp/default.nix
++++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
+@@ -2,11 +2,11 @@
  
- buildGoModule rec {
-   pname = "circleci-cli";
--  version = "0.1.6949";
-+  version = "0.1.7179";
+ stdenv.mkDerivation rec {
+   pname = "clojure-lsp";
+-  version = "20200412T033138";
++  version = "20200413T141742";
  
-   src = fetchFromGitHub {
-     owner = "CircleCI-Public";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0r64m4lcm9w0rzi61rsi3sm719ydwiv5axxnikwhzmvkdz0rd7dq";
-+    sha256 = "0md6y2rnzhkpxc2pm3c46jrhwicrswy9qlr6a4mmvpjq1imj1hjq";
+   src = fetchurl {
+     url = "https://github.com/snoe/clojure-lsp/releases/download/release-${version}/${pname}";
+-    sha256 = "19i6sikg5x5qzcbakzbiqbcy5q2srqk6ihpmb3l90n1p4jn4605c";
++    sha256 = "0bgyl791l8qaja9p22p77llis39kgdm8x1djz1dm8iy6qn22hm1y";
    };
  
--  modSha256 = "199ai38knp50mjjhddjd70qfwx63c69rf7ddw4hpzgx5cm5a04q2";
-+  modSha256 = "169d0mm52l6w6jln5ak6zkh97q65m9jpg3bm8qll6sfrmrnfncfi";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X github.com/CircleCI-Public/circleci-cli/version.Version=${version}" ];
- 
+   dontUnpack = true;
