@@ -1,38 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] setools: 4.2.2 -> 4.3.0
-Date: Wed, 06 May 2020 07:38:05 +0000
-Message-ID: <87067.patch.9f2ecb211d89@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] inadyn: 2.6 -> 2.7
+Date: Wed, 06 May 2020 07:38:06 +0000
+Message-ID: <87067.patch.05fe7f36471e@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/9f2ecb211d89a2d470c07845c1848ce04ab48cca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/05fe7f36471e79fcd4e38b02de3589f7fe10205d
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/setools/default.nix | 4 ++--
+ pkgs/tools/networking/inadyn/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/setools/default.nix b/pkgs/os-specific/linux/setools/default.nix
-index ae632c072cb3..c0ed4102aaf1 100644
---- a/pkgs/os-specific/linux/setools/default.nix
-+++ b/pkgs/os-specific/linux/setools/default.nix
-@@ -8,13 +8,13 @@ with python3.pkgs;
+diff --git a/pkgs/tools/networking/inadyn/default.nix b/pkgs/tools/networking/inadyn/default.nix
+index 9f7d79bdd88c..2a551c56768c 100644
+--- a/pkgs/tools/networking/inadyn/default.nix
++++ b/pkgs/tools/networking/inadyn/default.nix
+@@ -3,13 +3,13 @@
  
- buildPythonApplication rec {
-   pname = "setools";
--  version = "4.2.2";
-+  version = "4.3.0";
+ stdenv.mkDerivation rec {
+   pname = "inadyn";
+-  version = "2.6";
++  version = "2.7";
  
    src = fetchFromGitHub {
-     owner = "SELinuxProject";
-     repo = pname;
-     rev = version;
--    sha256 = "18kklv26dwm2fdjjzfflvxsq83b2svnwf4g18xq7wsfsri121a90";
-+    sha256 = "0vr20bi8w147z5lclqz1l0j1b34137zg2r04pkafkgqqk7qbyjk6";
+     owner = "troglobit";
+     repo = "inadyn";
+     rev = "v${version}";
+-    sha256 = "013kxlglxliajv3lrsix4w88w40g709rvycajb6ad6gbh8giqv47";
++    sha256 = "00jhayx0hfl9dw78d58bdxa5390bvxq73lz26q9h1gg1xw76adan";
    };
  
-   nativeBuildInputs = [ cython ];
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
