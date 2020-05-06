@@ -1,35 +1,36 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitea: build package with go 1.13
-Date: Wed, 06 May 2020 16:27:54 +0000
-Message-ID: <87115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: build package with go 1.13 as gitea 1.11 does not support go 1.14 This repairs the gitea wiki on NixOS 20.03. See https://github.com/go-gitea/gitea/issues/10552 for upstream issue.
+Date: Wed, 06 May 2020 16:27:55 +0000
+Message-ID: <87115.patch.893111de32dd@nixpkgs.nixlore.dev>
+In-Reply-To: <87115@nixpkgs.nixlore.dev>
+References: <87115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87115/commits/893111de32ddbeae347c4952168322bed0774133
 X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as gitea 1.11 does not support go 1.14
-
-###### Motivation for this change
-This repairs the gitea wiki on NixOS 20.03, and therefore should be backported.
-See https://github.com/go-gitea/gitea/issues/10552 for upstream issue.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87115
-base-commit: d3a972ddb2c991adbaf4330c1cfd89d97b1a0391
+ pkgs/top-level/all-packages.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a0c885e705a9..d660fada503a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3701,7 +3701,12 @@ in
+ 
+   git-latexdiff = callPackage ../tools/typesetting/git-latexdiff { };
+ 
+-  gitea = callPackage ../applications/version-management/gitea { };
++  gitea = callPackage ../applications/version-management/gitea {
++    # gitea 1.11 does not support go 1.14, which results in the wiki being broken:
++    # See https://github.com/go-gitea/gitea/issues/10552
++    # TODO: gitea 1.12 will probably work with go 1.14, by which this statement can be removed
++    buildGoPackage = buildGo113Package;
++  };
+ 
+   gl2ps = callPackage ../development/libraries/gl2ps { };
+ 
