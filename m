@@ -1,43 +1,15 @@
 From: "helinko" <helinko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zap fails to start
-Date: Wed, 06 May 2020 14:28:01 +0000
-Message-ID: <87106@nixpkgs.nixlore.dev>
+Subject: Re: zap fails to start
+Date: Wed, 06 May 2020 14:31:24 +0000
+Message-ID: <87106.c624684306@nixpkgs.nixlore.dev>
+In-Reply-To: <87106@nixpkgs.nixlore.dev>
+References: <87106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87106#issuecomment-624684306
 X-GitHub-Login: helinko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The package `zap` for ZAProxy seems to be broken. It's at least missing Java in the path, but even after installing `jre` or `jdk` separately it just starts up a grey screen with no errors to the console.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install zap
-2. Run it simply as `zap`
-
-**Notify maintainers**
-
-@mogorman
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.35, NixOS, 20.03.1619.ab3adfe1c76 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.03.1619.ab3adfe1c76"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: zap
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/87106
+Later today I could try and copy how the [dbeaver package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/dbeaver/default.nix) adds JDK to `PATH`. Also I could bump zap to 2.9.0 to see if that helps, but after that I'm not sure what to do?
