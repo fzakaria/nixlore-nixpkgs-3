@@ -1,33 +1,40 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php: correctly set outputsToInstall after withExtensions.
-Date: Wed, 06 May 2020 20:45:52 +0000
-Message-ID: <87138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php: override outputsToInstall when using withExtensions
+Date: Wed, 06 May 2020 20:45:53 +0000
+Message-ID: <87138.patch.c13df548a3d9@nixpkgs.nixlore.dev>
+In-Reply-To: <87138@nixpkgs.nixlore.dev>
+References: <87138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87138/commits/c13df548a3d962d9810134c2d2f940a241de1418
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+At the moment, using .withExtensions on a PHP derivation will
+produce something which can't be used inside an
+environment.systemPackages array, because outputsToInstall refers
+to an output which doesn't exist on the final derivation.
 
-At the moment, using .withExtensions on a PHP derivation will produce something which can't be used inside an environment.systemPackages array, because meta.outputsToInstall refers to an output which doesn't exist on the final wrapping derivation.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Instead, override it back to just containing the single output
+"out".
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87138
-base-commit: bd2dde2fc56a4036189fd75fdb4bdd11ff558207
+ pkgs/development/interpreters/php/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index e0aea60e2939..ac0ab2196afa 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -113,7 +113,9 @@ let
+                   unwrapped = php;
+                   tests = nixosTests.php;
+                   inherit (php-packages) packages extensions;
+-                  inherit (php) meta;
++                  meta = php.meta // {
++                    outputsToInstall = [ "out" ];
++                  };
+                 };
+                 paths = [ php ];
+                 postBuild = ''
