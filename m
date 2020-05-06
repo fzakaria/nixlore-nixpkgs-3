@@ -1,19 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Alacritty: change icon to compat svg
-Date: Wed, 06 May 2020 19:57:05 +0000
-Message-ID: <87132.r406940933@nixpkgs.nixlore.dev>
-In-Reply-To: <87132@nixpkgs.nixlore.dev>
-References: <87132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mxnet: use openblas, fix build
+Date: Wed, 06 May 2020 19:58:36 +0000
+Message-ID: <87118.c624858317@nixpkgs.nixlore.dev>
+In-Reply-To: <87118@nixpkgs.nixlore.dev>
+References: <87118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87132#pullrequestreview-406940933
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87118#issuecomment-624858317
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't have a KDE setup to test this, but diff LGTM.
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+by modifying the `openblas` package (in the PR that's now linked to this thread), i was able to build this while only supplying `blas.provider`
