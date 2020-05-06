@@ -1,15 +1,18 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: fix --version output
-Date: Wed, 06 May 2020 08:27:38 +0000
-Message-ID: <85269.merged.1588753658@nixpkgs.nixlore.dev>
-In-Reply-To: <85269@nixpkgs.nixlore.dev>
-References: <85269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/unit: update service configuration and update unit to 1.17
+Date: Wed, 06 May 2020 10:33:57 +0000
+Message-ID: <85225.c624569916@nixpkgs.nixlore.dev>
+In-Reply-To: <85225@nixpkgs.nixlore.dev>
+References: <85225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85269
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85225#issuecomment-624569916
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85ee3e12ae2c58bd79ab9edeaf9e1d7fb6993ef5.
+Result of `nixpkgs-review pr 85225` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- unit
