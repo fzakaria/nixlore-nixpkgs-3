@@ -1,35 +1,39 @@
-From: "goertzenator" <goertzenator@users.noreply.github.com>
+From: "Daniel Goertzen" <daniel.goertzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/network-interfaces-scripted: fix dhcpcd when mac address set
-Date: Wed, 06 May 2020 16:44:41 +0000
-Message-ID: <87116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] delay startup of dhcpcd until after mac addresses set
+Date: Wed, 06 May 2020 16:44:42 +0000
+Message-ID: <87116.patch.b64102642598@nixpkgs.nixlore.dev>
+In-Reply-To: <87116@nixpkgs.nixlore.dev>
+References: <87116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87116/commits/b641026425981d09d8e76a2141fad25b29d6d7b6
 X-GitHub-Login: goertzenator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes issue #74471 (dhcpcd is started before mac addresses are set)
-
-###### Motivation for this change
-I want my NixOS system to boot up with working networking.
-
-###### Things done
-I ran this patch against my installation at `20.03` and it corrected the issue.  I attempted to verify against `master` but gave up after several hours of building.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- Fixes issue #74471 (dhcpcd is started before mac addresses are set)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87116
-base-commit: f46cbbc540e74a8b3c8ef3099df4c2a0b434e55b
+ nixos/modules/tasks/network-interfaces-scripted.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index 9720d90217c6..fb974d90806c 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -242,11 +242,14 @@ let
+           deviceDependency = if (config.boot.isContainer || i.name == "lo")
+             then []
+             else [ (subsystemDevice i.name) ];
++          dhcpDependency = if i.macAddress == null
++            then []
++            else [ "dhcpcd.service" ];
+         in
+         nameValuePair "network-link-${i.name}"
+         { description = "Link configuration of ${i.name}";
+           wantedBy = [ "network-interfaces.target" ];
+-          before = [ "network-interfaces.target" ];
++          before = [ "network-interfaces.target" ] ++ dhcpDependency;
+           bindsTo = deviceDependency;
+           after = [ "network-pre.target" ] ++ deviceDependency;
+           path = [ pkgs.iproute ];
