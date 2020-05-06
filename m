@@ -1,22 +1,15 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ipfs: 0.4.23 -> 0.5.0
-Date: Tue, 05 May 2020 22:18:31 +0000
-Message-ID: <86242.rc420440239@nixpkgs.nixlore.dev>
-In-Reply-To: <86242.patch.496899068e92@nixpkgs.nixlore.dev>
-References: <86242@nixpkgs.nixlore.dev> <86242.patch.496899068e92@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_10: 1.10.2 -> 1.10.3
+Date: Wed, 06 May 2020 06:40:28 +0000
+Message-ID: <86103.c624470015@nixpkgs.nixlore.dev>
+In-Reply-To: <86103@nixpkgs.nixlore.dev>
+References: <86103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86242#discussion_r420440239
-X-GitHub-Login: HugoReeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86103#issuecomment-624470015
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-> @@ -38,7 +38,6 @@ let
->      wants = [ "ipfs-init.service" ];
->      # NB: migration must be performed prior to pre-start, else we get the failure message!
->      preStart = ''
-> -      ipfs repo fsck # workaround for BUG #4212 (https://github.com/ipfs/go-ipfs/issues/4214)
-
-This should likely be amended to `preStart = optionalString cfg.autoMount ''`
+Thanks Lassulus.
