@@ -1,15 +1,27 @@
-From: "cw789" <cw789@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_10: 1.10.2 -> 1.10.3
-Date: Wed, 06 May 2020 06:40:28 +0000
-Message-ID: <86103.c624470015@nixpkgs.nixlore.dev>
-In-Reply-To: <86103@nixpkgs.nixlore.dev>
-References: <86103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpvScripts.mpris: 0.4 -> 0.5
+Date: Wed, 06 May 2020 07:13:52 +0000
+Message-ID: <86124.rc420587067@nixpkgs.nixlore.dev>
+In-Reply-To: <86124.rc420397572@nixpkgs.nixlore.dev>
+References: <86124@nixpkgs.nixlore.dev> <86124.rc420397572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86103#issuecomment-624470015
-X-GitHub-Login: cw789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86124#discussion_r420587067
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks Lassulus.
+> diff --git a/pkgs/applications/video/mpv/scripts/mpris.nix b/pkgs/applications/video/mpv/scripts/mpris.nix
+> @@ -1,28 +1,42 @@
+> [...]
+>      rev = version;
+> -    sha256 = "1fr3jvja8s2gdpx8qyk9r17977flms3qpm8zci62nd9r5wjdvr5i";
+> +    sha256 = "07p6li5z38pkfd40029ag2jqx917vyl3ng5p2i4v5a0af14slcnk";
+>    };
+> +  # Enables to "make SCRIPTS_DIR=... install" https://github.com/hoyon/mpv-mpris/pull/38
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/hoyon/mpv-mpris/commit/5e00f275a666cc1aea1e93ae46f888293c6e502d.patch";
+
+:rocket:.
