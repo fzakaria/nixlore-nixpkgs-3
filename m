@@ -1,186 +1,120 @@
-From: "Lily Ballard" <lily@sb.org>
+From: "Dmitry Kudriavtsev" <dkudriavtsev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] bat-extras: init at 20200408
-Date: Wed, 06 May 2020 07:37:39 +0000
-Message-ID: <87067.patch.c27bd9af4e64@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] magic-vlsi: init at 8.3.5
+Date: Wed, 06 May 2020 07:37:40 +0000
+Message-ID: <87067.patch.69f54c1e199a@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/c27bd9af4e642173401b50047a4eaf1beaa1bda9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/69f54c1e199ac4412402682c30313d803ceead8d
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/bat-extras/default.nix | 147 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |   2 +
- 2 files changed, 149 insertions(+)
- create mode 100644 pkgs/tools/misc/bat-extras/default.nix
+ .../magic-vlsi/0001-strip-bin-prefix.patch    | 10 ++++++
+ .../magic-vlsi/0002-fix-format-security.patch | 19 ++++++++++
+ .../electronics/magic-vlsi/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 4 files changed, 67 insertions(+)
+ create mode 100644 pkgs/applications/science/electronics/magic-vlsi/0001-strip-bin-prefix.patch
+ create mode 100644 pkgs/applications/science/electronics/magic-vlsi/0002-fix-format-security.patch
+ create mode 100644 pkgs/applications/science/electronics/magic-vlsi/default.nix
 
-diff --git a/pkgs/tools/misc/bat-extras/default.nix b/pkgs/tools/misc/bat-extras/default.nix
+diff --git a/pkgs/applications/science/electronics/magic-vlsi/0001-strip-bin-prefix.patch b/pkgs/applications/science/electronics/magic-vlsi/0001-strip-bin-prefix.patch
 new file mode 100644
-index 000000000000..0f98b819b0f7
+index 000000000000..1cef96ea1408
 --- /dev/null
-+++ b/pkgs/tools/misc/bat-extras/default.nix
-@@ -0,0 +1,147 @@
-+{ stdenv, callPackage, fetchFromGitHub, bash, makeWrapper, ncurses, bat
-+# batgrep and batwatch
-+, less
-+# batgrep
-+, ripgrep
-+# prettybat
-+, withShFmt ? shfmt != null, shfmt ? null
-+, withPrettier ? nodePackages?prettier, nodePackages ? null
-+, withClangTools ? clang-tools != null, clang-tools ? null
-+, withRustFmt ? rustfmt != null, rustfmt ? null
-+# batwatch
-+, withEntr ? entr != null, entr ? null
-+ }:
++++ b/pkgs/applications/science/electronics/magic-vlsi/0001-strip-bin-prefix.patch
+@@ -0,0 +1,10 @@
++diff --git a/scripts/makedbh b/scripts/makedbh
++index 01e4fa5..d6299c6 100755
++--- a/scripts/makedbh
+++++ b/scripts/makedbh
++@@ -1,4 +1,4 @@
++-#!/bin/csh -f
+++#!/usr/bin/env tcsh
++ #
++ # makes the "database.h" (1st argument, $1) file from "database.h.in"
++ # (2nd argument, $2), setting various mask operation definitions
+diff --git a/pkgs/applications/science/electronics/magic-vlsi/0002-fix-format-security.patch b/pkgs/applications/science/electronics/magic-vlsi/0002-fix-format-security.patch
+new file mode 100644
+index 000000000000..37ae35195503
+--- /dev/null
++++ b/pkgs/applications/science/electronics/magic-vlsi/0002-fix-format-security.patch
+@@ -0,0 +1,19 @@
++diff --git a/database/DBio.c b/database/DBio.c
++index 93c4b0b..292ea5f 100644
++--- a/database/DBio.c
+++++ b/database/DBio.c
++@@ -2378,12 +2378,12 @@ DBCellWriteFile(cellDef, f)
++ 
++ #define FPRINTF(f,s)\
++ {\
++-     if (fprintf(f,s) == EOF) goto ioerror;\
+++     if (fprintf(f,"%s",s) == EOF) goto ioerror;\
++      DBFileOffset += strlen(s);\
++ }
++ #define FPRINTR(f,s)\
++ {\
++-     if (fprintf(f,s) == EOF) return 1;\
+++     if (fprintf(f,"%s",s) == EOF) return 1;\
++      DBFileOffset += strlen(s);\
++ }
++ 
+diff --git a/pkgs/applications/science/electronics/magic-vlsi/default.nix b/pkgs/applications/science/electronics/magic-vlsi/default.nix
+new file mode 100644
+index 000000000000..62b830547e53
+--- /dev/null
++++ b/pkgs/applications/science/electronics/magic-vlsi/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchurl, m4, tcsh, libX11, tcl, tk, cairo, ncurses, mesa_glu, python3 }:
 +
-+let
-+  # Core derivation that all the others are based on.
-+  # This includes the complete source so the per-script derivations can run the tests.
-+  core = stdenv.mkDerivation rec {
-+    pname   = "bat-extras";
-+    version = "20200408";
++stdenv.mkDerivation {
++  pname = "magic-vlsi";
++  version = "8.3.5";
 +
-+    src = fetchFromGitHub {
-+      owner  = "eth-p";
-+      repo   = pname;
-+      rev    = "v${version}";
-+      sha256 = "184d5rwasfpgbj2k98alg3wy8jmzna2dgfik98w2a297ky67s51v";
-+      fetchSubmodules = true;
-+    };
-+
-+    nativeBuildInputs = [ bash makeWrapper ];
-+
-+    dontConfigure = true;
-+
-+    postPatch = ''
-+      substituteInPlace lib/constants.sh \
-+        --replace 'EXECUTABLE_BAT="bat"' 'EXECUTABLE_BAT="${bat}/bin/bat"'
-+
-+      patchShebangs --build test.sh test/shimexec .test-framework/bin/best.sh
-+      wrapProgram .test-framework/bin/best.sh \
-+        --prefix PATH : "${ncurses}/bin"
-+    '';
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      bash ./build.sh --minify=none --no-verify
-+      runHook postBuild
-+    '';
-+
-+    # Run the library tests as they don't have external dependencies
-+    doCheck = true;
-+    checkPhase = ''
-+      runHook preCheck
-+      # test list repeats suites. Unique them
-+      declare -A test_suites
-+      while read -r action arg _; do
-+        [[ "$action" == "test_suite" && "$arg" == lib_* ]] &&
-+        test_suites+=(["$arg"]=1)
-+      done <<<"$(bash ./test.sh --compiled --list --porcelain)"
-+      (( ''${#test_suites[@]} != 0 )) || {
-+        echo "Couldn't find any library test suites"
-+        exit 1
-+      }
-+      bash ./test.sh --compiled $(printf -- "--suite %q\n" "''${!test_suites[@]}")
-+      runHook postCheck
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      cp -a . $out
-+      runHook postInstall
-+    '';
-+
-+    # A few random files have shebangs. Don't patch them, they don't make it into the final output.
-+    # The per-script derivations will go ahead and patch the files they actually install.
-+    dontPatchShebangs = true;
-+
-+    meta = with stdenv.lib; {
-+      description = "Bash scripts that integrate bat with various command line tools";
-+      homepage    = "https://github.com/eth-p/bat-extras";
-+      license     = with licenses; [ mit ];
-+      maintainers = with maintainers; [ bbigras lilyball ];
-+      platforms   = platforms.all;
-+    };
++  src = fetchurl {
++    url = "http://opencircuitdesign.com/magic/archive/magic-8.3.5.tgz";
++    sha256 = "0wv4zmxlqjfaakgp802icn0cd9f8ylkz2sppix83axq8p5cg90yq";
 +  };
-+  script =
-+    name: # the name of the script
-+    dependencies: # the tools we need to prefix onto PATH
-+    stdenv.mkDerivation {
-+      pname = "${core.pname}-${name}";
-+      inherit (core) version;
 +
-+      src = core;
++  buildInputs = [ m4 tcsh libX11 tcl tk cairo ncurses mesa_glu ];
++  nativeBuildInputs = [ python3 ];
 +
-+      nativeBuildInputs = [ bash makeWrapper ];
-+      # Make the dependencies available to the tests.
-+      buildInputs = dependencies;
++  configureFlags = [
++    "--with-tcl=${tcl}"
++    "--with-tk=${tk}"
++    "--disable-werror"
++  ];
 +
-+      # Patch shebangs now because our tests rely on them
-+      postPatch = ''
-+        patchShebangs --host bin/${name}
-+      '';
++  postPatch = ''
++    patchShebangs scripts/*
++  '';
 +
-+      dontConfigure = true;
-+      dontBuild = true; # we've already built
++  patches = [
++    ./0001-strip-bin-prefix.patch
++    ./0002-fix-format-security.patch
++  ];
 +
-+      doCheck = true;
-+      checkPhase = ''
-+        runHook preCheck
-+        bash ./test.sh --compiled --suite ${name}
-+        runHook postCheck
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+        mkdir -p $out/bin
-+        cp -p bin/${name} $out/bin/${name}
-+      '' + stdenv.lib.optionalString (dependencies != []) ''
-+        wrapProgram $out/bin/${name} \
-+          --prefix PATH : ${stdenv.lib.makeBinPath dependencies}
-+      '' + ''
-+        runHook postInstall
-+      '';
-+
-+      # We already patched
-+      dontPatchShebangs = true;
-+
-+      inherit (core) meta;
-+    };
-+  optionalDep = cond: dep:
-+    assert cond -> dep != null;
-+    stdenv.lib.optional cond dep;
-+in
-+{
-+  batgrep = script "batgrep" [ less ripgrep ];
-+  batman = (script "batman" []).overrideAttrs (drv: {
-+    doCheck = stdenv.isDarwin; # test fails on Linux due to SIGPIPE (eth-p/bat-extras#19)
-+  });
-+  batwatch = script "batwatch" ([ less ] ++ optionalDep withEntr entr);
-+  prettybat = (script "prettybat" ([]
-+    ++ optionalDep withShFmt shfmt
-+    ++ optionalDep withPrettier nodePackages.prettier
-+    ++ optionalDep withClangTools clang-tools
-+    ++ optionalDep withRustFmt rustfmt)
-+  ).overrideAttrs (drv: {
-+    doCheck = stdenv.isDarwin; # test fails on Linux due to SIGPIPE (eth-p/bat-extras#19)
-+  });
++  meta = with stdenv.lib; {
++    description = "VLSI layout tool written in Tcl";
++    homepage = "http://opencircuitdesign.com/magic/";
++    license = licenses.mit;
++    maintainers = [ maintainers.dkudriavtsev ];
++  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 61d537441a94..5bda6ea92cad 100644
+index 5638580166c8..405c801abba3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1170,6 +1170,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+@@ -3040,6 +3040,8 @@ in
  
-+  bat-extras = recurseIntoAttrs (callPackages ../tools/misc/bat-extras { });
+   kramdown-asciidoc = callPackage ../tools/typesetting/kramdown-asciidoc { };
+ 
++  magic-vlsi = callPackage ../applications/science/electronics/magic-vlsi { };
 +
-   bc = callPackage ../tools/misc/bc { };
+   mcrcon = callPackage ../tools/networking/mcrcon {};
  
-   bdf2psf = callPackage ../tools/misc/bdf2psf { };
+   rage = callPackage ../tools/security/rage {
