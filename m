@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nagios: 4.4.5 -> 4.4.6
-Date: Wed, 06 May 2020 02:12:22 +0000
-Message-ID: <87043.patch.4dc06ec7f0b9@nixpkgs.nixlore.dev>
-In-Reply-To: <87043@nixpkgs.nixlore.dev>
-References: <87043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: 0.26.2 -> 0.26.4
+Date: Wed, 06 May 2020 02:19:23 +0000
+Message-ID: <86582.r406269046@nixpkgs.nixlore.dev>
+In-Reply-To: <86582@nixpkgs.nixlore.dev>
+References: <86582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87043/commits/4dc06ec7f0b95a17e2ad97fc9632612f31d01b20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86582#pullrequestreview-406269046
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/nagios/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/monitoring/nagios/default.nix b/pkgs/servers/monitoring/nagios/default.nix
-index dc0ad6ae2cf2..b8246c27b47d 100644
---- a/pkgs/servers/monitoring/nagios/default.nix
-+++ b/pkgs/servers/monitoring/nagios/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nagios";
--  version = "4.4.5";
-+  version = "4.4.6";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/nagios/nagios-4.x/${pname}-${version}/${pname}-${version}.tar.gz";
--    sha256 = "079rgi3dqdg6h511c96hrch62rxsap9p4x37hm2nj672zb9f4sdz";
-+    sha256 = "1x5hb97zbvkm73q53ydp1gwj8nnznm72q9c4rm6ny7phr995l3db";
-   };
- 
-   patches = [ ./nagios.patch ];
+LGTM
+
+Result of nixpkgs-review pr 86582 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- klayout
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
