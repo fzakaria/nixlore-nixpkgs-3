@@ -1,36 +1,41 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "Georg Haas" <hax404foogit@hax404.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] teeworlds: 0.7.4 -> 0.7.5
-Date: Wed, 06 May 2020 22:25:57 +0000
-Message-ID: <87148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teeworlds: 0.7.4 -> 0.7.5
+Date: Wed, 06 May 2020 22:25:58 +0000
+Message-ID: <87148.patch.e85b6a5e8001@nixpkgs.nixlore.dev>
+In-Reply-To: <87148@nixpkgs.nixlore.dev>
+References: <87148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87148/commits/e85b6a5e8001fbd8b91eb13a495e47544713226d
 X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 fixes CVE-2020-12066
 
 (cherry picked from commit b89d52ee5265073577b7de4f8777533a75a3c091)
-
-Backport of https://github.com/NixOS/nixpkgs/pull/87144
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87148
-base-commit: 2d07cd64cb703a2af4b1445cd41ee6d9cd701efa
+ pkgs/games/teeworlds/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
+index ff0dfad51a60..b05c4e0a10d2 100644
+--- a/pkgs/games/teeworlds/default.nix
++++ b/pkgs/games/teeworlds/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "teeworlds";
+-  version = "0.7.4";
++  version = "0.7.5";
+ 
+   src = fetchFromGitHub {
+     owner = "teeworlds";
+     repo = "teeworlds";
+     rev = version;
+-    sha256 = "1llrzcc9p8pswk58rj4qh4g67nlji8q2kw3hxh3qpli85jvkdmyx";
++    sha256 = "1l19ksmimg6b8zzjy0skyhh7z11ql7n5gvilkv7ay5x2b9ndbqwz";
+     fetchSubmodules = true;
+   };
+ 
