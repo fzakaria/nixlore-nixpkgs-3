@@ -1,40 +1,30 @@
-From: "Sohalt" <sohalt@sohalt.net>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Fix Inputs
-Date: Wed, 06 May 2020 00:19:46 +0000
-Message-ID: <87028.patch.331a734d5217@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nottetris2: Add yorickvp as maintainer
+Date: Wed, 06 May 2020 00:19:47 +0000
+Message-ID: <87028.patch.29d026699b33@nixpkgs.nixlore.dev>
 In-Reply-To: <87028@nixpkgs.nixlore.dev>
 References: <87028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87028/commits/331a734d52176ffb552fe5570d656d9166648942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87028/commits/29d026699b3300b44f42102eb13a3b2ba22344cc
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yorick <yorickvanpelt@gmail.com>
 ---
- pkgs/games/nottetris2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/nottetris2/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/games/nottetris2/default.nix b/pkgs/games/nottetris2/default.nix
-index c37911e59227..3a7694efc660 100644
+index 3a7694efc660..dde35e4fe320 100644
 --- a/pkgs/games/nottetris2/default.nix
 +++ b/pkgs/games/nottetris2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, zip, love_0_7, lua, makeWrapper, makeDesktopItem }:
-+{ stdenv, fetchFromGitHub, zip, love_0_7, makeWrapper, makeDesktopItem }:
- 
- let
-   pname = "nottetris2";
-@@ -25,8 +25,8 @@ stdenv.mkDerivation {
-     sha256 = "17iabh6rr8jim70n96rbhif4xq02g2kppscm8l339yqx6mhb64hs";
+@@ -44,6 +44,7 @@ stdenv.mkDerivation {
+     description = "It's like Tetris, but it's not";
+     platforms = platforms.linux;
+     license = licenses.wtfpl;
++    maintainers = with maintainers; [ yorickvp ];
+     downloadPage = "https://stabyourself.net/nottetris2/";
    };
- 
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ lua love_0_7 zip ];
-+  nativeBuildInputs = [ zip ];
-+  buildInputs = [ love_0_7 makeWrapper ];
- 
-   phases = [ "unpackPhase" "installPhase" ];
  
