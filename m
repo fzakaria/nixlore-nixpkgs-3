@@ -1,17 +1,17 @@
-From: "flyfloh" <flyfloh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forked-daapd: init at 27.2
-Date: Wed, 06 May 2020 14:02:14 +0000
-Message-ID: <85550.c624668241@nixpkgs.nixlore.dev>
-In-Reply-To: <85550@nixpkgs.nixlore.dev>
-References: <85550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.neo: init at 0.8.0
+Date: Wed, 06 May 2020 15:24:42 +0000
+Message-ID: <85420.c624716020@nixpkgs.nixlore.dev>
+In-Reply-To: <85420@nixpkgs.nixlore.dev>
+References: <85420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85550#issuecomment-624668241
-X-GitHub-Login: flyfloh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85420#issuecomment-624716020
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR has way too many options. Check out https://github.com/NixOS/rfcs/pull/42
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Unfortunately I found the RFC repo only after opening this PR. I‘ll fix and update this soon.
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/156
