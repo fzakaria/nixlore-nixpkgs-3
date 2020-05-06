@@ -1,27 +1,29 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enhanced support for Gerbil, Gambit
-Date: Wed, 06 May 2020 16:58:42 +0000
-Message-ID: <86843.rc420945996@nixpkgs.nixlore.dev>
-In-Reply-To: <86843.rc420906036@nixpkgs.nixlore.dev>
-References: <86843@nixpkgs.nixlore.dev> <86843.rc420906036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.watchdog: 0.9.0 -> 0.10.2
+Date: Wed, 06 May 2020 17:26:43 +0000
+Message-ID: <86625.r406831338@nixpkgs.nixlore.dev>
+In-Reply-To: <86625@nixpkgs.nixlore.dev>
+References: <86625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86843#discussion_r420945996
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86625#pullrequestreview-406831338
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8131,10 +8131,13 @@ in
-> [...]
-> -  gerbil = callPackage ../development/compilers/gerbil { stdenv = gccStdenv; };
-> -  gerbil-unstable = callPackage ../development/compilers/gerbil/unstable.nix { stdenv = gccStdenv; };
-> +  gambit = callPackage ../development/compilers/gambit { };
-> +  gambit-unstable = callPackage ../development/compilers/gambit/unstable.nix { };
-> +  gerbil = callPackage ../development/compilers/gerbil { };
-> +  gerbil-unstable = callPackage ../development/compilers/gerbil/unstable.nix { };
-> +  gerbil-support = callPackage ../development/compilers/gerbil/gerbil-support.nix { };
-> +  gerbilPackage = gerbil-support.gerbilPackage;
+Approved.
 
-gerbilPackage at the top-level makes overlays slightly easier, but is just for convenience.
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/86625
+4 package failed to build:
+hovercraft python37Packages.Nikola spyder topydo
+
+53 package built:
+buildbot buildbot-full buildbot-ui datasette devpi-client devpi-server maestral maestral-gui markdown-pp pympress python27Packages.easywatch python27Packages.hupper python27Packages.lektor python27Packages.pytest-watch python27Packages.staticjinja python27Packages.watchdog python37Packages.cornice python37Packages.easywatch python37Packages.hupper python37Packages.lektor python37Packages.pyjade python37Packages.pyramid python37Packages.pyramid_beaker python37Packages.pyramid_chameleon python37Packages.pyramid_exclog python37Packages.pyramid_hawkauth python37Packages.pyramid_jinja2 python37Packages.pyramid_mako python37Packages.pyramid_multiauth python37Packages.pytest-watch python37Packages.sentry-sdk python37Packages.staticjinja python37Packages.watchdog python38Packages.buildbot python38Packages.buildbot-full python38Packages.buildbot-ui python38Packages.cornice python38Packages.easywatch python38Packages.hupper python38Packages.lektor python38Packages.pyjade python38Packages.pyramid python38Packages.pyramid_beaker python38Packages.pyramid_chameleon python38Packages.pyramid_exclog python38Packages.pyramid_hawkauth python38Packages.pyramid_jinja2 python38Packages.pyramid_mako python38Packages.pyramid_multiauth python38Packages.pytest-watch python38Packages.staticjinja python38Packages.watchdog streamlit
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
