@@ -1,37 +1,38 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] riot-{desktop,web}: 1.5.15 -> 1.6.0
-Date: Wed, 06 May 2020 21:47:59 +0000
-Message-ID: <87142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] riot-web: 1.5.15 -> 1.6.0
+Date: Wed, 06 May 2020 21:48:00 +0000
+Message-ID: <87142.patch.012edef12809@nixpkgs.nixlore.dev>
+In-Reply-To: <87142@nixpkgs.nixlore.dev>
+References: <87142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87142/commits/012edef1280966fbc583dbe6b4872f8a39fd4248
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backported version 1.6.0 from master, because it introduces device cross-signing support that is needed to cleanly interoperate with the Android and web clients.
-
-No modifications were necessary. Commits applied cleanly.
-
-Looks like this wasn't contributed to master as a PR, but manually pushed around #86919?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/vector-im/riot-web/releases/tag/v1.6.0
+(cherry picked from commit b9787479e2972110bce73f99a1a620f710ea4476)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87142
-base-commit: 2d07cd64cb703a2af4b1445cd41ee6d9cd701efa
+ .../networking/instant-messengers/riot/riot-web.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+index a561a5a265d1..4c225634428b 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -12,11 +12,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "riot-web";
+-  version = "1.5.15";
++  version = "1.6.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
+-    sha256 = "09a9l1l65m2c4ldycjhnqn0mmblm3j65vc9rcjfkdxqbd6bh86h7";
++    sha256 = "1mm4xk69ya1k3gz6jjhc4njx7b3rp157jmrqsxr5i382zs035ff7";
+   };
+ 
+   installPhase = ''
