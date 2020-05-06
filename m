@@ -1,47 +1,40 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] flyctl: 0.0.110 -> 0.0.117
-Date: Wed, 06 May 2020 07:38:22 +0000
-Message-ID: <87067.patch.747e78d01065@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] fstl: 0.9.3 -> 0.9.4
+Date: Wed, 06 May 2020 07:38:23 +0000
+Message-ID: <87067.patch.8beea3f8cee7@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/747e78d010654e294ad7a6e1ae37fd9e4a19643d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/8beea3f8cee71886f283276f47afffd8628666af
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/fstl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 965a53dcdbda..22da8cd75189 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/graphics/fstl/default.nix b/pkgs/applications/graphics/fstl/default.nix
+index 1d712a63fbdf..c96ea765d43f 100644
+--- a/pkgs/applications/graphics/fstl/default.nix
++++ b/pkgs/applications/graphics/fstl/default.nix
+@@ -2,7 +2,7 @@
  
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.0.110";
-+  version = "0.0.117";
+ mkDerivation rec {
+   pname = "fstl";
+-  version = "0.9.3";
++  version = "0.9.4";
  
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    sha256 = "1fvvanyzrai41fq98msjwzgwsidxbaly6f6knma6lwmicv4f9svg";
-+    sha256 = "0i9azvhlwp5g699yagfbd5rnsr5kdnbw6lsz28nz1dzvmrj9xp7w";
+   buildInputs = [qtbase mesa_glu];
+ 
+@@ -23,7 +23,7 @@ mkDerivation rec {
+     owner = "mkeeter";
+     repo = "fstl";
+     rev = "v" + version;
+-    sha256 = "1j0y9xbf0ybrrnsmfzgpyyz6bi98xgzn9ivani424j01vffns892";
++    sha256 = "028hzdv11hgvcpc36q5scf4nw1256qswh37xhfn5a0iv7wycmnif";
    };
  
-   preBuild = ''
-@@ -20,7 +20,7 @@ buildGoModule rec {
-     rm $out/bin/helpgen
-   '';
- 
--  modSha256 = "0lnk2g5msqhhshh99s32sqd793rdlzmp7vhqdb1fd6qafrrrxm5w";
-+  modSha256 = "0d0hfmdk81apha3r7zspam8wqadpy6qmqkgbq0sbiwrji4155hrh";
- 
-   meta = with lib; {
-     description = "Command line tools for fly.io services";
+   meta = with stdenv.lib; {
