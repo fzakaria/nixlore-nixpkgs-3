@@ -1,33 +1,30 @@
-From: "snicket2100" <snicket2100@users.noreply.github.com>
+From: "snicket2100" <57048005+snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ums: added snicket2100 as maintainer
-Date: Wed, 06 May 2020 22:21:18 +0000
-Message-ID: <87147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ums: added snicket2100 as maintainer
+Date: Wed, 06 May 2020 22:21:19 +0000
+Message-ID: <87147.patch.8b652d31877d@nixpkgs.nixlore.dev>
+In-Reply-To: <87147@nixpkgs.nixlore.dev>
+References: <87147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87147/commits/8b652d31877d55c8724a6ad78916c1bf63bec166
 X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-volunteering as the maintainer of this package, as I use it regularly myself
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87147
-base-commit: 3e73635e51184e13cef87fabd3c9ff14471dc8c2
+ pkgs/servers/ums/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/ums/default.nix b/pkgs/servers/ums/default.nix
+index 503ff16caeeb..4256ff6dc2d1 100644
+--- a/pkgs/servers/ums/default.nix
++++ b/pkgs/servers/ums/default.nix
+@@ -32,6 +32,6 @@ stdenv.mkDerivation rec {
+       description = "Universal Media Server: a DLNA-compliant UPnP Media Server";
+       license = stdenv.lib.licenses.gpl2;
+       platforms = stdenv.lib.platforms.linux;
+-      maintainers = [ stdenv.lib.maintainers.thall ];
++      maintainers = with stdenv.lib.maintainers; [ thall snicket2100 ];
+   };
+ }
