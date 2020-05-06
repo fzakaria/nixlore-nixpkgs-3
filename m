@@ -1,32 +1,42 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tokei: 11.1.0 -> 11.1.1
-Date: Wed, 06 May 2020 14:00:51 +0000
-Message-ID: <87103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tokei: 11.1.0 -> 11.1.1
+Date: Wed, 06 May 2020 14:00:52 +0000
+Message-ID: <87103.patch.22c5473ff099@nixpkgs.nixlore.dev>
+In-Reply-To: <87103@nixpkgs.nixlore.dev>
+References: <87103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87103/commits/22c5473ff099af876f806821a48c4bba41682e74
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/XAMPPRocky/tokei/releases/tag/v11.1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87103
-base-commit: 1a18a33b2dbd2925ca31bfe5ef03d3bbbca4e805
+ pkgs/development/tools/misc/tokei/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/tokei/default.nix b/pkgs/development/tools/misc/tokei/default.nix
+index 9b84a713af51..ca625a28c94b 100644
+--- a/pkgs/development/tools/misc/tokei/default.nix
++++ b/pkgs/development/tools/misc/tokei/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tokei";
+-  version = "11.1.0";
++  version = "11.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "XAMPPRocky";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "11nmh2b7pal67nhcygp5gpzf3n158671fjjxw0vwjgrb87hkdry9";
++    sha256 = "1sribqcyalgl66im92pmla0hnp07zvg3pbxxakm7jk5l6p13wiw3";
+   };
+ 
+-  cargoSha256 = "1axfkyghf6gzv24is4n6kgc28nx0d6laqpdv7j1xzkf6hdixkch7";
++  cargoSha256 = "0jcy3p896ykc6s3m21pnh4jv4lhpvhzlrrl1y67ink2lqkamdhvv";
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [
+     libiconv darwin.apple_sdk.frameworks.Security
