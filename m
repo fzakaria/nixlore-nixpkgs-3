@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pangomm: 2.42.0 -> 2.42.1
-Date: Wed, 06 May 2020 10:05:34 +0000
-Message-ID: <87074.patch.89c0f86b9fcc@nixpkgs.nixlore.dev>
-In-Reply-To: <87074@nixpkgs.nixlore.dev>
-References: <87074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openbazaar: init at 0.14.2
+Date: Wed, 06 May 2020 10:28:55 +0000
+Message-ID: <87075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87074/commits/89c0f86b9fcc3408db5e14642128fa729c2050e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87075
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pangomm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/pangomm/default.nix b/pkgs/development/libraries/pangomm/default.nix
-index 5651f552dfa3..b0488435ded6 100644
---- a/pkgs/development/libraries/pangomm/default.nix
-+++ b/pkgs/development/libraries/pangomm/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pangomm";
--  version= "2.42.0";
-+  version= "2.42.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0mmzxp3wniaafkxr30sb22mq9x44xckb5d60h1bl99lkzxks0vfa";
-+    sha256 = "03zli5amizhv9bfklwfq7xyf0b5dagchx1lnz9f0v1rhk69h9gql";
-   };
- 
-   outputs = [ "out" "dev" ];
+This PR adds OpenBazaar - Decentralized Peer to Peer Marketplace for Bitcoin.
+
+Both daemon (openbazaaar) and client (openbazaar-client) are included.
+
+Sadly I was not able to build daemon from source because of broken dependencies on GitHub. :-/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87075
+base-commit: 8814a112ac57bf93c28fdcd3589110d4b6d42412
