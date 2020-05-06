@@ -1,26 +1,33 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "dawagner" <dawagner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.deprecation: 2.0.7 -> 2.1.0
-Date: Wed, 06 May 2020 15:18:34 +0000
-Message-ID: <87100.c624712537@nixpkgs.nixlore.dev>
-In-Reply-To: <87100@nixpkgs.nixlore.dev>
-References: <87100@nixpkgs.nixlore.dev>
+Subject: gst-rtsp-server pkgconfig file is buggy
+Date: Wed, 06 May 2020 15:22:38 +0000
+Message-ID: <87110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87100#issuecomment-624712537
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87110
+X-GitHub-Login: dawagner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-``nixpkgs-review pr 87100``:
+/nix/store/.../lib/pkgconfig/gstreamer-rtsp-server-1.0.pc contains:
+includedir=/nix/store/...//nix/store/.../include/gstreamer-1.0
 
-```
-https://github.com/NixOS/nixpkgs/pull/87100
-1 package failed to build:
-conan
+Steps to reproduce the behavior:
+Develop something using gst-rtsp-server and try to compile it with nix.
 
-3 package built:
-python27Packages.deprecation python37Packages.deprecation python38Packages.deprecation
-```
+Applying the same patch as for all the other gstreamer packages (e.g. https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gstreamer/core/fix_pkgconfig_includedir.patch) Fixes the issue. I might submit a PR but I've not contributed to nixpkgs and am nix newbie.
 
-I started resolving this on my own branch, but noticed something strange: the GitHub repo for ``deprecation`` doesn't have a ``2.1`` release, but PyPi does. I'm not sure what caused this, and I opened an issue there https://github.com/briancurtin/deprecation/issues/49. **EDIT: resolved, maintainer forgot to push tag**
+cc @bkchr as the documented maintainer, cc @dtzWill as the latest commiter.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.16-300.fc29.x86_64, Fedora, 29 (Workstation Edition)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(deubeuliou): `"nixpkgs-20.09pre221814.10100a97c89"`
+ - nixpkgs: `/home/deubeuliou/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87110
