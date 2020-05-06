@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poppler: 0.87.0 -> 0.88.0
-Date: Wed, 06 May 2020 11:33:29 +0000
-Message-ID: <87082.patch.410c9edbeccb@nixpkgs.nixlore.dev>
-In-Reply-To: <87082@nixpkgs.nixlore.dev>
-References: <87082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cnijfilter-common: add generic build method for Canon printer drivers (help needed)
+Date: Wed, 06 May 2020 11:36:04 +0000
+Message-ID: <87083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87082/commits/410c9edbeccb0d851a3a151b2825caf8a2e7edf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87083
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/poppler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Older Canon printers need a different driver version for each printer. Currently we have a couple of versions implemented by hand, but it would be much better to have a generic implementation that can build any version. This package is a port of a Gentoo solution found [here](https://github.com/tokiclover/bar-overlay/tree/master/net-print/cnijfilter).
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 7f7a115f877a..93b49524dc1d 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -12,11 +12,11 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "poppler-${suffix}-${version}";
--  version = "0.87.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
-+  version = "0.88.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
- 
-   src = fetchurl {
-     url = "${meta.homepage}/poppler-${version}.tar.xz";
--    sha256 = "b2ArnCTC0FeAvpPnMGIBAS5BRZ8om4J5onp5QxrUFQ4=";
-+    sha256 = "1isns9s484irq9ir4hbhpyqf6af2xzswh2pfrvk1k9d5x423hidl";
-   };
- 
-   outputs = [ "out" "dev" ];
+###### Things done
+I've ported the generic framework and mostly got it working. I've also added an instance of a particular driver version. It would be great if someone could help me out with finishing it.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87083
+base-commit: 1c2f01d8da8fc3a6d1963e9c8c1297250cd36fd0
