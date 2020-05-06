@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdegraphics-thumbnailers: Add patch for thumbnail.so hang.
-Date: Wed, 06 May 2020 00:19:45 +0000
-Message-ID: <85494.c624374772@nixpkgs.nixlore.dev>
-In-Reply-To: <85494@nixpkgs.nixlore.dev>
-References: <85494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: fix --version output
+Date: Wed, 06 May 2020 07:26:28 +0000
+Message-ID: <85269.c624486554@nixpkgs.nixlore.dev>
+In-Reply-To: <85269@nixpkgs.nixlore.dev>
+References: <85269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85494#issuecomment-624374772
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85269#issuecomment-624486554
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would really appreciate a backport of this too...
+ping @offline @nlewo @Mic92
