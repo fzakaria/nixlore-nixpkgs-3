@@ -1,40 +1,59 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] fstl: 0.9.3 -> 0.9.4
-Date: Wed, 06 May 2020 07:38:23 +0000
-Message-ID: <87067.patch.8beea3f8cee7@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] doas: 6.0 -> 6.6.1
+Date: Wed, 06 May 2020 07:38:24 +0000
+Message-ID: <87067.patch.cf9a8bcc995d@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/8beea3f8cee71886f283276f47afffd8628666af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/cf9a8bcc995d185dd2ff9dff4b55eb39c2962a7f
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/fstl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/Duncaen/OpenDoas/compare/v6.0...v6.6.1
 
-diff --git a/pkgs/applications/graphics/fstl/default.nix b/pkgs/applications/graphics/fstl/default.nix
-index 1d712a63fbdf..c96ea765d43f 100644
---- a/pkgs/applications/graphics/fstl/default.nix
-+++ b/pkgs/applications/graphics/fstl/default.nix
-@@ -2,7 +2,7 @@
+There are a decent chunk of changes in there. I'm mostly interested in
+5debef098b7ebba67da5db9fbb020a7cd0f90a7f, which fixes the parsing of
+/proc/$pid/stat that is used to implement timestamping.
+---
+ pkgs/tools/security/doas/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/doas/default.nix b/pkgs/tools/security/doas/default.nix
+index ce8b5825647c..58ada1086bcf 100644
+--- a/pkgs/tools/security/doas/default.nix
++++ b/pkgs/tools/security/doas/default.nix
+@@ -1,15 +1,19 @@
+-{ stdenv, lib, fetchFromGitHub, bison, pam }:
++{ stdenv
++, lib
++, fetchFromGitHub
++, bison
++, pam
++}:
  
- mkDerivation rec {
-   pname = "fstl";
--  version = "0.9.3";
-+  version = "0.9.4";
+ stdenv.mkDerivation rec {
+   pname = "doas";
+-
+-  version = "6.0";
++  version = "6.6.1";
  
-   buildInputs = [qtbase mesa_glu];
- 
-@@ -23,7 +23,7 @@ mkDerivation rec {
-     owner = "mkeeter";
-     repo = "fstl";
-     rev = "v" + version;
--    sha256 = "1j0y9xbf0ybrrnsmfzgpyyz6bi98xgzn9ivani424j01vffns892";
-+    sha256 = "028hzdv11hgvcpc36q5scf4nw1256qswh37xhfn5a0iv7wycmnif";
+   src = fetchFromGitHub {
+     owner = "Duncaen";
+     repo = "OpenDoas";
+     rev = "v${version}";
+-    sha256 = "1j50l3jvbgvg8vmp1nx6vrjxkbj5bvfh3m01bymzfn25lkwwhz1x";
++    sha256 = "07kkc5729p654jrgfsc8zyhiwicgmq38yacmwfvay2b3gmy728zn";
    };
  
-   meta = with stdenv.lib; {
+   # otherwise confuses ./configure
+@@ -26,6 +30,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Duncaen/OpenDoas";
+     license = licenses.isc;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ cstrahan ];
++    maintainers = with maintainers; [ cole-h cstrahan ];
+   };
+ }
