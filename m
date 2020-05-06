@@ -1,12 +1,12 @@
 From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] themix-import-images: init at 1.13.2.1
-Date: Wed, 06 May 2020 04:52:40 +0000
-Message-ID: <87054.patch.8c6799b187fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] themix-theme-oomox: init at 1.12
+Date: Wed, 06 May 2020 04:52:41 +0000
+Message-ID: <87054.patch.216ae12ceda0@nixpkgs.nixlore.dev>
 In-Reply-To: <87054@nixpkgs.nixlore.dev>
 References: <87054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87054/commits/8c6799b187fc0f512b34e619a879760964876999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87054/commits/216ae12ceda0fc5848498e888067b19ef18207b7
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,69 +14,112 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/misc/themix/default.nix     |  2 +
- .../misc/themix/import-images/default.nix     | 40 +++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/misc/themix/import-images/default.nix
+ .../misc/themix/theme-oomox/default.nix       | 59 +++++++++++++++++++
+ .../misc/themix/theme-oomox/writable.patch    | 15 +++++
+ 3 files changed, 76 insertions(+)
+ create mode 100644 pkgs/applications/misc/themix/theme-oomox/default.nix
+ create mode 100644 pkgs/applications/misc/themix/theme-oomox/writable.patch
 
 diff --git a/pkgs/applications/misc/themix/default.nix b/pkgs/applications/misc/themix/default.nix
-index cf8fd70b8d8c..3e37e5987398 100644
+index 3e37e5987398..6f9901943e39 100644
 --- a/pkgs/applications/misc/themix/default.nix
 +++ b/pkgs/applications/misc/themix/default.nix
-@@ -4,9 +4,11 @@ rec {
-   themix-gui = callPackage ./gui {
+@@ -5,10 +5,12 @@ rec {
      unwrapped = callPackage ./gui/unwrapped.nix {};
      plugins = with themixPlugins; [
-+      import-images
+       import-images
++      theme-oomox
      ];
    };
  
    themixPlugins = {
-+    import-images = callPackage ./import-images {};
+     import-images = callPackage ./import-images {};
++    theme-oomox = callPackage ./theme-oomox {};
    };
  }
-diff --git a/pkgs/applications/misc/themix/import-images/default.nix b/pkgs/applications/misc/themix/import-images/default.nix
+diff --git a/pkgs/applications/misc/themix/theme-oomox/default.nix b/pkgs/applications/misc/themix/theme-oomox/default.nix
 new file mode 100644
-index 000000000000..b2f718c75936
+index 000000000000..28406fc578fe
 --- /dev/null
-+++ b/pkgs/applications/misc/themix/import-images/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, themix-gui, python3
-+# TODO: These optional python packages are not available in nixpkgs.
-+# , enableColorthief ? false
-+# , enableColorz ? false
-+# , enableHaishoku ? false
++++ b/pkgs/applications/misc/themix/theme-oomox/default.nix
+@@ -0,0 +1,59 @@
++{ stdenv, fetchFromGitHub, python3, bc, sassc, glib, libxml2, gdk-pixbuf
++, gtk-engine-murrine
 +}:
 +
-+let
-+  inherit (stdenv.lib) optionals;
-+in
-+
 +stdenv.mkDerivation rec {
-+  pname = "themix-import-images";
++  pname = "themix-theme-oomox";
++  version = "1.12";
 +
-+  inherit (themix-gui) version src;
++  src = fetchFromGitHub {
++    owner = "themix-project";
++    repo = "oomox-gtk-theme";
++    rev = version;
++    sha256 = "015yj9hl283dsgphkva441r1fr580wiyssm4s2x4xfjprqksxg8w";
++  };
 +
-+  propagatedBuildInputs = with python3.pkgs; [ pillow ];
++  patches = [
++    # themix-gui generates customized theme by `cp -r` theme skeleton to
++    # working directory and modifying it. As the skeleton is in nix store and
++    # not writable, the copied one is not modifiable.
++    ./writable.patch
++  ];
++
++  postPatch = ''
++    patchShebangs .
++
++    for bin in packaging/bin/*; do
++        sed -i "$bin" -e "s@\(/opt/oomox/\)@$out\1@"
++    done
++  '';
++
++  nativeBuildInputs = [ python3 ];
++
++  propagatedBuildInputs = [ bc sassc glib libxml2 gdk-pixbuf ];
++
++  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
 +
 +  buildPhase = ''
 +    runHook preBuild
-+    python -O -m compileall plugins/import_pil
++    python -O -m compileall .
 +    runHook postBuild
 +  '';
 +
 +  # No tests
-+  doCheck = false;
++  doCheck = false; 
 +
-+  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
++  installFlags = [ "-f Makefile_oomox_plugin" "DESTDIR=$(out)" "PREFIX=" ];
 +
-+  installTargets = "install_import_images";
++  postInstall = ''
++    cp -r __pycache__ "$out/opt/oomox/plugins/theme_oomox"/
++  '';
 +
-+  meta = {
-+    description = "Plugin for Themix GUI designer to get color palettes from images";
-+    inherit (themix-gui.meta)
-+    homepage
-+    license
-+    maintainers
-+    platforms;
++  meta = with stdenv.lib; {
++    description = "Oomox theme plugin for Themix GUI designer";
++    inherit (src.meta) homepage;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ mnacamura ];
++    platforms = platforms.linux;
 +  };
 +}
+diff --git a/pkgs/applications/misc/themix/theme-oomox/writable.patch b/pkgs/applications/misc/themix/theme-oomox/writable.patch
+new file mode 100644
+index 000000000000..787575820bf7
+--- /dev/null
++++ b/pkgs/applications/misc/themix/theme-oomox/writable.patch
+@@ -0,0 +1,15 @@
++diff --git a/change_color.sh b/change_color.sh
++index f1c72574..39155b07 100755
++--- a/change_color.sh
+++++ b/change_color.sh
++@@ -209,8 +209,10 @@ rm -fr "$DEST_PATH"
++ mkdir -p "$DEST_PATH"
++ echo -e "\nBuilding theme at $DEST_PATH\n"
++ cp -r "$SRC_PATH/src/index.theme" "$DEST_PATH"
+++chmod +w "$DEST_PATH/index.theme"
++ for FILEPATH in "${PATHLIST[@]}"; do
++ 	cp -r "$SRC_PATH/$FILEPATH" "$DEST_PATH"
+++	chmod -R +w "$DEST_PATH/$(basename $FILEPATH)"
++ done
++ 
++ 
