@@ -1,40 +1,19 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: override outputsToInstall when using withExtensions
-Date: Wed, 06 May 2020 20:45:53 +0000
-Message-ID: <87138.patch.c13df548a3d9@nixpkgs.nixlore.dev>
-In-Reply-To: <87138@nixpkgs.nixlore.dev>
-References: <87138@nixpkgs.nixlore.dev>
+Subject: Re: VS Code: MS
+Date: Wed, 06 May 2020 20:46:38 +0000
+Message-ID: <87064.c624882212@nixpkgs.nixlore.dev>
+In-Reply-To: <87064@nixpkgs.nixlore.dev>
+References: <87064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87138/commits/c13df548a3d962d9810134c2d2f940a241de1418
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87064#issuecomment-624882212
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the moment, using .withExtensions on a PHP derivation will
-produce something which can't be used inside an
-environment.systemPackages array, because outputsToInstall refers
-to an output which doesn't exist on the final derivation.
+d'oh, I forgot about that. That made it run, and then I had to set `DOTNET_ROOT` to the path of `dotnetCorePackages.netcore_3_1`.
 
-Instead, override it back to just containing the single output
-"out".
----
- pkgs/development/interpreters/php/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+:thinking: since these packages update often, it's a bit of a drag to manage them through nix. How would I go about wrapping vscode so it fixes binaries automatically?
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index e0aea60e2939..ac0ab2196afa 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -113,7 +113,9 @@ let
-                   unwrapped = php;
-                   tests = nixosTests.php;
-                   inherit (php-packages) packages extensions;
--                  inherit (php) meta;
-+                  meta = php.meta // {
-+                    outputsToInstall = [ "out" ];
-+                  };
-                 };
-                 paths = [ php ];
-                 postBuild = ''
+Perhaps a wrapper that provides the dotnet variable and scans the extensions at startup for all binaries and patches them if needed?
