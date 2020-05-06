@@ -1,27 +1,22 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 6.5.4 -> 6.6.0
-Date: Wed, 06 May 2020 12:48:27 +0000
-Message-ID: <86893.c624628628@nixpkgs.nixlore.dev>
-In-Reply-To: <86893@nixpkgs.nixlore.dev>
-References: <86893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.ldap: remove
+Date: Wed, 06 May 2020 12:58:04 +0000
+Message-ID: <87004.rc420768920@nixpkgs.nixlore.dev>
+In-Reply-To: <87004.rc420737881@nixpkgs.nixlore.dev>
+References: <87004@nixpkgs.nixlore.dev> <87004.rc420737881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86893#issuecomment-624628628
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87004#discussion_r420768920
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @drewrisinger what is the output of `nix-info -m`?
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -164,7 +164,6 @@ in
+>    kubernetes.rbac = handleTestOn ["x86_64-linux"] ./kubernetes/rbac.nix {};
+>    latestKernel.hardened = handleTest ./hardened.nix { latestKernel = true; };
+>    latestKernel.login = handleTest ./login.nix { latestKernel = true; };
+> -  ldap = handleTest ./ldap.nix {};
 
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0-91-generic, Ubuntu, 18.04.4 LTS (Bionic Beaver)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(NAME): `"artiq-full, nixpkgs-19.09.2477.a7ceb2536ab"`
- - nixpkgs: `/home/NAME/.nix-defexpr/channels/nixpkgs`
-```
-
-Note: ARTIQ full is https://nixbld.m-labs.hk/jobset/artiq/full
+OK
