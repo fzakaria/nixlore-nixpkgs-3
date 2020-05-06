@@ -1,16 +1,15 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zap fails to start
-Date: Wed, 06 May 2020 15:06:47 +0000
-Message-ID: <87106.c624705480@nixpkgs.nixlore.dev>
-In-Reply-To: <87106@nixpkgs.nixlore.dev>
-References: <87106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnijfilter-common: add generic build method for Canon printer drivers (help needed)
+Date: Wed, 06 May 2020 15:10:05 +0000
+Message-ID: <87083.c624707457@nixpkgs.nixlore.dev>
+In-Reply-To: <87083@nixpkgs.nixlore.dev>
+References: <87083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87106#issuecomment-624705480
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87083#issuecomment-624707457
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a try to bump Zap to 2.9.0, but they transitioned their build system from `ant` to `gradle` since the latest version present in `nixpkgs`.
-Not too familiar with that, I gave it a try anyway, using `gradle2nix`, but tadfisher/gradle2nix#12 killed my progress...
+Yes, I see the same thing. Oddly, if I build step-by-step in `nix-shell` it doesn't happen. BTW, for development it's a good idea to comment out all but one printer model, then it configures much faster.
