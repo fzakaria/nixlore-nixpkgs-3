@@ -1,17 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab-runner: add more global options
-Date: Wed, 06 May 2020 08:04:52 +0000
-Message-ID: <86946.r406384497@nixpkgs.nixlore.dev>
-In-Reply-To: <86946@nixpkgs.nixlore.dev>
-References: <86946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediainfo-gui: 19.09 -> 20.03
+Date: Wed, 06 May 2020 08:08:24 +0000
+Message-ID: <87031.r406386753@nixpkgs.nixlore.dev>
+In-Reply-To: <87031@nixpkgs.nixlore.dev>
+References: <87031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86946#pullrequestreview-406384497
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87031#pullrequestreview-406386753
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Reviewed-by: devhell <devhell@users.noreply.github.com>
