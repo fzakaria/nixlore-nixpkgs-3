@@ -1,17 +1,19 @@
-From: "nuxeh" <nuxeh@users.noreply.github.com>
+From: "horkhork" <horkhork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: pi-hole
-Date: Tue, 05 May 2020 10:13:30 +0000
-Message-ID: <61617.c623969856@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2020 13:11:05 +0000
+Message-ID: <61617.c624640010@nixpkgs.nixlore.dev>
 In-Reply-To: <61617@nixpkgs.nixlore.dev>
 References: <61617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61617#issuecomment-623969856
-X-GitHub-Login: nuxeh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61617#issuecomment-624640010
+X-GitHub-Login: horkhork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pi hole is a well established turnkey solution, which additionally provides monitoring and configuration as you say. I for one wasn't aware that it was so easy to configure dnsmasq to do the same thing so easily, albeit in a slightly less user friendly or visible way.
+I came to a similar conclusion as ksevelyar. I've used pihole for quite a while and it is very nice, but it's got a lot of bells and whistles that aren't really necessary.
 
-Really I think it comes down to the fact that people know about pi hole and want to install it on their NixOS system, if there's a package for it that's an advantage, surely?
+I'm in the process of switching to dnscrypt-proxy2, which looks like it will do the job of adblocking just as well as pihole.
+
+I started started to create my own custom channel + derivation for wrapping https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/utils/generate-domains-blacklists/generate-domains-blacklist.py to automate blacklist updates, and while it does work, it might be a bit too crufty to share at this point.
