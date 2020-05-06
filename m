@@ -1,25 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.ldap: remove
-Date: Wed, 06 May 2020 12:59:33 +0000
-Message-ID: <87004.rc420769967@nixpkgs.nixlore.dev>
-In-Reply-To: <87004.rc420725212@nixpkgs.nixlore.dev>
-References: <87004@nixpkgs.nixlore.dev> <87004.rc420725212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enhanced support for Gerbil, Gambit
+Date: Wed, 06 May 2020 13:14:26 +0000
+Message-ID: <86843.rc420779684@nixpkgs.nixlore.dev>
+In-Reply-To: <86843@nixpkgs.nixlore.dev>
+References: <86843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87004#discussion_r420769967
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86843#discussion_r420779684
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
-> @@ -242,6 +242,12 @@ in
->        }
->      ];
->  
-> +    warnings = [ ''
-> +      The openldap module is unmaintained and staged for removal.
-> +      If you use it, please fix it and remove this message.
-> +      See https://github.com/NixOS/nixpkgs/issues/86305 for details.
+> diff --git a/pkgs/development/compilers/gerbil/gerbil-tools.nix b/pkgs/development/compilers/gerbil/gerbil-tools.nix
+> @@ -0,0 +1,53 @@
+> +{ pkgs, gccStdenv, callPackage, fetchFromGitHub, gambit, gambit-unstable }:
+> +
+> +let stdenv = gccStdenv; in # See ../gambit/build.nix
+> +
+> +rec {
+> +  gerbilPackage = {
 
-Done, thanks!
+Should the two `gerbilPackage` definitions be unified and just called with different arguments if needed?
