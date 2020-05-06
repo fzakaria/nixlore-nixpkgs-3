@@ -1,15 +1,34 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 81.0.4044.129 -> 81.0.4044.138
-Date: Wed, 06 May 2020 16:09:09 +0000
-Message-ID: <87078.merged.1588781349@nixpkgs.nixlore.dev>
-In-Reply-To: <87078@nixpkgs.nixlore.dev>
-References: <87078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matomo: 3.13.4 -> 3.13.5
+Date: Wed, 06 May 2020 16:11:21 +0000
+Message-ID: <87112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87078
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87112
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 278db005f83e246bb59f2636b66e1a3f78076b88.
+###### Motivation for this change
+New release: https://matomo.org/changelog/matomo-3-13-5
+Includes a bugfix for rapidly growing database usage, therefore I will propose a backport PR to 20.03 after this got accepted.
+The fix is in form of a database upgrade, which however worked flawlesly for me using `nixos.services.matomo`.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87112
+base-commit: d3a972ddb2c991adbaf4330c1cfd89d97b1a0391
