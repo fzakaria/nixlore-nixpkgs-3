@@ -1,44 +1,47 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] bats: fixup readlink reference
-Date: Wed, 06 May 2020 07:38:21 +0000
-Message-ID: <87067.patch.727d9317fb46@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] flyctl: 0.0.110 -> 0.0.117
+Date: Wed, 06 May 2020 07:38:22 +0000
+Message-ID: <87067.patch.747e78d01065@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/727d9317fb465b2a9eb275a996bd449d118f2946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/747e78d010654e294ad7a6e1ae37fd9e4a19643d
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `readlink -f` requires coreutils, on platforms like darwin where
-this isn't the GNU variant by default it would fail outide of a
-nix-shell.
 ---
- pkgs/development/interpreters/bats/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/web/flyctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
-index 07b84247ef20..bbc38e515424 100644
---- a/pkgs/development/interpreters/bats/default.nix
-+++ b/pkgs/development/interpreters/bats/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchzip, gnugrep }:
-+{ stdenv, fetchzip, coreutils, gnugrep }:
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index 965a53dcdbda..22da8cd75189 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "bats";
-@@ -11,7 +11,11 @@ stdenv.mkDerivation rec {
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.0.110";
++  version = "0.0.117";
  
-   patchPhase = ''
-     patchShebangs ./install.sh
--    substituteInPlace ./libexec/bats-core/bats-format-tap-stream --replace grep ${gnugrep}/bin/grep
-+
-+    substituteInPlace ./libexec/bats-core/bats \
-+        --replace 'type -p greadlink readlink' 'type -p ${coreutils}/bin/readlink'
-+    substituteInPlace ./libexec/bats-core/bats-format-tap-stream \
-+        --replace grep ${gnugrep}/bin/grep
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    sha256 = "1fvvanyzrai41fq98msjwzgwsidxbaly6f6knma6lwmicv4f9svg";
++    sha256 = "0i9azvhlwp5g699yagfbd5rnsr5kdnbw6lsz28nz1dzvmrj9xp7w";
+   };
+ 
+   preBuild = ''
+@@ -20,7 +20,7 @@ buildGoModule rec {
+     rm $out/bin/helpgen
    '';
  
-   installPhase = "./install.sh $out";
+-  modSha256 = "0lnk2g5msqhhshh99s32sqd793rdlzmp7vhqdb1fd6qafrrrxm5w";
++  modSha256 = "0d0hfmdk81apha3r7zspam8wqadpy6qmqkgbq0sbiwrji4155hrh";
+ 
+   meta = with lib; {
+     description = "Command line tools for fly.io services";
