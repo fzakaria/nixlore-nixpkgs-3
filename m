@@ -1,21 +1,37 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] podman: fix wrapper
-Date: Wed, 06 May 2020 10:54:26 +0000
-Message-ID: <87076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] podman: Link directly to podman.man instead of maping over outputs
+Date: Wed, 06 May 2020 10:54:27 +0000
+Message-ID: <87076.patch.ba798d2c8976@nixpkgs.nixlore.dev>
+In-Reply-To: <87076@nixpkgs.nixlore.dev>
+References: <87076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87076/commits/ba798d2c8976ca1b22fa03c62c6bbb91b38b4924
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/jobset/nixpkgs/trunk/jobs-tab?filter=podman
-
-The wrapper is failing on hydra, some of the changes from https://github.com/NixOS/nixpkgs/pull/86830 seem to have been lost when staging-next was merged.
-
-cc @adisbladis
-
+This seems brittle and fails on Hydra / OfBorg but not locally.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87076
-base-commit: f00f6a73df42b373a09595c8f704bf02e32483c3
+ pkgs/applications/virtualization/podman/wrapper.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/podman/wrapper.nix b/pkgs/applications/virtualization/podman/wrapper.nix
+index 3b9b76c03ee0..99233696b3ed 100644
+--- a/pkgs/applications/virtualization/podman/wrapper.nix
++++ b/pkgs/applications/virtualization/podman/wrapper.nix
+@@ -43,12 +43,7 @@ in runCommand podman.name {
+   ];
+ 
+ } ''
+-  # Symlink everything but $out from podman-unwrapped
+-  ${
+-    lib.concatMapStringsSep "\n"
+-    (o: "ln -s ${podman.${o}} ${placeholder o}")
+-    (builtins.filter (o: o != "out")
+-    podman.outputs)}
++  ln -s ${podman.man} $man
+ 
+   mkdir -p $out/bin
+   ln -s ${podman-unwrapped}/share $out/share
