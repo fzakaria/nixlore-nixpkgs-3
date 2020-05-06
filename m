@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.neo: init at 0.8.0
-Date: Wed, 06 May 2020 15:24:42 +0000
-Message-ID: <85420.c624716020@nixpkgs.nixlore.dev>
-In-Reply-To: <85420@nixpkgs.nixlore.dev>
-References: <85420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix: ulauncher paths finding
+Date: Wed, 06 May 2020 15:30:22 +0000
+Message-ID: <85350.c624719429@nixpkgs.nixlore.dev>
+In-Reply-To: <85350@nixpkgs.nixlore.dev>
+References: <85350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85420#issuecomment-624716020
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85350#issuecomment-624719429
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/156
+@worldofpeace Any thoughts?
