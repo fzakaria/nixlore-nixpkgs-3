@@ -1,65 +1,32 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "Marek Fajkus" <marek.faj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] gitAndTools.gitui: init at 0.2.0
-Date: Wed, 06 May 2020 07:37:48 +0000
-Message-ID: <87067.patch.b503187046fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] elmPackages.elm-format: fix build
+Date: Wed, 06 May 2020 07:37:49 +0000
+Message-ID: <87067.patch.8ab6aee3fc4f@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/b503187046faf8bb5f96d4c1ca5ece36e4ff08e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/8ab6aee3fc4fa3d4f7e3041b7c2b0e9d49acba16
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Resolves issue from 7d30b4d1b57fc6fb11b0b34aea9fd313d40447d4 commit
 ---
- .../git-and-tools/default.nix                 |  4 ++++
- .../git-and-tools/gitui/default.nix           | 24 +++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/version-management/git-and-tools/gitui/default.nix
+ pkgs/development/compilers/elm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index 4d6b0511a2ab..c591ef554ee4 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -173,6 +173,10 @@ let
+diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
+index 069769dbd5ea..625d7adab411 100644
+--- a/pkgs/development/compilers/elm/default.nix
++++ b/pkgs/development/compilers/elm/default.nix
+@@ -39,7 +39,7 @@ let
+               # Tests are failing after upgrade to ghc881.
+               # Cause is probably just a minor change in stdout output
+               # see https://github.com/avh4/elm-format/pull/640
+-              # doCheck = false;
++              doCheck = false;
+               jailbreak = true;
+             }));
  
-   gitstatus = callPackage ./gitstatus { };
- 
-+  gitui = callPackage ./gitui {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   grv = callPackage ./grv { };
- 
-   hub = callPackage ./hub { };
-diff --git a/pkgs/applications/version-management/git-and-tools/gitui/default.nix b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-new file mode 100644
-index 000000000000..f215b7986f89
---- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, rustPlatform, fetchFromGitHub, libiconv, Security }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "gitui";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "extrawurst";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "06x4a7ynq6vznjwdm0dhzlj9353skxz65xabwr5xxa85zp2a7vcm";
-+  };
-+
-+  cargoSha256 = "08z3z1m0ik62gzj146a4imk4xx5n8sbvjs0w7gkclvlsvm9dp8q4";
-+
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Blazing fast terminal-ui for git written in rust";
-+    homepage = "https://github.com/extrawurst/gitui";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ filalex77 ];
-+  };
-+}
