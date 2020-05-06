@@ -1,12 +1,12 @@
 From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] themix-theme-oomox: init at 1.12
-Date: Wed, 06 May 2020 04:52:41 +0000
-Message-ID: <87054.patch.216ae12ceda0@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] themix-icons-papirus: init at 1.13.2.1
+Date: Wed, 06 May 2020 04:52:42 +0000
+Message-ID: <87054.patch.53927c1a3cbe@nixpkgs.nixlore.dev>
 In-Reply-To: <87054@nixpkgs.nixlore.dev>
 References: <87054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87054/commits/216ae12ceda0fc5848498e888067b19ef18207b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87054/commits/53927c1a3cbe86cc0384db80360efeb7627d1e2b
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/misc/themix/default.nix     |  2 +
- .../misc/themix/theme-oomox/default.nix       | 59 +++++++++++++++++++
- .../misc/themix/theme-oomox/writable.patch    | 15 +++++
- 3 files changed, 76 insertions(+)
- create mode 100644 pkgs/applications/misc/themix/theme-oomox/default.nix
- create mode 100644 pkgs/applications/misc/themix/theme-oomox/writable.patch
+ .../misc/themix/icons-papirus/default.nix     | 49 +++++++++++++++++++
+ .../misc/themix/icons-papirus/writable.patch  | 12 +++++
+ 3 files changed, 63 insertions(+)
+ create mode 100644 pkgs/applications/misc/themix/icons-papirus/default.nix
+ create mode 100644 pkgs/applications/misc/themix/icons-papirus/writable.patch
 
 diff --git a/pkgs/applications/misc/themix/default.nix b/pkgs/applications/misc/themix/default.nix
-index 3e37e5987398..6f9901943e39 100644
+index 6f9901943e39..4e00e4c9c258 100644
 --- a/pkgs/applications/misc/themix/default.nix
 +++ b/pkgs/applications/misc/themix/default.nix
-@@ -5,10 +5,12 @@ rec {
-     unwrapped = callPackage ./gui/unwrapped.nix {};
+@@ -6,11 +6,13 @@ rec {
      plugins = with themixPlugins; [
        import-images
-+      theme-oomox
+       theme-oomox
++      icons-papirus
      ];
    };
  
    themixPlugins = {
      import-images = callPackage ./import-images {};
-+    theme-oomox = callPackage ./theme-oomox {};
+     theme-oomox = callPackage ./theme-oomox {};
++    icons-papirus = callPackage ./icons-papirus {};
    };
  }
-diff --git a/pkgs/applications/misc/themix/theme-oomox/default.nix b/pkgs/applications/misc/themix/theme-oomox/default.nix
+diff --git a/pkgs/applications/misc/themix/icons-papirus/default.nix b/pkgs/applications/misc/themix/icons-papirus/default.nix
 new file mode 100644
-index 000000000000..28406fc578fe
+index 000000000000..626ac3c54781
 --- /dev/null
-+++ b/pkgs/applications/misc/themix/theme-oomox/default.nix
-@@ -0,0 +1,59 @@
-+{ stdenv, fetchFromGitHub, python3, bc, sassc, glib, libxml2, gdk-pixbuf
-+, gtk-engine-murrine
-+}:
++++ b/pkgs/applications/misc/themix/icons-papirus/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv, themix-gui, python3, papirus-icon-theme }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "themix-theme-oomox";
-+  version = "1.12";
++  pname = "themix-icons-papirus";
 +
-+  src = fetchFromGitHub {
-+    owner = "themix-project";
-+    repo = "oomox-gtk-theme";
-+    rev = version;
-+    sha256 = "015yj9hl283dsgphkva441r1fr580wiyssm4s2x4xfjprqksxg8w";
-+  };
++  inherit (themix-gui) version src;
 +
 +  patches = [
 +    # themix-gui generates customized theme by `cp -r` theme skeleton to
@@ -66,60 +59,55 @@ index 000000000000..28406fc578fe
 +  ];
 +
 +  postPatch = ''
-+    patchShebangs .
++    patchShebangs plugins/icons_papirus
 +
-+    for bin in packaging/bin/*; do
-+        sed -i "$bin" -e "s@\(/opt/oomox/\)@$out\1@"
-+    done
++    # No need to remove .git*
++    sed -i Makefile -e '/$(RM) -r .\+\.git\*/d'
++
++    # Fix original Papirus icon path
++    sed -i plugins/icons_papirus/change_color.sh \
++        -e 's@$root/papirus-icon-theme@${papirus-icon-theme.src}@'
 +  '';
 +
 +  nativeBuildInputs = [ python3 ];
 +
-+  propagatedBuildInputs = [ bc sassc glib libxml2 gdk-pixbuf ];
-+
-+  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+
 +  buildPhase = ''
 +    runHook preBuild
-+    python -O -m compileall .
++    python -O -m compileall plugins/icons_papirus
 +    runHook postBuild
 +  '';
 +
 +  # No tests
 +  doCheck = false; 
 +
-+  installFlags = [ "-f Makefile_oomox_plugin" "DESTDIR=$(out)" "PREFIX=" ];
++  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
 +
-+  postInstall = ''
-+    cp -r __pycache__ "$out/opt/oomox/plugins/theme_oomox"/
-+  '';
++  installTargets = "install_icons_papirus";
 +
-+  meta = with stdenv.lib; {
-+    description = "Oomox theme plugin for Themix GUI designer";
-+    inherit (src.meta) homepage;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ mnacamura ];
-+    platforms = platforms.linux;
++  meta = {
++    description = "Papirus icons plugin for Themix GUI designer";
++    inherit (themix-gui.meta)
++    homepage
++    license
++    maintainers
++    platforms;
 +  };
 +}
-diff --git a/pkgs/applications/misc/themix/theme-oomox/writable.patch b/pkgs/applications/misc/themix/theme-oomox/writable.patch
+diff --git a/pkgs/applications/misc/themix/icons-papirus/writable.patch b/pkgs/applications/misc/themix/icons-papirus/writable.patch
 new file mode 100644
-index 000000000000..787575820bf7
+index 000000000000..f2ec475c6fcc
 --- /dev/null
-+++ b/pkgs/applications/misc/themix/theme-oomox/writable.patch
-@@ -0,0 +1,15 @@
-+diff --git a/change_color.sh b/change_color.sh
-+index f1c72574..39155b07 100755
-+--- a/change_color.sh
-++++ b/change_color.sh
-+@@ -209,8 +209,10 @@ rm -fr "$DEST_PATH"
-+ mkdir -p "$DEST_PATH"
-+ echo -e "\nBuilding theme at $DEST_PATH\n"
-+ cp -r "$SRC_PATH/src/index.theme" "$DEST_PATH"
-++chmod +w "$DEST_PATH/index.theme"
-+ for FILEPATH in "${PATHLIST[@]}"; do
-+ 	cp -r "$SRC_PATH/$FILEPATH" "$DEST_PATH"
-++	chmod -R +w "$DEST_PATH/$(basename $FILEPATH)"
-+ done
++++ b/pkgs/applications/misc/themix/icons-papirus/writable.patch
+@@ -0,0 +1,12 @@
++diff --git a/plugins/icons_papirus/change_color.sh b/plugins/icons_papirus/change_color.sh
++index ecbc1e6a..b286fa0c 100755
++--- a/plugins/icons_papirus/change_color.sh
+++++ b/plugins/icons_papirus/change_color.sh
++@@ -114,6 +114,7 @@ dark_stroke_fallback="$(darker "$ICONS_COLOR" 56)"
++ 
++ echo ":: Copying theme template..."
++ cp -R "$root/papirus-icon-theme/Papirus" "$tmp_dir/"
+++chmod -R +w "$tmp_dir/Papirus"
++ echo "== Template was copied to $tmp_dir"
 + 
 + 
