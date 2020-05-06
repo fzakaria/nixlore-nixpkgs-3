@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages.hlint: Fix build
-Date: Wed, 06 May 2020 05:21:15 +0000
-Message-ID: <86986.merged.1588742475@nixpkgs.nixlore.dev>
-In-Reply-To: <86986@nixpkgs.nixlore.dev>
-References: <86986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxcfs: 4.0.1 -> 4.0.3
+Date: Wed, 06 May 2020 05:30:00 +0000
+Message-ID: <86989.merged.1588743000@nixpkgs.nixlore.dev>
+In-Reply-To: <86989@nixpkgs.nixlore.dev>
+References: <86989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86986
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86989
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 7808b5d3ce8fd6f52aed7e85ce26d4d5a13f76fe.
+Merged into master as b4df84d203e562c137ee44cb376b825ed8a7f3f6.
