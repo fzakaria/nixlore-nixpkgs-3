@@ -1,32 +1,35 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: platformio package broken (on hardened NixOS)
-Date: Wed, 06 May 2020 06:44:27 +0000
-Message-ID: <86993.c624471497@nixpkgs.nixlore.dev>
-In-Reply-To: <86993@nixpkgs.nixlore.dev>
-References: <86993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
+Date: Wed, 06 May 2020 06:47:07 +0000
+Message-ID: <86927.rc420576316@nixpkgs.nixlore.dev>
+In-Reply-To: <86927.rc420569489@nixpkgs.nixlore.dev>
+References: <86927@nixpkgs.nixlore.dev> <86927.rc420569489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86993#issuecomment-624471497
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420576316
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(#86993)
-Reply-To:
-Priority: Normal
-In-Reply-To: <NixOS/nixpkgs/issues/86993/624464260@github.com>
+> diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  # ensures only the cli binary is built and we don't clutter bin/ with submodules
+> +  subPackages = [ "." ];
+> +
+> +  # we need to rename the resulting binary but can't use buildFlags with -o here
+> +  # because these are passed to "go install" which does not recognize -o
+> +  postBuild = ''
+> +    mv go/bin/cli go/bin/exo
 
-running pio with sudo is definitely not the way to go.
+Ohh never mind, I understand it all now. It may sound like a stupid request, but would it work if you'd use:
 
->   So this means I can't use platformio without compromising my security?
+```
+postInstall = ''
+mv $out/bin/cli $out/bin/exo
+'';
+```
 
-That very much depends on how you define "compromising my security". Security isn't absolute.
-
-If the question is "am I able to run applications in an fhsenv without user namespace support", then the answer is "no, not currently". Just as well as there are several other mitigations against exploits one could potentially put in place that would limit ones ability to use other programs.
-
-If you really want to use pio without user namespace support, I guess the way forward is to patch pio to not depend on being run inside an FHS-like environment, which is however likely to be a ton of work for very little (how much is obviously debatable) gain.
-
->   I should just tread carefully whenever using any package that creates an fhsenv.
-
-I don't see a reason to treat fhsenv applications any differently from non-fhsenv applications. You just will not be able to run them without userns support.
+It's just much more intuitive and readable IMO.
