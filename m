@@ -1,120 +1,74 @@
-From: "Dmitry Kudriavtsev" <dkudriavtsev@gmail.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] magic-vlsi: init at 8.3.5
-Date: Wed, 06 May 2020 07:37:40 +0000
-Message-ID: <87067.patch.69f54c1e199a@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] hpcg: init at 3.1
+Date: Wed, 06 May 2020 07:37:41 +0000
+Message-ID: <87067.patch.9d5375f7c945@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/69f54c1e199ac4412402682c30313d803ceead8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/9d5375f7c9454240a016e3980c97f83c3bad79aa
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../magic-vlsi/0001-strip-bin-prefix.patch    | 10 ++++++
- .../magic-vlsi/0002-fix-format-security.patch | 19 ++++++++++
- .../electronics/magic-vlsi/default.nix        | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 4 files changed, 67 insertions(+)
- create mode 100644 pkgs/applications/science/electronics/magic-vlsi/0001-strip-bin-prefix.patch
- create mode 100644 pkgs/applications/science/electronics/magic-vlsi/0002-fix-format-security.patch
- create mode 100644 pkgs/applications/science/electronics/magic-vlsi/default.nix
+ pkgs/tools/misc/hpcg/default.nix | 35 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/misc/hpcg/default.nix
 
-diff --git a/pkgs/applications/science/electronics/magic-vlsi/0001-strip-bin-prefix.patch b/pkgs/applications/science/electronics/magic-vlsi/0001-strip-bin-prefix.patch
+diff --git a/pkgs/tools/misc/hpcg/default.nix b/pkgs/tools/misc/hpcg/default.nix
 new file mode 100644
-index 000000000000..1cef96ea1408
+index 000000000000..6274178c266a
 --- /dev/null
-+++ b/pkgs/applications/science/electronics/magic-vlsi/0001-strip-bin-prefix.patch
-@@ -0,0 +1,10 @@
-+diff --git a/scripts/makedbh b/scripts/makedbh
-+index 01e4fa5..d6299c6 100755
-+--- a/scripts/makedbh
-++++ b/scripts/makedbh
-+@@ -1,4 +1,4 @@
-+-#!/bin/csh -f
-++#!/usr/bin/env tcsh
-+ #
-+ # makes the "database.h" (1st argument, $1) file from "database.h.in"
-+ # (2nd argument, $2), setting various mask operation definitions
-diff --git a/pkgs/applications/science/electronics/magic-vlsi/0002-fix-format-security.patch b/pkgs/applications/science/electronics/magic-vlsi/0002-fix-format-security.patch
-new file mode 100644
-index 000000000000..37ae35195503
---- /dev/null
-+++ b/pkgs/applications/science/electronics/magic-vlsi/0002-fix-format-security.patch
-@@ -0,0 +1,19 @@
-+diff --git a/database/DBio.c b/database/DBio.c
-+index 93c4b0b..292ea5f 100644
-+--- a/database/DBio.c
-++++ b/database/DBio.c
-+@@ -2378,12 +2378,12 @@ DBCellWriteFile(cellDef, f)
-+ 
-+ #define FPRINTF(f,s)\
-+ {\
-+-     if (fprintf(f,s) == EOF) goto ioerror;\
-++     if (fprintf(f,"%s",s) == EOF) goto ioerror;\
-+      DBFileOffset += strlen(s);\
-+ }
-+ #define FPRINTR(f,s)\
-+ {\
-+-     if (fprintf(f,s) == EOF) return 1;\
-++     if (fprintf(f,"%s",s) == EOF) return 1;\
-+      DBFileOffset += strlen(s);\
-+ }
-+ 
-diff --git a/pkgs/applications/science/electronics/magic-vlsi/default.nix b/pkgs/applications/science/electronics/magic-vlsi/default.nix
-new file mode 100644
-index 000000000000..62b830547e53
---- /dev/null
-+++ b/pkgs/applications/science/electronics/magic-vlsi/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchurl, m4, tcsh, libX11, tcl, tk, cairo, ncurses, mesa_glu, python3 }:
++++ b/pkgs/tools/misc/hpcg/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchurl, openmpi } :
 +
-+stdenv.mkDerivation {
-+  pname = "magic-vlsi";
-+  version = "8.3.5";
++stdenv.mkDerivation rec {
++  pname = "hpcg";
++  version = "3.1";
 +
 +  src = fetchurl {
-+    url = "http://opencircuitdesign.com/magic/archive/magic-8.3.5.tgz";
-+    sha256 = "0wv4zmxlqjfaakgp802icn0cd9f8ylkz2sppix83axq8p5cg90yq";
++    url = "http://www.hpcg-benchmark.org/downloads/${pname}-${version}.tar.gz";
++    sha256 = "197lw2nwmzsmfsbvgvi8z7kj69n374kgfzzp8pkmk7mp2vkk991k";
 +  };
 +
-+  buildInputs = [ m4 tcsh libX11 tcl tk cairo ncurses mesa_glu ];
-+  nativeBuildInputs = [ python3 ];
++  dontConfigure = true;
 +
-+  configureFlags = [
-+    "--with-tcl=${tcl}"
-+    "--with-tk=${tk}"
-+    "--disable-werror"
-+  ];
++  enableParallelBuilding = true;
 +
-+  postPatch = ''
-+    patchShebangs scripts/*
++  buildInputs = [ openmpi ];
++
++  makeFlags = [ "arch=Linux_MPI" ];
++
++  installPhase = ''
++    mkdir -p $out/bin $out/share/hpcg
++
++    cp bin/xhpcg $out/bin
++    cp bin/hpcg.dat $out/share/hpcg
 +  '';
 +
-+  patches = [
-+    ./0001-strip-bin-prefix.patch
-+    ./0002-fix-format-security.patch
-+  ];
-+
 +  meta = with stdenv.lib; {
-+    description = "VLSI layout tool written in Tcl";
-+    homepage = "http://opencircuitdesign.com/magic/";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.dkudriavtsev ];
++    description = "HPC conjugate gradient benchmark";
++    homepage = "https://www.hpcg-benchmark.org";
++    platforms = platforms.linux;
++    license = licenses.bsd3;
++    maintainers = [ maintainers.markuskowa ];
 +  };
 +}
++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5638580166c8..405c801abba3 100644
+index 1a5ac3065d80..ed2f70948264 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3040,6 +3040,8 @@ in
+@@ -19899,6 +19899,8 @@ in
  
-   kramdown-asciidoc = callPackage ../tools/typesetting/kramdown-asciidoc { };
+   howl = callPackage ../applications/editors/howl { };
  
-+  magic-vlsi = callPackage ../applications/science/electronics/magic-vlsi { };
++  hpcg = callPackage ../tools/misc/hpcg/default.nix { };
 +
-   mcrcon = callPackage ../tools/networking/mcrcon {};
+   hpl = callPackage ../tools/misc/hpl { mpi = openmpi; };
  
-   rage = callPackage ../tools/security/rage {
+   hpmyroom = libsForQt5.callPackage ../applications/networking/hpmyroom { };
