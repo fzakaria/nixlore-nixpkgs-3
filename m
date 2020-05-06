@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "ObserverOfTime" <ObserverOfTime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.adwaita-icon-theme: 3.36.0 -> 3.36.1
-Date: Wed, 06 May 2020 19:08:24 +0000
-Message-ID: <86766.merged.1588792104@nixpkgs.nixlore.dev>
-In-Reply-To: <86766@nixpkgs.nixlore.dev>
-References: <86766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterdiscordctl: init at 1.7.0
+Date: Wed, 06 May 2020 19:14:57 +0000
+Message-ID: <86943.c624837823@nixpkgs.nixlore.dev>
+In-Reply-To: <86943@nixpkgs.nixlore.dev>
+References: <86943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86766
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86943#issuecomment-624837823
+X-GitHub-Login: ObserverOfTime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as eed197540c60581035778d8834596116b9b336b4.
+I'm not familiar with nix packaging. Can you change branches on the fly or do you have to reinstall it in order to use it on another Discord branch?
