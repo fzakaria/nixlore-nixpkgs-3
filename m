@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop: linux 3.17.2924 -> 3.18.2925, mac 3.17.3666 -> 3.18.3728
-Date: Wed, 06 May 2020 14:47:29 +0000
-Message-ID: <86994.r406688723@nixpkgs.nixlore.dev>
-In-Reply-To: <86994@nixpkgs.nixlore.dev>
-References: <86994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gl2ps: 1.4.1 -> 1.4.2
+Date: Wed, 06 May 2020 14:47:51 +0000
+Message-ID: <86924.c624693978@nixpkgs.nixlore.dev>
+In-Reply-To: <86924@nixpkgs.nixlore.dev>
+References: <86924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86994#pullrequestreview-406688723
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86924#issuecomment-624693978
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+http://hydra.nixos.org/job/nixpkgs/trunk/hepmc3.x86_64-linux says it was already broken. 
 
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+(not sure if it is worth it to generate Hydra links for broken packages)
