@@ -1,15 +1,17 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnijfilter-common: add generic build method for Canon printer drivers (help needed)
-Date: Wed, 06 May 2020 19:24:25 +0000
-Message-ID: <87083.c624842196@nixpkgs.nixlore.dev>
-In-Reply-To: <87083@nixpkgs.nixlore.dev>
-References: <87083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jshon: 20160111.2 -> 20170302 + musl build
+Date: Wed, 06 May 2020 19:24:33 +0000
+Message-ID: <87109.c624842259@nixpkgs.nixlore.dev>
+In-Reply-To: <87109@nixpkgs.nixlore.dev>
+References: <87109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87083#issuecomment-624842196
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87109#issuecomment-624842259
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excellent, thanks for your help. `cnijfilter_3_80` now builds, but some stuff seems to end up in `$out/usr/libexec/cups/backend/`, the `cnijnet` and `cnijusb` executables.
+I pushed a new version with the upstream patch.
+
+While changing this I noticed that the "null termination" patch was never working, because `patches` and `patchPhase` where used at the same time.
