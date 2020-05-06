@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.cmd2: 1.0.1 -> 1.0.2
-Date: Wed, 06 May 2020 13:49:27 +0000
-Message-ID: <87102.patch.8327f80be38a@nixpkgs.nixlore.dev>
-In-Reply-To: <87102@nixpkgs.nixlore.dev>
-References: <87102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tokei: 11.1.0 -> 11.1.1
+Date: Wed, 06 May 2020 14:00:51 +0000
+Message-ID: <87103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87102/commits/8327f80be38a15e9b49e7dde970148388361018b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87103
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cmd2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/XAMPPRocky/tokei/releases/tag/v11.1.1
 
-diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
-index 13f68d6a3927..9d58c130582e 100644
---- a/pkgs/development/python-modules/cmd2/default.nix
-+++ b/pkgs/development/python-modules/cmd2/default.nix
-@@ -6,11 +6,11 @@
- }:
- buildPythonPackage rec {
-   pname = "cmd2";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0fjwc095y97n3a7jxl9pk4h1i5hghas7y6zhgprl5lv5ixnicffk";
-+    sha256 = "1f18plbc9yyvhn0js3d2bii9yld8zfl775gxsaw9jza5pmlg9ss2";
-   };
- 
-   LC_ALL="en_US.UTF-8";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87103
+base-commit: 1a18a33b2dbd2925ca31bfe5ef03d3bbbca4e805
