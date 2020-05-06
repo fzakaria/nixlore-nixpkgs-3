@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microsoft Teams shows blank window
-Date: Wed, 06 May 2020 20:04:14 +0000
-Message-ID: <87069.closed.1588795454@nixpkgs.nixlore.dev>
-In-Reply-To: <87069@nixpkgs.nixlore.dev>
-References: <87069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mxnet: use openblas, fix build
+Date: Wed, 06 May 2020 20:07:29 +0000
+Message-ID: <87118.c624862614@nixpkgs.nixlore.dev>
+In-Reply-To: <87118@nixpkgs.nixlore.dev>
+References: <87118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87069
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87118#issuecomment-624862614
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+currently blocked by  #87134
