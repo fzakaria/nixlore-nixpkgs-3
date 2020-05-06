@@ -1,35 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_wordpress:_5.4_=E2=86=92_5.4.1?=
-Date: Wed, 06 May 2020 13:13:38 +0000
-Message-ID: <87095@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_wordpress:_5.4_=E2=86=92_5.4.1?=
+Date: Wed, 06 May 2020 13:13:39 +0000
+Message-ID: <87095.patch.3bc4b4d843fc@nixpkgs.nixlore.dev>
+In-Reply-To: <87095@nixpkgs.nixlore.dev>
+References: <87095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87095/commits/3bc4b4d843fc22ba5bad1c5cc0879f6accb58493
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://wordpress.org/support/wordpress-version/version-5-4-1/
-
 Fixes: CVE-2020-11030, CVE-2020-11029, CVE-2020-11028, CVE-2020-11027, CVE-2020-11026, CVE-2020-11025
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87095
-base-commit: cd06f640c900c74526b6f6d2a543fa9de4147fe7
+ pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index 9cab8c4a9bab..ca4b5d832a62 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wordpress";
+-  version = "5.4";
++  version = "5.4.1";
+ 
+   src = fetchurl {
+     url = "https://wordpress.org/${pname}-${version}.tar.gz";
+-    sha256 = "10zjgbr96ri87r5v7860vg5ndbnjfhjhily4m9nyl60f1lbjdhrr";
++    sha256 = "0i9ndfhm9iwilqwbqs3dngmzzjmazw4vwbyccjabs3zmzliis6vv";
+   };
+ 
+   installPhase = ''
