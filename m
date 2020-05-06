@@ -1,16 +1,35 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "goertzenator" <goertzenator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: build package with go 1.13
-Date: Wed, 06 May 2020 16:38:02 +0000
-Message-ID: <87115.c624757523@nixpkgs.nixlore.dev>
-In-Reply-To: <87115@nixpkgs.nixlore.dev>
-References: <87115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/network-interfaces-scripted: fix dhcpcd when mac address set
+Date: Wed, 06 May 2020 16:44:41 +0000
+Message-ID: <87116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87115#issuecomment-624757523
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87116
+X-GitHub-Login: goertzenator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uuhm where did go 1.13 go in master? :thinking:
-Ah, there it did: https://github.com/NixOS/nixpkgs/pull/86036
+Fixes issue #74471 (dhcpcd is started before mac addresses are set)
+
+###### Motivation for this change
+I want my NixOS system to boot up with working networking.
+
+###### Things done
+I ran this patch against my installation at `20.03` and it corrected the issue.  I attempted to verify against `master` but gave up after several hours of building.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87116
+base-commit: f46cbbc540e74a8b3c8ef3099df4c2a0b434e55b
