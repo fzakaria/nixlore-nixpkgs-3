@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a nixos-stable channel
-Date: Wed, 06 May 2020 20:21:42 +0000
-Message-ID: <87124.c624869426@nixpkgs.nixlore.dev>
-In-Reply-To: <87124@nixpkgs.nixlore.dev>
-References: <87124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Damien/riot 1.6
+Date: Wed, 06 May 2020 20:24:51 +0000
+Message-ID: <87135.c624870975@nixpkgs.nixlore.dev>
+In-Reply-To: <87135@nixpkgs.nixlore.dev>
+References: <87135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87124#issuecomment-624869426
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87135#issuecomment-624870975
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak I think the intention was moreso to allow scripting that wasn't so brittle as to only refer to a single release, but whatever the current release at the time is. Instead of referring to `nixos-20.03` and then needing to update it ~6 months down the line, one could just "set-and-forget" `nixos-stable`.
+Already done in bc6bad222e6d52491a2c4c8c95c598bf73e7949e, b9787479e2972110bce73f99a1a620f710ea4476
