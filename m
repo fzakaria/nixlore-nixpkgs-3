@@ -1,27 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "korayal" <korayal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
-Date: Wed, 06 May 2020 06:27:41 +0000
-Message-ID: <86927.rc420569489@nixpkgs.nixlore.dev>
-In-Reply-To: <86927.patch.5e337ad90bfc@nixpkgs.nixlore.dev>
-References: <86927@nixpkgs.nixlore.dev> <86927.patch.5e337ad90bfc@nixpkgs.nixlore.dev>
+Subject: Re: python37Packages.tensorflow.x86_64-darwin fails to build
+Date: Wed, 06 May 2020 06:42:55 +0000
+Message-ID: <86968.c624470916@nixpkgs.nixlore.dev>
+In-Reply-To: <86968@nixpkgs.nixlore.dev>
+References: <86968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r420569489
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86968#issuecomment-624470916
+X-GitHub-Login: korayal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  # ensures only the cli binary is built and we don't clutter bin/ with submodules
-> +  subPackages = [ "." ];
-> +
-> +  # we need to rename the resulting binary but can't use buildFlags with -o here
-> +  # because these are passed to "go install" which does not recognize -o
-> +  postBuild = ''
-> +    mv go/bin/cli go/bin/exo
+The [_execute()](https://github.com/tensorflow/tensorflow/blob/5d80e1e8e6ee999be7db39461e0e79c90403a2e4/third_party/py/python_configure.bzl#L55) function defined in the same file fails any execution that has something printed in their `stderr`.
 
-I see now what this is workarounding. I'm not sure about this. Could you please tell me what exactly did you try and what error / problem you hit? Also, just because I don't know, what does `-o` ?
+I do not think this is the correct solution for this issue, but it looks like the `bash` shell that is used by this `_execute()` call is the one dumping this **warning**, so using a patch like this allowed me to build this package (which took ~2 hours):
+
+``` diff
+diff --git a/third_party/py/python_configure.bzl b/third_party/py/python_configure.bzl
+index d1b1e59492..c1cb37fbd5 100644
+--- a/third_party/py/python_configure.bzl
++++ b/third_party/py/python_configure.bzl
+@@ -52,7 +52,7 @@ def _execute(
+       the result of repository_ctx.execute(cmdline)
+     """
+     result = repository_ctx.execute(cmdline)
+-    if result.stderr or not (empty_stdout_fine or result.stdout):
++    if result.return_code != 0:
+         _fail("\n".join([
+             error_msg.strip() if error_msg else "Repository command failed",
+             result.stderr.strip(),
+```
