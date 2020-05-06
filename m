@@ -1,33 +1,32 @@
-From: "korayal" <korayal@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python37Packages.tensorflow.x86_64-darwin fails to build
-Date: Wed, 06 May 2020 06:42:55 +0000
-Message-ID: <86968.c624470916@nixpkgs.nixlore.dev>
-In-Reply-To: <86968@nixpkgs.nixlore.dev>
-References: <86968@nixpkgs.nixlore.dev>
+Subject: Re: platformio package broken (on hardened NixOS)
+Date: Wed, 06 May 2020 06:44:27 +0000
+Message-ID: <86993.c624471497@nixpkgs.nixlore.dev>
+In-Reply-To: <86993@nixpkgs.nixlore.dev>
+References: <86993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86968#issuecomment-624470916
-X-GitHub-Login: korayal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86993#issuecomment-624471497
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [_execute()](https://github.com/tensorflow/tensorflow/blob/5d80e1e8e6ee999be7db39461e0e79c90403a2e4/third_party/py/python_configure.bzl#L55) function defined in the same file fails any execution that has something printed in their `stderr`.
+(#86993)
+Reply-To:
+Priority: Normal
+In-Reply-To: <NixOS/nixpkgs/issues/86993/624464260@github.com>
 
-I do not think this is the correct solution for this issue, but it looks like the `bash` shell that is used by this `_execute()` call is the one dumping this **warning**, so using a patch like this allowed me to build this package (which took ~2 hours):
+running pio with sudo is definitely not the way to go.
 
-``` diff
-diff --git a/third_party/py/python_configure.bzl b/third_party/py/python_configure.bzl
-index d1b1e59492..c1cb37fbd5 100644
---- a/third_party/py/python_configure.bzl
-+++ b/third_party/py/python_configure.bzl
-@@ -52,7 +52,7 @@ def _execute(
-       the result of repository_ctx.execute(cmdline)
-     """
-     result = repository_ctx.execute(cmdline)
--    if result.stderr or not (empty_stdout_fine or result.stdout):
-+    if result.return_code != 0:
-         _fail("\n".join([
-             error_msg.strip() if error_msg else "Repository command failed",
-             result.stderr.strip(),
-```
+>   So this means I can't use platformio without compromising my security?
+
+That very much depends on how you define "compromising my security". Security isn't absolute.
+
+If the question is "am I able to run applications in an fhsenv without user namespace support", then the answer is "no, not currently". Just as well as there are several other mitigations against exploits one could potentially put in place that would limit ones ability to use other programs.
+
+If you really want to use pio without user namespace support, I guess the way forward is to patch pio to not depend on being run inside an FHS-like environment, which is however likely to be a ton of work for very little (how much is obviously debatable) gain.
+
+>   I should just tread carefully whenever using any package that creates an fhsenv.
+
+I don't see a reason to treat fhsenv applications any differently from non-fhsenv applications. You just will not be able to run them without userns support.
