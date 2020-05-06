@@ -1,37 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] i3-gaps: 4.18 -> 4.18.1
-Date: Wed, 06 May 2020 07:38:30 +0000
-Message-ID: <87067.patch.bec185255265@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] imgproxy: 2.11.0 -> 2.13.0
+Date: Wed, 06 May 2020 07:38:31 +0000
+Message-ID: <87067.patch.45cd0c24d9e9@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/bec1852552651f0d61321c3102a4e9f576fa4ba8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/45cd0c24d9e9025694e5d259c65dd8f9082d3afb
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/i3/gaps.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/imgproxy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/i3/gaps.nix b/pkgs/applications/window-managers/i3/gaps.nix
-index 731555ce9f8c..b124ba0ea0ce 100644
---- a/pkgs/applications/window-managers/i3/gaps.nix
-+++ b/pkgs/applications/window-managers/i3/gaps.nix
-@@ -3,12 +3,12 @@
- i3.overrideAttrs (oldAttrs : rec {
+diff --git a/pkgs/servers/imgproxy/default.nix b/pkgs/servers/imgproxy/default.nix
+index faaad1ac7a71..21caebec0f37 100644
+--- a/pkgs/servers/imgproxy/default.nix
++++ b/pkgs/servers/imgproxy/default.nix
+@@ -2,16 +2,16 @@
  
-   name = "i3-gaps-${version}";
--  version = "4.18";
-+  version = "4.18.1";
-   releaseDate = "2019-01-27";
+ buildGoModule rec {
+   pname = "imgproxy";
+-  version = "2.11.0";
++  version = "2.13.0";
  
-   src = fetchurl {
-     url = "https://github.com/Airblader/i3/archive/${version}.tar.gz";
--    sha256 = "04sq2sik7j09kgnn1k87yg3vzy56pk4688bmxh49l6drl0wr1m2v";
-+    sha256 = "07gk5m90v0ih7c18vcwx7p7innsccd09j2vkr99a33wk71xrww1z";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    sha256 = "1n91snf5sxsiy2r8y2nksw4ah70f70nxamy7k0ylgkpfxp4dxwb8";
++    sha256 = "0lzk9nv7fbyc0jbsigw54310pvpwfrvji58z7a08j03vypc0v3x4";
+     rev = "v${version}";
    };
  
-   nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ autoreconfHook ];
+-  modSha256 = "1fm3s1ksah0w86xv8xjhrbf5ia0ynfg2qgajnldy3dpdbxa3yh7s";
++  modSha256 = "02pj8ryis89dl4wjp2mvx6h5d0xdvskxdxiwarg7q0x23m9r7kpg";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
