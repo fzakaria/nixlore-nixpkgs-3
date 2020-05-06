@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/tests: add check mariadb galera cluster
-Date: Wed, 06 May 2020 13:31:47 +0000
-Message-ID: <84136.rc420792035@nixpkgs.nixlore.dev>
-In-Reply-To: <84136.patch.300c3f99905a@nixpkgs.nixlore.dev>
-References: <84136@nixpkgs.nixlore.dev> <84136.patch.300c3f99905a@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2020 13:49:28 +0000
+Message-ID: <84136.rc420805621@nixpkgs.nixlore.dev>
+In-Reply-To: <84136.rc420792035@nixpkgs.nixlore.dev>
+References: <84136@nixpkgs.nixlore.dev> <84136.rc420792035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84136#discussion_r420792035
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84136#discussion_r420805621
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  mysql = handleTest ./mysql/mysql.nix {};
 > +  mysql-autobackup = handleTest ./mysql/mysql-autobackup.nix {};
 
-This file does unfortunately not exists. You renamed it to `./mysql/automysqlbackup.nix`.
+Oops, fixed.
