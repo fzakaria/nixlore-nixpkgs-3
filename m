@@ -1,25 +1,18 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mxnet: use openblas, fix build
-Date: Wed, 06 May 2020 18:02:31 +0000
-Message-ID: <87118.rc420987322@nixpkgs.nixlore.dev>
-In-Reply-To: <87118.patch.1b4bbb8ececb@nixpkgs.nixlore.dev>
-References: <87118@nixpkgs.nixlore.dev> <87118.patch.1b4bbb8ececb@nixpkgs.nixlore.dev>
+Subject: Add a nixos-stable channel
+Date: Wed, 06 May 2020 18:02:45 +0000
+Message-ID: <87124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87118#discussion_r420987322
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87124
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
-> @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ cmake perl ];
->  
-> -  buildInputs = [ opencv3 gtest blas ]
-> +  buildInputs = [ opencv3 gtest openblas ]
+There are cases where its useful to be able to refer to the latest stable nixpkgs, and not need to manually update release numbers.
 
-```suggestion
-  buildInputs = [ opencv3 gtest blas blas.provider ]
-```
+keywords: current stable
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87124
