@@ -1,87 +1,95 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openbazaar: init at 0.14.2
-Date: Wed, 06 May 2020 10:28:56 +0000
-Message-ID: <87075.patch.731cbde2c044@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openbazaar-client: init at 2.4.4
+Date: Wed, 06 May 2020 10:28:57 +0000
+Message-ID: <87075.patch.47df73b22130@nixpkgs.nixlore.dev>
 In-Reply-To: <87075@nixpkgs.nixlore.dev>
 References: <87075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87075/commits/731cbde2c044aa71757ea87d6c5f566dfd9f8797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87075/commits/47df73b22130494724b1c7310bffe601755bf9a3
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/openbazaar/default.nix         | 48 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/applications/networking/openbazaar/default.nix
+ .../networking/openbazaar/client.nix          | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/applications/networking/openbazaar/client.nix
 
-diff --git a/pkgs/applications/networking/openbazaar/default.nix b/pkgs/applications/networking/openbazaar/default.nix
+diff --git a/pkgs/applications/networking/openbazaar/client.nix b/pkgs/applications/networking/openbazaar/client.nix
 new file mode 100644
-index 000000000000..6a48b2962fa8
+index 000000000000..5b9ddd8bab7d
 --- /dev/null
-+++ b/pkgs/applications/networking/openbazaar/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/applications/networking/openbazaar/client.nix
+@@ -0,0 +1,57 @@
 +{ stdenv
 +, fetchurl
++, gcc-unwrapped
++, dpkg
++, bash
++, nodePackages
++, makeWrapper
++, electron_6
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "openbazaar";
-+  version = "0.14.2";
-+
-+  suffix = {
-+    i686-linux    = "linux-386";
-+    x86_64-darwin = "darwin-10.6-amd64";
-+    x86_64-linux  = "linux-amd64";
-+  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++  pname = "openbazaar-client";
++  version = "2.4.4";
 +
 +  src = fetchurl {
-+    url = "https://github.com/OpenBazaar/openbazaar-go/releases/download/v${version}/${pname}-go-${suffix}";
-+    sha256 = {
-+      i686-linux    = "02kl4ci2pz86qqsll7578q0acygncsyylaschjzzii34c86f1aym";
-+      x86_64-darwin = "1v5m94x4x0nc6i8zlcwb36ps1zpgqgcsz81x1ghkz5c9xzszgzbp";
-+      x86_64-linux  = "0m0digw66rzhwl2im88qavli9cc5vxd9pwj6ix86dcf98r93xsrp";
-+    }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++    url = "https://github.com/OpenBazaar/openbazaar-desktop/releases/download/v${version}/openbazaar2client_${version}_amd64.deb";
++    sha256 = "146vqwc1gv5zqcz60np8v9ps44m0d2yyjzqpmd4s0pcywvvwdvn6";
 +  };
 +
-+  dontUnpack = true;
-+  dontConfigure = true;
 +  dontBuild = true;
-+  dontStrip = true;
-+  dontPatchELF = true;
-+  preferLocalBuild = true;
++  dontConfigure = true;
 +
-+  installPhase = ''
-+    install -D $src $out/bin/openbazaard
++  nativeBuildInputs = [ makeWrapper ];
++
++  unpackPhase = ''
++    ${dpkg}/bin/dpkg-deb -x $src .
 +  '';
 +
-+  postFixup = stdenv.lib.optionalString (!stdenv.isDarwin) ''
-+    patchelf \
-+      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+      $out/bin/openbazaard
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/{${pname},applications,pixmaps}
++
++    cp -a usr/lib/openbazaar2client/{locales,resources} $out/share/${pname}
++    cp -a usr/share/applications/openbazaar2client.desktop $out/share/applications/${pname}.desktop
++    cp -a usr/share/pixmaps/openbazaar2client.png $out/share/pixmaps/${pname}.png
++
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace 'openbazaar2client' 'openbazaar-client'
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    makeWrapper ${electron_6}/bin/electron $out/bin/${pname} \
++      --add-flags $out/share/${pname}/resources/app \
++      --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ gcc-unwrapped.lib ]}"
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Decentralized Peer to Peer Marketplace for Bitcoin - daemon";
++    description = "Decentralized Peer to Peer Marketplace for Bitcoin - client";
 +    homepage = "https://www.openbazaar.org/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ prusnak ];
-+    platforms = [ "i686-linux" "x86_64-darwin" "x86_64-linux" ];
++    platforms = [ "x86_64-linux" ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7dda53484ea..249bc2c8473c 100644
+index 249bc2c8473c..43fbd2b85cde 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5602,6 +5602,8 @@ in
-   openapi-generator-cli = callPackage ../tools/networking/openapi-generator-cli { };
+@@ -5603,6 +5603,7 @@ in
    openapi-generator-cli-unstable = callPackage ../tools/networking/openapi-generator-cli/unstable.nix { };
  
-+  openbazaar = callPackage ../applications/networking/openbazaar { };
-+
+   openbazaar = callPackage ../applications/networking/openbazaar { };
++  openbazaar-client = callPackage ../applications/networking/openbazaar/client.nix { };
+ 
    opencc = callPackage ../tools/text/opencc { };
  
-   opencl-info = callPackage ../tools/system/opencl-info { };
