@@ -1,19 +1,27 @@
 From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cnijfilter-common: add generic build method for Canon printer drivers (help needed)
-Date: Wed, 06 May 2020 19:16:10 +0000
-Message-ID: <87083.rc421031603@nixpkgs.nixlore.dev>
-In-Reply-To: <87083.rc420982648@nixpkgs.nixlore.dev>
-References: <87083@nixpkgs.nixlore.dev> <87083.rc420982648@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2020 19:16:26 +0000
+Message-ID: <87083.rc421031750@nixpkgs.nixlore.dev>
+In-Reply-To: <87083.rc420982391@nixpkgs.nixlore.dev>
+References: <87083@nixpkgs.nixlore.dev> <87083.rc420982391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87083#discussion_r421031603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87083#discussion_r421031750
 X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/cnijfilter-common/generic.nix b/pkgs/misc/cups/drivers/cnijfilter-common/generic.nix
-> @@ -0,0 +1,74 @@
-> +# Copyright 1999-2015 Gentoo Foundation
+> diff --git a/pkgs/misc/cups/drivers/cnijfilter-common/default.nix b/pkgs/misc/cups/drivers/cnijfilter-common/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  libxml2
+> +}:
+> +let
+> +  mkDriverPackage = import ./generic.nix
+> +    { inherit stdenv autoconf automake libtool glib; };
+> +in {
+> +  cnijfilter-3_80 = mkDriverPackage [
+> +    { id = "401"; model = "mp430"; }
 
-Done.
+Great, thanks for investigating.
