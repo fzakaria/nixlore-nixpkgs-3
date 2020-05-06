@@ -1,32 +1,44 @@
-From: "Marek Fajkus" <marek.faj@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] elmPackages.elm-format: fix build
-Date: Wed, 06 May 2020 07:37:49 +0000
-Message-ID: <87067.patch.8ab6aee3fc4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] azure-storage-azcopy: 10.3.4 -> 10.4.3
+Date: Wed, 06 May 2020 07:37:50 +0000
+Message-ID: <87067.patch.e15186cba77a@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/8ab6aee3fc4fa3d4f7e3041b7c2b0e9d49acba16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/e15186cba77ac3e361542bb737f12701fe62bbb4
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves issue from 7d30b4d1b57fc6fb11b0b34aea9fd313d40447d4 commit
 ---
- pkgs/development/compilers/elm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/azcopy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-index 069769dbd5ea..625d7adab411 100644
---- a/pkgs/development/compilers/elm/default.nix
-+++ b/pkgs/development/compilers/elm/default.nix
-@@ -39,7 +39,7 @@ let
-               # Tests are failing after upgrade to ghc881.
-               # Cause is probably just a minor change in stdout output
-               # see https://github.com/avh4/elm-format/pull/640
--              # doCheck = false;
-+              doCheck = false;
-               jailbreak = true;
-             }));
+diff --git a/pkgs/development/tools/azcopy/default.nix b/pkgs/development/tools/azcopy/default.nix
+index 328092feafc5..87e732e8dc70 100644
+--- a/pkgs/development/tools/azcopy/default.nix
++++ b/pkgs/development/tools/azcopy/default.nix
+@@ -2,18 +2,18 @@
  
+ buildGoModule rec {
+   pname = "azure-storage-azcopy";
+-  version = "10.3.4";
++  version = "10.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Azure";
+     repo = "azure-storage-azcopy";
+     rev = version;
+-    sha256 = "16pdvcgy1d5dfqk3as23j45rkwfrv232n384cj5wfz9qwijkcy5g";
++    sha256 = "0yl7iznjyng1i3d994qrryllni702gga7h45sx8i3sgpy8544yjf";
+   };
+ 
+   subPackages = [ "." ];
+ 
+-  modSha256 = "07cy2zi7m2pkbfdcy659x4k5j2w60cmjy8kxv1dcii3dc6ls4bvb";
++  modSha256 = "02c668bp1pfrd994lhg6z3hm1qg3530nk9aw1cahiwj549vxxfhm";
+ 
+   postInstall = ''
+     ln -rs "$out/bin/azure-storage-azcopy" "$out/bin/azcopy"
