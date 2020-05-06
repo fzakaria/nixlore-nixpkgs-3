@@ -1,40 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] endless-sky: 0.9.11 -> 0.9.12
-Date: Wed, 06 May 2020 07:38:04 +0000
-Message-ID: <87067.patch.d3427273e954@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] setools: 4.2.2 -> 4.3.0
+Date: Wed, 06 May 2020 07:38:05 +0000
+Message-ID: <87067.patch.9f2ecb211d89@nixpkgs.nixlore.dev>
 In-Reply-To: <87067@nixpkgs.nixlore.dev>
 References: <87067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/d3427273e954ac2ba4e0d9f2b2e67ae47d18b227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067/commits/9f2ecb211d89a2d470c07845c1848ce04ab48cca
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/endless-sky/default.nix | 4 ++--
+ pkgs/os-specific/linux/setools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/endless-sky/default.nix b/pkgs/games/endless-sky/default.nix
-index f0950cf4d349..76ab6542a7f3 100644
---- a/pkgs/games/endless-sky/default.nix
-+++ b/pkgs/games/endless-sky/default.nix
-@@ -3,7 +3,7 @@
- }:
+diff --git a/pkgs/os-specific/linux/setools/default.nix b/pkgs/os-specific/linux/setools/default.nix
+index ae632c072cb3..c0ed4102aaf1 100644
+--- a/pkgs/os-specific/linux/setools/default.nix
++++ b/pkgs/os-specific/linux/setools/default.nix
+@@ -8,13 +8,13 @@ with python3.pkgs;
  
- let
--  version = "0.9.11";
-+  version = "0.9.12";
+ buildPythonApplication rec {
+   pname = "setools";
+-  version = "4.2.2";
++  version = "4.3.0";
  
- in
- stdenv.mkDerivation {
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-     owner = "endless-sky";
-     repo = "endless-sky";
-     rev = "v${version}";
--    sha256 = "0f4svg448bg8qx49f8fr8l4yzks7an6673jwgva15p3zzfxy6w03";
-+    sha256 = "1hly68ljm7yv01jfxyr7g6jivhj0igg6xx7vi92zqymick0hlh7a";
+   src = fetchFromGitHub {
+     owner = "SELinuxProject";
+     repo = pname;
+     rev = version;
+-    sha256 = "18kklv26dwm2fdjjzfflvxsq83b2svnwf4g18xq7wsfsri121a90";
++    sha256 = "0vr20bi8w147z5lclqz1l0j1b34137zg2r04pkafkgqqk7qbyjk6";
    };
  
-   enableParallelBuilding = true;
+   nativeBuildInputs = [ cython ];
