@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove Voxelands package
-Date: Mon, 04 May 2020 19:39:29 +0000
-Message-ID: <62849.c623664402@nixpkgs.nixlore.dev>
-In-Reply-To: <62849@nixpkgs.nixlore.dev>
-References: <62849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpd: nixos module support for standard users
+Date: Wed, 06 May 2020 13:28:55 +0000
+Message-ID: <62771.c624649665@nixpkgs.nixlore.dev>
+In-Reply-To: <62771@nixpkgs.nixlore.dev>
+References: <62771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62849#issuecomment-623664402
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62771#issuecomment-624649665
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Closing this for 2 reasons:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/148
+1. the packages have already been updated past this, and
+2. I believe things like mpd really belongs in home-manager, which already has a module
