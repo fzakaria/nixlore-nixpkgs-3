@@ -1,31 +1,36 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mxnet: use blas.provider, fix build
-Date: Wed, 06 May 2020 17:24:54 +0000
-Message-ID: <87118.patch.1b4bbb8ececb@nixpkgs.nixlore.dev>
-In-Reply-To: <87118@nixpkgs.nixlore.dev>
-References: <87118@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_apt-cacher-ng:_3.2_=E2=86=92_3.5?=
+Date: Wed, 06 May 2020 17:35:34 +0000
+Message-ID: <87119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87118/commits/1b4bbb8ececb5906babe03b2baa82226079a862f
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87119
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/mxnet/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
-index b006a9dd18d1..3d74421669ea 100644
---- a/pkgs/applications/science/math/mxnet/default.nix
-+++ b/pkgs/applications/science/math/mxnet/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake perl ];
- 
--  buildInputs = [ opencv3 gtest blas ]
-+  buildInputs = [ opencv3 gtest blas.provider ]
-               ++ lib.optionals cudaSupport [ cudatoolkit nvidia_x11 ]
-               ++ lib.optional cudnnSupport cudnn;
- 
+Fixes: CVE-2017-7443, CVE-2020-5202
+
+- https://broken.sh/issues/CVE-2017-7443
+- https://broken.sh/issues/CVE-2020-5202
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87119
+base-commit: bf707710af3ce32e1206412b60056ec7f6bfc7ee
