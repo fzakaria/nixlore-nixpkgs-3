@@ -1,35 +1,40 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libusb1: fix enableSystemd=false build
-Date: Thu, 07 May 2020 16:21:28 +0000
-Message-ID: <87200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libusb1: drop unneeded workaround
+Date: Thu, 07 May 2020 16:21:29 +0000
+Message-ID: <87200.patch.4158201cd7c1@nixpkgs.nixlore.dev>
+In-Reply-To: <87200@nixpkgs.nixlore.dev>
+References: <87200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87200/commits/4158201cd7c11304865cbb2076265de5df89e5fb
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without `--disable-udev` the build tries to use `udev` by default, which fails when `systemd` is not in `buildInputs`.
-
-This also removes some old workarounds, which are fixed by upstream already and don't affect the build anymore.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS `nix build -f . pkgsMusl.libusb1 pkgsStatic.libusb1 libusb1`
-   - [x] macOS `nix build '(with import ./. { system = "x86_64-darwin"; }; libusb1)'`
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87200
-base-commit: 7e5bfbc85e4864dc580954587f585cda7fbe5dcd
+ pkgs/development/libraries/libusb1/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+index 5d6a20b13a4d..a3323c8e026b 100644
+--- a/pkgs/development/libraries/libusb1/default.nix
++++ b/pkgs/development/libraries/libusb1/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0mxbpg01kgbk5nh6524b0m4xk7ywkyzmc3yhi5asqcsd3rbhjj98";
+   };
+ 
+-  outputs = [ "out" "dev" ]; # get rid of propagating systemd closure
++  outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   propagatedBuildInputs =
+@@ -31,8 +31,6 @@ stdenv.mkDerivation rec {
+ 
+   dontDisableStatic = withStatic;
+ 
+-  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
+-
+   configureFlags = stdenv.lib.optional (!enableSystemd) "--disable-udev";
+ 
+   preFixup = stdenv.lib.optionalString enableSystemd ''
