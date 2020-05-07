@@ -1,32 +1,33 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jitsi: use X-Internet for desktop categories
-Date: Thu, 07 May 2020 20:18:59 +0000
-Message-ID: <87215.patch.807e45f643e5@nixpkgs.nixlore.dev>
-In-Reply-To: <87215@nixpkgs.nixlore.dev>
-References: <87215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfconf: 4.14.1 -> 4.14.3
+Date: Thu, 07 May 2020 20:25:13 +0000
+Message-ID: <87216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87215/commits/807e45f643e508ad2add234e4859407b53078b01
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87216
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-avoids error from incorrect category name.
----
- .../networking/instant-messengers/jitsi/default.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/jitsi/default.nix b/pkgs/applications/networking/instant-messengers/jitsi/default.nix
-index 13013dc4c753..025b66852f4a 100644
---- a/pkgs/applications/networking/instant-messengers/jitsi/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jitsi/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     comment = "VoIP and Instant Messaging client";
-     desktopName = "Jitsi";
-     genericName = "Instant Messaging";
--    categories = "Application;Internet;";
-+    categories = "Application;X-Internet;";
-   };
- 
-   libPath = lib.makeLibraryPath ([
+Update to version [4.14.3](https://gitlab.xfce.org/xfce/xfconf/-/blob/xfce-4.14/NEWS)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87216
+base-commit: 58ba83130c0456fbd11e1a1ed333b16821c82219
