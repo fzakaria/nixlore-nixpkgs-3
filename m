@@ -1,33 +1,56 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.tyxml:_4.3.0_=E2=86=92_4.4.0;_ocamlPa?= =?utf-8?q?ckages.eliom:_6.10.1_=E2=86=92_6.12.0?=
-Date: Thu, 07 May 2020 20:03:02 +0000
-Message-ID: <87214@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.tyxml:_4.3.0_=E2=86=92_4.4.0?=
+Date: Thu, 07 May 2020 20:03:03 +0000
+Message-ID: <87214.patch.85a65135c721@nixpkgs.nixlore.dev>
+In-Reply-To: <87214@nixpkgs.nixlore.dev>
+References: <87214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87214/commits/85a65135c721d6be1d81097aa12eb7b01490fa09
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #87057
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ocamlPackages.eliom: 6.10.1 → 6.12.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87214
-base-commit: 58ba83130c0456fbd11e1a1ed333b16821c82219
+ pkgs/development/ocaml-modules/eliom/default.nix | 4 ++--
+ pkgs/development/ocaml-modules/tyxml/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
+index 559c21cecac8..4ce502af19f1 100644
+--- a/pkgs/development/ocaml-modules/eliom/default.nix
++++ b/pkgs/development/ocaml-modules/eliom/default.nix
+@@ -14,11 +14,11 @@ else
+ stdenv.mkDerivation rec
+ {
+   pname = "eliom";
+-  version = "6.10.1";
++  version = "6.12.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/ocsigen/eliom/archive/${version}.tar.gz";
+-    sha256 = "006722wcmhsfhyzv3qbgrrn53fbv9v4i31z52a0pznb6cll45nkm";
++    sha256 = "015jh72v6ch9h9czd8sn5kjz3pv6lsnvvnhdjgrplwj443dn1xp8";
+   };
+ 
+   buildInputs = [ ocaml which findlib js_of_ocaml-ocamlbuild js_of_ocaml-ppx_deriving_json opaline
+diff --git a/pkgs/development/ocaml-modules/tyxml/default.nix b/pkgs/development/ocaml-modules/tyxml/default.nix
+index 0d0d43229f89..5d5e7dedd233 100644
+--- a/pkgs/development/ocaml-modules/tyxml/default.nix
++++ b/pkgs/development/ocaml-modules/tyxml/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildDunePackage rec {
+   pname = "tyxml";
+-  version = "4.3.0";
++  version = "4.4.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocsigen/tyxml/releases/download/${version}/tyxml-${version}.tbz";
+-    sha256 = "1hxzppfvsdls2y8qiwvz31hmffzh2hgglf01am1vzf2f31mxf6vf";
++    sha256 = "0c150h2f4c4id73ickkdqkir3jya66m6c7f5jxlp4caw9bfr8qsi";
+   };
+ 
+   propagatedBuildInputs = [ uutf re ];
