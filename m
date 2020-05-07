@@ -1,43 +1,32 @@
-From: "sohalt" <sohalt@sohalt.net>
+From: "Sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Correct license
-Date: Thu, 07 May 2020 23:19:22 +0000
-Message-ID: <87224.patch.7bf616dd770d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Fixup
+Date: Thu, 07 May 2020 23:19:23 +0000
+Message-ID: <87224.patch.877af721616e@nixpkgs.nixlore.dev>
 In-Reply-To: <87224@nixpkgs.nixlore.dev>
 References: <87224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87224/commits/7bf616dd770d7fec88be20a9c3315ff75f2bdbee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87224/commits/877af721616e5989b0826e01fdda37b02309679d
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: puzzlewolf <23097564+puzzlewolf@users.noreply.github.com>
 ---
- pkgs/applications/science/logic/isabelle/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/science/logic/isabelle/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
-index f9147c819a90..e40d93c21a64 100644
+index e40d93c21a64..a12d75eabbe9 100644
 --- a/pkgs/applications/science/logic/isabelle/default.nix
 +++ b/pkgs/applications/science/logic/isabelle/default.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
-     bin/isabelle install $out/bin
-   '';
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "A generic proof assistant";
- 
-     longDescription = ''
-@@ -75,8 +75,8 @@ stdenv.mkDerivation rec {
-       formulas in a logical calculus.
+@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
      '';
      homepage = "https://isabelle.in.tum.de/";
--    license = "LGPL";
--    maintainers = [ stdenv.lib.maintainers.jwiegley ];
--    platforms = stdenv.lib.platforms.linux;
-+    license = licenses.bsd3;
-+    maintainers = [ lib.maintainers.jwiegley ];
-+    platforms = platforms.linux;
+     license = licenses.bsd3;
+-    maintainers = [ lib.maintainers.jwiegley ];
++    maintainers = [ maintainers.jwiegley ];
+     platforms = platforms.linux;
    };
  }
