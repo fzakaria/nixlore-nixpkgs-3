@@ -1,22 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enhanced support for Gerbil, Gambit
-Date: Thu, 07 May 2020 19:27:59 +0000
-Message-ID: <86843.rc421741333@nixpkgs.nixlore.dev>
-In-Reply-To: <86843.patch.9456522528a1@nixpkgs.nixlore.dev>
-References: <86843@nixpkgs.nixlore.dev> <86843.patch.9456522528a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mari0: init at 1.6.2
+Date: Thu, 07 May 2020 19:36:47 +0000
+Message-ID: <87034.rc421746110@nixpkgs.nixlore.dev>
+In-Reply-To: <87034.rc421727204@nixpkgs.nixlore.dev>
+References: <87034@nixpkgs.nixlore.dev> <87034.rc421727204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86843#discussion_r421741333
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87034#discussion_r421746110
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-> @@ -1,41 +1,47 @@
-> -{ stdenv, git, openssl, autoconf, pkgs, makeStaticLibraries, version, gcc, src, coreutils }:
-> +{ gccStdenv, lib, git, openssl, autoconf, pkgs, makeStaticLibraries, gcc, coreutils, gnused, gnugrep,
-> +  src, version, git-version,
-> +  gambit-support, optimizationSetting ? "-O1", gambit-params ? pkgs.gambit-support.stable-params }:
+> diff --git a/pkgs/games/mari0/default.nix b/pkgs/games/mari0/default.nix
+> @@ -0,0 +1,50 @@
+> +{ stdenv, fetchFromGitHub, zip, love_11, lua, makeWrapper, makeDesktopItem }:
+> +
+> +let
+> +  pname = "mari0";
+> +  version = "1.6.2";
 
-Is `gambit-params` parameter just ignored in this file?
+Cool, thanks!
