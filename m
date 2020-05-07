@@ -1,17 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `beforePlugins` removed from vim-utils causes issues for some vim plugins
-Date: Thu, 07 May 2020 21:22:39 +0000
-Message-ID: <86849.c625504647@nixpkgs.nixlore.dev>
-In-Reply-To: <86849@nixpkgs.nixlore.dev>
-References: <86849@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build SciPy with lapack-reference
+Date: Thu, 07 May 2020 21:30:17 +0000
+Message-ID: <86613.c625507652@nixpkgs.nixlore.dev>
+In-Reply-To: <86613@nixpkgs.nixlore.dev>
+References: <86613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86849#issuecomment-625504647
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86613#issuecomment-625507652
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depending on how involved you want to get, you could fix `julia` too. Nothing is off-limits for anybody :)
+Sorry about this! I thought I was testing the lapack-reference case, but for some reason not in scipy/numpy. The issue is that the section we set in site.cfg is not the same as what numpy expects. Adding a lapack/blas section covers this case.
 
-You shouldn't have to rebuild llvm, that's not broken and in the channels. Lets keep the discussion on `beforePlugins` here though, feel free to open another issue/PR if you want to discuss julia/virtualbox.
+This should be fixed in https://github.com/NixOS/nixpkgs/pull/87220.
