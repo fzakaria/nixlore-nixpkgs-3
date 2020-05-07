@@ -1,17 +1,15 @@
-From: "FrauH0lle" <FrauH0lle@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vivaldi: include libdrm and libgbm
-Date: Thu, 07 May 2020 06:03:34 +0000
-Message-ID: <81997.c625047366@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2020 12:17:28 +0000
+Message-ID: <81997.merged.1588853848@nixpkgs.nixlore.dev>
 In-Reply-To: <81997@nixpkgs.nixlore.dev>
 References: <81997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81997#issuecomment-625047366
-X-GitHub-Login: FrauH0lle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81997
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nope, it only affects the snapshot version currently so I don't believe it should be backported.
-
-I can confirm, that this PR has become necessary for Vivaldi version 3+ [link](https://vivaldi.com/en/whats-new-in-vivaldi-3-0/)
+Merged into master as 795564a03dcabbaa80aaab8ee6b1bfdc7480396f.
