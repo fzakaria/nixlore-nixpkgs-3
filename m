@@ -1,15 +1,15 @@
-From: "PanAeon" <PanAeon@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernix: v0.2.0
-Date: Wed, 06 May 2020 11:10:13 +0000
-Message-ID: <73385.c624586036@nixpkgs.nixlore.dev>
-In-Reply-To: <73385@nixpkgs.nixlore.dev>
-References: <73385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: update all versions
+Date: Thu, 07 May 2020 19:02:43 +0000
+Message-ID: <73165.c625439684@nixpkgs.nixlore.dev>
+In-Reply-To: <73165@nixpkgs.nixlore.dev>
+References: <73165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73385#issuecomment-624586036
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73165#issuecomment-625439684
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works against `20.03.1619.ab3adfe1c76` with obligatory cargoSha256 change.
+If you must write to the /nix/store path, you could have the wrapper script place either a bind mount or overlayfs over the directories that need write permission. Otherwise, I agree that getting the devs upstream to fix the issue is the best course. They are pretty responsive once you reach them. A post on their forums usually gets their attention.
