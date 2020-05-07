@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd: build with cryptsetup support, add cryptsetup generators
-Date: Wed, 06 May 2020 09:23:24 +0000
-Message-ID: <66856.c624537834@nixpkgs.nixlore.dev>
-In-Reply-To: <66856@nixpkgs.nixlore.dev>
-References: <66856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclreadline: init at 2.3.8
+Date: Thu, 07 May 2020 16:36:58 +0000
+Message-ID: <66830.c625364585@nixpkgs.nixlore.dev>
+In-Reply-To: <66830@nixpkgs.nixlore.dev>
+References: <66830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66856#issuecomment-624537834
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66830#issuecomment-625364585
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test installer
+@jtojnar what about it?
