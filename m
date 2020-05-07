@@ -1,36 +1,48 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubeval: 0.14.0 -> 0.15.0
-Date: Thu, 07 May 2020 07:13:14 +0000
-Message-ID: <87167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubeval: 0.14.0 -> 0.15.0
+Date: Thu, 07 May 2020 07:13:15 +0000
+Message-ID: <87167.patch.f150c2bd229a@nixpkgs.nixlore.dev>
+In-Reply-To: <87167@nixpkgs.nixlore.dev>
+References: <87167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87167/commits/f150c2bd229aeed78ebd4f57f75ecedc79c27fbc
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Bump kubeval to get new features into master.
-Tested locally with our company kubernetes manifests.
-
-Also, add myself as maintainer here.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also, add myself as maintainer
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87167
-base-commit: 8ccf1943707e7ef475c86cb4234c4099e5a5a326
+ pkgs/applications/networking/cluster/kubeval/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubeval/default.nix b/pkgs/applications/networking/cluster/kubeval/default.nix
+index 569baf6000ad..3d3674dbe0fc 100644
+--- a/pkgs/applications/networking/cluster/kubeval/default.nix
++++ b/pkgs/applications/networking/cluster/kubeval/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "kubeval";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "instrumenta";
+     repo = "kubeval";
+     rev = "${version}";
+-    sha256 = "0kpwk7bv36m3i8vavm1pqc8l611c6l9qbagcc64v6r85qig4w5xv";
++    sha256 = "05li0qv4q7fy2lr50r6c1r8dhx00jb1g01qmgc72a9zqp378yiq0";
+   };
+ 
+   modSha256 = "0y9x44y3bchi8xg0a6jmp2rmi8dybkl6qlywb6nj1viab1s8dd4y";
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     description = "Validate your Kubernetes configuration files";
+     homepage = "https://github.com/instrumenta/kubeval";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ nicknovitski ];
++    maintainers = with maintainers; [ johanot nicknovitski ];
+     platforms = platforms.all;
+   };
+ }
