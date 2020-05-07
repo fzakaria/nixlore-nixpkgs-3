@@ -1,23 +1,38 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces-scripted: fix dhcpcd when mac address set
-Date: Thu, 07 May 2020 21:48:46 +0000
-Message-ID: <87116.r407861762@nixpkgs.nixlore.dev>
-In-Reply-To: <87116@nixpkgs.nixlore.dev>
-References: <87116@nixpkgs.nixlore.dev>
+Subject: No DNS until restarting firefox
+Date: Thu, 07 May 2020 21:52:08 +0000
+Message-ID: <87221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87116#pullrequestreview-407861762
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87221
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Describe the bug**
 
-eeeh… This is trying to mask a problem which we wouldn't have if we'd apply interface parameters as soon as the interfaces appear, via udev. Even if we'd merge this PR as-is and add this dependency, things could still fail during reconfiguration.
+This is a weird problem. Upon logging in, intermittently Firefox (which starts up automatically depending on if it was open when I last rebooted), refuses to connect to any webpages until I restart the browser entirely (opening a new tab does not help).
 
-I made the scripts below scripted-networking only in https://github.com/NixOS/nixpkgs/pull/85170, as running these scripts for networkd definitely was wrong, and I was too lazy to think about how to make scripted networking better, as I mostly use the networkd codepaths, 
+**To Reproduce**
 
-However, mac address and MTU should be perfectly fine configurable via a `systemd.network.links` directive even in the non-networkd case (as it's handled by udev, not networkd) since https://github.com/NixOS/nixpkgs/pull/82941.
+Pertinent component of my configuration.nix. I've tried various permutations of these settings.
 
-The only line in the script that would need to be left would be the line bringing up the interface.
+```
+  # Enable networking
+  networking.interfaces.enp0s31f6.useDHCP = true;
+  # networking.interfaces.wlp2s0.useDHCP = true;
+  networking.networkmanager.enable = true;
+  networking.resolvconf.dnsExtensionMechanism = false;
+```
+
+1. Restart with Firefox open
+2. Attempt to navigate to any webpage
+3. curl ifconfig.co (confirm internet is working)
+3. Restart Firefox (internet works)
+
+**Expected behavior**
+Firefox connects immediately to internet, or connects to the internet once the network has fully initialized.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87221
