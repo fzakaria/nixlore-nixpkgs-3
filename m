@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] guix: init at 1.1.0
-Date: Thu, 07 May 2020 17:53:27 +0000
-Message-ID: <85463.rc421686932@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2020 17:54:55 +0000
+Message-ID: <85463.rc421687880@nixpkgs.nixlore.dev>
 In-Reply-To: <85463.patch.ea1769e05bb7@nixpkgs.nixlore.dev>
 References: <85463@nixpkgs.nixlore.dev> <85463.patch.ea1769e05bb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85463#discussion_r421686932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85463#discussion_r421687880
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/package-management/guix/default.nix b/pkgs/tools/package-management/guix/default.nix
 > @@ -0,0 +1,81 @@
 > [...]
+> +  '';
 > +
-> +  nativeBuildInputs = [ pkg-config makeWrapper ];
-> +  buildInputs = [ zlib bzip2 ] ++ modules;
-> +  propagatedBuildInputs = [ guile ];
+> +  passthru = {
+> +    inherit guile;
+> +  };
 > +
-> +  GUILE_LOAD_PATH = let
-> +    guilePath = [
-> +      "\${out}/share/guile/site"
+> +  meta = with lib; {
+> +    description = "Functional package manager for installed software packages and versions";
 
-Won't this try to reference `$out` at runtime?
+Is that an official tagline? The "installed" part doesn't make much sense to me.
