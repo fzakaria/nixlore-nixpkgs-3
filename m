@@ -1,19 +1,22 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wabt: include header files
-Date: Thu, 07 May 2020 15:56:19 +0000
-Message-ID: <87141.c625341785@nixpkgs.nixlore.dev>
-In-Reply-To: <87141@nixpkgs.nixlore.dev>
-References: <87141@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2020 15:58:06 +0000
+Message-ID: <87141.rc421615729@nixpkgs.nixlore.dev>
+In-Reply-To: <87141.patch.436c1540bd97@nixpkgs.nixlore.dev>
+References: <87141@nixpkgs.nixlore.dev> <87141.patch.436c1540bd97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87141#issuecomment-625341785
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87141#discussion_r421615729
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converted to static library and kept the `.h` files in `$out/include`.
+> diff --git a/pkgs/development/tools/wabt/default.nix b/pkgs/development/tools/wabt/default.nix
+> @@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+>      fetchSubmodules = true;
+>    };
+>  
+> +  patches = [ ./wasm-rt-impl.patch ];
 
-Tried a simple compilation and it works with `-L ${pkgs.wabt}/lib -lwasm-rt-impl -I${pkgs.wabt}/include`.
-
-Not sure how good my CMake addition is though
+Does it make sense to send this upstream?
