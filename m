@@ -1,23 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-oss: init at 1.44.2
-Date: Thu, 07 May 2020 08:49:31 +0000
-Message-ID: <86122.rc421342929@nixpkgs.nixlore.dev>
-In-Reply-To: <86122.rc415974000@nixpkgs.nixlore.dev>
-References: <86122@nixpkgs.nixlore.dev> <86122.rc415974000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ipfs: 0.4.23 -> 0.5.0
+Date: Thu, 07 May 2020 09:19:14 +0000
+Message-ID: <86242.r407294568@nixpkgs.nixlore.dev>
+In-Reply-To: <86242@nixpkgs.nixlore.dev>
+References: <86242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86122#discussion_r421342929
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86242#pullrequestreview-407294568
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22480,6 +22480,10 @@ in
->  
->    vscodium = callPackage ../applications/editors/vscode/vscodium.nix { };
->  
-> +  vscode-oss = callPackage ../applications/editors/vscode-oss {
-> +    electron = electron_7;
+Approved.
 
-This should be now solved.
+Reviewed-by: vojta001 <vojta001@users.noreply.github.com>
