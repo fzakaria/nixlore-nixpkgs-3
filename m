@@ -1,139 +1,64 @@
-From: "Utku Demir" <me@utdemir.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dockerTools: Calculate tarsum's on the fly
-Date: Thu, 07 May 2020 00:43:00 +0000
-Message-ID: <87154.patch.f12346d49359@nixpkgs.nixlore.dev>
-In-Reply-To: <87154@nixpkgs.nixlore.dev>
-References: <87154@nixpkgs.nixlore.dev>
+Subject: Re: cargoSha256 mismatch when it shouldn't - mismatches on it's own suggested sha
+Date: Thu, 07 May 2020 01:01:09 +0000
+Message-ID: <87081.c624969004@nixpkgs.nixlore.dev>
+In-Reply-To: <87081@nixpkgs.nixlore.dev>
+References: <87081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87154/commits/f12346d49359784617a62731501627dc032419d8
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87081#issuecomment-624969004
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Calculating the tarsum after creating a layer is inefficient, since
-we have to read the tarball we've just written from the disk.
+Thanks for the detailed bug report with the easy reproduce!  This is indeed a bug in the Rust builder.
 
-This commit simultaneously calculates the tarsum while creating the
-tarball.
----
- pkgs/build-support/docker/default.nix         | 21 +++-----
- .../docker/store-path-to-layer.sh             | 50 +++++++++----------
- 2 files changed, 30 insertions(+), 41 deletions(-)
+The issue is that the builder is just using `diff` at the cmdline, without specifying whose diff.  Your build input is causing it to find `llvmPackages.binutils`'s `diff` instead of the standard unix utility.
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index bee6e37cccbb..7fd6389aabf4 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -392,14 +392,10 @@ rec {
-         (cd layer; eval "$extraCommands")
-       fi
- 
--      # Tar up the layer and throw it into 'layer.tar'.
-+      # Tar up the layer and throw it into 'layer.tar', while calculating its checksum.
-       echo "Packing layer..."
-       mkdir $out
--      tar --transform='s|^\./||' -C layer --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=${toString uid} --group=${toString gid} -cf $out/layer.tar .
--
--      # Compute a checksum of the tarball.
--      echo "Computing layer checksum..."
--      tarhash=$(tarsum < $out/layer.tar)
-+      tarhash=$(tar --transform='s|^\./||' -C layer --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=${toString uid} --group=${toString gid} -cf - . | tee $out/layer.tar | tarsum)
- 
-       # Add a 'checksum' field to the JSON, with the value set to the
-       # checksum of the tarball.
-@@ -449,11 +445,7 @@ rec {
-       # Tar up the layer and throw it into 'layer.tar'.
-       echo "Packing layer..."
-       mkdir $out
--      tar -C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=${toString uid} --group=${toString gid} -cf $out/layer.tar .
--
--      # Compute a checksum of the tarball.
--      echo "Computing layer checksum..."
--      tarhash=$(tarsum < $out/layer.tar)
-+      tarhash=$(tar -C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=${toString uid} --group=${toString gid} -cf - . | tee $out/layer.tar | tarsum)
- 
-       # Add a 'checksum' field to the JSON, with the value set to the
-       # checksum of the tarball.
-@@ -537,11 +529,10 @@ rec {
- 
-         echo "Packing layer..."
-         mkdir -p $out
--        tar -C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cf $out/layer.tar .
-+        tarhash=$(tar -C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cf - . |
-+                    tee $out/layer.tar |
-+                    ${tarsum}/bin/tarsum)
- 
--        # Compute the tar checksum and add it to the output json.
--        echo "Computing checksum..."
--        tarhash=$(${tarsum}/bin/tarsum < $out/layer.tar)
-         cat ${baseJson} | jshon -s "$tarhash" -i checksum > $out/json
-         # Indicate to docker that we're using schema version 1.0.
-         echo -n "1.0" > $out/VERSION
-diff --git a/pkgs/build-support/docker/store-path-to-layer.sh b/pkgs/build-support/docker/store-path-to-layer.sh
-index e9fa22e4b99b..d834716e4b21 100755
---- a/pkgs/build-support/docker/store-path-to-layer.sh
-+++ b/pkgs/build-support/docker/store-path-to-layer.sh
-@@ -11,37 +11,35 @@ echo "Creating layer #$layerNumber for $@"
- mkdir -p "$layerPath"
- 
- # Make sure /nix and /nix/store appear first in the archive.
-+#
- # We create the directories here and use them because
- # when there are other things being added to the
- # nix store, tar could fail, saying,
- # "tar: /nix/store: file changed as we read it"
- mkdir -p nix/store
--tar -cf "$layerPath/layer.tar"  \
--    --mtime="@$SOURCE_DATE_EPOCH" \
--    --owner=0 --group=0 \
--    --transform='s,nix,/nix,' \
--    nix
--
--# We change into the /nix/store in order to avoid a similar
--# "file changed as we read it" error as above. Namely,
--# if we use the absolute path of /nix/store/123-pkg
--# and something new is added to the nix store while tar
--# is running, it will detect a change to /nix/store and
--# fail. Instead, if we cd into the nix store and copy
--# the relative nix store path, tar will ignore changes
--# to /nix/store. In order to create the correct structure
--# in the tar file, we transform the relative nix store
--# path to the absolute store path.
--basename -a "$@" |
--  tar -C /nix/store -rpf "$layerPath/layer.tar" \
--    --verbatim-files-from --files-from - \
--    --hard-dereference --sort=name \
--    --mtime="@$SOURCE_DATE_EPOCH" \
--    --owner=0 --group=0 \
--    --transform="flags=rS;s,^,/nix/store/,"
--
--# Compute a checksum of the tarball.
--tarhash=$(tarsum < $layerPath/layer.tar)
-+
-+# Then we change into the /nix/store in order to
-+# avoid a similar "file changed as we read it" error
-+# as above. Namely, if we use the absolute path of
-+# /nix/store/123-pkg and something new is added to the nix
-+# store while tar is running, it will detect a change to
-+# /nix/store and fail. Instead, if we cd into the nix store
-+# and copy the relative nix store path, tar will ignore
-+# changes to /nix/store. In order to create the correct
-+# structure in the tar file, we transform the relative nix
-+# store path to the absolute store path.
-+tarhash=$(
-+  basename -a "$@" |
-+    tar -cp nix \
-+      -C /nix/store --verbatim-files-from --files-from - \
-+      --hard-dereference --sort=name \
-+      --mtime="@$SOURCE_DATE_EPOCH" \
-+      --owner=0 --group=0 \
-+      --transform 's,^nix(/|$),/nix/,' \
-+      --transform 's,^[^/],/nix/store/\0,rS' |
-+    tee "$layerPath/layer.tar" |
-+    tarsum
-+)
- 
- # Add a 'checksum' field to the JSON, with the value set to the
- # checksum of the tarball.
+A workaround you can do for your package now is to add `diffutils` to the front of your `nativeBuildInputs`.  
+
+As an extra tip, when you want to build Rust with clang, you need to set `LIBCLANG_PATH`.  A fully working expression for your package is thus:
+
+```nix
+{ stdenv, fetchFromGitHub, rustPlatform, llvmPackages, pkg-config, openssl, diffutils }:
+
+rustPlatform.buildRustPackage rec {
+  pname = "hors";
+  version = "0.6.2";
+
+  src = fetchFromGitHub {
+    owner = "WindSoilder";
+    repo = pname;
+    rev = "v${version}";
+    sha256 = "1ssiflkaclcql41prrmyg3ndpnykhxnysj1zq3v5rv023bvsf50m";
+  };
+
+  cargoSha256 = "14i18vngfn27g006rakhfz6ajvmi5b8rxmy016i23kb42gya0xyi";
+
+  nativeBuildInputs = [
+    # TODO: Workaround for llvmPackages.bintools shadowing `diff`. Remove once
+    # buildRustPackage is fixed.
+    diffutils
+    llvmPackages.libclang
+    llvmPackages.clang
+    llvmPackages.bintools
+    pkg-config
+  ];
+
+  buildInputs = [
+    openssl
+  ];
+
+  LIBCLANG_PATH = llvmPackages.libclang + "/lib";
+
+  meta = with stdenv.lib; {
+    homepage = "https://github.com/WindSoilder/hors/";
+    description = "Instant coding answers via the command line (howdoi in rust) ";
+    license = licenses.gpl3;
+  };
+}
+```
+(Well, fully working except that the test cases fail!)
+
+The systemic fix is going to have to work its way through `staging`, it's a change to the Rust package builder and will cause a lot of recompilation, but you should be unblocked with the above.
