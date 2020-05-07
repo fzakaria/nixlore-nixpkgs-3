@@ -1,19 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ctypes: 0.16.0 -> 0.17.1
-Date: Thu, 07 May 2020 20:05:40 +0000
-Message-ID: <87051.r407796935@nixpkgs.nixlore.dev>
-In-Reply-To: <87051@nixpkgs.nixlore.dev>
-References: <87051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enhanced support for Gerbil, Gambit
+Date: Thu, 07 May 2020 20:28:21 +0000
+Message-ID: <86843.rc421773765@nixpkgs.nixlore.dev>
+In-Reply-To: <86843.rc421741333@nixpkgs.nixlore.dev>
+References: <86843@nixpkgs.nixlore.dev> <86843.rc421741333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87051#pullrequestreview-407796935
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86843#discussion_r421773765
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
+> @@ -1,41 +1,47 @@
+> -{ stdenv, git, openssl, autoconf, pkgs, makeStaticLibraries, version, gcc, src, coreutils }:
+> +{ gccStdenv, lib, git, openssl, autoconf, pkgs, makeStaticLibraries, gcc, coreutils, gnused, gnugrep,
+> +  src, version, git-version,
+> +  gambit-support, optimizationSetting ? "-O1", gambit-params ? pkgs.gambit-support.stable-params }:
 
-This is SPAM
-
-See #84876
+I had commented out the one use, pending debugging of other issues. It's back.
