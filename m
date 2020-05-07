@@ -1,15 +1,22 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf: 3.7 -> 3.8
-Date: Thu, 07 May 2020 19:26:10 +0000
-Message-ID: <87014.merged.1588879570@nixpkgs.nixlore.dev>
-In-Reply-To: <87014@nixpkgs.nixlore.dev>
-References: <87014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enhanced support for Gerbil, Gambit
+Date: Thu, 07 May 2020 19:27:59 +0000
+Message-ID: <86843.rc421741333@nixpkgs.nixlore.dev>
+In-Reply-To: <86843.patch.9456522528a1@nixpkgs.nixlore.dev>
+References: <86843@nixpkgs.nixlore.dev> <86843.patch.9456522528a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87014
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86843#discussion_r421741333
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 665a260a7ca60eafee6694ad230418a2c363fbb0.
+> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
+> @@ -1,41 +1,47 @@
+> -{ stdenv, git, openssl, autoconf, pkgs, makeStaticLibraries, version, gcc, src, coreutils }:
+> +{ gccStdenv, lib, git, openssl, autoconf, pkgs, makeStaticLibraries, gcc, coreutils, gnused, gnugrep,
+> +  src, version, git-version,
+> +  gambit-support, optimizationSetting ? "-O1", gambit-params ? pkgs.gambit-support.stable-params }:
+
+Is `gambit-params` parameter just ignored in this file?
