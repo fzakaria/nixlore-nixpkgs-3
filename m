@@ -1,42 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tokei: 11.1.0 -> 11.1.1
-Date: Thu, 07 May 2020 03:17:01 +0000
-Message-ID: <87159.patch.07bc05202358@nixpkgs.nixlore.dev>
-In-Reply-To: <87159@nixpkgs.nixlore.dev>
-References: <87159@nixpkgs.nixlore.dev>
+Subject: Packaging request: Frappe Books (looking for maintainer)
+Date: Thu, 07 May 2020 03:27:41 +0000
+Message-ID: <87160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87159/commits/07bc052023589eebccaf118d74cec5fa6b01b0a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87160
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/tokei/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://frappebooks.com
 
-diff --git a/pkgs/development/tools/misc/tokei/default.nix b/pkgs/development/tools/misc/tokei/default.nix
-index 9b84a713af51..ca625a28c94b 100644
---- a/pkgs/development/tools/misc/tokei/default.nix
-+++ b/pkgs/development/tools/misc/tokei/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tokei";
--  version = "11.1.0";
-+  version = "11.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "XAMPPRocky";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "11nmh2b7pal67nhcygp5gpzf3n158671fjjxw0vwjgrb87hkdry9";
-+    sha256 = "1sribqcyalgl66im92pmla0hnp07zvg3pbxxakm7jk5l6p13wiw3";
-   };
- 
--  cargoSha256 = "1axfkyghf6gzv24is4n6kgc28nx0d6laqpdv7j1xzkf6hdixkch7";
-+  cargoSha256 = "0jcy3p896ykc6s3m21pnh4jv4lhpvhzlrrl1y67ink2lqkamdhvv";
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [
-     libiconv darwin.apple_sdk.frameworks.Security
+> Simple, well designed, desktop accounting software for freelancers and small businesses. Free and Open Source. 
+
+I've already packaged it in https://github.com/nh2/nixpkgs/tree/frappebooks (top commit: https://github.com/nh2/nixpkgs/commit/450030960f08fb9d3f406c46d809edbce66ba091) but I won't be using it yet (because it is new and not complete enough for my use case). Might still be cool to have it packaged for people to try out.
+
+So if anybody else wants to be a maintainer, the code is already there.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87160
