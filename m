@@ -1,19 +1,21 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/nsswitch cleanup nss modules
-Date: Thu, 07 May 2020 11:42:24 +0000
-Message-ID: <87016.r407383248@nixpkgs.nixlore.dev>
-In-Reply-To: <87016@nixpkgs.nixlore.dev>
-References: <87016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blockbook: 0.3.2 -> 0.3.3
+Date: Thu, 07 May 2020 11:47:59 +0000
+Message-ID: <86957.c625205835@nixpkgs.nixlore.dev>
+In-Reply-To: <86957@nixpkgs.nixlore.dev>
+References: <86957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016#pullrequestreview-407383248
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86957#issuecomment-625205835
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@c00w doesn't look like it compiles with that patch.
 
-Does look reasonable to me.
-
-Do we have some tests or can you write some integration tests with beaker? ;)
+```
+go/src/blockbook/bchain/coins/dcr/decredrpc.go:367:3: cannot use 0 (type untyped int) as type string in field value
+go/src/blockbook/bchain/coins/dcr/decredrpc.go:369:44: invalid type assertion: infoChainResult.Result.Version.(int) (non-interface type int32 on left)
+go/src/blockbook/bchain/coins/dcr/decredrpc.go:640:3: cannot use block.Result.Version (type interface {}) as type json.Number in field value: need type assertion
+```
