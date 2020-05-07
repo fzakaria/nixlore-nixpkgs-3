@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cri-o, cri-tools: install completion, manpages
-Date: Thu, 07 May 2020 02:08:52 +0000
-Message-ID: <86638.merged.1588817332@nixpkgs.nixlore.dev>
-In-Reply-To: <86638@nixpkgs.nixlore.dev>
-References: <86638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] libeatmydata: fix launcher script - find shell library properly
+Date: Thu, 07 May 2020 02:36:14 +0000
+Message-ID: <86944.c624994520@nixpkgs.nixlore.dev>
+In-Reply-To: <86944@nixpkgs.nixlore.dev>
+References: <86944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86638
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86944#issuecomment-624994520
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d959ff8d550eb8b09735fa8d3483b581818b03d.
+Ofborg is happy, merging this simple backport fix.
