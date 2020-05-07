@@ -1,27 +1,18 @@
-From: "hugbubby" <hugbubby@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rescuetime in stable is broken because of hash-mismatch
-Date: Thu, 07 May 2020 23:34:56 +0000
-Message-ID: <87226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sidequest: 0.10.2 -> 0.10.4, fix file picker
+Date: Thu, 07 May 2020 23:42:25 +0000
+Message-ID: <87225.c625551266@nixpkgs.nixlore.dev>
+In-Reply-To: <87225@nixpkgs.nixlore.dev>
+References: <87225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87226
-X-GitHub-Login: hugbubby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87225#issuecomment-625551266
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The current URL download of rescuetime hash mismatches during the installation and erros.
+The Nixpkgs manual says this:
+> License can change with version updates, so it should be checked to match the upstream license.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Attempt to install rescuetime
-2. Read output
-
-**Expected behavior**
-The package to install without errors
-
-Plz either remove the hash check or download an archive .deb file
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/87226
+However, I'm not sure if this counts for changes from free to unfree licenses, or just for free licenses to other free licenses.
