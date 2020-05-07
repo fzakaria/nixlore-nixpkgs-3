@@ -1,17 +1,23 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trilium: 0.40.7 -> 0.42.1
-Date: Thu, 07 May 2020 08:25:06 +0000
-Message-ID: <86192.c625108096@nixpkgs.nixlore.dev>
-In-Reply-To: <86192@nixpkgs.nixlore.dev>
-References: <86192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-oss: init at 1.44.2
+Date: Thu, 07 May 2020 08:49:31 +0000
+Message-ID: <86122.rc421342929@nixpkgs.nixlore.dev>
+In-Reply-To: <86122.rc415974000@nixpkgs.nixlore.dev>
+References: <86122@nixpkgs.nixlore.dev> <86122.rc415974000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86192#issuecomment-625108096
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86122#discussion_r421342929
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build trilium-desktop
-@GrahamcOfBorg build trilium-server
-@GrahamcOfBorg test trilium-server
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22480,6 +22480,10 @@ in
+>  
+>    vscodium = callPackage ../applications/editors/vscode/vscodium.nix { };
+>  
+> +  vscode-oss = callPackage ../applications/editors/vscode-oss {
+> +    electron = electron_7;
+
+This should be now solved.
