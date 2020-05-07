@@ -1,92 +1,78 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] glade: format with nixpkgs-fmt
-Date: Thu, 07 May 2020 16:53:39 +0000
-Message-ID: <87202.patch.fe7e564467ac@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_glade:_3.32.2_=E2=86=92_3.36.0?=
+Date: Thu, 07 May 2020 16:53:40 +0000
+Message-ID: <87202.patch.e20c3296a459@nixpkgs.nixlore.dev>
 In-Reply-To: <87202@nixpkgs.nixlore.dev>
 References: <87202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87202/commits/fe7e564467acbc1e8b3009fab41c62c4de9f8a04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87202/commits/e20c3296a459b3607de38976e536bac875a5bca7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also switch away from dependency aliases and reorder the attributes a bit
+https://ftp.gnome.org/pub/GNOME/sources/glade/3.36/glade-3.36.0.news
 ---
- pkgs/development/tools/glade/default.nix | 50 ++++++++++++++++++------
- 1 file changed, 39 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/libhandy/default.nix | 12 +++++++++++-
+ pkgs/development/tools/glade/default.nix        |  8 ++++----
+ 2 files changed, 15 insertions(+), 5 deletions(-)
 
+diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
+index 25186abb3aa2..28816ab13070 100644
+--- a/pkgs/development/libraries/libhandy/default.nix
++++ b/pkgs/development/libraries/libhandy/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitLab, meson, ninja, pkgconfig, gobject-introspection, vala
++{ stdenv, fetchFromGitLab, fetchpatch, meson, ninja, pkgconfig, gobject-introspection, vala
+ , gtk-doc, docbook_xsl, docbook_xml_dtd_43
+ , gtk3, gnome3, glade
+ , dbus, xvfb_run, libxml2
+@@ -20,6 +20,16 @@ stdenv.mkDerivation rec {
+     sha256 = "1y23k623sjkldfrdiwfarpchg5mg58smcy1pkgnwfwca15wm1ra5";
+   };
+ 
++  patches = [
++    # Fix build with Glade 3.36.0
++    # https://source.puri.sm/Librem5/libhandy/merge_requests/451
++    (fetchpatch {
++      url = "https://source.puri.sm/Librem5/libhandy/commit/887beedb467984ab5c7b91830181645fadef7849.patch";
++      sha256 = "ZW6qCtHhXMsLsxgcOjVAukgPAhOdvFhxx0iAQEEk8GE=";
++      excludes = [ "glade/glade-hdy-header-bar.c" ];
++    })
++  ];
++
+   nativeBuildInputs = [
+     meson ninja pkgconfig gobject-introspection vala libxml2
+     gtk-doc docbook_xsl docbook_xml_dtd_43
 diff --git a/pkgs/development/tools/glade/default.nix b/pkgs/development/tools/glade/default.nix
-index 504f781f1681..13b3d8c23620 100644
+index 13b3d8c23620..4d86fc2acd00 100644
 --- a/pkgs/development/tools/glade/default.nix
 +++ b/pkgs/development/tools/glade/default.nix
-@@ -1,7 +1,20 @@
--{ stdenv, intltool, fetchurl, python3
--, pkgconfig, gtk3, glib, gobject-introspection
--, wrapGAppsHook, itstool, libxml2, docbook_xsl
--, gnome3, gdk-pixbuf, libxslt, gsettings-desktop-schemas }:
-+{ stdenv
-+, intltool
-+, fetchurl
-+, python3
-+, pkg-config
-+, gtk3
-+, glib
-+, gobject-introspection
-+, wrapGAppsHook
-+, itstool
-+, libxml2
-+, docbook-xsl-nons
-+, gnome3
-+, gdk-pixbuf
-+, libxslt
-+, gsettings-desktop-schemas
-+}:
+@@ -1,5 +1,5 @@
+ { stdenv
+-, intltool
++, gettext
+ , fetchurl
+ , python3
+ , pkg-config
+@@ -18,16 +18,16 @@
  
  stdenv.mkDerivation rec {
    pname = "glade";
-@@ -12,21 +25,36 @@ stdenv.mkDerivation rec {
-     sha256 = "08bayb1rrpblxf6jhhbw2n3c425w170is4l94pampldl4kmsdvzd";
+-  version = "3.22.2";
++  version = "3.36.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/glade/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "08bayb1rrpblxf6jhhbw2n3c425w170is4l94pampldl4kmsdvzd";
++    sha256 = "GbVGtSfMRiE8z8gCLUnsV+YY/iyqmqUdstKGIjPqbwg=";
    };
  
--  passthru = {
--    updateScript = gnome3.updateScript { packageName = "glade"; };
--  };
--
    nativeBuildInputs = [
--    pkgconfig intltool itstool wrapGAppsHook docbook_xsl libxslt libxml2 gobject-introspection
-+    pkg-config
-+    intltool
-+    itstool
-+    wrapGAppsHook
-+    docbook-xsl-nons
-+    libxslt
-+    libxml2
-+    gobject-introspection
-   ];
-+
-   buildInputs = [
--    gtk3 glib libxml2 python3 python3.pkgs.pygobject3
-+    gtk3
-+    glib
-+    libxml2
-+    python3
-+    python3.pkgs.pygobject3
-     gsettings-desktop-schemas
--    gdk-pixbuf gnome3.adwaita-icon-theme
-+    gdk-pixbuf
-+    gnome3.adwaita-icon-theme
-   ];
- 
-   enableParallelBuilding = true;
- 
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+    };
-+  };
-+
-   meta = with stdenv.lib; {
-     homepage = "https://wiki.gnome.org/Apps/Glade";
-     description = "User interface designer for GTK applications";
+     pkg-config
+-    intltool
++    gettext
+     itstool
+     wrapGAppsHook
+     docbook-xsl-nons
