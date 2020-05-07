@@ -1,32 +1,22 @@
-From: "Sheena Artrip" <sheena.artrip@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libiberty: use pname
-Date: Thu, 07 May 2020 06:23:54 +0000
-Message-ID: <87164.patch.db694c579c49@nixpkgs.nixlore.dev>
-In-Reply-To: <87164@nixpkgs.nixlore.dev>
-References: <87164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfst: 1.7.4 -> 1.7.6
+Date: Thu, 07 May 2020 06:24:33 +0000
+Message-ID: <87065.r407179045@nixpkgs.nixlore.dev>
+In-Reply-To: <87065@nixpkgs.nixlore.dev>
+References: <87065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87164/commits/db694c579c49adbbbc8962c9e213e92e07b11ba2
-X-GitHub-Login: sheenobu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87065#pullrequestreview-407179045
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libiberty/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libiberty/default.nix b/pkgs/development/libraries/libiberty/default.nix
-index 3d50df3e56c7..ff26c1029ef5 100644
---- a/pkgs/development/libraries/libiberty/default.nix
-+++ b/pkgs/development/libraries/libiberty/default.nix
-@@ -3,7 +3,8 @@
- let inherit (buildPackages.buildPackages) gcc; in
- 
- stdenv.mkDerivation {
--  name = "libiberty-${gcc.cc.version}";
-+  pname = "libiberty";
-+  version = "${gcc.cc.version}";
- 
-   inherit (gcc.cc) src;
- 
+LGTM
+
+Result of nixpkgs-review pr 87065 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- openfst
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
