@@ -1,68 +1,143 @@
-From: "Martin Baillie" <martin@baillie.email>
+From: "marcus7070" <marcus7070@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssm-session-manager-plugin: init at 1.1.61.0
-Date: Thu, 07 May 2020 06:32:01 +0000
-Message-ID: <87165.patch.9566c742e27a@nixpkgs.nixlore.dev>
-In-Reply-To: <87165@nixpkgs.nixlore.dev>
-References: <87165@nixpkgs.nixlore.dev>
+Subject: python3Packages.ipykernel fails to build
+Date: Thu, 07 May 2020 06:57:39 +0000
+Message-ID: <87166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87165/commits/9566c742e27abd4ad61a4eeb32d14ba356ab3832
-X-GitHub-Login: martinbaillie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87166
+X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Martin Baillie <martin@baillie.email>
----
- .../ssm-session-manager-plugin/default.nix    | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
+**Describe the bug**
+`python3Packages.ipykernel` fails to build. Tests fail due to change in `python3Packages.jupyter_client` here: e19e5ac7f00faba7bbfee0d6ba30d24ccb62e584
 
-diff --git a/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
-new file mode 100644
-index 000000000000..7c948fbcdfc7
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, lib, fetchurl, autoPatchelfHook, dpkg, awscli }:
-+stdenv.mkDerivation rec {
-+  pname = "ssm-session-manager-plugin";
-+  version = "1.1.61.0";
-+
-+  src = fetchurl {
-+    url =
-+      "https://s3.amazonaws.com/session-manager-downloads/plugin/${version}/ubuntu_64bit/session-manager-plugin.deb";
-+    sha256 = "0z59irrpwhjjhn379454xyraqs590hij2n6n6k25w5hh8ak7imfl";
-+  };
-+
-+  nativeBuildInputs = [ autoPatchelfHook dpkg ];
-+
-+  buildInputs = [ awscli ];
-+
-+  unpackPhase = "dpkg-deb -x $src .";
-+
-+  installPhase =
-+    "install -m755 -D usr/local/sessionmanagerplugin/bin/session-manager-plugin $out/bin/session-manager-plugin";
-+
-+  meta = with lib; {
-+    homepage =
-+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html";
-+    description = "Amazon SSM Session Manager Plugin";
-+    platforms = [ "x86_64-linux" ];
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ mbaillie ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4406bbf8f97..349bc242ee1d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9691,6 +9691,7 @@ in
-   spidermonkey = spidermonkey_38;
- 
-   ssm-agent = callPackage ../applications/networking/cluster/ssm-agent { };
-+  ssm-session-manager-plugin = callPackage ../applications/networking/cluster/ssm-session-manager-plugin { };
- 
-   supercollider = libsForQt5.callPackage ../development/interpreters/supercollider {
-     fftw = fftwSinglePrec;
+**To Reproduce**
+Steps to reproduce the behavior:
+build with any commit in the master branch after e19e5ac7f00faba7bbfee0d6ba30d24ccb62e584.
+
+**Expected behavior**
+Successful build of the python packages `ipykernel`, `spyder_3`, and the top level attribute `cq-editor`.
+
+**Logs**
+```
+> nix-build -A python3Packages.ipykernel                                                                
+these derivations will be built:
+  /nix/store/j4p4x311qrn1nyygbpr67zqj3bzaq3cr-python3.7-ipykernel-5.1.4.drv
+building '/nix/store/j4p4x311qrn1nyygbpr67zqj3bzaq3cr-python3.7-ipykernel-5.1.4.drv'...
+<snip>
+running install tests
+no Makefile or custom buildPhase, doing nothing
+pythonCatchConflictsPhase
+pythonRemoveBinBytecodePhase
+pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+pytestCheckPhase
+Executing pytestCheckPhase
+============================= test session starts ==============================
+platform linux -- Python 3.7.7, pytest-5.3.5, py-1.8.1, pluggy-0.13.1
+rootdir: /build/ipykernel-5.1.4
+plugins: flaky-3.6.1
+collected 107 items                                                            
+
+ipykernel/inprocess/tests/test_kernel.py FFFF                            [  3%]
+ipykernel/inprocess/tests/test_kernelmanager.py FFFFF                    [  8%]
+ipykernel/tests/test_async.py ..ss                                       [ 12%]
+ipykernel/tests/test_connect.py .....                                    [ 16%]
+ipykernel/tests/test_embed_kernel.py ...                                 [ 19%]
+ipykernel/tests/test_eventloop.py .                                      [ 20%]
+ipykernel/tests/test_heartbeat.py ....                                   [ 24%]
+ipykernel/tests/test_io.py .                                             [ 25%]
+ipykernel/tests/test_jsonutil.py .....                                   [ 29%]
+ipykernel/tests/test_kernel.py .......s.....s..                          [ 44%]
+ipykernel/tests/test_kernelspec.py ..........                            [ 54%]
+ipykernel/tests/test_message_spec.py ......................              [ 74%]
+ipykernel/tests/test_pickleutil.py .....                                 [ 79%]
+ipykernel/tests/test_serialize.py ....ssss......                         [ 92%]
+ipykernel/tests/test_start_kernel.py ..                                  [ 94%]
+ipykernel/tests/test_zmq_shell.py ......                                 [100%]
+
+=================================== FAILURES ===================================
+_________________ InProcessKernelTestCase.test_getpass_stream __________________
+
+self = <ipykernel.inprocess.tests.test_kernel.InProcessKernelTestCase testMethod=test_getpass_stream>
+
+    def setUp(self):
+        self.km = InProcessKernelManager()
+        self.km.start_kernel()
+        self.kc = self.km.client()
+>       self.kc.start_channels()
+
+ipykernel/inprocess/tests/test_kernel.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+ipykernel/inprocess/client.py:64: in start_channels
+    super(InProcessKernelClient, self).start_channels()
+/nix/store/fn1cz5ralsv3437lryfng7wibkvsqa1n-python3.7-jupyter_client-6.1.3/lib/python3.7/site-packages/jupyter_client/client.py:118: in start_channels
+    self.control_channel.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <ipykernel.inprocess.blocking.BlockingInProcessKernelClient object at 0x7ffff496b8d0>
+
+    @property
+    def control_channel(self):
+        """Get the control channel object for this kernel."""
+        if self._control_channel is None:
+            url = self._make_url('control')
+            self.log.debug("connecting control channel to %s", url)
+            socket = self.connect_control(identity=self.session.bsession)
+            self._control_channel = self.control_channel_class(
+>               socket, self.session, self.ioloop
+            )
+E           TypeError: ChannelABC() takes no arguments
+
+/nix/store/fn1cz5ralsv3437lryfng7wibkvsqa1n-python3.7-jupyter_client-6.1.3/lib/python3.7/site-packages/jupyter_client/client.py:200: TypeError
+______________________ InProcessKernelTestCase.test_pylab ______________________
+ipykernel/inprocess/tests/test_kernel.py:29: in setUp
+    self.kc.start_channels()
+ipykernel/inprocess/client.py:64: in start_channels
+    super(InProcessKernelClient, self).start_channels()
+/nix/store/fn1cz5ralsv3437lryfng7wibkvsqa1n-python3.7-jupyter_client-6.1.3/lib/python3.7/site-packages/jupyter_client/client.py:118: in start_channels
+    self.control_channel.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <ipykernel.inprocess.blocking.BlockingInProcessKernelClient object at 0x7ffff4923a10>
+
+    @property
+    def control_channel(self):
+        """Get the control channel object for this kernel."""
+        if self._control_channel is None:
+            url = self._make_url('control')
+            self.log.debug("connecting control channel to %s", url)
+            socket = self.connect_control(identity=self.session.bsession)
+            self._control_channel = self.control_channel_class(
+>               socket, self.session, self.ioloop
+            )
+E           TypeError: ChannelABC() takes no arguments
+
+/nix/store/fn1cz5ralsv3437lryfng7wibkvsqa1n-python3.7-jupyter_client-6.1.3/lib/python3.7/site-packages/jupyter_client/client.py:200: TypeError
+____________________ InProcessKernelTestCase.test_raw_input ____________________
+<snipped many more errors, all in jupyter_client>
+```
+**Extra context**
+`ipykernel` in nixpkgs is 5.1.4, they've released 5.2.1, perhaps a version bump will fix? https://github.com/ipython/ipykernel/releases
+
+**Notify maintainers**
+
+Maintainer information:
+@FRidh
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  python3Packages.ipykernel
+  python3Packages.spyder_kernels
+  python3Packages.spyder
+  python3Packages.spyder_3
+  cq-editor
+  python3Packages.bash_kernel
+  etc.
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87166
