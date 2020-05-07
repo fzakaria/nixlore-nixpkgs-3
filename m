@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20200322 -> 20200422
-Date: Thu, 07 May 2020 14:37:07 +0000
-Message-ID: <87071.merged.1588862227@nixpkgs.nixlore.dev>
-In-Reply-To: <87071@nixpkgs.nixlore.dev>
-References: <87071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashCompletion: speed-up test execution by using xdist
+Date: Thu, 07 May 2020 14:37:32 +0000
+Message-ID: <87189.c625294918@nixpkgs.nixlore.dev>
+In-Reply-To: <87189@nixpkgs.nixlore.dev>
+References: <87189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87071
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87189#issuecomment-625294918
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a4a0a929b1fc93730655134141503a1c7669a49.
+@ofborg build bashCompletion
