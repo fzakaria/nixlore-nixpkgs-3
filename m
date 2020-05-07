@@ -1,15 +1,25 @@
-From: "W95Psp" <W95Psp@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python: Pygments: 2.5.2 -> 2.6.1
-Date: Thu, 07 May 2020 08:22:44 +0000
-Message-ID: <87067.closed.1588839764@nixpkgs.nixlore.dev>
-In-Reply-To: <87067@nixpkgs.nixlore.dev>
-References: <87067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.7.92 -> 1.8.90
+Date: Thu, 07 May 2020 08:25:34 +0000
+Message-ID: <87162.rc421327929@nixpkgs.nixlore.dev>
+In-Reply-To: <87162.patch.3c54bc07299f@nixpkgs.nixlore.dev>
+References: <87162@nixpkgs.nixlore.dev> <87162.patch.3c54bc07299f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87067
-X-GitHub-Login: W95Psp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87162#discussion_r421327929
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+> @@ -29,6 +30,7 @@
+>  , libXrender
+>  , libXScrnSaver
+>  , libXtst
+> +, mesa_drivers
+
+That should make OfBorg happy without affecting the actual derivation (assuming that's required) (1/2)
+```suggestion
+, mesa
+```
