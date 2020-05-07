@@ -1,15 +1,18 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: ship dbus system services
-Date: Thu, 07 May 2020 19:34:53 +0000
-Message-ID: <85855.c625454645@nixpkgs.nixlore.dev>
-In-Reply-To: <85855@nixpkgs.nixlore.dev>
-References: <85855@nixpkgs.nixlore.dev>
+Subject: Re: starship.rs does not build on 20.03
+Date: Thu, 07 May 2020 20:01:10 +0000
+Message-ID: <85927.c625467120@nixpkgs.nixlore.dev>
+In-Reply-To: <85927@nixpkgs.nixlore.dev>
+References: <85927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85855#issuecomment-625454645
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85927#issuecomment-625467120
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you tell me which programs those are?
+Doesn't 20.03 has starship 0.35.1?
+
+![image](https://user-images.githubusercontent.com/24027/81339250-d5c42480-907b-11ea-9a2f-512f613a00cf.png)
+https://repology.org/project/starship/versions
