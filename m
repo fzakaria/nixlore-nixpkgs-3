@@ -1,38 +1,24 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No DNS until restarting firefox
-Date: Thu, 07 May 2020 21:52:08 +0000
-Message-ID: <87221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix docs example for foldl
+Date: Thu, 07 May 2020 22:17:06 +0000
+Message-ID: <87186.rc421826532@nixpkgs.nixlore.dev>
+In-Reply-To: <87186.patch.448d68c511d4@nixpkgs.nixlore.dev>
+References: <87186@nixpkgs.nixlore.dev> <87186.patch.448d68c511d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87221
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87186#discussion_r421826532
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -73,7 +73,7 @@ rec {
+>         lconcat [ "a" "b" "c" ]
+>         => "zabc"
+>         # different types
+> -       lstrange = foldl (str: int: str + toString (int + 1)) ""
+> +       lstrange = foldl (str: int: str + toString (int + 1)) "a"
+>         strange [ 1 2 3 4 ]
 
-This is a weird problem. Upon logging in, intermittently Firefox (which starts up automatically depending on if it was open when I last rebooted), refuses to connect to any webpages until I restart the browser entirely (opening a new tab does not help).
-
-**To Reproduce**
-
-Pertinent component of my configuration.nix. I've tried various permutations of these settings.
-
-```
-  # Enable networking
-  networking.interfaces.enp0s31f6.useDHCP = true;
-  # networking.interfaces.wlp2s0.useDHCP = true;
-  networking.networkmanager.enable = true;
-  networking.resolvconf.dnsExtensionMechanism = false;
-```
-
-1. Restart with Firefox open
-2. Attempt to navigate to any webpage
-3. curl ifconfig.co (confirm internet is working)
-3. Restart Firefox (internet works)
-
-**Expected behavior**
-Firefox connects immediately to internet, or connects to the internet once the network has fully initialized.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/87221
+When we're already at it, this should be `lstrange` here, right?
