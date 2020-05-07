@@ -1,33 +1,34 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfconf: 4.14.1 -> 4.14.3
-Date: Thu, 07 May 2020 20:25:13 +0000
-Message-ID: <87216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfconf: 4.14.1 -> 4.14.3
+Date: Thu, 07 May 2020 20:25:14 +0000
+Message-ID: <87216.patch.88c479bce8ce@nixpkgs.nixlore.dev>
+In-Reply-To: <87216@nixpkgs.nixlore.dev>
+References: <87216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87216/commits/88c479bce8ce442f51166b1da7b6f7c3cb3e39df
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [4.14.3](https://gitlab.xfce.org/xfce/xfconf/-/blob/xfce-4.14/NEWS)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87216
-base-commit: 58ba83130c0456fbd11e1a1ed333b16821c82219
+ pkgs/desktops/xfce/core/xfconf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfconf/default.nix b/pkgs/desktops/xfce/core/xfconf/default.nix
+index a0923f0fda1b..357f4b234108 100644
+--- a/pkgs/desktops/xfce/core/xfconf/default.nix
++++ b/pkgs/desktops/xfce/core/xfconf/default.nix
+@@ -3,9 +3,9 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "xfconf";
+-  version = "4.14.1";
++  version = "4.14.3";
+ 
+-  sha256 = "1mbqc1463xgn7gafbh2fyshshdxin33iwk96y4nw2gl48nhx4sgs";
++  sha256 = "0yxpdcyz81di7w9493jzps09bgrlgianjj5abnzahqmkpmpvb0rh";
+ 
+   buildInputs = [ libxfce4util ];
+ 
