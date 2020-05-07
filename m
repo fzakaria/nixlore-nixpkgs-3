@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg-normalize: 1.15.8 -> 1.16.0
-Date: Thu, 07 May 2020 13:13:54 +0000
-Message-ID: <87187.patch.b96962da9937@nixpkgs.nixlore.dev>
-In-Reply-To: <87187@nixpkgs.nixlore.dev>
-References: <87187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-slack: 1.1.0 -> 1.2.0
+Date: Thu, 07 May 2020 13:20:04 +0000
+Message-ID: <87185.r407463014@nixpkgs.nixlore.dev>
+In-Reply-To: <87185@nixpkgs.nixlore.dev>
+References: <87185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87187/commits/b96962da993791ae36c3ccc4d3653d2dfad93951
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87185#pullrequestreview-407463014
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/ffmpeg-normalize/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/ffmpeg-normalize/default.nix b/pkgs/applications/video/ffmpeg-normalize/default.nix
-index 4fad80c27ab1..92c7318496ec 100644
---- a/pkgs/applications/video/ffmpeg-normalize/default.nix
-+++ b/pkgs/applications/video/ffmpeg-normalize/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonApplication rec {
-   pname = "ffmpeg-normalize";
--  version = "1.15.8";
-+  version = "1.16.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "01lx1ki1iglg1dz6x99ciqx5zqlbj7hvfb12ga9m68ypjm0fcphl";
-+    sha256 = "1ygkh7ma78mkq00f1ryq9gi3jxbldv3ncnpfv05i06jcfhcvadp7";
-   };
- 
-   propagatedBuildInputs = [ ffmpeg tqdm ];
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
