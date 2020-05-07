@@ -1,15 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] safety-cli: init at 0.5.1
-Date: Thu, 07 May 2020 18:36:41 +0000
-Message-ID: <87163.r407734168@nixpkgs.nixlore.dev>
-In-Reply-To: <87163@nixpkgs.nixlore.dev>
-References: <87163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray: 0.10.8 -> 0.10.9
+Date: Thu, 07 May 2020 18:39:03 +0000
+Message-ID: <87158.r407737033@nixpkgs.nixlore.dev>
+In-Reply-To: <87158@nixpkgs.nixlore.dev>
+References: <87158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87163#pullrequestreview-407734168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87158#pullrequestreview-407737033
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM, I know I said that already :)
+Approved.
+
+LGTM
+shows usage
+
+```
+https://github.com/NixOS/nixpkgs/pull/87158
+2 package built:
+syncthingtray syncthingtray-minimal
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
