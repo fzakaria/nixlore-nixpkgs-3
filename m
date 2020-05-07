@@ -1,33 +1,32 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "Sheena Artrip" <sheena.artrip@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libiberty: use pname
-Date: Thu, 07 May 2020 06:23:53 +0000
-Message-ID: <87164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libiberty: use pname
+Date: Thu, 07 May 2020 06:23:54 +0000
+Message-ID: <87164.patch.db694c579c49@nixpkgs.nixlore.dev>
+In-Reply-To: <87164@nixpkgs.nixlore.dev>
+References: <87164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87164/commits/db694c579c49adbbbc8962c9e213e92e07b11ba2
 X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-defining pname attribute
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87164
-base-commit: 8bdb2a058ebd562924459b2164a4bd3abadf4816
+ pkgs/development/libraries/libiberty/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libiberty/default.nix b/pkgs/development/libraries/libiberty/default.nix
+index 3d50df3e56c7..ff26c1029ef5 100644
+--- a/pkgs/development/libraries/libiberty/default.nix
++++ b/pkgs/development/libraries/libiberty/default.nix
+@@ -3,7 +3,8 @@
+ let inherit (buildPackages.buildPackages) gcc; in
+ 
+ stdenv.mkDerivation {
+-  name = "libiberty-${gcc.cc.version}";
++  pname = "libiberty";
++  version = "${gcc.cc.version}";
+ 
+   inherit (gcc.cc) src;
+ 
