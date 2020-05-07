@@ -1,15 +1,37 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Don't use the 'nix' command
-Date: Thu, 07 May 2020 13:47:07 +0000
-Message-ID: <87182.merged.1588859227@nixpkgs.nixlore.dev>
-In-Reply-To: <87182@nixpkgs.nixlore.dev>
-References: <87182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bashCompletion: speed-up test execution by using xdist
+Date: Thu, 07 May 2020 13:50:01 +0000
+Message-ID: <87189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87182
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87189
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06b9302baaeeb78580b99fbb80a464806f317d02.
+###### Motivation for this change
+Currently the tests take an eternity and are also sometimes flaky. By
+following upstream in using xdist for parallel test execution we at
+least get the feedback cycle down. On my machine that means instead of
+running this for ~25min it runs in 1 minute and 10 seconds.
+
+cc maintainers @peti @xfix
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87189
+base-commit: 68b25d3b9df6c0901595ef891aadbb57279ecb4d
