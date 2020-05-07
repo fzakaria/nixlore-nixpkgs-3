@@ -1,15 +1,30 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "drewmullen" <drewmullen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-slack: 1.1.0 -> 1.2.0
-Date: Thu, 07 May 2020 12:55:37 +0000
-Message-ID: <87185.c625238028@nixpkgs.nixlore.dev>
-In-Reply-To: <87185@nixpkgs.nixlore.dev>
-References: <87185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix docs example for foldl
+Date: Thu, 07 May 2020 13:07:13 +0000
+Message-ID: <87186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87185#issuecomment-625238028
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87186
+X-GitHub-Login: drewmullen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build matrix-appservice-slack
+#### Motivation for this change
+
+doc example for lib.foldl was incorrect
+
+#### current (broken)
+```
+nix-repl> lib.foldl (str: int: str + toString (int + 1)) "" [ 1 2 3 4 ]
+"2345"
+```
+#### proposed change (working)
+```
+nix-repl> lib.foldl (str: int: str + toString (int + 1)) "a" [ 1 2 3 4 ]
+"a2345"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87186
+base-commit: d72ba9143d6ef3fffd60c39deb585ac6eeb03ecb
