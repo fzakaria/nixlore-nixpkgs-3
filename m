@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] firefox 75.0 -> 76.0
-Date: Thu, 07 May 2020 18:00:06 +0000
-Message-ID: <86788.merged.1588874406@nixpkgs.nixlore.dev>
-In-Reply-To: <86788@nixpkgs.nixlore.dev>
-References: <86788@nixpkgs.nixlore.dev>
+Subject: Re: `beforePlugins` removed from vim-utils causes issues for some vim plugins
+Date: Thu, 07 May 2020 18:19:27 +0000
+Message-ID: <86849.c625418730@nixpkgs.nixlore.dev>
+In-Reply-To: <86849@nixpkgs.nixlore.dev>
+References: <86849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86788
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86849#issuecomment-625418730
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2d5351b6361cd33fe7e1806410067e10f1d44b7.
+Then unfortunately this will not make it to your machine. `master` is published as the `unstable` channel. The releases are forked off master at some point, and after that only fixes are merged into the releases. The rule of thumb is "whatever is merged there should not disrupt anybody's workflow".
+
+I do think that this change could be a candidate for the release branch, since in some way it fixes a regression in comparison to 19.03. @worldofpeace do you agree?
+
+This only adds an additional option to the vim configuration that was already present in 19.03. I don't see any way in which this could break anybody's setup.
+
+(@isaacwhanson a third option is to fix the virtualbox drivers yourself ;) `git-bisect` would probably make this relatively simple)
