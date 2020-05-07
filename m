@@ -1,13 +1,13 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Enhanced support for Gerbil, Gambit
-Date: Thu, 07 May 2020 20:28:21 +0000
-Message-ID: <86843.rc421773765@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2020 21:16:42 +0000
+Message-ID: <86843.rc421799451@nixpkgs.nixlore.dev>
 In-Reply-To: <86843.rc421741333@nixpkgs.nixlore.dev>
 References: <86843@nixpkgs.nixlore.dev> <86843.rc421741333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86843#discussion_r421773765
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86843#discussion_r421799451
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +  src, version, git-version,
 > +  gambit-support, optimizationSetting ? "-O1", gambit-params ? pkgs.gambit-support.stable-params }:
 
-I had commented out the one use, pending debugging of other issues. It's back.
+Right now Github shows me that it is still commented out. OK, I see it will be uncommented in the final version.
