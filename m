@@ -1,32 +1,43 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash: 0.19.0 -> 0.20.0
-Date: Thu, 07 May 2020 14:29:46 +0000
-Message-ID: <87193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash: 0.19.0 -> 0.20.0
+Date: Thu, 07 May 2020 14:29:47 +0000
+Message-ID: <87193.patch.c5365a65aad1@nixpkgs.nixlore.dev>
+In-Reply-To: <87193@nixpkgs.nixlore.dev>
+References: <87193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87193/commits/c5365a65aad1ea04069997ef18abee797597a226
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/Dreamacro/clash/releases/tag/v0.20.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87193
-base-commit: 20fccce6e611bcaecc6f2715837aef52c3cac5ab
+ pkgs/tools/networking/clash/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/clash/default.nix b/pkgs/tools/networking/clash/default.nix
+index 12bfad0c8dfa..f9c1ee4bc315 100644
+--- a/pkgs/tools/networking/clash/default.nix
++++ b/pkgs/tools/networking/clash/default.nix
+@@ -2,17 +2,17 @@
+ 
+ buildGoModule rec {
+   pname = "clash";
+-  version = "0.19.0";
++  version = "0.20.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Dreamacro";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "08zwrnpiihlir83fryani8pr972lmj1sjvhjc5pzlw1hks88i9m2";
++    sha256 = "1nb4hl9x2lj0hy8byz14c2xn6yhrb6pqmhzl002k83qd3zrc6s3p";
+   };
+ 
+   goPackagePath = "github.com/Dreamacro/clash";
+-  modSha256 = "05i8mzhxzkgcmaa4gazfl8pq3n8mc4prww0ghl6m28cy7a0vsh7f";
++  modSha256 = "113ynl1f01ihmbc376rb421rrjlxxbc8p9fhxrvpxcsm10rjky8w";
+ 
+   buildFlagsArray = [
+     "-ldflags="
