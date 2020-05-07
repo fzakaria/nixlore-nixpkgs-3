@@ -1,19 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: build package with go 1.13
-Date: Thu, 07 May 2020 21:28:52 +0000
-Message-ID: <87115.c625507108@nixpkgs.nixlore.dev>
-In-Reply-To: <87115@nixpkgs.nixlore.dev>
-References: <87115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numpy: set lapack, blas sections
+Date: Thu, 07 May 2020 21:30:09 +0000
+Message-ID: <87220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87115#issuecomment-625507108
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87220
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems fine for now, but Gitea 1.12 will be released relatively soon - when updating that, this workaround could be removed.
+When using netlib lapack/blas, the section name doesn’t match what
+numpy expects. So we need to add extra sections for both so that the
+right directory is found. The original “blas.implementation” section
+may not actually be still required, but it is still a good idea so
+that numpy know whether to apply any blas-implementation specific
+quirks.
 
-Well, I'm not sure whether we want to backport Gitea 1.12 and if not, we have to fix this for 1.11 for 20.03 at least. Also, when patching this, the build would fail if the patch doesn't apply anymore (e.g. after an update), right?
+Fixes #86613
 
-@florianjacob does it sound ok to you to only apply the patch which fixes the issue?
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87220
+base-commit: bc48203b98d48f89b04287d7310674c9cb2601be
