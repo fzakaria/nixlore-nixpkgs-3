@@ -1,33 +1,74 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zabbix: 3.0.29 -> 3.0.31 [20.03]
-Date: Thu, 07 May 2020 10:55:39 +0000
-Message-ID: <87180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zabbix: update source url
+Date: Thu, 07 May 2020 10:55:40 +0000
+Message-ID: <87180.patch.38e88e7f6967@nixpkgs.nixlore.dev>
+In-Reply-To: <87180@nixpkgs.nixlore.dev>
+References: <87180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87180/commits/38e88e7f696728af050b1cd50c85f97bc61ad631
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- partial backport of https://github.com/NixOS/nixpkgs/pull/87179 (etc...)
-- fixes cve-2020-11800
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit c85f02ca4ea64f5147692b91f1dc2711715ecf95)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87180
-base-commit: 4d20bbc360827b87681f7d584d7a0ff75911a0e2
+ pkgs/servers/monitoring/zabbix/agent.nix  | 2 +-
+ pkgs/servers/monitoring/zabbix/proxy.nix  | 2 +-
+ pkgs/servers/monitoring/zabbix/server.nix | 2 +-
+ pkgs/servers/monitoring/zabbix/web.nix    | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/zabbix/agent.nix b/pkgs/servers/monitoring/zabbix/agent.nix
+index 09f43c755f16..184d7e6aea7a 100644
+--- a/pkgs/servers/monitoring/zabbix/agent.nix
++++ b/pkgs/servers/monitoring/zabbix/agent.nix
+@@ -6,7 +6,7 @@ import ./versions.nix ({ version, sha256 }:
+     inherit version;
+ 
+     src = fetchurl {
+-      url = "mirror://sourceforge/zabbix/ZABBIX%20Latest%20Stable/${version}/zabbix-${version}.tar.gz";
++      url = "https://cdn.zabbix.com/zabbix/sources/stable/${stdenv.lib.versions.majorMinor version}/zabbix-${version}.tar.gz";
+       inherit sha256;
+     };
+ 
+diff --git a/pkgs/servers/monitoring/zabbix/proxy.nix b/pkgs/servers/monitoring/zabbix/proxy.nix
+index 697492d96277..4179cf52c7a9 100644
+--- a/pkgs/servers/monitoring/zabbix/proxy.nix
++++ b/pkgs/servers/monitoring/zabbix/proxy.nix
+@@ -21,7 +21,7 @@ in
+       inherit version;
+ 
+       src = fetchurl {
+-        url = "mirror://sourceforge/zabbix/ZABBIX%20Latest%20Stable/${version}/zabbix-${version}.tar.gz";
++        url = "https://cdn.zabbix.com/zabbix/sources/stable/${stdenv.lib.versions.majorMinor version}/zabbix-${version}.tar.gz";
+         inherit sha256;
+       };
+ 
+diff --git a/pkgs/servers/monitoring/zabbix/server.nix b/pkgs/servers/monitoring/zabbix/server.nix
+index 4046cc7d8bb5..fdf3fd476df1 100644
+--- a/pkgs/servers/monitoring/zabbix/server.nix
++++ b/pkgs/servers/monitoring/zabbix/server.nix
+@@ -21,7 +21,7 @@ in
+       inherit version;
+ 
+       src = fetchurl {
+-        url = "mirror://sourceforge/zabbix/ZABBIX%20Latest%20Stable/${version}/zabbix-${version}.tar.gz";
++        url = "https://cdn.zabbix.com/zabbix/sources/stable/${stdenv.lib.versions.majorMinor version}/zabbix-${version}.tar.gz";
+         inherit sha256;
+       };
+ 
+diff --git a/pkgs/servers/monitoring/zabbix/web.nix b/pkgs/servers/monitoring/zabbix/web.nix
+index c4cf5d044dae..a75deff3db27 100644
+--- a/pkgs/servers/monitoring/zabbix/web.nix
++++ b/pkgs/servers/monitoring/zabbix/web.nix
+@@ -6,7 +6,7 @@ import ./versions.nix ({ version, sha256 }:
+     inherit version;
+ 
+     src = fetchurl {
+-      url = "mirror://sourceforge/zabbix/ZABBIX%20Latest%20Stable/${version}/zabbix-${version}.tar.gz";
++      url = "https://cdn.zabbix.com/zabbix/sources/stable/${stdenv.lib.versions.majorMinor version}/zabbix-${version}.tar.gz";
+       inherit sha256;
+     };
+ 
