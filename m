@@ -1,15 +1,19 @@
-From: "thomasdesr" <thomasdesr@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] safety-cli: init at 0.5.1
-Date: Thu, 07 May 2020 15:30:28 +0000
-Message-ID: <87163.c625326665@nixpkgs.nixlore.dev>
-In-Reply-To: <87163@nixpkgs.nixlore.dev>
-References: <87163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wabt: include header files
+Date: Thu, 07 May 2020 15:56:19 +0000
+Message-ID: <87141.c625341785@nixpkgs.nixlore.dev>
+In-Reply-To: <87141@nixpkgs.nixlore.dev>
+References: <87141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87163#issuecomment-625326665
-X-GitHub-Login: thomasdesr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87141#issuecomment-625341785
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, ptal :D
+Converted to static library and kept the `.h` files in `$out/include`.
+
+Tried a simple compilation and it works with `-L ${pkgs.wabt}/lib -lwasm-rt-impl -I${pkgs.wabt}/include`.
+
+Not sure how good my CMake addition is though
