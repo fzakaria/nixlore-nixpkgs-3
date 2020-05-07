@@ -1,15 +1,18 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[20.03]_wolfssl:_v4.3.0_=E2=86=92_v4.4.0?=
-Date: Thu, 07 May 2020 13:38:50 +0000
-Message-ID: <86999.c625261500@nixpkgs.nixlore.dev>
-In-Reply-To: <86999@nixpkgs.nixlore.dev>
-References: <86999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nco: Patch hardcoded paths cp and mv
+Date: Thu, 07 May 2020 13:40:17 +0000
+Message-ID: <87038.c625262297@nixpkgs.nixlore.dev>
+In-Reply-To: <87038@nixpkgs.nixlore.dev>
+References: <87038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86999#issuecomment-625261500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87038#issuecomment-625262297
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mcmtroffaes Do we need to wait for https://github.com/NixOS/nixpkgs/pull/86799 to be backported before backporting this?
+Result of `nixpkgs-review pr 87038` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- nco
