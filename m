@@ -1,23 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: fix package
-Date: Fri, 08 May 2020 14:17:59 +0000
-Message-ID: <87254.rc422169417@nixpkgs.nixlore.dev>
-In-Reply-To: <87254.rc422152841@nixpkgs.nixlore.dev>
-References: <87254@nixpkgs.nixlore.dev> <87254.rc422152841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: per RFC45, remove more unquoted URLs
+Date: Fri, 08 May 2020 14:20:47 +0000
+Message-ID: <87264.c625839086@nixpkgs.nixlore.dev>
+In-Reply-To: <87264@nixpkgs.nixlore.dev>
+References: <87264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87254#discussion_r422169417
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87264#issuecomment-625839086
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20158,7 +20158,7 @@ in
->  
->    joe = callPackage ../applications/editors/joe { };
->  
-> -  josm = callPackage ../applications/misc/josm { };
-> +  josm = callPackage ../applications/misc/josm { jre = jdk11; };
-
-Since we have no `jre11` alias or `jdk11.jre`, only `jre = jre8`. Version 11 is preferable for JOSM.
+@ofborg build tests.nixos-functions.nixos-test
