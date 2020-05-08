@@ -1,37 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.asdf: 2.5.2 -> 2.6.0
-Date: Fri, 08 May 2020 19:48:41 +0000
-Message-ID: <87295.patch.8d3d5beed9cc@nixpkgs.nixlore.dev>
-In-Reply-To: <87295@nixpkgs.nixlore.dev>
-References: <87295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf: 1.16.1 -> 1.17.0
+Date: Fri, 08 May 2020 19:56:55 +0000
+Message-ID: <87238.c625991543@nixpkgs.nixlore.dev>
+In-Reply-To: <87238@nixpkgs.nixlore.dev>
+References: <87238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87295/commits/8d3d5beed9cc47d1f2a6a13305082ebeabf76922
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87238#issuecomment-625991543
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+Last status of llpp = Succeeded
+Last status of python27Packages.pymupdf = Succeeded
+Last status of python37Packages.pymupdf = Succeeded
+Last status of python38Packages.pymupdf = Succeeded
+Last status of termpdfpy = Succeeded
+Last status of zathura = Succeeded
+```
 
-diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
-index dd845b1d3496..f3c3615d9262 100644
---- a/pkgs/development/python-modules/asdf/default.nix
-+++ b/pkgs/development/python-modules/asdf/default.nix
-@@ -15,12 +15,12 @@
- 
- buildPythonPackage rec {
-   pname = "asdf";
--  version = "2.5.2";
-+  version = "2.6.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0ai5l62ldaq1cqfmq3hvnzp8gp0hjjmjnck9d3cnx5r8la5ig18y";
-+    sha256 = "1ym9mmxjpnnlinly1rxfqj9rlyl2fv7dxc81f30n1b8n9pwc6jb5";
-   };
- 
-   postPatch = ''
+On `release-20.03` and `trunk-combined`.
