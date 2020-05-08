@@ -1,13 +1,13 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/caddy: add support for Caddy v2
-Date: Fri, 08 May 2020 13:42:59 +0000
-Message-ID: <86686.rc422150149@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2020 14:13:49 +0000
+Message-ID: <86686.rc422167061@nixpkgs.nixlore.dev>
 In-Reply-To: <86686.rc422108257@nixpkgs.nixlore.dev>
 References: <86686@nixpkgs.nixlore.dev> <86686.rc422108257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86686#discussion_r422150149
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86686#discussion_r422167061
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -      defaultText = "pkgs.caddy";
 > +      default = pkgs.caddy2;
 
-@xfix Thanks, that's very helpful!
+To be fair, I don't exactly know how to use Nix, but you may want to take a look at `pkgs/build-support/writers/default.nix`.
 
-Could you please give me some guidance on how to plug `caddy validate` into all this, and properly report validation errors to the user? How can I check if, for instance, `runCommand` call was successful?
+I believe that any command that returns an error code will interrupt the build. `caddy validate` returns error code 1 on an error, so it's sufficient to run `caddy validate`.
+
+Of course, ensure `caddy validate` is only executed for Caddy 2, unless you want to write Caddy 1 specific code, which... I don't think is worth it.
