@@ -1,39 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.azure-core: 1.4.0 -> 1.5.0
-Date: Fri, 08 May 2020 16:41:36 +0000
-Message-ID: <87279.patch.5e56beffca43@nixpkgs.nixlore.dev>
-In-Reply-To: <87279@nixpkgs.nixlore.dev>
-References: <87279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direnv: 2.21.2 -> 2.21.3
+Date: Fri, 08 May 2020 16:41:53 +0000
+Message-ID: <87278.merged.1588956113@nixpkgs.nixlore.dev>
+In-Reply-To: <87278@nixpkgs.nixlore.dev>
+References: <87278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87279/commits/5e56beffca4321ab4bd9cd107b9790688a130567
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87278
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
-index de3aab936c66..dc31669f7182 100644
---- a/pkgs/development/python-modules/azure-core/default.nix
-+++ b/pkgs/development/python-modules/azure-core/default.nix
-@@ -12,14 +12,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.4.0";
-+  version = "1.5.0";
-   pname = "azure-core";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "0vfcfpb01qsrqh9xg4xyfm153bczwjglkv59zpdvrn7x0rrdc1cc";
-+    sha256 = "181iyigm11y56lf1kwv7pcdyppavpwjb1b6k3qp3jnbqaypad9mg";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 24f30cb73e05b5227785ee60ec84673eebd980fc.
