@@ -1,45 +1,58 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cyplo" <cyplo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql-workbench: 8.0.19 -> 8.0.20
-Date: Fri, 08 May 2020 11:44:31 +0000
-Message-ID: <87259.patch.c40502336c61@nixpkgs.nixlore.dev>
-In-Reply-To: <87259@nixpkgs.nixlore.dev>
-References: <87259@nixpkgs.nixlore.dev>
+Subject: cannot boot linux_latest_hardened on lvm-on-luks anymore
+Date: Fri, 08 May 2020 11:56:53 +0000
+Message-ID: <87260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87259/commits/c40502336c61032c7058b3fed033a10284a85148
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87260
+X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mysql-workbench/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+Since switching from `19.09` to `20.03` I needed to switch from `pkgs.linuxPackages_latest_hardened` to `pkgs.linuxPackages_latest`, otherwise the system does not boot anymore.
 
-diff --git a/pkgs/applications/misc/mysql-workbench/default.nix b/pkgs/applications/misc/mysql-workbench/default.nix
-index 03483a1a2b8a..07ca64518e52 100644
---- a/pkgs/applications/misc/mysql-workbench/default.nix
-+++ b/pkgs/applications/misc/mysql-workbench/default.nix
-@@ -45,11 +45,11 @@ let
-   inherit (python2.pkgs) paramiko pycairo pyodbc;
- in stdenv.mkDerivation rec {
-   pname = "mysql-workbench";
--  version = "8.0.19";
-+  version = "8.0.20";
- 
-   src = fetchurl {
-     url = "http://dev.mysql.com/get/Downloads/MySQLGUITools/mysql-workbench-community-${version}-src.tar.gz";
--    sha256 = "unrszSK+tKcARSHxRSAAos+jDtYxdDcSnFENixaDJsw=";
-+    sha256 = "0c0ig2fqfpli7fwb4v4iwvfh4szzj3grx8j9rbh40kllkc8v5qh6";
-   };
- 
-   patches = [
-@@ -142,7 +142,7 @@ in stdenv.mkDerivation rec {
-     "-DMySQL_CONFIG_PATH=${mysql}/bin/mysql_config"
-     "-DIODBC_CONFIG_PATH=${libiodbc}/bin/iodbc-config"
-     "-DWITH_ANTLR_JAR=${antlr4_7.jarLocation}"
--    # mysql-workbench 8.0.19 depends on libmysqlconnectorcpp 1.1.8.
-+    # mysql-workbench 8.0.20 depends on libmysqlconnectorcpp 1.1.8.
-     # Newer versions of connector still provide the legacy library when enabled
-     # but the headers are in a different location.
-     "-DMySQLCppConn_INCLUDE_DIR=${libmysqlconnectorcpp}/include/jdbc"
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install system on lvm-inside-luks using either `20.03` or `unstable` channel
+2. use `pkgs.linuxPackages_latest_hardened`
+3. `sudo nixos-rebuild switch --upgrade`
+4. `reboot`
+5. enter password - gets accepted correctly - LUKS seems to be working
+6. system does not boot - complains about missing root device
+
+**Expected behavior**
+Would boot :)
+
+**Screenshots**
+`latest_hardened`:
+![IMG_20200508_124145](https://user-images.githubusercontent.com/217899/81402597-a0761000-9129-11ea-9300-6c90dde6dc1d.jpg)
+`latest`:
+![IMG_20200508_124257](https://user-images.githubusercontent.com/217899/81402635-b2f04980-9129-11ea-89a5-6aecc85aa0e8.jpg)
+
+**Additional context**
+All my config for this machine starts from [here](https://github.com/cyplo/dotfiles/blob/master/nixos/boxes/foureighty.nix) - I link this file in place of `/etc/nixos/configuration.nix`
+
+**Notify maintainers**
+@thoughtpolice maybe ?
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.7, NixOS, 20.09pre223023.fce7562cf46 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(cyryl): `"home-manager, unstable-20.09pre223023.fce7562cf46"`
+ - channels(root): `"nixos-20.09pre223023.fce7562cf46"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+^ using `unstable` channel with `latest` kernel right now
+
+Happy to help debug this if needed :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87260
