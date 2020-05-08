@@ -1,49 +1,73 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos-container: Add compatibility hack for pre-22.05 state/config directories
-Date: Fri, 08 May 2020 14:38:01 +0000
-Message-ID: <87268.patch.81d192cfa6d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] release-notes: Add release note about nixos containers directory moves
+Date: Fri, 08 May 2020 14:38:02 +0000
+Message-ID: <87268.patch.01e35db27895@nixpkgs.nixlore.dev>
 In-Reply-To: <87268@nixpkgs.nixlore.dev>
 References: <87268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87268/commits/81d192cfa6d8f5ccbfe797c0006c533945327a03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87268/commits/01e35db27895076fca4be0436ed584393cd0c8b0
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/nixos-container/nixos-container.pl | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../from_md/release-notes/rl-2205.section.xml | 22 +++++++++++++++++++
+ .../manual/release-notes/rl-2205.section.md   | 10 +++++++++
+ 2 files changed, 32 insertions(+)
 
-diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
-index e945bc70b6b1..38f4c8d31699 100755
---- a/pkgs/tools/virtualization/nixos-container/nixos-container.pl
-+++ b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
-@@ -138,8 +138,14 @@ if (defined $flake && $flake =~ /^(.*)#([^#"]+)$/) {
- mkpath("$configurationDirectory", 0, 0755);
- mkpath("$stateDirectory", 0, 0700);
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 05b3822cab71..13089b1f8668 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -471,6 +471,28 @@
+           new versions will release.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The configuration and state directories used by
++          <literal>nixos-containers</literal> have been moved from
++          <literal>/etc/containers</literal> and
++          <literal>/var/lib/containers</literal> to
++          <literal>/etc/nixos-containers</literal> and
++          <literal>/var/lib/nixos-containers</literal>.
++        </para>
++        <para>
++          If you are changing <literal>system.stateVersion</literal> to
++          <literal>&quot;22.05&quot;</literal> manually on an existing
++          system you are responsible for migrating these directories
++          yourself.
++        </para>
++        <para>
++          This is to improve compatibility with
++          <literal>libcontainer</literal> based software such as Podman
++          and Skopeo which assumes they have ownership over
++          <literal>/etc/containers</literal>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>security.klogd</literal> was removed. Logging of
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 16c59ce3dddb..e5960e0794eb 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -151,6 +151,16 @@ In addition to numerous new and upgraded packages, this release has the followin
+   org-contrib, refer to the ones in `pkgs.emacsPackages.elpaPackages` and
+   `pkgs.emacsPackages.nongnuPackages` where the new versions will release.
  
++- The configuration and state directories used by `nixos-containers` have been
++  moved from `/etc/containers` and `/var/lib/containers` to
++  `/etc/nixos-containers` and `/var/lib/nixos-containers`.
 +
- if ($action eq "list") {
-     foreach my $confFile (glob "$configurationDirectory/*.conf") {
-+        # Filter libpod configuration files
-+        # From 22.05 and onwards this is not an issue any more as directories dont clash
-+        if($confFile eq "/etc/containers/libpod.conf" || $confFile eq "/etc/containers/containers.conf" || $confFile eq "/etc/containers/registries.conf") {
-+            next
-+        }
-         $confFile =~ /\/([^\/]+).conf$/ or next;
-         print "$1\n";
-     }
-@@ -224,6 +230,11 @@ if ($action eq "create") {
-     # Get an unused IP address.
-     my %usedIPs;
-     foreach my $confFile2 (glob "$configurationDirectory/*.conf") {
-+        # Filter libpod configuration files
-+        # From 22.05 and onwards this is not an issue any more as directories dont clash
-+        if($confFile2 eq "/etc/containers/libpod.conf" || $confFile2 eq "/etc/containers/containers.conf" || $confFile2 eq "/etc/containers/registries.conf") {
-+            next
-+        }
-         my $s = read_file($confFile2) or die;
-         $usedIPs{$1} = 1 if $s =~ /^HOST_ADDRESS=([0-9\.]+)$/m;
-         $usedIPs{$1} = 1 if $s =~ /^LOCAL_ADDRESS=([0-9\.]+)$/m;
++  If you are changing `system.stateVersion` to `"22.05"` manually on an existing
++  system you are responsible for migrating these directories yourself.
++
++  This is to improve compatibility with `libcontainer` based software such as Podman and Skopeo
++  which assumes they have ownership over `/etc/containers`.
++
+ - `security.klogd` was removed.  Logging of kernel messages is handled
+   by systemd since Linux 3.5.
+ 
