@@ -1,31 +1,40 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/xandikos: update listen-address parameter
-Date: Fri, 08 May 2020 15:19:11 +0000
-Message-ID: <87272.patch.71a137a297ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.xandikos: fix route-prefix
+Date: Fri, 08 May 2020 15:19:12 +0000
+Message-ID: <87272.patch.79df7e6d94d0@nixpkgs.nixlore.dev>
 In-Reply-To: <87272@nixpkgs.nixlore.dev>
 References: <87272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87272/commits/71a137a297ba3b076e015ae6e71bb8c849d615bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87272/commits/79df7e6d94d0a5435717f2a82dbbf3fad6d9d0ca
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/xandikos.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/xandikos.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/xandikos.nix b/nixos/modules/services/networking/xandikos.nix
-index 87c029156b9e..f18822616568 100644
---- a/nixos/modules/services/networking/xandikos.nix
-+++ b/nixos/modules/services/networking/xandikos.nix
-@@ -122,7 +122,7 @@ in
-             ExecStart = ''
-               ${cfg.package}/bin/xandikos \
-                 --directory /var/lib/xandikos \
--                --listen_address ${cfg.address} \
-+                --listen-address ${cfg.address} \
-                 --port ${toString cfg.port} \
-                 --route-prefix ${cfg.routePrefix} \
-                 ${lib.concatStringsSep " " cfg.extraOptions}
+diff --git a/nixos/tests/xandikos.nix b/nixos/tests/xandikos.nix
+index 0fded20ff1a9..886c3e0082f7 100644
+--- a/nixos/tests/xandikos.nix
++++ b/nixos/tests/xandikos.nix
+@@ -17,7 +17,7 @@ import ./make-test-python.nix (
+           services.xandikos.enable = true;
+           services.xandikos.address = "localhost";
+           services.xandikos.port = 8080;
+-          services.xandikos.routePrefix = "/xandikos/";
++          services.xandikos.routePrefix = "/xandikos-prefix/";
+           services.xandikos.extraOptions = [
+             "--defaults"
+           ];
+@@ -28,7 +28,7 @@ import ./make-test-python.nix (
+               serverName = "xandikos.local";
+               basicAuth.xandikos = "snakeOilPassword";
+               locations."/xandikos/" = {
+-                proxyPass = "http://localhost:8080/";
++                proxyPass = "http://localhost:8080/xandikos-prefix/";
+               };
+             };
+           };
