@@ -1,23 +1,38 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libaec: init at 1.0.4; zopfli: include all headers
-Date: Fri, 08 May 2020 22:09:49 +0000
-Message-ID: <87205.rc422398537@nixpkgs.nixlore.dev>
-In-Reply-To: <87205.patch.fd22984bbb50@nixpkgs.nixlore.dev>
-References: <87205@nixpkgs.nixlore.dev> <87205.patch.fd22984bbb50@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[20.03]_microcodeIntel:_20191115_=E2=86=92_20200508?=
+Date: Fri, 08 May 2020 22:13:50 +0000
+Message-ID: <87304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87205#discussion_r422398537
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87304
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/zopfli/default.nix b/pkgs/tools/compression/zopfli/default.nix
-> @@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
->  
->    postInstall = ''
->      install -Dm444 -t $out/share/doc/zopfli ../README*
-> +    cp $src/src/zopfli/*.h $dev/include/
 
-This doesn't actually seem to make any difference?
-Note: I change this from `$out` to `$dev` as headers should not be in the runtime closure.
+###### Motivation for this change
+
+Backport of #87303
+
+(cherry picked from commit d2ad98b1c985aa572fcfc24dab574645f4d71885)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@andir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87304
+base-commit: 0fdd3e8906e059acb6dc06dfef009e826135c4f4
