@@ -1,16 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of sha1 for fixed-output derivations in nixpkgs
-Date: Tue, 05 May 2020 17:46:35 +0000
-Message-ID: <77238.c624206884@nixpkgs.nixlore.dev>
-In-Reply-To: <77238@nixpkgs.nixlore.dev>
-References: <77238@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install does not remove its temporary directory
+Date: Fri, 08 May 2020 15:40:25 +0000
+Message-ID: <77481.closed.1588952425@nixpkgs.nixlore.dev>
+In-Reply-To: <77481@nixpkgs.nixlore.dev>
+References: <77481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77238#issuecomment-624206884
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77481
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] pkgs/development/libraries/wxsqliteplus/default.nix -> https://github.com/NixOS/nixpkgs/pull/86969
-- [x] pkgs/development/libraries/wxsqlite3/default.nix -> https://github.com/NixOS/nixpkgs/pull/86969
+Closed.
