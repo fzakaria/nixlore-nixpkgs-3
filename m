@@ -1,19 +1,17 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.clipboard-indicator: 30 -> 34
-Date: Fri, 08 May 2020 04:21:08 +0000
-Message-ID: <87201.r407986329@nixpkgs.nixlore.dev>
-In-Reply-To: <87201@nixpkgs.nixlore.dev>
-References: <87201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome3.glade: 3.22.2 -> 3.36.0
+Date: Fri, 08 May 2020 04:34:05 +0000
+Message-ID: <87202.r407989520@nixpkgs.nixlore.dev>
+In-Reply-To: <87202@nixpkgs.nixlore.dev>
+References: <87202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87201#pullrequestreview-407986329
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87202#pullrequestreview-407989520
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Tested on a local GNOME 3.36.1 installation, working as expected. Note that there's a bug in 3.36.1 regarding opening settings (https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/pull/203#commitcomment-38923762), but that's apparently fixed in 3.36.2.
-
-Reviewed-by: jonafato <jonafato@users.noreply.github.com>
+Port to meson, drop intltool.
