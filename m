@@ -1,38 +1,36 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "Marcus Boyd" <mwb@geosol.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.ipykernel: 5.1.3 -> 5.2.1
-Date: Fri, 08 May 2020 01:34:11 +0000
-Message-ID: <87232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.ipykernel: 5.1.3 -> 5.2.1
+Date: Fri, 08 May 2020 01:34:12 +0000
+Message-ID: <87232.patch.9fc7d4fea238@nixpkgs.nixlore.dev>
+In-Reply-To: <87232@nixpkgs.nixlore.dev>
+References: <87232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87232/commits/9fc7d4fea238cafcaf48634aa57c629307f9e341
 X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Will resolve #87166 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-This PR doesn't break anything new (on my machine at least). I think `pythonPackages.qtconsole` is broken and causing failed builds in a lot of packages that use `ipykernel`, but that's a problem for a different PR. 
-
-I see there is a lot of darwin stuff in this expression, I have no way of testing on darwin.
-
-We should still bump `pyzmq` at some point, the `ipykernel` build still whinges about it.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87232
-base-commit: 711667dc3e9800a035f0c0eb133c7cac395a714b
+ pkgs/development/python-modules/ipykernel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
+index 1e71e35de168..faf8d4b31b02 100644
+--- a/pkgs/development/python-modules/ipykernel/default.nix
++++ b/pkgs/development/python-modules/ipykernel/default.nix
+@@ -15,11 +15,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "ipykernel";
+-  version = "5.1.4";
++  version = "5.2.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7f1f01df22f1229c8879501057877ccaf92a3b01c1d00db708aad5003e5f9238";
++    sha256 = "1a3hr7wx3ywwskr99hgp120dw9ab1vmcaxdixlsbd9bg6ly3fdr9";
+   };
+ 
+   propagatedBuildInputs = [ ipython jupyter_client traitlets tornado ];
