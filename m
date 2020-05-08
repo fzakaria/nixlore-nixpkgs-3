@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dosbox-staging: init at v0.75.0
-Date: Fri, 08 May 2020 10:56:38 +0000
-Message-ID: <85744.rc422079563@nixpkgs.nixlore.dev>
-In-Reply-To: <85744.rc421875134@nixpkgs.nixlore.dev>
-References: <85744@nixpkgs.nixlore.dev> <85744.rc421875134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Init privacyIDEA packages and modules
+Date: Fri, 08 May 2020 11:51:14 +0000
+Message-ID: <85687.rc422100037@nixpkgs.nixlore.dev>
+In-Reply-To: <85687.rc412448120@nixpkgs.nixlore.dev>
+References: <85687@nixpkgs.nixlore.dev> <85687.rc412448120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85744#discussion_r422079563
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85687#discussion_r422100037
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/dosbox-staging/default.nix b/pkgs/misc/emulators/dosbox-staging/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/nixos/modules/services/security/privacyidea.nix b/nixos/modules/services/security/privacyidea.nix
+> @@ -0,0 +1,296 @@
 > [...]
 > +
-> +  nativeBuildInputs = [ pkgconfig ];
-> +  buildInputs = [ autoconf autoconf-archive automake SDL2 libGL libGLU libogg opusfile alsaLib SDL2_net ];
+> +      environment.systemPackages = [ python.pkgs.privacyidea ];
 > +
-> +  preConfigure = "./autogen.sh";
+> +      services.postgresql.enable = mkDefault true;
 > +
-> +  preBuild = ''
-> +    buildFlagsArray=( "CXXFLAGS=-O3 -DNDEBUG" )
+> +      systemd.services.privacyidea = let
+> +        piuwsgi = pkgs.writeText "uwsgi.json" (builtins.toJSON {
+> +          uwsgi = {
 
-@JoshuaFern I should have been more specific... I'm wondering if these values are needed **in the derivation** because maybe they are already implied by our build system. I don't know and this area is certainly a weak point in my knowledge. You could dig into our docs, builder code, or ping one of many people who know off the top of their head. Sorry I'm not being more help :disappointed:
+It drops privileges for the workers, they run as `privacyidea`
