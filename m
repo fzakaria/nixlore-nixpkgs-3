@@ -1,31 +1,21 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/caddy: add support for Caddy v2
-Date: Fri, 08 May 2020 12:12:14 +0000
-Message-ID: <86686.rc422108257@nixpkgs.nixlore.dev>
-In-Reply-To: <86686.patch.c5ad189cd533@nixpkgs.nixlore.dev>
-References: <86686@nixpkgs.nixlore.dev> <86686.patch.c5ad189cd533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blockbook: 0.3.2 -> 0.3.3
+Date: Fri, 08 May 2020 12:45:32 +0000
+Message-ID: <86957.c625798052@nixpkgs.nixlore.dev>
+In-Reply-To: <86957@nixpkgs.nixlore.dev>
+References: <86957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86686#discussion_r422108257
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86957#issuecomment-625798052
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
-> @@ -50,28 +79,37 @@ in {
-> [...]
-> +        See https://caddyserver.com/docs/conventions#file-locations.
->        '';
->      };
->  
->      package = mkOption {
-> -      default = pkgs.caddy;
-> -      defaultText = "pkgs.caddy";
-> +      default = pkgs.caddy2;
+> If you apply the patch, please also send it upstream.
 
-Hm, I'm wondering about this. Changing old configurations to `caddy2` is a breaking change, but at the same time, I'm well aware that Caddy 1 probably won't be supported during 20.09 release lifetime, and probably will be removed (or at the very least, marked as insecure).
+Unfortunately, it doesn't work (application crashes on startup).
 
-I think defaulting to Caddy 2 is the right choice, but I would appreciate having the validation with `caddy validate` to inform about breakage during 20.03 to 20.09 upgrade, instead of deploying broken configuration.
+The question is, do we really need to patch it at all? Upstream will fix this in a few weeks and then we can drop go1.13 for good, if we hate it that much :). But there's no point in having a broken package in nixpkgs. 
 
-Because it is a breaking change, it should be noted in https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2009.xml.
+Regarding module development (which I want to partake) - of course I coul work on the module definition in my own repo where 1.13 still exists, but that's not the main issue.
