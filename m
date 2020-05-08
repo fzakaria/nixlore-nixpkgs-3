@@ -1,36 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/42] gsettings-desktop-schemas: 3.36.0 -> 3.36.1
-Date: Fri, 08 May 2020 05:06:16 +0000
-Message-ID: <87235.patch.bfbd769105a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/42] glib-networking: 2.64.1 -> 2.64.2 (#86888)
+Date: Fri, 08 May 2020 05:06:17 +0000
+Message-ID: <87235.patch.211c4fb5b433@nixpkgs.nixlore.dev>
 In-Reply-To: <87235@nixpkgs.nixlore.dev>
 References: <87235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87235/commits/bfbd769105a77697988cb3ff80e9d730d31662b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87235/commits/211c4fb5b4334423fd85269340adc9d5ccf59f73
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gsettings-desktop-schemas/default.nix           | 4 ++--
+ pkgs/development/libraries/glib-networking/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-index c1fa8af1271c..6a94944e9f18 100644
---- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-+++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
+index 9689bf98b31c..882c9f8c3f54 100644
+--- a/pkgs/development/libraries/glib-networking/default.nix
++++ b/pkgs/development/libraries/glib-networking/default.nix
+@@ -18,13 +18,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gsettings-desktop-schemas";
--  version = "3.36.0";
-+  version = "3.36.1";
+   pname = "glib-networking";
+-  version = "2.64.1";
++  version = "2.64.2";
+ 
+   outputs = [ "out" "installedTests" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gsettings-desktop-schemas/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "19hfjqzddkmvxg80v23xpbd1my2pzjalx3d56d2k4dk5521vcjkn";
-+    sha256 = "1nf97vq07gadwdla6kws8z510xlmv0a7wlyqwwnhyagq7kjdnjq0";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0wmg5n2h0r1rcdmp4w48akqlsbpjrjrj6p59g5ylc5yqyzg4dhx4";
++    sha256 = "19wmyv7j355z1wk650fyygadbwwmmhqggr54845rn7smbiqz1pj5";
    };
  
-   passthru = {
+   patches = [
