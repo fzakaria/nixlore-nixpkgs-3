@@ -1,17 +1,24 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/znapzend: Use generic mbuffer path
-Date: Fri, 08 May 2020 20:29:25 +0000
-Message-ID: <87280.c626006570@nixpkgs.nixlore.dev>
-In-Reply-To: <87280@nixpkgs.nixlore.dev>
-References: <87280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix docs example for foldl
+Date: Fri, 08 May 2020 20:31:56 +0000
+Message-ID: <87186.rc422359002@nixpkgs.nixlore.dev>
+In-Reply-To: <87186.rc421826532@nixpkgs.nixlore.dev>
+References: <87186@nixpkgs.nixlore.dev> <87186.rc421826532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87280#issuecomment-626006570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87186#discussion_r422359002
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will have worked previously if both source and target had the same mbuffer in the Nix store, which can happen (though probably unlikely).
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -73,7 +73,7 @@ rec {
+>         lconcat [ "a" "b" "c" ]
+>         => "zabc"
+>         # different types
+> -       lstrange = foldl (str: int: str + toString (int + 1)) ""
+> +       lstrange = foldl (str: int: str + toString (int + 1)) "a"
+>         strange [ 1 2 3 4 ]
 
-What I'm suggesting now though is to see if just using `mbuffer` will work, hopefully znapzend will look up the binary in `PATH` then, which would be system-agnostic
+(Doesn't appear to be done yet, maybe @drewmullen forgot a push?)
