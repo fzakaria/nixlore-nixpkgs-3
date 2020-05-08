@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfconf: 4.14.1 -> 4.14.3
-Date: Fri, 08 May 2020 21:33:17 +0000
-Message-ID: <87216.merged.1588973597@nixpkgs.nixlore.dev>
-In-Reply-To: <87216@nixpkgs.nixlore.dev>
-References: <87216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_networkmanager:_1.22.10_=E2=86=92_1.26.0?=
+Date: Fri, 08 May 2020 21:33:58 +0000
+Message-ID: <87286.c626030903@nixpkgs.nixlore.dev>
+In-Reply-To: <87286@nixpkgs.nixlore.dev>
+References: <87286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87216
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87286#issuecomment-626030903
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be75ae5a1e5106bbb27a12e5506f3e0e402abf59.
+I hope that works for you. 
+
+I'm not sure I can help coming up with a solution that would be acceptable upstream. I'm not even sure what the constraints would be.
