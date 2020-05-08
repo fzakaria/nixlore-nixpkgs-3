@@ -1,31 +1,37 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zfs: populate PATH with needed programs for zed
-Date: Fri, 08 May 2020 10:03:59 +0000
-Message-ID: <87252.patch.7d3621ca98d7@nixpkgs.nixlore.dev>
-In-Reply-To: <87252@nixpkgs.nixlore.dev>
-References: <87252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Preserve environment variables from the parent image on dockerTools.buildImage
+Date: Fri, 08 May 2020 10:04:15 +0000
+Message-ID: <87253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87252/commits/7d3621ca98d736f81dc855d81916fffa72a16589
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87253
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 92bede31027fdc511c0f89784585131726e408f3)
----
- nixos/modules/tasks/filesystems/zfs.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 09c7e074e121..0d65f8bc2eb4 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -433,6 +433,7 @@ in
- 
-       services.zfs.zed.settings = {
-         ZED_EMAIL_PROG = mkDefault "${pkgs.mailutils}/bin/mail";
-+        PATH = lib.makeBinPath [ packages.zfsUser pkgs.utillinux pkgs.gawk pkgs.gnused pkgs.gnugrep pkgs.coreutils pkgs.curl ];
-       };
- 
-       environment.etc = genAttrs
+When building the Docker images with `docker build`, environment variables from the parent is inherited to the child images. This was not the case with `dockerTools.buildImage`, since it discards the parent configuration when building the child image. This behaviour is a bit inconvenient since that pattern is widely used.
+
+This PR fetches the environment variables from the parent image and injects to the childs configuration. I also extended the NixOS tests to test this behaviour.
+
+Still this is less than ideal, since the environment variables is not the only thing which should be inherited from the parents. Cmd, entrypoint, user, working directory, labels, volumes are also inherited, but unfortunately all in slightly different ways; and I think trying to replicate all that behavior will be costly. So, we can currently only handle environment variables and implement the others only when necessary.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87253
+base-commit: 73e20c730dd886d5778cd6a0d34b110950d871bd
