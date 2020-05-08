@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/42] pangomm: 2.42.0 -> 2.42.1
-Date: Fri, 08 May 2020 05:06:04 +0000
-Message-ID: <87235.patch.89c0f86b9fcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/42] poppler: 0.87.0 -> 0.88.0
+Date: Fri, 08 May 2020 05:06:05 +0000
+Message-ID: <87235.patch.410c9edbeccb@nixpkgs.nixlore.dev>
 In-Reply-To: <87235@nixpkgs.nixlore.dev>
 References: <87235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87235/commits/89c0f86b9fcc3408db5e14642128fa729c2050e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87235/commits/410c9edbeccb0d851a3a151b2825caf8a2e7edf3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pangomm/default.nix | 4 ++--
+ pkgs/development/libraries/poppler/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pangomm/default.nix b/pkgs/development/libraries/pangomm/default.nix
-index 5651f552dfa3..b0488435ded6 100644
---- a/pkgs/development/libraries/pangomm/default.nix
-+++ b/pkgs/development/libraries/pangomm/default.nix
-@@ -3,11 +3,11 @@
- 
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 7f7a115f877a..93b49524dc1d 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -12,11 +12,11 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "pangomm";
--  version= "2.42.0";
-+  version= "2.42.1";
+   name = "poppler-${suffix}-${version}";
+-  version = "0.87.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
++  version = "0.88.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0mmzxp3wniaafkxr30sb22mq9x44xckb5d60h1bl99lkzxks0vfa";
-+    sha256 = "03zli5amizhv9bfklwfq7xyf0b5dagchx1lnz9f0v1rhk69h9gql";
+     url = "${meta.homepage}/poppler-${version}.tar.xz";
+-    sha256 = "b2ArnCTC0FeAvpPnMGIBAS5BRZ8om4J5onp5QxrUFQ4=";
++    sha256 = "1isns9s484irq9ir4hbhpyqf6af2xzswh2pfrvk1k9d5x423hidl";
    };
  
    outputs = [ "out" "dev" ];
