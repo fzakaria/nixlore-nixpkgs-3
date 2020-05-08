@@ -1,81 +1,63 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.lablgtkmathview: remove at 0.7.2
-Date: Fri, 08 May 2020 06:42:52 +0000
-Message-ID: <87240.patch.0e7f909e9c02@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.lablgtk:_2.18.8_=E2=86=92_2.18.10?=
+Date: Fri, 08 May 2020 06:42:53 +0000
+Message-ID: <87240.patch.1dbbffd3ae3d@nixpkgs.nixlore.dev>
 In-Reply-To: <87240@nixpkgs.nixlore.dev>
 References: <87240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87240/commits/0e7f909e9c02c647e55be069c63b2c9fa94c6864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87240/commits/1dbbffd3ae3d6df7b4c66228779c6fde0a09d908
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This ensures compatibility with OCaml 4.10
 ---
- .../ocaml-modules/lablgtkmathview/default.nix | 40 -------------------
- pkgs/top-level/ocaml-packages.nix             |  4 --
- 2 files changed, 44 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/lablgtkmathview/default.nix
+ .../ocaml-modules/lablgtk/default.nix         | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lablgtkmathview/default.nix b/pkgs/development/ocaml-modules/lablgtkmathview/default.nix
-deleted file mode 100644
-index b91e92684755..000000000000
---- a/pkgs/development/ocaml-modules/lablgtkmathview/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{stdenv, fetchurl, pkgconfig, ocaml, findlib, gmetadom, gtkmathview, lablgtk }:
--
--let
--  pname = "lablgtkmathview";
--in
--
--stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
--  version = "0.7.2";
+diff --git a/pkgs/development/ocaml-modules/lablgtk/default.nix b/pkgs/development/ocaml-modules/lablgtk/default.nix
+index e9ad3104d3f0..2b6c3028fd6c 100644
+--- a/pkgs/development/ocaml-modules/lablgtk/default.nix
++++ b/pkgs/development/ocaml-modules/lablgtk/default.nix
+@@ -1,25 +1,27 @@
+-{ stdenv, fetchurl, ocaml, findlib, pkgconfig, gtk2, libgnomecanvas, libglade, gtksourceview }:
++{ stdenv, fetchurl, fetchFromGitHub, ocaml, findlib, pkgconfig, gtk2, libgnomecanvas, libglade, gtksourceview }:
+ 
+ let param =
+   let check = stdenv.lib.versionAtLeast ocaml.version; in
+-  if check "4.06" then {
+-    version = "2.18.8";
+-    url = "https://github.com/garrigue/lablgtk/releases/download/lablgtk2188/lablgtk-2.18.8.tar.gz";
+-    sha256 = "1qsd9nv96fxddc8zayqiqxw9hcyf29axckqg100fm2brs2prpxci";
++  if check "4.06" then rec {
++    version = "2.18.10";
++    src = fetchFromGitHub {
++      owner = "garrigue";
++      repo = "lablgtk";
++      rev = version;
++      sha256 = "0w8cdfcv2wc19sd3qzj3qq77qc6rbnbynsz02gzbl15kgrvgrfxi";
++    };
+   } else if check "3.12" then {
+     version = "2.18.5";
+-    url = "https://forge.ocamlcore.org/frs/download.php/1627/lablgtk-2.18.5.tar.gz";
+-    sha256 = "0cyj6sfdvzx8hw7553lhgwc0krlgvlza0ph3dk9gsxy047dm3wib";
++    src = fetchurl {
++      url = "https://forge.ocamlcore.org/frs/download.php/1627/lablgtk-2.18.5.tar.gz";
++      sha256 = "0cyj6sfdvzx8hw7553lhgwc0krlgvlza0ph3dk9gsxy047dm3wib";
++    };
+   } else throw "lablgtk is not available for OCaml ${ocaml.version}";
+ in
+ 
+ stdenv.mkDerivation {
+   pname = "lablgtk";
+-  inherit (param) version;
 -
 -  src = fetchurl {
--    url = "http://helm.cs.unibo.it/mml-widget/sources/${pname}-${version}.tar.gz";
--    sha256 = "0rgrpgwrgphw106l1xawxir002b7rmzc23rcxhv8ib6rymp1divx";
+-    inherit (param) url sha256;
 -  };
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ ocaml findlib gmetadom gtkmathview lablgtk];
--
--  createFindlibDestdir = true;
--
--  propagatedBuildInputs = [gtkmathview];
--
--  prePatch = ''
--    substituteInPlace Makefile.in --replace "PROPCC = @OCAML_LIB_DIR@" "PROPCC = ${lablgtk}/lib/ocaml/${ocaml.version}/site-lib"
--  '';
--
--  buildPhase = ''
--    mkdir -p .test
--    make
--    make opt
--  '';
--
--  meta = {
--    homepage = "http://helm.cs.unibo.it/mml-widget/";
--    description = "OCaml bindings for gtkmathview";
--    license = stdenv.lib.licenses.lgpl2Plus;
--    maintainers = [ stdenv.lib.maintainers.roconnor ];
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 44b90219606e..c30ca3d81d2e 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -448,10 +448,6 @@ let
-       then callPackage ../development/ocaml-modules/lablgtk-extras { }
-       else callPackage ../development/ocaml-modules/lablgtk-extras/1.4.nix { };
++  inherit (param) version src;
  
--    lablgtkmathview = callPackage ../development/ocaml-modules/lablgtkmathview {
--      gtkmathview = callPackage ../development/libraries/gtkmathview { };
--    };
--
-     labltk = callPackage ../development/ocaml-modules/labltk { };
- 
-     lacaml = callPackage ../development/ocaml-modules/lacaml { };
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ ocaml findlib gtk2 libgnomecanvas libglade gtksourceview ];
