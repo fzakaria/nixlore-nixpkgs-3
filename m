@@ -1,86 +1,159 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gthumb: 3.8.3 -> 3.10.0
-Date: Fri, 08 May 2020 06:12:32 +0000
-Message-ID: <86901.c625651991@nixpkgs.nixlore.dev>
-In-Reply-To: <86901@nixpkgs.nixlore.dev>
-References: <86901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibmm: 2.62.0 -> 2.64.2
+Date: Fri, 08 May 2020 06:16:33 +0000
+Message-ID: <86890.c625653447@nixpkgs.nixlore.dev>
+In-Reply-To: <86890@nixpkgs.nixlore.dev>
+References: <86890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86901#issuecomment-625651991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86890#issuecomment-625653447
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-
-<pre>	(https://ftp.gnome.org/pub/GNOME/sources/gthumb/3.9/gthumb-3.9.1.news)
-	version 3.9.1
-	-------------
-
-	 New features and user visible changes:
-
-	  * Added ability to customize the keyboard shortcuts.
-	  * Added a shortcuts window to show the available shortcuts.
-	  * Added option to change the mouse wheel action.
-	  * Image viewer: added ability to define the transparency style.
-	  * Video viewer: allow to view the video at the original size; show the zoom
-	    factor in the statusbar.
-	  * Edit comment/tags dialogs: use the header bar; allow to change the current
-	    image from the dialog.
-	  * Add to catalog: use the header bar; allow to change the current image from
-	    the dialog.
-	  * Search: added ability to search in multiple folders.
-	  * Scripts: added %T to insert a timestamp in the command.
-	  * Folder tree:
-	    * better drag&amp;drop support: allow to move a catalog into a library, and a
-	      library into another library, show an error if the drop operation is not
-	      possible;
-	    * added an &apos;Open in Terminal&apos; command in the context menu.
-	  * Overwrite dialog: show video previews as well, fixed dialog size.
-	  * Preferences: allow to specify a catalog or any other location as startup
-	    location.
-	  * Trash/Delete files: show progress for long operations.
-	  * File properties: added the file size in bytes.
-	  * File properties: added a context menu command to customize the visibile
-	    properties.
-	  * Toolbar: show edit comment/tags in browser mode as well.
-	  * Export tools: removed from the toolbar.  Some tools moved to the tools
-	    menu, others as a submenu in the gears menu.
-	  * Fixed window size when started the first time.
-	  * Updated app icon to follow the new GNOME style.
-	  * Rewritten README in markdown, updated screenshots.
-	  * Appdata: added release and OARS tags for flathub compatibility. (Tobias Mueller)
-
-	(https://ftp.gnome.org/pub/GNOME/sources/gthumb/3.10/gthumb-3.10.0.news)
-	version 3.10.0
-	--------------
-
-	 New features and user visible changes:
-
-	  * Edit metadata dialogs: moved the lock button on the header bar; show the
-	    navigation bar only when the lock button is active.
-	  * Open location dialog: allow to use tilde as a home folder shortcut.
-
-	 Bugs fixed:
-
-	  * Install missing .ui file
-
-	 New or updated application translations:
-
-	  * Brazilian Portuguese (Rafael Fontenelle)
-	  * Dutch (Justin van Steijn)
-	  * Indonesian (Andika Triwidada)
-	  * Italiano (Gianvito Cavasoli)
-	  * Japanese (sicklylife)
-	  * Polish (Piotr Drąg)
-	  * Spanish - Spain (Daniel Mustieles)
-	  * Swedish (Anders Jonsson)
-	  * Turkish (Emin Tufan Çetin)
-	  * Ukrainian (Yuri Chornoivan)
-
-	 New or updated manual translations:
-
-	  * Dutch (Justin van Steijn)
-
-</pre>
+Should have witched to meson:
+```
+	(https://ftp.gnome.org/pub/GNOME/sources/glibmm/2.63/glibmm-2.63.1.news)
+	2.63.1: (unstable):
+	Distro packagers should probably not package this yet.
+	
+	Glib:
+	* ustring: Fix memory leak in make_valid()
+	  Use convert_return_gchar_ptr_to_*() in a couple of methods
+	  (Martin Ejdestig) Merge request !11
+	* Add ustring::sprintf(), wrapping g_strdup_printf()
+	  (Daniel Boles) Issue #21
+	* Fix callback races in glibmm when GSource is destructed
+	  (Dainis Jonitis) Issue #41
+	* Checksum, Datetime, TimeZone: Declare as _CLASS_BOXEDTYPE
+	  (Kjell Ahlstedt)
+	* Property: Add const get_proxy() returning ReadOnly
+	  Getting Proxy from ReadOnly is const
+	  (Daniel Boles) Issue #44
+	* Property: Update for compatibility with Gtk::Builder
+	  (Kjell Ahlstedt)
+	* Fix memory leak in Variant<std::tuple<>>::create()
+	  (Van de Bugger, Kjell Ahlstedt) Issue #48
+	* Remove TimeVal
+	  (Kjell Ahlstedt)
+	
+	Gio:
+	* Add Application::add_option_group()
+	  (Kjell Ahlstedt Issue #46 (Patrick Storz)
+	* DBus::Object: Fix refcounts in some vfuncs
+	  (Kjell Ahlstedt)
+	* Gio::DBus: Add ObjectProxy, ObjectSkeleton, ObjectManager,
+	  ObjectManagerClient, ObjectManagerServer
+	  (Kjell Ahlstedt) Issue #43 (Martin Ejdestig)
+	* Drive, MountOperation, ThemedIcon, TlsDatabase, VolumeMonitor:
+	  Fix ownership of some lists and arrays (Fixes memory leaks
+	  and dangling pointers)
+	  (Kjell Ahlstedt)
+	* Add SocketControlMessage::add_deserialize_func()
+	  (Kjell Ahlstedt) Issue #52 (Ankur deep jaiswal)
+	
+	gmmproc:
+	* Update for new glib deprecation macros
+	  (Kjell Ahlstedt)
+	
+	Build:
+	* Doxyfile.in: Remove unused configuration constants
+	  (Kjell Ahlstedt) Issue #22
+	* Require glib-2.0 >= 2.61.2
+	  (Kjell Ahlstedt)
+	* Change the ABI to glibmm-2.64
+	  (Kjell Ahlstedt)
+	
+	Documentation:
+	* Glib::init(), Gio::init(): Improve the documentation
+	  (Kjell Ahlstedt) Issue #49 (Van de Bugger)
+	* Glib::ustring can't always replace std::string
+	  (Kjell Ahlstedt) Issue #47 (Patrick Storz)
+	
+	
+	
+	
+	(https://ftp.gnome.org/pub/GNOME/sources/glibmm/2.64/glibmm-2.64.0.news)
+	2.64.0 (stable):
+	
+	Glib:
+	* Add get_user_runtime_dir()
+	  (scx) Issue #57, merge request !14
+	* Add get_host_name()
+	  (scx) Issue #58, merge request !15
+	* MainContext: Add push/pop/get_thread_default()
+	  (Kjell Ahlstedt) Issue #56 (Yackie-Yang)
+	* Add StdStringView and UStringView
+	  Use them in build_filename()
+	  (Thomas Holder, Kjell Ahlstedt) Issue #34
+	* Regex: match(), match_all(): Deprecate rvalue string references
+	  (Thomas Holder, Kjell Ahlstedt) Issue #66, merge request !26
+	* Add Glib::canonicalize_filename()
+	  (Kjell Ahlstedt) Issue #59 (Patrick Storz)
+	* ustring: Fix insert(iterator, In, In)
+	  (Thomas Holder) Merge request !19
+	
+	Gio:
+	* DBus::Connection: Make the wrap() function thread-safe
+	  (Kjell Ahlstedt) Issue #56 (Yackie-Yang)
+	* DBus::Message::get_unix_fd_list(): Add refreturn
+	  (Kjell Ahlstedt) Issue #68 (kr.woaini)
+	
+	gmmproc:
+	* Add optional decl_prefix parameter to _CLASS_BOXEDTYPE,
+	  _CLASS_BOXEDTYPE_STATIC, _CLASS_GOBJECT, _CLASS_INTERFACE,
+	  _CLASS_OPAQUE_COPYABLE, _CLASS_OPAQUE_REFCOUNTED, _WRAP_GERROR
+	  Used for adding GLIBMM_API or similar for MS Visual C++
+	  (Chun-wei Fan)
+	
+	Build:
+	* Add Meson support
+	  (Chun-wei Fan, Kjell Ahlstedt) Merge request !28
+	* Drop gendef from Windows builds
+	  (Chun-wei Fan) Issue #12 (Mikhail Titov), merge request !30
+	
+	Documentation:
+	* Correct spelling of spawn_async_with_pipes()
+	  (Mike Fleetwood) Merge request !16
+	* Glib::Binding: Several doc improvements
+	  (Daniel Boles) Merge request !17
+	* Glib::Binding: Explain why SlotTransform takes GValue*
+	  (Kjell Ahlstedt) Issue #61 (Daniel Boles)
+	* Regex: Note that Glib::ustring must be used in match methods
+	  (Kjell Ahlstedt) Issue #66, merge request !26
+	* Gio::AsyncResult: Improve the class description
+	  (Kjell Ahlstedt) Issue #27 (Alberto Mardegan)
+	
+	
+	2.62.0 (stable):
+	
+	Glib:
+	* Add ustring::make_valid()
+	  (Krzysztof Piecuch) Bug #780075
+	  (Martin Ejdestig) Merge request !11
+	  Issue #40 (Tanu Kaskinen)
+	* Use convert_return_gchar_ptr_to_*() in a couple of ustring methods
+	
+	
+	(https://ftp.gnome.org/pub/GNOME/sources/glibmm/2.64/glibmm-2.64.1.news)
+	2.64.1: (stable):
+	
+	Glib:
+	* Add missing #includes
+	  (Kjell Ahlstedt) Issue #69 (Kalev Lember)
+	
+	
+	
+	
+	(https://ftp.gnome.org/pub/GNOME/sources/glibmm/2.64/glibmm-2.64.2.news)
+	2.64.2: (stable):
+	
+	Glib:
+	* build_filename(): Fix the template overload
+	  (Kjell Ahlstedt) Issue #71 (Kalev Lember)
+	
+	Build:
+	* Meson build: Install generate_extra_defs.h
+	  (Kjell Ahlstedt) Issue #70 (Jan Alexander Steffens)
+```
