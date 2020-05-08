@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "FranklinYu" <FranklinYu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ldap: unify secrets handling
-Date: Tue, 28 Apr 2020 23:24:22 +0000
-Message-ID: <64951.c620905796@nixpkgs.nixlore.dev>
-In-Reply-To: <64951@nixpkgs.nixlore.dev>
-References: <64951@nixpkgs.nixlore.dev>
+Subject: Re: Implicit behavior of nixos-install --no-root-password is unexpected
+Date: Fri, 08 May 2020 07:26:08 +0000
+Message-ID: <64569.c625679056@nixpkgs.nixlore.dev>
+In-Reply-To: <64569@nixpkgs.nixlore.dev>
+References: <64569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64951#issuecomment-620905796
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64569#issuecomment-625679056
+X-GitHub-Login: FranklinYu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, sorry to leave this idling around for so long. I just stumbled over it while trying to fix the `ldap` test.
-
-I really like this - could you rebase to master?
+For me `nixos-install --no-root-passwd` generates all the directories. I only need to set password with `passwd --root /mnt root`.
