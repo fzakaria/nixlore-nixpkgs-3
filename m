@@ -1,31 +1,21 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
-Date: Thu, 07 May 2020 18:14:41 +0000
-Message-ID: <84826.c625416402@nixpkgs.nixlore.dev>
-In-Reply-To: <84826@nixpkgs.nixlore.dev>
-References: <84826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.{aadict,,globre,pxml}: init at 0.2.3, 0.1.5, 0.2.13 respectively
+Date: Fri, 08 May 2020 03:01:38 +0000
+Message-ID: <84973.r407966137@nixpkgs.nixlore.dev>
+In-Reply-To: <84973@nixpkgs.nixlore.dev>
+References: <84973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-625416402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84973#pullrequestreview-407966137
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another datatpoint. I actually think buildRustPackage is buggy in its current form. cargo-vendor doesn't seem to be byte-reproducible.
+Approved.
 
-Can you provide some examples?  I have rebuilt `buildRustPackage` cargo vendor directories  hundreds of times on machines with no binary cache and have yet to see a problem.  A couple rare cases have issues with Apple's filesystem representing unicode characters in filenames differently than Linux, resulting in different hashes between the platforms, but that's a consistent failure that needs to be fixed in the expression, not a flake.
+It'd be much nicer if these all built on python 3.7 and 3.8, but at least Nix will skip them and their dependencies, so it won't cause build failures in Hydra.  Ideally upstream gets their act together!  
 
-You can check by running this, replacing `ripgrep` with the package you want to check:
+In the meantime, the actual packaging expressions look good to me.
 
-```
-nix-build -A ripgrep.cargoDeps --check
-```
-
----
-
-> It also means that we are not using the versions of dependencies that were tested by upstream.
->
-> > This is trading potential bugs for potential security issues, which is a massive problem with these lock formats.
-
-Checking in thousands of lines of generated nix expression fetcher code that can't be easily read or reviewed by a human presents security problems of its own, though.
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
