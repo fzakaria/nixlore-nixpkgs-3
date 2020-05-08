@@ -1,15 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.7.92 -> 1.8.90
-Date: Fri, 08 May 2020 16:38:39 +0000
-Message-ID: <87162.c625902781@nixpkgs.nixlore.dev>
-In-Reply-To: <87162@nixpkgs.nixlore.dev>
-References: <87162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] petsc: 3.13.0 -> 3.13.1
+Date: Fri, 08 May 2020 16:39:41 +0000
+Message-ID: <87276.c625903251@nixpkgs.nixlore.dev>
+In-Reply-To: <87276@nixpkgs.nixlore.dev>
+References: <87276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87162#issuecomment-625902781
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87276#issuecomment-625903251
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-superseded by #87277 assuming it gets merged
+LGTM
