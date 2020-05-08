@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lv2: 1.16.0 -> 1.18.0
-Date: Fri, 08 May 2020 05:46:48 +0000
-Message-ID: <86985.c625642973@nixpkgs.nixlore.dev>
-In-Reply-To: <86985@nixpkgs.nixlore.dev>
-References: <86985@nixpkgs.nixlore.dev>
+Subject: Re: Add doctests for examples
+Date: Fri, 08 May 2020 05:48:56 +0000
+Message-ID: <86612.c625643557@nixpkgs.nixlore.dev>
+In-Reply-To: <86612@nixpkgs.nixlore.dev>
+References: <86612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86985#issuecomment-625642973
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86612#issuecomment-625643557
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/lv2/lv2/-/tags/v1.18.0
+I agree with you. Here we need to be careful though because we do not want to build those expressions.
