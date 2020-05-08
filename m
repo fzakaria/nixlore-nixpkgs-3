@@ -1,21 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python-language-server: init at 2020-04-24
-Date: Fri, 08 May 2020 01:19:38 +0000
-Message-ID: <85930.r407937734@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2020 01:21:03 +0000
+Message-ID: <85930.c625577383@nixpkgs.nixlore.dev>
 In-Reply-To: <85930@nixpkgs.nixlore.dev>
 References: <85930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#pullrequestreview-407937734
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#issuecomment-625577383
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-* [x] reviewed the diff and commit messages
-* [x] made sure ofBorg build succeeded for all applicable platforms
-* [x] run nix-review for a reasonable amount of time without any failures (or marked preexisting failures as broken)
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/151
