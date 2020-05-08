@@ -1,22 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] safety-cli: init at 0.5.1
-Date: Fri, 08 May 2020 16:23:14 +0000
-Message-ID: <87163.r408356721@nixpkgs.nixlore.dev>
-In-Reply-To: <87163@nixpkgs.nixlore.dev>
-References: <87163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos-container: Use new configuration & state directories
+Date: Fri, 08 May 2020 16:24:35 +0000
+Message-ID: <87268.c625896606@nixpkgs.nixlore.dev>
+In-Reply-To: <87268@nixpkgs.nixlore.dev>
+References: <87268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87163#pullrequestreview-408356721
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87268#issuecomment-625896606
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is only really gonna fix podman etc. for all new NixOS installations.
 
-LGTM
+Existing installations will still stay on `/var/lib/containers`, so podman will still not work properly.
 
-Result of nixpkgs-review pr 87163 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-- python37Packages.dparse  - safety-cli (python37Packages.safety)  - python38Packages.dparse  - python38Packages.safety
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I assume we don't want to only be able to provide podman for all new installations… Instead of making this conditional on `stateVersion`, could we ship some "migrate from `/var/lib/containers -> /var/lib/nixos-containers` code for 1-2 releases (if we can clearly detect nixos-container-generated files?)
