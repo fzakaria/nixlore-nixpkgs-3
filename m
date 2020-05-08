@@ -1,23 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "CheariX" <CheariX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xandikos: 0.1.0 -> 0.2.1
-Date: Fri, 08 May 2020 17:37:12 +0000
-Message-ID: <87272.rc422275113@nixpkgs.nixlore.dev>
-In-Reply-To: <87272.patch.79df7e6d94d0@nixpkgs.nixlore.dev>
-References: <87272@nixpkgs.nixlore.dev> <87272.patch.79df7e6d94d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.7.92 -> 1.8.95
+Date: Fri, 08 May 2020 17:39:03 +0000
+Message-ID: <87277.c625932728@nixpkgs.nixlore.dev>
+In-Reply-To: <87277@nixpkgs.nixlore.dev>
+References: <87277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87272#discussion_r422275113
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87277#issuecomment-625932728
+X-GitHub-Login: CheariX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/xandikos.nix b/nixos/tests/xandikos.nix
-> @@ -28,7 +28,7 @@ import ./make-test-python.nix (
->                serverName = "xandikos.local";
->                basicAuth.xandikos = "snakeOilPassword";
->                locations."/xandikos/" = {
-> -                proxyPass = "http://localhost:8080/";
-> +                proxyPass = "http://localhost:8080/xandikos-prefix/";
+> What happened to the PR title? :O
 
-Can we safeguard against this breaking change?
+Sorry. I used `hub pull-request` for the first time. Didn't even notice.
