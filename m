@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "CheariX" <CheariX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] petsc: 3.13.0 -> 3.13.1
-Date: Fri, 08 May 2020 15:59:16 +0000
-Message-ID: <87276.patch.c0e63bc87ec0@nixpkgs.nixlore.dev>
-In-Reply-To: <87276@nixpkgs.nixlore.dev>
-References: <87276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.7.92 -> 1.8.95
+Date: Fri, 08 May 2020 16:16:58 +0000
+Message-ID: <87277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87276/commits/c0e63bc87ec0d3559a6cf5545a039f3e2151468b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87277
+X-GitHub-Login: CheariX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/petsc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
-index 200dd58a4357..6eeeda9e9284 100644
---- a/pkgs/development/libraries/science/math/petsc/default.nix
-+++ b/pkgs/development/libraries/science/math/petsc/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "petsc";
--  version = "3.13.0";
-+  version = "3.13.1";
- 
-   src = fetchurl {
-     url = "http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-${version}.tar.gz";
--    sha256 = "0943bydmsq3sjwj3rxhb8hx58b1fm8vymny731557fs10g5zfbyz";
-+    sha256 = "0pr604b9pnryl9q0q5arlhs0xdx7wslca0sbz0pzs9qylmz775qp";
-   };
- 
-   nativeBuildInputs = [ blas gfortran.cc.lib lapack python ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87277
+base-commit: afbab5a3f3e3e793d61c239ec73b9371c9bfc16b
