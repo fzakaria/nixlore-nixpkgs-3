@@ -1,37 +1,53 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] squid: apply patch for CVE-2020-11945
-Date: Fri, 08 May 2020 20:13:26 +0000
-Message-ID: <87297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squid: apply patch for CVE-2020-11945
+Date: Fri, 08 May 2020 20:13:27 +0000
+Message-ID: <87297.patch.1cc15843b203@nixpkgs.nixlore.dev>
+In-Reply-To: <87297@nixpkgs.nixlore.dev>
+References: <87297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87297/commits/1cc15843b2030c38a25e0253ec77a3662bd28e41
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 http://www.squid-cache.org/Advisories/SQUID-2020_4.txt
 
 Fixes: CVE-2020-11945
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@fpletz @7c6f434c
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87297
-base-commit: 6958957214b8eeb3e3c9cc34876a54ea1a252c33
+ pkgs/servers/squid/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/squid/default.nix b/pkgs/servers/squid/default.nix
+index 8452adcf2221..0afd238721f0 100644
+--- a/pkgs/servers/squid/default.nix
++++ b/pkgs/servers/squid/default.nix
+@@ -1,15 +1,24 @@
+-{ stdenv, fetchurl, perl, openldap, pam, db, cyrus_sasl, libcap
++{ stdenv, fetchurl, fetchpatch, perl, openldap, pam, db, cyrus_sasl, libcap
+ , expat, libxml2, openssl, pkgconfig
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "squid-4.10";
++  pname = "squid";
++  version = "4.10";
+ 
+   src = fetchurl {
+-    url = "http://www.squid-cache.org/Versions/v4/${name}.tar.xz";
++    url = "http://www.squid-cache.org/Versions/v4/${pname}-${version}.tar.xz";
+     sha256 = "07sz0adv8nkhy797675bpra7lvdkwjq9isw1ddgylhlazl511w4q";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2020-11945.patch";
++      url = "http://www.squid-cache.org/Versions/v4/changesets/squid-4-eeebf0f37a72a2de08348e85ae34b02c34e9a811.patch";
++      sha256 = "1mdi1camvaa6pmpiypw4zmmc4a4mgqgcvdic5wajysgwsqvbz1f3";
++    })
++  ];
++
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+     perl openldap db cyrus_sasl expat libxml2 openssl
