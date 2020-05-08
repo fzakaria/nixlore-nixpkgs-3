@@ -1,35 +1,32 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-container: Use new configuration & state directories
-Date: Fri, 08 May 2020 14:55:34 +0000
-Message-ID: <87268.rc422190973@nixpkgs.nixlore.dev>
-In-Reply-To: <87268.patch.3c49151f154a@nixpkgs.nixlore.dev>
-References: <87268@nixpkgs.nixlore.dev> <87268.patch.3c49151f154a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tartube: 2.0.016 -> 2.1.0
+Date: Fri, 08 May 2020 14:55:39 +0000
+Message-ID: <87269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87268#discussion_r422190973
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87269
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -4,6 +4,13 @@ with lib;
-> [...]
->  let
->  
-> +  configurationEtc = if versionAtLeast config.system.stateVersion "20.09" then "nixos-containers" else "containers";
-> +  configurationDirectory = "/etc/${configurationEtc}";
-> +  stateDirectory = (
-> +    if versionAtLeast config.system.stateVersion "20.09" then "/var/lib/nixos-containers"
-> +    else "/var/lib/containers"
-> +  );
+###### Motivation for this change
+I updated Tartube and added playsound which is a new dependency.
 
-Maybe something like this would work?
+###### Things done
 
-```suggestion
-configurationPrefix = optionalString (versionAtLeast config.system.stateVersion "20.09") "nixos-";
-configurationDirectory = "/etc/${configurationPrefix}containers";
-stateDirectory = "/var/lib/${configurationPrefix}containers";
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Though I guess it's less explicit. Just something I thought of while looking at this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87269
+base-commit: df3554a4191a56af551aa9273a5894f60671d520
