@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains rider: backend on .Net Core support
-Date: Fri, 08 May 2020 06:23:22 +0000
-Message-ID: <86227.c625655766@nixpkgs.nixlore.dev>
-In-Reply-To: <86227@nixpkgs.nixlore.dev>
-References: <86227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update Electron 6,7,8
+Date: Fri, 08 May 2020 09:23:35 +0000
+Message-ID: <86237.c625726773@nixpkgs.nixlore.dev>
+In-Reply-To: <86237@nixpkgs.nixlore.dev>
+References: <86237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86227#issuecomment-625655766
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86237#issuecomment-625726773
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I tried this PR, but it seems that rider is still crashing at boot.
+Updated PR to include the latest electron release 6.1.11
