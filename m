@@ -1,15 +1,29 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: fix gtk wrapper
-Date: Fri, 08 May 2020 09:45:54 +0000
-Message-ID: <86960.c625735169@nixpkgs.nixlore.dev>
-In-Reply-To: <86960@nixpkgs.nixlore.dev>
-References: <86960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exoscale-cli: init at 1.12.0
+Date: Fri, 08 May 2020 09:57:43 +0000
+Message-ID: <86927.rc422056076@nixpkgs.nixlore.dev>
+In-Reply-To: <86927.patch.5e337ad90bfc@nixpkgs.nixlore.dev>
+References: <86927@nixpkgs.nixlore.dev> <86927.patch.5e337ad90bfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86960#issuecomment-625735169
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86927#discussion_r422056076
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Elyhaka thanks :)
+> diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +buildGo114Package {
+> +  pname = "exoscale-cli";
+> +  version = "1.12.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner  = "exoscale";
+> +    repo   = "cli";
+> +    rev    = "4b82b898b56ea238eb80ac38da40dc8a460a7de7";
+
+```suggestion
+    rev    = "v${version}";
+```
