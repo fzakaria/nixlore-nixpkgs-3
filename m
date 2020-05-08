@@ -1,37 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/42] cmake: 3.17.0 -> 3.17.2
-Date: Fri, 08 May 2020 05:06:29 +0000
-Message-ID: <87235.patch.27752d41e607@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/42] libuninameslist: 20200313 -> 20200413
+Date: Fri, 08 May 2020 05:06:30 +0000
+Message-ID: <87235.patch.67d0b9a26671@nixpkgs.nixlore.dev>
 In-Reply-To: <87235@nixpkgs.nixlore.dev>
 References: <87235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87235/commits/27752d41e60746b9a23ebbaf97dd66bc19bda9df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87235/commits/67d0b9a26671ffac8aa78a688da0ca5e87708679
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
+ pkgs/development/libraries/libuninameslist/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index ac41394e6a83..756e0cf71001 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
-           + lib.optionalString useNcurses "-cursesUI"
-           + lib.optionalString withQt5 "-qt5UI"
-           + lib.optionalString useQt4 "-qt4UI";
--  version = "3.17.0";
-+  version = "3.17.2";
+diff --git a/pkgs/development/libraries/libuninameslist/default.nix b/pkgs/development/libraries/libuninameslist/default.nix
+index 2e29aafdbdd1..afae04cb6b23 100644
+--- a/pkgs/development/libraries/libuninameslist/default.nix
++++ b/pkgs/development/libraries/libuninameslist/default.nix
+@@ -5,13 +5,13 @@
  
-   src = fetchurl {
-     url = "${meta.homepage}files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
-     # compare with https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}-SHA-256.txt
--    sha256 = "0iq8y1rb5dqnzrwy4lssr76hbnnvh54q2ympl97wrshma6shak5p";
-+    sha256 = "199srp8yfai51pcbpmfyc4s8vzrmh2dm91bp582hj2l29x634xzw";
+ stdenv.mkDerivation rec {
+   pname = "libuninameslist";
+-  version = "20200313";
++  version = "20200413";
+ 
+   src = fetchFromGitHub {
+     owner = "fontforge";
+     repo = pname;
+     rev = version;
+-    sha256 = "1rs4mrmfcw7864kssnk559ac1sdlpl8yrd10xspxrnfz08ynqxw8";
++    sha256 = "0jbg94z00f5vwqyjfrbill6cjvzp1zrki6m3d235jjxyw0hm3wr5";
    };
  
-   patches = [
+   nativeBuildInputs = [
