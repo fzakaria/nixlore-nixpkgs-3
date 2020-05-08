@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/zfs: ZFS Event Daemon misses events
-Date: Fri, 08 May 2020 10:04:39 +0000
-Message-ID: <87251.c625742185@nixpkgs.nixlore.dev>
-In-Reply-To: <87251@nixpkgs.nixlore.dev>
-References: <87251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libaec: init at 1.0.4; zopfli: include all headers
+Date: Fri, 08 May 2020 10:17:18 +0000
+Message-ID: <87205.c625746607@nixpkgs.nixlore.dev>
+In-Reply-To: <87205@nixpkgs.nixlore.dev>
+References: <87205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87251#issuecomment-625742185
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87205#issuecomment-625746607
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please test with https://github.com/NixOS/nixpkgs/pull/87252
+I have very limited connectivity at the moment, so I won't be able to test this in the next few weeks.
