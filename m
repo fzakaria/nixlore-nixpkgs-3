@@ -1,27 +1,31 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add libgccjit
-Date: Fri, 08 May 2020 02:47:41 +0000
-Message-ID: <87157.rc421906010@nixpkgs.nixlore.dev>
-In-Reply-To: <87157.patch.fe1955588a5a@nixpkgs.nixlore.dev>
-References: <87157@nixpkgs.nixlore.dev> <87157.patch.fe1955588a5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.internetarchive: 1.9.0 -> 1.9.3
+Date: Fri, 08 May 2020 03:44:59 +0000
+Message-ID: <87233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87157#discussion_r421906010
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87233
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
-> @@ -100,10 +101,10 @@ stdenv.mkDerivation ({
-> [...]
->  
->      substituteInPlace libgcc/config/t-slibgcc-darwin \
-> -      --replace "-install_name @shlib_slibdir@/\$(SHLIB_INSTALL_NAME)" "-install_name $lib/lib/\$(SHLIB_INSTALL_NAME)"
-> +      --replace "-install_name @shlib_slibdir@/\$(SHLIB_INSTALL_NAME)" "-install_name ''${!outputLib}/lib/\$(SHLIB_INSTALL_NAME)"
->  
->      substituteInPlace libgfortran/configure \
-> -      --replace "-install_name \\\$rpath/\\\$soname" "-install_name $lib/lib/\\\$soname"
-> +      --replace "-install_name \\\$rpath/\\\$soname" "-install_name ''${!outputLib}/lib/\\\$soname"
+###### Motivation for this change
 
-Aha, this trick of using `${!outputLib}` to do indirect bash referencing to the output lib var that may either exist or just forward to `$out` was the trick I was missing when I was hacking at this.  Pretty neat!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87233
+base-commit: b10bcf8b5f13691a3a05c8fc3e6b9a5fd0f3a0ba
