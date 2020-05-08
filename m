@@ -1,37 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zfs: populate PATH with needed programs for zed
-Date: Fri, 08 May 2020 10:03:58 +0000
-Message-ID: <87252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zfs: populate PATH with needed programs for zed
+Date: Fri, 08 May 2020 10:03:59 +0000
+Message-ID: <87252.patch.7d3621ca98d7@nixpkgs.nixlore.dev>
+In-Reply-To: <87252@nixpkgs.nixlore.dev>
+References: <87252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87252/commits/7d3621ca98d736f81dc855d81916fffa72a16589
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 92bede31027fdc511c0f89784585131726e408f3)
-
-###### Motivation for this change
-
-potentially fixes https://github.com/NixOS/nixpkgs/issues/87251
-
-cc @datafoo
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87252
-base-commit: 5c416f75dd21e7982fa5e4bf82f279f491952292
+ nixos/modules/tasks/filesystems/zfs.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 09c7e074e121..0d65f8bc2eb4 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -433,6 +433,7 @@ in
+ 
+       services.zfs.zed.settings = {
+         ZED_EMAIL_PROG = mkDefault "${pkgs.mailutils}/bin/mail";
++        PATH = lib.makeBinPath [ packages.zfsUser pkgs.utillinux pkgs.gawk pkgs.gnused pkgs.gnugrep pkgs.coreutils pkgs.curl ];
+       };
+ 
+       environment.etc = genAttrs
