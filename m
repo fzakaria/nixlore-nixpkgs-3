@@ -1,63 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.lablgtk:_2.18.8_=E2=86=92_2.18.10?=
-Date: Fri, 08 May 2020 06:42:53 +0000
-Message-ID: <87240.patch.1dbbffd3ae3d@nixpkgs.nixlore.dev>
-In-Reply-To: <87240@nixpkgs.nixlore.dev>
-References: <87240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reviewdog: 0.9.17 -> 0.10.0
+Date: Fri, 08 May 2020 06:56:04 +0000
+Message-ID: <87241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87240/commits/1dbbffd3ae3d6df7b4c66228779c6fde0a09d908
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87241
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures compatibility with OCaml 4.10
----
- .../ocaml-modules/lablgtk/default.nix         | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/lablgtk/default.nix b/pkgs/development/ocaml-modules/lablgtk/default.nix
-index e9ad3104d3f0..2b6c3028fd6c 100644
---- a/pkgs/development/ocaml-modules/lablgtk/default.nix
-+++ b/pkgs/development/ocaml-modules/lablgtk/default.nix
-@@ -1,25 +1,27 @@
--{ stdenv, fetchurl, ocaml, findlib, pkgconfig, gtk2, libgnomecanvas, libglade, gtksourceview }:
-+{ stdenv, fetchurl, fetchFromGitHub, ocaml, findlib, pkgconfig, gtk2, libgnomecanvas, libglade, gtksourceview }:
- 
- let param =
-   let check = stdenv.lib.versionAtLeast ocaml.version; in
--  if check "4.06" then {
--    version = "2.18.8";
--    url = "https://github.com/garrigue/lablgtk/releases/download/lablgtk2188/lablgtk-2.18.8.tar.gz";
--    sha256 = "1qsd9nv96fxddc8zayqiqxw9hcyf29axckqg100fm2brs2prpxci";
-+  if check "4.06" then rec {
-+    version = "2.18.10";
-+    src = fetchFromGitHub {
-+      owner = "garrigue";
-+      repo = "lablgtk";
-+      rev = version;
-+      sha256 = "0w8cdfcv2wc19sd3qzj3qq77qc6rbnbynsz02gzbl15kgrvgrfxi";
-+    };
-   } else if check "3.12" then {
-     version = "2.18.5";
--    url = "https://forge.ocamlcore.org/frs/download.php/1627/lablgtk-2.18.5.tar.gz";
--    sha256 = "0cyj6sfdvzx8hw7553lhgwc0krlgvlza0ph3dk9gsxy047dm3wib";
-+    src = fetchurl {
-+      url = "https://forge.ocamlcore.org/frs/download.php/1627/lablgtk-2.18.5.tar.gz";
-+      sha256 = "0cyj6sfdvzx8hw7553lhgwc0krlgvlza0ph3dk9gsxy047dm3wib";
-+    };
-   } else throw "lablgtk is not available for OCaml ${ocaml.version}";
- in
- 
- stdenv.mkDerivation {
-   pname = "lablgtk";
--  inherit (param) version;
--
--  src = fetchurl {
--    inherit (param) url sha256;
--  };
-+  inherit (param) version src;
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ ocaml findlib gtk2 libgnomecanvas libglade gtksourceview ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87241
+base-commit: d78ba41a5604c8e06d40756a2436e52169354d36
