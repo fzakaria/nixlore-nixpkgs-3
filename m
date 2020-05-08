@@ -1,34 +1,68 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitAndTools.git-fast-export: 190107 -> 200213, fix
-Date: Fri, 08 May 2020 00:18:53 +0000
-Message-ID: <87227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitAndTools.git-fast-export: 190107 -> 200213, fix
+Date: Fri, 08 May 2020 00:18:54 +0000
+Message-ID: <87227.patch.6b1e2a51aad5@nixpkgs.nixlore.dev>
+In-Reply-To: <87227@nixpkgs.nixlore.dev>
+References: <87227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87227/commits/6b1e2a51aad506a559efbf16c9d83f7712b8a4a5
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Turns out this was broken, probably by a mercurial bump to a py3k version. Fixed & bumped (still no py3k support in a released version though). Added an `installCheckPhase` so this doesn't happen again.
-
-Would be good to get a working version of this out (maybe to stable?) what with the bitbucket mercurial shutdown approaching.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fixing involves providing it with mercurial_4 (and implicitly python27 -
+current released fast-export doesn't support py3 yet) and adding git to
+the wrapped PATH. this shouldn't be a runtime-resolved dependency.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87227
-base-commit: 3a84452a6e32131110f6094945b49443b59fa849
+ .../version-management/git-and-tools/default.nix    |  2 +-
+ .../git-and-tools/fast-export/default.nix           | 13 +++++++------
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+index 41ef3cce4654..657ae4605eb0 100644
+--- a/pkgs/applications/version-management/git-and-tools/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/default.nix
+@@ -98,7 +98,7 @@ let
+ 
+   git-fame = callPackage ./git-fame {};
+ 
+-  git-fast-export = callPackage ./fast-export { };
++  git-fast-export = callPackage ./fast-export { mercurial = mercurial_4; };
+ 
+   git-filter-repo = callPackage ./git-filter-repo {
+     pythonPackages = python3Packages;
+diff --git a/pkgs/applications/version-management/git-and-tools/fast-export/default.nix b/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
+index 22009f10d44f..2134b617c283 100644
+--- a/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
+@@ -1,13 +1,14 @@
+-{stdenv, fetchgit, mercurial, makeWrapper}:
++{stdenv, fetchFromGitHub, git, mercurial, makeWrapper}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fast-export";
+-  version = "190107";
++  version = "200213";
+ 
+-  src = fetchgit {
+-    url = "git://repo.or.cz/fast-export.git";
++  src = fetchFromGitHub {
++    owner = "frej";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "14azfps9jd5anivcvfwflgsvqdyy6gm9jy284kzx2ng9f7871d14";
++    sha256 = "0hzyh66rlawxip4n2pvz7pbs0cq82clqv1d6c7hf60v1drjxw287";
+   };
+ 
+   buildInputs = [mercurial.python mercurial makeWrapper];
+@@ -27,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+     for script in $out/bin/*.sh; do
+       wrapProgram $script \
+-        --prefix PATH : "${mercurial.python}/bin":$libexec \
++        --prefix PATH : "${git}/bin":"${mercurial.python}/bin":$libexec \
+         --prefix PYTHONPATH : "${mercurial}/${mercurial.python.sitePackages}":$sitepackagesPath
+     done
+   '';
