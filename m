@@ -1,51 +1,26 @@
-From: "Kovacsics Robert" <rmk35@cam.ac.uk>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile-opengl: fix dynamic loading of libraries
-Date: Fri, 08 May 2020 16:57:27 +0000
-Message-ID: <87281.patch.267675e2b341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-opengl: fix dynamic loading of libraries
+Date: Fri, 08 May 2020 17:13:18 +0000
+Message-ID: <87281.c625921174@nixpkgs.nixlore.dev>
 In-Reply-To: <87281@nixpkgs.nixlore.dev>
 References: <87281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87281/commits/267675e2b34111623e8793d8f67f8fb38c1098e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87281#issuecomment-625921174
 X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../guile-modules/guile-opengl/default.nix     | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+This package (or perhaps the guile package setup hooks, as the libraries are in lib/guile/2.2/ccache/*) has a bug where the compiled objects aren't loaded by guile, so I'll investigate that further.
 
-diff --git a/pkgs/development/guile-modules/guile-opengl/default.nix b/pkgs/development/guile-modules/guile-opengl/default.nix
-index e1e04ecfe699..58179f1273df 100644
---- a/pkgs/development/guile-modules/guile-opengl/default.nix
-+++ b/pkgs/development/guile-modules/guile-opengl/default.nix
-@@ -1,4 +1,11 @@
--{ stdenv, fetchurl, pkgconfig, guile }:
-+{ stdenv
-+, fetchurl
-+, pkgconfig
-+, guile
-+, libGL
-+, libGLU
-+, freeglut
-+}:
- 
- let
-   name = "guile-opengl-${version}";
-@@ -11,6 +18,15 @@ in stdenv.mkDerivation {
-     sha256 = "13qfx4xh8baryxqrv986l848ygd0piqwm6s2s90pxk9c0m9vklim";
-   };
- 
-+  patchPhase = ''
-+    substituteInPlace glx/runtime.scm \
-+      --replace '(dynamic-link "libGL")' '(dynamic-link "${libGL}/lib/libGL.so")'
-+    substituteInPlace glu/runtime.scm \
-+      --replace '(dynamic-link "libGLU")' '(dynamic-link "${libGLU}/lib/libGLU.so")'
-+    substituteInPlace glut/runtime.scm \
-+      --replace '(dynamic-link "libglut")' '(dynamic-link "${freeglut}/lib/libglut.so")'
-+  '';
-+
-   nativeBuildInputs = [ pkgconfig guile ];
- 
-   meta = with stdenv.lib; {
+In the meanwhile, you can test it with https://raw.githubusercontent.com/guildhall/guile-opengl/master/examples/particle-system/vbo.scm, e.g.
+
+```
+$ wget https://raw.githubusercontent.com/guildhall/guile-opengl/master/examples/particle-system/vbo.scm
+$ nix-shell -p guile guile-opengl -I nixpkgs=`pwd` # wherever the checkout is
+$ export GUILE_LOAD_COMPILED_PATH=${GUILE_LOAD_COMPILED_PATH/share\/guile\/site\/2.2/lib\/guile\/2.2\/ccache}
+$ guile vbo.scm
+```
+
+(I have tested it, it now works, it didn't work previously.)
