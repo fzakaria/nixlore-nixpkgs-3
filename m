@@ -1,26 +1,20 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blockbook: 0.3.2 -> 0.3.3
-Date: Fri, 08 May 2020 02:56:30 +0000
-Message-ID: <86957.c625602008@nixpkgs.nixlore.dev>
-In-Reply-To: <86957@nixpkgs.nixlore.dev>
-References: <86957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
+Date: Fri, 08 May 2020 04:41:36 +0000
+Message-ID: <86900.c625626521@nixpkgs.nixlore.dev>
+In-Reply-To: <86900@nixpkgs.nixlore.dev>
+References: <86900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86957#issuecomment-625602008
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#issuecomment-625626521
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@1000101 - try
-https://github.com/c00w/nixpkgs/commit/2740f81aee2e6e49311709c1e20a2e31bb88e6c6
-
-should be usable with 
-```
-https://github.com/c00w/nixpkgs.git c00w
-cd c00w
-git checkout blockbook
-nix-build default.nix -A blockbook
-```
-
-I can confirm it builds on my machine, but not much else.
+@GrahamcOfBorg test mariadb-galera-mariabackup
+@GrahamcOfBorg test mariadb-galera-rsync
+@GrahamcOfBorg test mysql
+@GrahamcOfBorg test mysql-autobackup
+@GrahamcOfBorg test mysql-backup
+@GrahamcOfBorg test mysql-replication
