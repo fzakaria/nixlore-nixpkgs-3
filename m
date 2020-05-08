@@ -1,31 +1,35 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby: fix soname tag
-Date: Fri, 08 May 2020 06:38:03 +0000
-Message-ID: <87239.patch.4b93708b31c1@nixpkgs.nixlore.dev>
-In-Reply-To: <87239@nixpkgs.nixlore.dev>
-References: <87239@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.lablgtk:_2.18.8_=E2=86=92_2.18.10?=
+Date: Fri, 08 May 2020 06:42:51 +0000
+Message-ID: <87240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87239/commits/4b93708b31c1a6d033c1246c000b7be27a3782a6
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87240
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/ruby/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 1756c13b53d1..dbfea17437d5 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -116,7 +116,7 @@ let
-         # https://github.com/ruby/ruby/commit/97a5af62a318fcd93a4e5e4428d576c0280ddbae
-         buildFlags = lib.optionals atLeast27 [ "REVISION_LATEST=0" ];
- 
--        configureFlags = ["--enable-shared" "--enable-pthread" "--with-soname=ruby_${tag}"]
-+        configureFlags = ["--enable-shared" "--enable-pthread" "--with-soname=ruby-${version}"]
-           ++ op useRailsExpress "--with-baseruby=${baseruby}/bin/ruby"
-           ++ op (!docSupport) "--disable-install-doc"
-           ++ ops stdenv.isDarwin [
+Compatibility with OCaml 4.10.
+
+This PR also removes a broken package that `nixpkgs-review` insisted on building.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87240
+base-commit: d78ba41a5604c8e06d40756a2436e52169354d36
