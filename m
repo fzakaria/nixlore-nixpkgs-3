@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pxview: init at 0.2.5
-Date: Tue, 05 May 2020 15:18:53 +0000
-Message-ID: <78352.r405893070@nixpkgs.nixlore.dev>
-In-Reply-To: <78352@nixpkgs.nixlore.dev>
-References: <78352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.28.0 -> 3.31.0 (security, backport)
+Date: Fri, 08 May 2020 23:03:38 +0000
+Message-ID: <78321.c626056090@nixpkgs.nixlore.dev>
+In-Reply-To: <78321@nixpkgs.nixlore.dev>
+References: <78321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78352#pullrequestreview-405893070
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78321#issuecomment-626056090
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+19.09 is EOL. @FRidh merge as is or close (and mark as insecure)?
