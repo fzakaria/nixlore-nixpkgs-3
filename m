@@ -1,42 +1,32 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elan: 0.9.0 -> 0.10.0
-Date: Fri, 08 May 2020 15:18:18 +0000
-Message-ID: <87271.patch.115fa1c12932@nixpkgs.nixlore.dev>
-In-Reply-To: <87271@nixpkgs.nixlore.dev>
-References: <87271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xandikos: 0.1.0 -> 0.2.1
+Date: Fri, 08 May 2020 15:19:09 +0000
+Message-ID: <87272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87271/commits/115fa1c12932f38127d1227e4707b0e29a1f0a06
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87272
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/elan/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Upgrade to [0.2.1](https://github.com/jelmer/xandikos/releases/tag/v0.2.1)
 
-diff --git a/pkgs/applications/science/logic/elan/default.nix b/pkgs/applications/science/logic/elan/default.nix
-index cafd6eef23f6..743bbf163c2f 100644
---- a/pkgs/applications/science/logic/elan/default.nix
-+++ b/pkgs/applications/science/logic/elan/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "elan";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "kha";
-     repo = "elan";
-     rev = "v${version}";
--    sha256 = "17i8sn53hk03fsawpwfinm1w0nb6lcmdbk8ar2mxyhkxczd45vag";
-+    sha256 = "0aw538shvpfbk481y0gw3z97nsazdnk8qh8fwsb6ji62p2r51v6f";
-   };
- 
--  cargoSha256 = "1b2b200wci1lirnkbhfmravz85v8ly918qkr0nwg7dlmhvg9gjb0";
-+  cargoSha256 = "0zg3q31z516049v9fhli4yxldx9fg31k2qfx4ag8rmyvpgy9xh6c";
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87272
+base-commit: 329aece2d5fa9f3e3dc40eaa8f519fe99b93d71f
