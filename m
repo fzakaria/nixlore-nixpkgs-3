@@ -1,17 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dosbox-staging: init at v0.75.0
-Date: Fri, 08 May 2020 00:51:42 +0000
-Message-ID: <85744.r407927067@nixpkgs.nixlore.dev>
-In-Reply-To: <85744@nixpkgs.nixlore.dev>
-References: <85744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-language-server: init at 2020-04-24
+Date: Fri, 08 May 2020 01:19:38 +0000
+Message-ID: <85930.r407937734@nixpkgs.nixlore.dev>
+In-Reply-To: <85930@nixpkgs.nixlore.dev>
+References: <85930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85744#pullrequestreview-407927067
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#pullrequestreview-407937734
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Unsure where I fit into this PR... but I hope these comments are more helpful than confusing.
+* [x] reviewed the diff and commit messages
+* [x] made sure ofBorg build succeeded for all applicable platforms
+* [x] run nix-review for a reasonable amount of time without any failures (or marked preexisting failures as broken)
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
