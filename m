@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direnv: 2.21.2 -> 2.21.3
-Date: Fri, 08 May 2020 16:42:07 +0000
-Message-ID: <87278.c625904287@nixpkgs.nixlore.dev>
-In-Reply-To: <87278@nixpkgs.nixlore.dev>
-References: <87278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] petsc: 3.13.0 -> 3.13.1
+Date: Fri, 08 May 2020 16:42:58 +0000
+Message-ID: <87276.merged.1588956178@nixpkgs.nixlore.dev>
+In-Reply-To: <87276@nixpkgs.nixlore.dev>
+References: <87276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87278#issuecomment-625904287
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87276
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @kampka !
+Merged into master as 329aece2d5fa9f3e3dc40eaa8f519fe99b93d71f.
