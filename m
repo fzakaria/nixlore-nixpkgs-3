@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arcanist: not executable on Darwin due to wrappers in shebang
-Date: Fri, 08 May 2020 00:54:31 +0000
-Message-ID: <86881.c625570520@nixpkgs.nixlore.dev>
-In-Reply-To: <86881@nixpkgs.nixlore.dev>
-References: <86881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monitor: 0.7.1 -> 0.7.2
+Date: Fri, 08 May 2020 01:51:03 +0000
+Message-ID: <86983.c625584840@nixpkgs.nixlore.dev>
+In-Reply-To: <86983@nixpkgs.nixlore.dev>
+References: <86983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86881#issuecomment-625570520
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86983#issuecomment-625584840
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@talyz you're the only member of the team I'm aware of having access to a mac... do you have any capacity to look at this?
+@xiorcale It is okay to do it in this PR, but it should be a separate commit.
