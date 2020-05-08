@@ -1,38 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.*: 2020.1 -> 2020.1.1
-Date: Fri, 08 May 2020 02:10:01 +0000
-Message-ID: <87231.c625589444@nixpkgs.nixlore.dev>
-In-Reply-To: <87231@nixpkgs.nixlore.dev>
-References: <87231@nixpkgs.nixlore.dev>
+Subject: Re: No DNS until restarting firefox
+Date: Fri, 08 May 2020 02:29:13 +0000
+Message-ID: <87221.c625594413@nixpkgs.nixlore.dev>
+In-Reply-To: <87221@nixpkgs.nixlore.dev>
+References: <87221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87231#issuecomment-625589444
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87221#issuecomment-625594413
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 87231` [1](https://github.com/Mic92/nixpkgs-review)
-
-  11 packages built:
-- jetbrains.clion
-
-- jetbrains.datagrip
-
-- jetbrains.goland
-
-- jetbrains.idea-community
-
-- jetbrains.idea-ultimate
-
-- jetbrains.phpstorm
-
-- jetbrains.pycharm-community
-
-- jetbrains.pycharm-professional
-
-- jetbrains.rider
-
-- jetbrains.ruby-mine
-
-- jetbrains.webstorm
+I see this once in a while too, but never paid enough attention to recall exact details...
