@@ -1,15 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please backport ghc-8.8.3 into release-19.03
-Date: Fri, 08 May 2020 12:20:27 +0000
-Message-ID: <85100.closed.1588940427@nixpkgs.nixlore.dev>
-In-Reply-To: <85100@nixpkgs.nixlore.dev>
-References: <85100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptags: init at 0.3.2
+Date: Fri, 08 May 2020 16:35:52 +0000
+Message-ID: <85112.r408364511@nixpkgs.nixlore.dev>
+In-Reply-To: <85112@nixpkgs.nixlore.dev>
+References: <85112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85100
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85112#pullrequestreview-408364511
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 85112 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- ptags
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
