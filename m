@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.internetarchive: 1.9.0 -> 1.9.3
-Date: Fri, 08 May 2020 16:19:34 +0000
-Message-ID: <87233.r408354459@nixpkgs.nixlore.dev>
-In-Reply-To: <87233@nixpkgs.nixlore.dev>
-References: <87233@nixpkgs.nixlore.dev>
+Subject: Re: No DNS until restarting firefox
+Date: Fri, 08 May 2020 16:19:35 +0000
+Message-ID: <87221.c625894429@nixpkgs.nixlore.dev>
+In-Reply-To: <87221@nixpkgs.nixlore.dev>
+References: <87221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87233#pullrequestreview-408354459
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87221#issuecomment-625894429
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 87233 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-- python27Packages.internetarchive  - python37Packages.internetarchive  - python38Packages.internetarchive
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+From the log it seems that Firefox is starting even before some network stuff hasn't started up yet.  Perhaps it should just work even without waiting, but I can't immediately see what's the matter.
