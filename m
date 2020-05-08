@@ -1,15 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/42] Merge pull request #87189 from andir/bashcompletions
-Date: Fri, 08 May 2020 05:06:15 +0000
-Message-ID: <87235.patch.af8d490694d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/42] gsettings-desktop-schemas: 3.36.0 -> 3.36.1
+Date: Fri, 08 May 2020 05:06:16 +0000
+Message-ID: <87235.patch.bfbd769105a7@nixpkgs.nixlore.dev>
 In-Reply-To: <87235@nixpkgs.nixlore.dev>
 References: <87235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87235/commits/af8d490694d43bb2871ec7a85df97bb05de98978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87235/commits/bfbd769105a77697988cb3ff80e9d730d31662b0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit af8d490694d43bb2871ec7a85df97bb05de98978 is a merge and has no patch of its own.]
+---
+ .../libraries/gsettings-desktop-schemas/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
+index c1fa8af1271c..6a94944e9f18 100644
+--- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
++++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gsettings-desktop-schemas";
+-  version = "3.36.0";
++  version = "3.36.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gsettings-desktop-schemas/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "19hfjqzddkmvxg80v23xpbd1my2pzjalx3d56d2k4dk5521vcjkn";
++    sha256 = "1nf97vq07gadwdla6kws8z510xlmv0a7wlyqwwnhyagq7kjdnjq0";
+   };
+ 
+   passthru = {
