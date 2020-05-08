@@ -1,15 +1,15 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] hackagePackages.neuron: Fix build
-Date: Fri, 08 May 2020 20:51:58 +0000
-Message-ID: <87206.c626015325@nixpkgs.nixlore.dev>
-In-Reply-To: <87206@nixpkgs.nixlore.dev>
-References: <87206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: allow newer versions of libsignal-protocol-c
+Date: Fri, 08 May 2020 20:52:54 +0000
+Message-ID: <87283.c626015685@nixpkgs.nixlore.dev>
+In-Reply-To: <87283@nixpkgs.nixlore.dev>
+References: <87283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87206#issuecomment-626015325
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87283#issuecomment-626015685
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rib 0.10 published to Hackage: https://hackage.haskell.org/package/rib-0.10.0.0
+Can you also send this patch upstream? We can merge it before it gets merged upstream.
