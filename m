@@ -1,27 +1,33 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-container: Use new configuration & state directories
-Date: Fri, 08 May 2020 15:10:37 +0000
-Message-ID: <87268.rc422199693@nixpkgs.nixlore.dev>
-In-Reply-To: <87268.rc422190973@nixpkgs.nixlore.dev>
-References: <87268@nixpkgs.nixlore.dev> <87268.rc422190973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elan: 0.9.0 -> 0.10.0
+Date: Fri, 08 May 2020 15:18:17 +0000
+Message-ID: <87271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87268#discussion_r422199693
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87271
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -4,6 +4,13 @@ with lib;
-> [...]
->  let
->  
-> +  configurationEtc = if versionAtLeast config.system.stateVersion "20.09" then "nixos-containers" else "containers";
-> +  configurationDirectory = "/etc/${configurationEtc}";
-> +  stateDirectory = (
-> +    if versionAtLeast config.system.stateVersion "20.09" then "/var/lib/nixos-containers"
-> +    else "/var/lib/containers"
-> +  );
+###### Motivation for this change
 
-I like it :) Thanks!
+Upstream update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87271
+base-commit: 50684f118ab83034bd027e026052ac8db1be6ab1
