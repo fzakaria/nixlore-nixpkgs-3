@@ -1,34 +1,47 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dino: allow newer versions of libsignal-protocol-c
-Date: Fri, 08 May 2020 17:31:13 +0000
-Message-ID: <87283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dino: allow newer versions of libsignal-protocol-c
+Date: Fri, 08 May 2020 17:31:14 +0000
+Message-ID: <87283.patch.099bc11d386c@nixpkgs.nixlore.dev>
+In-Reply-To: <87283@nixpkgs.nixlore.dev>
+References: <87283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87283/commits/099bc11d386cd66cd373acad45fe7355003a8e13
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The exact version of libsignal-protocol-c used by dino is hard-coded to 2.3.2 because "libsignal-protocol-c has a history of breaking compatibility on the patch level". This prevents libsignal-protocol-c from being updated in https://github.com/NixOS/nixpkgs/pull/83736. To fix this, I do what the comment in plugins/signal-protocol/CMakeLists.txt recommends and what Arch Linux does (https://git.archlinux.org/svntogit/community.git/tree/trunk/signal-2.3.3.patch?h=packages/dino) and patch the source so that newer versions are allowed. This works fine for Arch Linux and for me.
-
-This is the first time that I added a patch to a package. Did I do it correctly?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The exact version of libsignal-protocol-c used by dino is hard-coded to 2.3.2 because "libsignal-protocol-c has a history of breaking compatibility on the patch level". This prevents libsignal-protocol-c from being updated in https://github.com/NixOS/nixpkgs/pull/83736. Upstream already allows newer versions in the latest git master, so patch the source with this commit. Unfortunately patching doesn't work with git submodules but since the submodule is not used anyways, simply ignore this part of the patch.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87283
-base-commit: d373d80b1207d52621961b16aa4a3438e4f98167
+ .../networking/instant-messengers/dino/default.nix     | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+index 035878b8e008..9c286d008320 100644
+--- a/pkgs/applications/networking/instant-messengers/dino/default.nix
++++ b/pkgs/applications/networking/instant-messengers/dino/default.nix
+@@ -4,6 +4,7 @@
+ , xorg, libXdmcp, libxkbcommon
+ , libnotify, libsoup, libgee
+ , librsvg, libsignal-protocol-c
++, fetchpatch
+ , libgcrypt
+ , epoxy
+ , at-spi2-core
+@@ -26,6 +27,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1k5cgj5n8s40i71wqdh6m1q0njl45ichfdbbywx9rga5hljz1c54";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Allow newer versions of libsignal-protocol-c
++      url = "https://github.com/dino/dino/commit/fbd70ceaac5ebbddfa21a580c61165bf5b861303.patch";
++      sha256 = "0ydpwsmwrzfsry89fsffkfalhki4n1dw99ixjvpiingdrhjmwyl2";
++      excludes = [ "plugins/signal-protocol/libsignal-protocol-c" ];
++    })
++  ];
++
+   nativeBuildInputs = [
+     vala
+     cmake
