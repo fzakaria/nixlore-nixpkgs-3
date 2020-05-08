@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong documentation for non-free packages
-Date: Wed, 06 May 2020 13:29:39 +0000
-Message-ID: <67830.c624650083@nixpkgs.nixlore.dev>
-In-Reply-To: <67830@nixpkgs.nixlore.dev>
-References: <67830@nixpkgs.nixlore.dev>
+Subject: Re: sway: gsettings executed from sway/config fails
+Date: Fri, 08 May 2020 09:45:28 +0000
+Message-ID: <67704.closed.1588931128@nixpkgs.nixlore.dev>
+In-Reply-To: <67704@nixpkgs.nixlore.dev>
+References: <67704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67830#issuecomment-624650083
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67704
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/question-regarding-configuration-nix/1619/23
+Closed.
