@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] rustPlatform: increase build-speed of `checkPhase` for rust-packages
-Date: Fri, 08 May 2020 20:25:43 +0000
-Message-ID: <82342.rc422356164@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2020 21:00:41 +0000
+Message-ID: <82342.rc422372052@nixpkgs.nixlore.dev>
 In-Reply-To: <82342.rc397345174@nixpkgs.nixlore.dev>
 References: <82342@nixpkgs.nixlore.dev> <82342.rc397345174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#discussion_r422356164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#discussion_r422372052
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # all binaries to install.
 > +    bins=$(find $releaseDir \
 
-Sorry, forgot to reply here today! The idea sounds reasonable to me, will test it locally and push it if it's fine :)
+Should be fixed now (unless I misunderstood your suggestion :)).
