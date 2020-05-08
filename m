@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Black screen with amdgpu
-Date: Wed, 29 Apr 2020 15:42:36 +0000
-Message-ID: <54050.c621294939@nixpkgs.nixlore.dev>
-In-Reply-To: <54050@nixpkgs.nixlore.dev>
-References: <54050@nixpkgs.nixlore.dev>
+Subject: Re: mupdf .desktop file mimetype assocations
+Date: Fri, 08 May 2020 21:12:06 +0000
+Message-ID: <53856.c626022707@nixpkgs.nixlore.dev>
+In-Reply-To: <53856@nixpkgs.nixlore.dev>
+References: <53856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54050#issuecomment-621294939
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53856#issuecomment-626022707
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this seems fixed on `20.03` . Vega support should be fine on the new kernel. Just tried this with a Radeon VII and it worked.
+> Opened an upstream issue https://bugs.ghostscript.com/show_bug.cgi?id=700485
+
+Upstream said "WONTFIX".
