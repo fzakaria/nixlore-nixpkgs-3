@@ -1,15 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libaec: init at 1.0.4; zopfli: include all headers
-Date: Fri, 08 May 2020 10:17:18 +0000
-Message-ID: <87205.c625746607@nixpkgs.nixlore.dev>
-In-Reply-To: <87205@nixpkgs.nixlore.dev>
-References: <87205@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zfs: ZFS Event Daemon misses events
+Date: Fri, 08 May 2020 10:18:29 +0000
+Message-ID: <87251.c625747015@nixpkgs.nixlore.dev>
+In-Reply-To: <87251@nixpkgs.nixlore.dev>
+References: <87251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87205#issuecomment-625746607
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87251#issuecomment-625747015
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have very limited connectivity at the moment, so I won't be able to test this in the next few weeks.
+I tested with `nixpkgs=https://github.com/Mic92/nixpkgs/archive/7d3621ca98d736f81dc855d81916fffa72a16589.tar.gz` and I confirm that ZFS events are seen by ZED.
