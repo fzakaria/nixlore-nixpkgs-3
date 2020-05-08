@@ -1,35 +1,56 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] U-Boot: add Pi4 variants and support in uboot-builder
-Date: Fri, 08 May 2020 07:22:54 +0000
-Message-ID: <87244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] U-Boot: add ubootRaspberryPi4_32bit, ubootRaspberryPi4_64bit
+Date: Fri, 08 May 2020 07:22:55 +0000
+Message-ID: <87244.patch.3bef2e9b3d36@nixpkgs.nixlore.dev>
+In-Reply-To: <87244@nixpkgs.nixlore.dev>
+References: <87244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87244/commits/3bef2e9b3d3656a33ad3f5f980da98d3d49357c9
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Pi 4 with u-boot.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-See also #63720
-
+Related to #63720
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87244
-base-commit: d78ba41a5604c8e06d40756a2436e52169354d36
+ pkgs/misc/uboot/default.nix     | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 321891892b7b..356605c7e5fa 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -307,6 +307,18 @@ in {
+     filesToInstall = ["u-boot.bin"];
+   };
+ 
++  ubootRaspberryPi4_32bit = buildUBoot {
++    defconfig = "rpi_4_32b_defconfig";
++    extraMeta.platforms = ["armv7l-linux"];
++    filesToInstall = ["u-boot.bin"];
++  };
++
++  ubootRaspberryPi4_64bit = buildUBoot {
++    defconfig = "rpi_4_defconfig";
++    extraMeta.platforms = ["aarch64-linux"];
++    filesToInstall = ["u-boot.bin"];
++  };
++
+   ubootRaspberryPiZero = buildUBoot {
+     defconfig = "rpi_0_w_defconfig";
+     extraMeta.platforms = ["armv6l-linux"];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 349bc242ee1d..d24ab6ca38c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17500,6 +17500,8 @@ in
+     ubootRaspberryPi2
+     ubootRaspberryPi3_32bit
+     ubootRaspberryPi3_64bit
++    ubootRaspberryPi4_32bit
++    ubootRaspberryPi4_64bit
+     ubootRaspberryPiZero
+     ubootRock64
+     ubootRockPro64
