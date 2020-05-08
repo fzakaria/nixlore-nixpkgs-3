@@ -1,26 +1,33 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-opengl: fix dynamic loading of libraries
-Date: Fri, 08 May 2020 17:13:18 +0000
-Message-ID: <87281.c625921174@nixpkgs.nixlore.dev>
-In-Reply-To: <87281@nixpkgs.nixlore.dev>
-References: <87281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krop: install desktop file
+Date: Fri, 08 May 2020 17:20:35 +0000
+Message-ID: <87282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87281#issuecomment-625921174
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87282
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package (or perhaps the guile package setup hooks, as the libraries are in lib/guile/2.2/ccache/*) has a bug where the compiled objects aren't loaded by guile, so I'll investigate that further.
+##### Motivation for this change
 
-In the meanwhile, you can test it with https://raw.githubusercontent.com/guildhall/guile-opengl/master/examples/particle-system/vbo.scm, e.g.
+use krop from a graphical launcher
 
-```
-$ wget https://raw.githubusercontent.com/guildhall/guile-opengl/master/examples/particle-system/vbo.scm
-$ nix-shell -p guile guile-opengl -I nixpkgs=`pwd` # wherever the checkout is
-$ export GUILE_LOAD_COMPILED_PATH=${GUILE_LOAD_COMPILED_PATH/share\/guile\/site\/2.2/lib\/guile\/2.2\/ccache}
-$ guile vbo.scm
-```
+###### Things done
 
-(I have tested it, it now works, it didn't work previously.)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87282
+base-commit: 5975bbbe579642f0cd6abdf05ced8bb708698e69
