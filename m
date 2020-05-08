@@ -1,15 +1,18 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "cyplo" <cyplo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elan: 0.9.0 -> 0.10.0
-Date: Fri, 08 May 2020 15:33:07 +0000
-Message-ID: <87271.merged.1588951987@nixpkgs.nixlore.dev>
-In-Reply-To: <87271@nixpkgs.nixlore.dev>
-References: <87271@nixpkgs.nixlore.dev>
+Subject: Re: cannot boot linux_latest_hardened on lvm-on-luks anymore
+Date: Fri, 08 May 2020 15:37:26 +0000
+Message-ID: <87260.c625875137@nixpkgs.nixlore.dev>
+In-Reply-To: <87260@nixpkgs.nixlore.dev>
+References: <87260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87271
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87260#issuecomment-625875137
+X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fc744839bdc6a23e37f6de9f67bd4916839acc9.
+Thanks so much for the reponse :)
+
+It's `ext4 on lvm on luks` for `/`, hopefully still mainlined ? ;) 
+I can try to compile the kernel with `CONFIG_AIO` set but otherwise with hardened settings enabled and see if it helps ?
