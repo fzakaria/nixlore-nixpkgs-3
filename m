@@ -1,17 +1,15 @@
-From: "CheariX" <CheariX@users.noreply.github.com>
+From: "SlothOfAnarchy" <SlothOfAnarchy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.7.92 -> 1.8.95
-Date: Fri, 08 May 2020 17:39:03 +0000
-Message-ID: <87277.c625932728@nixpkgs.nixlore.dev>
-In-Reply-To: <87277@nixpkgs.nixlore.dev>
-References: <87277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/znapzend: Use generic mbuffer path
+Date: Fri, 08 May 2020 17:40:45 +0000
+Message-ID: <87280.c625933420@nixpkgs.nixlore.dev>
+In-Reply-To: <87280@nixpkgs.nixlore.dev>
+References: <87280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87277#issuecomment-625932728
-X-GitHub-Login: CheariX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87280#issuecomment-625933420
+X-GitHub-Login: SlothOfAnarchy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What happened to the PR title? :O
-
-Sorry. I used `hub pull-request` for the first time. Didn't even notice.
+The original version also wouldn't have worked with other operating systems. I don't think this can work at all between NixOS and non-NixOS systems because the specified mbuffer path is used both on the source and target system. If we set something like `/usr/bin/mbuffer`, we will not have that available on NixOS.
