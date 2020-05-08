@@ -1,27 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/nsswitch cleanup nss modules
-Date: Fri, 08 May 2020 16:48:26 +0000
-Message-ID: <87016.rc422250475@nixpkgs.nixlore.dev>
-In-Reply-To: <87016.rc421434339@nixpkgs.nixlore.dev>
-References: <87016@nixpkgs.nixlore.dev> <87016.rc421434339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ulauncher: 5.7.3 -> 5.7.5
+Date: Fri, 08 May 2020 17:21:20 +0000
+Message-ID: <86995.c625924961@nixpkgs.nixlore.dev>
+In-Reply-To: <86995@nixpkgs.nixlore.dev>
+References: <86995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016#discussion_r422250475
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86995#issuecomment-625924961
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -829,16 +829,9 @@ in
-> [...]
-> -    # LD_LIBRARY_PATH), which is why it's usually a very good idea to have nscd
-> -    # enabled (also see the config.nscd.enable description).
-> -    # While there is already an assertion in place complaining loudly about
-> -    # having nssModules configured and nscd disabled, for some reason we still
-> -    # check for nscd being enabled before adding to nssModules.
-> -    system.nssModules = optional config.services.nscd.enable systemd.out;
-> -    system.nssDatabases = mkIf config.services.nscd.enable {
-> +    # enable the systemd-provided nss modules
+> Is there something I need to do to set up ulauncher to test it?
 
-The comment in `nsswitch.nix` is essentially what explains why we need to pass nss modules via nscd, and why it's a bad idea to not do it. I could just drop this comment here, as it just writes what's written again in code immediately afterwards.
+My understanding is that ulauncher needs to be installed with `nix-env` or put in the system packages list because I don't think `nix-build` populates `/run/current-system/sw/share/ulauncher` 
+ or `$HOME/.nix-profile/share/ulauncher`.
+
+https://github.com/NixOS/nixpkgs/blob/bee6c1a445a622d02dcf3eff2b81e660e23d2bf4/pkgs/applications/misc/ulauncher/0001-Adjust-get_data_path-for-NixOS.patch#L1-L10
