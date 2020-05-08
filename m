@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syncthing: 1.4.2 -> 1.5.0, install desktop menu link to GUI
-Date: Wed, 06 May 2020 15:28:04 +0000
-Message-ID: <83974.c624718082@nixpkgs.nixlore.dev>
-In-Reply-To: <83974@nixpkgs.nixlore.dev>
-References: <83974@nixpkgs.nixlore.dev>
+Subject: Re: darcs is broken, so packages relying on `fetchdarcs` cannot be fetched
+Date: Fri, 08 May 2020 00:10:20 +0000
+Message-ID: <83718.c625559081@nixpkgs.nixlore.dev>
+In-Reply-To: <83718@nixpkgs.nixlore.dev>
+References: <83718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83974#issuecomment-624718082
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83718#issuecomment-625559081
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.5.0 is already in master, hence the merge conflict.
+It appears that `darcs` is now fixed.
