@@ -1,25 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgpiod: add patch fixing cross-compilation
-Date: Fri, 08 May 2020 14:33:56 +0000
-Message-ID: <86645.rc422178550@nixpkgs.nixlore.dev>
-In-Reply-To: <86645.rc422178216@nixpkgs.nixlore.dev>
-References: <86645@nixpkgs.nixlore.dev> <86645.rc422178216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/nsswitch cleanup nss modules
+Date: Fri, 08 May 2020 16:48:26 +0000
+Message-ID: <87016.rc422250475@nixpkgs.nixlore.dev>
+In-Reply-To: <87016.rc421434339@nixpkgs.nixlore.dev>
+References: <87016@nixpkgs.nixlore.dev> <87016.rc421434339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86645#discussion_r422178550
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016#discussion_r422250475
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgpiod/default.nix b/pkgs/development/libraries/libgpiod/default.nix
-> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
->      sha256 = "14iv8iwyvfznyifhkqz1bjh24dvb03gmpjn8v3fs6h734l93vvw5";
->    };
->  
-> +  patches = [
-> +    # cross compiling fix
-> +    # https://github.com/brgl/libgpiod/pull/45
-> +    ./0001-Drop-AC_FUNC_MALLOC-and-_REALLOC-and-check-for-them-.patch
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -829,16 +829,9 @@ in
+> [...]
+> -    # LD_LIBRARY_PATH), which is why it's usually a very good idea to have nscd
+> -    # enabled (also see the config.nscd.enable description).
+> -    # While there is already an assertion in place complaining loudly about
+> -    # having nssModules configured and nscd disabled, for some reason we still
+> -    # check for nscd being enabled before adding to nssModules.
+> -    system.nssModules = optional config.services.nscd.enable systemd.out;
+> -    system.nssDatabases = mkIf config.services.nscd.enable {
+> +    # enable the systemd-provided nss modules
 
-Since the patched is merged though, this should be fine.
+The comment in `nsswitch.nix` is essentially what explains why we need to pass nss modules via nscd, and why it's a bad idea to not do it. I could just drop this comment here, as it just writes what's written again in code immediately afterwards.
