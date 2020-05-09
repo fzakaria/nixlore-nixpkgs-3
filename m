@@ -1,15 +1,23 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gccemacs packaging
-Date: Sat, 09 May 2020 22:06:45 +0000
-Message-ID: <87400.c626241507@nixpkgs.nixlore.dev>
-In-Reply-To: <87400@nixpkgs.nixlore.dev>
-References: <87400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: allow newer versions of libsignal-protocol-c
+Date: Sat, 09 May 2020 22:45:28 +0000
+Message-ID: <87283.rc422555553@nixpkgs.nixlore.dev>
+In-Reply-To: <87283.rc422437477@nixpkgs.nixlore.dev>
+References: <87283@nixpkgs.nixlore.dev> <87283.rc422437477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400#issuecomment-626241507
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87283#discussion_r422555553
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, I have not yet noticed any startup slowness in my setup -- though since I use an emacs daemon and emacsclient, I've only started it up once or twice, and since that daemon boots with systemd user mode at startup it's usually up by the time I look at it ;)
+> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+> @@ -62,6 +62,10 @@ stdenv.mkDerivation rec {
+>      librsvg
+>    ];
+>  
+> +  patches = [
+> +    ./signal-2.3.3.patch
+
+Thanks for pointing this out. I fixed this.
