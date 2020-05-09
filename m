@@ -1,39 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.pyhcl: 0.4.2 -> 0.4.4
-Date: Sat, 09 May 2020 09:43:49 +0000
-Message-ID: <87356.patch.01a19a598ee1@nixpkgs.nixlore.dev>
-In-Reply-To: <87356@nixpkgs.nixlore.dev>
-References: <87356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/gitdaemon: fix spurious test failures due to flaky network
+Date: Sat, 09 May 2020 09:48:52 +0000
+Message-ID: <87357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87356/commits/01a19a598ee1762abc15fed2b259e5befa8bc4c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87357
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyhcl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyhcl/default.nix b/pkgs/development/python-modules/pyhcl/default.nix
-index d3e0da07868b..62d40e368efc 100644
---- a/pkgs/development/python-modules/pyhcl/default.nix
-+++ b/pkgs/development/python-modules/pyhcl/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyhcl";
--  version = "0.4.2";
-+  version = "0.4.4";
-   disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-     owner = "virtuald";
-     repo = pname;
-     rev = version;
--    sha256 = "01y5fn3pis43i0w0858wmrc8azfinp07a16ixglmg28gg07c0zkd";
-+    sha256 = "0rcpx4vvj2c6wxp31vay7a2xa5p62kabi91vps9plj6710yz29nc";
-   };
- 
-   # https://github.com/virtuald/pyhcl/blob/51a7524b68fe21e175e157b8af931016d7a357ad/setup.py#L64
+This test is sometimes flaky on hydra as at the time of the `git clone`
+the network isn't really configured yet[1]. That problem doesn't seem to
+occur locally but if you run it on a machine with high enough load (such
+as hydra build machines). Hopefully this will make the test not flaky
+anymore.
+
+[1] https://hydra.nixos.org/build/118710378/nixlog/21/raw
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87357
+base-commit: b1f802994e58657de2ea1ffc7dc57a830ecee17a
