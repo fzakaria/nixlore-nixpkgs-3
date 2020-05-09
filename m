@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.django-cors-headers: 3.2.0 -> 3.2.1
-Date: Sat, 09 May 2020 10:07:59 +0000
-Message-ID: <87361.patch.c12923b29aae@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python3Packages.django-dynamic-preferences: 1.8 -> 1.8.1
+Date: Sat, 09 May 2020 10:08:00 +0000
+Message-ID: <87361.patch.3d63ded66441@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/c12923b29aaea3b0091f3115b9f0e2d370930917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/3d63ded66441f0c7586d3d5b8d19085f88a5dd1c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-cors-headers/default.nix            | 4 ++--
+ .../python-modules/django-dynamic-preferences/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-cors-headers/default.nix b/pkgs/development/python-modules/django-cors-headers/default.nix
-index 6e699391705a..879e73c11e22 100644
---- a/pkgs/development/python-modules/django-cors-headers/default.nix
-+++ b/pkgs/development/python-modules/django-cors-headers/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/django-dynamic-preferences/default.nix b/pkgs/development/python-modules/django-dynamic-preferences/default.nix
+index 5d50c628920c..d18f5924fdcc 100644
+--- a/pkgs/development/python-modules/django-dynamic-preferences/default.nix
++++ b/pkgs/development/python-modules/django-dynamic-preferences/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "django-cors-headers";
--  version = "3.2.0";
-+  version = "3.2.1";
+   pname = "django-dynamic-preferences";
+-  version = "1.8";
++  version = "1.8.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "84933651fbbde8f2bc084bef2f077b79db1ec1389432f21dd661eaae6b3d6a95";
-+    sha256 = "a5960addecc04527ab26617e51b8ed42f0adab4594b24bb0f3c33e2bd3857c3f";
+-    sha256 = "1v7mf48gb2qmmks3ifnhkh0vfd7hpvx5v81ypc9cqy35n3ir0q4a";
++    sha256 = "727f71f865ff29df93c01a0a1686af0dca19776ee786f876ea0ae7e062719b24";
    };
  
-   propagatedBuildInputs = [ django ];
+   propagatedBuildInputs = [ six django persisting-theory ]; 
