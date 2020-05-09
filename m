@@ -1,17 +1,21 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gccemacs packaging
-Date: Sat, 09 May 2020 16:47:20 +0000
-Message-ID: <87400.c626204108@nixpkgs.nixlore.dev>
-In-Reply-To: <87400@nixpkgs.nixlore.dev>
-References: <87400@nixpkgs.nixlore.dev>
+Subject: Re: Cannot find `~/.config/nixpkgs/config.nix` by following the documentation in `python.section.md`
+Date: Sat, 09 May 2020 16:48:32 +0000
+Message-ID: <87094.c626204294@nixpkgs.nixlore.dev>
+In-Reply-To: <87094@nixpkgs.nixlore.dev>
+References: <87094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400#issuecomment-626204108
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87094#issuecomment-626204294
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed (see point (3) above)!  I'm actually using the emacs overlay pretty heavily myself, and once I get this fully working in the bhipple NUR I'll send a PR.  
+>  Should we go to python37 or python38?
 
-I didn't realize we have a full blown Hydra and binary cache for this; that's awesome!
+`python38`, it will also become the new default for 20.09.
+
+> ...proposal...
+
+Seems reasonable to me. I think I originally wrote it with the idea that "installing" seems more natural for users, so let's deal with that first.
