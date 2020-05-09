@@ -1,27 +1,34 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "rpearce" <rpearce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] hackagePackages.neuron: Fix build
-Date: Sat, 09 May 2020 17:00:55 +0000
-Message-ID: <87206.rc422520185@nixpkgs.nixlore.dev>
-In-Reply-To: <87206.rc422218793@nixpkgs.nixlore.dev>
-References: <87206@nixpkgs.nixlore.dev> <87206.rc422218793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bashcards v0.1.2
+Date: Sat, 09 May 2020 17:02:08 +0000
+Message-ID: <87408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87206#discussion_r422520185
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87408
+X-GitHub-Login: rpearce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -730,4 +730,29 @@ self: super: builtins.intersectAttrs super {
-> [...]
-> +        # Temporarily deliver source from maralorns cloud to test before next neuron release
-> +        url = "https://cloud.maralorn.de/s/SktzC25ZJccH84n/download";
-> +        name = "neuron-0.3.1.0.tar.gz";
-> +        sha256 = "0dcn4rh21yd1q3l40yfjsm6hcca621r8dh944cqvjh2bw6bxv2mi";
-> +      };
-> +      # neuron expects the neuron-search script to be in PATH at built-time.
-> +      executableHaskellDepends = drv.executableHaskellDepends or [ ] ++ [
-> +        (pkgs.runCommand "neuron-search" {
+###### Motivation for this change
+Adds a bash CLI tool I created to practice flash cards (https://github.com/rpearce/bashcards). This is my first new package submission, so please let me know what I can do better.
 
-TIL: Setting PATH in preBuild does not work, but it works in preConfigure or postUnpack.
+###### Things done
+
+✅  Tested using `nix-env -i bashcards -f path/to/my/nixpkgs` on macOS Catalina
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87408
+base-commit: 17812e653d89c46d68b7b10e290b1c16758f4e47
