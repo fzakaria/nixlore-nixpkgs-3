@@ -1,36 +1,46 @@
-From: "Dominik Honnef" <dominik@honnef.co>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] luminance-hdr: use Qt5's mkDerivation
-Date: Sat, 09 May 2020 19:36:58 +0000
-Message-ID: <87421.patch.3add50e56db4@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] nixosTests.networking.virtual: fix with networkd
+Date: Sat, 09 May 2020 19:36:59 +0000
+Message-ID: <87421.patch.897182cdaf58@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/3add50e56db4a618c19889652e92ef79b3e631bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/897182cdaf580f238a5660aef7d70827480aa7a2
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b233a19fe10a8bf73381a2b1194d3836ed3d0cba)
----
- pkgs/applications/graphics/luminance-hdr/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+We only need to wait for network.target to get up, and the
+network-addresses-${interfaceName} units are scripted networking only.
 
-diff --git a/pkgs/applications/graphics/luminance-hdr/default.nix b/pkgs/applications/graphics/luminance-hdr/default.nix
-index 94899c937a86..73a1316d3d4f 100644
---- a/pkgs/applications/graphics/luminance-hdr/default.nix
-+++ b/pkgs/applications/graphics/luminance-hdr/default.nix
-@@ -1,9 +1,10 @@
--{ stdenv, cmake, fetchFromGitHub, pkgconfig, boost, exiv2, fftwFloat, gsl
-+{ stdenv, mkDerivation, cmake, fetchFromGitHub, pkgconfig
-+, boost, exiv2, fftwFloat, gsl
- , ilmbase, lcms2, libraw, libtiff, openexr
- , qtbase, qtdeclarative, qttools, qtwebengine, eigen
- }:
+(cherry picked from commit a501abd5499d8f82f0991a7b78bcbc4169b0537f)
+ZHF: #80379
+Fix a failing test.
+---
+ nixos/tests/networking.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+index 0a6507d2dc88..fd6a60fa9f35 100644
+--- a/nixos/tests/networking.nix
++++ b/nixos/tests/networking.nix
+@@ -471,7 +471,7 @@ let
  
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "luminance-hdr";
-   version = "2.6.0";
+         with subtest("Wait for networking to come up"):
+             machine.start()
+-            machine.wait_for_unit("network-online.target")
++            machine.wait_for_unit("network.target")
  
+         with subtest("Test interfaces set up"):
+             list = machine.succeed("ip tuntap list | sort").strip()
+@@ -486,7 +486,7 @@ let
+             """.format(
+                 list, targetList
+             )
+-
++        '' + optionalString (!networkd) ''
+         with subtest("Test interfaces clean up"):
+             machine.succeed("systemctl stop network-addresses-tap0")
+             machine.sleep(10)
