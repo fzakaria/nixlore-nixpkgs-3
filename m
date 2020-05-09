@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib: add makeOverridableWithName + build*Package overrides
-Date: Sat, 09 May 2020 15:14:34 +0000
-Message-ID: <87394.c626190768@nixpkgs.nixlore.dev>
-In-Reply-To: <87394@nixpkgs.nixlore.dev>
-References: <87394@nixpkgs.nixlore.dev>
+Subject: Re: Cannot find `~/.config/nixpkgs/config.nix` by following the documentation in `python.section.md`
+Date: Sat, 09 May 2020 15:19:26 +0000
+Message-ID: <87094.c626191455@nixpkgs.nixlore.dev>
+In-Reply-To: <87094@nixpkgs.nixlore.dev>
+References: <87094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87394#issuecomment-626190768
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87094#issuecomment-626191455
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good initiative! *But...*. Do we actually *need* another override option? Maybe we should just ensure the custom builders use `.overrideAttrs`?
+There might be an actionable item here: a user has reported some confusion with the manual, so we should take a quick scan through the python section of the manual and see if it can be improved.  Since it's in simple markdown that's easy to do in emacs :heart_eyes: 
 
-I still need to extend this, but please have a look at the RFC regarding this topic https://github.com/NixOS/rfcs/pull/67. Please also have a look at the links in the PR which may give more context.
+In particular, I think we should move the documentation about the ad-hoc python environments with `nix-shell` up to the first section of the manual, since that's what people will want to start with when playing for the first time.  The portions about writing nix expressions are more heavyweight and might scare someone off who's just starting.
