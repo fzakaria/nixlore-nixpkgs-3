@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.deprecated: 1.2.8 -> 1.2.9
-Date: Sat, 09 May 2020 02:17:28 +0000
-Message-ID: <87317.patch.2d947dab0bba@nixpkgs.nixlore.dev>
-In-Reply-To: <87317@nixpkgs.nixlore.dev>
-References: <87317@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_build-bazel-package:_switch_hash_mode_to_?= =?utf-8?q?=E2=80=9Cflat=E2=80=9D?=
+Date: Sat, 09 May 2020 02:20:13 +0000
+Message-ID: <87314.rc422442355@nixpkgs.nixlore.dev>
+In-Reply-To: <87314.patch.1e19cc37bd7b@nixpkgs.nixlore.dev>
+References: <87314@nixpkgs.nixlore.dev> <87314.patch.1e19cc37bd7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87317/commits/2d947dab0bbaefb59b509752b3797d966353a1be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87314#discussion_r422442355
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/deprecated/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+> @@ -42,7 +42,7 @@ in stdenv.mkDerivation (fBuildAttrs // {
+>    inherit name bazelFlags bazelBuildFlags bazelFetchFlags bazelTarget;
+>  
+>    deps = stdenv.mkDerivation (fFetchAttrs // {
+> -    name = "${name}-deps";
+> +    name = "${name}-deps.tar.gz";
+>      inherit bazelFlags bazelBuildFlags bazelFetchFlags bazelTarget;
 
-diff --git a/pkgs/development/python-modules/deprecated/default.nix b/pkgs/development/python-modules/deprecated/default.nix
-index 6c338ce6dc28..3411247599e3 100644
---- a/pkgs/development/python-modules/deprecated/default.nix
-+++ b/pkgs/development/python-modules/deprecated/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "Deprecated";
--  version = "1.2.8";
-+  version = "1.2.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "029mr75wgah0z1ilsf3vf3dmjn65y4fy1jgq5qny2qsb9hvwbblw";
-+    sha256 = "1k7c5kkh8jxxqdm0cbcvmhn3mwj0rcjwapwbzmm5r04n78lpvwqc";
-   };
- 
-   propagatedBuildInputs = [ wrapt ];
+```suggestion
+    inherit bazelFlags bazelBuildFlags bazelFetchFlags bazelTarget;
+    
+    impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+```
+Since we're building a fixed output derivation fetching off the internet, the Bazel fetcher should have this like all the others do.
