@@ -1,17 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VS Code: MS
-Date: Sat, 09 May 2020 07:03:11 +0000
-Message-ID: <87064.c626118869@nixpkgs.nixlore.dev>
-In-Reply-To: <87064@nixpkgs.nixlore.dev>
-References: <87064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.elementpath: 1.4.3 -> 1.4.4
+Date: Sat, 09 May 2020 07:03:49 +0000
+Message-ID: <87333.merged.1589007829@nixpkgs.nixlore.dev>
+In-Reply-To: <87333@nixpkgs.nixlore.dev>
+References: <87333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87064#issuecomment-626118869
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87333
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eadwu I managed to get it working: https://discourse.nixos.org/t/vs-code-liveshare/7022/2
-
-I wonder if something like this wrapper should be used by default for vscode? (not vscodium)
+Merged into master as b6f9567bbf4355898d767955a51a3d1cff43ddae.
