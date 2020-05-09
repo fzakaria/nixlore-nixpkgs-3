@@ -1,58 +1,65 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] freeradius: make debug logging optional
-Date: Sat, 09 May 2020 19:36:50 +0000
-Message-ID: <87421.patch.9f0f06ac8beb@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] Revert "riot-desktop: wrap with wrapGAppsHook"
+Date: Sat, 09 May 2020 19:36:51 +0000
+Message-ID: <87421.patch.3ad8596931f9@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/9f0f06ac8beb8852d7ab3c5732e1c008c312f38d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/3ad8596931f96ea6cb77f90efad50f45b4899a97
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0587329191ace2463c2880006baebbb3889d07bc)
----
- nixos/modules/services/networking/freeradius.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+This reverts commit fe6addbbf717d4977434e81acd7535c3b074e3a3.
 
-diff --git a/nixos/modules/services/networking/freeradius.nix b/nixos/modules/services/networking/freeradius.nix
-index e192b70c129c..3a94c6807107 100644
---- a/nixos/modules/services/networking/freeradius.nix
-+++ b/nixos/modules/services/networking/freeradius.nix
-@@ -17,7 +17,8 @@ let
-     '';
+(cherry picked from commit 3abd151f8ebcf84576687a68e4e8dc47950000a1)
+---
+ .../instant-messengers/riot/riot-desktop.nix    | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
+index 37fcafd961ae..e01914ffc335 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
+@@ -1,7 +1,6 @@
+ { stdenv, fetchFromGitHub
+ , makeWrapper, makeDesktopItem, mkYarnPackage
+-, electron_7, riot-web, gtk3
+-, wrapGAppsHook, glib
++, electron_7, riot-web
+ }:
+ # Notes for maintainers:
+ # * versions of `riot-web` and `riot-desktop` should be kept in sync.
+@@ -27,14 +26,7 @@ in mkYarnPackage rec {
+   packageJSON = ./riot-desktop-package.json;
+   yarnNix = ./riot-desktop-yarndeps.nix;
  
-     serviceConfig = {
--        ExecStart = "${pkgs.freeradius}/bin/radiusd -f -d ${cfg.configDir} -l stdout -xx";
-+        ExecStart = "${pkgs.freeradius}/bin/radiusd -f -d ${cfg.configDir} -l stdout" +
-+                    optionalString cfg.debug " -xx";
-         ExecReload = [
-           "${pkgs.freeradius}/bin/radiusd -C -d ${cfg.configDir} -l stdout"
-           "${pkgs.coreutils}/bin/kill -HUP $MAINPID"
-@@ -41,6 +42,16 @@ let
-       '';
-     };
+-  nativeBuildInputs = [ wrapGAppsHook ];
+-
+-  extraBuildInputs = [
+-    glib
+-    gtk3
+-  ];
+-
+-  dontWrapGApps = true;
++  nativeBuildInputs = [ makeWrapper ];
  
-+    debug = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Whether to enable debug logging for freeradius (-xx
-+        option). This should not be left on, since it includes
-+        sensitive data such as passwords in the logs.
-+      '';
-+    };
-+
-   };
+   installPhase = ''
+     # resources
+@@ -54,13 +46,10 @@ in mkYarnPackage rec {
+     # desktop item
+     mkdir -p "$out/share"
+     ln -s "${desktopItem}/share/applications" "$out/share/applications"
+-  '';
  
- in
-@@ -66,6 +77,7 @@ in
-     };
+-  postFixup = ''
+     # executable wrapper
+     makeWrapper '${electron}/bin/electron' "$out/bin/${executableName}" \
+-      --add-flags "$out/share/riot/electron" \
+-      "''${gappsWrapperArgs[@]}"
++      --add-flags "$out/share/riot/electron"
+   '';
  
-     systemd.services.freeradius = freeradiusService cfg;
-+    warnings = optional cfg.debug "Freeradius debug logging is enabled. This will log passwords in plaintext to the journal!";
- 
-   };
- 
+   # Do not attempt generating a tarball for riot-web again.
