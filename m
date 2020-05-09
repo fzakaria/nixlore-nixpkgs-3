@@ -1,37 +1,58 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] kernel: keep signing certificates
-Date: Sat, 09 May 2020 20:26:12 +0000
-Message-ID: <87426.patch.14b711cb6d42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] kernel/autoModuleSignHook: init
+Date: Sat, 09 May 2020 20:26:13 +0000
+Message-ID: <87426.patch.ed6e166d027e@nixpkgs.nixlore.dev>
 In-Reply-To: <87426@nixpkgs.nixlore.dev>
 References: <87426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87426/commits/14b711cb6d42d8f128168a36dcdb5840411c6593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87426/commits/ed6e166d027e63d98d4bf73907bfca906f721d1f
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/manual-config.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/os-specific/linux/kernel/sign-module.sh | 14 ++++++++++++++
+ pkgs/top-level/all-packages.nix              |  7 +++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/kernel/sign-module.sh
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index c2f137183082..e1d4c731af6a 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -236,6 +236,14 @@ let
-         # from drivers/ in the future; it adds 50M to keep all of its
-         # headers on 3.10 though.
- 
-+        # Keep generated certificates to sign out of tree modules
-+        mkdir -p $dev/lib/modules/${modDirVersion}/build/certs
-+        for f in certs/signing_key.pem certs/signing_key.x509; do
-+          if [ -f "$buildRoot/$f" ]; then
-+            cp $buildRoot/$f $dev/lib/modules/${modDirVersion}/build/certs
-+          fi
-+        done
+diff --git a/pkgs/os-specific/linux/kernel/sign-module.sh b/pkgs/os-specific/linux/kernel/sign-module.sh
+new file mode 100644
+index 000000000000..52ba0b5b1396
+--- /dev/null
++++ b/pkgs/os-specific/linux/kernel/sign-module.sh
+@@ -0,0 +1,14 @@
++preInstallPhases+=" moduleSignPhase"
 +
-         chmod u+w -R ..
-         arch=$(cd $dev/lib/modules/${modDirVersion}/build/arch; ls)
++moduleSignPhase() {
++    runHook preModuleSign
++
++    if [ ! -z "@hash@" ] && [ -f "@kernel@/certs/signing_key.pem" ] && [ -f "@kernel@/certs/signing_key.x509" ]; then
++      for mod in `find -name '*.ko'`; do
++        echo "signing '$mod'"
++        @kernel@/scripts/sign-file @hash@ @kernel@/certs/signing_key.pem @kernel@/certs/signing_key.x509 "$mod"
++      done
++    fi
++
++    runHook postModuleSign
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b080f3d3b819..6d5c7ce702a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18840,6 +18840,13 @@ in
+     inherit (kernel) isXen isZen isHardened isLibre;
+     inherit (kernel) kernelOlder kernelAtLeast;
+ 
++    autoModuleSignHook = makeSetupHook
++      { substitutions =
++        { kernel = kernel.dev + "/lib/modules/${kernel.modDirVersion}/build";
++          hash = if (kernel.configfile.structuredConfig ? MODULE_SIG_HASH)
++            then kernel.configfile.structuredConfig.MODULE_SIG_HASH.freeform else ""; }; }
++      ../os-specific/linux/kernel/sign-module.sh;
++
+     # Obsolete aliases (these packages do not depend on the kernel).
+     inherit (pkgs) odp-dpdk pktgen; # added 2018-05
  
