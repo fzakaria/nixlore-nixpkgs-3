@@ -1,19 +1,31 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: Fix build issue due to open-watcom-bin
-Date: Sat, 09 May 2020 12:06:57 +0000
-Message-ID: <87273.c626166060@nixpkgs.nixlore.dev>
-In-Reply-To: <87273@nixpkgs.nixlore.dev>
-References: <87273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urserver: init at 3.6.0.745
+Date: Sat, 09 May 2020 12:10:41 +0000
+Message-ID: <87369.rc422488228@nixpkgs.nixlore.dev>
+In-Reply-To: <87369.rc422485260@nixpkgs.nixlore.dev>
+References: <87369@nixpkgs.nixlore.dev> <87369.rc422485260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87273#issuecomment-626166060
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369#discussion_r422488228
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @blitz do you have any idea on why I was still able to build it before this PR, but it fails on some machines?
+> diff --git a/nixos/modules/services/x11/urserver.nix b/nixos/modules/services/x11/urserver.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    environment.systemPackages = [ pkgs.urserver ];
+> +
+> +    systemd.services.urserver = {
 
-@flokli It depends on how the stat system call behaves. The EOVERFLOW case is triggered when certain fields in the legacy `struct stat` cannot represent values. For example, an inode number that doesn't fit in a 16-bit value triggers `EOVERFLOW` for the legacy stat system call: https://elixir.bootlin.com/linux/v5.4.39/source/fs/stat.c#L226 And 16-bit inode numbers seem ridiculously small these days...
+Maybe `udev` rules, or some `systemd` configuration can make this possible.
 
-There are other paths that trigger EOVERFLOW for stat, but the outcome is the same.
+Another option, if this application doesn't make sense to run as a desktop user, might be `DynamicUser`.
+
+Without knowing details of the software it is hard to know what the best solution is, so take these suggestions as just that: suggestions.
