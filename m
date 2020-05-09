@@ -1,37 +1,39 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.avro-python3: 1.9.1 -> 1.9.2.1
+Subject: [PATCH 1/2] python27Packages.mail-parser: 3.9.3 -> 3.12.0
 Date: Sat, 09 May 2020 10:07:37 +0000
-Message-ID: <87361.patch.fdd49e1fe5a2@nixpkgs.nixlore.dev>
-In-Reply-To: <87361@nixpkgs.nixlore.dev>
-References: <87361@nixpkgs.nixlore.dev>
+Message-ID: <87362.patch.c8ebcded8939@nixpkgs.nixlore.dev>
+In-Reply-To: <87362@nixpkgs.nixlore.dev>
+References: <87362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/fdd49e1fe5a297fee4aeb16290f151b85ad2586e
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87362/commits/c8ebcded893940f7d064d41cb40806667713f104
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/avro-python3/default.nix | 4 ++--
+ pkgs/development/python-modules/mail-parser/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/avro-python3/default.nix b/pkgs/development/python-modules/avro-python3/default.nix
-index 3efb1dd00694..1ec3d296222c 100644
---- a/pkgs/development/python-modules/avro-python3/default.nix
-+++ b/pkgs/development/python-modules/avro-python3/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/mail-parser/default.nix b/pkgs/development/python-modules/mail-parser/default.nix
+index fe68b507ecf4..2e82b3d3e846 100644
+--- a/pkgs/development/python-modules/mail-parser/default.nix
++++ b/pkgs/development/python-modules/mail-parser/default.nix
+@@ -2,14 +2,14 @@
  
  buildPythonPackage rec {
-   pname = "avro-python3";
--  version = "1.9.1";
-+  version = "1.9.2.1";
-   disabled = !isPy3k;
+   pname = "mail-parser";
+-  version = "3.9.3";
++  version = "3.12.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "daab2cea71b942a1eb57d700d4a729e9d6cd93284d4dd4d65a378b9f958aa0d2";
-+    sha256 = "ca1e77a3da5ac98e8833588f71fb2e170b38e34787ee0e04920de0e9470b7d32";
+   # no tests in PyPI tarball
+   src = fetchFromGitHub {
+     owner = "SpamScope";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0v6hgsz6yvp6csgx4y440ksqj24rdsd06vyfqcihiy3dfvp9229y";
++    sha256 = "0p851jlly6bzcs70kd1lcjwmg4scwh1icymfc0f2y6rkh4kfsdhk";
    };
  
-   doCheck = false;        # No such file or directory: './run_tests.py
+   LC_ALL = "en_US.utf-8";
