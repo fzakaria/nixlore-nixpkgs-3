@@ -1,35 +1,57 @@
-From: "ccellado" <ccellado@users.noreply.github.com>
+From: "ccellado" <annplague@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] phpPackages: phpmd
-Date: Sat, 09 May 2020 13:24:39 +0000
-Message-ID: <87387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php.packages.phpmd: init at 2.8.2
+Date: Sat, 09 May 2020 13:24:40 +0000
+Message-ID: <87387.patch.2316f9bb869d@nixpkgs.nixlore.dev>
+In-Reply-To: <87387@nixpkgs.nixlore.dev>
+References: <87387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87387/commits/2316f9bb869d56e47f58a82e8d64b18d6238b57a
 X-GitHub-Login: ccellado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add phpmd package.
-
-###### Things done
-
-Package added.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87387
-base-commit: 024a6dc45b6bcefa5b1886a27de01f38f2eb19e5
+ pkgs/top-level/php-packages.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 43c4e5fc90d9..359b006cb8c4 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -202,7 +202,34 @@ in
+         maintainers = with maintainers; [ javaguirre ] ++ teams.php.members;
+       };
+     };
++ 
++    phpmd = mkDerivation rec {
++      version = "2.8.2";
++      pname = "phpmd";
+ 
++      src = pkgs.fetchurl {
++        url = "https://github.com/phpmd/phpmd/releases/download/${version}/phpmd.phar";
++        sha256 = "1i8qgzxniw5d8zjpypalm384y7qfczapfq70xmg129laq6xiqlqb";
++      };
++
++      phases = [ "installPhase" ];
++      buildInputs = [ pkgs.makeWrapper ];
++
++      installPhase = ''
++        mkdir -p $out/bin
++        install -D $src $out/libexec/phpmd/phpmd.phar
++        makeWrapper ${php}/bin/php $out/bin/phpmd \
++          --add-flags "$out/libexec/phpmd/phpmd.phar"
++      '';
++
++      meta = with pkgs.lib; {
++        description = "PHP code quality analyzer";
++        license = licenses.bsd3;
++        homepage = "https://phpmd.org/";
++        maintainers = teams.php.members;
++      };
++    };
++ 
+     phpstan = mkDerivation rec {
+       version = "0.12.19";
+       pname = "phpstan";
