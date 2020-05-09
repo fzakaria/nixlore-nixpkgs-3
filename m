@@ -1,27 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/build.nix: script to build all maintainer packages
-Date: Sat, 09 May 2020 15:09:00 +0000
-Message-ID: <86436.rc422506349@nixpkgs.nixlore.dev>
-In-Reply-To: <86436.patch.14ce8b69ed7a@nixpkgs.nixlore.dev>
-References: <86436@nixpkgs.nixlore.dev> <86436.patch.14ce8b69ed7a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.version: change pre-git to post-git on the release branch
+Date: Sat, 09 May 2020 15:12:37 +0000
+Message-ID: <86313.c626190488@nixpkgs.nixlore.dev>
+In-Reply-To: <86313@nixpkgs.nixlore.dev>
+References: <86313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86436#discussion_r422506349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86313#issuecomment-626190488
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/build.nix b/maintainers/scripts/build.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +              if result.success then result.value
-> +              else []
-> +          )
-> +          set
-> +        )
-> +      );
-> +in
-> +      packagesWith (name: pkg:
+@Infinisil Sounds good. Something to add later?
 
-Too much indentation? Try nixpkgs-fmt?
+Right now I just want to make my config compatible with NixOS 20.03 and 19.09 and I'm somewhat blocked by this.
