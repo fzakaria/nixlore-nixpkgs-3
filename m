@@ -1,27 +1,17 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: init at 0.6.3
-Date: Sat, 09 May 2020 18:36:27 +0000
-Message-ID: <86495.rc422530577@nixpkgs.nixlore.dev>
-In-Reply-To: <86495.rc422529707@nixpkgs.nixlore.dev>
-References: <86495@nixpkgs.nixlore.dev> <86495.rc422529707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/documentation: add option to generate caches
+Date: Sat, 09 May 2020 19:41:16 +0000
+Message-ID: <86489.r408678984@nixpkgs.nixlore.dev>
+In-Reply-To: <86489@nixpkgs.nixlore.dev>
+References: <86489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86495#discussion_r422530577
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86489#pullrequestreview-408678984
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Cross-platform Text Expander written in Rust";
-> +    homepage = "https://espanso.org";
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ kimat ];
-> +    platforms = platforms.all;
+Approved.
 
-Never mind, I was corrected on IRC.
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
