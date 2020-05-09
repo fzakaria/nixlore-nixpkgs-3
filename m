@@ -1,45 +1,45 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] ping: use vala_0_40
-Date: Sat, 09 May 2020 19:37:14 +0000
-Message-ID: <87421.patch.6ca86a05fb72@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] nasc: fix build
+Date: Sat, 09 May 2020 19:37:15 +0000
+Message-ID: <87421.patch.142afb8942ee@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/6ca86a05fb726f9a89f7b585d2ceacd5f77ebfce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/142afb8942ee1197a07aeb40015e1152452c4db4
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fails to build otherwise.
-
-(cherry picked from commit 10c03528c0ccbd2685fa63a313f986a7c494727b)
+(cherry picked from commit 433ea74af1afddd5441a2ea4c954cc56b4c1afa6)
 ---
- pkgs/applications/networking/ping/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/science/math/nasc/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/networking/ping/default.nix b/pkgs/applications/networking/ping/default.nix
-index 925618bbe991..b1d8984f4309 100644
---- a/pkgs/applications/networking/ping/default.nix
-+++ b/pkgs/applications/networking/ping/default.nix
-@@ -12,7 +12,9 @@
- , json-glib
- , libsoup
- , libgee
--, wrapGAppsHook }:
-+, wrapGAppsHook
-+, vala_0_40
-+}:
+diff --git a/pkgs/applications/science/math/nasc/default.nix b/pkgs/applications/science/math/nasc/default.nix
+index a49217859568..f83849747daf 100644
+--- a/pkgs/applications/science/math/nasc/default.nix
++++ b/pkgs/applications/science/math/nasc/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , pkgconfig
+ , vala
+ , gtk3
+@@ -25,6 +26,14 @@ stdenv.mkDerivation rec {
+     sha256 = "036v3dx8yasp19j88lflibqnpfi5d0nk7qkcnr80zn1lvawf4wgn";
+   };
  
- stdenv.mkDerivation rec {
-   pname = "ping";
-@@ -28,7 +30,7 @@ stdenv.mkDerivation rec {
++  patches = [
++    # fix build with gcc9
++    (fetchpatch {
++      url = "https://github.com/parnold-x/nasc/commit/46b9b80e228b6b86001bded45d85e073a9411549.patch";
++      sha256 = "1sm2aw0xhw2chk036r231nmp2f2ypxcmzggwljkn7wfzgg3h1mx3";
++    })
++  ];
++
    nativeBuildInputs = [
-     meson
-     ninja
--    vala
-+    vala_0_40
-     pkgconfig
-     python3
-     wrapGAppsHook
+     cmake
+     vala
