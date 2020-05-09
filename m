@@ -1,77 +1,57 @@
 From: "ccellado" <annplague@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vips new
-Date: Sat, 09 May 2020 13:04:26 +0000
-Message-ID: <87385.patch.d9c930b9ac57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] phpmd
+Date: Sat, 09 May 2020 13:04:27 +0000
+Message-ID: <87385.patch.eb755cd9188a@nixpkgs.nixlore.dev>
 In-Reply-To: <87385@nixpkgs.nixlore.dev>
 References: <87385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87385/commits/d9c930b9ac576bd18805be166bb8459833c98434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87385/commits/eb755cd9188ab4c7aed5bd1ccb65423861be0913
 X-GitHub-Login: ccellado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/vips/default.nix | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ pkgs/top-level/php-packages.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
-index 8546c4e8182a..1bfb2f880204 100644
---- a/pkgs/tools/graphics/vips/default.nix
-+++ b/pkgs/tools/graphics/vips/default.nix
-@@ -12,9 +12,10 @@
- , libjpeg
- , libgsf
- , libexif
-+, libheif
- , ApplicationServices
- , python27
--, libpng ? null
-+, libpng
- , fetchFromGitHub
- , fetchpatch
- , autoreconfHook
-@@ -25,7 +26,7 @@
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 43c4e5fc90d9..a5733c9919ab 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -202,7 +202,34 @@ in
+         maintainers = with maintainers; [ javaguirre ] ++ teams.php.members;
+       };
+     };
++ 
++    phpmd = mkDerivation rec {
++      version = "2.8.2";
++      pname = "phpmd";
  
- stdenv.mkDerivation rec {
-   pname = "vips";
--  version = "8.9.1";
-+  version = "8.9.2";
- 
-   outputs = [ "bin" "out" "man" "dev" ];
- 
-@@ -33,7 +34,7 @@ stdenv.mkDerivation rec {
-     owner = "libvips";
-     repo = "libvips";
-     rev = "v${version}";
--    sha256 = "01vgvzlygg3fzpinb0x1rdm2sqvnqxmvxbnlbg73ygdadv3l2s0v";
-+    sha256 = "0pgvcp5yjk96izh7kjfprjd9kddx7zqrwwhm8dyalhrwbmj6c2q5";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     extraPostFetch = ''
-@@ -41,15 +42,6 @@ stdenv.mkDerivation rec {
-     '';
-   };
- 
--  patches = [
--    # autogen.sh should not run configure
--    # https://github.com/libvips/libvips/pull/1566
--    (fetchpatch {
--      url = "https://github.com/libvips/libvips/commit/97a92e0e6abab652fdf99313b138bfd77d70deb4.patch";
--      sha256 = "0w1sm5wmvfp8svdpk8mz57c1n6zzy3snq0g2f8yxjamv0d2gw2dp";
--    })
--  ];
--
-   nativeBuildInputs = [
-     pkgconfig
-     autoreconfHook
-@@ -69,6 +61,8 @@ stdenv.mkDerivation rec {
-     libjpeg
-     libgsf
-     libexif
-+    libheif
-+    libpng
-     python27
-     libpng
-     expat
++      src = pkgs.fetchurl {
++        url = "https://github.com/phpmd/phpmd/releases/download/${version}/phpmd.phar";
++        sha256 = "1i8qgzxniw5d8zjpypalm384y7qfczapfq70xmg129laq6xiqlqb";
++      };
++
++      phases = [ "installPhase" ];
++      buildInputs = [ pkgs.makeWrapper ];
++
++      installPhase = ''
++        mkdir -p $out/bin
++        install -D $src $out/libexec/phpmd/phpmd.phar
++        makeWrapper ${php}/bin/php $out/bin/phpmd \
++          --add-flags "$out/libexec/phpmd/phpmd.phar"
++      '';
++
++      meta = with pkgs.lib; {
++        description = "PHP coding quality analizer";
++        license = licenses.bsd3;
++        homepage = "https://github.com/phpmd/";
++        maintainers = teams.php.members;
++      };
++    };
++ 
+     phpstan = mkDerivation rec {
+       version = "0.12.19";
+       pname = "phpstan";
