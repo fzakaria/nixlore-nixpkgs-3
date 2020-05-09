@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.google-cloud-firestore: 1.6.0 -> 1.6.2
-Date: Sat, 09 May 2020 10:08:25 +0000
-Message-ID: <87361.patch.bbe90801d42a@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.google-cloud-iot: 0.3.0 -> 0.3.1
+Date: Sat, 09 May 2020 10:08:26 +0000
+Message-ID: <87361.patch.8a2688fbdbed@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/bbe90801d42a0031a493052aa087d9f877def5f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/8a2688fbdbed0fd16f8f8644d3f4a6b9e993b41c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google_cloud_firestore/default.nix         | 4 ++--
+ pkgs/development/python-modules/google_cloud_iot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_firestore/default.nix b/pkgs/development/python-modules/google_cloud_firestore/default.nix
-index 5d8f4b535393..04b767eaf025 100644
---- a/pkgs/development/python-modules/google_cloud_firestore/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_firestore/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/google_cloud_iot/default.nix b/pkgs/development/python-modules/google_cloud_iot/default.nix
+index fb2d2bf4a68c..e474207634e1 100644
+--- a/pkgs/development/python-modules/google_cloud_iot/default.nix
++++ b/pkgs/development/python-modules/google_cloud_iot/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-firestore";
--  version = "1.6.0";
-+  version = "1.6.2";
+   pname = "google-cloud-iot";
+-  version = "0.3.0";
++  version = "0.3.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7fec7b523ab5e1f87721ca61181114818579bb4d17de768a3993811c9d2aacfe";
-+    sha256 = "5ad4835c3a0f6350bcbbc42fd70e90f7568fca289fdb5e851888df394c4ebf80";
+-    sha256 = "6ead560b0701cf1fe11fe15fae68f09460f0d04fbafa0965fb6bd9e60775437c";
++    sha256 = "ab1070003027e28c6956cee3f11228277830d191a1c38a809c96eb0baf8be670";
    };
  
-   checkInputs = [ pytest ];
+   checkInputs = [ pytest mock ];
