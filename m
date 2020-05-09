@@ -1,37 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.kafka-python: 1.4.7 -> 2.0.1
-Date: Sat, 09 May 2020 03:25:29 +0000
-Message-ID: <87323.patch.083f598acc23@nixpkgs.nixlore.dev>
-In-Reply-To: <87323@nixpkgs.nixlore.dev>
-References: <87323@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[20.03]_build-bazel-package:_switch_hash_mode_to_?= =?utf-8?q?=E2=80=9Cflat=E2=80=9D?=
+Date: Sat, 09 May 2020 04:09:00 +0000
+Message-ID: <87324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87323/commits/083f598acc232d2060be3a76d98255b2982ae4fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87324
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kafka-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+flat hashes can be substituted through hashed-mirrors, while recursive
+hashes can’t. This is especially important for Bazel since the bazel
+fetch dependencies can come from multiple different methods (git,
+http, ftp, etc.). To do this, we create tar archives from the
+output/external directory, which is then extracted to build. All of
+the Bazel hashes are all updated.
 
-diff --git a/pkgs/development/python-modules/kafka-python/default.nix b/pkgs/development/python-modules/kafka-python/default.nix
-index 953a58950349..1c85fbd29af4 100644
---- a/pkgs/development/python-modules/kafka-python/default.nix
-+++ b/pkgs/development/python-modules/kafka-python/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, buildPythonPackage, fetchPypi, pytest, six, mock }:
- 
- buildPythonPackage rec {
--  version = "1.4.7";
-+  version = "2.0.1";
-   pname = "kafka-python";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "2f29baad4b3efe05a2bb81ac268855aa01cbc68397f15bac77b494ffd7e2cada";
-+    sha256 = "1y7ny81rihnhc8lj921d76ir4kf4aj5iy35szgim8zccxhnx96p5";
-   };
- 
-   checkInputs = [ pytest six mock ];
+Cherry-picked from 9b8ed3bd998301ecc1e8ce3ed7c54c741f4ae315
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87324
+base-commit: d6c1b566b770cf4cf0c6d4a693da6bdf28c2c3b0
