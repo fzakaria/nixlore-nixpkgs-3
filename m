@@ -1,37 +1,32 @@
 From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] dysnomia: 0.9 -> 0.9.1
-Date: Sat, 09 May 2020 19:37:01 +0000
-Message-ID: <87421.patch.8b40e8907be0@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] nixos/dysnomia: fix documentRoot property
+Date: Sat, 09 May 2020 19:37:02 +0000
+Message-ID: <87421.patch.6fd93c338992@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/8b40e8907be0b69bd541c4105cfaff3d05a93910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/6fd93c338992d9812d345110e53abb8d8ea95660
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc13460a6cc26f20887eabefe53c2c2bf94979c9)
+(cherry picked from commit 0ffb720e8cf516331b23268d02692b6873bf4012)
 ---
- pkgs/tools/package-management/disnix/dysnomia/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/dysnomia.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
-index 7b5d99bef9e7..2485becc9e57 100644
---- a/pkgs/tools/package-management/disnix/dysnomia/default.nix
-+++ b/pkgs/tools/package-management/disnix/dysnomia/default.nix
-@@ -22,10 +22,10 @@ assert enableMongoDatabase -> (mongodb != null && mongodb-tools != null);
- assert enableInfluxDatabase -> influxdb != null;
- 
- stdenv.mkDerivation {
--  name = "dysnomia-0.9";
-+  name = "dysnomia-0.9.1";
-   src = fetchurl {
--    url = https://github.com/svanderburg/dysnomia/releases/download/dysnomia-0.9/dysnomia-0.9.tar.gz;
--    sha256 = "09pk2l3pss48kvm5wvskh842vakbzmjzxzfzyw1nkqnvni130ikl";
-+    url = "https://github.com/svanderburg/dysnomia/releases/download/dysnomia-0.9.1/dysnomia-0.9.1.tar.gz";
-+    sha256 = "1rrq9jnmpsjg1rrjbnq7znm4gma2ga5j4nlykvxwkylp72dq12ks";
-   };
- 
-   preConfigure = if enableEjabberdDump then "export PATH=$PATH:${ejabberd}/sbin" else "";
+diff --git a/nixos/modules/services/misc/dysnomia.nix b/nixos/modules/services/misc/dysnomia.nix
+index 33a6fb152641..4b52963500d1 100644
+--- a/nixos/modules/services/misc/dysnomia.nix
++++ b/nixos/modules/services/misc/dysnomia.nix
+@@ -177,7 +177,7 @@ in
+       wrapper = {};
+     }
+     // lib.optionalAttrs (config.services.httpd.enable) { apache-webapplication = {
+-      documentRoot = config.services.httpd.documentRoot;
++      documentRoot = config.services.httpd.virtualHosts.localhost.documentRoot;
+     }; }
+     // lib.optionalAttrs (config.services.tomcat.axis2.enable) { axis2-webservice = {}; }
+     // lib.optionalAttrs (config.services.ejabberd.enable) { ejabberd-dump = {
