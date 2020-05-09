@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python3Packages.jeepney: 0.4.1 -> 0.4.3
-Date: Sat, 09 May 2020 10:08:39 +0000
-Message-ID: <87361.patch.d52db793f9a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3Packages.Jinja2: 2.11.1 -> 2.11.2
+Date: Sat, 09 May 2020 10:08:40 +0000
+Message-ID: <87361.patch.fefbfd50b326@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/d52db793f9a6b3448f215649231024c3dec67cfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/fefbfd50b326a3bcea3f875faa04e1ed8dce30e1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jeepney/default.nix | 4 ++--
+ pkgs/development/python-modules/jinja2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jeepney/default.nix b/pkgs/development/python-modules/jeepney/default.nix
-index f937b2b12527..1813ce8cac17 100644
---- a/pkgs/development/python-modules/jeepney/default.nix
-+++ b/pkgs/development/python-modules/jeepney/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
+index 87c44d11a8c8..42e45d162bab 100644
+--- a/pkgs/development/python-modules/jinja2/default.nix
++++ b/pkgs/development/python-modules/jinja2/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "jeepney";
--  version = "0.4.1";
-+  version = "0.4.3";
- 
-   disabled = pythonOlder "3.5";
+   pname = "Jinja2";
+-  version = "2.11.1";
++  version = "2.11.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "13806f91a96e9b2623fd2a81b950d763ee471454aafd9eb6d75dbe7afce428fb";
-+    sha256 = "3479b861cc2b6407de5188695fa1a8d57e5072d7059322469b62628869b8e36e";
+-    sha256 = "93187ffbc7808079673ef52771baa950426fd664d3aad1d0fa3e95644360e250";
++    sha256 = "89aab215427ef59c34ad58735269eb58b1a5808103067f7bb9d5836c651b3bb0";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ pytest ];
