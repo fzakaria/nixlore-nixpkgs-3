@@ -1,18 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gccemacs packaging
-Date: Sat, 09 May 2020 20:43:32 +0000
-Message-ID: <87400.c626232869@nixpkgs.nixlore.dev>
-In-Reply-To: <87400@nixpkgs.nixlore.dev>
-References: <87400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: allow newer versions of libsignal-protocol-c
+Date: Sat, 09 May 2020 20:44:57 +0000
+Message-ID: <87283.rc422543992@nixpkgs.nixlore.dev>
+In-Reply-To: <87283.rc422458096@nixpkgs.nixlore.dev>
+References: <87283@nixpkgs.nixlore.dev> <87283.rc422458096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400#issuecomment-626232869
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87283#discussion_r422543992
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The two things I can think of that might be different from other distros:
+> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+> @@ -62,6 +62,10 @@ stdenv.mkDerivation rec {
+>      librsvg
+>    ];
+>  
+> +  patches = [
+> +    ./signal-2.3.3.patch
 
-- I have tons of ELPA packages in my config (125 from /elpa/ in `load-path` + builtin paths), which get doubled when we add eln-* suffix to each one.
-- NixOS disables ld.so.cache: https://github.com/NixOS/nixpkgs/blob/3155fbff0adcd8abf762a5689de4af1c7b93b974/pkgs/development/libraries/glibc/common.nix#L62
+You can add `includes = [ "plugins/signal-protocol/CMakeLists.txt" ];` or `excludes = [ "plugins/signal-protocol/libsignal-protocol-c" ];` (note that the hash will need to change).
