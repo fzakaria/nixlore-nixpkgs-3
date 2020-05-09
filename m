@@ -1,47 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] modemmanager: 1.12.4 -> 1.12.6
-Date: Sat, 09 May 2020 19:36:53 +0000
-Message-ID: <87421.patch.8aa17dea0f18@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] modemmanager: 1.12.6 -> 1.12.8
+Date: Sat, 09 May 2020 19:36:54 +0000
+Message-ID: <87421.patch.21750051b268@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/8aa17dea0f181a61a16d6164cdd39b20bb21a531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/21750051b2686ade738d1eeb80c1955b0234aadd
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fe898d5f76131477e6fe5bdeda90d07bac682751)
+(cherry picked from commit b2fe03baf49c3f7ded96a29be1a20946a05408e2)
 ---
- pkgs/tools/networking/modem-manager/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/modem-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-index 70107d2c74da..e9d925fb930c 100644
+index e9d925fb930c..bf702261258f 100644
 --- a/pkgs/tools/networking/modem-manager/default.nix
 +++ b/pkgs/tools/networking/modem-manager/default.nix
 @@ -3,12 +3,12 @@
  
  stdenv.mkDerivation rec {
    pname = "modem-manager";
--  version = "1.12.4";
-+  version = "1.12.6";
+-  version = "1.12.6";
++  version = "1.12.8";
  
    package = "ModemManager";
    src = fetchurl {
      url = "https://www.freedesktop.org/software/${package}/${package}-${version}.tar.xz";
--    sha256 = "0nx9b6wfz2r29gb3wgsi5vflycibfhnij5wvc068s6hcbrsn2bc5";
-+    sha256 = "0k32rjh06p3q9yq054gxya6c7n39bilhi4s23p2hb02iwlz3bcrf";
+-    sha256 = "0k32rjh06p3q9yq054gxya6c7n39bilhi4s23p2hb02iwlz3bcrf";
++    sha256 = "1zrsf57bn9rmaa2qvavr1aisci76vwlx0viqpwmkw3ds2l33vdb8";
    };
  
    nativeBuildInputs = [ vala gobject-introspection gettext pkgconfig ];
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "WWAN modem manager, part of NetworkManager";
--    homepage = https://www.freedesktop.org/wiki/Software/ModemManager/;
-+    homepage = "https://www.freedesktop.org/wiki/Software/ModemManager/";
-     license = licenses.gpl2Plus;
-     maintainers = [ ];
-     platforms = platforms.linux;
