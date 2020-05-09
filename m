@@ -1,45 +1,60 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] pythonPackages.awkward1: use pytestCheckHook
-Date: Sat, 09 May 2020 19:36:20 +0000
-Message-ID: <87421.patch.f070c90c0163@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] snakemake: 5.9.1 -> 5.10.0
+Date: Sat, 09 May 2020 19:36:21 +0000
+Message-ID: <87421.patch.42f4fa6b0bd3@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/f070c90c01637a6dce586e6962fa2bd6c31214ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/42f4fa6b0bd3ed20c36589a3cb4814643ad98c04
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5c72e8416984879bd7bd884a392b7c915c28171a)
+(cherry picked from commit 68db99ad97afa8eb392ddfaac1f905b63eb65dbe)
 ---
- pkgs/development/python-modules/awkward1/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/science/misc/snakemake/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awkward1/default.nix b/pkgs/development/python-modules/awkward1/default.nix
-index 5c57efca3bd8..ce0d5e747c03 100644
---- a/pkgs/development/python-modules/awkward1/default.nix
-+++ b/pkgs/development/python-modules/awkward1/default.nix
-@@ -4,7 +4,7 @@
- , cmake
- , numba
- , numpy
--, pytest
-+, pytestCheckHook
- , rapidjson
- }:
+diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
+index c82a89e739ce..27bf47e890a9 100644
+--- a/pkgs/applications/science/misc/snakemake/default.nix
++++ b/pkgs/applications/science/misc/snakemake/default.nix
+@@ -2,7 +2,7 @@
  
-@@ -23,10 +23,8 @@ buildPythonPackage rec {
+ python3Packages.buildPythonApplication rec {
+   pname = "snakemake";
+-  version = "5.9.1";
++  version = "5.10.0";
  
-   dontUseCmakeConfigure = true;
+   propagatedBuildInputs = with python3Packages; [
+     appdirs
+@@ -11,16 +11,18 @@ python3Packages.buildPythonApplication rec {
+     docutils
+     GitPython
+     jsonschema
++    nbformat
+     psutil
+     pyyaml
+     ratelimiter
+     requests
++    toposort
+     wrapt
+   ];
  
--  checkInputs = [ pytest numba ];
--  checkPhase = ''
--    py.test
--  '';
-+  checkInputs = [ pytestCheckHook numba ];
-+  dontUseSetuptoolsCheck = true;
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0s3y5pz9vqxpj5bx8y7ymh3zmsiyrk7sp8zwqwpva3mli7ky81pz";
++    sha256 = "0n8d5c8sc90kfdw740ad9ffbkg1ic3k1pmlnk68qr4w4vc98pym3";
+   };
  
-   meta = with lib; {
-     description = "Manipulate JSON-like data with NumPy-like idioms";
+   doCheck = false; # Tests depend on Google Cloud credentials at ${HOME}/gcloud-service-key.json
+@@ -36,6 +38,6 @@ python3Packages.buildPythonApplication rec {
+       workflows are essentially Python scripts extended by declarative code to define
+       rules. Rules describe how to create output files from input files.
+     '';
+-    maintainers = with maintainers; [ helkafen renatoGarcia ];
++    maintainers = with maintainers; [ helkafen renatoGarcia veprbl ];
+   };
+ }
