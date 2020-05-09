@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.1.0 -> 2.3.2
-Date: Sat, 09 May 2020 09:17:22 +0000
-Message-ID: <85646.c626134999@nixpkgs.nixlore.dev>
-In-Reply-To: <85646@nixpkgs.nixlore.dev>
-References: <85646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mindustry: init
+Date: Sat, 09 May 2020 09:29:35 +0000
+Message-ID: <85634.rc422474817@nixpkgs.nixlore.dev>
+In-Reply-To: <85634.rc422444881@nixpkgs.nixlore.dev>
+References: <85634@nixpkgs.nixlore.dev> <85634.rc422444881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85646#issuecomment-626134999
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85634#discussion_r422474817
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/games/mindustry.nix b/nixos/modules/services/games/mindustry.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +  serverCommands = cfg.extraCommands ++ serverConfigCommands
+> +    ++ [ "host ${cfg.game-map} ${cfg.game-mode}" ];
+> +  stateDir = "/var/lib/${cfg.stateDirName}";
+> +in {
+> +  options = {
+> +    services.mindustry = {
+> +      enable = mkEnableOption name;
+> +      package = mkOption {
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/152
+Yes, there's the version whitelist override, which is a compile-time option
