@@ -1,80 +1,96 @@
-From: "Tyler Benster" <tbenst@gmail.com>
+From: "tbenst" <lensman@tylerbenster.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.databricks-cli: init at 0.9.1
-Date: Sat, 09 May 2020 19:45:21 +0000
-Message-ID: <87423.patch.0124c545be5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mlflow-server: init at 1.4.0
+Date: Sat, 09 May 2020 19:45:22 +0000
+Message-ID: <87423.patch.567a6531479a@nixpkgs.nixlore.dev>
 In-Reply-To: <87423@nixpkgs.nixlore.dev>
 References: <87423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87423/commits/0124c545be5b05fd1c3115d2289545ed6685fd84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87423/commits/567a6531479aa85c97b92c85e0d245656cf78b9d
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/databricks-cli/default.nix | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/databricks-cli/default.nix
+ .../python-modules/mlflow/default.nix         |  3 +-
+ pkgs/servers/mlflow-server/default.nix        | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 41 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/servers/mlflow-server/default.nix
 
-diff --git a/pkgs/development/python-modules/databricks-cli/default.nix b/pkgs/development/python-modules/databricks-cli/default.nix
+diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+index 8eb0ca7c6b8e..5aaeb09b894d 100644
+--- a/pkgs/development/python-modules/mlflow/default.nix
++++ b/pkgs/development/python-modules/mlflow/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi
++{ stdenv, buildPythonPackage, fetchPypi, isPy27
+ , alembic
+ , click
+ , cloudpickle
+@@ -26,6 +26,7 @@
+ buildPythonPackage rec {
+   pname = "mlflow";
+   version = "1.4.0";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+diff --git a/pkgs/servers/mlflow-server/default.nix b/pkgs/servers/mlflow-server/default.nix
 new file mode 100644
-index 000000000000..9dd061065437
+index 000000000000..eb99fffeb169
 --- /dev/null
-+++ b/pkgs/development/python-modules/databricks-cli/default.nix
-@@ -0,0 +1,41 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, click
-+, requests
-+, tabulate
-+, six
-+, configparser
-+, pytest
-+}:
++++ b/pkgs/servers/mlflow-server/default.nix
+@@ -0,0 +1,37 @@
++{lib, python3, writeText}:
 +
-+buildPythonPackage rec {
-+  pname = "databricks-cli";
-+  version = "0.9.1";
++let
++  py = python3.pkgs;
++in
++py.toPythonApplication 
++  (py.mlflow.overridePythonAttrs(old: rec {
++    pname = "mlflow-server";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1ebf123b5567c06b7583688077120ead075ca06938b9995d4acafa97863ed8ff";
-+  };
++    propagatedBuildInputs = old.propagatedBuildInputs ++ [
++      py.boto3
++      py.mysqlclient
++    ];
 +
-+  checkInputs = [
-+    pytest
-+  ];
++    postPatch = ''
++      substituteInPlace mlflow/utils/process.py --replace \
++        "child = subprocess.Popen(cmd, env=cmd_env, cwd=cwd, universal_newlines=True," \
++        "cmd[0]='$out/bin/gunicornMlflow'; child = subprocess.Popen(cmd, env=cmd_env, cwd=cwd, universal_newlines=True,"
++    '';
 +
-+  checkPhase = "pytest tests";
-+  # tests folder is missing in PyPI
-+  doCheck = false;
++    gunicornScript = writeText "gunicornMlflow"
++    ''
++        #!/usr/bin/env python
++        import re
++        import sys
++        from gunicorn.app.wsgiapp import run
++        if __name__ == '__main__':
++          sys.argv[0] = re.sub(r'(-script\.pyw|\.exe)?$', ''', sys.argv[0])
++          sys.exit(run())
++      '';
 +
-+  propagatedBuildInputs = [
-+    click
-+    requests
-+    tabulate
-+    six
-+    configparser
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/databricks/databricks-cli";
-+    description = "A command line interface for Databricks";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ tbenst ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eaaa84d36025..fecbf55a48f4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -574,6 +574,8 @@ in {
++    postInstall = ''
++      gpath=$out/bin/gunicornMlflow
++      cp ${gunicornScript} $gpath
++      chmod 555 $gpath
++    '';
++}))
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff57d9574ca5..ced12df49f2c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15416,6 +15416,8 @@ in
  
-   btchip = callPackage ../development/python-modules/btchip { };
+   miniHttpd = callPackage ../servers/http/mini-httpd {};
  
-+  databricks-cli = callPackage ../development/python-modules/databricks-cli { };
-+
-   datatable = callPackage ../development/python-modules/datatable {
-     inherit (pkgs.llvmPackages) openmp libcxx libcxxabi;
-   };
++  mlflow-server = callPackage ../servers/mlflow-server { };
++  
+   mlmmj = callPackage ../servers/mail/mlmmj { };
+ 
+   moodle = callPackage ../servers/web-apps/moodle { };
