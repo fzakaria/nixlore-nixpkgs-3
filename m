@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.dulwich: 0.19.14 -> 0.19.16
-Date: Sat, 09 May 2020 10:08:05 +0000
-Message-ID: <87361.patch.df3910eca4ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.entrance: 1.1.10 -> 1.1.12
+Date: Sat, 09 May 2020 10:08:06 +0000
+Message-ID: <87361.patch.1c0dcc3fca30@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/df3910eca4ac384e97546a56266698d3c8ce4dbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/1c0dcc3fca30ddde127d770bf759afc5b0f1cec2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dulwich/default.nix | 4 ++--
+ pkgs/development/python-modules/entrance/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index 01ad71883cec..82b9bed492cc 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -4,12 +4,12 @@
- , git, glibcLocales }:
+diff --git a/pkgs/development/python-modules/entrance/default.nix b/pkgs/development/python-modules/entrance/default.nix
+index 8dc28f823e10..371c9bcc9e04 100644
+--- a/pkgs/development/python-modules/entrance/default.nix
++++ b/pkgs/development/python-modules/entrance/default.nix
+@@ -18,11 +18,11 @@ in
  
  buildPythonPackage rec {
--  version = "0.19.14";
-+  version = "0.19.16";
-   pname = "dulwich";
+   pname = "entrance";
+-  version = "1.1.10";
++  version = "1.1.12";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d1320232c859ab086fff79eee8fa6ddbcbcbe01ff0c64c9bed48eca470b00b46";
-+    sha256 = "f74561c448bfb6f04c07de731c1181ae4280017f759b0bb04fa5770aa84ca850";
+-    sha256 = "080qkvkmfw4004cl721l5bvpg001xz8vs6q59dg797kqxfrwk5kw";
++    sha256 = "ef7cdf76226344f7cb92c8f81b6c03bbe944a095434f86275f178809c84108ca";
    };
  
-   LC_ALL = "en_US.UTF-8";
+   # The versions of `sanic` and `websockets` in nixpkgs only support 3.6 or later
