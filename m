@@ -1,33 +1,31 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/(raspberrypi|uboot)-builder : fix cross using buildPackages
-Date: Sat, 09 May 2020 07:29:54 +0000
-Message-ID: <87344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/uboot-builder: fix cross using buildPackages
+Date: Sat, 09 May 2020 07:29:55 +0000
+Message-ID: <87344.patch.e62ac3a16c14@nixpkgs.nixlore.dev>
+In-Reply-To: <87344@nixpkgs.nixlore.dev>
+References: <87344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87344/commits/e62ac3a16c140c9d8c9c7a62c4e1285806d992af
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cross compilation fix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87344
-base-commit: b36f774f1a91d4fe3fe4a3146f6b428d37776cf6
+ nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix b/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix
+index 1dc397e521b4..a4352ab9a240 100644
+--- a/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix
++++ b/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix
+@@ -20,7 +20,7 @@ let
+ 
+   extlinuxConfBuilder =
+     import ../generic-extlinux-compatible/extlinux-conf-builder.nix {
+-      inherit pkgs;
++      pkgs = pkgs.buildPackages;
+     };
+ in
+ pkgs.substituteAll {
