@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.click: 7.1.1 -> 7.1.2
-Date: Sat, 09 May 2020 10:07:49 +0000
-Message-ID: <87361.patch.3d396589618a@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.codecov: 2.0.15 -> 2.0.22
+Date: Sat, 09 May 2020 10:07:50 +0000
+Message-ID: <87361.patch.dddaeb423079@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/3d396589618a661bbbab85213fd758a87f8c97ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/dddaeb42307952a568b7ec72237216ac9fbe5e5b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/click/default.nix | 4 ++--
+ pkgs/development/python-modules/codecov/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
-index ac96ef32618c..fcbd4d0981af 100644
---- a/pkgs/development/python-modules/click/default.nix
-+++ b/pkgs/development/python-modules/click/default.nix
+diff --git a/pkgs/development/python-modules/codecov/default.nix b/pkgs/development/python-modules/codecov/default.nix
+index 6ebdefedeaf6..e994c6663cde 100644
+--- a/pkgs/development/python-modules/codecov/default.nix
++++ b/pkgs/development/python-modules/codecov/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "click";
--  version = "7.1.1";
-+  version = "7.1.2";
+   pname = "codecov";
+-  version = "2.0.15";
++  version = "2.0.22";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1k60i2fvxf8rxazlv04mnsmlsjrj5i5sda3x1ifhr0nqi7mb864a";
-+    sha256 = "d2b5255c7c6349bc1bd1e59e08cd12acbbd63ce649f2588755783aa94dfb6b1a";
+-    sha256 = "8ed8b7c6791010d359baed66f84f061bba5bd41174bf324c31311e8737602788";
++    sha256 = "aeeefa3a03cac8a78e4f988e935b51a4689bb1f17f20d4e827807ee11135f845";
    };
  
-   postPatch = ''
+   checkInputs = [ unittest2 ]; # Tests only
