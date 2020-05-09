@@ -1,40 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.dotnetcore2: 2.1.13 -> 2.1.14
-Date: Sat, 09 May 2020 10:08:04 +0000
-Message-ID: <87361.patch.22e8a4e09a1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.dulwich: 0.19.14 -> 0.19.16
+Date: Sat, 09 May 2020 10:08:05 +0000
+Message-ID: <87361.patch.df3910eca4ac@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/22e8a4e09a1b51ba6da435e613c79d7fd0dc2dd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/df3910eca4ac384e97546a56266698d3c8ce4dbe
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dotnetcore2/default.nix | 4 ++--
+ pkgs/development/python-modules/dulwich/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dotnetcore2/default.nix b/pkgs/development/python-modules/dotnetcore2/default.nix
-index eeb962a845fd..075fce70cee4 100644
---- a/pkgs/development/python-modules/dotnetcore2/default.nix
-+++ b/pkgs/development/python-modules/dotnetcore2/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
+index 01ad71883cec..82b9bed492cc 100644
+--- a/pkgs/development/python-modules/dulwich/default.nix
++++ b/pkgs/development/python-modules/dulwich/default.nix
+@@ -4,12 +4,12 @@
+ , git, glibcLocales }:
  
  buildPythonPackage rec {
-   pname = "dotnetcore2";
--  version = "2.1.13";
-+  version = "2.1.14";
-   format = "wheel";
-   disabled = isPy27;
+-  version = "0.19.14";
++  version = "0.19.16";
+   pname = "dulwich";
  
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     inherit pname version format;
-     python = "py3";
-     platform = "manylinux1_x86_64";
--    sha256 = "1fbg3pn7g0a6pg0gb5vaapcc3cdp6wfnliim57fn3cnzmx5d8p6i";
-+    sha256 = "68182f4b704db401b2012c10ed8a19561f8d487063632f8731c2e58960ca9242";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d1320232c859ab086fff79eee8fa6ddbcbcbe01ff0c64c9bed48eca470b00b46";
++    sha256 = "f74561c448bfb6f04c07de731c1181ae4280017f759b0bb04fa5770aa84ca850";
    };
  
-   nativeBuildInputs = [ unzip ];
+   LC_ALL = "en_US.UTF-8";
