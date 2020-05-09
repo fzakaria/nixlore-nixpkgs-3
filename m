@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: fix cross compiling
-Date: Sat, 09 May 2020 13:29:17 +0000
-Message-ID: <86767.c626176521@nixpkgs.nixlore.dev>
-In-Reply-To: <86767@nixpkgs.nixlore.dev>
-References: <86767@nixpkgs.nixlore.dev>
+Subject: Re: channels do not advance? (e.g. nixos-unstable-small)
+Date: Sat, 09 May 2020 13:33:40 +0000
+Message-ID: <86922.c626177061@nixpkgs.nixlore.dev>
+In-Reply-To: <86922@nixpkgs.nixlore.dev>
+References: <86922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86767#issuecomment-626176521
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86922#issuecomment-626177061
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense to pick this to the release branch as well, I think.
+Only `nixpkgs-*` channels appear to make progress, although the `tested` jobs for the other channels do succeed. I also updated my system directly against a `nixpkgs` commit from one of the succeeding builds, it works just fine (everything was in cache, as expected).
