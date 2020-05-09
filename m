@@ -1,49 +1,42 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] Revert "nixos/acme: Fix allowKeysForGroup not applying immediately"
-Date: Sat, 09 May 2020 19:37:27 +0000
-Message-ID: <87421.patch.c51c67714089@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] nixos/doc: fix database-setup example for matrix-synapse
+Date: Sat, 09 May 2020 19:37:28 +0000
+Message-ID: <87421.patch.c7153272cb19@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/c51c677140897f41f4b920ce1141843cdb864ac2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/c7153272cb196169f1dc67383f8bdddb17d7eaf6
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5532065d0690645f0a813fed6e68163b0f4774d4.
+Closes #85327
 
-As far as I can tell setting RemainAfterExit=true here completely breaks
-certificate renewal, which is really bad!
-
-the sytemd timer will activate the service unit every OnCalendar=,
-however with RemainAfterExit=true the service is already active! So the
-timer doesn't rerun the service!
-
-The commit also broke the actual tests, (As it broke activation too)
-but this was fixed later in https://github.com/NixOS/nixpkgs/pull/76052
-I wrongly assumed that PR fixed renewal too, which it didn't!
-
-testing renewals is hard, as we need to sleep in tests.
+(cherry picked from commit 74d6e86ec2513aeb7624dd7a9fc731b635cd9d82)
 ---
- nixos/modules/security/acme.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ nixos/modules/services/misc/matrix-synapse.xml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index 782a4f96782b..859e7944166e 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -297,12 +297,6 @@ in
-                   wantedBy = mkIf (!config.boot.isContainer) [ "multi-user.target" ];
-                   serviceConfig = {
-                     Type = "oneshot";
--                    # With RemainAfterExit the service is considered active even
--                    # after the main process having exited, which means when it
--                    # gets changed, the activation phase restarts it, meaning
--                    # the permissions of the StateDirectory get adjusted
--                    # according to the specified group
--                    RemainAfterExit = true;
-                     User = data.user;
-                     Group = data.group;
-                     PrivateTmp = true;
+diff --git a/nixos/modules/services/misc/matrix-synapse.xml b/nixos/modules/services/misc/matrix-synapse.xml
+index 053a3b2a563f..2f2ac27eeb9d 100644
+--- a/nixos/modules/services/misc/matrix-synapse.xml
++++ b/nixos/modules/services/misc/matrix-synapse.xml
+@@ -33,6 +33,7 @@
+    <link xlink:href="https://github.com/matrix-org/synapse#synapse-installation">
+    installation instructions of Synapse </link>.
+ <programlisting>
++{ pkgs, ... }:
+ let
+   fqdn =
+     let
+@@ -46,7 +47,7 @@ in {
+   <link linkend="opt-networking.firewall.allowedTCPPorts">networking.firewall.allowedTCPPorts</link> = [ 80 443 ];
+ 
+   <link linkend="opt-services.postgresql.enable">services.postgresql.enable</link> = true;
+-  <link linkend="opt-services.postgresql.initialScript">services.postgresql.initialScript</link> = ''
++  <link linkend="opt-services.postgresql.initialScript">services.postgresql.initialScript</link> = pkgs.writeText "synapse-init.sql" ''
+     CREATE ROLE "matrix-synapse" WITH LOGIN PASSWORD 'synapse';
+     CREATE DATABASE "matrix-synapse" WITH OWNER "matrix-synapse"
+       TEMPLATE template0
