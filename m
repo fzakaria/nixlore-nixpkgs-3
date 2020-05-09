@@ -1,108 +1,68 @@
-From: "tbenst" <lensman@tylerbenster.com>
+From: "Tyler Benster" <tbenst@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.mlflow: init at 1.4.0
-Date: Sat, 09 May 2020 19:45:18 +0000
-Message-ID: <87423.patch.6a163017dbed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.querystring_parser: init at 1.2.4
+Date: Sat, 09 May 2020 19:45:19 +0000
+Message-ID: <87423.patch.124d1ad75d61@nixpkgs.nixlore.dev>
 In-Reply-To: <87423@nixpkgs.nixlore.dev>
 References: <87423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87423/commits/6a163017dbed4532afc43e8eacccc22fd7b6d011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87423/commits/124d1ad75d612881de2855963781676005c3d91e
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mlflow/default.nix         | 69 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/mlflow/default.nix
+ .../querystring-parser/default.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/querystring-parser/default.nix
 
-diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+diff --git a/pkgs/development/python-modules/querystring-parser/default.nix b/pkgs/development/python-modules/querystring-parser/default.nix
 new file mode 100644
-index 000000000000..8eb0ca7c6b8e
+index 000000000000..f9d04a8f797c
 --- /dev/null
-+++ b/pkgs/development/python-modules/mlflow/default.nix
-@@ -0,0 +1,69 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, alembic
-+, click
-+, cloudpickle
-+, requests
++++ b/pkgs/development/python-modules/querystring-parser/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, buildPythonPackage, fetchPypi, python, isPy27
 +, six
-+, flask
-+, numpy
-+, pandas
-+, python-dateutil
-+, protobuf
-+, GitPython
-+, pyyaml
-+, querystring_parser
-+, simplejson
-+, docker
-+, databricks-cli
-+, entrypoints
-+, sqlparse
-+, sqlalchemy
-+, gorilla
-+, gunicorn
-+, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mlflow";
-+  version = "1.4.0";
++  pname = "querystring_parser";
++  version = "1.2.4";
++  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "9116d82be380c32fa465049d14b217c4c200ad11614f4c6674e6b524b2935206";
++    sha256 = "644fce1cffe0530453b43a83a38094dbe422ccba8c9b2f2a1c00280e14ca8a62";
 +  };
 +
-+  # run into https://stackoverflow.com/questions/51203641/attributeerror-module-alembic-context-has-no-attribute-config
-+  # also, tests use conda so can't run on NixOS without buildFHSUserEnv
-+  doCheck = false;
-+
 +  propagatedBuildInputs = [
-+    alembic
-+    click
-+    cloudpickle
-+    requests
 +    six
-+    flask
-+    numpy
-+    pandas
-+    python-dateutil
-+    protobuf
-+    GitPython
-+    pyyaml
-+    querystring_parser
-+    simplejson
-+    docker
-+    databricks-cli
-+    entrypoints
-+    sqlparse
-+    sqlalchemy
-+    gorilla
-+    gunicorn
 +  ];
 +
++  checkPhase = "${python.interpreter} querystring_parser/tests.py -k 'not test_parse_normalized'";
++  # one test fails due to https://github.com/bernii/querystring-parser/issues/35
++  doCheck = true;
++
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/mlflow/mlflow";
-+    description = "Open source platform for the machine learning lifecycle";
-+    license = licenses.asl20;
++    homepage = "https://github.com/bernii/querystring-parser";
++    description = "QueryString parser for Python/Django that correctly handles nested dictionaries";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ tbenst ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 076cc1901371..875e6fb5827a 100644
+index 875e6fb5827a..79c436336946 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2921,6 +2921,8 @@ in {
+@@ -5254,6 +5254,8 @@ in {
+   # alias for an older package which did not support Python 3
+   Quandl = callPackage ../development/python-modules/quandl { };
  
-   mlrose = callPackage ../development/python-modules/mlrose { };
- 
-+  mlflow = callPackage ../development/python-modules/mlflow { };
++  querystring_parser = callPackage ../development/python-modules/querystring-parser { };
 +
-   mt-940 = callPackage ../development/python-modules/mt-940 { };
+   qscintilla-qt4 = callPackage ../development/python-modules/qscintilla { };
  
-   mwlib = callPackage ../development/python-modules/mwlib { };
+   qscintilla-qt5 = pkgs.libsForQt5.callPackage ../development/python-modules/qscintilla-qt5 {
