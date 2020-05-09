@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "AndreaCorallo" <AndreaCorallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.flask_wtf: 0.14.2 -> 0.14.3
-Date: Sat, 09 May 2020 19:36:34 +0000
-Message-ID: <87337.merged.1589052994@nixpkgs.nixlore.dev>
-In-Reply-To: <87337@nixpkgs.nixlore.dev>
-References: <87337@nixpkgs.nixlore.dev>
+Subject: Re: gccemacs packaging
+Date: Sat, 09 May 2020 19:40:49 +0000
+Message-ID: <87400.c626225895@nixpkgs.nixlore.dev>
+In-Reply-To: <87400@nixpkgs.nixlore.dev>
+References: <87400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87337
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400#issuecomment-626225895
+X-GitHub-Login: AndreaCorallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb95d670fb47519b5ae9186e2a186048e43efb39.
+> CC @AndreaCorallo, do you have an opinion on items (1) and (2)? 
+
+I believe should be possible to AOT compile all packages. 
+
+`batch-native-compile` should help you with that and if it does not we have to consider it a bug.
+
+For (2) I think you already got an option.
