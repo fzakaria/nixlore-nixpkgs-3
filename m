@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vispy: init at 0.6.4
-Date: Thu, 07 May 2020 18:41:56 +0000
-Message-ID: <79235.r407738174@nixpkgs.nixlore.dev>
-In-Reply-To: <79235@nixpkgs.nixlore.dev>
-References: <79235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve device-tree overlay support
+Date: Sat, 09 May 2020 09:27:32 +0000
+Message-ID: <79370.c626136424@nixpkgs.nixlore.dev>
+In-Reply-To: <79370@nixpkgs.nixlore.dev>
+References: <79370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79235#pullrequestreview-407738174
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-626136424
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would prefer unit tests, but this should suffice
+Fixed an issue I've found today with `linux 5.7` by adding `patchShebangs` to `dtbsWithSymbols`.
