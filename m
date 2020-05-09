@@ -1,27 +1,25 @@
-From: "kimat" <kimat@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: init at 0.6.3
-Date: Sat, 09 May 2020 20:40:52 +0000
-Message-ID: <86495.rc422543576@nixpkgs.nixlore.dev>
-In-Reply-To: <86495.rc422528004@nixpkgs.nixlore.dev>
-References: <86495@nixpkgs.nixlore.dev> <86495.rc422528004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/documentation: add option to generate caches
+Date: Sat, 09 May 2020 20:53:32 +0000
+Message-ID: <86489.rc422544849@nixpkgs.nixlore.dev>
+In-Reply-To: <86489.patch.edc6a76cc025@nixpkgs.nixlore.dev>
+References: <86489@nixpkgs.nixlore.dev> <86489.patch.edc6a76cc025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86495#discussion_r422543576
-X-GitHub-Login: kimat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86489#discussion_r422544849
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    libXi
-> +    libnotify
-> +    openssl
-> +    xdotool
-> +  ];
-> +
-> +  cargoBuildFlags = [ "--locked" ];
-> +
+> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+> @@ -187,7 +197,31 @@ in
+>        environment.systemPackages = [ pkgs.man-db ];
+>        environment.pathsToLink = [ "/share/man" ];
+>        environment.extraOutputsToInstall = [ "man" ] ++ optional cfg.dev.enable "devman";
+> -      environment.etc."man.conf".source = "${pkgs.man-db}/etc/man_db.conf";
+> +      environment.etc."man_db.conf".text =
+> +        let
+> +          getMan = pkg: if builtins.hasAttr "man" pkg then pkg.man else pkg;
 
-I thus removed the extra line.
+This can be a new function in `lib`, next to `getDev` and co.
