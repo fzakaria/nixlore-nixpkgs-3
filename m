@@ -1,25 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matcha-gtk-theme: 2020-04-08 -> 2020-05-09
-Date: Sat, 09 May 2020 10:59:21 +0000
-Message-ID: <87368.rc422483008@nixpkgs.nixlore.dev>
-In-Reply-To: <87368.rc422481399@nixpkgs.nixlore.dev>
-References: <87368@nixpkgs.nixlore.dev> <87368.rc422481399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove the-kenny from maintainers
+Date: Sat, 09 May 2020 11:04:47 +0000
+Message-ID: <87353.c626150223@nixpkgs.nixlore.dev>
+In-Reply-To: <87353@nixpkgs.nixlore.dev>
+References: <87353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87368#discussion_r422483008
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87353#issuecomment-626150223
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
-> @@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
->    '';
->  
->    meta = with stdenv.lib; {
-> -    description = "A stylish Design theme for GTK based desktop environments";
-> -    homepage = "https://vinceliuice.github.io/theme-matcha";
-> +    description = "A stylish flat Design theme for GTK based desktop environments";
-> +    homepage = "https://github.com/vinceliuice/Matcha-gtk-theme";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ok. It will be kept.
+https://discourse.nixos.org/t/packages-looking-for-a-maintainer/5442/4
