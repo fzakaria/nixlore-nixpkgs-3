@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2-cutter: 1.10.2 -> 1.10.3
-Date: Sat, 09 May 2020 19:09:56 +0000
-Message-ID: <87370.c626222279@nixpkgs.nixlore.dev>
-In-Reply-To: <87370@nixpkgs.nixlore.dev>
-References: <87370@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[20.03]_build-bazel-package:_switch_hash_mode_t?= =?utf-8?q?o_=E2=80=9Cflat=E2=80=9D?=
+Date: Sat, 09 May 2020 19:12:52 +0000
+Message-ID: <87324.closed.1589051572@nixpkgs.nixlore.dev>
+In-Reply-To: <87324@nixpkgs.nixlore.dev>
+References: <87324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87370#issuecomment-626222279
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87324
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build radare2-cutter
+Closed without merging.
