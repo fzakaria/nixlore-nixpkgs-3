@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspend to RAM doesn't work with NVidia Prime / Thinkpad P1 Gen2
-Date: Fri, 08 May 2020 14:04:21 +0000
-Message-ID: <73494.c625831644@nixpkgs.nixlore.dev>
-In-Reply-To: <73494@nixpkgs.nixlore.dev>
-References: <73494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts: recurseIntoAttrs
+Date: Sat, 09 May 2020 11:34:58 +0000
+Message-ID: <73495.merged.1589024098@nixpkgs.nixlore.dev>
+In-Reply-To: <73495@nixpkgs.nixlore.dev>
+References: <73495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73494#issuecomment-625831644
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73495
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the screen just stays black
-
-I have this problem with my ThinkPad T25 since I upgraded from NixOS 19.09 to 20.03.
+Merged into master as a84f932e313a8a7ff1d3d3aa6b2e4ce6b4ef218d.
