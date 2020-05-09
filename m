@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.enum34: 1.1.6 -> 1.1.10
-Date: Sat, 09 May 2020 10:08:07 +0000
-Message-ID: <87361.patch.c289a1852200@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.ephem: 3.7.7.0 -> 3.7.7.1
+Date: Sat, 09 May 2020 10:08:08 +0000
+Message-ID: <87361.patch.4a3d1c15c964@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/c289a1852200af60bb03f2d9f317f8eee9744ff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/4a3d1c15c964f55fb1224772cd3d779818154a90
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/enum34/default.nix | 4 ++--
+ pkgs/development/python-modules/ephem/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/enum34/default.nix b/pkgs/development/python-modules/enum34/default.nix
-index 9d9af3c64475..1f0d10942766 100644
---- a/pkgs/development/python-modules/enum34/default.nix
-+++ b/pkgs/development/python-modules/enum34/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/ephem/default.nix b/pkgs/development/python-modules/ephem/default.nix
+index 87d719a7af39..32fe91cb72d5 100644
+--- a/pkgs/development/python-modules/ephem/default.nix
++++ b/pkgs/development/python-modules/ephem/default.nix
+@@ -3,11 +3,11 @@
  
- if pythonAtLeast "3.4" then null else buildPythonPackage rec {
-   pname = "enum34";
--  version = "1.1.6";
-+  version = "1.1.10";
+ buildPythonPackage rec {
+   pname = "ephem";
+-  version = "3.7.7.0";
++  version = "3.7.7.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8ad8c4783bf61ded74527bffb48ed9b54166685e4230386a9ed9b1279e2df5b1";
-+    sha256 = "cce6a7477ed816bd2542d03d53db9f0db935dd013b70f336a95c73979289f248";
+-    sha256 = "0dj4kk325b01s7q1zkwpm9rrzl7n1jf7fr92wcajjhc5kx14hwb0";
++    sha256 = "36b51a8dc7cfdeb456dd6b8ab811accab8341b2d562ee3c6f4c86f6d3dbb984e";
    };
  
-   checkPhase = ''
+   patchFlags = [ "-p0" ];
