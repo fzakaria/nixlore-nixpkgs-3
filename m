@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.Nikola: 8.0.3 -> 8.0.4
-Date: Sat, 09 May 2020 10:07:25 +0000
-Message-ID: <87361.patch.c578c7a97720@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.adal: 1.2.2 -> 1.2.3
+Date: Sat, 09 May 2020 10:07:26 +0000
+Message-ID: <87361.patch.4fda1626a2ac@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/c578c7a9772065337151cbb9bf5ac8ee8378ff06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/4fda1626a2ac810b484aadac52f0591e33dd9f44
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/Nikola/default.nix | 4 ++--
+ pkgs/development/python-modules/adal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
-index d3b6fa58750e..31915383275b 100644
---- a/pkgs/development/python-modules/Nikola/default.nix
-+++ b/pkgs/development/python-modules/Nikola/default.nix
-@@ -35,7 +35,7 @@
+diff --git a/pkgs/development/python-modules/adal/default.nix b/pkgs/development/python-modules/adal/default.nix
+index 4b8bd8149344..2fe70864c197 100644
+--- a/pkgs/development/python-modules/adal/default.nix
++++ b/pkgs/development/python-modules/adal/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "Nikola";
--  version = "8.0.3";
-+  version = "8.0.4";
- 
-   # Nix contains only Python 3 supported version of doit, which is a dependency
-   # of Nikola. Python 2 support would require older doit 0.29.0 (which on the
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
+   pname = "adal";
+-  version = "1.2.2";
++  version = "1.2.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a53470be082fce1843fb73002be2504828f9abc49a84eab5d1effc06ae2a5ddc";
-+    sha256 = "2e5c8305ec4423b56af2223336c3309e5c9b8c96df0d6fde46d26cff4c5d6f1a";
+-    sha256 = "5a7f1e037c6290c6d7609cab33a9e5e988c2fbec5c51d1c4c649ee3faff37eaf";
++    sha256 = "2ae7e02cea4552349fed6d8c9912da400f7e643fc30098defe0dcd01945e7c54";
    };
  
-   patchPhase = ''
+   propagatedBuildInputs =  [ requests pyjwt dateutil ];
