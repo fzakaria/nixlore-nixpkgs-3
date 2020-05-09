@@ -1,23 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wayfire: init at 0.6.0
-Date: Sat, 09 May 2020 09:27:24 +0000
-Message-ID: <86606.c626136403@nixpkgs.nixlore.dev>
-In-Reply-To: <86606@nixpkgs.nixlore.dev>
-References: <86606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/icingaweb2: Fix php extensions package
+Date: Sat, 09 May 2020 11:00:58 +0000
+Message-ID: <86945.r408640522@nixpkgs.nixlore.dev>
+In-Reply-To: <86945@nixpkgs.nixlore.dev>
+References: <86945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86606#issuecomment-626136403
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86945#pullrequestreview-408640522
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, on running this standalone I lost the icons on wcm. Maybe `wrapGAppsHook` is necessary?
+Note that we now have functions to build a PHP with extensions - `php.withExtensions` or `php.buildEnv`. They're documented in `doc/languages-frameworks/php.section.md` if you want to know more. It's not strictly necessary to use them, of course - with the current functionality in the module, it shouldn't really matter; it mostly matters if you want to implement a way for people to specify the PHP package in use.
 
-Also: We should look at adding some facility for launching `dbus` to the package. Otherwise things like the gnome pinentry won't work.
- ATM I'm using this alias in my shell rc, however that is not such a nice solution:
-```
-alias wayfire='[ -z "$DBUS_SESSION_BUS_ADDRESS" ] && export `dbus-launch`; MESA_LOADER_DRIVER_OVERRIDE=i965 wayfire'
-```
-
-ping @alyssais
+If you want to go with the current solution, I would recommend using `php.extensions` instead of `phpExtensions`, though. `phpExtensions` should probably be removed anyways to lessen confusion.
