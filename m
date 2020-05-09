@@ -1,39 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.PyGithub: 1.47 -> 1.51
-Date: Sat, 09 May 2020 15:27:16 +0000
-Message-ID: <87397.patch.bcdb483cc5c8@nixpkgs.nixlore.dev>
-In-Reply-To: <87397@nixpkgs.nixlore.dev>
-References: <87397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python packageOverrides improvements
+Date: Sat, 09 May 2020 15:27:23 +0000
+Message-ID: <87388.c626192573@nixpkgs.nixlore.dev>
+In-Reply-To: <87388@nixpkgs.nixlore.dev>
+References: <87388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87397/commits/bcdb483cc5c846d98c0b66ab55d46c5a91717bf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87388#issuecomment-626192573
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyGithub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ > Does my change then remove the need to do that?
 
-diff --git a/pkgs/development/python-modules/pyGithub/default.nix b/pkgs/development/python-modules/pyGithub/default.nix
-index 2102554faceb..c82f18d377d3 100644
---- a/pkgs/development/python-modules/pyGithub/default.nix
-+++ b/pkgs/development/python-modules/pyGithub/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "PyGithub";
--  version = "1.47";
-+  version = "1.51";
-   disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-     owner = "PyGithub";
-     repo = "PyGithub";
-     rev = "v${version}";
--    sha256 = "0zvp1gib2lryw698vxkbdv40n3lsmdlhwp7vdcg41dqqa5nfryhn";
-+    sha256 = "1hz5fc3rkryl4vzxmmwx75p25wk0ida54lf6bz7261rm5hb05r7j";
-   };
- 
-   checkInputs = [ httpretty parameterized pytestCheckHook ];
+I don't think so. Consider you override *both* the interpreter build, and a package in the package set. In that case you really still need to pass `self = python;` to make it use that Python. Thus, your change should not be needed then.
+
+https://github.com/NixOS/nixpkgs/blob/a68a408a7ff80ef8e573d6b922ee824f68122292/pkgs/development/interpreters/python/default.nix#L20-L23
+
+This is why I regret introducing the `passthru` to Python instead of just adding everything to `pythonPackages` like it's done for Haskell. It's ugly but way more practical.
+
+> Exposing packageOverrides is a nice simple change that makes multiple
+overrides possible, if not pretty.  It doesn't stop us doing it better
+later, but I don't have the capacity to do that now.
+
+I've said before this probably should go via an RFC but frankly I don't see that happening. This change is simple and very useful so IMO its good.
