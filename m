@@ -1,35 +1,84 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] urserver: init at 3.6.0.745
-Date: Sat, 09 May 2020 10:43:57 +0000
-Message-ID: <87369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] urserver: init at 3.6.0.745
+Date: Sat, 09 May 2020 10:43:58 +0000
+Message-ID: <87369.patch.509812b7a50d@nixpkgs.nixlore.dev>
+In-Reply-To: <87369@nixpkgs.nixlore.dev>
+References: <87369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369/commits/509812b7a50dc5664712b0ca8b789b0faa16aca0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unified Remote is a remote control app for your computer. It requires the 'urserver' to run on the computer so you can control it with your smartphone.
-
-The application itself was tested on both NixOS and Ubuntu, the service only on NixOS.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87369
-base-commit: 23d6cd325f331f84aeb6e8168ffbf0030686b367
+ pkgs/servers/urserver/default.nix | 45 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/servers/urserver/default.nix
+
+diff --git a/pkgs/servers/urserver/default.nix b/pkgs/servers/urserver/default.nix
+new file mode 100644
+index 000000000000..3f665a32ebda
+--- /dev/null
++++ b/pkgs/servers/urserver/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv
++, fetchurl
++, autoPatchelfHook
++, bluez
++, libX11
++, libXtst
++, makeWrapper
++}:
++
++stdenv.mkDerivation rec {
++  pname = "urserver";
++  version = "3.6.0.745";
++
++  src = fetchurl {
++    url = "https://www.unifiedremote.com/static/builds/server/linux-x64/745/urserver-${version}.tar.gz";
++    sha256 = "1ib9317bg9n4knwnlbrn1wfkyrjalj8js3a6h7zlcl8h8xc0szc8";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++    bluez
++    libX11
++    libXtst
++    makeWrapper
++  ];
++
++  installPhase = ''
++    install -m755 -D urserver $out/bin/urserver
++    wrapProgram $out/bin/urserver --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath buildInputs}"
++    cp -r remotes $out/bin/remotes
++    cp -r manager $out/bin/manager
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://www.unifiedremote.com/";
++    description = "The one-and-only remote for your computer";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ sfrijters ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f05bf4c55a9f..438e195d10fb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16772,6 +16772,8 @@ in
+     unifiStable;
+   unifi = unifiStable;
+ 
++  urserver = callPackage ../servers/urserver { };
++
+   victoriametrics = callPackage ../servers/nosql/victoriametrics { };
+ 
+   virtlyst = libsForQt5.callPackage ../servers/web-apps/virtlyst { };
