@@ -1,27 +1,22 @@
 From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libaec: init at 1.0.4; zopfli: include all headers
-Date: Sat, 09 May 2020 02:42:49 +0000
-Message-ID: <87205.rc422444323@nixpkgs.nixlore.dev>
-In-Reply-To: <87205.rc422437049@nixpkgs.nixlore.dev>
-References: <87205@nixpkgs.nixlore.dev> <87205.rc422437049@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2020 02:43:24 +0000
+Message-ID: <87205.rc422444399@nixpkgs.nixlore.dev>
+In-Reply-To: <87205.rc422398537@nixpkgs.nixlore.dev>
+References: <87205@nixpkgs.nixlore.dev> <87205.rc422398537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87205#discussion_r422444323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87205#discussion_r422444399
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libaec/default.nix b/pkgs/development/libraries/libaec/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "libaec";
-> +  version  = "1.0.4";
-> +
-> +  src = fetchzip {
-> +    url = "https://gitlab.dkrz.de/k202009/libaec/-/archive/v${version}/${pname}-v${version}.tar.gz";
-> +    sha256 = "1rpma89i35ahbalaqz82y201syxni7jkf9892jlyyrhhrvlnm4l2";
-> +  };
+> diff --git a/pkgs/tools/compression/zopfli/default.nix b/pkgs/tools/compression/zopfli/default.nix
+> @@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+>  
+>    postInstall = ''
+>      install -Dm444 -t $out/share/doc/zopfli ../README*
+> +    cp $src/src/zopfli/*.h $dev/include/
 
-done, thx!
+(some of these headers are needed for imagecodecs)
