@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ipfs: 0.4.23 -> 0.5.0
-Date: Sat, 09 May 2020 06:10:35 +0000
-Message-ID: <86242.c626113151@nixpkgs.nixlore.dev>
-In-Reply-To: <86242@nixpkgs.nixlore.dev>
-References: <86242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] libssh: 0.8.8 -> 0.8.9
+Date: Sat, 09 May 2020 07:44:12 +0000
+Message-ID: <86187.merged.1589010252@nixpkgs.nixlore.dev>
+In-Reply-To: <86187@nixpkgs.nixlore.dev>
+References: <86187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86242#issuecomment-626113151
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86187
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you think we can add this migrator to our NixOS module somehow? Or should we mention this in the release notes?
+Merged into release-20.03 as f860b7b6083b9381deec7390c413f3af99689176.
