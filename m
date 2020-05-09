@@ -1,13 +1,13 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
-Date: Sat, 09 May 2020 10:31:49 +0000
-Message-ID: <82753.rc422480618@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2020 21:14:17 +0000
+Message-ID: <82753.rc422546967@nixpkgs.nixlore.dev>
 In-Reply-To: <82753.rc406789937@nixpkgs.nixlore.dev>
 References: <82753@nixpkgs.nixlore.dev> <82753.rc406789937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r422480618
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r422546967
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          username = "engelsystem";
 > +          password = "";
 
-It's detailed in #84993, but essentially the `unix_socket` option is an argument to the `pdo_mysql` extension which should now default to the correct path, since it's specified when building the extension.
+ok, will test and rebase as soon as I have the time for it
