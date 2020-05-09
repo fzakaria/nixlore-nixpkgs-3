@@ -1,69 +1,47 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] electron: fix wrapGAppsHook usage
-Date: Sat, 09 May 2020 19:36:52 +0000
-Message-ID: <87421.patch.22b5a32fad48@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] modemmanager: 1.12.4 -> 1.12.6
+Date: Sat, 09 May 2020 19:36:53 +0000
+Message-ID: <87421.patch.8aa17dea0f18@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/22b5a32fad48dea2100053fdbbd64d941377ac23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/8aa17dea0f181a61a16d6164cdd39b20bb21a531
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 96f52cb22b20d040c3498008b1bcbe75f89a11e9)
+(cherry picked from commit fe898d5f76131477e6fe5bdeda90d07bac682751)
 ---
- pkgs/development/tools/electron/default.nix |  2 +-
- pkgs/development/tools/electron/generic.nix | 13 ++++++++-----
- 2 files changed, 9 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/modem-manager/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index d23c5a663e62..9897405d06f9 100644
---- a/pkgs/development/tools/electron/default.nix
-+++ b/pkgs/development/tools/electron/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, libXScrnSaver, makeWrapper, fetchurl, wrapGAppsHook, gtk3, unzip, atomEnv, libuuid, at-spi2-atk, at-spi2-core }@args:
-+{ stdenv, libXScrnSaver, makeWrapper, fetchurl, wrapGAppsHook, glib, gtk3, unzip, atomEnv, libuuid, at-spi2-atk, at-spi2-core }@args:
+diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
+index 70107d2c74da..e9d925fb930c 100644
+--- a/pkgs/tools/networking/modem-manager/default.nix
++++ b/pkgs/tools/networking/modem-manager/default.nix
+@@ -3,12 +3,12 @@
  
- let
-   mkElectron = import ./generic.nix args;
-diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
-index a06989ad2545..fe037965e444 100644
---- a/pkgs/development/tools/electron/generic.nix
-+++ b/pkgs/development/tools/electron/generic.nix
-@@ -1,4 +1,4 @@
--{ stdenv, libXScrnSaver, makeWrapper, fetchurl, wrapGAppsHook, gtk3, unzip, atomEnv, libuuid, at-spi2-atk, at-spi2-core}:
-+{ stdenv, libXScrnSaver, makeWrapper, fetchurl, wrapGAppsHook, glib, gtk3, unzip, atomEnv, libuuid, at-spi2-atk, at-spi2-core}:
+ stdenv.mkDerivation rec {
+   pname = "modem-manager";
+-  version = "1.12.4";
++  version = "1.12.6";
  
- version: hashes:
- let
-@@ -34,7 +34,7 @@ let
+   package = "ModemManager";
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/${package}/${package}-${version}.tar.xz";
+-    sha256 = "0nx9b6wfz2r29gb3wgsi5vflycibfhnij5wvc068s6hcbrsn2bc5";
++    sha256 = "0k32rjh06p3q9yq054gxya6c7n39bilhi4s23p2hb02iwlz3bcrf";
    };
  
-   linux = {
--    buildInputs = [ gtk3 ];
-+    buildInputs = [ glib gtk3 ];
+   nativeBuildInputs = [ vala gobject-introspection gettext pkgconfig ];
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
  
-     nativeBuildInputs = [
-       unzip
-@@ -44,13 +44,16 @@ let
- 
-     dontWrapGApps = true; # electron is in lib, we need to wrap it manually
- 
--    buildCommand = ''
-+    dontUnpack = true;
-+    dontBuild = true;
-+
-+    installPhase = ''
-       mkdir -p $out/lib/electron $out/bin
-       unzip -d $out/lib/electron $src
-       ln -s $out/lib/electron/electron $out/bin
-+    '';
- 
--      fixupPhase
--
-+    postFixup = ''
-       patchelf \
-         --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-         --set-rpath "${atomEnv.libPath}:${stdenv.lib.makeLibraryPath [ libuuid at-spi2-atk at-spi2-core ]}:$out/lib/electron" \
+   meta = with stdenv.lib; {
+     description = "WWAN modem manager, part of NetworkManager";
+-    homepage = https://www.freedesktop.org/wiki/Software/ModemManager/;
++    homepage = "https://www.freedesktop.org/wiki/Software/ModemManager/";
+     license = licenses.gpl2Plus;
+     maintainers = [ ];
+     platforms = platforms.linux;
