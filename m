@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/nsswitch cleanup nss modules
-Date: Sat, 09 May 2020 14:43:12 +0000
-Message-ID: <87016.rc422503723@nixpkgs.nixlore.dev>
-In-Reply-To: <87016.rc421433708@nixpkgs.nixlore.dev>
-References: <87016@nixpkgs.nixlore.dev> <87016.rc421433708@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2020 14:43:32 +0000
+Message-ID: <87016.rc422503757@nixpkgs.nixlore.dev>
+In-Reply-To: <87016.rc421434339@nixpkgs.nixlore.dev>
+References: <87016@nixpkgs.nixlore.dev> <87016.rc421434339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016#discussion_r422503723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016#discussion_r422503757
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
-> @@ -95,7 +95,9 @@ with lib;
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -829,16 +829,9 @@ in
 > [...]
->      assertions = [
->        {
-> -        # generic catch if the NixOS module adding to nssModules does not prevent it with specific message.
-> +        # Prevent users from disabling nscd, with nssModules being set.
-> +        # If disabling nscd is really necessary, it's still possible to opt out
-> +        # by forcing config.system.nssModules to [].
->          assertion = config.system.nssModules.path != "" -> config.services.nscd.enable;
->          message = "Loading NSS modules from path ${config.system.nssModules.path} requires nscd being enabled.";
+> -    # LD_LIBRARY_PATH), which is why it's usually a very good idea to have nscd
+> -    # enabled (also see the config.nscd.enable description).
+> -    # While there is already an assertion in place complaining loudly about
+> -    # having nssModules configured and nscd disabled, for some reason we still
+> -    # check for nscd being enabled before adding to nssModules.
+> -    system.nssModules = optional config.services.nscd.enable systemd.out;
+> -    system.nssDatabases = mkIf config.services.nscd.enable {
+> +    # enable the systemd-provided nss modules
 
-Updated.
+I dropped the comment.
