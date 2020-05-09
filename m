@@ -1,39 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python27Packages.mail-parser: 3.9.3 -> 3.12.0
-Date: Sat, 09 May 2020 10:07:37 +0000
-Message-ID: <87362.patch.c8ebcded8939@nixpkgs.nixlore.dev>
-In-Reply-To: <87362@nixpkgs.nixlore.dev>
-References: <87362@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.avro: 1.9.1 -> 1.9.2
+Date: Sat, 09 May 2020 10:07:38 +0000
+Message-ID: <87361.patch.2defc695efc5@nixpkgs.nixlore.dev>
+In-Reply-To: <87361@nixpkgs.nixlore.dev>
+References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87362/commits/c8ebcded893940f7d064d41cb40806667713f104
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/2defc695efc5d9051d15f488bc8e0bca628f3f4a
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mail-parser/default.nix | 4 ++--
+ pkgs/development/python-modules/avro/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mail-parser/default.nix b/pkgs/development/python-modules/mail-parser/default.nix
-index fe68b507ecf4..2e82b3d3e846 100644
---- a/pkgs/development/python-modules/mail-parser/default.nix
-+++ b/pkgs/development/python-modules/mail-parser/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/python-modules/avro/default.nix b/pkgs/development/python-modules/avro/default.nix
+index d4d14ce97443..48ccd891c857 100644
+--- a/pkgs/development/python-modules/avro/default.nix
++++ b/pkgs/development/python-modules/avro/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "mail-parser";
--  version = "3.9.3";
-+  version = "3.12.0";
+   pname = "avro";
+-  version = "1.9.1";
++  version = "1.9.2";
+   disabled = isPy3k;
  
-   # no tests in PyPI tarball
-   src = fetchFromGitHub {
-     owner = "SpamScope";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0v6hgsz6yvp6csgx4y440ksqj24rdsd06vyfqcihiy3dfvp9229y";
-+    sha256 = "0p851jlly6bzcs70kd1lcjwmg4scwh1icymfc0f2y6rkh4kfsdhk";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "16pvgdv5pqx4zgjj0a4v5fz4brfjcrfx72mcmyvb2xqqp7q6ph4z";
++    sha256 = "4487f0e91d0d44142bd08b3c6da57073b720c3effb02eeb4e2e822804964c56b";
    };
  
-   LC_ALL = "en_US.utf-8";
+   meta = with stdenv.lib; {
