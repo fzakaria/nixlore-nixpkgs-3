@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.slixmpp: 1.4.2 -> 1.5.1
-Date: Sat, 09 May 2020 18:35:53 +0000
-Message-ID: <87416.patch.e2cecfbd8f54@nixpkgs.nixlore.dev>
-In-Reply-To: <87416@nixpkgs.nixlore.dev>
-References: <87416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glusterfs: fix snapshots
+Date: Sat, 09 May 2020 18:36:25 +0000
+Message-ID: <87417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87416/commits/e2cecfbd8f5466db1c551fb8006a8571f8938967
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87417
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slixmpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Snapshots were not working.
 
-diff --git a/pkgs/development/python-modules/slixmpp/default.nix b/pkgs/development/python-modules/slixmpp/default.nix
-index b5315549119e..4f3ffacc35c5 100644
---- a/pkgs/development/python-modules/slixmpp/default.nix
-+++ b/pkgs/development/python-modules/slixmpp/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "slixmpp";
--  version = "1.4.2";
-+  version = "1.5.1";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0rqpmscxjznxyz3dyxpc56gib319k01vl837r8g8w57dinz4y863";
-+    sha256 = "1w9710gr0xpzs9jwi47g1gk73wypq3sr88mklrridyjciikl8l36";
-   };
- 
-   patches = [
+There might be a more elegant way to fixing this than replacing strings in headers, but this works.
+
+cc @nh2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87417
+base-commit: 8325e0db1161507b2bffe629547dc3aac3526b5b
