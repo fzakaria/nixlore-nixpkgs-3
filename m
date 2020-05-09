@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] palemoon: 28.8.4 -> 28.9.1, add GTK3 option
-Date: Sat, 09 May 2020 17:06:24 +0000
-Message-ID: <86170.merged.1589043984@nixpkgs.nixlore.dev>
-In-Reply-To: <86170@nixpkgs.nixlore.dev>
-References: <86170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Itk: 5.0.1 -> 5.1.0
+Date: Sat, 09 May 2020 19:03:29 +0000
+Message-ID: <86142.merged.1589051009@nixpkgs.nixlore.dev>
+In-Reply-To: <86142@nixpkgs.nixlore.dev>
+References: <86142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86170
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86142
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 4a0446664e04b845b499bfcd9f37670017b1d4aa.
+Merged into master as e80302dc7dd9424860c118042707ed0f30fe2c2f.
