@@ -1,36 +1,65 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python: tqdm: 4.45.0 -> 4.46.0
-Date: Sat, 09 May 2020 10:07:12 +0000
-Message-ID: <87361.patch.4c9ba6fd18f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.pytest: 5.3.5 -> 5.4.1
+Date: Sat, 09 May 2020 10:07:13 +0000
+Message-ID: <87361.patch.adb485bb934e@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/4c9ba6fd18f8c62c33f6c285415c0d7216e624d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/adb485bb934e44c7f5e8f83d263acc68e5d48c63
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tqdm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytest/default.nix         | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
-index c00eac75ee0d..af72dc6b8a5f 100644
---- a/pkgs/development/python-modules/tqdm/default.nix
-+++ b/pkgs/development/python-modules/tqdm/default.nix
-@@ -9,11 +9,11 @@
- 
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 8f86e41be3b7..ddb78a26ce77 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -1,9 +1,25 @@
+-{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, attrs, hypothesis, py
+-, setuptools_scm, setuptools, six, pluggy, funcsigs, isPy3k, more-itertools
+-, atomicwrites, mock, writeText, pathlib2, wcwidth, packaging, isPyPy, python
++{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, isPy3k, isPyPy
++, atomicwrites
++, attrs
++, funcsigs
++, hypothesis
++, mock
++, more-itertools
++, packaging
++, pathlib2
++, pluggy
++, py
++, pygments
++, python
++, setuptools
++, setuptools_scm
++, six
++, wcwidth
++, writeText
+ }:
++
  buildPythonPackage rec {
-   pname = "tqdm";
--  version = "4.45.0";
-+  version = "4.46.0";
+-  version = "5.3.5";
++  version = "5.4.1";
+   pname = "pytest";
+ 
+   disabled = !isPy3k;
+@@ -15,10 +31,10 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "00339634a22c10a7a22476ee946bbde2dbe48d042ded784e4d88e0236eca5d81";
-+    sha256 = "4733c4a10d0f2a4d098d801464bdaf5240c7dadd2a7fde4ee93b0a0efd9fb25e";
+-    sha256 = "0d5fe9189a148acc3c3eb2ac8e1ac0742cb7618c084f3d228baaec0c254b318d";
++    sha256 = "0w7r0pl1rkzpvb7k3926zcc9brd071zc8b1r3wymz05qfmqf7pc4";
    };
  
-   checkInputs = [ nose coverage glibcLocales flake8 ];
+-  checkInputs = [ hypothesis mock ];
++  checkInputs = [ hypothesis mock pygments ];
+   nativeBuildInputs = [ setuptools_scm ];
+   propagatedBuildInputs = [ attrs py setuptools six pluggy more-itertools atomicwrites wcwidth packaging ]
+     ++ stdenv.lib.optionals (pythonOlder "3.6") [ pathlib2 ];
