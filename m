@@ -1,15 +1,20 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd: 4.0.1 -> 4.1
-Date: Sat, 09 May 2020 09:28:23 +0000
-Message-ID: <87325.c626136538@nixpkgs.nixlore.dev>
-In-Reply-To: <87325@nixpkgs.nixlore.dev>
-References: <87325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove the-kenny from maintainers
+Date: Sat, 09 May 2020 09:29:29 +0000
+Message-ID: <87353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87325#issuecomment-626136538
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87353
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+@the-kenny did a good job in the past and is set as maintainer in many package,
+however since 2017-2018 he stopped contributing. To create less confusion
+in pull requests when people try to request his feedback, I removed him as
+maintainer from all packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87353
+base-commit: b1f802994e58657de2ea1ffc7dc57a830ecee17a
