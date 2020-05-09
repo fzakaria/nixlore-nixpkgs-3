@@ -1,66 +1,31 @@
-From: "stianlagstad" <stianlagstad@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dstask: init at 0.18
-Date: Sat, 09 May 2020 15:56:32 +0000
-Message-ID: <87383.c626196654@nixpkgs.nixlore.dev>
-In-Reply-To: <87383@nixpkgs.nixlore.dev>
-References: <87383@nixpkgs.nixlore.dev>
+Subject: gccemacs packaging
+Date: Sat, 09 May 2020 15:58:27 +0000
+Message-ID: <87400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87383#issuecomment-626196654
-X-GitHub-Login: stianlagstad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien Thanks for responding. I'm giving it a shot. Here's my current attempt:
-```
-{ stdenv, buildGoModule, fetchFromGitHub }:
+In the emacs world, recently there's been a lot of interest in trying to improve performance of elisp, including adding some threading support, adding `libjansson` for C JSON serialization/deserialization, etc.  One such project in this camp is `gccemacs`, which adds native compilation to elisp files with `libgccjit`:
+http://akrl.sdf.org/gccemacs.html
+https://lists.gnu.org/archive/html/emacs-devel/2019-11/msg01137.html
 
-buildGoModule rec {
-  pname = "dstask";
-  version = "0.17";
+We now have a working `libgccjit` as of #75288, and I have a basic `gccemacs` working here in my NUR:
+https://github.com/bhipple/nur-packages/blob/master/pkgs/gccemacs/default.nix
 
-  src = fetchFromGitHub {
-    owner = "naggie";
-    repo = "dstask";
-    rev = "{$version}";
-    sha256 = "1z00f7ar8a0ahspgc240iq7cka1anls383d1fv3i17sb6ajmp6rc"; # I got this from `nix-prefetch-url --unpack https://github.com/naggie/dstask/archive/47cb278daccc520d73a9838462d60f514aedd87f.tar.gz`
-  };
+This appears much snappier than my previous emacs, but there are some issues for improvement.  This ticket will track some of them:
 
-  modSha256 = "1z00f7ar8a0ahspgc240iq7cka1anls383d1fv3i17sb6ajmp6rc"; # I have no idea where to get this from. For now just copied in the same as the above.
+1. The deferred compilation of `.eln` files does not work for elpa/melpa packages provided by the system, since they are in the nix store and owned by `root`.  Investigate if there's a way to make the deferred `eln` compilation go into the user's `$XDG_CACHE_DIR`.  
 
-  subPackages = [ "." ];
+2. When building the system packages, it would be nice to do AOT `eln` compilation on all the plugins when building the packages in Nix, like we currently do for `elc` files.  Investigate if there's a cmdline arg to build a package.  
 
-  meta = with stdenv.lib; {
-    description = "Command line todo list with super-reliable git sync";
-    homepage = "https://github.com/naggie/dstask";
-    license = licenses.mit;
-    maintainers = with maintainers; [ stianlagstad ];
-    platforms = platforms.linux;
-  };
-}
-```
+3. This project is probably not appropriate to build into NixPkgs master itself until it gets into upstream emacs master, but I'd like to integrate it with https://github.com/nix-community/emacs-overlay so users can use it in their NUR overlays easily.
 
-When running `nix-build -A dstask -K` (from the root directory) I get this:
-```
-> nix-build -A dstask -K
-these derivations will be built:
-  /nix/store/vpayn6fjjc03zyly1dkm1mai09vbzhs0-source.drv
-  /nix/store/nxmv80pajayd7p8qdkah0zmqsz7dnzkq-dstask-0.17-go-modules.drv
-  /nix/store/1mdr6071k78krbahy0hqd0lnzh1amnjh-dstask-0.17.drv
-building '/nix/store/vpayn6fjjc03zyly1dkm1mai09vbzhs0-source.drv'...
+4. I'd like to setup `cachix` for pre-compiled binaries.
 
-trying https://github.com/naggie/dstask/archive/{$version}.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   125  100   125    0     0    291      0 --:--:-- --:--:-- --:--:--   291
-  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download source from any mirror
-note: keeping build directory '/tmp/nix-build-source.drv-6'
-builder for '/nix/store/vpayn6fjjc03zyly1dkm1mai09vbzhs0-source.drv' failed with exit code 1
-cannot build derivation '/nix/store/1mdr6071k78krbahy0hqd0lnzh1amnjh-dstask-0.17.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/1mdr6071k78krbahy0hqd0lnzh1amnjh-dstask-0.17.drv' failed
-```
-
-I don't understand why it's trying to fetch "https://github.com/naggie/dstask/archive/{$version}.tar.gz" instead of "https://github.com/naggie/dstask/archive/0.17.tar.gz". Could you give me a pointer?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87400
