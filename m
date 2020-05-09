@@ -1,20 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: bootstrap from source
-Date: Sat, 09 May 2020 08:17:46 +0000
-Message-ID: <85542.c626127409@nixpkgs.nixlore.dev>
-In-Reply-To: <85542@nixpkgs.nixlore.dev>
-References: <85542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] guix: init at 1.1.0
+Date: Sat, 09 May 2020 08:38:46 +0000
+Message-ID: <85463.rc422470199@nixpkgs.nixlore.dev>
+In-Reply-To: <85463.rc422463843@nixpkgs.nixlore.dev>
+References: <85463@nixpkgs.nixlore.dev> <85463.rc422463843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85542#issuecomment-626127409
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85463#discussion_r422470199
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know much about Nix, but (assuming we manage to build Rust deterministically), could we define two derivations (one bootstrapping from source+rustc and the other from pre-built binaries) and declare their outputs' hash in such a way they can be used interchangeably (with a switch in the config) without rebuilding all their reverse dependencies?
-> ie. mostly replace the hash of the derivation with a hash of its output
-> 
-> This would be similar to having two variants of `fetchUrl` with different URLs but the same `sha256`
+> diff --git a/pkgs/development/guile-modules/bytestructures/default.nix b/pkgs/development/guile-modules/bytestructures/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    owner = "TaylanUB";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0q0habjiy3h9cigb7q1br9kz6z212dn2ab31f6dgd3rrmsfn5rvb";
+> +  };
+> +
+> +  postConfigure = ''
+> +    sed -i '/moddir\s*=/s%=.*%=''${out}/share/guile/site%' Makefile;
 
-No we cannot since the output hash between the two will be different and not stable since it changes with different inputs.
+> These paths have to be linked at by guile
+
+Are you talking about the wrapping done at `guix/default.nix` that adds `GUILE_LOAD_COMPILED_PATH` to the environment?
+
+It just seems weird to me, that a package maintained by Guix's developers (at least in a certain sense) - a package that's needed to bootstrap a package manager which is based on Nix, will need such hacky workarounds to fix paths in `$out`. Guix doesn't put these to any of those guile dependencies, see:
+
+- https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/guile.scm?id=5d9e2187929ed7e8d46ec3cb3174fd78c1846360#n490
+- https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/guile.scm?id=5d9e2187929ed7e8d46ec3cb3174fd78c1846360#n654
+
+Moreover, they have Guile 3.0.
