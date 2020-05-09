@@ -1,17 +1,23 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages_7.compiler-rt fails to produce output path on armv7l
-Date: Sat, 09 May 2020 18:24:48 +0000
-Message-ID: <87266.c626216737@nixpkgs.nixlore.dev>
-In-Reply-To: <87266@nixpkgs.nixlore.dev>
-References: <87266@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_build-bazel-package:_switch_hash_mode_to_?= =?utf-8?q?=E2=80=9Cflat=E2=80=9D?=
+Date: Sat, 09 May 2020 18:27:53 +0000
+Message-ID: <87314.rc422529613@nixpkgs.nixlore.dev>
+In-Reply-To: <87314.rc422452274@nixpkgs.nixlore.dev>
+References: <87314@nixpkgs.nixlore.dev> <87314.rc422452274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87266#issuecomment-626216737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87314#discussion_r422529613
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does CMAKE_C_COMPILER_TARGET have any importance outside the build process?
+> diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
+> @@ -61,7 +61,7 @@ let
+>      bazelTarget = ":pip_pkg";
+>  
+>      fetchAttrs = {
+> -      sha256 = "0135nxxvkmjzpd80r1g9fdkk9h62g0xlvp32g5zgk0hkma5kq0bx";
+> +      sha256 = "0000000000000000000000000000000000000000000000000000";
 
-I don't think it does. It's possible it sets `-marmhf`in compiler calls, but that is considered equivalent to `-marmv7l`.
+thanks!
