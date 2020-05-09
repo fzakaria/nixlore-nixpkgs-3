@@ -1,40 +1,37 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nvidia_x11: sign module
-Date: Sat, 09 May 2020 20:26:15 +0000
-Message-ID: <87426.patch.6067789d763e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] bbswitch: sign module
+Date: Sat, 09 May 2020 20:26:16 +0000
+Message-ID: <87426.patch.d4ed2f3f9a74@nixpkgs.nixlore.dev>
 In-Reply-To: <87426@nixpkgs.nixlore.dev>
 References: <87426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87426/commits/6067789d763ec2ee4969f8f169b1b60f34a907d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87426/commits/d4ed2f3f9a74690ce3d61e796f3bf0f69eb14be2
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvidia-x11/generic.nix | 4 ++--
+ pkgs/os-specific/linux/bbswitch/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index 1587ad06bc30..f5fb7715eae2 100644
---- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -17,7 +17,7 @@
- }@args:
+diff --git a/pkgs/os-specific/linux/bbswitch/default.nix b/pkgs/os-specific/linux/bbswitch/default.nix
+index 837906fb5549..501911d9a85b 100644
+--- a/pkgs/os-specific/linux/bbswitch/default.nix
++++ b/pkgs/os-specific/linux/bbswitch/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, kernel, runtimeShell }:
++{ lib, stdenv, fetchurl, fetchpatch, kernel, runtimeShell, autoModuleSignHook }:
  
- { lib, stdenv, callPackage, pkgs, pkgsi686Linux, fetchurl
--, kernel ? null, perl, nukeReferences
-+, kernel ? null, perl, nukeReferences, autoModuleSignHook
- , # Whether to build the libraries only (i.e. not the kernel module or
-   # nvidia-settings).  Used to support 32-bit binaries on 64-bit
-   # Linux.
-@@ -82,7 +82,7 @@ let
-     libPath32 = optionalString i686bundled (libPathFor pkgsi686Linux);
+ let
+   baseName = "bbswitch";
+@@ -26,7 +26,7 @@ stdenv.mkDerivation {
+     })
+   ];
  
-     nativeBuildInputs = [ perl nukeReferences ]
--      ++ optionals (!libsOnly) kernel.moduleBuildDependencies;
-+      ++ optionals (!libsOnly) (kernel.moduleBuildDependencies ++ [ autoModuleSignHook ]);
+-  nativeBuildInputs = kernel.moduleBuildDependencies;
++  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ autoModuleSignHook ];
  
-     disallowedReferences = optional (!libsOnly) [ kernel.dev ];
+   hardeningDisable = [ "pic" ];
  
