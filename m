@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python: mock: 3.0.5 -> 4.0.2
-Date: Sat, 09 May 2020 10:07:21 +0000
-Message-ID: <87361.patch.b45c501882d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.GitPython: 3.1.0 -> 3.1.2
+Date: Sat, 09 May 2020 10:07:22 +0000
+Message-ID: <87361.patch.36c98565df03@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/b45c501882d327cb770b59ed20bac120a0ab554e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/36c98565df038d96f30d904c62f57f42f408d254
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mock/default.nix | 4 ++--
+ pkgs/development/python-modules/GitPython/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mock/default.nix b/pkgs/development/python-modules/mock/default.nix
-index de1ff58243e6..84c25658b06c 100644
---- a/pkgs/development/python-modules/mock/default.nix
-+++ b/pkgs/development/python-modules/mock/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/GitPython/default.nix b/pkgs/development/python-modules/GitPython/default.nix
+index b15b5ebf3441..b5ffacae2964 100644
+--- a/pkgs/development/python-modules/GitPython/default.nix
++++ b/pkgs/development/python-modules/GitPython/default.nix
+@@ -1,13 +1,13 @@
+ { lib, buildPythonPackage, fetchPypi, isPy27, substituteAll, git, gitdb, mock, nose, ddt }:
  
  buildPythonPackage rec {
-   pname = "mock";
--  version = "3.0.5";
-+  version = "4.0.2";
+-  version = "3.1.0";
++  version = "3.1.2";
+   pname = "GitPython";
+   disabled = isPy27; # no longer supported
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "83657d894c90d5681d62155c82bda9c1187827525880eda8ff5df4ec813437c3";
-+    sha256 = "dd33eb70232b6118298d516bbcecd26704689c386594f0f3c4f13867b2c56f72";
+-    sha256 = "1jzllsy9lwc9yibccgv7h9naxisazx2n3zmpy21c8n5xhysw69p4";
++    sha256 = "864a47472548f3ba716ca202e034c1900f197c0fb3a08f641c20c3cafd15ed94";
    };
  
-   propagatedBuildInputs = [ six pbr ] ++ lib.optionals isPy27 [ funcsigs ];
+   patches = [
