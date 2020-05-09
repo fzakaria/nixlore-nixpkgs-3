@@ -1,33 +1,49 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] g2o: fix log limit exceeded error in Hydra
-Date: Sat, 09 May 2020 19:37:26 +0000
-Message-ID: <87421.patch.0f920b05cbcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] Revert "nixos/acme: Fix allowKeysForGroup not applying immediately"
+Date: Sat, 09 May 2020 19:37:27 +0000
+Message-ID: <87421.patch.c51c67714089@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/0f920b05cbcdb8c0f3c5c4a8ea29f1f0065c7033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/c51c677140897f41f4b920ce1141843cdb864ac2
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd14ee840c66497ad3ae5c6b9874ea6f11942171)
----
- pkgs/development/libraries/g2o/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+This reverts commit 5532065d0690645f0a813fed6e68163b0f4774d4.
 
-diff --git a/pkgs/development/libraries/g2o/default.nix b/pkgs/development/libraries/g2o/default.nix
-index 21975766e74e..b1434aad71fa 100644
---- a/pkgs/development/libraries/g2o/default.nix
-+++ b/pkgs/development/libraries/g2o/default.nix
-@@ -20,6 +20,9 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake makeWrapper ];
-   buildInputs = [ eigen suitesparse libGLU qt5.qtbase libsForQt5.libqglviewer ];
- 
-+  # Silence noisy warning
-+  CXXFLAGS = "-Wno-deprecated-copy";
-+
-   cmakeFlags = [
-     # Detection script is broken
-     "-DQGLVIEWER_INCLUDE_DIR=${libsForQt5.libqglviewer}/include/QGLViewer"
+As far as I can tell setting RemainAfterExit=true here completely breaks
+certificate renewal, which is really bad!
+
+the sytemd timer will activate the service unit every OnCalendar=,
+however with RemainAfterExit=true the service is already active! So the
+timer doesn't rerun the service!
+
+The commit also broke the actual tests, (As it broke activation too)
+but this was fixed later in https://github.com/NixOS/nixpkgs/pull/76052
+I wrongly assumed that PR fixed renewal too, which it didn't!
+
+testing renewals is hard, as we need to sleep in tests.
+---
+ nixos/modules/security/acme.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index 782a4f96782b..859e7944166e 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -297,12 +297,6 @@ in
+                   wantedBy = mkIf (!config.boot.isContainer) [ "multi-user.target" ];
+                   serviceConfig = {
+                     Type = "oneshot";
+-                    # With RemainAfterExit the service is considered active even
+-                    # after the main process having exited, which means when it
+-                    # gets changed, the activation phase restarts it, meaning
+-                    # the permissions of the StateDirectory get adjusted
+-                    # according to the specified group
+-                    RemainAfterExit = true;
+                     User = data.user;
+                     Group = data.group;
+                     PrivateTmp = true;
