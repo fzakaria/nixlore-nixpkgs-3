@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mindustry: init
-Date: Sat, 09 May 2020 02:51:50 +0000
-Message-ID: <85634.r408567200@nixpkgs.nixlore.dev>
-In-Reply-To: <85634@nixpkgs.nixlore.dev>
-References: <85634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Init privacyIDEA packages and modules
+Date: Sat, 09 May 2020 06:39:33 +0000
+Message-ID: <85687.r408618363@nixpkgs.nixlore.dev>
+In-Reply-To: <85687@nixpkgs.nixlore.dev>
+References: <85687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85634#pullrequestreview-408567200
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85687#pullrequestreview-408618363
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thanks for contributing this service! I have a few suggestions which I hope are helpful.
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
