@@ -1,38 +1,36 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] buildLuarocksPackage: allow overrides via overrideLuarocksAttrs
-Date: Sat, 09 May 2020 14:54:58 +0000
-Message-ID: <87394.patch.e13bd4967587@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] buildPerlPackage: allow overrides via overridePerlAttrs
+Date: Sat, 09 May 2020 14:54:59 +0000
+Message-ID: <87394.patch.829a9c1375ec@nixpkgs.nixlore.dev>
 In-Reply-To: <87394@nixpkgs.nixlore.dev>
 References: <87394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87394/commits/e13bd49675871943e171dd64bff8faad04092bf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87394/commits/829a9c1375ec21e7d9fe1ba4ee7010248167ab77
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/lua-packages.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 7cf47c26c6fc..b71157362454 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -56,10 +56,11 @@ let
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 17d605742154..e5248dc6a35f 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -36,9 +36,10 @@ let
+       };
+     });
  
-   buildLuaApplication = args: buildLuarocksPackage ({namePrefix="";} // args );
- 
--  buildLuarocksPackage = with pkgs.lib; makeOverridable(callPackage ../development/interpreters/lua-5/build-lua-package.nix {
--    inherit toLuaModule;
--    inherit lua;
--  });
-+  buildLuarocksPackage = lib.makeOverridableWithName "overrideLuarocksAttrs"
-+    (callPackage ../development/interpreters/lua-5/build-lua-package.nix {
-+      inherit toLuaModule;
-+      inherit lua;
+-  buildPerlPackage = callPackage ../development/perl-modules/generic {
+-    inherit buildPerl;
+-  };
++  buildPerlPackage = stdenv.lib.makeOverridableWithName "overridePerlAttrs"
++    (callPackage ../development/perl-modules/generic {
++      inherit buildPerl;
 +    });
- in
- with self; {
  
+   # Helper functions for packages that use Module::Build to build.
+   buildPerlModule = args:
