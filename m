@@ -1,38 +1,77 @@
-From: "ccellado" <ccellado@users.noreply.github.com>
+From: "ccellado" <annplague@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vips: 8.9.1 -> 8.9.2
-Date: Sat, 09 May 2020 13:04:25 +0000
-Message-ID: <87385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vips new
+Date: Sat, 09 May 2020 13:04:26 +0000
+Message-ID: <87385.patch.d9c930b9ac57@nixpkgs.nixlore.dev>
+In-Reply-To: <87385@nixpkgs.nixlore.dev>
+References: <87385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87385/commits/d9c930b9ac576bd18805be166bb8459833c98434
 X-GitHub-Login: ccellado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New version
-
-Added library deps
-
-###### Things done
-
-Removed old patch
-Added libheif, libpng
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87385
-base-commit: c22237d8949da77fee1eb8d902c14cf5d2b9b330
+ pkgs/tools/graphics/vips/default.nix | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
+index 8546c4e8182a..1bfb2f880204 100644
+--- a/pkgs/tools/graphics/vips/default.nix
++++ b/pkgs/tools/graphics/vips/default.nix
+@@ -12,9 +12,10 @@
+ , libjpeg
+ , libgsf
+ , libexif
++, libheif
+ , ApplicationServices
+ , python27
+-, libpng ? null
++, libpng
+ , fetchFromGitHub
+ , fetchpatch
+ , autoreconfHook
+@@ -25,7 +26,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vips";
+-  version = "8.9.1";
++  version = "8.9.2";
+ 
+   outputs = [ "bin" "out" "man" "dev" ];
+ 
+@@ -33,7 +34,7 @@ stdenv.mkDerivation rec {
+     owner = "libvips";
+     repo = "libvips";
+     rev = "v${version}";
+-    sha256 = "01vgvzlygg3fzpinb0x1rdm2sqvnqxmvxbnlbg73ygdadv3l2s0v";
++    sha256 = "0pgvcp5yjk96izh7kjfprjd9kddx7zqrwwhm8dyalhrwbmj6c2q5";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+     extraPostFetch = ''
+@@ -41,15 +42,6 @@ stdenv.mkDerivation rec {
+     '';
+   };
+ 
+-  patches = [
+-    # autogen.sh should not run configure
+-    # https://github.com/libvips/libvips/pull/1566
+-    (fetchpatch {
+-      url = "https://github.com/libvips/libvips/commit/97a92e0e6abab652fdf99313b138bfd77d70deb4.patch";
+-      sha256 = "0w1sm5wmvfp8svdpk8mz57c1n6zzy3snq0g2f8yxjamv0d2gw2dp";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pkgconfig
+     autoreconfHook
+@@ -69,6 +61,8 @@ stdenv.mkDerivation rec {
+     libjpeg
+     libgsf
+     libexif
++    libheif
++    libpng
+     python27
+     libpng
+     expat
