@@ -1,47 +1,44 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_027/100]_coqPackages.dpdgraph:_fix_build_with_OCaml_?= =?utf-8?q?=E2=89=A5_4.08?=
-Date: Sat, 09 May 2020 19:36:32 +0000
-Message-ID: <87421.patch.1610b4ab2189@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] wdisplays: 2020-01-12 -> 2020-03-15
+Date: Sat, 09 May 2020 19:36:33 +0000
+Message-ID: <87421.patch.26702dfb585c@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/1610b4ab21896090381a562eb184aaea3aed8465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/26702dfb585cac4fe3816d301364e8c8a8b855c6
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f2eeeb83f23a6de883fb376f3bd75497feff659c)
+https://github.com/cyclopsian/wdisplays/compare/ba331ca...0faafdc
+(cherry picked from commit 6b5186c2cabbb4aae9b933fda631f43de1a10225)
 ---
- pkgs/development/coq-modules/dpdgraph/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/tools/graphics/wdisplays/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/dpdgraph/default.nix b/pkgs/development/coq-modules/dpdgraph/default.nix
-index 300c5a9f4482..d294b222ba0b 100644
---- a/pkgs/development/coq-modules/dpdgraph/default.nix
-+++ b/pkgs/development/coq-modules/dpdgraph/default.nix
-@@ -36,6 +36,8 @@ let params = {
- param = params.${coq.coq-version};
- in
- 
-+let hasWarning = stdenv.lib.versionAtLeast coq.ocamlPackages.ocaml.version "4.08"; in
-+
+diff --git a/pkgs/tools/graphics/wdisplays/default.nix b/pkgs/tools/graphics/wdisplays/default.nix
+index baa05be821bc..60e6b56b2e4b 100644
+--- a/pkgs/tools/graphics/wdisplays/default.nix
++++ b/pkgs/tools/graphics/wdisplays/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, meson, ninja, pkgconfig, gtk3, epoxy, wayland }:
  stdenv.mkDerivation {
-   name = "coq${coq.coq-version}-dpdgraph-${param.version}";
-   src = fetchFromGitHub {
-@@ -49,6 +51,14 @@ stdenv.mkDerivation {
-   buildInputs = [ coq ]
-   ++ (with coq.ocamlPackages; [ ocaml camlp5 findlib ocamlgraph ]);
+   pname = "wdisplays-unstable";
+-  version = "2020-01-12";
++  version = "2020-03-15";
  
-+  # dpd_compute.ml uses deprecated Pervasives.compare
-+  # Versions prior to 0.6.5 do not have the WARN_ERR build flag
-+  preConfigure = stdenv.lib.optionalString hasWarning ''
-+    substituteInPlace Makefile.in --replace "-warn-error +a " ""
-+  '';
-+
-+  buildFlags = stdenv.lib.optional hasWarning "WARN_ERR=";
-+
-   preInstall = ''
-     mkdir -p $out/bin
-   '';
+   nativeBuildInputs = [ meson ninja pkgconfig ];
+ 
+@@ -10,8 +10,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "cyclopsian";
+     repo = "wdisplays";
+-    rev = "ba331cab535318888a562f5a2731d2523b310dac";
+-    sha256 = "0fk3l78hirxdi74iqmq6mxi9daqnxdkbb5a2wfshmr11ic9xixpm";
++    rev = "0faafdc04d7dd47d3a4e385f348cb9d267f2e60d";
++    sha256 = "1y3bzh4mi6d67n6v0i8j5snpaikpbyr89acayr4m6bx85qnrq4g2";
+   };
+ 
+   meta = let inherit (stdenv) lib; in {
