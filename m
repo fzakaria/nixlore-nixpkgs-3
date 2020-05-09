@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.intake: 0.5.4 -> 0.5.5
-Date: Sat, 09 May 2020 10:08:36 +0000
-Message-ID: <87361.patch.7c5aecaf4048@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.invoke: 1.3.0 -> 1.3.1
+Date: Sat, 09 May 2020 10:08:37 +0000
+Message-ID: <87361.patch.9d4035982a79@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/7c5aecaf4048053c7c6d336dc4ef7ceae47bdb72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/9d4035982a793bd1b3bfdaa6ca11223b2d73e7db
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/intake/default.nix | 4 ++--
+ pkgs/development/python-modules/invoke/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
-index 6cbf694955cb..7c4768931a10 100644
---- a/pkgs/development/python-modules/intake/default.nix
-+++ b/pkgs/development/python-modules/intake/default.nix
-@@ -22,13 +22,13 @@
+diff --git a/pkgs/development/python-modules/invoke/default.nix b/pkgs/development/python-modules/invoke/default.nix
+index a07dd9e727cf..8c1ca760df84 100644
+--- a/pkgs/development/python-modules/invoke/default.nix
++++ b/pkgs/development/python-modules/invoke/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "intake";
--  version = "0.5.4";
-+  version = "0.5.5";
- 
-   disabled = pythonOlder "3.6";
+   pname = "invoke";
+-  version = "1.3.0";
++  version = "1.3.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "81c3bdadbb81ec10c923b89e118c229d977a584ccbe27466f8fde41c0c274c3f";
-+    sha256 = "bcb6558a9a7ccb1a3c5b7d1e3777ac8faed80894ef7826df119642430070ef7a";
+-    sha256 = "1nn7gad0rvy492acpyhkrp01zsk86acf34qhsvq4xmm6x39788n5";
++    sha256 = "dae041ff458e1ef05448aae3b76e8c2a176c4b7c6a9d5e8ce880f16251803661";
    };
  
-   checkInputs = [ pytest ];
+   patchPhase = ''
