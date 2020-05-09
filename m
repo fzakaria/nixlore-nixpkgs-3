@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Dovecot plugin for Full Text Search (FTS) with Xapian
-Date: Fri, 08 May 2020 22:36:51 +0000
-Message-ID: <78780.rc422406463@nixpkgs.nixlore.dev>
-In-Reply-To: <78780.patch.8be7358384ac@nixpkgs.nixlore.dev>
-References: <78780@nixpkgs.nixlore.dev> <78780.patch.8be7358384ac@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2020 08:56:40 +0000
+Message-ID: <78780.rc422471799@nixpkgs.nixlore.dev>
+In-Reply-To: <78780.rc422406463@nixpkgs.nixlore.dev>
+References: <78780@nixpkgs.nixlore.dev> <78780.rc422406463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78780#discussion_r422406463
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78780#discussion_r422471799
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "fts-xapian";
 > +  version = "1.2.11a";
 
-Maybe update to https://github.com/grosjo/fts-xapian/releases/tag/1.3.
+1.3.1 got out today, even.
