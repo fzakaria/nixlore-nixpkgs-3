@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.httplib2: 0.17.0 -> 0.17.3
-Date: Sat, 09 May 2020 10:08:32 +0000
-Message-ID: <87361.patch.ce14d185dc02@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.iapws: 1.4 -> 1.4.1
+Date: Sat, 09 May 2020 10:08:33 +0000
+Message-ID: <87361.patch.74126fbecf19@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/ce14d185dc02b136b937e80f67ca2ae2dd55cb12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/74126fbecf19138ffe1aef1d4e8bfda8d65c89e2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/httplib2/default.nix | 4 ++--
+ pkgs/development/python-modules/iapws/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
-index 719a6a966c64..f0191ad8226c 100644
---- a/pkgs/development/python-modules/httplib2/default.nix
-+++ b/pkgs/development/python-modules/httplib2/default.nix
+diff --git a/pkgs/development/python-modules/iapws/default.nix b/pkgs/development/python-modules/iapws/default.nix
+index 3bffcfb914b6..3605e88edd34 100644
+--- a/pkgs/development/python-modules/iapws/default.nix
++++ b/pkgs/development/python-modules/iapws/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "httplib2";
--  version = "0.17.0";
-+  version = "0.17.3";
+   pname = "iapws";
+-  version = "1.4";
++  version = "1.4.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0qc2vn98a4icp3h04pdhiykddz5q6wfi905f19zfxl26kyjd15ny";
-+    sha256 = "39dd15a333f67bfb70798faa9de8a6e99c819da6ad82b77f9a259a5c7b1225a2";
+-    sha256 = "3d7a7a17343157dacd3f654b7f82d1974492209756c4de99332d4f6b375227e6";
++    sha256 = "d65c813bb6b100a8d1ed79e00148832a0321b3063e9632a990344890acb02493";
    };
  
-   # Needs setting up
+   propagatedBuildInputs = [ scipy ];
