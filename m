@@ -1,35 +1,41 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] nixos/gnome-remote-desktop: enable pipewire
-Date: Sat, 09 May 2020 19:36:08 +0000
-Message-ID: <87421.patch.c26487314f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nginx-sso: 0.24.0 -> 0.24.1
+Date: Sat, 09 May 2020 19:36:09 +0000
+Message-ID: <87421.patch.dc2564453759@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/c26487314f95eafe57dddddb45965b6d9fe29768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/dc2564453759c33b9499c300c87dbf496a2b20b2
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need the pipewire service to actually use this.
-Tested with g-c-c Sharing.
-
-(cherry picked from commit 94eb65a287d6f85bbed6c17f58d230852b6a862b)
+(cherry picked from commit 0e087981ec1e720be4c244a5df2608942725be51)
 ---
- nixos/modules/services/desktops/gnome3/gnome-remote-desktop.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/nginx-sso/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/gnome3/gnome-remote-desktop.nix b/nixos/modules/services/desktops/gnome3/gnome-remote-desktop.nix
-index 021f4f9534b4..ce170bef2921 100644
---- a/nixos/modules/services/desktops/gnome3/gnome-remote-desktop.nix
-+++ b/nixos/modules/services/desktops/gnome3/gnome-remote-desktop.nix
-@@ -13,6 +13,8 @@ with lib;
+diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
+index 10a0c99996d7..cee4b3f4356b 100644
+--- a/pkgs/servers/nginx-sso/default.nix
++++ b/pkgs/servers/nginx-sso/default.nix
+@@ -2,7 +2,7 @@
  
-   ###### implementation
-   config = mkIf config.services.gnome3.gnome-remote-desktop.enable {
-+    services.pipewire.enable = true;
-+
-     systemd.packages = [ pkgs.gnome3.gnome-remote-desktop ];
+ buildGoPackage rec {
+   pname = "nginx-sso";
+-  version = "0.24.0";
++  version = "0.24.1";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/Luzifer/nginx-sso";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "Luzifer";
+     repo = "nginx-sso";
+-    sha256 = "0jkmd1hdr40i1wd3001ixjv1nminsxmwhvnhcgfqcdn5gnaradwn";
++    sha256 = "1wij0a5ban2l6ahfra4n4dji7i5ndkqk1mgrblwm2ski7bl8yszx";
    };
- }
+ 
+   postInstall = ''
