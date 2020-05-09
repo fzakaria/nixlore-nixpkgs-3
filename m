@@ -1,44 +1,42 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] wdisplays: 2020-01-12 -> 2020-03-15
-Date: Sat, 09 May 2020 19:36:33 +0000
-Message-ID: <87421.patch.26702dfb585c@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] packer: 1.5.4 -> 1.5.5
+Date: Sat, 09 May 2020 19:36:34 +0000
+Message-ID: <87421.patch.56ff118499c3@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/26702dfb585cac4fe3816d301364e8c8a8b855c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/56ff118499c3dfb99975674efa6820a6894c833b
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cyclopsian/wdisplays/compare/ba331ca...0faafdc
-(cherry picked from commit 6b5186c2cabbb4aae9b933fda631f43de1a10225)
+https://github.com/hashicorp/packer/releases/tag/v1.5.5
+(cherry picked from commit 42ca8f54db8c8e5d7116348b6a389e03b75b0649)
 ---
- pkgs/tools/graphics/wdisplays/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/packer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/wdisplays/default.nix b/pkgs/tools/graphics/wdisplays/default.nix
-index baa05be821bc..60e6b56b2e4b 100644
---- a/pkgs/tools/graphics/wdisplays/default.nix
-+++ b/pkgs/tools/graphics/wdisplays/default.nix
+diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+index 1430f0fc2a34..e114c9b05677 100644
+--- a/pkgs/development/tools/packer/default.nix
++++ b/pkgs/development/tools/packer/default.nix
 @@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, meson, ninja, pkgconfig, gtk3, epoxy, wayland }:
- stdenv.mkDerivation {
-   pname = "wdisplays-unstable";
--  version = "2020-01-12";
-+  version = "2020-03-15";
+ { stdenv, buildGoPackage, fetchFromGitHub }:
+ buildGoPackage rec {
+   pname = "packer";
+-  version = "1.5.4";
++  version = "1.5.5";
  
-   nativeBuildInputs = [ meson ninja pkgconfig ];
+   goPackagePath = "github.com/hashicorp/packer";
  
-@@ -10,8 +10,8 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "cyclopsian";
-     repo = "wdisplays";
--    rev = "ba331cab535318888a562f5a2731d2523b310dac";
--    sha256 = "0fk3l78hirxdi74iqmq6mxi9daqnxdkbb5a2wfshmr11ic9xixpm";
-+    rev = "0faafdc04d7dd47d3a4e385f348cb9d267f2e60d";
-+    sha256 = "1y3bzh4mi6d67n6v0i8j5snpaikpbyr89acayr4m6bx85qnrq4g2";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     owner = "hashicorp";
+     repo = "packer";
+     rev = "v${version}";
+-    sha256 = "06320crk5dldh7w3yi4pkx7hn3s0l8q1h9fqyzf56iw8sx7983g5";
++    sha256 = "1l5n6s4fg6rgb7k845hsxgrs44y9bs2hmdxqzfbayiv8nz1qg286";
    };
  
-   meta = let inherit (stdenv) lib; in {
+   meta = with stdenv.lib; {
