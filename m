@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python: seaborn: 0.10.0 -> 0.10.1
-Date: Sat, 09 May 2020 10:07:11 +0000
-Message-ID: <87361.patch.01573d1613ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python: tqdm: 4.45.0 -> 4.46.0
+Date: Sat, 09 May 2020 10:07:12 +0000
+Message-ID: <87361.patch.4c9ba6fd18f8@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/01573d1613ab306a7cad5a69b25a5bc0bec41574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/4c9ba6fd18f8c62c33f6c285415c0d7216e624d6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/seaborn/default.nix | 4 ++--
+ pkgs/development/python-modules/tqdm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
-index 5532a8afa9b1..c68224c401da 100644
---- a/pkgs/development/python-modules/seaborn/default.nix
-+++ b/pkgs/development/python-modules/seaborn/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
+index c00eac75ee0d..af72dc6b8a5f 100644
+--- a/pkgs/development/python-modules/tqdm/default.nix
++++ b/pkgs/development/python-modules/tqdm/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "seaborn";
--  version = "0.10.0";
-+  version = "0.10.1";
-   disabled = pythonOlder "3.6";
+   pname = "tqdm";
+-  version = "4.45.0";
++  version = "4.46.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "59fe414e138d7d5ea08b0feb01b86caf4682e36fa748e3987730523a89aecbb9";
-+    sha256 = "2d1a0c9d6bd1bc3cadb0364b8f06540f51322a670cf8438d0fde1c1c7317adc0";
+-    sha256 = "00339634a22c10a7a22476ee946bbde2dbe48d042ded784e4d88e0236eca5d81";
++    sha256 = "4733c4a10d0f2a4d098d801464bdaf5240c7dadd2a7fde4ee93b0a0efd9fb25e";
    };
  
-   checkInputs = [ nose ];
+   checkInputs = [ nose coverage glibcLocales flake8 ];
