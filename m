@@ -1,17 +1,41 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.pytorch: 1.2.0 -> 1.4.1, python3Packages.ignite: 0.2.1 -> 0.3.0
-Date: Sat, 09 May 2020 18:50:50 +0000
-Message-ID: <75827.c626219931@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2020 19:26:58 +0000
+Message-ID: <75827.c626224284@nixpkgs.nixlore.dev>
 In-Reply-To: <75827@nixpkgs.nixlore.dev>
 References: <75827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#issuecomment-626219931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#issuecomment-626224284
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One last change: in https://github.com/NixOS/nixpkgs/pull/85839 I changed the name of `dnnl` to `oneDNN` to track an upstream rename.  That PR has a back-compat alias as `dnnl`, but it looks like OfBorg builds its eval without aliases (which is probably a good thing in general).
+Result of `nixpkgs-review pr 75827` [1](https://github.com/Mic92/nixpkgs-review)
 
-Updated pytorch to reference `dnnl` by the new name, but made no other material change.
+  2 packages failed to build:
+- python37Packages.pytorchWithCuda
+
+- python38Packages.pytorchWithCuda
+
+  10 packages built:
+- python37Packages.ignite
+
+- python37Packages.pytorch (python37Packages.pytorchWithoutCuda)
+
+- python37Packages.pywick
+
+- python37Packages.tensorly
+
+- python37Packages.torchvision
+
+- python38Packages.ignite
+
+- python38Packages.pytorch (python38Packages.pytorchWithoutCuda)
+
+- python38Packages.pywick
+
+- python38Packages.tensorly
+
+- python38Packages.torchvision
