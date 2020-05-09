@@ -1,38 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python: llvmlite: 0.31.0 -> 0.32.1
-Date: Sat, 09 May 2020 10:07:07 +0000
-Message-ID: <87361.patch.2846689c551e@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python: numba: 0.48.0 -> 0.49.1
+Date: Sat, 09 May 2020 10:07:08 +0000
+Message-ID: <87361.patch.6b511643ce5a@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/2846689c551ea5cbea16131b229cd181a34af2b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/6b511643ce5a40cbadffe767e6a9e25f9315190e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/llvmlite/default.nix | 4 ++--
+ pkgs/development/python-modules/numba/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llvmlite/default.nix b/pkgs/development/python-modules/llvmlite/default.nix
-index 0878424abb63..c2810558cfbc 100644
---- a/pkgs/development/python-modules/llvmlite/default.nix
-+++ b/pkgs/development/python-modules/llvmlite/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index 71e8eec39416..909a37c78295 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -13,14 +13,14 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "llvmlite";
--  version = "0.31.0";
-+  version = "0.32.1";
- 
-   disabled = isPyPy;
+-  version = "0.48.0";
++  version = "0.49.1";
+   pname = "numba";
+   # uses f-strings
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "22ab2b9d7ec79fab66ac8b3d2133347de86addc2e2df1b3793e523ac84baa3c8";
-+    sha256 = "41262a47b8cbba5a09203b15b65fbdf11192f92aa226c81e99115acdee8f3b8d";
+-    sha256 = "9d21bc77e67006b5723052840c88cc59248e079a907cc68f1a1a264e1eaba017";
++    sha256 = "89e1ad8215918036b0ffc53501888d44ed44c1f2cb09a9e047d06af5cd7e7a5a";
    };
  
-   nativeBuildInputs = [ llvm ];
+   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
