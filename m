@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupdf: add MIME types to .desktop
-Date: Sat, 09 May 2020 12:37:40 +0000
-Message-ID: <87300.merged.1589027860@nixpkgs.nixlore.dev>
-In-Reply-To: <87300@nixpkgs.nixlore.dev>
-References: <87300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2: 2.7.17 -> 2.7.18 (security, backport)
+Date: Sat, 09 May 2020 12:38:33 +0000
+Message-ID: <87382.c626169878@nixpkgs.nixlore.dev>
+In-Reply-To: <87382@nixpkgs.nixlore.dev>
+References: <87382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87300
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87382#issuecomment-626169878
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c22237d8949da77fee1eb8d902c14cf5d2b9b330.
+@GrahamcOfBorg test flatpack
