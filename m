@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia : added nvidia-persistenced
-Date: Sat, 09 May 2020 02:22:54 +0000
-Message-ID: <77054.c626090396@nixpkgs.nixlore.dev>
-In-Reply-To: <77054@nixpkgs.nixlore.dev>
-References: <77054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/apropos: init
+Date: Sat, 09 May 2020 19:40:07 +0000
+Message-ID: <76841.c626225803@nixpkgs.nixlore.dev>
+In-Reply-To: <76841@nixpkgs.nixlore.dev>
+References: <76841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77054#issuecomment-626090396
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76841#issuecomment-626225803
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Who's the maintainer for this module?
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/86489
