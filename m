@@ -1,32 +1,36 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] nixos/dysnomia: fix documentRoot property
-Date: Sat, 09 May 2020 19:37:02 +0000
-Message-ID: <87421.patch.6fd93c338992@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] nixos/libinput: refer to libinput manual
+Date: Sat, 09 May 2020 19:37:03 +0000
+Message-ID: <87421.patch.7f9c1d0ec3c4@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/6fd93c338992d9812d345110e53abb8d8ea95660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/7f9c1d0ec3c4d2e164a32f0818be23a6c4eec23d
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ffb720e8cf516331b23268d02692b6873bf4012)
+(cherry picked from commit 9953a26be1f59571a04136b54683b97b31118c93)
 ---
- nixos/modules/services/misc/dysnomia.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/x11/hardware/libinput.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/dysnomia.nix b/nixos/modules/services/misc/dysnomia.nix
-index 33a6fb152641..4b52963500d1 100644
---- a/nixos/modules/services/misc/dysnomia.nix
-+++ b/nixos/modules/services/misc/dysnomia.nix
-@@ -177,7 +177,7 @@ in
-       wrapper = {};
-     }
-     // lib.optionalAttrs (config.services.httpd.enable) { apache-webapplication = {
--      documentRoot = config.services.httpd.documentRoot;
-+      documentRoot = config.services.httpd.virtualHosts.localhost.documentRoot;
-     }; }
-     // lib.optionalAttrs (config.services.tomcat.axis2.enable) { axis2-webservice = {}; }
-     // lib.optionalAttrs (config.services.ejabberd.enable) { ejabberd-dump = {
+diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
+index f6b0e7c09f51..9548ecb8ef6d 100644
+--- a/nixos/modules/services/x11/hardware/libinput.nix
++++ b/nixos/modules/services/x11/hardware/libinput.nix
+@@ -184,7 +184,11 @@ in {
+         ''
+           Option "DragLockButtons" "L1 B1 L2 B2"
+         '';
+-        description = "Additional options for libinput touchpad driver.";
++        description = ''
++          Additional options for libinput touchpad driver. See
++          <citerefentry><refentrytitle>libinput</refentrytitle><manvolnum>4</manvolnum></citerefentry>
++          for available options.";
++        '';
+       };
+ 
+     };
