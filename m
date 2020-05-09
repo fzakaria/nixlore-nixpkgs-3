@@ -1,33 +1,42 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nordic-polar: 1.6.0 -> 1.9.0
-Date: Sat, 09 May 2020 23:22:49 +0000
-Message-ID: <87445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nordic-polar: 1.6.0 -> 1.9.0
+Date: Sat, 09 May 2020 23:22:50 +0000
+Message-ID: <87445.patch.ae2043389191@nixpkgs.nixlore.dev>
+In-Reply-To: <87445@nixpkgs.nixlore.dev>
+References: <87445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87445/commits/ae2043389191f7419c43eef6916b6bedc14346db
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.9.0](https://github.com/EliverLara/Nordic-Polar/releases/tag/v1.9.0).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87445
-base-commit: d373d80b1207d52621961b16aa4a3438e4f98167
+ pkgs/data/themes/nordic-polar/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/nordic-polar/default.nix b/pkgs/data/themes/nordic-polar/default.nix
+index 1ec260f5033e..9d74ae222500 100644
+--- a/pkgs/data/themes/nordic-polar/default.nix
++++ b/pkgs/data/themes/nordic-polar/default.nix
+@@ -2,16 +2,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nordic-polar";
+-  version = "1.6.0";
++  version = "1.9.0";
+ 
+   srcs = [
+     (fetchurl {
+       url = "https://github.com/EliverLara/Nordic-Polar/releases/download/v${version}/Nordic-Polar.tar.xz";
+-      sha256 = "0cym8rcg8jpfraqlfrmymkm0jrsk1s9p7z6vcil4vxbyim9q9w16";
++      sha256 = "1583mx8frkl5w26myczbyrggrp07lmpsfj00h1bzicw6lz8jbxf1";
+     })
+     (fetchurl {
+       url = "https://github.com/EliverLara/Nordic-Polar/releases/download/v${version}/Nordic-Polar-standard-buttons.tar.xz";
+-      sha256 = "0s4wf9nqpa75km905jh03gl2d2hjcdvfacmkdz3njviqm6pwqxsv";
++      sha256 = "1n2qys0xcg1k28bwfrrr44cqz7q2rnfj6ry6qgd67ivgh63kmcq6";
+     })
+   ];
+ 
