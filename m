@@ -1,23 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jul1u5" <jul1u5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_build-bazel-package:_switch_hash_mode_to_?= =?utf-8?q?=E2=80=9Cflat=E2=80=9D?=
-Date: Sat, 09 May 2020 18:27:53 +0000
-Message-ID: <87314.rc422529613@nixpkgs.nixlore.dev>
-In-Reply-To: <87314.rc422452274@nixpkgs.nixlore.dev>
-References: <87314@nixpkgs.nixlore.dev> <87314.rc422452274@nixpkgs.nixlore.dev>
+Subject: Re: VS Code: MS
+Date: Sat, 09 May 2020 18:35:12 +0000
+Message-ID: <87064.c626218047@nixpkgs.nixlore.dev>
+In-Reply-To: <87064@nixpkgs.nixlore.dev>
+References: <87064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87314#discussion_r422529613
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87064#issuecomment-626218047
+X-GitHub-Login: jul1u5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
-> @@ -61,7 +61,7 @@ let
->      bazelTarget = ":pip_pkg";
->  
->      fetchAttrs = {
-> -      sha256 = "0135nxxvkmjzpd80r1g9fdkk9h62g0xlvp32g5zgk0hkma5kq0bx";
-> +      sha256 = "0000000000000000000000000000000000000000000000000000";
-
-thanks!
+Related issue: #41189
