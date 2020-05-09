@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Agda rework
-Date: Fri, 08 May 2020 14:02:23 +0000
-Message-ID: <76653.rc422160825@nixpkgs.nixlore.dev>
-In-Reply-To: <76653.rc420383967@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev> <76653.rc420383967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia : added nvidia-persistenced
+Date: Sat, 09 May 2020 02:22:54 +0000
+Message-ID: <77054.c626090396@nixpkgs.nixlore.dev>
+In-Reply-To: <77054@nixpkgs.nixlore.dev>
+References: <77054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r422160825
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77054#issuecomment-626090396
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
-> @@ -0,0 +1,85 @@
-> [...]
-> +}
-> +```
-> +
-> +## Writing Agda packages
-> +To write a nix derivation for an agda library, first check that the library has a `*.agda-lib` file.
-> +
-> +A derivation can then be written using `agda.mkDerivation`. This has similar arguments to `stdenv.mkDerivation` with the following exceptions:
-> ++ The `buildInputsAgda` should be used for agda library dependencies.
-
-I feel this is the cleanest way to do it
+Who's the maintainer for this module?
