@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.grequests: 0.4.0 -> 0.6.0
+Subject: Re: [PATCH 0/1] python27Packages.javaproperties: 0.5.2 -> 0.7.0
 Date: Sat, 09 May 2020 01:08:53 +0000
-Message-ID: <87305.r408596279@nixpkgs.nixlore.dev>
-In-Reply-To: <87305@nixpkgs.nixlore.dev>
-References: <87305@nixpkgs.nixlore.dev>
+Message-ID: <87306.r408596277@nixpkgs.nixlore.dev>
+In-Reply-To: <87306@nixpkgs.nixlore.dev>
+References: <87306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87305#pullrequestreview-408596279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87306#pullrequestreview-408596277
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 87305 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
-- python27Packages.grequests  - python27Packages.pyfxa  - python37Packages.grequests  - python37Packages.pyfxa  - python38Packages.grequests  - python38Packages.pyfxa  - searx  - theharvester
+Result of nixpkgs-review pr 87306 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+- azure-cli  - python27Packages.javaproperties  - python37Packages.javaproperties  - python38Packages.javaproperties
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
