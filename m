@@ -1,15 +1,23 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mxnet: use openblas, fix build
-Date: Sat, 09 May 2020 02:04:25 +0000
-Message-ID: <87118.c626088093@nixpkgs.nixlore.dev>
-In-Reply-To: <87118@nixpkgs.nixlore.dev>
-References: <87118@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_build-bazel-package:_switch_hash_mode_to_?= =?utf-8?q?=E2=80=9Cflat=E2=80=9D?=
+Date: Sat, 09 May 2020 02:05:19 +0000
+Message-ID: <87314.rc422440821@nixpkgs.nixlore.dev>
+In-Reply-To: <87314.patch.2a8d05627bc9@nixpkgs.nixlore.dev>
+References: <87314@nixpkgs.nixlore.dev> <87314.patch.2a8d05627bc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87118#issuecomment-626088093
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87314#discussion_r422440821
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good, let's just merge this on staging then so it can bake with all the other openblas / numpy changes. and we don't have to remember to circle back to it.
+> diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
+> @@ -61,7 +61,7 @@ let
+>      bazelTarget = ":pip_pkg";
+>  
+>      fetchAttrs = {
+> -      sha256 = "0135nxxvkmjzpd80r1g9fdkk9h62g0xlvp32g5zgk0hkma5kq0bx";
+> +      sha256 = "0000000000000000000000000000000000000000000000000000";
+
+Bad hash here
