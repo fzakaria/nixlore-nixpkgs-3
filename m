@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.ansible-runner: 1.4.4 -> 1.4.6
-Date: Sat, 09 May 2020 10:07:30 +0000
-Message-ID: <87361.patch.6e2196d2e07d@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.apprise: 0.8.4 -> 0.8.5
+Date: Sat, 09 May 2020 10:07:31 +0000
+Message-ID: <87361.patch.c5b7474d8b7c@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/6e2196d2e07d67a54c7ca8347307be8fe904c262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/c5b7474d8b7c4d7696814d260abface526b8a36d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ansible-runner/default.nix | 4 ++--
+ pkgs/development/python-modules/apprise/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
-index 27188246b53c..7f29bb5695c6 100644
---- a/pkgs/development/python-modules/ansible-runner/default.nix
-+++ b/pkgs/development/python-modules/ansible-runner/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
+index 69926bec8f5f..d6da2610f8c5 100644
+--- a/pkgs/development/python-modules/apprise/default.nix
++++ b/pkgs/development/python-modules/apprise/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "ansible-runner";
--  version = "1.4.4";
-+  version = "1.4.6";
+   pname = "apprise";
+-  version = "0.8.4";
++  version = "0.8.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e6ccb7ccf9bab9c49a391db37e0d399ba0e73f969801ae35ff74020bfd4fc346";
-+    sha256 = "53605de32f7d3d3442a6deb8937bf1d9c1f91c785e3f71003d22c3e63f85c71d";
+-    sha256 = "15kwnvs2ka6sg1gq65bbf9lk0jp104br813y6wvrbwipiz8kkjn1";
++    sha256 = "aacdd54640a9c66d1c84c8f4390f63feb5a7a8741867a6b451f82ff74c8c792c";
    };
  
-   checkInputs = [ pytest mock ];
+   nativeBuildInputs = [ Babel ];
