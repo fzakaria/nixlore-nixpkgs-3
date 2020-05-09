@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.identify: 1.4.13 -> 1.4.15
-Date: Sat, 09 May 2020 01:48:49 +0000
-Message-ID: <87313.patch.f4812b7d8ae5@nixpkgs.nixlore.dev>
-In-Reply-To: <87313@nixpkgs.nixlore.dev>
-References: <87313@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_build-bazel-package:_switch_hash_mode_to_=E2=80=9Cf?= =?utf-8?q?lat=E2=80=9D?=
+Date: Sat, 09 May 2020 01:55:26 +0000
+Message-ID: <87314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87313/commits/f4812b7d8ae5683a9428ecab7433b408c0cb26b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87314
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/identify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+flat hashes can be substituted through hashed-mirrors, while recursive
+hashes can’t. This is especially important for Bazel since the bazel
+fetch dependencies can come from multiple different methods (git,
+http, ftp, etc.). To do this, we create tar archives from the
+output/external directory, which is then extracted to build. All of
+the Bazel hashes are all updated.
 
-diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-index c0858605bd72..e66509fbae5a 100644
---- a/pkgs/development/python-modules/identify/default.nix
-+++ b/pkgs/development/python-modules/identify/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "identify";
--  version = "1.4.13";
-+  version = "1.4.15";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "12adarxndb9f5kgbfch9644h86jhbf6vc1d5c5iiqnjqws9n495b";
-+    sha256 = "1w6vy3nk28xhnamnmh7ddawprmb1ri2yw5s9lphmpq2hpfbqvh93";
-   };
- 
-   # Tests not included in PyPI tarball
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87314
+base-commit: 4d66a37dd5c76996f8068b84ff4c32e75bb81cc8
