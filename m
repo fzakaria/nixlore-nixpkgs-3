@@ -1,35 +1,51 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] glusterfs: fix snapshots
-Date: Sat, 09 May 2020 18:36:26 +0000
-Message-ID: <87417.patch.2be47f021aa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] glusterfs: fix indentation
+Date: Sat, 09 May 2020 18:36:27 +0000
+Message-ID: <87417.patch.faa621ce76b6@nixpkgs.nixlore.dev>
 In-Reply-To: <87417@nixpkgs.nixlore.dev>
 References: <87417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87417/commits/2be47f021aa0625b674669df11b9990147e9014b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87417/commits/faa621ce76b68a1496812ca0b1b6b6dd19982c52
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/glusterfs/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/filesystems/glusterfs/default.nix | 22 ++++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
-index fa7574767d88..e64069af2aef 100644
+index e64069af2aef..f02fec85a5b1 100644
 --- a/pkgs/tools/filesystems/glusterfs/default.nix
 +++ b/pkgs/tools/filesystems/glusterfs/default.nix
-@@ -73,6 +73,12 @@ stdenv.mkDerivation
- 
-   postPatch = ''
-     sed -e '/chmod u+s/d' -i contrib/fuse-util/Makefile.am
-+    substituteInPlace libglusterfs/src/glusterfs/lvm-defaults.h \
-+      --replace '/sbin/' '${lvm2}/bin/'
-+    substituteInPlace libglusterfs/src/glusterfs/compat.h \
-+      --replace '/bin/umount' '${utillinux}/bin/umount'
-+    substituteInPlace contrib/fuse-lib/mount-gluster-compat.h \
-+      --replace '/bin/mount' '${utillinux}/bin/mount'
+@@ -81,17 +81,17 @@ stdenv.mkDerivation
+       --replace '/bin/mount' '${utillinux}/bin/mount'
    '';
  
-    # Note that the VERSION file is something that is present in release tarballs
+-   # Note that the VERSION file is something that is present in release tarballs
+-   # but not in git tags (at least not as of writing in v3.10.1).
+-   # That's why we have to create it.
+-   # Without this, gluster (at least 3.10.1) will fail very late and cryptically,
+-   # for example when setting up geo-replication, with a message like
+-   #   Staging of operation 'Volume Geo-replication Create' failed on localhost : Unable to fetch master volume details. Please check the master cluster and master volume.
+-   # What happens here is that the gverify.sh script tries to compare the versions,
+-   # but fails when the version is empty.
+-   # See upstream GlusterFS bug https://bugzilla.redhat.com/show_bug.cgi?id=1452705
+-   preConfigure = ''
+-     echo "v${s.version}" > VERSION
++  # Note that the VERSION file is something that is present in release tarballs
++  # but not in git tags (at least not as of writing in v3.10.1).
++  # That's why we have to create it.
++  # Without this, gluster (at least 3.10.1) will fail very late and cryptically,
++  # for example when setting up geo-replication, with a message like
++  #   Staging of operation 'Volume Geo-replication Create' failed on localhost : Unable to fetch master volume details. Please check the master cluster and master volume.
++  # What happens here is that the gverify.sh script tries to compare the versions,
++  # but fails when the version is empty.
++  # See upstream GlusterFS bug https://bugzilla.redhat.com/show_bug.cgi?id=1452705
++  preConfigure = ''
++    echo "v${s.version}" > VERSION
+     ./autogen.sh
+     export PYTHON=${python3}/bin/python
+     '';
