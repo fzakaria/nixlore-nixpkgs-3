@@ -1,28 +1,40 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] hackagePackages.neuron: Fix build
-Date: Sat, 09 May 2020 17:12:37 +0000
-Message-ID: <87206.rc422521430@nixpkgs.nixlore.dev>
-In-Reply-To: <87206.rc422218793@nixpkgs.nixlore.dev>
-References: <87206@nixpkgs.nixlore.dev> <87206.rc422218793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolved: Include dbus alias of resolved unit
+Date: Sat, 09 May 2020 17:13:34 +0000
+Message-ID: <87263.c626207639@nixpkgs.nixlore.dev>
+In-Reply-To: <87263@nixpkgs.nixlore.dev>
+References: <87263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87206#discussion_r422521430
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87263#issuecomment-626207639
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -730,4 +730,29 @@ self: super: builtins.intersectAttrs super {
-> [...]
-> +        # Temporarily deliver source from maralorns cloud to test before next neuron release
-> +        url = "https://cloud.maralorn.de/s/SktzC25ZJccH84n/download";
-> +        name = "neuron-0.3.1.0.tar.gz";
-> +        sha256 = "0dcn4rh21yd1q3l40yfjsm6hcca621r8dh944cqvjh2bw6bxv2mi";
-> +      };
-> +      # neuron expects the neuron-search script to be in PATH at built-time.
-> +      executableHaskellDepends = drv.executableHaskellDepends or [ ] ++ [
-> +        (pkgs.runCommand "neuron-search" {
+This seems to have broke my build? Or it's missing an upstream component?
 
-I decided to use preConfigure instead of postUnpack, because there PWD is already the source and $out/bin is already created.
-I think I have addressed all of this.
+```
+builder for '/nix/store/qz9dr0aq8sjblfzzq684yhkicsi3ry73-system-units.drv' failed with exit code 1; last 1 log lines:
+  missing /nix/store/7s71p4xl1djjg4zi4skzx8nk5j2jw3hv-systemd-245.5/example/systemd/system/dbus-org.freedesktop.resolve1.service
+cannot build derivation '/nix/store/6sm6gry8xvwgq2am3nisr040cigy3dgc-etc.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/sbzzxc92m08cw6ca2a3wixfhybgnarbf-nixos-system-terrenus-20.09.20200509.462c7fb.drv': 1 dependencies couldn't be built
+```
+
+I don't seem to have that file in my derivation at all
+```
+❯  tree result/ | rg dbus
+│   │   │   ├── dbus-org.freedesktop.hostname1.service -> systemd-hostnamed.service
+│   │   │   ├── dbus-org.freedesktop.import1.service -> systemd-importd.service
+│   │   │   ├── dbus-org.freedesktop.locale1.service -> systemd-localed.service
+│   │   │   ├── dbus-org.freedesktop.login1.service -> systemd-logind.service
+│   │   │   ├── dbus-org.freedesktop.machine1.service -> systemd-machined.service
+│   │   │   ├── dbus-org.freedesktop.timedate1.service -> systemd-timedated.service
+    ├── dbus-1
+```
+
+Though I have 
+```
+❯  find result/ -name org.freedesktop.resolve1.service
+result/share/dbus-1/system-services/org.freedesktop.resolve1.service
+```
