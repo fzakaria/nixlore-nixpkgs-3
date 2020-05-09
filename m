@@ -1,38 +1,42 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs: apply packageOverrides recursively
-Date: Sat, 09 May 2020 13:33:55 +0000
-Message-ID: <87388.patch.4899a459b4e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3: expose packageOverrides in passthru
+Date: Sat, 09 May 2020 13:33:56 +0000
+Message-ID: <87388.patch.a1c0d1dfe421@nixpkgs.nixlore.dev>
 In-Reply-To: <87388@nixpkgs.nixlore.dev>
 References: <87388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87388/commits/4899a459b4e750db696b8b688fb04dcfdf4948a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87388/commits/a1c0d1dfe421a2f624cdc64da3760388b3bd2c27
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it so that if I apply a patch to Django using
-packageOverrides, it's applied to python3.pkgs.python.pkgs.django
-(and python3.pkgs.python.pkgs.python.pkgs.django) as well as
-python3.pkgs.django.
----
- pkgs/top-level/python-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+This allows (manually) composing packageOverrides, like so:
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e54a4e9fe456..d205d2adb636 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17,7 +17,11 @@ with pkgs.lib;
- let
-   packages = ( self:
- 
-+let unoverriddenPython = python; in
-+
- let
-+  python = unoverriddenPython.override { packageOverrides = overrides; };
-+
-   inherit (python.passthru) isPy27 isPy35 isPy36 isPy37 isPy38 isPy39 isPy3k isPyPy pythonAtLeast pythonOlder;
- 
-   callPackage = pkgs.newScope self;
+    python3.override {
+      packageOverrides =
+        lib.composeExtensions python3.packageOverrides (final: super: { ... });
+    }
+
+This is still not great, but without this, you can't use
+packageOverrides twice at all, because the second use just clobbers
+the first with no way to make sure the first override is applied as
+well.
+---
+ pkgs/development/interpreters/python/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 2def54de12d1..94e81f9a00ed 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -38,7 +38,7 @@ with pkgs;
+         pkgs = pythonPackages;
+         interpreter = "${self}/bin/${executable}";
+         inherit executable implementation libPrefix pythonVersion sitePackages;
+-        inherit sourceVersion;
++        inherit sourceVersion packageOverrides;
+         pythonAtLeast = lib.versionAtLeast pythonVersion;
+         pythonOlder = lib.versionOlder pythonVersion;
+         inherit hasDistutilsCxxPatch pythonForBuild;
