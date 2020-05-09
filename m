@@ -1,64 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.eve: 1.0 -> 1.1
-Date: Sat, 09 May 2020 04:55:48 +0000
-Message-ID: <87329.patch.65d33d6ea525@nixpkgs.nixlore.dev>
-In-Reply-To: <87329@nixpkgs.nixlore.dev>
-References: <87329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pueue: 0.3.1 -> 0.4.0
+Date: Sat, 09 May 2020 05:03:18 +0000
+Message-ID: <87330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87329/commits/65d33d6ea525ba698f2b255354be70fc5a4d093e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87330
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/eve/default.nix            | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/eve/default.nix b/pkgs/development/python-modules/eve/default.nix
-index a8ac610855d5..7a74de03d522 100644
---- a/pkgs/development/python-modules/eve/default.nix
-+++ b/pkgs/development/python-modules/eve/default.nix
-@@ -1,13 +1,21 @@
--{ stdenv, buildPythonPackage, fetchPypi, flask, events
--, pymongo, simplejson, cerberus, werkzeug }:
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, flask
-+, events
-+, pymongo
-+, simplejson
-+, cerberus
-+, setuptools
-+}:
- 
- buildPythonPackage rec {
-   pname = "Eve";
--  version = "1.0";
-+  version = "1.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ebde455e631b8eb9d38783eedfbd7e416b4477cce3d9988880eb3e477256a11e";
-+    sha256 = "1a7i7x77p5wjqfzmgn30m9sz2mcz06k4qf5af6a45109lafcq0bv";
-   };
- 
-   propagatedBuildInputs = [
-@@ -16,13 +24,10 @@ buildPythonPackage rec {
-     flask
-     pymongo
-     simplejson
--    werkzeug
-+    setuptools
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "werkzeug==0.15.4" "werkzeug"
--  '';
-+  pythonImportsCheck = [ "eve" ];
- 
-   # tests call a running mongodb instance
-   doCheck = false;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87330
+base-commit: 0c0f353d62188ba676a2396ed3be4fcfdd88d632
