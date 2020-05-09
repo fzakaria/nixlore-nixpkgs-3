@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.GitPython: 3.1.0 -> 3.1.2
-Date: Sat, 09 May 2020 10:07:22 +0000
-Message-ID: <87361.patch.36c98565df03@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.JPype1: 0.7.1 -> 0.7.4
+Date: Sat, 09 May 2020 10:07:23 +0000
+Message-ID: <87361.patch.e71abc118830@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/36c98565df038d96f30d904c62f57f42f408d254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/e71abc11883046704cf56ace948f37259f27ea93
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/GitPython/default.nix | 4 ++--
+ pkgs/development/python-modules/JPype1/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/GitPython/default.nix b/pkgs/development/python-modules/GitPython/default.nix
-index b15b5ebf3441..b5ffacae2964 100644
---- a/pkgs/development/python-modules/GitPython/default.nix
-+++ b/pkgs/development/python-modules/GitPython/default.nix
-@@ -1,13 +1,13 @@
- { lib, buildPythonPackage, fetchPypi, isPy27, substituteAll, git, gitdb, mock, nose, ddt }:
+diff --git a/pkgs/development/python-modules/JPype1/default.nix b/pkgs/development/python-modules/JPype1/default.nix
+index ef034b0f627b..c43b2a05a519 100644
+--- a/pkgs/development/python-modules/JPype1/default.nix
++++ b/pkgs/development/python-modules/JPype1/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
--  version = "3.1.0";
-+  version = "3.1.2";
-   pname = "GitPython";
-   disabled = isPy27; # no longer supported
+   pname = "JPype1";
+-  version = "0.7.1";
++  version = "0.7.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1jzllsy9lwc9yibccgv7h9naxisazx2n3zmpy21c8n5xhysw69p4";
-+    sha256 = "864a47472548f3ba716ca202e034c1900f197c0fb3a08f641c20c3cafd15ed94";
+-    sha256 = "c16d01cde9c2c955d76d45675e64b06c3255784d49cea4147024e99a01fbbb18";
++    sha256 = "92f24b0fe11e90b57343494ce38699043d9e6828a22a99dddbcf99c0adb4c1f7";
    };
  
-   patches = [
+   checkInputs = [
