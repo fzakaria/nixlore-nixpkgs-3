@@ -1,21 +1,17 @@
 From: "AndreaCorallo" <AndreaCorallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gccemacs packaging
-Date: Sat, 09 May 2020 19:40:49 +0000
-Message-ID: <87400.c626225895@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2020 19:43:08 +0000
+Message-ID: <87400.c626226144@nixpkgs.nixlore.dev>
 In-Reply-To: <87400@nixpkgs.nixlore.dev>
 References: <87400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400#issuecomment-626225895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400#issuecomment-626226144
 X-GitHub-Login: AndreaCorallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> CC @AndreaCorallo, do you have an opinion on items (1) and (2)? 
+> It takes a long time to compile but it looks like it works okay. The only issue with gccemacs I've found is that startup is really really slow even without comp-deferred-compilation. Previously it takes like ~1s to start Emacs, with gccemacs it's now like ~4s.
 
-I believe should be possible to AOT compile all packages. 
-
-`batch-native-compile` should help you with that and if it does not we have to consider it a bug.
-
-For (2) I think you already got an option.
+This is quite unexpected, in my experience and people I know the startup time is about the same.  Does NixOS has something peculiar that can influence load time of  shared libraries (maybe dynamic linker related)?
