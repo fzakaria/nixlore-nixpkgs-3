@@ -1,23 +1,24 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages-wasm: 1.0 -> 1.1
-Date: Sat, 09 May 2020 14:34:28 +0000
-Message-ID: <86803.rc422502809@nixpkgs.nixlore.dev>
-In-Reply-To: <86803.rc419700956@nixpkgs.nixlore.dev>
-References: <86803@nixpkgs.nixlore.dev> <86803.rc419700956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/nsswitch cleanup nss modules
+Date: Sat, 09 May 2020 14:41:53 +0000
+Message-ID: <87016.rc422503582@nixpkgs.nixlore.dev>
+In-Reply-To: <87016.rc421435368@nixpkgs.nixlore.dev>
+References: <87016@nixpkgs.nixlore.dev> <87016.rc421435368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86803#discussion_r422502809
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016#discussion_r422503582
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/wasm/default.nix b/pkgs/development/ocaml-modules/wasm/default.nix
-> @@ -1,19 +1,19 @@
->  { stdenv, fetchFromGitHub, ocaml, findlib, ocamlbuild }:
->  
->  if !stdenv.lib.versionAtLeast ocaml.version "4.02"
-> - || stdenv.lib.versionAtLeast ocaml.version "4.08"
-> + || stdenv.lib.versionAtLeast ocaml.version "4.10"
+> diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
+> @@ -42,11 +42,6 @@ in {
+>    };
+>    config = mkMerge [
+>      (mkIf cfg.enable {
+> -      assertions = singleton {
 
-Done.
+I don't understand this comment. `sssd` had its own additional assertion to complain when nscd was not enabled - but without nscd, sssd is as broken as other NSS modules.
+
+`services.sssd.enable` sets `system.nssModules` (as any other module providing NSS modules), and we have a more global assertion complaining about this in `nsswitch.nix`.
