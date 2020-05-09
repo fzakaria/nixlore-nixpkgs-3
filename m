@@ -1,41 +1,68 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] nginx-sso: 0.24.0 -> 0.24.1
-Date: Sat, 09 May 2020 19:36:09 +0000
-Message-ID: <87421.patch.dc2564453759@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.nose2: 0.9.1 -> 0.9.2 and fix build for ZHF
+Date: Sat, 09 May 2020 19:36:10 +0000
+Message-ID: <87421.patch.bb5bd4e8314d@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/dc2564453759c33b9499c300c87dbf496a2b20b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/bb5bd4e8314dd2ccd7f1bef72e9110f207afffde
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0e087981ec1e720be4c244a5df2608942725be51)
----
- pkgs/servers/nginx-sso/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See inline comment; this is currently broken and not going to continue working
+on python2 without significant effort, so mark it python >= 3.6 only.
 
-diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
-index 10a0c99996d7..cee4b3f4356b 100644
---- a/pkgs/servers/nginx-sso/default.nix
-+++ b/pkgs/servers/nginx-sso/default.nix
-@@ -2,7 +2,7 @@
+https://hydra.nixos.org/build/114680648
+https://hydra.nixos.org/build/115518949
+
+CC @NixOS/nixos-release-managers
+
+ZHF: #80379
+(cherry picked from commit f9bc195430bac069d21ad0ae05aa253311c2f8c0)
+---
+ pkgs/development/python-modules/nose2/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nose2/default.nix b/pkgs/development/python-modules/nose2/default.nix
+index 749a4d4618b1..300ed80ca408 100644
+--- a/pkgs/development/python-modules/nose2/default.nix
++++ b/pkgs/development/python-modules/nose2/default.nix
+@@ -3,28 +3,29 @@
+ , fetchPypi
+ , six
+ , pythonOlder
+-, mock
+ , coverage
+ }:
  
- buildGoPackage rec {
-   pname = "nginx-sso";
--  version = "0.24.0";
-+  version = "0.24.1";
-   rev = "v${version}";
+ buildPythonPackage rec {
+   pname = "nose2";
+-  version = "0.9.1";
++  version = "0.9.2";
++
++  # Requires mock 2.0.0 if python < 3.6, but NixPkgs has mock 3.0.5.
++  disabled = pythonOlder "3.6";
  
-   goPackagePath = "github.com/Luzifer/nginx-sso";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "Luzifer";
-     repo = "nginx-sso";
--    sha256 = "0jkmd1hdr40i1wd3001ixjv1nminsxmwhvnhcgfqcdn5gnaradwn";
-+    sha256 = "1wij0a5ban2l6ahfra4n4dji7i5ndkqk1mgrblwm2ski7bl8yszx";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "16drs4bc2wvgwwi1pf6pmk6c00pl16vs1v7djc4a8kwpsxpibphf";
++    sha256 = "0pmbb6nk31yhgh4zkcblzxsznml7f7pf5q1ihgrwvbxv4mwzfql7";
    };
  
-   postInstall = ''
+-  propagatedBuildInputs = [ six coverage ]
+-    ++ stdenv.lib.optionals (pythonOlder "3.4") [ mock ];
++  propagatedBuildInputs = [ six coverage ];
+ 
+   # AttributeError: 'module' object has no attribute 'collector'
+   doCheck = false;
+ 
+   meta = with stdenv.lib; {
+     description = "nose2 is the next generation of nicer testing for Python";
+-    homepage = https://github.com/nose-devs/nose2;
++    homepage = "https://github.com/nose-devs/nose2";
+     license = licenses.bsd0;
+   };
+ 
