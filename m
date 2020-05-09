@@ -1,29 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urserver: init at 3.6.0.745
-Date: Sat, 09 May 2020 16:02:28 +0000
-Message-ID: <87369.rc422513366@nixpkgs.nixlore.dev>
-In-Reply-To: <87369.patch.509812b7a50d@nixpkgs.nixlore.dev>
-References: <87369@nixpkgs.nixlore.dev> <87369.patch.509812b7a50d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] hackagePackages.neuron: Fix build
+Date: Sat, 09 May 2020 16:03:04 +0000
+Message-ID: <87206.c626197643@nixpkgs.nixlore.dev>
+In-Reply-To: <87206@nixpkgs.nixlore.dev>
+References: <87206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369#discussion_r422513366
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87206#issuecomment-626197643
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/urserver/default.nix b/pkgs/servers/urserver/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    cp -r remotes $out/bin/remotes
-> +    cp -r manager $out/bin/manager
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://www.unifiedremote.com/";
-> +    description = "The one-and-only remote for your computer";
-> +    licence = licences.unfree;
-
-```suggestion
-    license = licenses.unfree;
-```
+neuron 0.4 published to Hackage: https://hackage.haskell.org/package/neuron-0.4.0.0
