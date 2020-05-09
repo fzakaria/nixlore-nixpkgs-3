@@ -1,31 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechatScripts.wee-slack: 2.5.0 -> 2.6.0
-Date: Sat, 09 May 2020 11:36:01 +0000
-Message-ID: <87373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechatScripts.wee-slack: 2.5.0 -> 2.6.0
+Date: Sat, 09 May 2020 11:36:02 +0000
+Message-ID: <87373.patch.ddd2b694a7d8@nixpkgs.nixlore.dev>
+In-Reply-To: <87373@nixpkgs.nixlore.dev>
+References: <87373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87373/commits/ddd2b694a7d8faf37978ce2c922d10dac55eb8b2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87373
-base-commit: a84f932e313a8a7ff1d3d3aa6b2e4ce6b4ef218d
+ .../networking/irc/weechat/scripts/wee-slack/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
+index 8df6c8d6124e..9650f903ed6b 100644
+--- a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
++++ b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wee-slack";
+-  version = "2.5.0";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     repo = "wee-slack";
+     owner = "wee-slack";
+     rev = "v${version}";
+-    sha256 = "0sxgi5fg8qvzqmxy7sdma6v0wj93xwh21av10n8nxvdskacw5dxz";
++    sha256 = "0s4qd1z40c1bczkvc840jwjmzbv7nyj06xqs1si9v54qmkh4gaq4";
+   };
+ 
+   patches = [
