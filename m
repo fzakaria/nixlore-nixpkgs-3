@@ -1,37 +1,36 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.avro: 1.9.1 -> 1.9.2
+Subject: [PATCH 2/2] python3Packages.mail-parser: remove version bounds on requirements.txt
 Date: Sat, 09 May 2020 10:07:38 +0000
-Message-ID: <87361.patch.2defc695efc5@nixpkgs.nixlore.dev>
-In-Reply-To: <87361@nixpkgs.nixlore.dev>
-References: <87361@nixpkgs.nixlore.dev>
+Message-ID: <87362.patch.dd7523a6323c@nixpkgs.nixlore.dev>
+In-Reply-To: <87362@nixpkgs.nixlore.dev>
+References: <87362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/2defc695efc5d9051d15f488bc8e0bca628f3f4a
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87362/commits/dd7523a6323c2289ef10725ede5f5a1d18909bcd
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/avro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mail-parser/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/avro/default.nix b/pkgs/development/python-modules/avro/default.nix
-index d4d14ce97443..48ccd891c857 100644
---- a/pkgs/development/python-modules/avro/default.nix
-+++ b/pkgs/development/python-modules/avro/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/mail-parser/default.nix b/pkgs/development/python-modules/mail-parser/default.nix
+index 2e82b3d3e846..94b575f3f468 100644
+--- a/pkgs/development/python-modules/mail-parser/default.nix
++++ b/pkgs/development/python-modules/mail-parser/default.nix
+@@ -14,8 +14,12 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "avro";
--  version = "1.9.1";
-+  version = "1.9.2";
-   disabled = isPy3k;
+   LC_ALL = "en_US.utf-8";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "16pvgdv5pqx4zgjj0a4v5fz4brfjcrfx72mcmyvb2xqqp7q6ph4z";
-+    sha256 = "4487f0e91d0d44142bd08b3c6da57073b720c3effb02eeb4e2e822804964c56b";
-   };
- 
-   meta = with stdenv.lib; {
++  # remove version bounds
++  prePatch = ''
++    sed -i -e 's/==.*//g' requirements.txt
++  ''
+   # ipaddress is part of the standard library of Python 3.3+
+-  prePatch = lib.optionalString (!pythonOlder "3.3") ''
++  + lib.optionalString (!pythonOlder "3.3") ''
+     substituteInPlace requirements.txt \
+       --replace "ipaddress" ""
+   '';
