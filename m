@@ -1,27 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "AshyIsMe" <AshyIsMe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urserver: init at 3.6.0.745
-Date: Sat, 09 May 2020 11:56:08 +0000
-Message-ID: <87369.rc422487144@nixpkgs.nixlore.dev>
-In-Reply-To: <87369.rc422485176@nixpkgs.nixlore.dev>
-References: <87369@nixpkgs.nixlore.dev> <87369.rc422485176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] J addons
+Date: Sat, 09 May 2020 11:57:42 +0000
+Message-ID: <87376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369#discussion_r422487144
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87376
+X-GitHub-Login: AshyIsMe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/urserver.nix b/nixos/modules/services/x11/urserver.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +      description = ''
-> +        Server for Unified Remote: The one-and-only remote for your computer.
-> +      '';
-> +      wantedBy = [ "graphical.target" ];
-> +      after = [ "network.target" ];
-> +      serviceConfig = {
-> +        Type = "forking";
-> +        ExecStart = ''
+###### Motivation for this change
 
-I will look into this. I was having issues getting it to work and ended up here, but this was probably not causing my original issue.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87376
+base-commit: cfe68f2b68b7a7c2e5347c496b6963af30d18d3f
