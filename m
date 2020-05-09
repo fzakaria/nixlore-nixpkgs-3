@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.dask-xgboost: 0.1.9 -> 0.1.10
-Date: Sat, 09 May 2020 10:07:54 +0000
-Message-ID: <87361.patch.ad52209db1b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.dateparser: 0.7.2 -> 0.7.4
+Date: Sat, 09 May 2020 10:07:55 +0000
+Message-ID: <87361.patch.8619e041c880@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/ad52209db1b22dd11b06878d23bcf9469dc048d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/8619e041c88044035cc29e7161fd0e432942cd7c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dask-xgboost/default.nix | 4 ++--
+ pkgs/development/python-modules/dateparser/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask-xgboost/default.nix b/pkgs/development/python-modules/dask-xgboost/default.nix
-index e5a94b491da0..9b9388e56c71 100644
---- a/pkgs/development/python-modules/dask-xgboost/default.nix
-+++ b/pkgs/development/python-modules/dask-xgboost/default.nix
-@@ -9,12 +9,12 @@
- }:
+diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
+index f8810c954641..e55be28f901c 100644
+--- a/pkgs/development/python-modules/dateparser/default.nix
++++ b/pkgs/development/python-modules/dateparser/default.nix
+@@ -14,11 +14,11 @@
  
  buildPythonPackage rec {
--  version = "0.1.9";
-+  version = "0.1.10";
-   pname = "dask-xgboost";
+   pname = "dateparser";
+-  version = "0.7.2";
++  version = "0.7.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6faeeed044112151e28770b69fb1ad06b026597726ce8dc185fd3ae45363d0c0";
-+    sha256 = "454c47ccf64315d35beeca32c7cedf20d8a8d42471d5e6ce0c51f4af0a6e021e";
+-    sha256 = "e1eac8ef28de69a554d5fcdb60b172d526d61924b1a40afbbb08df459a36006b";
++    sha256 = "fb5bfde4795fa4b179fe05c2c25b3981f785de26bec37e247dee1079c63d5689";
    };
  
-   checkInputs = [ pytest scikitlearn ];
+   checkInputs = [ nose mock parameterized six glibcLocales ];
