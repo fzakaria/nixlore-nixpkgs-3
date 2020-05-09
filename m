@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.flammkuchen: 0.9.1 -> 0.9.2
-Date: Sat, 09 May 2020 10:08:12 +0000
-Message-ID: <87361.patch.23ec852a3c4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.Flask-AutoIndex: 0.6.2 -> 0.6.6
+Date: Sat, 09 May 2020 10:08:13 +0000
+Message-ID: <87361.patch.ec12a5fd1e93@nixpkgs.nixlore.dev>
 In-Reply-To: <87361@nixpkgs.nixlore.dev>
 References: <87361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/23ec852a3c4a50c096312d36bb3a749134dc6cd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87361/commits/ec12a5fd1e9379b359871efadeb245e8734f59a8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flammkuchen/default.nix | 4 ++--
+ pkgs/development/python-modules/flask-autoindex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flammkuchen/default.nix b/pkgs/development/python-modules/flammkuchen/default.nix
-index 3a3d82cd8bbf..a5525d97f604 100644
---- a/pkgs/development/python-modules/flammkuchen/default.nix
-+++ b/pkgs/development/python-modules/flammkuchen/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/flask-autoindex/default.nix b/pkgs/development/python-modules/flask-autoindex/default.nix
+index ae1be1ae54c2..48a80f097712 100644
+--- a/pkgs/development/python-modules/flask-autoindex/default.nix
++++ b/pkgs/development/python-modules/flask-autoindex/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "flammkuchen";
--  version = "0.9.1";
-+  version = "0.9.2";
+   pname = "Flask-AutoIndex";
+-  version = "0.6.2";
++  version = "0.6.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e9aab9b229ace70d879b85618a9ce0e88dd6ce35d4dbcdfd60c6b61c33a1b4fb";
-+    sha256 = "f249fe5bf85f717d3836e0db6fa9443a8a43101ce07704715b42251c44fc968e";
+-    sha256 = "af2cdb34eefe6edbf43ce19200880829e8c2df3598000e75dc63c9b7e3478706";
++    sha256 = "ea319f7ccadf68ddf98d940002066278c779323644f9944b300066d50e2effc7";
    };
  
-   checkInputs = [
+   propagatedBuildInputs = [
