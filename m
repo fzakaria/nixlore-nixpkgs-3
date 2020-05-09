@@ -1,38 +1,33 @@
-From: "Dmitry Kudriavtsev" <dkudriavtsev@gmail.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] multimc: 0.6.7 -> 0.6.11
-Date: Sat, 09 May 2020 19:37:25 +0000
-Message-ID: <87421.patch.92d43c9279fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] g2o: fix log limit exceeded error in Hydra
+Date: Sat, 09 May 2020 19:37:26 +0000
+Message-ID: <87421.patch.0f920b05cbcd@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/92d43c9279fb00fbfde4214b23240927b5928ec8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/0f920b05cbcdb8c0f3c5c4a8ea29f1f0065c7033
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d44b9d302802e9352a03a885df465addfc1336d4)
+(cherry picked from commit dd14ee840c66497ad3ae5c6b9874ea6f11942171)
 ---
- pkgs/games/multimc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/g2o/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
-index e6fa064f387c..bcdd950de4ad 100644
---- a/pkgs/games/multimc/default.nix
-+++ b/pkgs/games/multimc/default.nix
-@@ -4,12 +4,12 @@ let
-   libpath = with xorg; stdenv.lib.makeLibraryPath [ libX11 libXext libXcursor libXrandr libXxf86vm libpulseaudio ];
- in mkDerivation rec {
-   pname = "multimc";
--  version = "0.6.7";
-+  version = "0.6.11";
-   src = fetchFromGitHub {
-     owner = "MultiMC";
-     repo = "MultiMC5";
-     rev = version;
--    sha256 = "1i160rmsdvrcnvlr6m2qjwkfx0lqnzrcifjkaklw96ina6z6cg2n";
-+    sha256 = "1jkbmb4sgfk8d93f5l1vd9pkpvhq9sxacc61w0rvf5xmz0wnszmz";
-     fetchSubmodules = true;
-   };
-   nativeBuildInputs = [ cmake file makeWrapper ];
+diff --git a/pkgs/development/libraries/g2o/default.nix b/pkgs/development/libraries/g2o/default.nix
+index 21975766e74e..b1434aad71fa 100644
+--- a/pkgs/development/libraries/g2o/default.nix
++++ b/pkgs/development/libraries/g2o/default.nix
+@@ -20,6 +20,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake makeWrapper ];
+   buildInputs = [ eigen suitesparse libGLU qt5.qtbase libsForQt5.libqglviewer ];
+ 
++  # Silence noisy warning
++  CXXFLAGS = "-Wno-deprecated-copy";
++
+   cmakeFlags = [
+     # Detection script is broken
+     "-DQGLVIEWER_INCLUDE_DIR=${libsForQt5.libqglviewer}/include/QGLViewer"
