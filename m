@@ -1,45 +1,47 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "Raphael Das Gupta" <raphael.das.gupta@hsr.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] nasc: fix build
-Date: Sat, 09 May 2020 19:37:15 +0000
-Message-ID: <87421.patch.142afb8942ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] chromedriver: 78.0.3904.70 -> 81.0.4044.69
+Date: Sat, 09 May 2020 19:37:16 +0000
+Message-ID: <87421.patch.d219b7b59f97@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/142afb8942ee1197a07aeb40015e1152452c4db4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/d219b7b59f97ed39289a598fd34b63ac5e848883
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 433ea74af1afddd5441a2ea4c954cc56b4c1afa6)
+backport of NixOS/nixpkgs#85302
 ---
- pkgs/applications/science/math/nasc/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/tools/selenium/chromedriver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/math/nasc/default.nix b/pkgs/applications/science/math/nasc/default.nix
-index a49217859568..f83849747daf 100644
---- a/pkgs/applications/science/math/nasc/default.nix
-+++ b/pkgs/applications/science/math/nasc/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchFromGitHub
-+, fetchpatch
- , pkgconfig
- , vala
- , gtk3
-@@ -25,6 +26,14 @@ stdenv.mkDerivation rec {
-     sha256 = "036v3dx8yasp19j88lflibqnpfi5d0nk7qkcnr80zn1lvawf4wgn";
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index aed384ba61f9..82ddf753e38d 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -6,12 +6,12 @@ let
+   allSpecs = {
+     x86_64-linux = {
+       system = "linux64";
+-      sha256 = "155yilj9w8a6jbkx1axhhkizwdc12krl4xixn10j7n94bvny4w2y";
++      sha256 = "1mqsangjindfqgvjxgmpgfrcd8a2lqmwl587l0ip0p5wwz8yq5wi";
+     };
+ 
+     x86_64-darwin = {
+       system = "mac64";
+-      sha256 = "0dzy9ihhbhx4byr2kalwfbn6jbk1hinacdqi25lvhaprdbrh2igh";
++      sha256 = "18ydf2bk5aiin3yffb9z8215idz65nkhgxq0mmlvwb8gwsdvnwi1";
+     };
    };
  
-+  patches = [
-+    # fix build with gcc9
-+    (fetchpatch {
-+      url = "https://github.com/parnold-x/nasc/commit/46b9b80e228b6b86001bded45d85e073a9411549.patch";
-+      sha256 = "1sm2aw0xhw2chk036r231nmp2f2ypxcmzggwljkn7wfzgg3h1mx3";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     vala
+@@ -28,7 +28,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "chromedriver";
+-  version = "78.0.3904.70";
++  version = "81.0.4044.69";
+ 
+   src = fetchurl {
+     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
