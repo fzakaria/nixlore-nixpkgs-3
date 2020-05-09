@@ -1,17 +1,19 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/icingaweb2: Fix php extensions package
-Date: Sat, 09 May 2020 11:00:58 +0000
-Message-ID: <86945.r408640522@nixpkgs.nixlore.dev>
-In-Reply-To: <86945@nixpkgs.nixlore.dev>
-References: <86945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
+Date: Sat, 09 May 2020 11:38:18 +0000
+Message-ID: <86900.c626161694@nixpkgs.nixlore.dev>
+In-Reply-To: <86900@nixpkgs.nixlore.dev>
+References: <86900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86945#pullrequestreview-408640522
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#issuecomment-626161694
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that we now have functions to build a PHP with extensions - `php.withExtensions` or `php.buildEnv`. They're documented in `doc/languages-frameworks/php.section.md` if you want to know more. It's not strictly necessary to use them, of course - with the current functionality in the module, it shouldn't really matter; it mostly matters if you want to implement a way for people to specify the PHP package in use.
+Test is failing on `arm` because `TokuDB` is unsupported plugin it looks like.
 
-If you want to go with the current solution, I would recommend using `php.extensions` instead of `phpExtensions`, though. `phpExtensions` should probably be removed anyways to lessen confusion.
+@flokli I'll upgrade a box or two this weekend to test this out, but we should be looking to merge early enough that our `unstable` users can catch any issues before `20.09`.
+
+Thank you very much for your hard work @Izorkin!
