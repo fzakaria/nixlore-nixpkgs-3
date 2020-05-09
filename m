@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.hdbscan: 0.8.25 -> 0.8.26
-Date: Sat, 09 May 2020 06:55:58 +0000
-Message-ID: <87340.patch.8a796e20065a@nixpkgs.nixlore.dev>
-In-Reply-To: <87340@nixpkgs.nixlore.dev>
-References: <87340@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F11.ocaml:_init_at_4.11?= =?utf-8?q?.0+=CE=B11?=
+Date: Sat, 09 May 2020 06:56:41 +0000
+Message-ID: <87341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87340/commits/8a796e20065aa0d97ea1be497b68bc7c21a1151f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87341
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hdbscan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
-index 9f2614178848..6ee76e5271a7 100644
---- a/pkgs/development/python-modules/hdbscan/default.nix
-+++ b/pkgs/development/python-modules/hdbscan/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "hdbscan";
--  version = "0.8.25";
-+  version = "0.8.26";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "17mi4nlifaygfw3n5ark5mfzx71pjxz3h6l455sh0i5mzh6czk4j";
-+    sha256 = "0zlj2y42f0hrklviv21j9m895259ad8273dxgh7b44702781r9l1";
-   };
- 
-   checkInputs = [ nose ];
+https://inbox.ocaml.org/caml-list/29ef1edf-22e6-bcc3-bd98-dceccecf3420@inria.fr/T/#u
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87341
+base-commit: 1b790c5099cc434c03f1dd914012e48833d3a2e5
