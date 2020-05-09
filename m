@@ -1,74 +1,93 @@
 From: "Renato Alves" <alves.rjc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] pythonPackages.googletrans: init at 2.4.0
-Date: Sat, 09 May 2020 19:36:38 +0000
-Message-ID: <87421.patch.c2d209265d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] pythonPackages.gtts: init at 2.1.1
+Date: Sat, 09 May 2020 19:36:39 +0000
+Message-ID: <87421.patch.93e93f82e619@nixpkgs.nixlore.dev>
 In-Reply-To: <87421@nixpkgs.nixlore.dev>
 References: <87421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/c2d209265d13ea9da4b1d623798b84aafa65176e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87421/commits/93e93f82e619af73367731718f67f98822ad8d0b
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e30abffb66446ae59e95fb888745269be546ad92)
+(cherry picked from commit 71113dbc692332eeb85ef03cbc7cdce911b7d3da)
 ---
- .../python-modules/googletrans/default.nix    | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/googletrans/default.nix
+ .../python-modules/gtts/default.nix           | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gtts/default.nix
 
-diff --git a/pkgs/development/python-modules/googletrans/default.nix b/pkgs/development/python-modules/googletrans/default.nix
+diff --git a/pkgs/development/python-modules/gtts/default.nix b/pkgs/development/python-modules/gtts/default.nix
 new file mode 100644
-index 000000000000..06d008200059
+index 000000000000..934f3bd58202
 --- /dev/null
-+++ b/pkgs/development/python-modules/googletrans/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, requests, pytest, coveralls }:
++++ b/pkgs/development/python-modules/gtts/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, beautifulsoup4
++, click
++, gtts-token
++, mock
++, pytest
++, requests
++, six
++, testfixtures
++, twine
++, urllib3
++}:
 +
 +buildPythonPackage rec {
-+  pname = "googletrans";
-+  version = "2.4.0";
++  pname = "gtts";
++  version = "2.1.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "ssut";
-+    repo = "py-googletrans";
++    owner = "pndurette";
++    repo = "gTTS";
 +    rev = "v${version}";
-+    sha256 = "0wzzinn0k9rfv9z1gmfk9l4kljyd4n6kizsjw4wjxv91kfhj92hz";
++    sha256 = "1d0r6dnb8xvgyvxz7nfj4q4xqmpmvcwcsjghxrh76m6p364lh1hj";
 +  };
 +
 +  propagatedBuildInputs = [
++    beautifulsoup4
++    click
++    gtts-token
 +    requests
++    six
++    urllib3
++    twine
 +  ];
 +
-+  checkInputs = [ pytest coveralls ];
++  checkInputs = [ pytest mock testfixtures ];
 +
-+  # majority of tests just try to ping Google's Translate API endpoint
++  # majority of tests just try to call out to Google's Translate API endpoint
 +  doCheck = false;
 +  checkPhase = ''
 +    pytest
 +  '';
 +
-+  pythonImportsCheck = [ "googletrans" ];
++  pythonImportsCheck = [ "gtts" ];
 +
 +  meta = with lib; {
-+    description = "Googletrans is python library to interact with Google Translate API";
-+    homepage = "https://py-googletrans.readthedocs.io";
++    description = "A Python library and CLI tool to interface with Google Translate text-to-speech API";
++    homepage = "https://gtts.readthedocs.io";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ unode ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7553c09ec394..f2004a56f720 100644
+index f2004a56f720..5199634c5bde 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2716,6 +2716,8 @@ in {
+@@ -2734,6 +2734,8 @@ in {
  
-   google-pasta = callPackage ../development/python-modules/google-pasta { };
+   gtimelog = callPackage ../development/python-modules/gtimelog { };
  
-+  googletrans = callPackage ../development/python-modules/googletrans { };
++  gtts = callPackage ../development/python-modules/gtts { };
 +
-   gpapi = callPackage ../development/python-modules/gpapi { };
-   gplaycli = callPackage ../development/python-modules/gplaycli { };
- 
+   gurobipy = if stdenv.hostPlatform.system == "x86_64-darwin"
+   then callPackage ../development/python-modules/gurobipy/darwin.nix {
+     inherit (pkgs.darwin) cctools insert_dylib;
