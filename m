@@ -1,22 +1,18 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "masipcat" <masipcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS manual: Running Tests example fails
-Date: Tue, 05 May 2020 22:06:38 +0000
-Message-ID: <72902.c624331984@nixpkgs.nixlore.dev>
-In-Reply-To: <72902@nixpkgs.nixlore.dev>
-References: <72902@nixpkgs.nixlore.dev>
+Subject: Re: Phosh - Mobile-friendly replacement for the GNOME shell
+Date: Sun, 10 May 2020 22:52:24 +0000
+Message-ID: <72715.c626402027@nixpkgs.nixlore.dev>
+In-Reply-To: <72715@nixpkgs.nixlore.dev>
+References: <72715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72902#issuecomment-624331984
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72715#issuecomment-626402027
+X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak were you per chance running another virtualbox image at the time of the build? 
-When that is the case, I run into
-```
-ioctl(KVM_CREATE_VM) failed: 16 Device or resource busy
-qemu-system-x86_64: failed to initialize KVM: Device or resource busy
-```
+Finally I got it working on `gdm`! (still fails on `lightdm`)
+![image](https://user-images.githubusercontent.com/775189/81512229-83e6fd00-930e-11ea-80d4-b70cfde750de.png)
 
-https://www.agix.com.au/kvm-error-ioctlkvm_create_vm-failed-16-device-or-resource-busy/
+@jtojnar btw, if I remove `cmake` building the derivation fails. I'll clean up the current derivations and if you don't mind,I'll open a draft PR to discuss how to fix theses things, it'll be easier than attaching zips...
