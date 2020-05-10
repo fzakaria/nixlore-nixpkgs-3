@@ -1,31 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotify-server: 2.0.15 -> 2.0.16
-Date: Sun, 10 May 2020 20:14:44 +0000
-Message-ID: <87537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotify-server: 2.0.15 -> 2.0.16
+Date: Sun, 10 May 2020 20:14:45 +0000
+Message-ID: <87537.patch.f4718f4e6bd1@nixpkgs.nixlore.dev>
+In-Reply-To: <87537@nixpkgs.nixlore.dev>
+References: <87537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87537/commits/f4718f4e6bd1006c29430b165dd2fdc85f6c973d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87537
-base-commit: df3554a4191a56af551aa9273a5894f60671d520
+ pkgs/servers/gotify/default.nix    |    4 +
+ pkgs/servers/gotify/mod-sha.nix    |    2 +-
+ pkgs/servers/gotify/package.json   |   44 +-
+ pkgs/servers/gotify/source-sha.nix |    2 +-
+ pkgs/servers/gotify/version.nix    |    2 +-
+ pkgs/servers/gotify/yarndeps.nix   | 5264 ++++++++++++++++------------
+ 6 files changed, 2965 insertions(+), 2353 deletions(-)
+
+[nixlore: this patch is 378589 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/gotify/default.nix b/pkgs/servers/gotify/default.nix
+diff --git a/pkgs/servers/gotify/mod-sha.nix b/pkgs/servers/gotify/mod-sha.nix
+diff --git a/pkgs/servers/gotify/package.json b/pkgs/servers/gotify/package.json
+diff --git a/pkgs/servers/gotify/source-sha.nix b/pkgs/servers/gotify/source-sha.nix
+diff --git a/pkgs/servers/gotify/version.nix b/pkgs/servers/gotify/version.nix
+diff --git a/pkgs/servers/gotify/yarndeps.nix b/pkgs/servers/gotify/yarndeps.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f4718f4e6bd1006c29430b165dd2fdc85f6c973d.patch
