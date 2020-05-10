@@ -1,38 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.pyvmomi: 6.7.1.2018.12 -> 7.0
-Date: Sat, 09 May 2020 23:59:42 +0000
-Message-ID: <87449.patch.1dd6feb99c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <87449@nixpkgs.nixlore.dev>
-References: <87449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Rewrite python onboarding tutorials in manual
+Date: Sun, 10 May 2020 00:02:17 +0000
+Message-ID: <87450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87449/commits/1dd6feb99c5a0275bd96aa931366bdde826177f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87450
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvmomi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Based on some feedback in #87094 and discussion with @fridh, this re-organizes
+the onboarding tutorial in the Nixpkgs manual's python section, so that we start
+with the simplest, most ad-hoc examples and work our way up. This progresses
+from:
 
-diff --git a/pkgs/development/python-modules/pyvmomi/default.nix b/pkgs/development/python-modules/pyvmomi/default.nix
-index a7fbf3012951..25845c9847a3 100644
---- a/pkgs/development/python-modules/pyvmomi/default.nix
-+++ b/pkgs/development/python-modules/pyvmomi/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "pyvmomi";
--  version = "6.7.1.2018.12";
-+  version = "7.0";
- 
-   src = fetchFromGitHub {
-     owner = "vmware";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1pgl95rbghidbyr8hndjzfzgb1yjchfcknlqgg3qbqvljnz9hfja";
-+    sha256 = "1qqljrlc9h7kddx3xxc6479gk75fvaxspfikzjn6zj5mznsvfwj5";
-   };
- 
-   # requires old version of vcrpy
+1. How to create an temporary python env at the cmdline, then
+2. How to create a specific python env for a single script, then
+3. How to create a specific python env for a project in a shell.nix, then
+4. How to install a specific python env globally on the system or in a user profile.
+
+Additionally, I've tried to standardize on some of the "best practice" ways of
+doing things:
+
+1. Instead of saying that this command style is "supported but strongly
+   discouraged", I've just deleted it to avoid confusion.
+
+   Bad:  nix-shell -p python38Packages.numpy python38Packages.toolz
+   Good: nix-shell -p 'python38.withPackages(ps: with ps; [ numpy toolz ])'
+
+2. In the portion where we show how to add stuff to the user's
+   `XDG_CONFIG_HOME`, use overlays instead of `config.nix`. The former can do
+   everything the latter can do, but is also much more generic and powerful,
+   because it can compose with other files, compose with other envs, compose
+   with overlays that do things like swap whether tensorflow and pytorch are
+   built openblas/mkl/cuda stacks, and so on. The user is eventually going to
+   see the overlay, so to avoid confusion let's standardize on it.
+
+Let me know what you guys think!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87450
+base-commit: 6a61ce54b9a4ec22e0f18a58ac3cfee2df1eb183
