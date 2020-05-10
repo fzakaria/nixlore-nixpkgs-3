@@ -1,37 +1,43 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deluge: fix running the Gtk UI
-Date: Sun, 10 May 2020 01:08:39 +0000
-Message-ID: <87457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deluge: add glib so its hook works.
+Date: Sun, 10 May 2020 01:08:40 +0000
+Message-ID: <87457.patch.33811f9049b9@nixpkgs.nixlore.dev>
+In-Reply-To: <87457@nixpkgs.nixlore.dev>
+References: <87457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87457/commits/33811f9049b9f087e4b11615d26963dba8ecb3c6
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 At the moment, runing `deluge` with the deluge package installed returns
 "No GSettings schemas are installed on the system".
 
 After this patch, XDG_DATA_DIRS includes the gsettings-desktop-schemas,
 which means the program actually manages to launch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87457
-base-commit: 54677515aa5ba70233136ad7499db3f471bafcb4
+ pkgs/applications/networking/p2p/deluge/2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/deluge/2/default.nix b/pkgs/applications/networking/p2p/deluge/2/default.nix
+index 755ef4cc33b5..2e9f08ce98a8 100644
+--- a/pkgs/applications/networking/p2p/deluge/2/default.nix
++++ b/pkgs/applications/networking/p2p/deluge/2/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, intltool, libtorrentRasterbar, pythonPackages
+-, gtk3, gobject-introspection, librsvg, wrapGAppsHook }:
++, gtk3, glib, gobject-introspection, librsvg, wrapGAppsHook }:
+ 
+ pythonPackages.buildPythonPackage rec {
+   pname = "deluge";
+@@ -18,7 +18,7 @@ pythonPackages.buildPythonPackage rec {
+     gtk3 gobject-introspection librsvg
+   ];
+ 
+-  nativeBuildInputs = [ intltool wrapGAppsHook ];
++  nativeBuildInputs = [ intltool wrapGAppsHook glib ];
+ 
+   checkInputs = with pythonPackages; [
+     pytest /* pytest-twisted */ pytestcov mock
