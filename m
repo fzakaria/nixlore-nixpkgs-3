@@ -1,38 +1,54 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcad: 3.24.2.1 -> 3.24.3.4
-Date: Sun, 10 May 2020 05:54:32 +0000
-Message-ID: <87469.patch.c00388280450@nixpkgs.nixlore.dev>
-In-Reply-To: <87469@nixpkgs.nixlore.dev>
-References: <87469@nixpkgs.nixlore.dev>
+Subject: Setting libglvnd as a opengl driver does not put other OpenGL drivers in /run/opengl-driver
+Date: Sun, 10 May 2020 05:56:07 +0000
+Message-ID: <87470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87469/commits/c0038828045019b47d4bcb76af4eeb6ed640b111
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87470
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qcad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Ideally if libglvnd is set as opengl driver the necessary files from other drivers should be available. I haven't check in details but it seems that at least DRI is missing from /run/opengl-driver while X11 is trying to look for it there.
 
-diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
-index 4f046e34b189..3dfda8b9c5f3 100644
---- a/pkgs/applications/misc/qcad/default.nix
-+++ b/pkgs/applications/misc/qcad/default.nix
-@@ -11,13 +11,13 @@
- 
- mkDerivationWith stdenv.mkDerivation rec {
-   pname = "qcad";
--  version = "3.24.2.1";
-+  version = "3.24.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "qcad";
-     repo = "qcad";
-     rev = "v${version}";
--    sha256 = "1g295gljq051x09f4d8k586bkg3vs8z22dn3rxj6xrm6803z8zw2";
-+    sha256 = "0hv9050srrq7fm1fqla8b52mwpilsvr1jriz4ay633s63svss3zz";
-   };
- 
-   patches = [
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Set libglvnd as default opengl driver
+2. Start X
+
+**Expected behavior**
+X11 starts (assuming drivers are available)
+
+**Screenshots**
+N/A (X11 starts but it has not HW acceleration due to lack of dri)
+
+**Notify maintainers**
+@FRidh
+```
+error: attribute 'maintainers' in selection path 'nixpkgs.libglvnd.meta.maintainers' not found
+```
+
+**Metadata**
+```
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/hzrq5ccamfkwdkl9gqqsh3ryprzvs044-bash-interactive-4.4-p23-dev
+copying path '/nix/store/hzrq5ccamfkwdkl9gqqsh3ryprzvs044-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.39, NixOS, 20.03.1795.d6c1b566b77 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(mpiechotka): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+To be filled (I rebooted to my old system)
+
+Maintainer information:
+```yaml
+module: libglvnd
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87470
