@@ -1,30 +1,35 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "vasile luta" <elsile69@yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] vimUtils.vimrcFile: Backport fix packpath order
-Date: Sun, 10 May 2020 21:00:10 +0000
-Message-ID: <87543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimUtils.vimrcFile: fixes packpath order
+Date: Sun, 10 May 2020 21:00:11 +0000
+Message-ID: <87543.patch.db204e759bd0@nixpkgs.nixlore.dev>
+In-Reply-To: <87543@nixpkgs.nixlore.dev>
+References: <87543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87543/commits/db204e759bd0fe80e6e69f7c6c0c8cde6bddf724
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is the backport of #78385. The comments of that PR said it should be backported. Sadly that never happened.
-
-This broke e.g. haskell-vim syntax-highlighting when people upgraded from 19.09 to 20.03.
-See: https://github.com/neovimhaskell/haskell-vim/issues/111
-
-My guess is that the problem was introduced into master around 8dccb59bacef6ae1abc2725955aa3296c6160d2a from january. I could be wrong about that, but it definitely worked on 19.09.
-
-So this was broken only for a few weeks. Sadly exactly when the branch-off happened.
-
-@Mic92 @megheaiulian @jonringer
-
-cc: @emptyflask
-
+(cherry picked from commit 5d2ea07f02ba60aa7af2388381f14dd62a0978dc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87543
-base-commit: 9399cc72e6d287736077335dddc1d7c79d58f79a
+ pkgs/misc/vim-plugins/vim-utils.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
+index 16c14b322189..81cd77f3edb5 100644
+--- a/pkgs/misc/vim-plugins/vim-utils.nix
++++ b/pkgs/misc/vim-plugins/vim-utils.nix
+@@ -330,9 +330,8 @@ let
+         );
+       in
+       ''
+-        set packpath-=~/.vim/after
+-        set packpath+=${packDir packages}
+-        set packpath+=~/.vim/after
++        set packpath^=${packDir packages}
++        set runtimepath^=${packDir packages}
+ 
+         filetype indent plugin on | syn on
+       '');
