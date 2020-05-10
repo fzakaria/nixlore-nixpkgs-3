@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synthv1: 0.9.13 -> 0.9.14
-Date: Sun, 10 May 2020 16:37:46 +0000
-Message-ID: <87515.patch.dca754ac44a2@nixpkgs.nixlore.dev>
-In-Reply-To: <87515@nixpkgs.nixlore.dev>
-References: <87515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: use idiomatic overlay names in the python manual example
+Date: Sun, 10 May 2020 16:41:33 +0000
+Message-ID: <87440.rc422668974@nixpkgs.nixlore.dev>
+In-Reply-To: <87440.rc422596113@nixpkgs.nixlore.dev>
+References: <87440@nixpkgs.nixlore.dev> <87440.rc422596113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87515/commits/dca754ac44a2cea787650d178859c1f1af89c363
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87440#discussion_r422668974
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/synthv1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -1049,12 +1049,12 @@ If you want the whole of Nixpkgs to use your modifications, then you can use
+> [...]
+> -  newpkgs = import pkgs.path { overlays = [ (pkgsself: pkgssuper: {
+> -    python27 = let
+> -      packageOverrides = self: super: {
+> -        numpy = super.numpy_1_10;
+> +  newpkgs = import pkgs.path { overlays = [ (self: super: {
+> +    python38 = let
+> +      packageOverrides = python-self: python-super: {
+> +        numpy = python-super.numpy_1_18.3;
 
-diff --git a/pkgs/applications/audio/synthv1/default.nix b/pkgs/applications/audio/synthv1/default.nix
-index 6339dad7f378..c7e936d28e50 100644
---- a/pkgs/applications/audio/synthv1/default.nix
-+++ b/pkgs/applications/audio/synthv1/default.nix
-@@ -2,11 +2,11 @@
- 
- mkDerivation rec {
-   pname = "synthv1";
--  version = "0.9.13";
-+  version = "0.9.14";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/synthv1/${pname}-${version}.tar.gz";
--    sha256 = "0bb48myvgvqcibwm68qhd4852pjr2g19rasf059a799d1hzgfq3l";
-+    sha256 = "08n83krkak20924flb9azhm9hn40lyfvn29m63zs3lw3wajf0b40";
-   };
- 
-   buildInputs = [ qtbase qttools libjack2 alsaLib liblo lv2 ];
+Argh, you're right.  I also don't particularly like this example, as *most of the time* we just have 1 version of a package and the "real" way you have to do it is by using `overrideAttrs` to re-fetch pypi and your `src`.  
+
+Ideally we'd either make it the more heavyweight example (with the full `src` fetch on the chosen version), or swap it to an example showing how to do something like build pytorch with cuda (except that doesn't work at the moment and is proprietary).
