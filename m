@@ -1,17 +1,15 @@
-From: "Hodapp87" <Hodapp87@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: 2018-07-01 -> 2020-02-15
-Date: Fri, 08 May 2020 16:47:21 +0000
-Message-ID: <83711.r408371620@nixpkgs.nixlore.dev>
-In-Reply-To: <83711@nixpkgs.nixlore.dev>
-References: <83711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsignal-protocol-c: 2.3.2 -> 2.3.3
+Date: Sun, 10 May 2020 14:23:17 +0000
+Message-ID: <83736.c626335986@nixpkgs.nixlore.dev>
+In-Reply-To: <83736@nixpkgs.nixlore.dev>
+References: <83736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83711#pullrequestreview-408371620
-X-GitHub-Login: Hodapp87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83736#issuecomment-626335986
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Hodapp87 <Hodapp87@users.noreply.github.com>
+@ryantm since #87283 has now been merged, could you revisit this PR please?
