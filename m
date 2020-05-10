@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mdedetrich" <mdedetrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechatScripts: recurseIntoAttrs
-Date: Sat, 09 May 2020 11:34:58 +0000
-Message-ID: <73495.merged.1589024098@nixpkgs.nixlore.dev>
-In-Reply-To: <73495@nixpkgs.nixlore.dev>
-References: <73495@nixpkgs.nixlore.dev>
+Subject: Re: Suspend to RAM doesn't work with NVidia Prime / Thinkpad P1 Gen2
+Date: Sun, 10 May 2020 08:47:33 +0000
+Message-ID: <73494.c626294262@nixpkgs.nixlore.dev>
+In-Reply-To: <73494@nixpkgs.nixlore.dev>
+References: <73494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73495
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73494#issuecomment-626294262
+X-GitHub-Login: mdedetrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a84f932e313a8a7ff1d3d3aa6b2e4ce6b4ef218d.
+@nh2 
+
+What is your config (i.e. NVidia/XServer hardware conf?)
