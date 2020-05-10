@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dino: allow newer versions of libsignal-protocol-c
-Date: Sun, 10 May 2020 13:09:40 +0000
-Message-ID: <87283.merged.1589116180@nixpkgs.nixlore.dev>
-In-Reply-To: <87283@nixpkgs.nixlore.dev>
-References: <87283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urserver: init at 3.6.0.745
+Date: Sun, 10 May 2020 13:24:47 +0000
+Message-ID: <87369.rc422645334@nixpkgs.nixlore.dev>
+In-Reply-To: <87369.rc422485119@nixpkgs.nixlore.dev>
+References: <87369@nixpkgs.nixlore.dev> <87369.rc422485119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87283
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369#discussion_r422645334
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24055420f9185a8ed858dc32f396db41e49b36c7.
+> diff --git a/nixos/modules/services/x11/urserver.nix b/nixos/modules/services/x11/urserver.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +
+> +let
+> +  cfg = config.services.urserver;
+> +in {
+> +
+> +  options.services.urserver = {
+> +
+> +    enable = mkOption {
+
+Done.
