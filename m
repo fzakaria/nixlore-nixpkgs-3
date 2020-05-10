@@ -1,17 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ipaddr: remove at 2.6.1
-Date: Sun, 10 May 2020 03:57:06 +0000
-Message-ID: <87326.r408702124@nixpkgs.nixlore.dev>
-In-Reply-To: <87326@nixpkgs.nixlore.dev>
-References: <87326@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_build-bazel-package:_switch_hash_mode_to_?= =?utf-8?q?=E2=80=9Cflat=E2=80=9D?=
+Date: Sun, 10 May 2020 04:31:27 +0000
+Message-ID: <87314.r408703399@nixpkgs.nixlore.dev>
+In-Reply-To: <87314@nixpkgs.nixlore.dev>
+References: <87314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87326#pullrequestreview-408702124
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87314#pullrequestreview-408703399
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
