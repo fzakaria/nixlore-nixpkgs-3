@@ -1,27 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Rewrite python onboarding tutorials in manual
-Date: Sun, 10 May 2020 14:55:56 +0000
-Message-ID: <87450.rc422656354@nixpkgs.nixlore.dev>
-In-Reply-To: <87450.patch.a9f3b3116652@nixpkgs.nixlore.dev>
-References: <87450@nixpkgs.nixlore.dev> <87450.patch.a9f3b3116652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] realsense + examples + udev rules
+Date: Sun, 10 May 2020 14:58:28 +0000
+Message-ID: <87503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87450#discussion_r422656354
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87503
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -36,129 +36,202 @@ The Nix and NixOS manuals explain how packages are generally installed. In the
-> [...]
-> -  ];
-> -}
-> +Notice that this time it built a new python environment, which now includes
-> +`requests`. This is just creating wrapper scripts that setup `NIX_PYTHONPATH`,
-> +but re-using the actual modules themselves, so it's fast and efficient -- even
-> +if we're adding "big" modules like `pytorch` or `tensorflow`.
-> +
-> +To find the names of python attributes, startup `nix repl .` in a Nixpkgs
+realsense-viewer still complains about udev rules being outdated cause it seems to byte compare with the patched version. But it seems to work.
 
-I guess `nix repl '<nixpkgs>'` would be simpler, since the user doesn't need a `nixpkgs` checkout and they'll see packages from their currently configured channel.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87503
+base-commit: 91031a84078d89ffde0f3a63d34372a0f2376ead
