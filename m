@@ -1,19 +1,34 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/confinement: add i18n glibcLocales to confined services
-Date: Sun, 10 May 2020 13:51:56 +0000
-Message-ID: <87484.c626331417@nixpkgs.nixlore.dev>
-In-Reply-To: <87484@nixpkgs.nixlore.dev>
-References: <87484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ior: 3.0.1 -> 3.2.1
+Date: Sun, 10 May 2020 14:07:35 +0000
+Message-ID: <87501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87484#issuecomment-626331417
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87501
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was mislead by options.confinement.packages which has a default value that does not seem to do anything!? So had to modify the list of packages by default built from service's exec lines, which means mkForce won't be as easy to use as you suggest. I would prefer some dynamic check that detects if pkgs.glibcLocales is included and also add i18n's glibcLocales if that is the case -- what do you think?
+###### Motivation for this change
+New upstream release.
 
-Hmm I've got to take that back as well, I don't know why I was so sure some locales were included. I'm happy to drop this PR then, my basis for it really was that since there are locales we might want to add the normal ones, but I don't see locales in any of my chroot except postgres that I manually adjusted for it.
+cc @bzizou
 
-I'll let you close as you see fit :/ Thanks for the feedback and playing rubberduck.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87501
+base-commit: a6ac6d00f98c7cc814008c1e6e288feaa2e123c6
