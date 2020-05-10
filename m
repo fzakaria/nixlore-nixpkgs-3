@@ -1,27 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bazarr
-Date: Sun, 10 May 2020 17:04:20 +0000
-Message-ID: <87495.rc422671676@nixpkgs.nixlore.dev>
-In-Reply-To: <87495.rc422671137@nixpkgs.nixlore.dev>
-References: <87495@nixpkgs.nixlore.dev> <87495.rc422671137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] cura: 4.5.0 -> 4.6.1
+Date: Sun, 10 May 2020 17:05:17 +0000
+Message-ID: <87516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87495#discussion_r422671676
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87516
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/bazarr.nix b/nixos/modules/services/misc/bazarr.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +        default = "bazarr";
-> +        description = "Group under which bazarr runs.";
-> +      };
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.tmpfiles.rules = [
+###### Motivation for this change
 
-Well, using `StateDirectory` means the whole `dataDir` option should be removed, because `StateDirectory` can only be a name and not a full path: the final state directory becomes `/var/lib/${StateDirectory}`.
+Upstream update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87516
+base-commit: ae4d9cb9a0bc242ec587a756c53fdacddae1ef45
