@@ -1,33 +1,41 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "Gaelan" <gbs@canishe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/device-tree: fix package name in examples
-Date: Sun, 10 May 2020 17:42:17 +0000
-Message-ID: <87517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/device-tree: fix package name in examples
+Date: Sun, 10 May 2020 17:42:18 +0000
+Message-ID: <87517.patch.adc6771acd23@nixpkgs.nixlore.dev>
+In-Reply-To: <87517@nixpkgs.nixlore.dev>
+References: <87517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87517/commits/adc6771acd23b61d5d4b5c57e286e0bfdeed7d83
 X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 deviceTree_rpi got renamed to device-tree_rpi a while back, so this updates the examples to reflect that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87517
-base-commit: 4c81174f4cd0f9368c47d0878d8efa3ca3fb10a4
+ nixos/modules/hardware/device-tree.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
+index f57502d4c83e..cf553497c89b 100644
+--- a/nixos/modules/hardware/device-tree.nix
++++ b/nixos/modules/hardware/device-tree.nix
+@@ -19,7 +19,7 @@ in {
+         base = mkOption {
+           default = "${config.boot.kernelPackages.kernel}/dtbs";
+           defaultText = "\${config.boot.kernelPackages.kernel}/dtbs";
+-          example = literalExample "pkgs.deviceTree_rpi";
++          example = literalExample "pkgs.device-tree_rpi";
+           type = types.path;
+           description = ''
+             The package containing the base device-tree (.dtb) to boot. Contains
+@@ -30,7 +30,7 @@ in {
+         overlays = mkOption {
+           default = [];
+           example = literalExample
+-            "[\"\${pkgs.deviceTree_rpi.overlays}/w1-gpio.dtbo\"]";
++            "[\"\${pkgs.device-tree_rpi.overlays}/w1-gpio.dtbo\"]";
+           type = types.listOf types.path;
+           description = ''
+             A path containing device tree overlays (.dtbo) to be applied to all
