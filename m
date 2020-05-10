@@ -1,32 +1,38 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "cmacrae" <hi@cmacr.ae>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yabai: 3.0.0 -> 3.0.1
-Date: Sun, 10 May 2020 20:56:04 +0000
-Message-ID: <87542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yabai: 3.0.0 -> 3.0.1
+Date: Sun, 10 May 2020 20:56:05 +0000
+Message-ID: <87542.patch.89be001b27fb@nixpkgs.nixlore.dev>
+In-Reply-To: <87542@nixpkgs.nixlore.dev>
+References: <87542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87542/commits/89be001b27fb3c591065fcdd9e575f77cbf27b7d
 X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New release
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87542
-base-commit: df3554a4191a56af551aa9273a5894f60671d520
+ pkgs/os-specific/darwin/yabai/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+index 7103c7825ccc..821d7ee5620a 100644
+--- a/pkgs/os-specific/darwin/yabai/default.nix
++++ b/pkgs/os-specific/darwin/yabai/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "yabai";
+-  version = "3.0.0";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "koekeishiya";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0ajsh85p2vx18h3s4nicasyhdbh82zg97b1ryhi6l5lkbjpdl4ah";
++    sha256 = "1m7hnrbwvahf174g6j5wjlcqa8zgd1fzqwrgnx9pma6pnh8q45lx";
+   };
+ 
+   buildInputs = [ Carbon Cocoa ScriptingBridge ];
