@@ -1,33 +1,35 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python.pkgs.scikitlearn: 0.21.3 -> 0.22.2.post1
-Date: Sun, 10 May 2020 18:51:55 +0000
-Message-ID: <87527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python.pkgs.scikitlearn: add meta.changelog
+Date: Sun, 10 May 2020 18:51:56 +0000
+Message-ID: <87527.patch.47548caf3b31@nixpkgs.nixlore.dev>
+In-Reply-To: <87527@nixpkgs.nixlore.dev>
+References: <87527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87527/commits/47548caf3b31dc90df997d75c57a1c2ad829bf01
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Surprisingly to me, `scikitlearn` hasn't been updated since November. Since I couldn't find a reason for that, here's the update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87527
-base-commit: c6cedc0bbcbbe26cc877c4b0b16e7412b96337de
+ pkgs/development/python-modules/scikitlearn/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/scikitlearn/default.nix b/pkgs/development/python-modules/scikitlearn/default.nix
+index c7519ee39624..a770e3132430 100644
+--- a/pkgs/development/python-modules/scikitlearn/default.nix
++++ b/pkgs/development/python-modules/scikitlearn/default.nix
+@@ -61,6 +61,12 @@ buildPythonPackage rec {
+ 
+   meta = with stdenv.lib; {
+     description = "A set of python modules for machine learning and data mining";
++    changelog = let
++      major = versions.major version;
++      minor = versions.minor version;
++      dashVer = replaceChars ["."] ["-"] version;
++    in
++      "https://scikit-learn.org/stable/whats_new/v${major}.${minor}.html#version-${dashVer}";
+     homepage = "https://scikit-learn.org";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ];
