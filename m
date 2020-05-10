@@ -1,27 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Renha" <Renha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/documentation: add option to generate caches
-Date: Sun, 10 May 2020 19:30:04 +0000
-Message-ID: <86489.rc422688867@nixpkgs.nixlore.dev>
-In-Reply-To: <86489.rc422545716@nixpkgs.nixlore.dev>
-References: <86489@nixpkgs.nixlore.dev> <86489.rc422545716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 4.2.0 -> 5.0.0
+Date: Sun, 10 May 2020 23:02:32 +0000
+Message-ID: <86291.c626403230@nixpkgs.nixlore.dev>
+In-Reply-To: <86291@nixpkgs.nixlore.dev>
+References: <86291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86489#discussion_r422688867
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86291#issuecomment-626403230
+X-GitHub-Login: Renha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -187,7 +197,31 @@ in
-> [...]
-> +        ''
-> +          # Manual pages paths for NixOS
-> +          MANPATH_MAP /run/current-system/sw/bin /run/current-system/sw/share/man
-> +          MANPATH_MAP /run/wrappers/bin          /run/current-system/sw/share/man
-> +
-> +          ${optionalString cfg.man.generateCaches ''
-> +          # Generated manual pages cache for NixOS (immutable)
-> +          MANDB_MAP /run/current-system/sw/share/man ${manualCache}
+Hey there! I've tried to run nixpkgs-review on macOS to help with the unset check, but either I've used the tool incorrectly (first time I've tried that) or there is some issue with building:
 
-I'm not sure I understand. Are you proposing to symlink `manualCache` to  `/etc/mandb` or that the patch to check `/etc/man_db.conf` is not needed?
+Result of `nixpkgs-review pr 86291` [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 package marked as broken and skipped:
+- cloud-init
+  - cloud-utils
+  - python27Packages.guestfs
+  - python37Packages.guestfs
+  - python38Packages.guestfs
+  - qemu_xen
+  - qemu_xen-light
+  - qemu_xen_4_10
+  - qemu_xen_4_10-light
+  - qemu_xen_4_8
+  - qemu_xen_4_8-light
+
+  4 package failed to build:
+- out-of-tree
+  - qemu
+  - qemu_kvm
+  - qemu_test
