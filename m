@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SPAdes: 3.14.0 -> 3.14.1
-Date: Sun, 10 May 2020 13:07:50 +0000
-Message-ID: <87494.patch.85b39960b5e8@nixpkgs.nixlore.dev>
-In-Reply-To: <87494@nixpkgs.nixlore.dev>
-References: <87494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Bazarr
+Date: Sun, 10 May 2020 13:17:12 +0000
+Message-ID: <87495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87494/commits/85b39960b5e83c3113365b754925449df64929f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87495
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/spades/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Motivation for this change
 
-diff --git a/pkgs/applications/science/biology/spades/default.nix b/pkgs/applications/science/biology/spades/default.nix
-index 08a6a0d25095..d555f2873a67 100644
---- a/pkgs/applications/science/biology/spades/default.nix
-+++ b/pkgs/applications/science/biology/spades/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "SPAdes";
--  version = "3.14.0";
-+  version = "3.14.1";
- 
-   src = fetchurl {
-     url = "http://cab.spbu.ru/files/release${version}/${pname}-${version}.tar.gz";
--    sha256 = "1ffxswd2ngkpy1d6l3lb6a9cmyy1fglbdsws00b3m1k22zaqv60q";
-+    sha256 = "1ji3afn6yvx7ysg7p9j0d1g28zrnxg1b7x90mhs2bj3lgs7vfafn";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Adds a package and nixos module for https://github.com/morpheus65535/bazarr.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87495
+base-commit: 9dfcff3a1c98bf4b0b3366fe1e02893e01d48da5
