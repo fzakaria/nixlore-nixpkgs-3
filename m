@@ -1,54 +1,32 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Setting libglvnd as a opengl driver does not put other OpenGL drivers in /run/opengl-driver
-Date: Sun, 10 May 2020 05:56:07 +0000
-Message-ID: <87470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perlPackages.StringInterpolate: init at 0.32
+Date: Sun, 10 May 2020 05:59:58 +0000
+Message-ID: <87471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87470
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87471
+X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Ideally if libglvnd is set as opengl driver the necessary files from other drivers should be available. I haven't check in details but it seems that at least DRI is missing from /run/opengl-driver while X11 is trying to look for it there.
+###### Motivation for this change
+Dependency for [zacchiro/ledger2beancount](https://github.com/zacchiro/ledger2beancount).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Set libglvnd as default opengl driver
-2. Start X
+###### Things done
 
-**Expected behavior**
-X11 starts (assuming drivers are available)
-
-**Screenshots**
-N/A (X11 starts but it has not HW acceleration due to lack of dri)
-
-**Notify maintainers**
-@FRidh
-```
-error: attribute 'maintainers' in selection path 'nixpkgs.libglvnd.meta.maintainers' not found
-```
-
-**Metadata**
-```
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/hzrq5ccamfkwdkl9gqqsh3ryprzvs044-bash-interactive-4.4-p23-dev
-copying path '/nix/store/hzrq5ccamfkwdkl9gqqsh3ryprzvs044-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.39, NixOS, 20.03.1795.d6c1b566b77 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(mpiechotka): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-To be filled (I rebooted to my old system)
-
-Maintainer information:
-```yaml
-module: libglvnd
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87470
+GitHub: https://github.com/NixOS/nixpkgs/pull/87471
+base-commit: 2e192dc5dbfb144d5ca38e42cc4b5dac668140b3
