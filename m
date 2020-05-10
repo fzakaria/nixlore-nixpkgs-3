@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-shared: 7.0.6 -> 7.0.7
-Date: Sun, 10 May 2020 16:35:26 +0000
-Message-ID: <87489.r408760966@nixpkgs.nixlore.dev>
-In-Reply-To: <87489@nixpkgs.nixlore.dev>
-References: <87489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.zeroconf: 0.24.5 -> 0.26.0
+Date: Sun, 10 May 2020 16:36:22 +0000
+Message-ID: <87459.r408761047@nixpkgs.nixlore.dev>
+In-Reply-To: <87459@nixpkgs.nixlore.dev>
+References: <87459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87489#pullrequestreview-408760966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87459#pullrequestreview-408761047
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,17 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 87489 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- seafile-client  - seafile-shared
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/87459
+2 package marked as broken and skipped:
+python37Packages.aioesphomeapi python38Packages.aioesphomeapi
+
+1 package failed to build:
+python37Packages.pyatv
+
+16 package built:
+catt cura curaLulzbot gnomecast home-assistant home-assistant-cli python37Packages.HAP-python python37Packages.PyChromecast python37Packages.netdisco python37Packages.python-miio python37Packages.zeroconf python38Packages.HAP-python python38Packages.PyChromecast python38Packages.netdisco python38Packages.python-miio python38Packages.zeroconf
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
