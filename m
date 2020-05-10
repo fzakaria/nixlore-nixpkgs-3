@@ -1,23 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SlothOfAnarchy" <SlothOfAnarchy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krop: install desktop file
-Date: Sun, 10 May 2020 21:13:08 +0000
-Message-ID: <87282.rc422701214@nixpkgs.nixlore.dev>
-In-Reply-To: <87282.rc422697217@nixpkgs.nixlore.dev>
-References: <87282@nixpkgs.nixlore.dev> <87282.rc422697217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/znapzend: Use generic mbuffer path
+Date: Sun, 10 May 2020 21:17:42 +0000
+Message-ID: <87280.c626391109@nixpkgs.nixlore.dev>
+In-Reply-To: <87280@nixpkgs.nixlore.dev>
+References: <87280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87282#discussion_r422701214
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87280#issuecomment-626391109
+X-GitHub-Login: SlothOfAnarchy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/krop/default.nix b/pkgs/applications/graphics/krop/default.nix
-> @@ -24,6 +24,10 @@ python3Packages.buildPythonApplication rec {
->     "\${qtWrapperArgs[@]}"
->    ];
->  
-> +  postInstall = ''
-> +    install -Dt $out/share/applications krop.desktop
+It used to work for my systems until I upgraded only one of them to 20.03, that's how I found this bug.
 
-Done.
+> What I'm suggesting now though is to see if just using `mbuffer` will work, hopefully znapzend will look up the binary in `PATH` then, which would be system-agnostic
+
+Good suggestion, I replaced the path with just `mbuffer`, this also works on my systems.
