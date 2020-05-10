@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot boot linux_latest_hardened on lvm-on-luks anymore
-Date: Sun, 10 May 2020 18:00:56 +0000
-Message-ID: <87260.c626365638@nixpkgs.nixlore.dev>
-In-Reply-To: <87260@nixpkgs.nixlore.dev>
-References: <87260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/confinement: add conflict for ProtectSystem service option
+Date: Sun, 10 May 2020 18:09:16 +0000
+Message-ID: <87420.c626366743@nixpkgs.nixlore.dev>
+In-Reply-To: <87420@nixpkgs.nixlore.dev>
+References: <87420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87260#issuecomment-626365638
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87420#issuecomment-626366743
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, this would be pretty easy to test for, so if this change fixes it then we should also update the hardened test to use LVM.
+Thanks for the feature! I've had a fun time migrating all my containers to confined services, saved a lot of ram/time on nixos-rebuild and I believe the result is even better...
