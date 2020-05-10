@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virt-viewer: 8.0 -> 9.0
-Date: Sun, 10 May 2020 19:16:54 +0000
-Message-ID: <87525.merged.1589138214@nixpkgs.nixlore.dev>
-In-Reply-To: <87525@nixpkgs.nixlore.dev>
-References: <87525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm{6..10}/compiler-rt: fix compilation on Darwin
+Date: Sun, 10 May 2020 19:19:01 +0000
+Message-ID: <87528.c626375712@nixpkgs.nixlore.dev>
+In-Reply-To: <87528@nixpkgs.nixlore.dev>
+References: <87528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87525
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87528#issuecomment-626375712
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1013153a591f65436e3272c70f5dac515899f921.
+@GrahamcOfBorg build llvmPackages_6.compiler-rt llvmPackages_7.compiler-rt llvmPackages_8.compiler-rt llvmPackages_9.compiler-rt llvmPackages_10.compiler-rt
