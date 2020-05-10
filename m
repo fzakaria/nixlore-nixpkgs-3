@@ -1,74 +1,40 @@
-From: "David Terry" <me@xwvvvvwx.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bazarr: init at 0.8.4.3
+Subject: [PATCH 1/1] snakemake: 5.15.0 -> 5.16.0
 Date: Sun, 10 May 2020 13:17:13 +0000
-Message-ID: <87495.patch.a0f4e5d1a576@nixpkgs.nixlore.dev>
-In-Reply-To: <87495@nixpkgs.nixlore.dev>
-References: <87495@nixpkgs.nixlore.dev>
+Message-ID: <87496.patch.864866ce6f31@nixpkgs.nixlore.dev>
+In-Reply-To: <87496@nixpkgs.nixlore.dev>
+References: <87496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87495/commits/a0f4e5d1a5761d55bfee5ace0060f0891c729618
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87496/commits/864866ce6f318cf45483ef82f220a697eabcde80
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/bazarr/default.nix | 35 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/servers/bazarr/default.nix
+ pkgs/applications/science/misc/snakemake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/bazarr/default.nix b/pkgs/servers/bazarr/default.nix
-new file mode 100644
-index 000000000000..cc44efe20988
---- /dev/null
-+++ b/pkgs/servers/bazarr/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, lib, fetchurl, makeWrapper, python3, nixosTests }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bazarr";
-+  version = "0.8.4.3";
-+
-+  src = fetchurl {
-+    url = "https://github.com/morpheus65535/bazarr/archive/v${version}.tar.gz";
-+    sha256 = "0vvx1lrngxq8c9i0ad8sy6sigcf67b2h7kkaxnlfdlnp1d8kmf1m";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    mkdir -p $out/src
-+    cp -r * $out/src
-+
-+    mkdir -p $out/bin
-+    makeWrapper "${(python3.withPackages (ps: [ps.lxml])).interpreter}" \
-+      $out/bin/bazarr \
-+      --add-flags "$out/src/bazarr.py" \
-+  '';
-+
-+  passthru.tests = {
-+    smoke-test = nixosTests.bazarr;
-+  };
-+
-+  meta = with lib; {
-+    description = "Subtitle manager for Sonarr and Radarr";
-+    homepage = "https://www.bazarr.media/";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ xwvvvvwx ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 07f051050c1c..758a456c25f4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -816,6 +816,8 @@ in
+diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
+index af4e225ca323..741330e4ad29 100644
+--- a/pkgs/applications/science/misc/snakemake/default.nix
++++ b/pkgs/applications/science/misc/snakemake/default.nix
+@@ -2,7 +2,7 @@
  
-   bashcards = callPackage ../tools/misc/bashcards { };
+ python3Packages.buildPythonApplication rec {
+   pname = "snakemake";
+-  version = "5.15.0";
++  version = "5.16.0";
  
-+  bazarr = callPackage ../servers/bazarr { };
-+
-   bcachefs-tools = callPackage ../tools/filesystems/bcachefs-tools { };
+   propagatedBuildInputs = with python3Packages; [
+     appdirs
+@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication rec {
  
-   bitwarden = callPackage ../tools/security/bitwarden { };
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "10cd1k5vg8ra5fnpqpdbl04qwx6h2mmmqbn71pl8j69w9110dkys";
++    sha256 = "0jlf3y8b1gdv5xz37yk9b5g2b65zkk45p15x0ypvd2blpzy80537";
+   };
+ 
+   doCheck = false; # Tests depend on Google Cloud credentials at ${HOME}/gcloud-service-key.json
