@@ -1,33 +1,64 @@
-From: "JoeDupuis" <JoeDupuis@users.noreply.github.com>
+From: "Joe Dupuis" <joe@dupuis.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/monit: Allow splitting the config in multiple files
-Date: Sun, 10 May 2020 22:01:02 +0000
-Message-ID: <87553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/monit: Allow splitting the config in multiple files
+Date: Sun, 10 May 2020 22:01:03 +0000
+Message-ID: <87553.patch.8f4070c4c6a4@nixpkgs.nixlore.dev>
+In-Reply-To: <87553@nixpkgs.nixlore.dev>
+References: <87553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87553/commits/8f4070c4c6a48a5360ecfa6f803e36dfc3ca822c
 X-GitHub-Login: JoeDupuis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This allow splitting the config into multiple files.
-It also allow building the list of config files from different expressions, keeping things organized.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87553
-base-commit: b03233dbbb037c51b283c1c2aa8b72f36dd2ff71
+ nixos/modules/services/monitoring/monit.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/monit.nix b/nixos/modules/services/monitoring/monit.nix
+index ca9352272174..aa51b83912ce 100644
+--- a/nixos/modules/services/monitoring/monit.nix
++++ b/nixos/modules/services/monitoring/monit.nix
+@@ -4,19 +4,29 @@ with lib;
+ 
+ let
+   cfg = config.services.monit;
++  extraConfig = pkgs.writeText "monitConfig" cfg.extraConfig;
+ in
+ 
+ {
++  imports = [
++    (mkRenamedOptionModule [ "services" "monit" "config" ] ["services" "monit" "extraConfig" ])
++  ];
++
+   options.services.monit = {
+ 
+     enable = mkEnableOption "Monit";
+ 
+-    config = mkOption {
++    configFiles = mkOption {
++      type = types.listOf types.path;
++      default = [];
++      description = "List of paths to be included in the monitrc file";
++    };
++
++    extraConfig = mkOption {
+       type = types.lines;
+       default = "";
+-      description = "monitrc content";
++      description = "Additional monit config as string";
+     };
+-
+   };
+ 
+   config = mkIf cfg.enable {
+@@ -24,7 +34,7 @@ in
+     environment.systemPackages = [ pkgs.monit ];
+ 
+     environment.etc.monitrc = {
+-      text = cfg.config;
++      text = concatMapStringsSep "\n" (path: "include ${path}")  (cfg.configFiles ++ [extraConfig]);
+       mode = "0400";
+     };
+ 
