@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openbazaar: init at 0.14.2
-Date: Sun, 10 May 2020 21:33:33 +0000
-Message-ID: <87075.c626393057@nixpkgs.nixlore.dev>
-In-Reply-To: <87075@nixpkgs.nixlore.dev>
-References: <87075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix docs example for foldl
+Date: Sun, 10 May 2020 22:23:16 +0000
+Message-ID: <87186.merged.1589149396@nixpkgs.nixlore.dev>
+In-Reply-To: <87186@nixpkgs.nixlore.dev>
+References: <87186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87075#issuecomment-626393057
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87186
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build openbazaar openbazaar-client
+Merged into master as 3ecb13877046c0dbf6b8a81b3d14fae4332edb39.
