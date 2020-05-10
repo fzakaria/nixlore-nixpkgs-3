@@ -1,18 +1,15 @@
-From: "cyplo" <cyplo@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot boot linux_latest_hardened on lvm-on-luks anymore
-Date: Sun, 10 May 2020 21:31:28 +0000
-Message-ID: <87260.c626392800@nixpkgs.nixlore.dev>
-In-Reply-To: <87260@nixpkgs.nixlore.dev>
-References: <87260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openbazaar: init at 0.14.2
+Date: Sun, 10 May 2020 21:33:26 +0000
+Message-ID: <87075.c626393035@nixpkgs.nixlore.dev>
+In-Reply-To: <87075@nixpkgs.nixlore.dev>
+References: <87075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87260#issuecomment-626392800
-X-GitHub-Login: cyplo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87075#issuecomment-626393035
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heya, good news ! One kernel compilation later - I'm back to running `hardened` thanks to you :)
-I tried the `sudo nixos-rebuild switch -I nixpkgs=/path` route and indeed it worked.
-
-For the test - I think that would be awesome, to catch things like this in the future :)
+Fixed darwin in 731cbde2c044aa71757ea87d6c5f566dfd9f8797
