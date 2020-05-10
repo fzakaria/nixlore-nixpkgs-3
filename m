@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 5.0.8 -> 6.0.1
-Date: Sun, 10 May 2020 19:22:23 +0000
-Message-ID: <87472.c626376134@nixpkgs.nixlore.dev>
-In-Reply-To: <87472@nixpkgs.nixlore.dev>
-References: <87472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python.pkgs.scikitlearn: 0.21.3 -> 0.22.2.post1
+Date: Sun, 10 May 2020 19:28:32 +0000
+Message-ID: <87527.r408774462@nixpkgs.nixlore.dev>
+In-Reply-To: <87527@nixpkgs.nixlore.dev>
+References: <87527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87472#issuecomment-626376134
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87527#pullrequestreview-408774462
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like that warning is unrelated, because even after I add those timeouts it still shows that warning.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
