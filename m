@@ -1,15 +1,33 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recursive: 1.047 -> 1.051
-Date: Sun, 10 May 2020 02:47:45 +0000
-Message-ID: <87452.merged.1589078865@nixpkgs.nixlore.dev>
-In-Reply-To: <87452@nixpkgs.nixlore.dev>
-References: <87452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-lfs: 2.10.0 -> 2.11.0
+Date: Sun, 10 May 2020 03:07:02 +0000
+Message-ID: <87463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87463
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba0435e72bca01733a4fadd2a9649f34a3359076.
+
+###### Motivation for this change
+Changelog: https://github.com/git-lfs/git-lfs/releases/tag/v2.11.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87463
+base-commit: ba0435e72bca01733a4fadd2a9649f34a3359076
