@@ -1,8 +1,8 @@
 From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: (staging) systemd fails to cross compile to arm
-Date: Sun, 10 May 2020 18:23:25 +0000
-Message-ID: <86644.closed.1589135005@nixpkgs.nixlore.dev>
+Date: Sun, 10 May 2020 18:23:48 +0000
+Message-ID: <86644.reopened.1589135028@nixpkgs.nixlore.dev>
 In-Reply-To: <86644@nixpkgs.nixlore.dev>
 References: <86644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
