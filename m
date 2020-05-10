@@ -1,16 +1,15 @@
-From: "Oro" <Oro@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mindustry: init
-Date: Sat, 09 May 2020 16:19:13 +0000
-Message-ID: <85634.c626200129@nixpkgs.nixlore.dev>
-In-Reply-To: <85634@nixpkgs.nixlore.dev>
-References: <85634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] BLAS/LAPACK fix fallout from #83888
+Date: Sun, 10 May 2020 04:11:28 +0000
+Message-ID: <85636.c626270510@nixpkgs.nixlore.dev>
+In-Reply-To: <85636@nixpkgs.nixlore.dev>
+References: <85636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85634#issuecomment-626200129
-X-GitHub-Login: Oro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85636#issuecomment-626270510
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`maps` and `mods` would be awesome. Might make more sense in a separate PR though, as I have no idea how the server behaves there yet.
-`meta.maintainers` thanks, added.
+@matthewbauer looks like Python docs is missing a section. [link to overlays is broken on MKL section](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#how-to-use-intels-mkl-with-numpy-and-scipy)
