@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.eve: 1.0 -> 1.1
-Date: Sun, 10 May 2020 01:01:09 +0000
-Message-ID: <87329.merged.1589072469@nixpkgs.nixlore.dev>
-In-Reply-To: <87329@nixpkgs.nixlore.dev>
-References: <87329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: build package with go 1.13
+Date: Sun, 10 May 2020 01:06:01 +0000
+Message-ID: <87115.closed.1589072761@nixpkgs.nixlore.dev>
+In-Reply-To: <87115@nixpkgs.nixlore.dev>
+References: <87115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87329
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87115
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8441d53b7b1d6a50706dd898b0199283c2c01721.
+Closed without merging.
