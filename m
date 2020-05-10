@@ -1,23 +1,23 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bazarr
-Date: Sun, 10 May 2020 17:14:17 +0000
-Message-ID: <87495.rc422672830@nixpkgs.nixlore.dev>
-In-Reply-To: <87495.rc422669916@nixpkgs.nixlore.dev>
-References: <87495@nixpkgs.nixlore.dev> <87495.rc422669916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-direnv: init at 1.0.0
+Date: Sun, 10 May 2020 17:17:13 +0000
+Message-ID: <87475.rc422673184@nixpkgs.nixlore.dev>
+In-Reply-To: <87475.rc422638852@nixpkgs.nixlore.dev>
+References: <87475@nixpkgs.nixlore.dev> <87475.rc422638852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87495#discussion_r422672830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87475#discussion_r422673184
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/bazarr/default.nix b/pkgs/servers/bazarr/default.nix
-> @@ -0,0 +1,31 @@
-> +{ stdenv, lib, fetchurl, makeWrapper, python3, python3Packages, ... }:
+> diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, stdenv, fetchFromGitHub, gnugrep, nix }:
 > +
 > +stdenv.mkDerivation rec {
-> +  pname = "bazarr";
-> +  version = "v0.8.4.3";
+> +  pname = "nix-direnv";
+> +  version = "1.0.0";
 
-So just move that "v" out of the version attribute and prefix "v" before the version number where needed.
+I see the PR title has the fixed version number now (by @Mic92), but the commit message is still `nix-direnv: init at 2020.04.20`.
