@@ -1,12 +1,12 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] urserver: init at 3.6.0.745
-Date: Sun, 10 May 2020 13:27:50 +0000
-Message-ID: <87369.rc422645671@nixpkgs.nixlore.dev>
-In-Reply-To: <87369.rc422485260@nixpkgs.nixlore.dev>
-References: <87369@nixpkgs.nixlore.dev> <87369.rc422485260@nixpkgs.nixlore.dev>
+Date: Sun, 10 May 2020 13:28:21 +0000
+Message-ID: <87369.rc422645751@nixpkgs.nixlore.dev>
+In-Reply-To: <87369.rc422486221@nixpkgs.nixlore.dev>
+References: <87369@nixpkgs.nixlore.dev> <87369.rc422486221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369#discussion_r422645671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369#discussion_r422645751
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,72 @@
 > [...]
 > +
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +
 > +    environment.systemPackages = [ pkgs.urserver ];
 > +
 > +    systemd.services.urserver = {
+> +      description = ''
+> +        Server for Unified Remote: The one-and-only remote for your computer.
+> +      '';
+> +      wantedBy = [ "graphical.target" ];
 
-I went back to basics and looked at the logs again and I found that actually the server tries to use X11 methods first, and only wants uinput as a fallback. I've modified to package part to take the required buildInputs and runtime LD_LIBRARY_PATH so that it finds everything it needs without needing to run with elevated permissions.
+It now runs as the regular user after login to the desktop.
