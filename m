@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
-Date: Sun, 10 May 2020 12:52:45 +0000
-Message-ID: <86900.rc422641728@nixpkgs.nixlore.dev>
-In-Reply-To: <86900.patch.a4c7e0f502be@nixpkgs.nixlore.dev>
-References: <86900@nixpkgs.nixlore.dev> <86900.patch.a4c7e0f502be@nixpkgs.nixlore.dev>
+Date: Sun, 10 May 2020 12:54:53 +0000
+Message-ID: <86900.rc422641959@nixpkgs.nixlore.dev>
+In-Reply-To: <86900.rc422641728@nixpkgs.nixlore.dev>
+References: <86900@nixpkgs.nixlore.dev> <86900.rc422641728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#discussion_r422641728
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#discussion_r422641959
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      intuitive. See <link xlink:href="https://mariadb.com/kb/en/authentication-from-mariadb-104/">Authentication from MariaDB 10.4</link>.
 > +      After upgrade need run <literal>mysql_upgrade</literal>.
 
-```suggestion
-      After the upgrade you will need to run <literal>mysql_upgrade</literal>.
-```
+Fixed.
