@@ -1,40 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sympow: 2.023.5 -> 2.023.6
-Date: Sun, 10 May 2020 17:43:49 +0000
-Message-ID: <87518.patch.f66d997a29ef@nixpkgs.nixlore.dev>
-In-Reply-To: <87518@nixpkgs.nixlore.dev>
-References: <87518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: use idiomatic overlay names in the python manual example
+Date: Sun, 10 May 2020 17:46:45 +0000
+Message-ID: <87440.rc422676810@nixpkgs.nixlore.dev>
+In-Reply-To: <87440.rc422596113@nixpkgs.nixlore.dev>
+References: <87440@nixpkgs.nixlore.dev> <87440.rc422596113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87518/commits/f66d997a29ef5c998018e2f23990c6cdabeb23a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87440#discussion_r422676810
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/sympow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -1049,12 +1049,12 @@ If you want the whole of Nixpkgs to use your modifications, then you can use
+> [...]
+> -  newpkgs = import pkgs.path { overlays = [ (pkgsself: pkgssuper: {
+> -    python27 = let
+> -      packageOverrides = self: super: {
+> -        numpy = super.numpy_1_10;
+> +  newpkgs = import pkgs.path { overlays = [ (self: super: {
+> +    python38 = let
+> +      packageOverrides = python-self: python-super: {
+> +        numpy = python-super.numpy_1_18.3;
 
-diff --git a/pkgs/development/libraries/science/math/sympow/default.nix b/pkgs/development/libraries/science/math/sympow/default.nix
-index e67f61599b57..ae7a7c778de0 100644
---- a/pkgs/development/libraries/science/math/sympow/default.nix
-+++ b/pkgs/development/libraries/science/math/sympow/default.nix
-@@ -9,7 +9,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.023.5";
-+  version = "2.023.6";
-   pname = "sympow";
- 
-   src = fetchFromGitLab {
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     owner = "forks";
-     repo = "sympow";
-     rev = "v${version}";
--    sha256 = "1c5a2pizgqsf3pjkf7rfj20022ym4ixhrddp8ivs2nbzxwz6qvv9";
-+    sha256 = "132l0xv00ld1svvv9wh99wfra4zzjv2885h2sq0dsl98wiyvi5zl";
-   };
- 
-   postUnpack = ''
+overridePythonAttrs ;-) https://github.com/NixOS/rfcs/pull/67
