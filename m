@@ -1,15 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: 1.7.0 -> 1.8.1
-Date: Mon, 04 May 2020 15:33:37 +0000
-Message-ID: <60826.closed.1588606417@nixpkgs.nixlore.dev>
-In-Reply-To: <60826@nixpkgs.nixlore.dev>
-References: <60826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usb_modeswitch: fixes
+Date: Sun, 10 May 2020 02:30:51 +0000
+Message-ID: <60981.c626263204@nixpkgs.nixlore.dev>
+In-Reply-To: <60981@nixpkgs.nixlore.dev>
+References: <60981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60826
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60981#issuecomment-626263204
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Works for me, too!
