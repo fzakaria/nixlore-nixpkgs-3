@@ -1,39 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sec: 2.8.2 -> 2.8.3
-Date: Sun, 10 May 2020 16:07:14 +0000
-Message-ID: <87509.patch.6915fae524b9@nixpkgs.nixlore.dev>
-In-Reply-To: <87509@nixpkgs.nixlore.dev>
-References: <87509@nixpkgs.nixlore.dev>
+Subject: gnuradio: incomplete dependencies for gnuradio-companion
+Date: Sun, 10 May 2020 16:11:36 +0000
+Message-ID: <87510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87509/commits/6915fae524b9457e3cd35c6f1c181ae2a79e8e07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87510
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/sec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+gnuradio-companion does not work; it looks like it cannot find some Python modules / the PYTHONPATH is incomplete.
 
-diff --git a/pkgs/tools/admin/sec/default.nix b/pkgs/tools/admin/sec/default.nix
-index c1ae07c0fdad..b082f61f875d 100644
---- a/pkgs/tools/admin/sec/default.nix
-+++ b/pkgs/tools/admin/sec/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
-     owner = "simple-evcorr";
-     repo = "sec";
-     rev = meta.version;
--    sha256 = "025cz3mr5yrdgs0i3h8v2znhvjkyh78kba1rzvl03ns2b1c49168";
-+    sha256 = "0ryic5ilj1i5l41440i0ss6j3yv796fz3gr0qij5pqyd1z21md83";
-   };
- 
-   buildInputs = [ perl ];
-@@ -27,6 +27,6 @@ stdenv.mkDerivation rec {
-     description = "Simple Event Correlator";
-     maintainers = [ stdenv.lib.maintainers.tv ];
-     platforms = stdenv.lib.platforms.all;
--    version = "2.8.2";
-+    version = "2.8.3";
-   };
- }
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install gnuradio: `nix-env -iA nixos.gnuradio-with-packages` or `gnuradio-companion`
+2. Try to start gnuradio-companion:
+   ```
+   $ gnuradio-companion
+   ImportError
+
+   Failed to initialize GTK. If you are running over ssh, did you enable X forwarding and start ssh with -X?
+
+   (No module named gtk)
+   ```
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.39, NixOS, 20.03.1795.d6c1b566b77 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.03.1795.d6c1b566b77"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87510
