@@ -1,23 +1,22 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix-direnv: init at 1.0.0
-Date: Sun, 10 May 2020 18:10:14 +0000
-Message-ID: <87475.rc422679531@nixpkgs.nixlore.dev>
-In-Reply-To: <87475.rc422638852@nixpkgs.nixlore.dev>
-References: <87475@nixpkgs.nixlore.dev> <87475.rc422638852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP arduino core upgrade.
+Date: Sun, 10 May 2020 18:11:44 +0000
+Message-ID: <87479.c626367055@nixpkgs.nixlore.dev>
+In-Reply-To: <87479@nixpkgs.nixlore.dev>
+References: <87479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87475#discussion_r422679531
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87479#issuecomment-626367055
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
-> @@ -0,0 +1,33 @@
-> +{ lib, stdenv, fetchFromGitHub, gnugrep, nix }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "nix-direnv";
-> +  version = "1.0.0";
-
-I fixed the commit message. Thank you for checking @bjornfor.
+I fixed all the small typos and comments and I end with the following:
+`BUILD FAILED
+/build/source/build/build.xml:134: The following error occurred while executing this line:
+/build/source/build/build.xml:638: The following error occurred while executing this line:
+/build/source/build/build.xml:220: The following error occurred while executing this line:
+/build/source/build/build.xml:869: The following error occurred while executing this line:
+/build/source/build/build.xml:873: get doesn't support the "error" attribute
+`
