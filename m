@@ -1,19 +1,19 @@
-From: "spacekookie" <spacekookie@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
-Date: Sat, 09 May 2020 23:51:35 +0000
-Message-ID: <85169.c626250875@nixpkgs.nixlore.dev>
-In-Reply-To: <85169@nixpkgs.nixlore.dev>
-References: <85169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] guix: init at 1.1.0
+Date: Sun, 10 May 2020 06:20:09 +0000
+Message-ID: <85463.c626280237@nixpkgs.nixlore.dev>
+In-Reply-To: <85463@nixpkgs.nixlore.dev>
+References: <85463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#issuecomment-626250875
-X-GitHub-Login: spacekookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85463#issuecomment-626280237
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran inkscape from this PR and noticed a crash when trying to open the file-picker window (to open a file):
+This is exhausting. I'm moving this to my local repository.
 
-```
-(org.inkscape.Inkscape:7308): GLib-GIO-ERROR **: 01:49:57.209: No GSettings schemas are installed on the system
-```
+I'm going to close this because I'm not a fan of having ancient PRs open on my account which seem to have no hope of being merged.
+
+For future reference, if anyone would like to use this, as of this head it is quite functional and I'm actually using it on my local machine. It is implemented in the sanest way I could think of, but if anyone thinks they can do better then please, *please* do.
