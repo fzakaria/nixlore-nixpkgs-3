@@ -1,15 +1,15 @@
-From: "louwers" <louwers@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cabal-install: wrap to put binutils and ghc into scope
-Date: Sun, 10 May 2020 08:17:36 +0000
-Message-ID: <85136.c626291040@nixpkgs.nixlore.dev>
-In-Reply-To: <85136@nixpkgs.nixlore.dev>
-References: <85136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
+Date: Sun, 10 May 2020 08:25:47 +0000
+Message-ID: <85169.c626291857@nixpkgs.nixlore.dev>
+In-Reply-To: <85169@nixpkgs.nixlore.dev>
+References: <85169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85136#issuecomment-626291040
-X-GitHub-Login: louwers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#issuecomment-626291857
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps relevant for this discussion: `cabal` has a `--with-compiler` flag that allows you to specify a particular compiler. https://www.haskell.org/cabal/users-guide/installing-packages.html#cmdoption-setup-configure-with-compiler
+This seems similar to https://github.com/NixOS/nixpkgs/pull/87457 - @jtojnar can you please confirm that moving `glib` to `nativeBuildInputs` is the correct way of fixing the issue?
