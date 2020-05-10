@@ -1,52 +1,58 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] cura: 4.5.0 -> 4.6.1
-Date: Sun, 10 May 2020 17:05:22 +0000
-Message-ID: <87516.patch.bc56fe5759c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] curaPlugins.octoprint: 3.5.11 -> 3.5.12
+Date: Sun, 10 May 2020 17:05:23 +0000
+Message-ID: <87516.patch.af238824f4e2@nixpkgs.nixlore.dev>
 In-Reply-To: <87516@nixpkgs.nixlore.dev>
 References: <87516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87516/commits/bc56fe5759c5a9424ad3d6502999cca2bec6ac5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87516/commits/af238824f4e20395feee56e6644aa2c92c50d844
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cura/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/cura/plugins.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
-index 4c4fe9b1abdd..1b5c7c23956e 100644
---- a/pkgs/applications/misc/cura/default.nix
-+++ b/pkgs/applications/misc/cura/default.nix
-@@ -2,25 +2,26 @@
+diff --git a/pkgs/applications/misc/cura/plugins.nix b/pkgs/applications/misc/cura/plugins.nix
+index 35d6c97fa0b5..9fbe647046c0 100644
+--- a/pkgs/applications/misc/cura/plugins.nix
++++ b/pkgs/applications/misc/cura/plugins.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, cmake, python3Packages }:
++{ stdenv, fetchFromGitHub, fetchpatch, python3Packages }:
  
- mkDerivation rec {
-   pname = "cura";
--  version = "4.5.0";
-+  version = "4.6.1";
+ let
  
-   src = fetchFromGitHub {
-     owner = "Ultimaker";
-     repo = "Cura";
-     rev = version;
--    sha256 = "0fm04s912sgmr66wyb55ly4jh39ijsj6lx4fx9wn7hchlqmw5jxi";
-+    sha256 = "0h1r9caa579d3gfpcmch54rdbkg5df64ds2v84iqsbxwjp0rmn4n";
-   };
+@@ -6,21 +6,24 @@ let
  
-   materials = fetchFromGitHub {
-     owner = "Ultimaker";
-     repo = "fdm_materials";
-     rev = version;
--    sha256 = "0fgkwz1anw49macq1jxjhjr79slhmx7g3zwij7g9fqyzzhrrmwqn";
-+    sha256 = "1k5c3qmixhpz3z2yi0fysxcyyf1yhcwmdlrcypkw827lhsialqp4";
-   };
+     octoprint = stdenv.mkDerivation rec {
+       pname = "Cura-OctoPrintPlugin";
+-      version = "3.5.11";
++      version = "3.5.12";
  
-   buildInputs = [ qtbase qtquickcontrols2 qtgraphicaleffects ];
-   propagatedBuildInputs = with python3.pkgs; [
-     libsavitar numpy-stl pyserial requests uranium zeroconf
-+    sentry-sdk trimesh
-   ] ++ plugins;
-   nativeBuildInputs = [ cmake python3.pkgs.wrapPython ];
+       src = fetchFromGitHub {
+         owner = "fieldOfView";
+         repo = pname;
+-        rev = "3cef0a955ae7ccfa5c07d20d9d147c530cc9d6ec";
+-        sha256 = "0q9bkwgpsbfwkp1bfaxq3wm9pbwx5d7ji0jr7cwc4y5nizji81is";
++        rev = "ad522c0b7ead5fbe28da686a3cc75e351274c2bc";
++        sha256 = "0ln11ng32bh0smfsk54mv2j3sadh0gwf031nmm95zrvbj9cr6yc0";
+       };
  
+-      nativeBuildInputs = [ cmake ];
+-
+       propagatedBuildInputs = with python3Packages; [
+         netifaces
+       ];
+ 
++      installPhase = ''
++        mkdir -p $out/lib/cura/plugins/OctoPrintPlugin
++        cp -rv . $out/lib/cura/plugins/OctoPrintPlugin/
++      '';
++
+       meta = with stdenv.lib; {
+         description = "Enables printing directly to OctoPrint and monitoring the process";
+         homepage = "https://github.com/fieldOfView/Cura-OctoPrintPlugin";
