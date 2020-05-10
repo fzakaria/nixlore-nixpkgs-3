@@ -1,22 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.pyvmomi: 6.7.1.2018.12 -> 7.0
-Date: Sun, 10 May 2020 16:26:39 +0000
-Message-ID: <87449.r408760315@nixpkgs.nixlore.dev>
-In-Reply-To: <87449@nixpkgs.nixlore.dev>
-References: <87449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.uranium: 4.5.0 -> 4.6.1
+Date: Sun, 10 May 2020 16:28:44 +0000
+Message-ID: <87453.r408760464@nixpkgs.nixlore.dev>
+In-Reply-To: <87453@nixpkgs.nixlore.dev>
+References: <87453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87449#pullrequestreview-408760315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87453#pullrequestreview-408760464
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
+regressions in cura package, will segfault
 
-Result of nixpkgs-review pr 87449 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-- python27Packages.pyvmomi  - python37Packages.pyvmomi  - python38Packages.pyvmomi
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```
+https://github.com/NixOS/nixpkgs/pull/87453
+3 package built:
+cura python37Packages.uranium python38Packages.uranium
+```
