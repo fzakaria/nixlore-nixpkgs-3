@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termdown: 1.16.0 -> 1.17.0
-Date: Sun, 10 May 2020 22:49:59 +0000
-Message-ID: <87535.merged.1589150999@nixpkgs.nixlore.dev>
-In-Reply-To: <87535@nixpkgs.nixlore.dev>
-References: <87535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala: 2.13.1 -> 2.13.2
+Date: Sun, 10 May 2020 23:03:41 +0000
+Message-ID: <87480.merged.1589151821@nixpkgs.nixlore.dev>
+In-Reply-To: <87480@nixpkgs.nixlore.dev>
+References: <87480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87535
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87480
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5c51cf49870e178df6eb39978901c4fa2acdab6.
+Merged into master as 3d941ff63302c40f0bd48ff80f623f3383c6dffe.
