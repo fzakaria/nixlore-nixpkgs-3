@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zabbix: 4.4.7 -> 4.4.8, 4.0.19 -> 4.0.20, 3.0.30 -> 3.0.31
-Date: Sun, 10 May 2020 00:56:30 +0000
-Message-ID: <87179.merged.1589072190@nixpkgs.nixlore.dev>
-In-Reply-To: <87179@nixpkgs.nixlore.dev>
-References: <87179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.eve: 1.0 -> 1.1
+Date: Sun, 10 May 2020 01:01:09 +0000
+Message-ID: <87329.merged.1589072469@nixpkgs.nixlore.dev>
+In-Reply-To: <87329@nixpkgs.nixlore.dev>
+References: <87329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87179
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87329
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaa33ed7895d75b5445b593e8f8a77a1c03f2e70.
+Merged into master as 8441d53b7b1d6a50706dd898b0199283c2c01721.
