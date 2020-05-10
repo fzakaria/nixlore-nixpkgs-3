@@ -1,31 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: use idiomatic overlay names in the python manual example
-Date: Sun, 10 May 2020 06:36:34 +0000
-Message-ID: <87440.rc422596113@nixpkgs.nixlore.dev>
-In-Reply-To: <87440.patch.c3e2f987796e@nixpkgs.nixlore.dev>
-References: <87440@nixpkgs.nixlore.dev> <87440.patch.c3e2f987796e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Rewrite python onboarding tutorials in manual
+Date: Sun, 10 May 2020 06:40:19 +0000
+Message-ID: <87450.rc422596595@nixpkgs.nixlore.dev>
+In-Reply-To: <87450.patch.a9f3b3116652@nixpkgs.nixlore.dev>
+References: <87450@nixpkgs.nixlore.dev> <87450.patch.a9f3b3116652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87440#discussion_r422596113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87450#discussion_r422596595
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1049,12 +1049,12 @@ If you want the whole of Nixpkgs to use your modifications, then you can use
+> @@ -36,129 +36,202 @@ The Nix and NixOS manuals explain how packages are generally installed. In the
 > [...]
-> -  newpkgs = import pkgs.path { overlays = [ (pkgsself: pkgssuper: {
-> -    python27 = let
-> -      packageOverrides = self: super: {
-> -        numpy = super.numpy_1_10;
-> +  newpkgs = import pkgs.path { overlays = [ (self: super: {
-> +    python38 = let
-> +      packageOverrides = python-self: python-super: {
-> +        numpy = python-super.numpy_1_18.3;
+> +```
+>  
+> -  environment.systemPackages = with pkgs; [
+> -    (python38.withPackages(ps: with ps; [ numpy toolz ]))
+> -  ];
+> -}
+> +Notice that this time it built a new python environment, which now includes
+> +`requests`. This is just creating wrapper scripts that setup `NIX_PYTHONPATH`,
 
-Typo
-```
-python-super.numpy_1_18.3
-```
-Point is incorrect, and this package does not exist. Note also that, if we add a version, we try to be as unspecific as possible. Patch version you typically do not want to pin to, but major or minor you would. This, `numpy_1_18` is a better value.
+I would avoid using details such as `NIX_PYTHONPATH`. It's not really important for the user at this point, and `NIX_PYTHONPATH` is an implementation detail.
