@@ -1,15 +1,16 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torchvision: 0.2.1 -> 0.6.0
-Date: Sun, 10 May 2020 16:42:44 +0000
-Message-ID: <82000.c626355490@nixpkgs.nixlore.dev>
-In-Reply-To: <82000@nixpkgs.nixlore.dev>
-References: <82000@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Session Messenger
+Date: Sun, 10 May 2020 18:51:21 +0000
+Message-ID: <81927.c626372028@nixpkgs.nixlore.dev>
+In-Reply-To: <81927@nixpkgs.nixlore.dev>
+References: <81927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82000#issuecomment-626355490
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81927#issuecomment-626372028
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For that particularly error, try adding `which` to `buildInputs`?
+@bqv you can use my in-progress pull request https://github.com/NixOS/nixpkgs/pull/83698 , which currently extracts the pre-built AppImage.
+Just clone the repository, checkout the `session-manager` branch, and run `nix-env -iA session-desktop -f .` in the repository directory.
