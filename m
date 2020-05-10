@@ -1,15 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbs: 1.15.0 -> 1.16.0
-Date: Sun, 10 May 2020 06:09:44 +0000
-Message-ID: <87467.c626279279@nixpkgs.nixlore.dev>
-In-Reply-To: <87467@nixpkgs.nixlore.dev>
-References: <87467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtutilities: 6.0.5 -> 6.0.6
+Date: Sun, 10 May 2020 06:20:54 +0000
+Message-ID: <87465.r408710247@nixpkgs.nixlore.dev>
+In-Reply-To: <87465@nixpkgs.nixlore.dev>
+References: <87465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87467#issuecomment-626279279
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87465#pullrequestreview-408710247
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
