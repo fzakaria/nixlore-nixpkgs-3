@@ -1,32 +1,35 @@
-From: "Pablo1107" <Pablo1107@users.noreply.github.com>
+From: "pablo1107" <dealberapablo07@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.StringInterpolate: init at 0.32
-Date: Sun, 10 May 2020 05:59:58 +0000
-Message-ID: <87471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pablovsky
+Date: Sun, 10 May 2020 05:59:59 +0000
+Message-ID: <87471.patch.39c1be058765@nixpkgs.nixlore.dev>
+In-Reply-To: <87471@nixpkgs.nixlore.dev>
+References: <87471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87471/commits/39c1be0587659fa79fd950bc5d0d3a1ccea47fa4
 X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Dependency for [zacchiro/ledger2beancount](https://github.com/zacchiro/ledger2beancount).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87471
-base-commit: 2e192dc5dbfb144d5ca38e42cc4b5dac668140b3
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1fff2727848a..58ca670ad424 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5796,6 +5796,12 @@
+     githubId = 15930073;
+     name = "Moritz Scheuren";
+   };
++  pablovsky = {
++    email = "dealberapablo07@gmail.com";
++    github = "pablo1107";
++    githubId = 17091659;
++    name = "Pablo Andres Dealbera";
++  };
+   pacien = {
+     email = "b4gx3q.nixpkgs@pacien.net";
+     github = "pacien";
