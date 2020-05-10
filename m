@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suricata: 5.0.2 -> 5.0.3
-Date: Sun, 10 May 2020 16:14:09 +0000
-Message-ID: <87512.patch.b4c221551288@nixpkgs.nixlore.dev>
-In-Reply-To: <87512@nixpkgs.nixlore.dev>
-References: <87512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Rewrite python onboarding tutorials in manual
+Date: Sun, 10 May 2020 16:22:53 +0000
+Message-ID: <87450.rc422666826@nixpkgs.nixlore.dev>
+In-Reply-To: <87450.rc422596683@nixpkgs.nixlore.dev>
+References: <87450@nixpkgs.nixlore.dev> <87450.rc422596683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87512/commits/b4c2215512882422d9258a49283cb300eb81bb95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87450#discussion_r422666826
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ids/suricata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -36,129 +36,202 @@ The Nix and NixOS manuals explain how packages are generally installed. In the
+> [...]
+> -  ];
+> -}
+> +Notice that this time it built a new python environment, which now includes
+> +`requests`. This is just creating wrapper scripts that setup `NIX_PYTHONPATH`,
+> +but re-using the actual modules themselves, so it's fast and efficient -- even
+> +if we're adding "big" modules like `pytorch` or `tensorflow`.
+> +
+> +To find the names of python attributes, startup `nix repl .` in a Nixpkgs
 
-diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
-index 04c87b7c25b6..d6e9b2e74397 100644
---- a/pkgs/applications/networking/ids/suricata/default.nix
-+++ b/pkgs/applications/networking/ids/suricata/default.nix
-@@ -34,11 +34,11 @@
- in
- stdenv.mkDerivation rec {
-   pname = "suricata";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   src = fetchurl {
-     url = "https://www.openinfosecfoundation.org/download/${pname}-${version}.tar.gz";
--    sha256 = "1ryfa3bzd8mrq2k5kjfwmblxqqziz6b9n1dnh692mazf5z4wlc3z";
-+    sha256 = "1nv5aq5lpkpskkzw05hr2lshkzcs4zqj5kfv4qjlbwigmp6kwh9l";
-   };
- 
-   nativeBuildInputs = [
+That's really . . . unfortunate.  The `nix repl` is a much faster, nicer way of finding what the magic python attribute names are than the nixpkgs search on the web browser :(  
+
+I'll remove it though.
