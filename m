@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nginx: change log and cache directories
-Date: Mon, 11 May 2020 10:17:05 +0000
-Message-ID: <85862.merged.1589192225@nixpkgs.nixlore.dev>
-In-Reply-To: <85862@nixpkgs.nixlore.dev>
-References: <85862@nixpkgs.nixlore.dev>
+Subject: Re: Qt applications cannot find qt translations
+Date: Mon, 11 May 2020 11:05:12 +0000
+Message-ID: <86054.c626634880@nixpkgs.nixlore.dev>
+In-Reply-To: <86054@nixpkgs.nixlore.dev>
+References: <86054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86054#issuecomment-626634880
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11c18faa4e4ab42bcb926e45b89811eb74be411d.
+This is caused by our multi-derivation Qt build, that is by building each module as a separate package. However, I suspect it's even worse: that applications may not find _their own_ translations, which won't be at the (read-only) `QLibraryInfo::TranslationPath`.
