@@ -1,51 +1,58 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "pahebert" <pahebert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jgmenu: optionally install a xfce4 panel plugin
-Date: Mon, 11 May 2020 11:36:35 +0000
-Message-ID: <87597.patch.be7b83b460a6@nixpkgs.nixlore.dev>
-In-Reply-To: <87597@nixpkgs.nixlore.dev>
-References: <87597@nixpkgs.nixlore.dev>
+Subject: RclusTool installation freezes
+Date: Mon, 11 May 2020 12:35:10 +0000
+Message-ID: <87598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87597/commits/be7b83b460a6b90367885340121c2edf2a016389
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87598
+X-GitHub-Login: pahebert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- It is a contrib feature.
-- Default to false.
----
- pkgs/applications/misc/jgmenu/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+**Describe the bug**
 
-diff --git a/pkgs/applications/misc/jgmenu/default.nix b/pkgs/applications/misc/jgmenu/default.nix
-index 8588a05b1229..12aece3ba550 100644
---- a/pkgs/applications/misc/jgmenu/default.nix
-+++ b/pkgs/applications/misc/jgmenu/default.nix
-@@ -8,6 +8,9 @@
- , menu-cache
- , xorg
- , makeWrapper
-+, enableXfcePanelApplet ? false
-+, xfce
-+, gtk3
- }:
- 
- stdenv.mkDerivation rec {
-@@ -35,6 +38,16 @@ stdenv.mkDerivation rec {
-     xorg.libXinerama
-     xorg.libXrandr
-     python3Packages.python
-+  ] ++ stdenv.lib.optionals enableXfcePanelApplet [
-+    gtk3
-+    xfce.libxfce4util
-+    xfce.xfce4-panel
-+  ];
-+
-+  configureFlags = [
-+  ]
-+  ++ stdenv.lib.optionals enableXfcePanelApplet [
-+    "--with-xfce4-panel-applet"
-   ];
- 
-   postFixup = ''
+The installation of the package **RclusTool** freezes just after this message:
+
+>   ** byte-compile and prepare package for lazy loading
+
+**To Reproduce**
+
+Steps to reproduce the behavior:
+
+> nix-shell -p pkgs.rPackages.RclusTool
+
+**Additional context**
+
+I am the main maintainer of this package.
+
+- This issue may be related to the fact that our package requires a X server (issue already noticed with mac os X).
+- I have some difficulties to build the package with Nixos.This may be related too :
+
+> cat RclusTool.Rcheck/00install.out
+> * installing *source* package ‘RclusTool’ ...
+> ** using staged installation
+> ** R
+> ** inst
+> ** byte-compile and prepare package for lazy loading
+> Error in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]) :
+>   there is no package called ‘lattice’
+> Calls: <Anonymous> ... loadNamespace -> withRestarts -> withOneRestart -> doWithOneRestart
+> Exécution arrêtée
+> ERROR: lazy loading failed for package ‘RclusTool’
+> * removing ‘/home/hebert/programmation/R/RclusTool/RclusTool.Rcheck/RclusTool’
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.35, NixOS, 20.03.1619.ab3adfe1c76 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.03.1619.ab3adfe1c76"`
+ - channels(hebert): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87598
