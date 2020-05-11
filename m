@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tockloader: init at v1.4.0
-Date: Sat, 09 May 2020 01:43:02 +0000
-Message-ID: <80829.rc422438939@nixpkgs.nixlore.dev>
-In-Reply-To: <80829.rc422435562@nixpkgs.nixlore.dev>
-References: <80829@nixpkgs.nixlore.dev> <80829.rc422435562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-wide: Fix with nixUnstable
+Date: Mon, 11 May 2020 23:44:06 +0000
+Message-ID: <80775.c627023841@nixpkgs.nixlore.dev>
+In-Reply-To: <80775@nixpkgs.nixlore.dev>
+References: <80775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80829#discussion_r422438939
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80775#issuecomment-627023841
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/tockloader/default.nix b/pkgs/development/tools/misc/tockloader/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    pytoml
-> +    pyserial
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/tock/tockloader";
-> +    license = licenses.mit;
-> +    description = "Tool for programming Tock onto hardware boards.";
-
-Fair, done!
+Mostly fixed in #87182
