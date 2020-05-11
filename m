@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.pyudev: 0.21.0 -> 0.22.0
-Date: Mon, 11 May 2020 18:29:34 +0000
-Message-ID: <87433.r409423810@nixpkgs.nixlore.dev>
-In-Reply-To: <87433@nixpkgs.nixlore.dev>
-References: <87433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.rfc3986: 1.3.2 -> 1.4.0
+Date: Mon, 11 May 2020 18:30:08 +0000
+Message-ID: <87431.r409424230@nixpkgs.nixlore.dev>
+In-Reply-To: <87431@nixpkgs.nixlore.dev>
+References: <87431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87433#pullrequestreview-409423810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87431#pullrequestreview-409424230
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,14 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 87433 [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
-- multibootusb  18 packages built:
-- openrazer-daemon (python37Packages.openrazer-daemon)  - python27Packages.blivet  - python27Packages.ds4drv  - python27Packages.nixpart  - python27Packages.pyudev  - python27Packages.rtslib  - python37Packages.ds4drv  - python37Packages.openrazer  - python37Packages.pyudev  - python37Packages.rtslib  - python38Packages.ds4drv  - python38Packages.openrazer  - python38Packages.openrazer-daemon  - python38Packages.pyudev  - python38Packages.rtslib  - rshell  - solaar  - targetcli
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/87431
+1 package failed to build:
+octoprint
+
+13 packages built:
+google-music-scripts python27Packages.rfc3986 python37Packages.entrance python37Packages.entrance-with-router-features python37Packages.google-music python37Packages.httpx python37Packages.rfc3986 python37Packages.sanic python37Packages.sanic-auth python37Packages.sentry-sdk python38Packages.google-music python38Packages.httpx python38Packages.rfc3986
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
