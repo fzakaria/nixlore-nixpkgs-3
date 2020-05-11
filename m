@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Freerdp backport
-Date: Mon, 11 May 2020 06:08:38 +0000
-Message-ID: <87392.merged.1589177318@nixpkgs.nixlore.dev>
-In-Reply-To: <87392@nixpkgs.nixlore.dev>
-References: <87392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpPackages: phpmd
+Date: Mon, 11 May 2020 06:59:44 +0000
+Message-ID: <87387.merged.1589180384@nixpkgs.nixlore.dev>
+In-Reply-To: <87387@nixpkgs.nixlore.dev>
+References: <87387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87392
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87387
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 9399cc72e6d287736077335dddc1d7c79d58f79a.
+Merged into master as 3a768184f4823175f8f46a10b811242efaf41e40.
