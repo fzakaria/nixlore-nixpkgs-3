@@ -1,15 +1,15 @@
-From: "masaeedu" <masaeedu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start FreeCAD on Debian
-Date: Thu, 07 May 2020 03:50:50 +0000
-Message-ID: <73725.c625013555@nixpkgs.nixlore.dev>
-In-Reply-To: <73725@nixpkgs.nixlore.dev>
-References: <73725@nixpkgs.nixlore.dev>
+Subject: Re: ipfs tests are broken
+Date: Mon, 11 May 2020 07:47:00 +0000
+Message-ID: <74000.c626532566@nixpkgs.nixlore.dev>
+In-Reply-To: <74000@nixpkgs.nixlore.dev>
+References: <74000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73725#issuecomment-625013555
-X-GitHub-Login: masaeedu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74000#issuecomment-626532566
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvanlaar I find that just exporting `FONTCONFIG_FILE` in my `.profile` (which is sourced by my graphical environment) works fairly well.
+I fixed tests in 8b5707b5471c3cda6afb096341b06d835949b6f6
