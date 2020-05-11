@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpPackages: phpmd
-Date: Mon, 11 May 2020 06:59:44 +0000
-Message-ID: <87387.merged.1589180384@nixpkgs.nixlore.dev>
-In-Reply-To: <87387@nixpkgs.nixlore.dev>
-References: <87387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Freerdp backport
+Date: Mon, 11 May 2020 07:11:39 +0000
+Message-ID: <87392.c626515657@nixpkgs.nixlore.dev>
+In-Reply-To: <87392@nixpkgs.nixlore.dev>
+References: <87392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87387
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87392#issuecomment-626515657
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a768184f4823175f8f46a10b811242efaf41e40.
+Without fixing up the reference? ok...
