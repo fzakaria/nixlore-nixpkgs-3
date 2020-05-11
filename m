@@ -1,32 +1,50 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.intake: 0.5.4 -> 0.5.5
-Date: Mon, 11 May 2020 21:18:49 +0000
-Message-ID: <87624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.intake: 0.5.4 -> 0.5.5
+Date: Mon, 11 May 2020 21:18:50 +0000
+Message-ID: <87624.patch.e74d8ba48b12@nixpkgs.nixlore.dev>
+In-Reply-To: <87624@nixpkgs.nixlore.dev>
+References: <87624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87624/commits/e74d8ba48b126f8bdae549572687aa43c9c89b47
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was failing in #87381
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87624
-base-commit: 925709e9a709e3bccae0eb1c8ec41718c3109ca1
+ pkgs/development/python-modules/intake/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
+index 6cbf694955cb..ca22dc4a9f97 100644
+--- a/pkgs/development/python-modules/intake/default.nix
++++ b/pkgs/development/python-modules/intake/default.nix
+@@ -11,6 +11,7 @@
+ , numpy
+ , pandas
+ , panel
++, pyarrow
+ , python-snappy
+ , requests
+ , ruamel_yaml
+@@ -22,16 +23,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "intake";
+-  version = "0.5.4";
++  version = "0.5.5";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "81c3bdadbb81ec10c923b89e118c229d977a584ccbe27466f8fde41c0c274c3f";
++    sha256 = "0ypgf0046hln27gjcy7gjh4diblgmivkf7kxbcy1mjvwka55bdmw";
+   };
+ 
+-  checkInputs = [ pytest ];
++  checkInputs = [ pyarrow pytest ];
+   propagatedBuildInputs = [
+     appdirs
+     dask
