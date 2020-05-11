@@ -1,51 +1,74 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.qiskit-terra: 0.13.0 -> 0.14.1
-Date: Mon, 11 May 2020 22:42:30 +0000
-Message-ID: <87631.patch.d5ff99ec1ec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.qiskit-aer: 0.5.0 -> 0.5.1
+Date: Mon, 11 May 2020 22:42:31 +0000
+Message-ID: <87631.patch.48d882f914e1@nixpkgs.nixlore.dev>
 In-Reply-To: <87631@nixpkgs.nixlore.dev>
 References: <87631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87631/commits/d5ff99ec1ec2c58349d35141bc77321527ed8758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87631/commits/48d882f914e1ab11fbde6890f2259b6bd95443ac
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qiskit-terra/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ .../python-modules/qiskit-aer/default.nix       | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
-index 14497b20b0d0..78c28a282cb9 100644
---- a/pkgs/development/python-modules/qiskit-terra/default.nix
-+++ b/pkgs/development/python-modules/qiskit-terra/default.nix
-@@ -36,7 +36,7 @@
+diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
+index 70c5ba38fea5..7c74ddab2b16 100644
+--- a/pkgs/development/python-modules/qiskit-aer/default.nix
++++ b/pkgs/development/python-modules/qiskit-aer/default.nix
+@@ -2,6 +2,7 @@
+ , pythonOlder
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , cvxpy
+ , cython
+@@ -18,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-terra";
--  version = "0.13.0";
-+  version = "0.14.1";
+   pname = "qiskit-aer";
+-  version = "0.5.0";
++  version = "0.5.1";
  
    disabled = pythonOlder "3.5";
  
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
-     owner = "Qiskit";
-     repo = pname;
+@@ -27,7 +28,7 @@ buildPythonPackage rec {
+     repo = "qiskit-aer";
      rev = version;
--    sha256 = "03fgqmyahgmkf5dbw19n9c1v8p4kmpk50wxhhc8435cclvs26x9j";
-+    sha256 = "0pd7x2jrqy7q1s38ychqw9bayjn2rvi6rq7c2c0kd160rwj1l2sc";
+     fetchSubmodules = true; # fetch muparserx and other required libraries
+-    sha256 = "05lsirrdnnr5yqhwkgv08d9aib8xq4xpd6aq2pfqsi9qkii2fff1";
++    sha256 = "0pbi8ldz8f1zm7pf2n5229g6kccriq21f24q9cb7bd4j5gdky5sk";
    };
  
-   nativeBuildInputs = [ cython ];
-@@ -94,10 +94,6 @@ buildPythonPackage rec {
-     "qiskit.transpiler.passes.routing.cython.stochastic_swap.swap_trial"
+   nativeBuildInputs = [
+@@ -47,7 +48,15 @@ buildPythonPackage rec {
+     pybind11
    ];
  
--  disabledTests = [
--    "test_jupyter_jobs_pbars" # needs IBMQ provider package (qiskit-ibmq-provider), circular dependency
--  ];
--
-   pytestFlagsArray = [
-     "--ignore=test/randomized/test_transpiler_equivalence.py" # collection requires qiskit-aer, which would cause circular dependency
-   ];
+-  prePatch = ''
++  patches = [
++    (fetchpatch{
++      name = "qiskit-aer-pr-727-fix-random-unitary-test.patch";
++      url = "https://github.com/Qiskit/qiskit-aer/commit/09afb3b6b0710042ab65d88e863363f2c843dcb0.patch";
++      sha256 = "0521b7i4fpc5brqs08w381g3c655f9cbn6my1740jnk7dv5lhsv9";
++    })
++  ];
++
++  postPatch = ''
+     # remove dependency on PyPi cmake package, which isn't in Nixpkgs
+     substituteInPlace setup.py --replace "'cmake!=3.17,!=3.17.0'" ""
+   '';
+@@ -81,7 +90,7 @@ buildPythonPackage rec {
+     # Tests include a compiled "circuit" which is auto-built in $HOME
+     export HOME=$(mktemp -d)
+     # move tests b/c by default try to find (missing) cython-ized code in /build/source dir
+-    cp -r test $HOME
++    cp -r $TMP/$sourceRoot/test $HOME
+ 
+     # Add qiskit-aer compiled files to cython include search
+     pushd $HOME
