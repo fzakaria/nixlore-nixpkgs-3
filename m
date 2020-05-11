@@ -1,13 +1,13 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-server: init at 3.4.1
-Date: Mon, 11 May 2020 18:14:30 +0000
-Message-ID: <87258.rc423227687@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2020 18:25:54 +0000
+Message-ID: <87258.rc423233960@nixpkgs.nixlore.dev>
 In-Reply-To: <87258.rc423195985@nixpkgs.nixlore.dev>
 References: <87258@nixpkgs.nixlore.dev> <87258.rc423195985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87258#discussion_r423227687
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87258#discussion_r423233960
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      x86_64-linux = "197v9660yqhvazalyhc87ciy6q2ii8xxi5bc5y96bck2w0d2y8if";
 > +      aarch64-linux = "LiIvGuBismWSL2yV2DuKUWDjIzuIQU/VVxtiD4xJ+6Q=";
 
-Also in many cases, less magic is better, less headache, more fun.
+Don't get me wrong: while I agree with the reasoning in the issue I linked above, I don't think we should prohibit this entirely, instead this should still be an option for software which is hard to package.
+
+I mainly wanted to make sure that packagers are aware of this and using such a fixed-output drv is the best option :)
