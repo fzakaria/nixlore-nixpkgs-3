@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] vimUtils.vimrcFile: Backport fix packpath order
-Date: Mon, 11 May 2020 08:54:08 +0000
-Message-ID: <87543.merged.1589187248@nixpkgs.nixlore.dev>
-In-Reply-To: <87543@nixpkgs.nixlore.dev>
-References: <87543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cura: 4.5.0 -> 4.6.1
+Date: Mon, 11 May 2020 11:06:17 +0000
+Message-ID: <87516.merged.1589195177@nixpkgs.nixlore.dev>
+In-Reply-To: <87516@nixpkgs.nixlore.dev>
+References: <87516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87543
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87516
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 5adf2a6c11646898742b0c08f7e94101620ba707.
+Merged into master as fc2c4afa11b592771e4d3fbf5db114858ada807b.
