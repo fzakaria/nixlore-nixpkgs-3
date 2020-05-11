@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero: fix rcp.restricted option
-Date: Mon, 11 May 2020 10:37:44 +0000
-Message-ID: <87593.r409056045@nixpkgs.nixlore.dev>
-In-Reply-To: <87593@nixpkgs.nixlore.dev>
-References: <87593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bemenu: 0.3.0 -> 0.4.1
+Date: Mon, 11 May 2020 10:38:55 +0000
+Message-ID: <87594.c626622892@nixpkgs.nixlore.dev>
+In-Reply-To: <87594@nixpkgs.nixlore.dev>
+References: <87594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87593#pullrequestreview-409056045
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87594#issuecomment-626622892
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+@ofborg build bemenu
