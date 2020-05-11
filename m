@@ -1,18 +1,16 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Chuck" <chuck@intelligence.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] nixos/test-driver: Specify /bin/sh shell when running a bourne shell script as the user
-Date: Mon, 11 May 2020 19:35:23 +0000
-Message-ID: <87618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: Specify /bin/sh shell when running a bourne shell script as the user
+Date: Mon, 11 May 2020 19:35:24 +0000
+Message-ID: <87618.patch.dce712ea3c11@nixpkgs.nixlore.dev>
+In-Reply-To: <87618@nixpkgs.nixlore.dev>
+References: <87618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87618/commits/dce712ea3c1138829631fac92d6257f19c3ee09d
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Backport https://github.com/NixOS/nixpkgs/pull/87414 , which allows tests to run when a user has changed their login shell.
 
 (cherry picked from commit 751a27020e733f064339eab208327b85c23e3c42)
 
@@ -28,21 +26,20 @@ fragile against future changes in the unstable branch that expect pkgs
 to be mostly in-sync with the test driver.  Both of these not-great
 options leave a bunch of "TODO: Remove after 20.09" junk in clients'
 configs & make that upgrade harder.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87618
-base-commit: f75784a33bd8b6944c18f8543e5fb4648bb7f8f3
+ nixos/lib/test-driver/test-driver.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index ec828143842f..fb816cb0f1fa 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -367,7 +367,7 @@ class Machine:
+             q = q.replace("'", "\\'")
+             return self.execute(
+                 (
+-                    "su -l {} -c "
++                    "su -l {} --shell /bin/sh -c "
+                     "$'XDG_RUNTIME_DIR=/run/user/`id -u` "
+                     "systemctl --user {}'"
+                 ).format(user, q)
