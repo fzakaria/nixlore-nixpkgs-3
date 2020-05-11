@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "konstantinous" <konstantinous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] kio-gdrive: init at version 1.2.7
-Date: Fri, 08 May 2020 16:30:48 +0000
-Message-ID: <70754.rc422241534@nixpkgs.nixlore.dev>
-In-Reply-To: <70754.patch.d6c2235cf4df@nixpkgs.nixlore.dev>
-References: <70754@nixpkgs.nixlore.dev> <70754.patch.d6c2235cf4df@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2020 16:00:20 +0000
+Message-ID: <70754.rc423146412@nixpkgs.nixlore.dev>
+In-Reply-To: <70754.rc422241534@nixpkgs.nixlore.dev>
+References: <70754@nixpkgs.nixlore.dev> <70754.rc422241534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70754#discussion_r422241534
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70754#discussion_r423146412
+X-GitHub-Login: konstantinous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,7 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 
-Please read https://nixos.org/nixpkgs/manual/#sec-language-qt on Qt packages in nix
-```suggestion
-mkDerivation rec {
-```
+Done.
