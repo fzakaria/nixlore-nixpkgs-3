@@ -1,23 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/znapzend: Use generic mbuffer path
-Date: Mon, 11 May 2020 04:22:03 +0000
-Message-ID: <87280.rc422771971@nixpkgs.nixlore.dev>
-In-Reply-To: <87280.patch.c46b26b9ad63@nixpkgs.nixlore.dev>
-References: <87280@nixpkgs.nixlore.dev> <87280.patch.c46b26b9ad63@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Freerdp backport
+Date: Mon, 11 May 2020 06:08:30 +0000
+Message-ID: <87392.c626491148@nixpkgs.nixlore.dev>
+In-Reply-To: <87392@nixpkgs.nixlore.dev>
+References: <87392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87280#discussion_r422771971
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87392#issuecomment-626491148
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/znapzend.nix b/nixos/modules/services/backup/znapzend.nix
-> @@ -411,7 +412,7 @@ in
->    };
->  
->    config = mkIf cfg.enable {
-> -    environment.systemPackages = [ pkgs.znapzend ];
-> +    environment.systemPackages = [ pkgs.znapzend ] ++ optional ((filterAttrs (_: v: v.enable && v.mbuffer.enable) cfg.zetup) != {}) pkgs.mbuffer;
+> IMO backport PR's should not be opened before the original change is in
 
-Oh and this shouldn't be needed, there's `mbuffer` in the services `path` below already
+:100: to that
+
+Let's get this in asap.
