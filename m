@@ -1,21 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt applications cannot find qt translations
-Date: Mon, 11 May 2020 13:16:38 +0000
-Message-ID: <86054.c626695325@nixpkgs.nixlore.dev>
-In-Reply-To: <86054@nixpkgs.nixlore.dev>
-References: <86054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/nginx: use sandboxing mode
+Date: Mon, 11 May 2020 13:17:00 +0000
+Message-ID: <85567.rc423031088@nixpkgs.nixlore.dev>
+In-Reply-To: <85567.patch.94391fce1d5c@nixpkgs.nixlore.dev>
+References: <85567@nixpkgs.nixlore.dev> <85567.patch.94391fce1d5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86054#issuecomment-626695325
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567#discussion_r423031088
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, I suspect it's even worse: that applications may not find _their own_ translations, which won't be at the (read-only) `QLibraryInfo::TranslationPath`.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -710,6 +710,26 @@ in
+> [...]
+> +        PrivateDevices = true;
+> +        ProtectHostname = true;
+> +        ProtectKernelTunables = true;
+> +        ProtectKernelModules = true;
+> +        ProtectControlGroups = true;
+> +        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
+> +        LockPersonality = true;
+> +        MemoryDenyWriteExecute = !(builtins.any (mod: mod.allowMemoryWriteExecute) pkgs.nginx.modules);
 
-Applications find their own translations by:
+This allows to provide a default if the module does not has one:
+
+```suggestion
+        MemoryDenyWriteExecute = !(builtins.any (mod: (mod.allowMemoryWriteExecute or false)) pkgs.nginx.modules);
 ```
-QStandardPaths::locate(QStandardPaths::AppDataLocation, "translations", QStandardPaths::LocateDirectory)
-```
-And that's OK.
