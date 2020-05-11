@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2-cutter: 1.10.2 -> 1.10.3
-Date: Sun, 10 May 2020 22:51:18 +0000
-Message-ID: <87370.merged.1589151078@nixpkgs.nixlore.dev>
-In-Reply-To: <87370@nixpkgs.nixlore.dev>
-References: <87370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/znapzend: Use generic mbuffer path
+Date: Mon, 11 May 2020 04:22:03 +0000
+Message-ID: <87280.rc422771971@nixpkgs.nixlore.dev>
+In-Reply-To: <87280.patch.c46b26b9ad63@nixpkgs.nixlore.dev>
+References: <87280@nixpkgs.nixlore.dev> <87280.patch.c46b26b9ad63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87370
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87280#discussion_r422771971
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d232eb13b56ef5e5a8087e2566c5a0de4595a085.
+> diff --git a/nixos/modules/services/backup/znapzend.nix b/nixos/modules/services/backup/znapzend.nix
+> @@ -411,7 +412,7 @@ in
+>    };
+>  
+>    config = mkIf cfg.enable {
+> -    environment.systemPackages = [ pkgs.znapzend ];
+> +    environment.systemPackages = [ pkgs.znapzend ] ++ optional ((filterAttrs (_: v: v.enable && v.mbuffer.enable) cfg.zetup) != {}) pkgs.mbuffer;
+
+Oh and this shouldn't be needed, there's `mbuffer` in the services `path` below already
