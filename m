@@ -1,27 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/nginx: use sandboxing mode
-Date: Mon, 11 May 2020 13:31:48 +0000
-Message-ID: <85567.rc423040933@nixpkgs.nixlore.dev>
-In-Reply-To: <85567.rc423031088@nixpkgs.nixlore.dev>
-References: <85567@nixpkgs.nixlore.dev> <85567.rc423031088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/dnscrypt-wrapper: use dnscrypt-proxy1
+Date: Mon, 11 May 2020 13:50:56 +0000
+Message-ID: <85900.c626714287@nixpkgs.nixlore.dev>
+In-Reply-To: <85900@nixpkgs.nixlore.dev>
+References: <85900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567#discussion_r423040933
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85900#issuecomment-626714287
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -710,6 +710,26 @@ in
-> [...]
-> +        PrivateDevices = true;
-> +        ProtectHostname = true;
-> +        ProtectKernelTunables = true;
-> +        ProtectKernelModules = true;
-> +        ProtectControlGroups = true;
-> +        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
-> +        LockPersonality = true;
-> +        MemoryDenyWriteExecute = !(builtins.any (mod: mod.allowMemoryWriteExecute) pkgs.nginx.modules);
+Huuuh. I'm also not a fan of introducing a package with known security issues, even if it's just used in a localhost context.
 
-Just updated.
+@rnhmjoj Has there been any discussion with upstream about why https://github.com/DNSCrypt/dnscrypt-proxy/commit/519af2e5323d739b26555ff076f19a4b4c290a0a#diff-882438215b589ae5bb3f1b4ab0f2f512 has happened?
+
+Maybe you could explain your usecase, and there's another way, instead of using an unmaintained older package version.
