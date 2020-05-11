@@ -1,33 +1,92 @@
-From: "ekpdt" <ekpdt@users.noreply.github.com>
+From: "Elan Kugelmass" <elan@pdtpartners.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cortextool: init at version 0.1.4
-Date: Mon, 11 May 2020 21:55:40 +0000
-Message-ID: <87627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cortextool: init at 0.1.4
+Date: Mon, 11 May 2020 21:55:41 +0000
+Message-ID: <87627.patch.42c82cf94151@nixpkgs.nixlore.dev>
+In-Reply-To: <87627@nixpkgs.nixlore.dev>
+References: <87627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87627/commits/42c82cf94151579349a14426d7dc3bf5ad96f8b9
 X-GitHub-Login: ekpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add `cortextool`, a CLI for interacting with [Cortex](http://cortexmetrics.io/) instances.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87627
-base-commit: 346de1fb8c3273ea74a0d15ff0580b0d6610a476
+ maintainers/maintainer-list.nix               |  6 ++++
+ pkgs/servers/monitoring/cortex/cortextool.nix | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 42 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/cortex/cortextool.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 58ca670ad424..31742f55e4cd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2248,6 +2248,12 @@
+     githubId = 411447;
+     name = "Leo Gaspard";
+   };
++  ekpdt = {
++    email = "nix@pdtpartners.com";
++    github = "ekpdt";
++    githubId = 64796365;
++    name = "Elan Kugelmass";
++  };
+   elasticdog = {
+     email = "aaron@elasticdog.com";
+     github = "elasticdog";
+diff --git a/pkgs/servers/monitoring/cortex/cortextool.nix b/pkgs/servers/monitoring/cortex/cortextool.nix
+new file mode 100644
+index 000000000000..12ff1d51f5f6
+--- /dev/null
++++ b/pkgs/servers/monitoring/cortex/cortextool.nix
+@@ -0,0 +1,34 @@
++{ lib, buildGoModule, fetchFromGitHub, go }:
++
++buildGoModule rec {
++  pname = "cortextool";
++  version = "0.1.4";
++
++  src = fetchFromGitHub {
++    rev = "v${version}";
++    owner = "grafana";
++    repo = "cortextool";
++    sha256 = "0p3g418bg6agk6manibazlb2rplv8253z5gka5nb37jvccz6k38v";
++  };
++
++  modSha256 = "0wpmn6clmsb5ird9h8wx6njg6xgpmw80zx4dbpmifsgirldi5yjd";
++
++  buildFlagsArray =''
++    -ldflags=
++        -X main.Version=${version}
++        -X main.Revision=unknown
++        -X main.Branch=unknown
++        -X main.BuildUser=nix@nixpkgs
++        -X main.BuildDate=unknown
++        -X main.GoVersion=${lib.getVersion go}
++    '';
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "A powerful command line tool for interacting with cortex";
++    homepage = "https://github.com/grafana/cortextool";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ekpdt ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7998b7ac437f..3af74a92f6a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15488,6 +15488,8 @@ in
+ 
+   couchpotato = callPackage ../servers/couchpotato {};
+ 
++  cortextool = callPackage ../servers/monitoring/cortex/cortextool.nix {};
++
+   dex-oidc = callPackage ../servers/dex { };
+ 
+   doh-proxy = callPackage ../servers/dns/doh-proxy {
