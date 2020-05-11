@@ -1,18 +1,15 @@
-From: "SRGOM" <SRGOM@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [DOC] Manual version is "pre-git"
-Date: Mon, 11 May 2020 14:22:09 +0000
-Message-ID: <87602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv-darwin: now with 50% less LLVM!
+Date: Mon, 11 May 2020 14:45:18 +0000
+Message-ID: <87583.c626748779@nixpkgs.nixlore.dev>
+In-Reply-To: <87583@nixpkgs.nixlore.dev>
+References: <87583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87602
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87583#issuecomment-626748779
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the manual here- https://nixos.org/nixpkgs/manual/ version is `Version 20.03pre-git `. Minor but figured you guys might like to know. 
-
-cc: @worldofpeace @disassembler
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/87602
+Nice work!
