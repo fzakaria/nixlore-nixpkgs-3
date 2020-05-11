@@ -1,33 +1,38 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] lxqt.pcmanfm-qt: fix default wallpaper
-Date: Mon, 11 May 2020 21:21:30 +0000
-Message-ID: <87625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.pcmanfm-qt: fix default wallpaper
+Date: Mon, 11 May 2020 21:21:31 +0000
+Message-ID: <87625.patch.df3bafff2009@nixpkgs.nixlore.dev>
+In-Reply-To: <87625@nixpkgs.nixlore.dev>
+References: <87625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87625/commits/df3bafff200916912123e0aab7606bd991821d3e
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-backport of https://github.com/NixOS/nixpkgs/pull/87623
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit f805871a51c6b9ef50d2860c8c08b57d293f0740)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87625
-base-commit: 348503b6345947082ff8be933dda7ebeddbb2762
+ pkgs/desktops/lxqt/pcmanfm-qt/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/lxqt/pcmanfm-qt/default.nix b/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
+index 168b7f35ad27..2d62790348fb 100644
+--- a/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
++++ b/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
+@@ -28,9 +28,13 @@ mkDerivation rec {
+     lxmenu-data
+   ];
+ 
++  postPatch = ''
++    substituteInPlace config/pcmanfm-qt/lxqt/settings.conf.in --replace @LXQT_SHARE_DIR@ /run/current-system/sw/share/lxqt
++  '';
++
+   meta = with lib; {
+     description = "File manager and desktop icon manager (Qt port of PCManFM and libfm)";
+-    homepage = https://github.com/lxqt/pcmanfm-qt;
++    homepage = "https://github.com/lxqt/pcmanfm-qt";
+     license = licenses.gpl2;
+     platforms = with platforms; unix;
+     maintainers = with maintainers; [ romildo ];
