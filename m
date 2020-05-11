@@ -1,12 +1,12 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python.pkgs.pyache: init at 0.1.0
-Date: Mon, 11 May 2020 20:19:40 +0000
-Message-ID: <87621.patch.ea500a99c0b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python.pkgs.sonopy: init at 0.1.2
+Date: Mon, 11 May 2020 20:19:41 +0000
+Message-ID: <87621.patch.d2c5248b4daf@nixpkgs.nixlore.dev>
 In-Reply-To: <87621@nixpkgs.nixlore.dev>
 References: <87621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87621/commits/ea500a99c0b1645d13dadd69d9f8c0239be0d800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87621/commits/d2c5248b4daf40b4bb232fc0852626bc843b8229
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,53 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 Needed for mycroft-precise.
 ---
- .../python-modules/pyache/default.nix         | 26 +++++++++++++++++++
+ .../python-modules/sonopy/default.nix         | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyache/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sonopy/default.nix
 
-diff --git a/pkgs/development/python-modules/pyache/default.nix b/pkgs/development/python-modules/pyache/default.nix
+diff --git a/pkgs/development/python-modules/sonopy/default.nix b/pkgs/development/python-modules/sonopy/default.nix
 new file mode 100644
-index 000000000000..cbd966e8e7ab
+index 000000000000..20b8be40ded2
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyache/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/sonopy/default.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, fetchPypi
 +, buildPythonPackage
 +, numpy
++, scipy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyache";
-+  version = "0.1.0";
++  pname = "sonopy";
++  version = "0.1.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1m6ipm1684rllaak0q23jn0436mjwxxzcyfypirxrj702ivi7dgn";
++    sha256 = "0i8chwx26b84i4p8xpqvixfalm4532hz72njnhxiiwgmbc2jrkfp";
 +  };
 +
 +  propagatedBuildInputs = [
 +    numpy
++    scipy
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python numpy caching library";
-+    homepage = "https://github.com/MycroftAI/pyache";
++    description = "A simple audio feature extraction library";
++    homepage = "https://github.com/MycroftAI/sonopy";
 +    maintainers = with maintainers; [ timokau ];
 +    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e241200b638e..61067b134b9a 100644
+index 61067b134b9a..6b1dbe7c220b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1101,6 +1101,8 @@ in {
+@@ -1531,6 +1531,8 @@ in {
  
-   py_stringmatching = callPackage ../development/python-modules/py_stringmatching { };
+   softlayer = callPackage ../development/python-modules/softlayer { };
  
-+  pyache = callPackage ../development/python-modules/pyache { };
++  sonopy = callPackage ../development/python-modules/sonopy { };
 +
-   pyaes = callPackage ../development/python-modules/pyaes { };
+   sparse = callPackage ../development/python-modules/sparse { };
  
-   pyairvisual = callPackage ../development/python-modules/pyairvisual { };
+   spglib = callPackage ../development/python-modules/spglib { };
