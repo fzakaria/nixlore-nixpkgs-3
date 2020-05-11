@@ -1,33 +1,51 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Lohmeier" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg-full: setup addOpenGLRunpath
-Date: Mon, 11 May 2020 09:11:45 +0000
-Message-ID: <87588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg-full: setup addOpenGLRunpath
+Date: Mon, 11 May 2020 09:11:46 +0000
+Message-ID: <87588.patch.96638775aa8f@nixpkgs.nixlore.dev>
+In-Reply-To: <87588@nixpkgs.nixlore.dev>
+References: <87588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87588/commits/96638775aa8fbca76ad6a88ffd52f1b076ae24d1
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-addOpenGLRunpath was missing in pkgs.ffmpeg-full, preventing users to make use of hardware acceleration when encoding.
-
-###### Things done
-Backported addOpenGLRunpath from pkgs.ffmpeg.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87588
-base-commit: 785268e1791a3848e5ab640e5ab5e8825480d1fa
+ pkgs/development/libraries/ffmpeg-full/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index 120a309b6561..089d5c4dcca0 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchpatch, pkgconfig, perl, texinfo, yasm
++{ stdenv, addOpenGLRunpath, fetchurl, fetchpatch, pkgconfig, perl, texinfo, yasm
+ /*
+  *  Licensing options (yes some are listed twice, filters and such are not listed)
+  */
+@@ -416,7 +416,7 @@ stdenv.mkDerivation rec {
+     "--enable-cross-compile"
+   ];
+ 
+-  nativeBuildInputs = [ perl pkgconfig texinfo yasm ];
++  nativeBuildInputs = [ addOpenGLRunpath perl pkgconfig texinfo yasm ];
+ 
+   buildInputs = [
+     bzip2 celt dav1d fontconfig freetype frei0r fribidi game-music-emu gnutls gsm
+@@ -444,6 +444,13 @@ stdenv.mkDerivation rec {
+     cp -a tools/qt-faststart $out/bin/
+   '';
+ 
++  postFixup = optionalString stdenv.isLinux ''
++    # Set RUNPATH so that libnvcuvid and libcuda in /run/opengl-driver(-32)/lib can be found.
++    # See the explanation in addOpenGLRunpath.
++    addOpenGLRunpath $out/lib/libavcodec.so
++    addOpenGLRunpath $out/lib/libavutil.so
++  '';
++
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
