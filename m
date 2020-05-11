@@ -1,15 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia : added nvidia-persistenced
-Date: Sun, 10 May 2020 10:42:48 +0000
-Message-ID: <77054.merged.1589107368@nixpkgs.nixlore.dev>
-In-Reply-To: <77054@nixpkgs.nixlore.dev>
-References: <77054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Agda rework
+Date: Mon, 11 May 2020 09:41:03 +0000
+Message-ID: <76653.rc422915026@nixpkgs.nixlore.dev>
+In-Reply-To: <76653.rc420383967@nixpkgs.nixlore.dev>
+References: <76653@nixpkgs.nixlore.dev> <76653.rc420383967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77054
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r422915026
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be034746371ca91f9c9f087db2445ccfc0f0eaaa.
+> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+> @@ -0,0 +1,85 @@
+> [...]
+> +}
+> +```
+> +
+> +## Writing Agda packages
+> +To write a nix derivation for an agda library, first check that the library has a `*.agda-lib` file.
+> +
+> +A derivation can then be written using `agda.mkDerivation`. This has similar arguments to `stdenv.mkDerivation` with the following exceptions:
+> ++ The `buildInputsAgda` should be used for agda library dependencies.
+
+Seems you have to update this doc line still?
