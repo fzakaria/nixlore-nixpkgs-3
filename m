@@ -1,15 +1,24 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_build-bazel-package:_switch_hash_mode_to_?= =?utf-8?q?=E2=80=9Cflat=E2=80=9D?=
-Date: Mon, 11 May 2020 20:27:48 +0000
-Message-ID: <87314.merged.1589228868@nixpkgs.nixlore.dev>
-In-Reply-To: <87314@nixpkgs.nixlore.dev>
-References: <87314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlflow-server: support additional packages for other database backends
+Date: Mon, 11 May 2020 21:04:46 +0000
+Message-ID: <87428.rc423318929@nixpkgs.nixlore.dev>
+In-Reply-To: <87428.rc422573263@nixpkgs.nixlore.dev>
+References: <87428@nixpkgs.nixlore.dev> <87428.rc422573263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87314
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87428#discussion_r423318929
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43545032af4472d6b4f53b7df97915d08597a58a.
+> diff --git a/pkgs/servers/mlflow-server/default.nix b/pkgs/servers/mlflow-server/default.nix
+> @@ -10,7 +10,8 @@ py.toPythonApplication
+>      propagatedBuildInputs = old.propagatedBuildInputs ++ [
+>        py.boto3
+>        py.mysqlclient
+> -    ];
+> +      py.psycopg2
+> +    ] ++ additionalPackages;
+
+you may have to do `overridePythonAttrs`, I'm honestly not sure what the difference is
