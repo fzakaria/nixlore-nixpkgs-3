@@ -1,105 +1,118 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "ldeck" <ldeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.async_extra: remove at 112.24.00
-Date: Mon, 11 May 2020 15:43:23 +0000
-Message-ID: <87606.patch.ba0559d76bc0@nixpkgs.nixlore.dev>
-In-Reply-To: <87606@nixpkgs.nixlore.dev>
-References: <87606@nixpkgs.nixlore.dev>
+Subject: jetbrains IDEs on darwin cannot load native pty executor library
+Date: Mon, 11 May 2020 16:11:13 +0000
+Message-ID: <87607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87606/commits/ba0559d76bc0e0fb8573ac4df0db480b8c65b3ff
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87607
+X-GitHub-Login: ldeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a legacy version for OCaml 4.02
----
- .../ocaml-modules/async_extra/default.nix     | 26 -------------------
- .../ocaml-modules/janestreet/async-extra.nix  | 17 ------------
- pkgs/top-level/ocaml-packages.nix             |  9 -------
- 3 files changed, 52 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/async_extra/default.nix
- delete mode 100644 pkgs/development/ocaml-modules/janestreet/async-extra.nix
+**Describe the bug**
+The jetbrains libpty.dylib is missing for darwin installs of jetbrains idea-community and idea-ultimate (and likely rubymine, webstorm, and so on).
 
-diff --git a/pkgs/development/ocaml-modules/async_extra/default.nix b/pkgs/development/ocaml-modules/async_extra/default.nix
-deleted file mode 100644
-index 53be875f4f31..000000000000
---- a/pkgs/development/ocaml-modules/async_extra/default.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{stdenv, buildOcaml, fetchurl, async_kernel_p4, async_unix_p4,
-- bin_prot_p4, core_p4, custom_printf, fieldslib_p4, herelib, pa_ounit,
-- pipebang, pa_test, sexplib_p4}:
--
--buildOcaml rec {
--  name = "async_extra";
--  version = "112.24.00";
--
--  minimumSupportedOcamlVersion = "4.02";
--
--  src = fetchurl {
--    url = "https://github.com/janestreet/async_extra/archive/${version}.tar.gz";
--    sha256 = "51f6f67a9ad56fe5dcf09faeeca6ec2fea53a7a975a72bc80504b90841212e28";
--  };
--
--  buildInputs = [ pa_test pa_ounit ];
--  propagatedBuildInputs = [ async_kernel_p4 async_unix_p4 core_p4 bin_prot_p4 custom_printf
--                            fieldslib_p4 herelib pipebang sexplib_p4 ];
--
--  meta = with stdenv.lib; {
--    homepage = "https://github.com/janestreet/async_extra";
--    description = "Jane Street Capital's asynchronous execution library (extra)";
--    license = licenses.asl20;
--    maintainers = [ maintainers.ericbmerritt ];
--  };
--}
-diff --git a/pkgs/development/ocaml-modules/janestreet/async-extra.nix b/pkgs/development/ocaml-modules/janestreet/async-extra.nix
-deleted file mode 100644
-index 3de02437dd97..000000000000
---- a/pkgs/development/ocaml-modules/janestreet/async-extra.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{stdenv, buildOcamlJane, async_kernel, async_unix,
-- bin_prot, core, ppx_custom_printf, fieldslib, herelib,
-- pipebang, sexplib, async_rpc_kernel}:
--
--buildOcamlJane {
--  name = "async_extra";
--  hash = "1xdwab19fycr4cdm3dh9vmx42f8lvf9s4f9pjgdydxfrm7yzyrfh";
--  propagatedBuildInputs = [ async_kernel async_unix core bin_prot ppx_custom_printf
--                            fieldslib herelib pipebang sexplib async_rpc_kernel ];
--
--  meta = with stdenv.lib; {
--    homepage = "https://github.com/janestreet/async_extra";
--    description = "Jane Street Capital's asynchronous execution library (extra)";
--    license = licenses.asl20;
--    maintainers = [ maintainers.maurer maintainers.ericbmerritt ];
--  };
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index aadd51e6294e..810189ad444d 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -36,8 +36,6 @@ let
- 
-     astring = callPackage ../development/ocaml-modules/astring { };
- 
--    async_extra_p4 = callPackage ../development/ocaml-modules/async_extra { };
--
-     async_kernel_p4 = callPackage ../development/ocaml-modules/async_kernel { };
- 
-     async_unix_p4 = callPackage ../development/ocaml-modules/async_unix { };
-@@ -1201,13 +1199,6 @@ let
-       then callPackage ../development/ocaml-modules/janestreet/async-unix.nix {}
-       else async_unix_p4;
- 
--    async_extra =
--      if lib.versionOlder "4.03" ocaml.version
--      then janeStreet.async_extra
--      else if lib.versionOlder "4.02" ocaml.version
--      then callPackage ../development/ocaml-modules/janestreet/async-extra.nix {}
--      else async_extra_p4;
--
-     # Apps / from all-packages
- 
-     ocamlnat = callPackage  ../development/ocaml-modules/ocamlnat { };
+**To Reproduce**
+Steps to reproduce the behavior:
+1. add overlay to fix the jbrsdk on darwin (see [this](https://github.com/NixOS/nixpkgs/issues/84263) issue)
+2. nix-env -iA jetbrains.idea-ultimate
+3. create project ’test-project'
+4. View > Tool Windows > Terminal
+
+**Expected behavior**
+A valid terminal tool window with prompt.
+
+**Actual behaviour**
+The tool window opens with the following error
+```
+Cannot open Local Terminal
+Failed to start [/bin/zsh, --login, -i] in /Users/ldeck/Documents/dev/test-project
+
+See your idea.log (Help | Show Log in Finder) for the details.
+```
+**idea.log**
+```
+2020-05-12 00:55:16,295 [56806716]  ERROR -      com.pty4j.unix.PtyHelpers - Cannot load native pty executor library 
+java.lang.UnsatisfiedLinkError: Unable to load library '/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/pty4j-native/macosx/x86_64/libpty.dylib':
+dlopen(/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/pty4j-native/macosx/x86_64/libpty.dylib, 9): image not found
+dlopen(/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/pty4j-native/macosx/x86_64/libpty.dylib, 9): image not found
+Native library (nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/pty4j-native/macosx/x86_64/libpty.dylib) not found in resource path (/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/bootstrap.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/extensions.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/util.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/jdom.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/log4j.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/trove4j.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/jna.jar:/nix/store/3m0n83rg8rkdiycqqf8wg9g37j7ks1gw-jetbrainsjdk-702.1/Contents/Home/lib/tools.jar)
+	at com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:302)
+	at com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:455)
+	at com.sun.jna.Library$Handler.<init>(Library.java:192)
+	at com.sun.jna.Native.loadLibrary(Native.java:646)
+	at com.sun.jna.Native.loadLibrary(Native.java:630)
+	at com.pty4j.unix.NativePtyExecutor.<init>(NativePtyExecutor.java:14)
+	at com.pty4j.unix.PtyHelpers$2.call(PtyHelpers.java:222)
+	at com.pty4j.unix.PtyHelpers$2.call(PtyHelpers.java:218)
+	at com.pty4j.util.LazyValue.getValue(LazyValue.java:25)
+	at com.pty4j.unix.PtyHelpers.getPtyExecutor(PtyHelpers.java:254)
+	at com.pty4j.unix.PtyHelpers.<clinit>(PtyHelpers.java:234)
+	at com.pty4j.unix.Pty.ptyMasterOpen(Pty.java:140)
+	at com.pty4j.unix.Pty.openMaster(Pty.java:176)
+	at com.pty4j.unix.Pty.<init>(Pty.java:55)
+	at com.pty4j.unix.UnixPtyProcess.<init>(UnixPtyProcess.java:83)
+	at com.pty4j.PtyProcessBuilder.start(PtyProcessBuilder.java:111)
+	at com.pty4j.PtyProcess.exec(PtyProcess.java:78)
+	at com.pty4j.PtyProcess.exec(PtyProcess.java:49)
+	at org.jetbrains.plugins.terminal.LocalTerminalDirectRunner.createProcess(LocalTerminalDirectRunner.java:186)
+	at org.jetbrains.plugins.terminal.LocalTerminalDirectRunner.createProcess(LocalTerminalDirectRunner.java:44)
+	at org.jetbrains.plugins.terminal.AbstractTerminalRunner.lambda$openSessionInDirectory$4(AbstractTerminalRunner.java:212)
+	at com.intellij.util.RunnableCallable.call(RunnableCallable.java:20)
+	at com.intellij.util.RunnableCallable.call(RunnableCallable.java:11)
+	at com.intellij.openapi.application.impl.ApplicationImpl$1.call(ApplicationImpl.java:255)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:834)
+	Suppressed: java.lang.UnsatisfiedLinkError: dlopen(/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/pty4j-native/macosx/x86_64/libpty.dylib, 9): image not found
+		at com.sun.jna.Native.open(Native Method)
+		at com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:191)
+		... 27 more
+	Suppressed: java.lang.UnsatisfiedLinkError: dlopen(/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/pty4j-native/macosx/x86_64/libpty.dylib, 9): image not found
+		at com.sun.jna.Native.open(Native Method)
+		at com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:204)
+		... 27 more
+	Suppressed: java.io.IOException: Native library (nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/pty4j-native/macosx/x86_64/libpty.dylib) not found in resource path (/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/bootstrap.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/extensions.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/util.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/jdom.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/log4j.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/trove4j.jar:/nix/store/n24hq1pgs6x4c33zibhn3n9kk9j6vqic-idea-ultimate-2020.1/idea-ultimate-2020.1/lib/jna.jar:/nix/store/3m0n83rg8rkdiycqqf8wg9g37j7ks1gw-jetbrainsjdk-702.1/Contents/Home/lib/tools.jar)
+		at com.sun.jna.Native.extractFromResourcePath(Native.java:1095)
+		at com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:276)
+		... 27 more
+```
+**Additional context**
+The missing library is Jetbrains [libpty.dylib](https://github.com/JetBrains/pty4j/blob/master/os/macosx/x86_64/libpty.dylib) for macosx.
+
+Not sure if [this](https://github.com/NixOS/nixpkgs/issues/84263) issue is related.
+
+**Notify maintainers**
+@edwtjo
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+% nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
+  /nix/store/0z43a7al49m7yqm7ym81mzgrwjpkkzn5-nix-info
+  /nix/store/79ghvvck1zc4jxmb22szbx6c8zh2hza3-DarwinTools-1
+copying path '/nix/store/79ghvvck1zc4jxmb22szbx6c8zh2hza3-DarwinTools-1' from 'https://cache.nixos.org'...
+copying path '/nix/store/0z43a7al49m7yqm7ym81mzgrwjpkkzn5-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 19.4.0, macOS 10.15.4`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(ldeck): `"nixpkgs-20.09pre224406.5f14d99efed"`
+ - nixpkgs: `/Users/ldeck/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: 
+  nixpkgs:
+    jetbrains:
+      - idea-ultimate
+      - idea-community
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87607
