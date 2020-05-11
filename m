@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ar1a" <ar1a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/documentation: add option to generate caches
-Date: Mon, 11 May 2020 04:24:05 +0000
-Message-ID: <86489.rc422772539@nixpkgs.nixlore.dev>
-In-Reply-To: <86489.rc422545716@nixpkgs.nixlore.dev>
-References: <86489@nixpkgs.nixlore.dev> <86489.rc422545716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jackett: 0.14.365 -> 0.16.175, add aarch64 support
+Date: Mon, 11 May 2020 04:55:59 +0000
+Message-ID: <86431.c626469093@nixpkgs.nixlore.dev>
+In-Reply-To: <86431@nixpkgs.nixlore.dev>
+References: <86431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86489#discussion_r422772539
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86431#issuecomment-626469093
+X-GitHub-Login: ar1a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -187,7 +197,31 @@ in
-> [...]
-> +        ''
-> +          # Manual pages paths for NixOS
-> +          MANPATH_MAP /run/current-system/sw/bin /run/current-system/sw/share/man
-> +          MANPATH_MAP /run/wrappers/bin          /run/current-system/sw/share/man
-> +
-> +          ${optionalString cfg.man.generateCaches ''
-> +          # Generated manual pages cache for NixOS (immutable)
-> +          MANDB_MAP /run/current-system/sw/share/man ${manualCache}
-
-We can compile it with a hardcoded config (which is supported without a patch) that adds a `MANDB_MAP` to `/etc/mandb`. Then we set `environment.etc.mandb.source = manualCache`
+Can #81841, #83980, and this get backported to 20.03? Jackett is too old to function, and fails on most indexers.
