@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "HugoReeves" <HugoReeves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireless-regdb: 2019.06.03 -> 2020.04.29
-Date: Mon, 11 May 2020 02:47:02 +0000
-Message-ID: <87570.patch.fa98ea3eee8a@nixpkgs.nixlore.dev>
-In-Reply-To: <87570@nixpkgs.nixlore.dev>
-References: <87570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-tarpaulin: init at 0.12.4
+Date: Mon, 11 May 2020 02:51:04 +0000
+Message-ID: <87571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87570/commits/fa98ea3eee8adf314bc28d5af8bc5999b37c0053
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87571
+X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/wireless-regdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/misc/wireless-regdb/default.nix b/pkgs/data/misc/wireless-regdb/default.nix
-index 45ff07b8efce..cc22606c0d69 100644
---- a/pkgs/data/misc/wireless-regdb/default.nix
-+++ b/pkgs/data/misc/wireless-regdb/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wireless-regdb";
--  version = "2019.06.03";
-+  version = "2020.04.29";
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/network/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1gslvh0aqdkv48jyr2ddq153mw28i7qz2ybrjj9qvkk3dgc7x4fd";
-+    sha256 = "0yicda474ygahv8da18h1p4yf42s6x2f208mlwcw4xsrxld07zc9";
-   };
- 
-   dontBuild = true;
+Init [cargo-tarpaulin](https://github.com/xd009642/tarpaulin). Tarpaulin is used to calculate line based code coverage of Rust projects. It's a tool in use by multiple prominent rust projects.
+Builds and executes successfully on NixOS.
+Currently, the cargo test step for the derivation is disabled. `checkPhase = null`. Some of the tests were failing, I believe this issue is due to the incorrect tests being run. It would be appreciated if someone familiar with the nixpkgs rustPlatform could suggest a way to fix this issue with the derivation build.
+The result of the build still functions properly, however it would be nice to enable tests so that future updates can be tested thoroughly.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87571
+base-commit: 85a05878846b75254f97b8690c18a470cfe982f0
