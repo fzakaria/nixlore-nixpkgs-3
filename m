@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
-Date: Mon, 11 May 2020 11:09:15 +0000
-Message-ID: <86900.rc422963713@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2020 12:20:45 +0000
+Message-ID: <86900.rc422999186@nixpkgs.nixlore.dev>
 In-Reply-To: <86900.rc422957515@nixpkgs.nixlore.dev>
 References: <86900@nixpkgs.nixlore.dev> <86900.rc422957515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#discussion_r422963713
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#discussion_r422999186
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,17 @@ Content-Transfer-Encoding: 8bit
 > +      MariaDB 10.4 introduces a number of changes to the authentication process, intended to make things easier and more
 > +      intuitive. See <link xlink:href="https://mariadb.com/kb/en/authentication-from-mariadb-104/">Authentication from MariaDB 10.4</link>.
 
-People need to be able to reason about the changes being done, and implications this may have on their configuration.
+These changes appeared in 10.4.
+Not worked this command:
+```
+sudo -u testuser mysql -u root
+```
+Error:
+```
+ERROR 1698 (28000): Access denied for user 'root'@'localhost'
+```
+By default, `mysql_install_db` creates two user and used `unix_socket` authentication:
+```
+CREATE USER root@localhost IDENTIFIED VIA unix_socket OR mysql_native_password USING 'invalid'
+CREATE USER mysql@localhost IDENTIFIED VIA unix_socket OR mysql_native_password USING 'invalid'
+```
