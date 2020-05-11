@@ -1,47 +1,68 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino: 1.8.9 -> 1.8.12
-Date: Mon, 11 May 2020 20:05:46 +0000
-Message-ID: <87614.c626929530@nixpkgs.nixlore.dev>
-In-Reply-To: <87614@nixpkgs.nixlore.dev>
-References: <87614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-airflow: Export PYTHONPATH in wrapper for gunicorn processes
+Date: Mon, 11 May 2020 20:18:15 +0000
+Message-ID: <87620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87614#issuecomment-626929530
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87620
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @prusnak thanks a lot for picking up where I left off... I would not have made it that far as fast. I am testing at the moment your changes
-
-Edit: I could only test arduino command and it works as expected.
-`
+###### Motivation for this change
+closes: #84512 #87612
 ```
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/87614/head:refs/nixpkgs-review/1
-remote: Enumerating objects: 707, done.
-remote: Counting objects: 100% (707/707), done.
-remote: Compressing objects: 100% (20/20), done.
-remote: Total 1092 (delta 698), reused 689 (delta 687), pack-reused 385
-Receiving objects: 100% (1092/1092), 585.88 KiB | 1.02 MiB/s, done.
-Resolving deltas: 100% (805/805), completed with 306 local objects.
-From https://github.com/NixOS/nixpkgs
-   3d92964d2a4..33a756f431c  master               -> refs/nixpkgs-review/0
- + f9499ce5729...b326d4b5ab1 refs/pull/87614/head -> refs/nixpkgs-review/1  (forced update)
-$ git worktree add /root/.cache/nixpkgs-review/pr-87614/nixpkgs 33a756f431c2bae404d1ebbe2bf457405d813566
-Preparing worktree (detached HEAD 33a756f431c)
-Updating files: 100% (21687/21687), done.
-HEAD is now at 33a756f431c ocamlPackages.lablgtk3: 3.0.beta6 -> 3.1.0
-$ nix-env -f /root/.cache/nixpkgs-review/pr-87614/nixpkgs -qaP --xml --out-path --show-trace
-$ git merge --no-commit b326d4b5ab1316e3b8cd8df79970c84ebfc6cae9
-Automatic merge went well; stopped before committing as requested
-$ nix-env -f /root/.cache/nixpkgs-review/pr-87614/nixpkgs -qaP --xml --out-path --show-trace --meta
-5 packages updated:
-arduino (1.8.9 → 1.8.12) arduino-core (1.8.9 → 1.8.12) arduino-core (1.8.9 → 1.8.12) ino teensyduino (1.8.9 → 1.8.12)
+$ ./result/bin/airflow webserver
+[2020-05-11 13:12:13,168] {__init__.py:51} INFO - Using executor SequentialExecutor
+  ____________       _____________
+ ____    |__( )_________  __/__  /________      __
+____  /| |_  /__  ___/_  /_ __  /_  __ \_ | /| / /
+___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /
+ _/_/  |_/_/  /_/    /_/    /_/  \____/____/|__/
+[2020-05-11 13:12:13,524] {dagbag.py:90} INFO - Filling up the DagBag from /home/jon/airflow/dags
+Running the Gunicorn Server with:
+Workers: 4 sync
+Host: 0.0.0.0:8080
+Timeout: 120
+Logfiles: - -
+=================================================================
+[2020-05-11 13:12:14 -0700] [21413] [INFO] Starting gunicorn 20.0.4
+[2020-05-11 13:12:14 -0700] [21413] [INFO] Listening at: http://0.0.0.0:8080 (21413)
+[2020-05-11 13:12:14 -0700] [21413] [INFO] Using worker: sync
+[2020-05-11 13:12:14 -0700] [21416] [INFO] Booting worker with pid: 21416
+[2020-05-11 13:12:14 -0700] [21417] [INFO] Booting worker with pid: 21417
+[2020-05-11 13:12:14 -0700] [21418] [INFO] Booting worker with pid: 21418
+[2020-05-11 13:12:14,432] {__init__.py:51} INFO - Using executor SequentialExecutor
+[2020-05-11 13:12:14,440] {__init__.py:51} INFO - Using executor SequentialExecutor
+[2020-05-11 13:12:14,464] {__init__.py:51} INFO - Using executor SequentialExecutor
+[2020-05-11 13:12:14 -0700] [21419] [INFO] Booting worker with pid: 21419
+[2020-05-11 13:12:14,553] {__init__.py:51} INFO - Using executor SequentialExecutor
+[2020-05-11 13:12:14,654] {dagbag.py:90} INFO - Filling up the DagBag from /home/jon/airflow/dags
+[2020-05-11 13:12:14,656] {dagbag.py:90} INFO - Filling up the DagBag from /home/jon/airflow/dags
+[2020-05-11 13:12:14,688] {dagbag.py:90} INFO - Filling up the DagBag from /home/jon/airflow/dags
+[2020-05-11 13:12:14,773] {dagbag.py:90} INFO - Filling up the DagBag from /home/jon/airflow/dags
+[2020-05-11 13:12:45 -0700] [21413] [INFO] Handling signal: ttin
+[2020-05-11 13:12:45 -0700] [21429] [INFO] Booting worker with pid: 21429
+[2020-05-11 13:12:45,676] {__init__.py:51} INFO - Using executor SequentialExecutor
+[2020-05-11 13:12:45,885] {dagbag.py:90} INFO - Filling up the DagBag from /home/jon/airflow/dags
+```
+###### Things done
 
-$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /root/.cache/nixpkgs-review/pr-87614/build.nix
-[3/4/12 built, 0.0 MiB DL] building avr-gcc-7.3.0-atmel3.6.1-arduino5-x86_64-pc-[3/4/12 built, 0.0 MiB DL] building avr-gcc-7.3.0-atmel3.6.1-arduino5-x86_64-pc-[12 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/87614
-4 packages built:
-arduino arduino-core ino teensyduino
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-````
+cc @GTrunSec @glittershark
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87620
+base-commit: 82ca249c924eb9e49083ec72a6ac4e3593bc074d
