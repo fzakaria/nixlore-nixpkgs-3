@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm/compiler-rt.nix: add i{4,5,6}86 to X86 architecture
-Date: Sun, 10 May 2020 20:53:12 +0000
-Message-ID: <85945.c626388074@nixpkgs.nixlore.dev>
-In-Reply-To: <85945@nixpkgs.nixlore.dev>
-References: <85945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Get rid of go 1.13
+Date: Mon, 11 May 2020 09:08:10 +0000
+Message-ID: <86036.c626574911@nixpkgs.nixlore.dev>
+In-Reply-To: <86036@nixpkgs.nixlore.dev>
+References: <86036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85945#issuecomment-626388074
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86036#issuecomment-626574911
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ggreif indeed it does :+1:
+@c00w I've managed to convince upstream to fix it on their end, so disregard my complaint :). Thanks for your help.
