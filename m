@@ -1,35 +1,48 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Jaka Hudoklin" <jaka@x-truder.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libvirtd: polkit integration, security fixes
-Date: Mon, 11 May 2020 04:20:43 +0000
-Message-ID: <87576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libvirt: enable polkit support
+Date: Mon, 11 May 2020 04:20:44 +0000
+Message-ID: <87576.patch.741c8c24e10d@nixpkgs.nixlore.dev>
+In-Reply-To: <87576@nixpkgs.nixlore.dev>
+References: <87576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87576/commits/741c8c24e10dc0ae9ee791a59d2a3f39eeaa6a94
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently if libvirtd module is enabled anyone can access libvirtd socket (not only read only), since sockets has wide read and write permissions. This is by design, since in most distros polkit is enabled and polkit does auth/authz checks. In nixos (polkit) auth was disabled and it was thought security was enforced by `unix_sock_rw_perms`, but it was not, since sockets were created by systemd with wide open permissions.
-
-Anyway, enabling polkit authorization fixes all that and enables additional rules to be created. A default rule is that anyone with access to `libvirtd` group has access to libvirt, which is the same as in other distros.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87576
-base-commit: 2b51171fb6eadbe0909dc5f3726371a149044f77
+ pkgs/development/libraries/libvirt/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index c1b34879eef3..3c0cc9751e3b 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -4,7 +4,7 @@
+ , iproute, iptables, readline, lvm2, utillinux, systemd, libpciaccess, gettext
+ , libtasn1, ebtables, libgcrypt, yajl, pmutils, libcap_ng, libapparmor
+ , dnsmasq, libnl, libpcap, libxslt, xhtml1, numad, numactl, perlPackages
+-, curl, libiconv, gmp, zfs, parted, bridge-utils, dmidecode
++, curl, libiconv, gmp, zfs, parted, bridge-utils, dmidecode, dbus
+ , enableXen ? false, xen ? null
+ , enableIscsi ? false, openiscsi
+ , enableCeph ? false, ceph
+@@ -36,7 +36,7 @@ in stdenv.mkDerivation rec {
+   nativeBuildInputs = [ makeWrapper pkgconfig docutils ] ++ optionals (!buildFromTarball) [ autoreconfHook ];
+   buildInputs = [
+     libxml2 gnutls perl python2 readline gettext libtasn1 libgcrypt yajl
+-    libxslt xhtml1 perlPackages.XMLXPath curl libpcap glib
++    libxslt xhtml1 perlPackages.XMLXPath curl libpcap glib dbus
+   ] ++ optionals stdenv.isLinux [
+     libpciaccess lvm2 utillinux systemd libnl numad zfs
+     libapparmor libcap_ng numactl attr parted
+@@ -74,6 +74,7 @@ in stdenv.mkDerivation rec {
+     "--with-test"
+     "--with-esx"
+     "--with-remote"
++    "--with-polkit"
+   ] ++ optionals stdenv.isLinux [
+     "QEMU_BRIDGE_HELPER=/run/wrappers/bin/qemu-bridge-helper"
+     "QEMU_PR_HELPER=/run/libvirt/nix-helpers/qemu-pr-helper"
