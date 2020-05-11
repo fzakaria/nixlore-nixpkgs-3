@@ -1,42 +1,34 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscodium: 1.44.2 -> 1.45.0
-Date: Mon, 11 May 2020 17:39:46 +0000
-Message-ID: <87611.patch.36fb04be08b1@nixpkgs.nixlore.dev>
-In-Reply-To: <87611@nixpkgs.nixlore.dev>
-References: <87611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv-darwin: now with 50% less LLVM!
+Date: Mon, 11 May 2020 17:43:14 +0000
+Message-ID: <87583.r409390380@nixpkgs.nixlore.dev>
+In-Reply-To: <87583@nixpkgs.nixlore.dev>
+References: <87583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87611/commits/36fb04be08b1f8c601e39b80db05032916f5b405
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87583#pullrequestreview-409390380
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index fe96223b65f4..531abb06daaf 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "141hwj1a2bsgzpfk354dnnmg4ak00fss3xsgqplyk949pbk6v1af";
--    x86_64-darwin = "0fi8nz1gayzw5dp6d3m7jsmij3jj4yjg5rk1s9w6falpgka76dm1";
-+    x86_64-linux = "1wb4s2jw90irlawgl6539gwl0xwaxglaksmbcddbvnr6rq3ypn8n";
-+    x86_64-darwin = "16c1r7knfd5pfqhnk77nanh82azkc28pwkqfcyasbdgm70k17d3p";
-   }.${system};
- 
-   sourceRoot = {
-@@ -27,7 +27,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.44.2";
-+    version = "1.45.0";
-     pname = "vscodium";
- 
-     executableName = "codium";
+The goal here is to build all of the stdenv tooling from scratch without any references to the tools used to bootstrap it. Secondly some of the overrides are there to reduce the tree needed to do this, by default certain packages like sqlite would be included by python/cmake while they are not actually needed for example.
+
+Assuming libxml2 from stage 3 and any other dependencies of that first llvm already don't have references anymore, then there shouldn't be any reason to build another one. If this is the case I wonder if we could even get rid of a stage.
+
+Could you double check this?
+
+```
+$ nix-store -qR $(nix-build -A stdenv.__bootPackages.stdenv) | grep bootstrap
+/nix/store/2ws9cmamvr7xyvdg4d2nnd1bmr1zjrrq-bootstrap-tools
+/nix/store/vvk6w4jdwm5m5r1f6mlvqjx4p1lpmik8-bootstrap-stage4-binutils-wrapper-
+/nix/store/xkl1gvhj841qq3m0abxlg9w06dpx11hh-bootstrap-stage4-clang-wrapper-
+/nix/store/1rkmy85jsvqq9bnbcz4fwm246n4h9r3a-bootstrap-stage4-stdenv-darwin
+
+$ nix-store -qR $(nix-build -A stdenv) | grep bootstrap
+
+```
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
