@@ -1,41 +1,32 @@
-From: "Elan Kugelmass" <64796365+ekpdt@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Mon, 11 May 2020 21:55:42 +0000
-Message-ID: <87627.patch.b45ba12eeb49@nixpkgs.nixlore.dev>
-In-Reply-To: <87627@nixpkgs.nixlore.dev>
-References: <87627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3.pkgs.ipykernel: skip test_unc_paths on darwin
+Date: Mon, 11 May 2020 21:56:33 +0000
+Message-ID: <87628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87627/commits/b45ba12eeb4935ef1b46837bf057466ddda43e0e
-X-GitHub-Login: ekpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87628
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/servers/monitoring/cortex/cortextool.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fix #87626
 
-diff --git a/pkgs/servers/monitoring/cortex/cortextool.nix b/pkgs/servers/monitoring/cortex/cortextool.nix
-index 12ff1d51f5f6..8602277cda48 100644
---- a/pkgs/servers/monitoring/cortex/cortextool.nix
-+++ b/pkgs/servers/monitoring/cortex/cortextool.nix
-@@ -5,9 +5,9 @@ buildGoModule rec {
-   version = "0.1.4";
- 
-   src = fetchFromGitHub {
--    rev = "v${version}";
-     owner = "grafana";
-     repo = "cortextool";
-+    rev = "v${version}";
-     sha256 = "0p3g418bg6agk6manibazlb2rplv8253z5gka5nb37jvccz6k38v";
-   };
- 
-@@ -31,4 +31,4 @@ buildGoModule rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ekpdt ];
-   };
--}
-\ No newline at end of file
-+}
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87628
+base-commit: 346de1fb8c3273ea74a0d15ff0580b0d6610a476
