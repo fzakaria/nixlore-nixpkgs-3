@@ -1,17 +1,27 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lite: init at 1.03
-Date: Mon, 11 May 2020 20:48:40 +0000
-Message-ID: <87434.r409518932@nixpkgs.nixlore.dev>
-In-Reply-To: <87434@nixpkgs.nixlore.dev>
-References: <87434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: 7.1.1 -> 8.2.0
+Date: Mon, 11 May 2020 20:59:27 +0000
+Message-ID: <87544.rc423316184@nixpkgs.nixlore.dev>
+In-Reply-To: <87544.patch.5e716bf469f6@nixpkgs.nixlore.dev>
+References: <87544@nixpkgs.nixlore.dev> <87544.patch.5e716bf469f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87434#pullrequestreview-409518932
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87544#discussion_r423316184
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14872,6 +14872,14 @@ in
+> [...]
+> +    inherit (darwin) libobjc;
+> +    inherit (darwin.apple_sdk.libs) xpc;
+> +    inherit (darwin.apple_sdk.frameworks) Cocoa CoreServices DiskArbitration
+> +                                          IOKit CFNetwork Security ApplicationServices
+> +                                          CoreText IOSurface ImageIO OpenGL GLUT;
+> +  };
+> +
+> +  vtk7 = callPackage ../development/libraries/vtk/7.x.nix {
 
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+`vtk_7`
