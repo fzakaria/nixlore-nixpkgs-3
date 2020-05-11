@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sympow: 2.023.5 -> 2.023.6
-Date: Mon, 11 May 2020 21:35:40 +0000
-Message-ID: <87518.merged.1589232940@nixpkgs.nixlore.dev>
-In-Reply-To: <87518@nixpkgs.nixlore.dev>
-References: <87518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: 7.1.1 -> 8.2.0
+Date: Mon, 11 May 2020 21:45:28 +0000
+Message-ID: <87544.rc423338359@nixpkgs.nixlore.dev>
+In-Reply-To: <87544.rc423316184@nixpkgs.nixlore.dev>
+References: <87544@nixpkgs.nixlore.dev> <87544.rc423316184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87518
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87544#discussion_r423338359
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 346de1fb8c3273ea74a0d15ff0580b0d6610a476.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14872,6 +14872,14 @@ in
+> [...]
+> +    inherit (darwin) libobjc;
+> +    inherit (darwin.apple_sdk.libs) xpc;
+> +    inherit (darwin.apple_sdk.frameworks) Cocoa CoreServices DiskArbitration
+> +                                          IOKit CFNetwork Security ApplicationServices
+> +                                          CoreText IOSurface ImageIO OpenGL GLUT;
+> +  };
+> +
+> +  vtk7 = callPackage ../development/libraries/vtk/7.x.nix {
+
+Fixed, thanks.
