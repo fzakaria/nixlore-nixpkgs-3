@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] vimUtils.vimrcFile: Backport fix packpath order
-Date: Mon, 11 May 2020 05:31:52 +0000
-Message-ID: <87543.c626478923@nixpkgs.nixlore.dev>
-In-Reply-To: <87543@nixpkgs.nixlore.dev>
-References: <87543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.yamllint: 1.21.0 -> 1.23.0
+Date: Mon, 11 May 2020 05:44:34 +0000
+Message-ID: <87466.c626482783@nixpkgs.nixlore.dev>
+In-Reply-To: <87466@nixpkgs.nixlore.dev>
+References: <87466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87543#issuecomment-626478923
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87466#issuecomment-626482783
+X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn : backport commits should be made with "git cherry-pick -x ..."
+I'm not available to test it at this time. cc : @FRidh @wizzup (as you contribute for this package on the past, I ping you both)
