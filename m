@@ -1,19 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.scikitlearn: 0.21.3 -> 0.22.2.post1
-Date: Mon, 11 May 2020 00:02:48 +0000
-Message-ID: <87527.r408795914@nixpkgs.nixlore.dev>
-In-Reply-To: <87527@nixpkgs.nixlore.dev>
-References: <87527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: explicitly enable AIO
+Date: Mon, 11 May 2020 00:34:15 +0000
+Message-ID: <87554.c626415283@nixpkgs.nixlore.dev>
+In-Reply-To: <87554@nixpkgs.nixlore.dev>
+References: <87554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87527#pullrequestreview-408795914
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87554#issuecomment-626415283
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Actual bump looks good.  :+1:
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+@GrahamcOfBorg test hardened
