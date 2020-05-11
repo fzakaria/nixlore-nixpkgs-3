@@ -1,33 +1,34 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] matrix-nio: update
-Date: Mon, 11 May 2020 17:16:42 +0000
-Message-ID: <87610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.matrix-nio: use matrix-nio as pname
+Date: Mon, 11 May 2020 17:16:43 +0000
+Message-ID: <87610.patch.8589af0a558b@nixpkgs.nixlore.dev>
+In-Reply-To: <87610@nixpkgs.nixlore.dev>
+References: <87610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87610/commits/8589af0a558b1e0eb030316260d9a46fa3cd0de9
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support for decrypting images in pantalaimon
-
-Briefly tested pantalaimon.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fixes the confusion of https://repology.org/project/python:nio/versions
+and anyway nio just means that no io is performed directly, so the
+matrix part of the name is important.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87610
-base-commit: 9ef0636f1598a16d247cec6a4ec6893821631654
+ pkgs/development/python-modules/matrix-nio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
+index ff4f6198aa5e..e8849cfecf08 100644
+--- a/pkgs/development/python-modules/matrix-nio/default.nix
++++ b/pkgs/development/python-modules/matrix-nio/default.nix
+@@ -19,7 +19,7 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "nio";
++  pname = "matrix-nio";
+   version = "0.10.0";
+ 
+   src = fetchFromGitHub {
