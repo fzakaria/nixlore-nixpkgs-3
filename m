@@ -1,22 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/nginx: use sandboxing mode
-Date: Mon, 11 May 2020 13:15:06 +0000
-Message-ID: <85567.rc423029919@nixpkgs.nixlore.dev>
-In-Reply-To: <85567.patch.aa12fb8adb31@nixpkgs.nixlore.dev>
-References: <85567@nixpkgs.nixlore.dev> <85567.patch.aa12fb8adb31@nixpkgs.nixlore.dev>
+Subject: Re: Qt applications cannot find qt translations
+Date: Mon, 11 May 2020 13:16:38 +0000
+Message-ID: <86054.c626695325@nixpkgs.nixlore.dev>
+In-Reply-To: <86054@nixpkgs.nixlore.dev>
+References: <86054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567#discussion_r423029919
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86054#issuecomment-626695325
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-> @@ -246,6 +267,7 @@ in
->      in {
->        src = ngx_pagespeed;
->        inputs = [ pkgs.zlib pkgs.libuuid ]; # psol deps
-> +      allowMemoryWriteExecute = true;
+> However, I suspect it's even worse: that applications may not find _their own_ translations, which won't be at the (read-only) `QLibraryInfo::TranslationPath`.
 
-I think this could default to `false` so it is only enabled in the few cases we need it.
+Applications find their own translations by:
+```
+QStandardPaths::locate(QStandardPaths::AppDataLocation, "translations", QStandardPaths::LocateDirectory)
+```
+And that's OK.
