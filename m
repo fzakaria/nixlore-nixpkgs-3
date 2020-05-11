@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Crazy idea: run ShellCheck on scripts, mkDerivation, runCommand, etc.
-Date: Wed, 15 Apr 2020 06:02:20 +0000
-Message-ID: <21166.c613834740@nixpkgs.nixlore.dev>
-In-Reply-To: <21166@nixpkgs.nixlore.dev>
-References: <21166@nixpkgs.nixlore.dev>
+Subject: Re: Packagekit not compiling with Nix-backend enabled
+Date: Mon, 11 May 2020 16:39:14 +0000
+Message-ID: <21230.c626815571@nixpkgs.nixlore.dev>
+In-Reply-To: <21230@nixpkgs.nixlore.dev>
+References: <21230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21166#issuecomment-613834740
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21230#issuecomment-626815571
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case anyone is interested in user-land tool, I just uploaded https://github.com/Fuuzetsu/shellcheck-nix-attributes that I developed internally very recently. See README but roughly, it lets you run shellcheck on chosen string attributes of derivation at start of the build.
+With Nix flakes caching support, I think we can get much better performance with this. I will work on updating this soon.
