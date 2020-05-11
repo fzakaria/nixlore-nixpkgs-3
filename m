@@ -1,20 +1,30 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ccellado" <ccellado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero: fix rcp.restricted option
-Date: Mon, 11 May 2020 10:58:26 +0000
-Message-ID: <87593.c626631853@nixpkgs.nixlore.dev>
-In-Reply-To: <87593@nixpkgs.nixlore.dev>
-References: <87593@nixpkgs.nixlore.dev>
+Subject: pyvips
+Date: Mon, 11 May 2020 11:09:45 +0000
+Message-ID: <87596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87593#issuecomment-626631853
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87596
+X-GitHub-Login: ccellado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to:
+**Project description**
 
-20.03: 52c95faadfc
-19.09: d858110e35b
+Python binding for libvips using cffi
 
-Thankfully monerod fails if the option is invalid.
+I've tried to package it, but to no avail : it has some complicated install phase where it generates _libvips module in API mode, but i could not point it to needed libraries.
+
+
+**Metadata**
+
+* homepage URL:
+https://libvips.github.io/pyvips/
+* source URL:
+https://github.com/libvips/pyvips
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87596
