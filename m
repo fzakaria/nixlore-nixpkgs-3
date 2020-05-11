@@ -1,63 +1,32 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvi: fix linux build
-Date: Mon, 11 May 2020 09:24:13 +0000
-Message-ID: <87590.patch.e4d74a63628f@nixpkgs.nixlore.dev>
-In-Reply-To: <87590@nixpkgs.nixlore.dev>
-References: <87590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 0.97-219 -> 0.98-84
+Date: Mon, 11 May 2020 09:33:45 +0000
+Message-ID: <87591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87590/commits/e4d74a63628f455e176df2b13dd4932969f26bf4
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87591
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/nvi/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/tailscale/tailscale/releases/tag/v0.98
 
-diff --git a/pkgs/applications/editors/nvi/default.nix b/pkgs/applications/editors/nvi/default.nix
-index e28b2b43061e..03022fe95148 100644
---- a/pkgs/applications/editors/nvi/default.nix
-+++ b/pkgs/applications/editors/nvi/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, ncurses }:
-+{ fetchurl, stdenv, ncurses, musl }:
- 
- stdenv.mkDerivation {
-   name = "nvi-1.79";
-@@ -16,20 +16,25 @@ stdenv.mkDerivation {
- 
-   # nvi tries to write to a usual tmp directory (/var/tmp),
-   # so we will force it to use /tmp.
--  patchPhase = ''
-+  postPatch = ''
-     sed -i build/configure \
-       -e s@vi_cv_path_preserve=no@vi_cv_path_preserve=/tmp/vi.recover@ \
-       -e s@/var/tmp@@ \
-       -e s@-lcurses@-lncurses@
-+  '' + stdenv.lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
-+    cat ${stdenv.lib.getDev musl}/include/stropts.h | grep -v 'int ioctl' > include/sys/stropts.h
-   '';
- 
-   configurePhase = ''
-+    runHook preConfigure
-     mkdir mybuild
-     cd mybuild
-     ../build/configure --prefix=$out --disable-curses
-+    runHook postConfigure
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/bin $out/share/vi/catalog
-     for a in dutch english french german ru_SU.KOI8-R spanish swedish; do
-       cp ../catalog/$a $out/share/vi/catalog
-@@ -45,6 +50,7 @@ stdenv.mkDerivation {
-     ln -s $out/share/man/man1/nvi.1 $out/share/man/man1/ex
-     ln -s $out/share/man/man1/nvi.1 $out/share/man/man1/view
-     ln -s $out/bin/{,vi-}nvi # create a symlink so that all vi(m) users will find it
-+    runHook postInstall
-   '';
- 
-   meta = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87591
+base-commit: 3a9543b778f9c2f16a1ff145163d76cb730652a2
