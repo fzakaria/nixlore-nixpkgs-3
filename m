@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dnscrypt-wrapper: use dnscrypt-proxy1
-Date: Mon, 11 May 2020 13:58:37 +0000
-Message-ID: <85900.c626718565@nixpkgs.nixlore.dev>
-In-Reply-To: <85900@nixpkgs.nixlore.dev>
-References: <85900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/nginx: use sandboxing mode
+Date: Mon, 11 May 2020 14:01:56 +0000
+Message-ID: <85567.rc423061861@nixpkgs.nixlore.dev>
+In-Reply-To: <85567.patch.94391fce1d5c@nixpkgs.nixlore.dev>
+References: <85567@nixpkgs.nixlore.dev> <85567.patch.94391fce1d5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85900#issuecomment-626718565
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567#discussion_r423061861
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honestly, while packaging dnscrypt-proxy1 or not is its own decision, its codebase is probably not worth worrying about too much in the context of a dnscrypt-wrapper module, because dnscrypt-wrapper is itself a fork of the dnscrypt-proxy 1.x code that has [barely been touched in years](https://github.com/cofyc/dnscrypt-wrapper/commits/master); the fork of dnscrypt-proxy 1.x re-added in this commit [is not really any less active](https://github.com/dyne/dnscrypt-proxy/commits/master) and I wouldn't be surprised if it actually has security fixes that dnscrypt-wrapper hasn't inherited.
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -235,7 +235,20 @@ php.override {
+>         Be aware that backwards state migrations are not supported by Deluge.
+>       </para>
+>     </listitem>
+> -
+> +   <listitem>
+> +     <para>
+> +       Now nginx web server started in sandbox mode. By default, write access to
 
-Personally, I think this mostly means that it might not be the greatest idea to have integration with dnscrypt-wrapper upstream, but I feel bad about responding "maybe we should just remove this" when someone has gone out of their way to fix it 😅
+```suggestion
+       Nginx web server is now started with additional sandbox/hardening options. By default, write access to
+```
