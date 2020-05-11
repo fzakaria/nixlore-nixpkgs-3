@@ -1,15 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pillow: 6.2.1 -> 7.1.2
-Date: Sun, 03 May 2020 21:37:41 +0000
-Message-ID: <77714.c623186319@nixpkgs.nixlore.dev>
-In-Reply-To: <77714@nixpkgs.nixlore.dev>
-References: <77714@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild fails, when xserver.videoDrivers is set to [ "amdgpu-pro" ]
+Date: Mon, 11 May 2020 14:52:16 +0000
+Message-ID: <78031.c626753897@nixpkgs.nixlore.dev>
+In-Reply-To: <78031@nixpkgs.nixlore.dev>
+References: <78031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77714#issuecomment-623186319
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78031#issuecomment-626753897
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build python37Packages.pillow
+The new version you point to seems to support kernel v 5, since it supports ubuntu 18.03 which has kernel v 5 ..
