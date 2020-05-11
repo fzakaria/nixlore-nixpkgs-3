@@ -1,32 +1,42 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "MetaDark" <kira.bruneau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlab: 2.0.0 -> 2.1.0
-Date: Mon, 11 May 2020 01:00:31 +0000
-Message-ID: <87565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlab: 2.0.0 -> 2.1.0
+Date: Mon, 11 May 2020 01:00:32 +0000
+Message-ID: <87565.patch.b170404afe06@nixpkgs.nixlore.dev>
+In-Reply-To: <87565@nixpkgs.nixlore.dev>
+References: <87565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87565/commits/b170404afe060864a5a527d3151559774b488f82
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to latest version of texlab: https://github.com/latex-lsp/texlab/releases/tag/v2.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87565
-base-commit: 683c68232e91f76386db979c461d8fbe2a018782
+ pkgs/development/tools/misc/texlab/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
+index 5cc67cb5e176..0076884e2edc 100644
+--- a/pkgs/development/tools/misc/texlab/default.nix
++++ b/pkgs/development/tools/misc/texlab/default.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "texlab";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "latex-lsp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0y8cv8y92a4nqwrvqk2cxgs6nspqjk8jm4spr8rgkwlpfbrg74xn";
++    sha256 = "0cmciadiknw6w573v71spzf5ydaz2xxm2snv3n1hks732nahlr56";
+   };
+ 
+-  cargoSha256 = "1qi1c4v5d5a4xcf1bjbdicrv35w6chl5swlm96c1h3pr9s09lqy7";
++  cargoSha256 = "0dhbbni8ia0dkwjacx5jlr5rj7173nsbivm9gjsx9j8ais0f0hff";
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
+ 
