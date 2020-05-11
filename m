@@ -1,34 +1,32 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv-darwin: now with 50% less LLVM!
-Date: Mon, 11 May 2020 17:43:14 +0000
-Message-ID: <87583.r409390380@nixpkgs.nixlore.dev>
-In-Reply-To: <87583@nixpkgs.nixlore.dev>
-References: <87583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] airflow: fix gunicorn path #84512
+Date: Mon, 11 May 2020 17:49:32 +0000
+Message-ID: <87612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87583#pullrequestreview-409390380
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87612
+X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-The goal here is to build all of the stdenv tooling from scratch without any references to the tools used to bootstrap it. Secondly some of the overrides are there to reduce the tree needed to do this, by default certain packages like sqlite would be included by python/cmake while they are not actually needed for example.
+fixed issue which related to https://github.com/NixOS/nixpkgs/issues/84512
+###### Things done
 
-Assuming libxml2 from stage 3 and any other dependencies of that first llvm already don't have references anymore, then there shouldn't be any reason to build another one. If this is the case I wonder if we could even get rid of a stage.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Could you double check this?
-
-```
-$ nix-store -qR $(nix-build -A stdenv.__bootPackages.stdenv) | grep bootstrap
-/nix/store/2ws9cmamvr7xyvdg4d2nnd1bmr1zjrrq-bootstrap-tools
-/nix/store/vvk6w4jdwm5m5r1f6mlvqjx4p1lpmik8-bootstrap-stage4-binutils-wrapper-
-/nix/store/xkl1gvhj841qq3m0abxlg9w06dpx11hh-bootstrap-stage4-clang-wrapper-
-/nix/store/1rkmy85jsvqq9bnbcz4fwm246n4h9r3a-bootstrap-stage4-stdenv-darwin
-
-$ nix-store -qR $(nix-build -A stdenv) | grep bootstrap
-
-```
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87612
+base-commit: 88c4688c253facc62c0a59b245d0b6cbb45a9c29
