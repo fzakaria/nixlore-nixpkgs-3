@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.starlette: 0.13.2 -> 0.13.4
-Date: Mon, 11 May 2020 18:46:11 +0000
-Message-ID: <87410.r409436807@nixpkgs.nixlore.dev>
-In-Reply-To: <87410@nixpkgs.nixlore.dev>
-References: <87410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.parver: 0.2.1 -> 0.3.0
+Date: Mon, 11 May 2020 18:46:53 +0000
+Message-ID: <87403.r409437291@nixpkgs.nixlore.dev>
+In-Reply-To: <87403@nixpkgs.nixlore.dev>
+References: <87403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87410#pullrequestreview-409436807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87403#pullrequestreview-409437291
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,7 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 87410 [1](https://github.com/Mic92/nixpkgs-review)  2 packages failed to build:
-- python37Packages.fastapi  - python38Packages.fastapi  2 packages built:
-- python37Packages.starlette  - python38Packages.starlette
+Result of nixpkgs-review pr 87403 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+- mitmproxy  - pipenv  - python27Packages.parver  - python37Packages.parver  - python38Packages.parver
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
