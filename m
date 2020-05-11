@@ -1,19 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/dnscrypt-wrapper: use dnscrypt-proxy1
-Date: Mon, 11 May 2020 13:50:56 +0000
-Message-ID: <85900.c626714287@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2020 13:58:37 +0000
+Message-ID: <85900.c626718565@nixpkgs.nixlore.dev>
 In-Reply-To: <85900@nixpkgs.nixlore.dev>
 References: <85900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85900#issuecomment-626714287
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85900#issuecomment-626718565
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huuuh. I'm also not a fan of introducing a package with known security issues, even if it's just used in a localhost context.
+Honestly, while packaging dnscrypt-proxy1 or not is its own decision, its codebase is probably not worth worrying about too much in the context of a dnscrypt-wrapper module, because dnscrypt-wrapper is itself a fork of the dnscrypt-proxy 1.x code that has [barely been touched in years](https://github.com/cofyc/dnscrypt-wrapper/commits/master); the fork of dnscrypt-proxy 1.x re-added in this commit [is not really any less active](https://github.com/dyne/dnscrypt-proxy/commits/master) and I wouldn't be surprised if it actually has security fixes that dnscrypt-wrapper hasn't inherited.
 
-@rnhmjoj Has there been any discussion with upstream about why https://github.com/DNSCrypt/dnscrypt-proxy/commit/519af2e5323d739b26555ff076f19a4b4c290a0a#diff-882438215b589ae5bb3f1b4ab0f2f512 has happened?
-
-Maybe you could explain your usecase, and there's another way, instead of using an unmaintained older package version.
+Personally, I think this mostly means that it might not be the greatest idea to have integration with dnscrypt-wrapper upstream, but I feel bad about responding "maybe we should just remove this" when someone has gone out of their way to fix it 😅
