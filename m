@@ -1,64 +1,47 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipget: 0.3.2 -> 0.6.0
-Date: Mon, 11 May 2020 19:45:33 +0000
-Message-ID: <87619.patch.8e3c58d1d8ce@nixpkgs.nixlore.dev>
-In-Reply-To: <87619@nixpkgs.nixlore.dev>
-References: <87619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino: 1.8.9 -> 1.8.12
+Date: Mon, 11 May 2020 20:05:46 +0000
+Message-ID: <87614.c626929530@nixpkgs.nixlore.dev>
+In-Reply-To: <87614@nixpkgs.nixlore.dev>
+References: <87614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87619/commits/8e3c58d1d8ce83552bdc6cc372184c7256e463fb
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87614#issuecomment-626929530
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ipfs/ipget/releases/tag/v0.6.0
----
- .../applications/networking/ipget/default.nix | 25 ++++++-------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
+ @prusnak thanks a lot for picking up where I left off... I would not have made it that far as fast. I am testing at the moment your changes
 
-diff --git a/pkgs/applications/networking/ipget/default.nix b/pkgs/applications/networking/ipget/default.nix
-index 6a9bcaf32d22..d137fcf296fa 100644
---- a/pkgs/applications/networking/ipget/default.nix
-+++ b/pkgs/applications/networking/ipget/default.nix
-@@ -1,32 +1,23 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, fetchgx }:
-+{ stdenv, buildGoModule, fetchFromGitHub }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "ipget";
--  version = "0.3.2";
--  rev = "v${version}";
--
--  goPackagePath = "github.com/ipfs/ipget";
--
--  extraSrcPaths = [
--    (fetchgx {
--      inherit  src;name = "${pname}-${version}";
--      sha256 = "07l9hpkhk5phr95zp1l5wd3ii38bw91hy4dlw2rsfbzcsc8bq4s8";
--    })
--  ];
--
--  goDeps = ../../../tools/package-management/gx/deps.nix;
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "ipfs";
-     repo = "ipget";
--    inherit rev;
--    sha256 = "1ljf5ddvc1p5swmgn4m1ivfj74fykk56myk2r9c4grdjzksf4a15";
-+    rev = "v${version}";
-+    sha256 = "14ygij6hj6bd4g4aw6jgfbi1fgpal0jgf1hr22zxm16dpx3vva6b";
-   };
- 
-+  vendorSha256 = "0vy21pdqk6q5fw7wlcv51myhh9y79n2qhvy61rmblwhxlrkh6sdv";
-+
-   meta = with stdenv.lib; {
-     description = "Retrieve files over IPFS and save them locally";
-     homepage = "https://ipfs.io/";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ Luflosi ];
-     platforms = platforms.unix;
-   };
- }
+Edit: I could only test arduino command and it works as expected.
+`
+```
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/87614/head:refs/nixpkgs-review/1
+remote: Enumerating objects: 707, done.
+remote: Counting objects: 100% (707/707), done.
+remote: Compressing objects: 100% (20/20), done.
+remote: Total 1092 (delta 698), reused 689 (delta 687), pack-reused 385
+Receiving objects: 100% (1092/1092), 585.88 KiB | 1.02 MiB/s, done.
+Resolving deltas: 100% (805/805), completed with 306 local objects.
+From https://github.com/NixOS/nixpkgs
+   3d92964d2a4..33a756f431c  master               -> refs/nixpkgs-review/0
+ + f9499ce5729...b326d4b5ab1 refs/pull/87614/head -> refs/nixpkgs-review/1  (forced update)
+$ git worktree add /root/.cache/nixpkgs-review/pr-87614/nixpkgs 33a756f431c2bae404d1ebbe2bf457405d813566
+Preparing worktree (detached HEAD 33a756f431c)
+Updating files: 100% (21687/21687), done.
+HEAD is now at 33a756f431c ocamlPackages.lablgtk3: 3.0.beta6 -> 3.1.0
+$ nix-env -f /root/.cache/nixpkgs-review/pr-87614/nixpkgs -qaP --xml --out-path --show-trace
+$ git merge --no-commit b326d4b5ab1316e3b8cd8df79970c84ebfc6cae9
+Automatic merge went well; stopped before committing as requested
+$ nix-env -f /root/.cache/nixpkgs-review/pr-87614/nixpkgs -qaP --xml --out-path --show-trace --meta
+5 packages updated:
+arduino (1.8.9 → 1.8.12) arduino-core (1.8.9 → 1.8.12) arduino-core (1.8.9 → 1.8.12) ino teensyduino (1.8.9 → 1.8.12)
+
+$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /root/.cache/nixpkgs-review/pr-87614/build.nix
+[3/4/12 built, 0.0 MiB DL] building avr-gcc-7.3.0-atmel3.6.1-arduino5-x86_64-pc-[3/4/12 built, 0.0 MiB DL] building avr-gcc-7.3.0-atmel3.6.1-arduino5-x86_64-pc-[12 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/87614
+4 packages built:
+arduino arduino-core ino teensyduino
+
+````
