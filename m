@@ -1,15 +1,15 @@
-From: "nioncode" <nioncode@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disabling pulseaudio headphone mic boost
-Date: Mon, 27 Apr 2020 09:34:39 +0000
-Message-ID: <24184.c619858982@nixpkgs.nixlore.dev>
-In-Reply-To: <24184@nixpkgs.nixlore.dev>
-References: <24184@nixpkgs.nixlore.dev>
+Subject: Re: nftables service cannot be restarted due to checkscript
+Date: Mon, 11 May 2020 00:21:18 +0000
+Message-ID: <24318.c626413136@nixpkgs.nixlore.dev>
+In-Reply-To: <24318@nixpkgs.nixlore.dev>
+References: <24318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24184#issuecomment-619858982
-X-GitHub-Login: nioncode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24318#issuecomment-626413136
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chris-martin Do you still have this problem on nixos-20.03? I'm having a low volume white noise on my headphones and the `amixer` command does not change anything.
+Note that even the above isn't solution isn't completely reliable due to an apparent [Docker bug](https://github.com/moby/moby/issues/35777).
