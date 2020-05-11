@@ -1,15 +1,22 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Modify buildGoModules to use -mod=vendor instead of the go package cache.
-Date: Mon, 11 May 2020 02:03:57 +0000
-Message-ID: <86376.c626432618@nixpkgs.nixlore.dev>
-In-Reply-To: <86376@nixpkgs.nixlore.dev>
-References: <86376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 4.2.0 -> 5.0.0
+Date: Mon, 11 May 2020 03:03:08 +0000
+Message-ID: <86291.c626445355@nixpkgs.nixlore.dev>
+In-Reply-To: <86291@nixpkgs.nixlore.dev>
+References: <86291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376#issuecomment-626432618
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86291#issuecomment-626445355
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jx, tinygo, + ipfs now. I think it's still worth merging, then following up on the tails afterwards, since otherwise I'll have to stay on the treadmill.
+> Hey there! I've tried to run nixpkgs-review on macOS to help with the unset check, but either I've used the tool incorrectly (first time I've tried that) or there is some issue with building:
+> 
+> Result of `nixpkgs-review pr 86291` [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 11 package marked as broken and skipped:
+> 4 package failed to build:
+
+Hey, thanks for testing! Can you upload the build log for the qemu package on some pastebin service?
