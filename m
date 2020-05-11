@@ -1,33 +1,35 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.ocurl:_0.9.0_=E2=86=92_0.9.1?=
-Date: Mon, 11 May 2020 06:56:46 +0000
-Message-ID: <87582@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ocurl:_0.9.0_=E2=86=92_0.9.1?=
+Date: Mon, 11 May 2020 06:56:47 +0000
+Message-ID: <87582.patch.a398d33b8b19@nixpkgs.nixlore.dev>
+In-Reply-To: <87582@nixpkgs.nixlore.dev>
+References: <87582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87582/commits/a398d33b8b19fb2712409c7bcf55c7b6f973b3d2
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with OCaml 4.10
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87582
-base-commit: 47d1cd332cfcc22afdd5d47e61754ce1d9262278
+ pkgs/development/ocaml-modules/ocurl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
+index a1e524a86424..4c2e4ee6a301 100644
+--- a/pkgs/development/ocaml-modules/ocurl/default.nix
++++ b/pkgs/development/ocaml-modules/ocurl/default.nix
+@@ -5,10 +5,10 @@ then throw "ocurl is not available for OCaml ${ocaml.version}"
+ else
+ 
+ stdenv.mkDerivation rec {
+-  name = "ocurl-0.9.0";
++  name = "ocurl-0.9.1";
+   src = fetchurl {
+     url = "http://ygrek.org.ua/p/release/ocurl/${name}.tar.gz";
+-    sha256 = "0v5qzfazaynjv1xy3ds2z5iz0np5mz8g831l91l1mrqz6fr1ah0f";
++    sha256 = "0n621cxb9012pj280c7821qqsdhypj8qy9qgrah79dkh6a8h2py6";
+   };
+ 
+   buildInputs = [ pkgconfig ocaml findlib ncurses ];
