@@ -1,15 +1,32 @@
-From: "dashmoho" <dashmoho@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.pelican:_Add_patch_from_upstream?= =?utf-8?q?_for_failing_tests_with=E2=80=A6?=
-Date: Mon, 11 May 2020 13:48:02 +0000
-Message-ID: <87600.c626712761@nixpkgs.nixlore.dev>
-In-Reply-To: <87600@nixpkgs.nixlore.dev>
-References: <87600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freeswitch: 1.10.2 -> 1.10.3
+Date: Mon, 11 May 2020 14:03:09 +0000
+Message-ID: <87601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87600#issuecomment-626712761
-X-GitHub-Login: dashmoho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87601
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch also contains fixes for some other files, e.g. in custom_locale, which we are removing from tarball. But I'll use it for future, thanks!
+###### Motivation for this change
+https://github.com/signalwire/freeswitch/releases/tag/v1.10.3
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87601
+base-commit: 1d02247644a43bd71897dc9fafacf7cb94b37d40
