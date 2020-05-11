@@ -1,32 +1,54 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeswitch: 1.10.2 -> 1.10.3
-Date: Mon, 11 May 2020 14:03:09 +0000
-Message-ID: <87601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeswitch: 1.10.2 -> 1.10.3
+Date: Mon, 11 May 2020 14:03:10 +0000
+Message-ID: <87601.patch.fa0bc05978da@nixpkgs.nixlore.dev>
+In-Reply-To: <87601@nixpkgs.nixlore.dev>
+References: <87601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87601/commits/fa0bc05978da9b47f0c753ff6e88ea2558939c66
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/signalwire/freeswitch/releases/tag/v1.10.3
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87601
-base-commit: 1d02247644a43bd71897dc9fafacf7cb94b37d40
+ pkgs/servers/sip/freeswitch/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+index 04ad685403b7..46ef6bcfac5e 100644
+--- a/pkgs/servers/sip/freeswitch/default.nix
++++ b/pkgs/servers/sip/freeswitch/default.nix
+@@ -8,6 +8,7 @@
+ , SystemConfiguration
+ 
+ , modules ? null
++, nixosTests
+ }:
+ 
+ let
+@@ -89,12 +90,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "freeswitch";
+-  version = "1.10.2";
++  version = "1.10.3";
+   src = fetchFromGitHub {
+     owner = "signalwire";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fmrm51zgrasjbmhs0pzb1lyca3ddx0wd35shvxnkjnifi8qd1h7";
++    sha256 = "0rp4sxqxd2wsb5iyv0mh11l16zxvh7rbgfg0vcgns823gvh8lqai";
+   };
+   postPatch = ''
+     patchShebangs     libs/libvpx/build/make/rtcd.pl
+@@ -129,6 +130,8 @@ stdenv.mkDerivation rec {
+     cp -r conf $out/share/freeswitch/
+   '';
+ 
++  passthru.tests.freeswitch = nixosTests.freeswitch;
++
+   meta = {
+     description = "Cross-Platform Scalable FREE Multi-Protocol Soft Switch";
+     homepage = "https://freeswitch.org/";
