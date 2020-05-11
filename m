@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] znc: 1.7.5 -> 1.8.0
-Date: Mon, 11 May 2020 03:31:56 +0000
-Message-ID: <87574.patch.11adb9e3d56f@nixpkgs.nixlore.dev>
-In-Reply-To: <87574@nixpkgs.nixlore.dev>
-References: <87574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-build-uncached: init at 0.1.1
+Date: Mon, 11 May 2020 03:43:47 +0000
+Message-ID: <87575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87574/commits/11adb9e3d56fb57326b5e3d2fb03f484195ff930
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87575
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/znc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/znc/default.nix b/pkgs/applications/networking/znc/default.nix
-index e9c3acdc11d1..fae03846b68e 100644
---- a/pkgs/applications/networking/znc/default.nix
-+++ b/pkgs/applications/networking/znc/default.nix
-@@ -13,11 +13,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "znc";
--  version = "1.7.5";
-+  version = "1.8.0";
- 
-   src = fetchurl {
-     url = "https://znc.in/releases/archive/${pname}-${version}.tar.gz";
--    sha256 = "08a7yb2xs85hyyz8dpzfbsfjwj2r6kcii022lj3l4rf8hl9ix558";
-+    sha256 = "0m5xf60r40pgbg9lyk56dafxj2hj149pn2wf8vzsp8xgq4kv5zcl";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+`nix-build-uncached` is "A CI friendly wrapper around nix-build."
+
+cc: @Mic92
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87575
+base-commit: ce90a304f1befb2e779b78c959ec77e236814c7c
