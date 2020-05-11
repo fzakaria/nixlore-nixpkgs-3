@@ -1,27 +1,29 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
-Date: Mon, 11 May 2020 13:04:59 +0000
-Message-ID: <86900.rc423023643@nixpkgs.nixlore.dev>
-In-Reply-To: <86900.rc422957515@nixpkgs.nixlore.dev>
-References: <86900@nixpkgs.nixlore.dev> <86900.rc422957515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/nsswitch cleanup nss modules
+Date: Mon, 11 May 2020 14:12:44 +0000
+Message-ID: <87016.rc423069167@nixpkgs.nixlore.dev>
+In-Reply-To: <87016.rc421433708@nixpkgs.nixlore.dev>
+References: <87016@nixpkgs.nixlore.dev> <87016.rc421433708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#discussion_r423023643
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016#discussion_r423069167
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -61,6 +61,19 @@
+> diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
+> @@ -95,7 +95,9 @@ with lib;
 > [...]
-> +      MariaDB has been updated to 10.4, MariaDB Galera to 26.4.
-> +      Before you upgrade, it would be best to take a backup of your database.
-> +      For MariaDB Galera Cluster, see <link xlink:href="https://mariadb.com/kb/en/upgrading-from-mariadb-103-to-mariadb-104-with-galera-cluster/">Upgrading
-> +      from MariaDB 10.3 to MariaDB 10.4 with Galera Cluster</link> instead.
-> +      Before doing the upgrade read <link xlink:href="https://mariadb.com/kb/en/upgrading-from-mariadb-103-to-mariadb-104/#incompatible-changes-between-103-and-104">Incompatible
-> +      Changes Between 10.3 and 10.4</link>.
-> +      MariaDB 10.4 introduces a number of changes to the authentication process, intended to make things easier and more
-> +      intuitive. See <link xlink:href="https://mariadb.com/kb/en/authentication-from-mariadb-104/">Authentication from MariaDB 10.4</link>.
+>      assertions = [
+>        {
+> -        # generic catch if the NixOS module adding to nssModules does not prevent it with specific message.
+> +        # Prevent users from disabling nscd, with nssModules being set.
+> +        # If disabling nscd is really necessary, it's still possible to opt out
+> +        # by forcing config.system.nssModules to [].
+>          assertion = config.system.nssModules.path != "" -> config.services.nscd.enable;
+>          message = "Loading NSS modules from path ${config.system.nssModules.path} requires nscd being enabled.";
 
-When updating, the old authentication method is used. With a new installation it is used `unix_socket` authentication.
+The later version didn't interpolate `config.system.nssModules.path` anymore, so it was harder to figure out what nss modules were configured. I'll change this to the following:
+
+> "Loading NSS modules from system.nssModules (${config.system.nssModules.path}) requires services.nscd.enable being set to true."
