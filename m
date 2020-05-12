@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nottetris2: init at 2.0
-Date: Tue, 12 May 2020 19:40:03 +0000
-Message-ID: <87028.c627551443@nixpkgs.nixlore.dev>
-In-Reply-To: <87028@nixpkgs.nixlore.dev>
-References: <87028@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_[20.03]_inkscape:_0.92.4_=E2=86=92_0.92.5?=
+Date: Tue, 12 May 2020 19:51:52 +0000
+Message-ID: <86952.c627557333@nixpkgs.nixlore.dev>
+In-Reply-To: <86952@nixpkgs.nixlore.dev>
+References: <86952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87028#issuecomment-627551443
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86952#issuecomment-627557333
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash down to one commit.
+How to know if this is OK to backport?
