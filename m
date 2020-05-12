@@ -1,17 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 0.16.0 -> 0.17.1
-Date: Tue, 12 May 2020 21:51:37 +0000
-Message-ID: <87638.c627617690@nixpkgs.nixlore.dev>
-In-Reply-To: <87638@nixpkgs.nixlore.dev>
-References: <87638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimUtils: customize accepts alternate {g}vimExecutable value
+Date: Tue, 12 May 2020 22:19:15 +0000
+Message-ID: <87639.rc424066573@nixpkgs.nixlore.dev>
+In-Reply-To: <87639.patch.b6a3f8d2cde3@nixpkgs.nixlore.dev>
+References: <87639@nixpkgs.nixlore.dev> <87639.patch.b6a3f8d2cde3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87638#issuecomment-627617690
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87639#discussion_r424066573
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could disable jemalloc support for static builds in the meantime.
+> diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
+> @@ -399,9 +399,11 @@ rec {
+>        wrapGui ? false,
+>        vimExecutableName ? name,
+>        gvimExecutableName ? (lib.concatStrings [ "g" name ]),
+> +      vimExecutable ? "vim",
+> +      gvimExecutable ? "gvim",
 
-Not sure if that would work. There are other non-optional vendored libraries like uriparser.
+```suggestion
+```
