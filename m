@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: include systemd power management
-Date: Tue, 12 May 2020 11:54:46 +0000
-Message-ID: <73530.merged.1589284486@nixpkgs.nixlore.dev>
-In-Reply-To: <73530@nixpkgs.nixlore.dev>
-References: <73530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yq: 2.8.1 -> 2.9.2
+Date: Tue, 12 May 2020 19:12:26 +0000
+Message-ID: <73424.c627537746@nixpkgs.nixlore.dev>
+In-Reply-To: <73424@nixpkgs.nixlore.dev>
+References: <73424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73530
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73424#issuecomment-627537746
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6f90e4f9e62b333d7439dc2f6d86adad9a181b1.
+Thanks @drewrisinger, I added you as co-author and updated to the latest version from yesterday.
+
+Tested again with ./result/bin/yq . somefile.yml and ./result/bin/xq . somefile.xml.
+
+cc @womfoo
