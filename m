@@ -1,31 +1,35 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minetest: 5.1.1 -> 5.2.0
-Date: Tue, 12 May 2020 19:17:17 +0000
-Message-ID: <87693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minetest: 5.1.1 -> 5.2.0
+Date: Tue, 12 May 2020 19:17:18 +0000
+Message-ID: <87693.patch.5dcb627751d9@nixpkgs.nixlore.dev>
+In-Reply-To: <87693@nixpkgs.nixlore.dev>
+References: <87693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87693/commits/5dcb627751d9572aee831a50048fb29f6aa18585
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87693
-base-commit: d623b3cb071f87c59c2e5ccd73ed8ab74887445a
+ pkgs/games/minetest/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+index b2d958c5e090..db36b43ea299 100644
+--- a/pkgs/games/minetest/default.nix
++++ b/pkgs/games/minetest/default.nix
+@@ -76,9 +76,9 @@ let
+   };
+ 
+   v5 = {
+-    version = "5.1.1";
+-    sha256 = "0cjj63333b7j4ydfq0h9yc6d2jvmyjd7n7zbd08yrf0rcibrj2k0";
+-    dataSha256 = "1r9fxz2j24q74a9injvbxbf2xk67fzabv616i676zw2cvgv9hn39";
++    version = "5.2.0";
++    sha256 = "0pj9hkxwc1vzng2khbixi79557sbawf6mqkzl589jciyqa7jqkv1";
++    dataSha256 = "1kjz7x3xiqqnpyrd6339a139pbdxx31c4qpg8pmns410hsm8i358";
+   };
+ 
+ in {
