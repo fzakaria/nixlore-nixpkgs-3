@@ -1,30 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: Add missing include path to pkg-config files
-Date: Mon, 11 May 2020 23:27:03 +0000
-Message-ID: <86317.rc423376108@nixpkgs.nixlore.dev>
-In-Reply-To: <86317.patch.ee5975319b14@nixpkgs.nixlore.dev>
-References: <86317@nixpkgs.nixlore.dev> <86317.patch.ee5975319b14@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config interacts badly with swapDevices.*.randomEncryption.enable=true
+Date: Tue, 12 May 2020 00:57:24 +0000
+Message-ID: <86353.c627044919@nixpkgs.nixlore.dev>
+In-Reply-To: <86353@nixpkgs.nixlore.dev>
+References: <86353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86317#discussion_r423376108
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86353#issuecomment-627044919
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-> @@ -67,6 +67,7 @@ let
->          ./qtbase.patch.d/0010-qtbase-qtpluginpath.patch
->          ./qtbase.patch.d/0011-qtbase-assert.patch
->          ./qtbase.patch.d/0012-fix-header_module.patch
-> +        ./qtbase.patch.d/0014-qtbase-pkg-config.patch
+@buckley310 Sounds good as far as I can tell.
 
-We really need to start writing comments.
-
-```suggestion
-
-        # Ensure -I${includedir} in Cflags in pkg-config files.
-        # See https://github.com/NixOS/nixpkgs/issues/52457
-        ./qtbase.patch.d/0014-qtbase-pkg-config.patch
-
-```
+I still think it would be simpler to put filesystems and swap in `configuration.nix` rather than `hardware-configuration.nix`, so that `nixos-generate-config` just doesn't touch that stuff after the initial install. But maybe there's a reason I'm not thinking of for having it the way it is.
