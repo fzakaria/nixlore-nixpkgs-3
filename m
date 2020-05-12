@@ -1,15 +1,15 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `hardware.enableAllFirmware` fails due to bad apple link when installing facetimehd firmware
-Date: Tue, 12 May 2020 07:20:56 +0000
-Message-ID: <73368.closed.1589268056@nixpkgs.nixlore.dev>
-In-Reply-To: <73368@nixpkgs.nixlore.dev>
-References: <73368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: include systemd power management
+Date: Tue, 12 May 2020 11:54:46 +0000
+Message-ID: <73530.merged.1589284486@nixpkgs.nixlore.dev>
+In-Reply-To: <73530@nixpkgs.nixlore.dev>
+References: <73530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73368
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73530
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d6f90e4f9e62b333d7439dc2f6d86adad9a181b1.
