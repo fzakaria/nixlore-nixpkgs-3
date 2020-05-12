@@ -1,21 +1,31 @@
-From: "yacinehmito" <yacinehmito@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoctor: fix dangling ascidoctor-safe symlink
-Date: Tue, 12 May 2020 11:36:20 +0000
-Message-ID: <87646.r409952455@nixpkgs.nixlore.dev>
-In-Reply-To: <87646@nixpkgs.nixlore.dev>
-References: <87646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cri-o: drop flavor
+Date: Tue, 12 May 2020 11:38:19 +0000
+Message-ID: <87660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87646#pullrequestreview-409952455
-X-GitHub-Login: yacinehmito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87660
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-I guess they removed the executable.
-If it's not working right now this change won't make it worse anyway. Also, one can access safe mode with the `--safe` argument anyway.
-:shipit:
+###### Things done
 
-Reviewed-by: yacinehmito <yacinehmito@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87660
+base-commit: ebf030b4ff2dd73fb2a093fa23f1045120493dda
