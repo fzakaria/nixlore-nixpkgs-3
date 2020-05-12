@@ -1,15 +1,17 @@
-From: "dashmoho" <dashmoho@users.noreply.github.com>
+From: "martinbaillie" <martinbaillie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools the architecture of the generated image is amd64 while building on aarch64
-Date: Tue, 12 May 2020 21:50:40 +0000
-Message-ID: <87345.c627617311@nixpkgs.nixlore.dev>
-In-Reply-To: <87345@nixpkgs.nixlore.dev>
-References: <87345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: init at 1.1.61.0
+Date: Tue, 12 May 2020 21:54:41 +0000
+Message-ID: <87165.c627618924@nixpkgs.nixlore.dev>
+In-Reply-To: <87165@nixpkgs.nixlore.dev>
+References: <87165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87345#issuecomment-627617311
-X-GitHub-Login: dashmoho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87165#issuecomment-627618924
+X-GitHub-Login: martinbaillie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is already fixed in 20.03 by 8166bc934b254d61ea059f63764632fc2785d9da. Can you try this version?
+My apologies. I hastily searched nixpkgs `master` but didn't think to check for old PRs.
+
+I can do the work to rename to match AUR and also edit maintainers to add you @socksy (if that's ok?)
