@@ -1,17 +1,15 @@
-From: "titanous" <titanous@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makemkv: 1.15.0 -> 1.15.1
-Date: Tue, 12 May 2020 15:38:57 +0000
-Message-ID: <87647.r410171553@nixpkgs.nixlore.dev>
-In-Reply-To: <87647@nixpkgs.nixlore.dev>
-References: <87647@nixpkgs.nixlore.dev>
+Subject: Re: Thunderbird U2F support doesn't work
+Date: Tue, 12 May 2020 15:40:14 +0000
+Message-ID: <87642.c627424324@nixpkgs.nixlore.dev>
+In-Reply-To: <87642@nixpkgs.nixlore.dev>
+References: <87642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87647#pullrequestreview-410171553
-X-GitHub-Login: titanous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87642#issuecomment-627424324
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: titanous <titanous@users.noreply.github.com>
+Maybe we should default `hardware.u2f.enable` to on, or just remove the toggle entirely. Does it increase closure size significantly?
