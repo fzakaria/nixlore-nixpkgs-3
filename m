@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mdx:_1.5.0_=E2=86=92_1.6.0?=
-Date: Tue, 12 May 2020 18:36:59 +0000
-Message-ID: <87474.merged.1589308619@nixpkgs.nixlore.dev>
-In-Reply-To: <87474@nixpkgs.nixlore.dev>
-References: <87474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: strip more things in cross
+Date: Tue, 12 May 2020 19:29:58 +0000
+Message-ID: <87435.rc423980992@nixpkgs.nixlore.dev>
+In-Reply-To: <87435.rc423443915@nixpkgs.nixlore.dev>
+References: <87435@nixpkgs.nixlore.dev> <87435.rc423443915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87474
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87435#discussion_r423980992
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6e330cf7c9bd185f38549c3f820065be0537c43.
+> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+> @@ -159,6 +159,8 @@ let
+>          # into $dev/lib/perl5/cross_perl/${version}.
+>          wrapProgram $dev/bin/perl --prefix PERL5LIB : \
+>            "$dev/lib/perl5/cross_perl/${version}:$out/lib/perl5/${version}:$out/lib/perl5/${version}/$runtimeArch"
+> +
+> +        $STRIP $dev/bin/perl
+
+right that would be a no-op
