@@ -1,15 +1,18 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Modify buildGoModules to use -mod=vendor instead of the go package cache.
-Date: Tue, 12 May 2020 01:25:15 +0000
-Message-ID: <86376.c627053038@nixpkgs.nixlore.dev>
-In-Reply-To: <86376@nixpkgs.nixlore.dev>
-References: <86376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gleam: 0.7.1 -> 0.8.0
+Date: Tue, 12 May 2020 01:52:39 +0000
+Message-ID: <86304.c627060362@nixpkgs.nixlore.dev>
+In-Reply-To: <86304@nixpkgs.nixlore.dev>
+References: <86304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376#issuecomment-627053038
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86304#issuecomment-627060362
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebasing off master, then seeing if I can hack tinygo togethor.
+Result of `nixpkgs-review pr 86304` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+- gleam
