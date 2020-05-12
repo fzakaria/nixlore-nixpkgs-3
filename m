@@ -1,15 +1,20 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab-runner: support multiple services
-Date: Tue, 12 May 2020 12:27:10 +0000
-Message-ID: <86561.c627311020@nixpkgs.nixlore.dev>
-In-Reply-To: <86561@nixpkgs.nixlore.dev>
-References: <86561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
+Date: Tue, 12 May 2020 12:48:37 +0000
+Message-ID: <86900.c627321278@nixpkgs.nixlore.dev>
+In-Reply-To: <86900@nixpkgs.nixlore.dev>
+References: <86900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86561#issuecomment-627311020
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#issuecomment-627321278
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@max-wittig this config is working fine on my server. Please check the logs: `journalctl -u gitlab-runner.service`.
+@GrahamcOfBorg test mariadb-galera-mariabackup
+@GrahamcOfBorg test mariadb-galera-rsync
+@GrahamcOfBorg test mysql
+@GrahamcOfBorg test mysql-autobackup
+@GrahamcOfBorg test mysql-backup
+@GrahamcOfBorg test mysql-replication
