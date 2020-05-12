@@ -1,33 +1,33 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "Gaelan Steele" <gbs@canishe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kexectools: always pass host and target to configure
-Date: Tue, 12 May 2020 18:57:35 +0000
-Message-ID: <87690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kexectools: always pass host and target to configure
+Date: Tue, 12 May 2020 18:57:36 +0000
+Message-ID: <87690.patch.b6beb43dd7c2@nixpkgs.nixlore.dev>
+In-Reply-To: <87690@nixpkgs.nixlore.dev>
+References: <87690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87690/commits/b6beb43dd7c20e34d3d9e2078b0fa2945009c9b9
 X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes #56290.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87690
-base-commit: c89072465c75c1a9acf51d623cdbc51d1f37c168
+ pkgs/os-specific/linux/kexectools/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kexectools/default.nix b/pkgs/os-specific/linux/kexectools/default.nix
+index b1abf50f5f1f..a70cb2e087fc 100644
+--- a/pkgs/os-specific/linux/kexectools/default.nix
++++ b/pkgs/os-specific/linux/kexectools/default.nix
+@@ -14,6 +14,9 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "format" "pic" "relro" "pie" ];
+ 
++  # Prevent kexec-tools from using uname to detect target, which is wrong in
++  # cases like compiling for aarch32 on aarch64
++  configurePlatforms = [ "build" "host" ];
+   configureFlags = [ "BUILD_CC=${buildPackages.stdenv.cc.targetPrefix}cc" ];
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   buildInputs = [ zlib ];
