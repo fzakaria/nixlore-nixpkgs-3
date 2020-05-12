@@ -1,23 +1,27 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blockbook: 0.3.2 -> 0.3.3
-Date: Tue, 12 May 2020 09:32:29 +0000
-Message-ID: <86957.rc423596704@nixpkgs.nixlore.dev>
-In-Reply-To: <86957.rc423366241@nixpkgs.nixlore.dev>
-References: <86957@nixpkgs.nixlore.dev> <86957.rc423366241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
+Date: Tue, 12 May 2020 09:40:35 +0000
+Message-ID: <86900.rc423601719@nixpkgs.nixlore.dev>
+In-Reply-To: <86900.rc422957515@nixpkgs.nixlore.dev>
+References: <86900@nixpkgs.nixlore.dev> <86900.rc422957515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86957#discussion_r423596704
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#discussion_r423601719
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/blockbook/default.nix b/pkgs/servers/blockbook/default.nix
-> @@ -45,7 +51,7 @@ buildGoPackage rec {
->      description = "Trezor address/account balance backend";
->      homepage = "https://github.com/trezor/blockbook";
->      license = licenses.agpl3;
-> -    maintainers = with maintainers; [ mmahut ];
-> +    maintainers = with maintainers; [ mmahut maintainers."1000101" ];
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -61,6 +61,19 @@
+> [...]
+> +      MariaDB has been updated to 10.4, MariaDB Galera to 26.4.
+> +      Before you upgrade, it would be best to take a backup of your database.
+> +      For MariaDB Galera Cluster, see <link xlink:href="https://mariadb.com/kb/en/upgrading-from-mariadb-103-to-mariadb-104-with-galera-cluster/">Upgrading
+> +      from MariaDB 10.3 to MariaDB 10.4 with Galera Cluster</link> instead.
+> +      Before doing the upgrade read <link xlink:href="https://mariadb.com/kb/en/upgrading-from-mariadb-103-to-mariadb-104/#incompatible-changes-between-103-and-104">Incompatible
+> +      Changes Between 10.3 and 10.4</link>.
+> +      MariaDB 10.4 introduces a number of changes to the authentication process, intended to make things easier and more
+> +      intuitive. See <link xlink:href="https://mariadb.com/kb/en/authentication-from-mariadb-104/">Authentication from MariaDB 10.4</link>.
 
-Yeap, I am going to fix them in a separate PR.
+@flokli update release notes.
