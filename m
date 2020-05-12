@@ -1,45 +1,38 @@
-From: "Ethan Glasser-Camp" <ethan@betacantrips.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/manual: reword file-systems
-Date: Tue, 12 May 2020 17:00:29 +0000
-Message-ID: <87684.patch.b683d09256ca@nixpkgs.nixlore.dev>
-In-Reply-To: <87684@nixpkgs.nixlore.dev>
-References: <87684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgnurl: reduce size of closure. Remove unnecessary/old dependencies,
+Date: Tue, 12 May 2020 17:02:04 +0000
+Message-ID: <87685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87684/commits/b683d09256ca1900818615f4c1ec847fdbd5fbca
-X-GitHub-Login: glasserc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87685
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/configuration/file-systems.xml | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+use python3, remove groff, remove nghttp2.
 
-diff --git a/nixos/doc/manual/configuration/file-systems.xml b/nixos/doc/manual/configuration/file-systems.xml
-index 95d946365f3f..3ac02a975ebf 100644
---- a/nixos/doc/manual/configuration/file-systems.xml
-+++ b/nixos/doc/manual/configuration/file-systems.xml
-@@ -16,12 +16,17 @@
-     fsType = "ext4";
-   };
- </programlisting>
--  This will create the <filename>fstab</filename> entry and a
--  <command>systemd</command> unit file for the filesystem, as well as
--  automatically mount it, unless <literal>"noauto"</literal> is present in
--  <link linkend="opt-fileSystems._name__.options">options</link>.
-+  This will create an entry in <filename>/etc/fstab</filename>, which will
-+  generate a corresponding
-+  <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd.mount.html">systemd.mount</link>
-+  unit via
-+  <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd-fstab-generator.html">systemd-fstab-generator</link>.
-+  The filesystem will be mounted automatically unless
-+  <literal>"noauto"</literal> is present in <link
-+  linkend="opt-fileSystems._name__.options">options</link>.
-   <literal>"noauto"</literal> filesystems can be mounted explicitly using
--  <command>systemctl</command> e.g. <command>systemctl start data.mount</command>.
-+  <command>systemctl</command> e.g. <command>systemctl start
-+  data.mount</command>.
-   Mount points are created automatically if they don’t already exist. For
-   <option><link linkend="opt-fileSystems._name__.device">device</link></option>,
-   it’s best to use the topology-independent device aliases in
+###### Motivation for this change
+
+Reduction of closure size for gnurl and dependent packages
+
+###### Things done
+
+I haven't tested this, but I am the maintainer of the software and I have packaged it for various package managers, actively maintain the pkgsrc port of it.
+Note: you might want to test moving the perl dependency to the tests phase (as far as I am aware only running tests requires perl, and if it's not detected some things are skipped), and you might want to add py-impacket to the tests phase as it has been removed in-tree.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87685
+base-commit: 71e0a6fb1d06f8f04fe07a8b9c763ded8370f5cc
