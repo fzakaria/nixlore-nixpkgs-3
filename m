@@ -1,56 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vlc crashes with qgnomeplatform enabled
-Date: Tue, 12 May 2020 13:42:04 +0000
-Message-ID: <87667@nixpkgs.nixlore.dev>
+Subject: gnome-shell doesn't see new applications without restarting
+Date: Tue, 12 May 2020 13:43:10 +0000
+Message-ID: <87668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87667
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87668
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-On system with qt5 module and i3wm, vlc launched via dmenu crashes on file open
+When installing e.g. Slack in my user account, it creates the `slack.desktop` file in `.nix-profile/share/applications` and updates `mimeinfo.cache` as well.
+
+However, Gnome-shell doesn't know about these applications until you restart it (for normal users this means actually rebooting), a bit drastic.
 
 **To Reproduce**
 Steps to reproduce the behavior:
-```nix
-  services.xserver.windowManager.i3.enable = true;
-  qt5 = {
-    enable = true;
-    platformTheme = "gnome";
-    style = "adwaita-dark";
-  };
-  environment.systemPackages = with pkgs; [ vlc ];
-```
+1. Run gnome3 as your desktop
+2. get Slack in your profile (nix-env or home-manager)
+3. notice gnome-shell doesn't know about Slack
+
 **Expected behavior**
-Dialog should open. Instead there is an error
-```
-(vlc:13061): GLib-GIO-ERROR **: 16:32:34.604: Settings schema 'org.gtk.Settings.FileChooser' is not installed                                                                                                                                  
-vlc terminated by signal SIGTRAP (Trace or breakpoint trap) 
-```
+NixOS would kick gnome-shell into rescanning
+
+**Additional context**
+It could be that gnome-shell has listeners on the mimeinfo.cache files, but they don't work on NixOS since all store files are immutable and have the same mtime. Furthermore, the parent directories are symlinks.
+
+It seems to me that we need to patch gnome-shell to e.g. poll the inode of the cache files or fix the listener to understand trees of symlinks.
+
 **Notify maintainers**
-
-@worldofpeace @jtojnar
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.39, NixOS, 20.09.git.683c68232e9 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(gnidorah): `""`
- - channels(root): `"nixos-20.09pre222138.b3c3a0bd183"`
- - nixpkgs: `/home/gnidorah/tmp/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: qt5
-```
+      @hedning
+      @jtojnar
+      @worldofpeace
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87667
+GitHub: https://github.com/NixOS/nixpkgs/issues/87668
