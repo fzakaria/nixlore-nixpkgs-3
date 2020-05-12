@@ -1,25 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.qiskit: 0.18.2 -> 0.19.1
-Date: Tue, 12 May 2020 18:32:29 +0000
-Message-ID: <87631.r410315585@nixpkgs.nixlore.dev>
-In-Reply-To: <87631@nixpkgs.nixlore.dev>
-References: <87631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: 0.16.0 -> 0.17.1
+Date: Tue, 12 May 2020 18:34:44 +0000
+Message-ID: <87638.c627518807@nixpkgs.nixlore.dev>
+In-Reply-To: <87638@nixpkgs.nixlore.dev>
+References: <87638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87631#pullrequestreview-410315585
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87638#issuecomment-627518807
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/87631
-14 packages built:
-python27Packages.pylatexenc python37Packages.pylatexenc python37Packages.qasm2image python37Packages.qiskit python37Packages.qiskit-aer python37Packages.qiskit-aqua python37Packages.qiskit-ibmq-provider python37Packages.qiskit-ignis python37Packages.qiskit-terra python38Packages.pylatexenc python38Packages.qiskit-aer python38Packages.qiskit-aqua python38Packages.qiskit-ignis python38Packages.qiskit-terra
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@jonringer I think I will just disable the pyarrow support as per upstream
+https://github.com/scikit-hep/awkward-array/commit/220bd8df4b59ccdda8daab46643c34d802c3c9d5
+Note that `pythonPackages.awkward` is to be EOL and superseded by `pythonPackages.awkward1` sometime in the future.
