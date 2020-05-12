@@ -1,42 +1,32 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monolith: 2.2.4 -> 2.2.5
-Date: Tue, 12 May 2020 07:46:49 +0000
-Message-ID: <87648.patch.0581aa6ceb06@nixpkgs.nixlore.dev>
-In-Reply-To: <87648@nixpkgs.nixlore.dev>
-References: <87648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmer: 0.16.2 -> 0.17.0
+Date: Tue, 12 May 2020 08:02:26 +0000
+Message-ID: <87649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87648/commits/0581aa6ceb06c06f87fc36dcde0ecfa4f6d95ebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87649
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/monolith/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://github.com/wasmerio/wasmer/releases/tag/0.17.0
 
-diff --git a/pkgs/tools/backup/monolith/default.nix b/pkgs/tools/backup/monolith/default.nix
-index 046fe130ffb8..f3bcf82e5457 100644
---- a/pkgs/tools/backup/monolith/default.nix
-+++ b/pkgs/tools/backup/monolith/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "monolith";
--  version = "2.2.4";
-+  version = "2.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "Y2Z";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0am992dhqv0vpk4zsc9wwnbzhpdx98wm9dxi89bq2yr3l77lml3d";
-+    sha256 = "0w19szxzhwxbgnv4k618p8v29dhbar1fn433bsz1cr1apnrahmkn";
-   };
- 
--  cargoSha256 = "03nd8pzrd66rv12l7qr9i4kdrdr8hk1mz8ihvd982cjd2dlisipd";
-+  cargoSha256 = "06gc3cpx1m2f6fwrm8brw5nidg1v02q1qwqfxvv3xzmmczbw4345";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87649
+base-commit: 90c0191735bc729acd36e4ba72ef3ffd88f679c6
