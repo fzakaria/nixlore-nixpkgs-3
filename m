@@ -1,31 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlformat: 0.14.1 -> 0.14.2
-Date: Tue, 12 May 2020 03:06:36 +0000
-Message-ID: <87641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlformat: 0.14.1 -> 0.14.2
+Date: Tue, 12 May 2020 03:06:37 +0000
+Message-ID: <87641.patch.e8de2d83e7bb@nixpkgs.nixlore.dev>
+In-Reply-To: <87641@nixpkgs.nixlore.dev>
+References: <87641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87641/commits/e8de2d83e7bb6e1d877d511d3828d8a67f3a9528
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87641
-base-commit: f59b843a3b23121d2a74f76783220fce2bf2c346
+ pkgs/development/tools/ocaml/ocamlformat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+index 9a034a2b0473..c79f65b47a80 100644
+--- a/pkgs/development/tools/ocaml/ocamlformat/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+@@ -2,7 +2,7 @@
+ 
+ with ocamlPackages; buildDunePackage rec {
+   pname = "ocamlformat";
+-  version = "0.14.1";
++  version = "0.14.2";
+ 
+   minimumOCamlVersion = "4.06";
+ 
+@@ -10,7 +10,7 @@ with ocamlPackages; buildDunePackage rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-ppx/ocamlformat/releases/download/${version}/ocamlformat-${version}.tbz";
+-    sha256 = "03wn46xib63748157xchj7gflkw5000fcjw6n89h9g82q9slazaa";
++    sha256 = "16phz1sg9b070p6fm8d42j0piizg05vghdjmw8aj7xm82b1pm7sz";
+   };
+ 
+   buildInputs = [
