@@ -1,13 +1,13 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] linux_*_hardened: refactor update script
-Date: Tue, 12 May 2020 12:37:23 +0000
-Message-ID: <86074.rc423698179@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2020 13:21:28 +0000
+Message-ID: <86074.rc423727237@nixpkgs.nixlore.dev>
 In-Reply-To: <86074.rc423013807@nixpkgs.nixlore.dev>
 References: <86074@nixpkgs.nixlore.dev> <86074.rc423013807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86074#discussion_r423698179
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86074#discussion_r423727237
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            run(
 > +                "nix", "eval", "--impure", "--raw", "--expr", nix_version_expr,
 
-0c9b897241f
+Thanks!
