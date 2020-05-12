@@ -1,33 +1,39 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "sjau" <github.com@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] easysnap: unstable-2020-04-04 -> unstable-2020-05-12
-Date: Tue, 12 May 2020 03:19:24 +0000
-Message-ID: <87643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easysnap: unstable-2020-04-04 -> unstable-2022-06-03
+Date: Tue, 12 May 2020 03:19:25 +0000
+Message-ID: <87643.patch.64b2964fd08c@nixpkgs.nixlore.dev>
+In-Reply-To: <87643@nixpkgs.nixlore.dev>
+References: <87643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87643/commits/64b2964fd08cf18e2a7e6b04dd2f5000d7cfd69d
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The new version includes a format change that works together with Samba's Shadow Copy2, hence allowing to search for old versions within the snapshots. In addition some optimization has been made.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87643
-base-commit: fa81367e0199b2a11579e1e8ca5aed7f5ebd6ec0
+ pkgs/tools/backup/easysnap/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/backup/easysnap/default.nix b/pkgs/tools/backup/easysnap/default.nix
+index 815dedc998d5..c9b70ee3735d 100644
+--- a/pkgs/tools/backup/easysnap/default.nix
++++ b/pkgs/tools/backup/easysnap/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "easysnap";
+-  version = "unstable-2020-04-04";
++  version = "unstable-2022-06-03";
+ 
+   src = fetchFromGitHub {
+     owner = "sjau";
+     repo = "easysnap";
+-    rev = "26f89c0c3cda01e2595ee19ae5fb8518da25b4ef";
+-    sha256 = "1k49k1m7y8s099wyiiz8411i77j1156ncirynmjfyvdhmhcyp5rw";
++    rev = "5f961442315a6f7eb8ca5b705bd52fe1e6d7dc42";
++    sha256 = "sha256-jiKdpwuw0Oil0sxUr/3KJ6Nbfxh8DvBei0yy0nRM+Vs=";
+   };
+ 
+   installPhase = ''
