@@ -1,60 +1,68 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kicad-unstable: 2020-05-06 -> 2020-05-14
-Date: Tue, 12 May 2020 10:02:31 +0000
-Message-ID: <87656.patch.3edf532dee11@nixpkgs.nixlore.dev>
-In-Reply-To: <87656@nixpkgs.nixlore.dev>
-References: <87656@nixpkgs.nixlore.dev>
+Subject: Conflicting readline in lldb site-packages
+Date: Tue, 12 May 2020 10:49:04 +0000
+Message-ID: <87657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87656/commits/3edf532dee115e9499b69f270e939269dc1474f2
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87657
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/kicad/versions.nix    | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+I'm trying to run an old 2.7 applications (successfully, but I ran into this issue);
+Probably needs additional triage but;
 
-diff --git a/pkgs/applications/science/electronics/kicad/versions.nix b/pkgs/applications/science/electronics/kicad/versions.nix
-index 0ee1948b6edc..4a9ed0cb86dc 100644
---- a/pkgs/applications/science/electronics/kicad/versions.nix
-+++ b/pkgs/applications/science/electronics/kicad/versions.nix
-@@ -27,25 +27,25 @@
-   };
-   "kicad-unstable" = {
-     kicadVersion = {
--      version =			"2020-05-06";
-+      version =			"2020-05-14";
-       src = {
--        rev =			"c92181621e2e51dc8aae1bd9f4483bb3301ffaa5";
--        sha256 =		"0s50xn5gbjy7yxnp9yiynxvxi2mkcrp6yghgdzclpm40rnfyi0v5";
-+        rev =			"3b8465359135e9f6dea4b0a5fcb62377753fe890";
-+        sha256 =		"18xsg2s0pxx176rnblygq1f8xpmryw59lcjzm897gifz0sj0nhvx";
-       };
-     };
-     libVersion = {
--      version =			"2020-05-06";
-+      version =			"2020-05-14";
-       libSources = {
--        i18n.rev =		"f29cab831eb823165fa2c5efab5d9c9b443e62e2";
--        i18n.sha256 =		"0cc0zvpml75yxphay3281f762ls08fzvv538cd5hmkr8xqlj3vbi";
--        symbols.rev =		"d4245ae8cf633095a0994ab01492bd56cd124112";
--        symbols.sha256 =	"11pynjgji3skw42q5mryz98f8z418k43jy6s2k90w6jv638z3cb0";
-+        i18n.rev =		"c4460d0d8e1075691d43dc928ffc332fa1282592";
-+        i18n.sha256 =		"1gkrbfyfzsr5q7sahhlyhgfpfwm6b83lzf0q1v854gwxdfabvi0y";
-+        symbols.rev =		"614b5f6256fbae82c2bba399086506bbe435bd94";
-+        symbols.sha256 =	"10ix3wdcl832r4ha5q8phpx8j97gzngb41nczdli1qkhjmiw9y8r";
-         templates.rev =		"7db8d4d0ea0711f1961d117853547fb3edbc3857";
-         templates.sha256 =	"1hppcsrkn4dk6ggby6ckh0q65qxkywrbyxa4lwpaf7pxjyv498xg";
--        footprints.rev =	"3bff23ee339bc48490bb39deba5d8b2f1f42733e";
--        footprints.sha256 =	"0430r8k49ib6w1sjr8fx42szbz960yhlzg4w80jl5bwasq67nqwd";
--        packages3d.rev =	"889a3dd550233ec51baed4a04a01d4cc64a8d747";
--        packages3d.sha256 =	"152zv4j51v8skqlvrabblpcqpbn5yf3grisjj8vnwf7kdd41chb2";
-+        footprints.rev =	"240804c6c89b66af808379e1fc94ea6011433cbe";
-+        footprints.sha256 =	"1jh71004lrn7bl384zfmbqqdbs28gjb6diwn6hyb587jpivdnl3g";
-+        packages3d.rev =	"9b560cf94a35b692ca516d37bdaf392ce10e549d";
-+        packages3d.sha256 =	"0b9jglf77fy0n0r8xs4yqkv6zvipyfvp0z5dnqlzp32csy5aqpi1";
-       };
-     };
-   };
+It looks like if you add the lldb python bindings to PYTHONPATH, that breaks something in readline, because trying to tab complete in pudb (python debugger frontend, unrelated to lldb) breaks.
+
+I think this may have something to do with the readline.so in the site-packages of the lldb library, because if I copy the output and remove that library, pudb works fine again.
+
+The repro is with 19.09 but given that this is a bit obscure it might exist on newer versions, which is why I'm filing the issue.
+
+repro:
+```
+nix-shell -I nixpkgs=channel:nixos-19.09 -p "python27.withPackages (p: [ p.pudb ])" lldb --run 'PYTHONPATH="$PYTHONPATH":$(nix-build -I nixpkgs=channel:nixos-19.09 --no-link "<nixpkgs>" -A lldb)/lib/python2.7/site-packages python -c "import pudb; pu.db"'
+```
+Error:
+```
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/nix/store/0yz15vp6xvaixrkls7y85r65d95jc0m4-python-2.7.17/lib/python2.7/bdb.py", line 53, in trace_dispatch
+    return self.dispatch_return(frame, arg)
+  File "/nix/store/0yz15vp6xvaixrkls7y85r65d95jc0m4-python-2.7.17/lib/python2.7/bdb.py", line 88, in dispatch_return
+    self.user_return(frame, arg)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/pudb/debugger.py", line 425, in user_return
+    self.interaction(frame)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/pudb/debugger.py", line 378, in interaction
+    show_exc_dialog=show_exc_dialog)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/pudb/debugger.py", line 2147, in call_with_ui
+    return f(*args, **kwargs)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/pudb/debugger.py", line 2399, in interaction
+    self.event_loop()
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/pudb/debugger.py", line 2365, in event_loop
+    toplevel.keypress(self.size, k)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/pudb/ui_tools.py", line 107, in keypress
+    result = self._w.keypress(size, key)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/urwid/container.py", line 1131, in keypress
+    return self.body.keypress( (maxcol, remaining), key )
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/urwid/container.py", line 2271, in keypress
+    key = w.keypress((mc,) + size[1:], key)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/urwid/container.py", line 1590, in keypress
+    key = self.focus.keypress(tsize, key)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/pudb/ui_tools.py", line 107, in keypress
+    result = self._w.keypress(size, key)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/urwid/container.py", line 1590, in keypress
+    key = self.focus.keypress(tsize, key)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/urwid/container.py", line 2271, in keypress
+    key = w.keypress((mc,) + size[1:], key)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/pudb/ui_tools.py", line 103, in keypress
+    result = handler(self, size, key)
+  File "/nix/store/b4cz5ssdcss8q137qfn3zbbpv80vyab1-python-2.7.17-env/lib/python2.7/site-packages/pudb/debugger.py", line 1495, in cmdline_tab_complete
+    from rlcompleter import Completer
+  File "/nix/store/0yz15vp6xvaixrkls7y85r65d95jc0m4-python-2.7.17/lib/python2.7/rlcompleter.py", line 172, in <module>
+    readline.set_completer(Completer().complete)
+AttributeError: 'module' object has no attribute 'set_completer'
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87657
