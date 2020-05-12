@@ -1,17 +1,27 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "ccellado" <ccellado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unrpa: init at 2.3.0
-Date: Tue, 12 May 2020 19:09:45 +0000
-Message-ID: <87677.c627536481@nixpkgs.nixlore.dev>
-In-Reply-To: <87677@nixpkgs.nixlore.dev>
-References: <87677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glpaper: init at unstable-2020-03-30
+Date: Tue, 12 May 2020 19:11:13 +0000
+Message-ID: <87689.rc423970526@nixpkgs.nixlore.dev>
+In-Reply-To: <87689.rc423969274@nixpkgs.nixlore.dev>
+References: <87689@nixpkgs.nixlore.dev> <87689.rc423969274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87677#issuecomment-627536481
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87689#discussion_r423970526
+X-GitHub-Login: ccellado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, commit message should be the `install-path: message`, so:
+> diff --git a/pkgs/development/tools/glpaper/default.nix b/pkgs/development/tools/glpaper/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    pixman libxkbcommon
+> +    libX11
+> +    libGL libglvnd
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "GLPaper is a wallpaper program for wlroots based wayland compositors such as sway that allows you to render glsl shaders as your wallpaper";
+> +    homepage    = "https://bitbucket.org/Scoopta/glpaper";
 
-Is this documented anywhere? [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) says it should be `pkg-name`.
+No info, but it looks like it.
