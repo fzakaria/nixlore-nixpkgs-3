@@ -1,17 +1,24 @@
-From: "martinbaillie" <martinbaillie@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: init at 1.1.61.0
-Date: Tue, 12 May 2020 21:54:41 +0000
-Message-ID: <87165.c627618924@nixpkgs.nixlore.dev>
-In-Reply-To: <87165@nixpkgs.nixlore.dev>
-References: <87165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgres: Do not log timestamp
+Date: Tue, 12 May 2020 22:43:30 +0000
+Message-ID: <87219.rc424075395@nixpkgs.nixlore.dev>
+In-Reply-To: <87219.rc422709125@nixpkgs.nixlore.dev>
+References: <87219@nixpkgs.nixlore.dev> <87219.rc422709125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87165#issuecomment-627618924
-X-GitHub-Login: martinbaillie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87219#discussion_r424075395
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My apologies. I hastily searched nixpkgs `master` but didn't think to check for old PRs.
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -192,6 +193,17 @@ in
+>          '';
+>        };
+>  
+> +      logLinePrefix = mkOption {
+> +        type = types.str;
+> +        default = "[%p] ";
 
-I can do the work to rename to match AUR and also edit maintainers to add you @socksy (if that's ok?)
+Uhm, AFAICS on my machine, journald doesn't show the parent's PID on each log-line, I'm using systemd 245 though.
