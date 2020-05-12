@@ -1,15 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: coverage: 4.5.4 -> 5.1
-Date: Tue, 12 May 2020 18:17:13 +0000
-Message-ID: <87430.c627509553@nixpkgs.nixlore.dev>
-In-Reply-To: <87430@nixpkgs.nixlore.dev>
-References: <87430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generators: 1.0.0 -> 1.1.0
+Date: Tue, 12 May 2020 18:24:11 +0000
+Message-ID: <87539.c627513080@nixpkgs.nixlore.dev>
+In-Reply-To: <87539@nixpkgs.nixlore.dev>
+References: <87539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87430#issuecomment-627509553
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87539#issuecomment-627513080
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like there's a major regression with cffi in staging right now
+Result of `nixpkgs-review pr 87539` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- nixos-generators
