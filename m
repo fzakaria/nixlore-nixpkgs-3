@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mitchellh" <mitchellh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilda: 1.5.0 -> 1.5.1
-Date: Tue, 12 May 2020 21:30:54 +0000
-Message-ID: <87559.merged.1589319054@nixpkgs.nixlore.dev>
-In-Reply-To: <87559@nixpkgs.nixlore.dev>
-References: <87559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimUtils: customize accepts alternate {g}vimExecutable value
+Date: Tue, 12 May 2020 21:38:42 +0000
+Message-ID: <87639.c627612456@nixpkgs.nixlore.dev>
+In-Reply-To: <87639@nixpkgs.nixlore.dev>
+References: <87639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87559
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87639#issuecomment-627612456
+X-GitHub-Login: mitchellh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81f5a8ada33aa26f0eee2e4e8b1165dd8f5c4d9f.
+> Those are the two ends of the complexity spectrum, with your solution living somewhere in the middle. I think I'd favor the simplest option, configuring vim is already complicated enough.
+
+What do you view as the “simplest”? I’m fine with whatever you think should be done and I’m happy to make those changes.
