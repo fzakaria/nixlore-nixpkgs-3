@@ -1,24 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: pre7346_5e7ccdc9 -> pre7534_b92f58f6
-Date: Tue, 12 May 2020 13:34:32 +0000
-Message-ID: <87663.rc423736841@nixpkgs.nixlore.dev>
-In-Reply-To: <87663.rc423727046@nixpkgs.nixlore.dev>
-References: <87663@nixpkgs.nixlore.dev> <87663.rc423727046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: evils-devils -> evils
+Date: Tue, 12 May 2020 13:34:38 +0000
+Message-ID: <87666.merged.1589290478@nixpkgs.nixlore.dev>
+In-Reply-To: <87666@nixpkgs.nixlore.dev>
+References: <87666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87663#discussion_r423736841
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87666
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -39,7 +41,8 @@ common =
->  
->        nativeBuildInputs =
->          [ pkgconfig ]
-> -        ++ lib.optionals is24 [ autoreconfHook autoconf-archive bison flex libxml2 libxslt docbook5 docbook_xsl_ns jq ];
-> +        ++ lib.optionals is24 [ autoreconfHook autoconf-archive bison flex libxml2 libxslt
-> +                                docbook5 docbook_xsl_ns jq gmock git mercurial ];
-
-Done.
+Merged into master as 6be178c50145853789d0c992fc5e6cee35308609.
