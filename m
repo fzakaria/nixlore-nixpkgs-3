@@ -1,17 +1,18 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makemkv: 1.15.0 -> 1.15.1
-Date: Tue, 12 May 2020 19:00:44 +0000
-Message-ID: <87647.r410336253@nixpkgs.nixlore.dev>
-In-Reply-To: <87647@nixpkgs.nixlore.dev>
-References: <87647@nixpkgs.nixlore.dev>
+Subject: Re: `networking.domain` is ignored
+Date: Tue, 12 May 2020 19:01:29 +0000
+Message-ID: <87633.c627532281@nixpkgs.nixlore.dev>
+In-Reply-To: <87633@nixpkgs.nixlore.dev>
+References: <87633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87647#pullrequestreview-410336253
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87633#issuecomment-627532281
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@blitz yes, unfortunately the current behaviour is far from ideal :o
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+There's already #10183 (and probably other PRs/issues) so I'll close this issue to avoid splitting the discussion, but thanks for the report.
+My attempt to fix this was #76542. It worked for me and I didn't see any big issues with that approach, but others seem to prefer using `nss-myhostname` instead (but I didn't have time to have another look at this).
