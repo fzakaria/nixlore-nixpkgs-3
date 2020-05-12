@@ -1,335 +1,187 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pkg-config-wrapper: Init
-Date: Tue, 12 May 2020 22:41:03 +0000
-Message-ID: <87705.patch.c71ab32a678a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] treewide: pkg-config has `targetPrefix`
+Date: Tue, 12 May 2020 22:41:04 +0000
+Message-ID: <87705.patch.ee8cfe4bf331@nixpkgs.nixlore.dev>
 In-Reply-To: <87705@nixpkgs.nixlore.dev>
 References: <87705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87705/commits/c71ab32a678a98ce1ec069956bc55d6ea606f55c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87705/commits/ee8cfe4bf3319e4eb30ab3be6bf890f615f89453
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes longstanding build issues
 ---
- .../pkg-config-wrapper/add-flags.sh           |  12 ++
- .../pkg-config-wrapper/default.nix            | 117 ++++++++++++++++++
- .../pkg-config-wrapper/pkg-config-wrapper.sh  |  21 ++++
- .../pkg-config-wrapper/setup-hook.sh          |  29 +++++
- .../python-modules/pkgconfig/default.nix      |   2 +-
- .../tools/misc/pkg-config/default.nix         |   2 -
- .../tools/misc/pkg-config/setup-hook.sh       |   6 -
- pkgs/test/cross/default.nix                   |  14 +++
- pkgs/top-level/all-packages.nix               |  17 ++-
- 9 files changed, 208 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/build-support/pkg-config-wrapper/add-flags.sh
- create mode 100644 pkgs/build-support/pkg-config-wrapper/default.nix
- create mode 100644 pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh
- create mode 100644 pkgs/build-support/pkg-config-wrapper/setup-hook.sh
- delete mode 100644 pkgs/development/tools/misc/pkg-config/setup-hook.sh
+ pkgs/applications/editors/mg/default.nix              | 2 +-
+ pkgs/applications/graphics/ImageMagick/7.0.nix        | 2 +-
+ pkgs/applications/graphics/ImageMagick/default.nix    | 4 ++--
+ pkgs/applications/misc/stupidterm/default.nix         | 2 +-
+ pkgs/build-support/dotnetbuildhelpers/default.nix     | 2 +-
+ pkgs/development/libraries/ffmpeg/generic.nix         | 1 -
+ pkgs/development/libraries/gtkd/default.nix           | 2 +-
+ pkgs/development/python-modules/pkgconfig/default.nix | 2 +-
+ pkgs/development/python-modules/zstd/default.nix      | 2 +-
+ pkgs/os-specific/linux/batman-adv/alfred.nix          | 2 +-
+ pkgs/os-specific/linux/batman-adv/batctl.nix          | 2 +-
+ pkgs/tools/networking/openconnect_pa/default.nix      | 2 +-
+ 12 files changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/build-support/pkg-config-wrapper/add-flags.sh b/pkgs/build-support/pkg-config-wrapper/add-flags.sh
-new file mode 100644
-index 000000000000..35ecf62ca230
---- /dev/null
-+++ b/pkgs/build-support/pkg-config-wrapper/add-flags.sh
-@@ -0,0 +1,12 @@
-+# See cc-wrapper for comments.
-+var_templates_list=(
-+    PKG_CONFIG_PATH
-+)
-+
-+accumulateRoles
-+
-+for var in "${var_templates_list[@]}"; do
-+    mangleVarList "$var" ${role_suffixes[@]+"${role_suffixes[@]}"}
-+done
-+
-+export NIX_PKG_CONFIG_WRAPPER_FLAGS_SET_@suffixSalt@=1
-diff --git a/pkgs/build-support/pkg-config-wrapper/default.nix b/pkgs/build-support/pkg-config-wrapper/default.nix
-new file mode 100644
-index 000000000000..87efc3b18aa8
---- /dev/null
-+++ b/pkgs/build-support/pkg-config-wrapper/default.nix
-@@ -0,0 +1,117 @@
-+# The wrapper script ensures variables like PKG_CONFIG_PATH and
-+# PKG_CONFIG_PATH_FOR_BUILD work properly.
-+
-+{ stdenvNoCC
-+, buildPackages
-+, pkg-config
-+, propagateDoc ? pkg-config != null && pkg-config ? man
-+, extraPackages ? [], extraBuildCommands ? ""
-+}:
-+
-+with stdenvNoCC.lib;
-+
-+let
-+  stdenv = stdenvNoCC;
-+  inherit (stdenv) hostPlatform targetPlatform;
-+
-+  # Prefix for binaries. Customarily ends with a dash separator.
-+  #
-+  # TODO(@Ericson2314) Make unconditional, or optional but always true by
-+  # default.
-+  targetPrefix = stdenv.lib.optionalString (targetPlatform != hostPlatform)
-+                                        (targetPlatform.config + "-");
-+
-+  # See description in cc-wrapper.
-+  suffixSalt = replaceStrings ["-" "."] ["_" "_"] targetPlatform.config;
-+
-+in
-+
-+stdenv.mkDerivation {
-+  pname = targetPrefix + pkg-config.pname + "-wrapper";
-+  inherit (pkg-config) version;
-+
-+  preferLocalBuild = true;
-+
-+  shell = getBin stdenvNoCC.shell + stdenvNoCC.shell.shellPath or "";
-+
-+  inherit targetPrefix suffixSalt;
-+
-+  outputs = [ "out" ] ++ optionals propagateDoc [ "man" ];
-+
-+  passthru = {
-+    inherit pkg-config;
-+  };
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+
-+  unpackPhase = ''
-+    src=$PWD
-+  '';
-+
-+  installPhase =
-+    ''
-+      mkdir -p $out/bin $out/nix-support
-+
-+      wrap() {
-+        local dst="$1"
-+        local wrapper="$2"
-+        export prog="$3"
-+        substituteAll "$wrapper" "$out/bin/$dst"
-+        chmod +x "$out/bin/$dst"
-+      }
-+
-+      echo $pkg-config > $out/nix-support/orig-pkg-config
-+
-+      wrap ${targetPrefix}pkg-config ${./pkg-config-wrapper.sh} "${getBin pkg-config}/bin/pkg-config"
-+    '';
-+
-+  strictDeps = true;
-+
-+  wrapperName = "PKG_CONFIG_WRAPPER";
-+
-+  setupHooks = [
-+    ../setup-hooks/role.bash
-+    ./setup-hook.sh
-+  ];
-+
-+  postFixup =
-+    ''
-+
-+      ##
-+      ## User env support
-+      ##
-+
-+      # Propagate the underling unwrapped pkg-config so that if you
-+      # install the wrapper, you get anything else it might provide.
-+      printWords ${pkg-config} > $out/nix-support/propagated-user-env-packages
-+    ''
-+
-+    + optionalString propagateDoc ''
-+      ##
-+      ## Man page and info support
-+      ##
-+
-+      ln -s ${pkg-config.man} $man
-+    ''
-+
-+    + ''
-+      substituteAll ${./add-flags.sh} $out/nix-support/add-flags.sh
-+      substituteAll ${../wrapper-common/utils.bash} $out/nix-support/utils.bash
-+
-+      ##
-+      ## Extra custom steps
-+      ##
-+    ''
-+
-+    + extraBuildCommands;
-+
-+  meta =
-+    let pkg-config_ = if pkg-config != null then pkg-config else {}; in
-+    (if pkg-config_ ? meta then removeAttrs pkg-config.meta ["priority"] else {}) //
-+    { description =
-+        stdenv.lib.attrByPath ["meta" "description"] "pkg-config" pkg-config_
-+        + " (wrapper script)";
-+      priority = 10;
-+  };
-+}
-diff --git a/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh b/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh
-new file mode 100644
-index 000000000000..f7c7429eb0b3
---- /dev/null
-+++ b/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh
-@@ -0,0 +1,21 @@
-+#! @shell@
-+set -eu -o pipefail +o posix
-+shopt -s nullglob
-+
-+if (( "${NIX_DEBUG:-0}" >= 7 )); then
-+    set -x
-+fi
-+
-+source @out@/nix-support/utils.bash
-+
-+if [ -z "${NIX_PKG_CONFIG_WRAPPER_FLAGS_SET_@suffixSalt@:-}" ]; then
-+    source @out@/nix-support/add-flags.sh
-+fi
-+
-+if (( ${#role_suffixes[@]} > 0 )); then
-+	# replace env var with nix-modified one
-+    PKG_CONFIG_PATH=$PKG_CONFIG_PATH_@suffixSalt@ exec @prog@ "$@"
-+else
-+	# pkg-config isn't a bonafied dependency so ignore setup hook entirely
-+	exec @prog@ "$@"
-+fi
-diff --git a/pkgs/build-support/pkg-config-wrapper/setup-hook.sh b/pkgs/build-support/pkg-config-wrapper/setup-hook.sh
-new file mode 100644
-index 000000000000..12b9af5e5837
---- /dev/null
-+++ b/pkgs/build-support/pkg-config-wrapper/setup-hook.sh
-@@ -0,0 +1,29 @@
-+# pkg-config Wrapper hygiene
-+#
-+# See comments in cc-wrapper's setup hook. This works exactly the same way.
-+
-+# Skip setup hook if we're neither a build-time dep, nor, temporarily, doing a
-+# native compile.
-+#
-+# TODO(@Ericson2314): No native exception
-+[[ -z ${strictDeps-} ]] || (( "$hostOffset" < 0 )) || return 0
-+
-+pkgConfigWrapper_addPkgConfigPath () {
-+    # See ../setup-hooks/role.bash
-+    local role_post
-+    getHostRoleEnvHook
-+
-+    addToSearchPath "PKG_CONFIG_PATH${role_post}" "$1/lib/pkgconfig"
-+    addToSearchPath "PKG_CONFIG_PATH${role_post}" "$1/share/pkgconfig"
-+}
-+
-+# See ../setup-hooks/role.bash
-+getTargetRole
-+getTargetRoleWrapper
-+
-+addEnvHooks "$targetOffset" pkgConfigWrapper_addPkgConfigPath
-+
-+export PKG_CONFIG${role_post}=@targetPrefix@pkg-config
-+
-+# No local scope in sourced file
-+unset -v role_post
-diff --git a/pkgs/development/python-modules/pkgconfig/default.nix b/pkgs/development/python-modules/pkgconfig/default.nix
-index 2e6fb7c47058..c338f6d47e57 100644
---- a/pkgs/development/python-modules/pkgconfig/default.nix
-+++ b/pkgs/development/python-modules/pkgconfig/default.nix
-@@ -4,7 +4,7 @@ buildPythonPackage rec {
-   pname = "pkgconfig";
-   version = "1.5.1";
+diff --git a/pkgs/applications/editors/mg/default.nix b/pkgs/applications/editors/mg/default.nix
+index 612cdcc7f881..ef6943001b9c 100644
+--- a/pkgs/applications/editors/mg/default.nix
++++ b/pkgs/applications/editors/mg/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
  
--  setupHook = pkgconfig.setupHook;
-+  setupHooks = pkgconfig.setupHooks;
+   enableParallelBuilding = true;
  
-   src = fetchPypi {
-     inherit pname version;
-diff --git a/pkgs/development/tools/misc/pkg-config/default.nix b/pkgs/development/tools/misc/pkg-config/default.nix
-index 494b8d893d42..d5e766283ce6 100644
---- a/pkgs/development/tools/misc/pkg-config/default.nix
-+++ b/pkgs/development/tools/misc/pkg-config/default.nix
-@@ -6,8 +6,6 @@ stdenv.mkDerivation rec {
-   pname = "pkg-config";
-   version = "0.29.2";
+-  makeFlags = [ "PKG_CONFIG=${buildPackages.pkgconfig}/bin/pkg-config" ];
++  makeFlags = [ "PKG_CONFIG=${buildPackages.pkgconfig}/bin/${buildPackages.pkgconfig.targetPrefix}pkg-config" ];
  
--  setupHook = ./setup-hook.sh;
--
-   src = fetchurl {
-     url = "https://pkgconfig.freedesktop.org/releases/${pname}-${version}.tar.gz";
-     sha256 = "14fmwzki1rlz8bs2p810lk6jqdxsk966d8drgsjmi54cd00rrikg";
-diff --git a/pkgs/development/tools/misc/pkg-config/setup-hook.sh b/pkgs/development/tools/misc/pkg-config/setup-hook.sh
-deleted file mode 100644
-index 34a9b9f1173b..000000000000
---- a/pkgs/development/tools/misc/pkg-config/setup-hook.sh
-+++ /dev/null
-@@ -1,6 +0,0 @@
--addPkgConfigPath () {
--    addToSearchPath PKG_CONFIG_PATH $1/lib/pkgconfig
--    addToSearchPath PKG_CONFIG_PATH $1/share/pkgconfig
--}
--
--addEnvHooks "$targetOffset" addPkgConfigPath
-diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
-index e65805c6a401..c5a241437732 100644
---- a/pkgs/test/cross/default.nix
-+++ b/pkgs/test/cross/default.nix
-@@ -91,6 +91,20 @@ let
-       pkgFun = pkgs: pkgs.hello;
-     };
- 
-+    pkg-config = {platformFun, crossPkgs, emulator}: crossPkgs.runCommand
-+      "test-pkg-config-${crossPkgs.hostPlatform.config}"
-+    {
-+      depsBuildBuild = [ crossPkgs.pkgsBuildBuild.pkg-config ];
-+      nativeBuildInputs = [ crossPkgs.pkgsBuildHost.pkg-config crossPkgs.buildPackages.zlib ];
-+      depsBuildTarget = [ crossPkgs.pkgsBuildTarget.pkg-config ];
-+      buildInputs = [ crossPkgs.zlib ];
-+      NIX_DEBUG = 7;
-+    } ''
-+       mkdir $out
-+       ${crossPkgs.pkgsBuildBuild.pkg-config.targetPrefix}pkg-config --cflags zlib > "$out/for-build"
-+       ${crossPkgs.pkgsBuildHost.pkg-config.targetPrefix}pkg-config --cflags zlib > "$out/for-host"
-+       ! diff "$out/for-build" "$out/for-host"
-+    '';
+   installPhase = ''
+     install -m 555 -Dt $out/bin mg
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index f2542301119e..cbc72f91dcc1 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -71,7 +71,7 @@ stdenv.mkDerivation {
+     moveToOutput "lib/ImageMagick-*/config-Q16HDRI" "$dev" # includes configure params
+     for file in "$dev"/bin/*-config; do
+       substituteInPlace "$file" --replace pkg-config \
+-        "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '${pkgconfig}/bin/pkg-config'"
++        "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '${pkgconfig}/bin/${pkgconfig.targetPrefix}pkg-config'"
+     done
+   '' + lib.optionalString (ghostscript != null) ''
+     for la in $out/lib/*.la; do
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 0ded57b1a72c..583a845c3c7e 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -85,9 +85,9 @@ stdenv.mkDerivation {
+     moveToOutput "lib/ImageMagick-*/config-Q16" "$dev" # includes configure params
+     for file in "$dev"/bin/*-config; do
+       substituteInPlace "$file" --replace "${pkgconfig}/bin/pkg-config -config" \
+-        ${pkgconfig}/bin/pkg-config
++        ${pkgconfig}/bin/${pkgconfig.targetPrefix}pkg-config
+       substituteInPlace "$file" --replace ${pkgconfig}/bin/pkg-config \
+-        "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '${pkgconfig}/bin/pkg-config'"
++        "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '${pkgconfig}/bin/${pkgconfig.targetPrefix}pkg-config'"
+     done
+   '' + lib.optionalString (ghostscript != null) ''
+     for la in $out/lib/*.la; do
+diff --git a/pkgs/applications/misc/stupidterm/default.nix b/pkgs/applications/misc/stupidterm/default.nix
+index 0a6e947f15c2..2016059d81e7 100644
+--- a/pkgs/applications/misc/stupidterm/default.nix
++++ b/pkgs/applications/misc/stupidterm/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
+     sha256 = "1f73wvqqvj5pr3fvb7jjc4bi1iwgkkknz24k8n69mdb75jnfjipp";
    };
  
- in {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23bd5ffd7718..680177a2610a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -329,7 +329,11 @@ in
-       # break dependency cycles
-       fetchurl = stdenv.fetchurlBoot;
-       zlib = buildPackages.zlib.override { fetchurl = stdenv.fetchurlBoot; };
--      pkgconfig = buildPackages.pkgconfig.override { fetchurl = stdenv.fetchurlBoot; };
-+      pkgconfig = buildPackages.pkgconfig.override (old: {
-+        pkg-config = old.pkg-config.override {
-+          fetchurl = stdenv.fetchurlBoot;
-+        };
-+      });
-       perl = buildPackages.perl.override { fetchurl = stdenv.fetchurlBoot; };
-       openssl = buildPackages.openssl.override {
-         fetchurl = stdenv.fetchurlBoot;
-@@ -10737,10 +10741,17 @@ in
+-  makeFlags = [ "PKGCONFIG=${pkgconfig}/bin/pkg-config" "binary=stupidterm" ];
++  makeFlags = [ "PKGCONFIG=${pkgconfig}/bin/${pkgconfig.targetPrefix}pkg-config" "binary=stupidterm" ];
  
-   pkgconf = callPackage ../development/tools/misc/pkgconf {};
+   installPhase = ''
+     install -D stupidterm $out/bin/stupidterm
+diff --git a/pkgs/build-support/dotnetbuildhelpers/default.nix b/pkgs/build-support/dotnetbuildhelpers/default.nix
+index 0edfd0b467ab..809619ed55d9 100644
+--- a/pkgs/build-support/dotnetbuildhelpers/default.nix
++++ b/pkgs/build-support/dotnetbuildhelpers/default.nix
+@@ -12,7 +12,7 @@
+         cp -v "$script" "$target"/"$scriptName"
+         chmod 755 "$target"/"$scriptName"
+         patchShebangs "$target"/"$scriptName"
+-        substituteInPlace "$target"/"$scriptName" --replace pkg-config ${pkgconfig}/bin/pkg-config
++        substituteInPlace "$target"/"$scriptName" --replace pkg-config ${pkgconfig}/bin/${pkgconfig.targetPrefix}pkg-config
+         substituteInPlace "$target"/"$scriptName" --replace monodis ${mono}/bin/monodis
+       done
+     ''
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index f56447668ea6..881166ef9b95 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -163,7 +163,6 @@ stdenv.mkDerivation rec {
+   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+       "--cross-prefix=${stdenv.cc.targetPrefix}"
+       "--enable-cross-compile"
+-      "--pkg-config=pkg-config" # Override ffmpeg's ./configure assumption that pkg-config is prefixed by the architecture. (e.g. aarch64-unknown-linux-gnu-pkg-config)
+   ] ++ optional stdenv.cc.isClang "--cc=clang");
  
--  pkg-config = callPackage ../development/tools/misc/pkg-config { };
-+  pkg-config-unwrapped = callPackage ../development/tools/misc/pkg-config { };
-+  pkg-config = callPackage ../build-support/pkg-config-wrapper {
-+    pkg-config = pkg-config-unwrapped;
-+  };
-   pkgconfig = pkg-config; # added 2018-02-02
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+diff --git a/pkgs/development/libraries/gtkd/default.nix b/pkgs/development/libraries/gtkd/default.nix
+index a03dc51f00c5..5cef820db149 100644
+--- a/pkgs/development/libraries/gtkd/default.nix
++++ b/pkgs/development/libraries/gtkd/default.nix
+@@ -117,7 +117,7 @@ in stdenv.mkDerivation rec {
  
--  pkg-configUpstream = lowPrio (pkg-config.override { vanilla = true; });
-+  pkg-configUpstream = lowPrio (pkg-config.override (old: {
-+    pkg-config = old.pkg-config.override {
-+      vanilla = true;
-+    };
-+  }));
-   pkgconfigUpstream = pkg-configUpstream; # added 2018-02-02
+   makeFlags  = [
+     "prefix=${placeholder "out"}"
+-    "PKG_CONFIG=${pkgconfig}/bin/pkg-config"
++    "PKG_CONFIG=${pkgconfig}/bin/${pkgconfig.targetPrefix}pkg-config"
+   ];
  
-   inherit (nodePackages) postcss-cli;
+   # The .pc files does not declare an `includedir=`, so the multiple
+diff --git a/pkgs/development/python-modules/pkgconfig/default.nix b/pkgs/development/python-modules/pkgconfig/default.nix
+index c338f6d47e57..ff9e3cc39aa3 100644
+--- a/pkgs/development/python-modules/pkgconfig/default.nix
++++ b/pkgs/development/python-modules/pkgconfig/default.nix
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+ 
+   patches = [ ./executable.patch ];
+   postPatch = ''
+-    substituteInPlace pkgconfig/pkgconfig.py --replace 'PKG_CONFIG_EXE = "pkg-config"' 'PKG_CONFIG_EXE = "${pkgconfig}/bin/pkg-config"'
++    substituteInPlace pkgconfig/pkgconfig.py --replace 'PKG_CONFIG_EXE = "pkg-config"' 'PKG_CONFIG_EXE = "${pkgconfig}/bin/${pkgconfig.targetPrefix}pkg-config"'
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/python-modules/zstd/default.nix b/pkgs/development/python-modules/zstd/default.nix
+index 75856a88b7e0..c96e08ccb513 100644
+--- a/pkgs/development/python-modules/zstd/default.nix
++++ b/pkgs/development/python-modules/zstd/default.nix
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "/usr/bin/pkg-config" "${pkgconfig}/bin/pkg-config"
++      --replace "/usr/bin/pkg-config" "${pkgconfig}/bin/${pkgconfig.targetPrefix}pkg-config"
+   '';
+ 
+   nativeBuildInputs = [ pkgconfig ];
+diff --git a/pkgs/os-specific/linux/batman-adv/alfred.nix b/pkgs/os-specific/linux/batman-adv/alfred.nix
+index c1fb3ef5ee1a..04217b8989bc 100644
+--- a/pkgs/os-specific/linux/batman-adv/alfred.nix
++++ b/pkgs/os-specific/linux/batman-adv/alfred.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ gpsd libcap libnl ];
+ 
+   preBuild = ''
+-    makeFlags="PREFIX=$out PKG_CONFIG=${pkgconfig}/bin/pkg-config"
++    makeFlags="PREFIX=$out PKG_CONFIG=${pkgconfig}/bin/${pkgconfig.targetPrefix}pkg-config"
+   '';
+ 
+   meta = {
+diff --git a/pkgs/os-specific/linux/batman-adv/batctl.nix b/pkgs/os-specific/linux/batman-adv/batctl.nix
+index 5767c4aa72c4..3b1cf183e08e 100644
+--- a/pkgs/os-specific/linux/batman-adv/batctl.nix
++++ b/pkgs/os-specific/linux/batman-adv/batctl.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libnl ];
+ 
+   preBuild = ''
+-    makeFlags="PREFIX=$out PKG_CONFIG=${pkgconfig}/bin/pkg-config"
++    makeFlags="PREFIX=$out PKG_CONFIG=${pkgconfig}/bin/${pkgconfig.targetPrefix}pkg-config"
+   '';
+ 
+   meta = {
+diff --git a/pkgs/tools/networking/openconnect_pa/default.nix b/pkgs/tools/networking/openconnect_pa/default.nix
+index 2c452847aa3b..4b108dc303e8 100644
+--- a/pkgs/tools/networking/openconnect_pa/default.nix
++++ b/pkgs/tools/networking/openconnect_pa/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation {
+   };
+ 
+   preConfigure = ''
+-      export PKG_CONFIG=${pkgconfig}/bin/pkg-config
++      export PKG_CONFIG=${pkgconfig}/bin/${pkgconfig.targetPrefix}pkg-config
+       export LIBXML2_CFLAGS="-I ${libxml2.dev}/include/libxml2"
+       export LIBXML2_LIBS="-L${libxml2.out}/lib -lxml2"
+   '';
