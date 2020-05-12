@@ -1,27 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kicad-unstable-small: init to build kicad-unstable's base on hydra
-Date: Mon, 11 May 2020 19:17:20 +0000
-Message-ID: <82634.rc423262409@nixpkgs.nixlore.dev>
-In-Reply-To: <82634.patch.95e4e33bdfd0@nixpkgs.nixlore.dev>
-References: <82634@nixpkgs.nixlore.dev> <82634.patch.95e4e33bdfd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd-ssh: switch from Dropbear to OpenSSH
+Date: Tue, 12 May 2020 00:50:58 +0000
+Message-ID: <82603.c627043102@nixpkgs.nixlore.dev>
+In-Reply-To: <82603@nixpkgs.nixlore.dev>
+References: <82603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82634#discussion_r423262409
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82603#issuecomment-627043102
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
-> @@ -56,9 +56,11 @@ stdenv.mkDerivation rec {
-> [...]
->    # kicad nightlies use git describe --dirty
->    # nix removes .git, so its approximated here
-> +  # "-1" appended to indicate we're adding a patch
->    postPatch = ''
->      substituteInPlace CMakeModules/KiCadVersion.cmake \
-> -      --replace "unknown" ${builtins.substring 0 10 src.rev}
-> +      --replace "unknown" "${builtins.substring 0 10 src.rev}-1" \
-> +      --replace "${version}" "${version}-1"
+For something as mission-critical and prone to breakage as the initrd environment, I find it imprudent to make such a substantial change and not leave behind an option to keep the old behavior, at least until the next major release, warning users until then. Being forced to face the potential of bricking your remote host with an update to initrd you have no use for is not a pleasant experience.
 
-We don't use patchlevels in nixpkgs because the build process of a package can be amended in many different ways, and all those changes can be tracked by looking at the store paths hashes and inside drv files. Patchlevels can't keep up with they, they will quickly become outdated.
+I also don't understand the disdain for Dropbear; it does the job of creating a secure channel over which to receive the unlock key. I'm confident many users like myself can trust their networks, and don't have to worry about MITM attacks for stealing keys that could probably be more practically stolen by reading kernel memory on the booted host. It should probably always be an option, if only to keep the initrd closure size down by a few MB.
