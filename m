@@ -1,33 +1,63 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dotnetcore2: 2.1.13 -> 2.1.14
-Date: Tue, 12 May 2020 19:37:03 +0000
-Message-ID: <87697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dotnetcore2: 2.1.13 -> 2.1.14
+Date: Tue, 12 May 2020 19:37:04 +0000
+Message-ID: <87697.patch.4324d9ebcc76@nixpkgs.nixlore.dev>
+In-Reply-To: <87697@nixpkgs.nixlore.dev>
+References: <87697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87697/commits/4324d9ebcc76aeb1830493b800549ee59860fc5a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Was having some issues with it.
-
-Tested it locally using a ML user scenario.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87697
-base-commit: d623b3cb071f87c59c2e5ccd73ed8ab74887445a
+ .../python-modules/dotnetcore2/default.nix       | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dotnetcore2/default.nix b/pkgs/development/python-modules/dotnetcore2/default.nix
+index eeb962a845fd..7cc069707aad 100644
+--- a/pkgs/development/python-modules/dotnetcore2/default.nix
++++ b/pkgs/development/python-modules/dotnetcore2/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "dotnetcore2";
+-  version = "2.1.13";
++  version = "2.1.14";
+   format = "wheel";
+   disabled = isPy27;
+ 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     inherit pname version format;
+     python = "py3";
+     platform = "manylinux1_x86_64";
+-    sha256 = "1fbg3pn7g0a6pg0gb5vaapcc3cdp6wfnliim57fn3cnzmx5d8p6i";
++    sha256 = "0dxp9a73ncjylc09bjwq81fgj5ysk1yi27l8ka5f98121k1kmn6q";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
+@@ -35,14 +35,18 @@ buildPythonPackage rec {
+     )
+   ];
+ 
+-  # prevent exposing a broken dotnet executable
+-  postInstall = ''
+-    rm -r $out/${python.sitePackages}/${pname}/bin
++  # remove bin, which has a broken dotnetcore installation
++  installPhase = ''
++    rm -rf dotnetcore2/bin
++    mkdir -p $out/${python.sitePackages}/
++    cp -r dotnetcore2 $out/${python.sitePackages}/
+   '';
+ 
+   # no tests, ensure it's one useful function works
+   checkPhase = ''
+-    ${python.interpreter} -c 'from dotnetcore2 import runtime; print(runtime.get_runtime_path())'
++    rm -r dotnetcore2 # avoid importing local directory
++    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
++    ${python.interpreter} -c 'from dotnetcore2 import runtime; print(runtime.get_runtime_path()); runtime.ensure_dependencies()'
+   '';
+ 
+   meta = with lib; {
