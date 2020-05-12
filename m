@@ -1,32 +1,43 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmer: 0.16.2 -> 0.17.0
-Date: Tue, 12 May 2020 08:02:26 +0000
-Message-ID: <87649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmer: 0.16.2 -> 0.17.0
+Date: Tue, 12 May 2020 08:02:27 +0000
+Message-ID: <87649.patch.e2a5709d9c1b@nixpkgs.nixlore.dev>
+In-Reply-To: <87649@nixpkgs.nixlore.dev>
+References: <87649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87649/commits/e2a5709d9c1b3716d9713e1ebee5457a00ea8513
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/wasmerio/wasmer/releases/tag/0.17.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87649
-base-commit: 90c0191735bc729acd36e4ba72ef3ffd88f679c6
+ pkgs/development/interpreters/wasmer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
+index d3d9cf87207d..404c0731c349 100644
+--- a/pkgs/development/interpreters/wasmer/default.nix
++++ b/pkgs/development/interpreters/wasmer/default.nix
+@@ -8,17 +8,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmer";
+-  version = "0.16.2";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wasmerio";
+     repo = pname;
+     rev = version;
+-    sha256 = "124zq772kz9a7n3qpxgmp4awqj41l8mhhwc0y3r77i1q02i1sy7z";
++    sha256 = "05g4h0xkqd14wnmijiiwmhk6l909fjxr6a2zplrjfxk5bypdalpm";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoSha256 = "1qqysvcviimpm2zhzsbn8vhy91rxzaknh9hv75y38xd5ggnnh9m6";
++  cargoSha256 = "1ssmgx9fjvkq7ycyzjanqmlm5b80akllq6qyv3mj0k5fvs659wcq";
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
