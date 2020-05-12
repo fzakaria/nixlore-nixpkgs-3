@@ -1,33 +1,32 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-rpi: use bcm2709 on arm32 rpi3
-Date: Tue, 12 May 2020 19:02:17 +0000
-Message-ID: <87691.patch.c78ad0f7f8a4@nixpkgs.nixlore.dev>
-In-Reply-To: <87691@nixpkgs.nixlore.dev>
-References: <87691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] visidata: add darwin to supported platforms
+Date: Tue, 12 May 2020 19:03:36 +0000
+Message-ID: <87692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87691/commits/c78ad0f7f8a4526774636759535181bf6c6562d5
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87692
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-“bcmrpi3_defconfig” isn’t provided for arm32, so we need to use
-bcm2709_config. When on arm64, we can still use bcmrpi3_defconfig
----
- pkgs/os-specific/linux/kernel/linux-rpi.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+I've been using visidata on darwin for a while and haven't run into issues.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-index 6f5f2524276b..31a2cc2aa157 100644
---- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-@@ -18,7 +18,7 @@ lib.overrideDerivation (buildLinux (args // {
-   defconfig = {
-     "1" = "bcmrpi_defconfig";
-     "2" = "bcm2709_defconfig";
--    "3" = "bcmrpi3_defconfig";
-+    "3" = if stdenv.hostPlatform.isAarch64 then "bcmrpi3_defconfig" else "bcm2709_defconfig";
-     "4" = "bcm2711_defconfig";
-   }.${toString rpiVersion};
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87692
+base-commit: 81f5a8ada33aa26f0eee2e4e8b1165dd8f5c4d9f
