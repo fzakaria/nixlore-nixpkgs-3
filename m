@@ -1,25 +1,26 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] *-wrapper; Switch from `infixSalt` to `suffixSalt`
-Date: Tue, 12 May 2020 16:06:07 +0000
-Message-ID: <86166.rc423854688@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2020 19:55:39 +0000
+Message-ID: <86166.rc423995401@nixpkgs.nixlore.dev>
 In-Reply-To: <86166.patch.1ac539858991@nixpkgs.nixlore.dev>
 References: <86166@nixpkgs.nixlore.dev> <86166.patch.1ac539858991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86166#discussion_r423854688
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86166#discussion_r423995401
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -367,6 +367,12 @@ php.override {
->       The default output of <literal>buildGoPackage</literal> is now <literal>$out</literal> instead of <literal>$bin</literal>.
->     </para>
->     </listitem>
-> +   <listitem>
-> +   <para>
-> +     The cc- and binutils-wrapper's "infix salt" and <literal>_BUILD_</literal> and <literal>_TARGET_</literal> user infixes have been replaced with with a "suffix salt" and suffixes and <literal>_FOR_BUILD</literal> and <literal>_FOR_TARGET</literal>.
-> +      This matches the autotools convention for env vars which standard for these things, making interfacing with other tools easier.
+> diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+> @@ -63,8 +63,10 @@ stdenv.mkDerivation rec {
+>        --subst-var-by libc_lib ${lib.getLib stdenv.cc.libc}
+>      substituteInPlace Modules/FindCxxTest.cmake \
+>        --replace "$""{PYTHON_EXECUTABLE}" ${stdenv.shell}
+> -    # BUILD_CC and BUILD_CXX are used to bootstrap cmake
+> -    configureFlags="--parallel=''${NIX_BUILD_CORES:-1} CC=$BUILD_CC CXX=$BUILD_CXX $configureFlags"
+> +  ''
+> +  # CC_FOR_BUILD and CXX_FOR_BUILD are used to bootstrap cmake
+> +  + ''
 
-In particular I am about to write a pkg-config wrapper for #86077
+This doesn't need to be split
