@@ -1,22 +1,17 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "tobiasdiez" <tobiasdiez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: Add missing include path to pkg-config files
-Date: Tue, 12 May 2020 06:26:15 +0000
-Message-ID: <86317.rc423489366@nixpkgs.nixlore.dev>
-In-Reply-To: <86317.rc423376108@nixpkgs.nixlore.dev>
-References: <86317@nixpkgs.nixlore.dev> <86317.rc423376108@nixpkgs.nixlore.dev>
+Subject: Re: Package request: JabRef 5
+Date: Tue, 12 May 2020 07:30:31 +0000
+Message-ID: <86331.c627166185@nixpkgs.nixlore.dev>
+In-Reply-To: <86331@nixpkgs.nixlore.dev>
+References: <86331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86317#discussion_r423489366
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86331#issuecomment-627166185
+X-GitHub-Login: tobiasdiez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-> @@ -67,6 +67,7 @@ let
->          ./qtbase.patch.d/0010-qtbase-qtpluginpath.patch
->          ./qtbase.patch.d/0011-qtbase-assert.patch
->          ./qtbase.patch.d/0012-fix-header_module.patch
-> +        ./qtbase.patch.d/0014-qtbase-pkg-config.patch
+The JabRef team will not and cannot provide `jar` files anymore since this is no longer a supported distribution form in recent Java versions. Instead, we use jlink + jpackpage to package JabRef in form that includes all of the runtime dependencies (including the jre). We now also provide a deb package, so maybe this can be easily reused for nix as well. 
 
-Agreed. PR is updated.
+(The linked issue concern a bug in our development workflow where unnecessary files are included in the build version, but this shouldn't be of any concern for further distribution for nix.)
