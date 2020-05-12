@@ -1,27 +1,19 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: init at 3.4.1
-Date: Tue, 12 May 2020 06:54:53 +0000
-Message-ID: <87258.rc423501880@nixpkgs.nixlore.dev>
-In-Reply-To: <87258.rc423195985@nixpkgs.nixlore.dev>
-References: <87258@nixpkgs.nixlore.dev> <87258.rc423195985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Preserve environment variables from the parent image on dockerTools.buildImage
+Date: Tue, 12 May 2020 08:24:15 +0000
+Message-ID: <87253.r409810714@nixpkgs.nixlore.dev>
+In-Reply-To: <87253@nixpkgs.nixlore.dev>
+References: <87253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87258#discussion_r423501880
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87253#pullrequestreview-409810714
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +    '';
-> +    outputHashMode = "recursive";
-> +    outputHashAlgo = "sha256";
-> +
-> +    # to get hash values use nix-build -A code-server.yarnPrefetchCache --argstr system <system>
-> +    outputHash = {
-> +      x86_64-linux = "197v9660yqhvazalyhc87ciy6q2ii8xxi5bc5y96bck2w0d2y8if";
-> +      aarch64-linux = "LiIvGuBismWSL2yV2DuKUWDjIzuIQU/VVxtiD4xJ+6Q=";
+Approved.
 
-Regarding network I do not know, but it should be able to create derivations, since isn't that the point of recursive nix? But yes under assumption recursive nix can access network running under static output derivation, this should be possible.
+@GrahamcOfBorg test docker-tools
+
+Reviewed-by: nlewo <nlewo@users.noreply.github.com>
