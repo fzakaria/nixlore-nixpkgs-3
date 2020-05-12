@@ -1,41 +1,41 @@
-From: "Mitchell Hashimoto" <mitchell.hashimoto@gmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimUtils: customize accepts alternate vimExecutable value
-Date: Tue, 12 May 2020 00:57:38 +0000
-Message-ID: <87639.patch.b6a3f8d2cde3@nixpkgs.nixlore.dev>
-In-Reply-To: <87639@nixpkgs.nixlore.dev>
-References: <87639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.qiskit: 0.18.2 -> 0.19.1
+Date: Tue, 12 May 2020 01:01:58 +0000
+Message-ID: <87631.c627046324@nixpkgs.nixlore.dev>
+In-Reply-To: <87631@nixpkgs.nixlore.dev>
+References: <87631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87639/commits/b6a3f8d2cde3537e5fe14dce454c16314ee8fbeb
-X-GitHub-Login: mitchellh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87631#issuecomment-627046324
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables vim implementations that don't strictly use the "vim" and
-"gvim" pattern for CLI and graphical respectively to still be wrapped
-using customize so that a vimrc can be generated.
+Result of `nixpkgs-review pr 87631` [1](https://github.com/Mic92/nixpkgs-review)
 
-The primary example is MacVim on Darwin, which uses "vim" and "mvim".
----
- pkgs/misc/vim-plugins/vim-utils.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+  1 package marked as broken and skipped:
+- python38Packages.qiskit-ibmq-provider
 
-diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
-index 5e1703c8cc36..1ea75b02cd45 100644
---- a/pkgs/misc/vim-plugins/vim-utils.nix
-+++ b/pkgs/misc/vim-plugins/vim-utils.nix
-@@ -399,9 +399,11 @@ rec {
-       wrapGui ? false,
-       vimExecutableName ? name,
-       gvimExecutableName ? (lib.concatStrings [ "g" name ]),
-+      vimExecutable ? "vim",
-+      gvimExecutable ? "gvim",
-     }: vimWithRC {
--      vimExecutable = "${vim}/bin/vim";
--      gvimExecutable = "${vim}/bin/gvim";
-+      vimExecutable = "${vim}/bin/${vimExecutable}";
-+      gvimExecutable = "${vim}/bin/${gvimExecutable}";
-       inherit name wrapManual wrapGui vimExecutableName gvimExecutableName;
-       vimrcFile = vimrcFile vimrcConfig;
-       vimManPages = buildEnv {
+  11 packages built:
+- python37Packages.qasm2image
+
+- python37Packages.qiskit
+
+- python37Packages.qiskit-aer
+
+- python37Packages.qiskit-aqua
+
+- python37Packages.qiskit-ibmq-provider
+
+- python37Packages.qiskit-ignis
+
+- python37Packages.qiskit-terra
+
+- python38Packages.qiskit-aer
+
+- python38Packages.qiskit-aqua
+
+- python38Packages.qiskit-ignis
+
+- python38Packages.qiskit-terra
