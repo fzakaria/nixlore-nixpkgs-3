@@ -1,32 +1,63 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unrpa: init at 2.3.0
-Date: Tue, 12 May 2020 16:23:20 +0000
-Message-ID: <87677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.unrpa: init at 2.3.0
+Date: Tue, 12 May 2020 16:23:21 +0000
+Message-ID: <87677.patch.4fbc7268bad9@nixpkgs.nixlore.dev>
+In-Reply-To: <87677@nixpkgs.nixlore.dev>
+References: <87677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87677/commits/4fbc7268bad9ee2eb15882b52116eab042194505
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I wanted to use it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] N/A: Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] N/A: Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] N/A: Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87677
-base-commit: d623b3cb071f87c59c2e5ccd73ed8ab74887445a
+ .../python-modules/unrpa/default.nix          | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/unrpa/default.nix
+
+diff --git a/pkgs/development/python-modules/unrpa/default.nix b/pkgs/development/python-modules/unrpa/default.nix
+new file mode 100644
+index 000000000000..aad23c6fdf9f
+--- /dev/null
++++ b/pkgs/development/python-modules/unrpa/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, uncompyle6, isPy27 }:
++
++buildPythonPackage rec {
++  pname = "unrpa";
++  version = "2.3.0";
++
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0yl4qdwp3in170ks98qnldqz3r2iyzil5g1775ccg98qkh95s724";
++  };
++
++  propagatedBuildInputs = [ uncompyle6 ];
++
++  pythonImportsCheck = [ "unrpa" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/Lattyware/unrpa";
++    description = "A program to extract files from the RPA archive format";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ leo60228 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c356700167eb..fec08dae0a74 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4068,6 +4068,8 @@ in {
+ 
+   uncompyle6 = callPackage ../development/python-modules/uncompyle6 { };
+ 
++  unrpa = callPackage ../development/python-modules/unrpa { };
++
+   lsi = callPackage ../development/python-modules/lsi { };
+ 
+   hkdf = callPackage ../development/python-modules/hkdf { };
