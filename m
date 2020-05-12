@@ -1,17 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 0.16.0 -> 0.17.1
-Date: Tue, 12 May 2020 18:34:44 +0000
-Message-ID: <87638.c627518807@nixpkgs.nixlore.dev>
-In-Reply-To: <87638@nixpkgs.nixlore.dev>
-References: <87638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glpaper: init at unstable-2020-03-30
+Date: Tue, 12 May 2020 18:35:24 +0000
+Message-ID: <87689.rc423949564@nixpkgs.nixlore.dev>
+In-Reply-To: <87689.patch.4d00d0aff307@nixpkgs.nixlore.dev>
+References: <87689@nixpkgs.nixlore.dev> <87689.patch.4d00d0aff307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87638#issuecomment-627518807
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87689#discussion_r423949564
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I think I will just disable the pyarrow support as per upstream
-https://github.com/scikit-hep/awkward-array/commit/220bd8df4b59ccdda8daab46643c34d802c3c9d5
-Note that `pythonPackages.awkward` is to be EOL and superseded by `pythonPackages.awkward1` sometime in the future.
+> diff --git a/pkgs/development/tools/glpaper/default.nix b/pkgs/development/tools/glpaper/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  src = fetchhg {
+> +    url = "https://hg.sr.ht/~scoopta/glpaper";
+> +    rev = "a95db77088dfb5636a87f3743fc9b5eca70c1ae2";
+> +    sha256 = "04y12910wvhy4aqx2sa63dy9l6nbs7b77yqpdhc96x2b3mgzgjfs";
+> +  };
+> +
+> +  nativeBuildInputs = [ meson ninja pkgconfig ];
+
+In new expressions, `pkg-config` should be used instead of the `pkgconfig` alias.
