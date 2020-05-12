@@ -1,31 +1,53 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skopeo: add wrapper
-Date: Tue, 12 May 2020 11:29:20 +0000
-Message-ID: <87659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skopeo: add wrapper
+Date: Tue, 12 May 2020 11:29:21 +0000
+Message-ID: <87659.patch.5a3ba0e2952a@nixpkgs.nixlore.dev>
+In-Reply-To: <87659@nixpkgs.nixlore.dev>
+References: <87659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87659/commits/5a3ba0e2952adeb5a0cad5eadf302ed20c9248d7
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+wrap fuse-overlayfs for storage compatibility with the podman wrapper
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87659
-base-commit: ce987edda4ed3fa40dded7c8d48bd2f478bdd62f
+ pkgs/development/tools/skopeo/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
+index f7e1478bbecf..1d4afc0a4ec2 100644
+--- a/pkgs/development/tools/skopeo/default.nix
++++ b/pkgs/development/tools/skopeo/default.nix
+@@ -10,6 +10,8 @@
+ , libselinux
+ , go-md2man
+ , installShellFiles
++, makeWrapper
++, fuse-overlayfs
+ }:
+ 
+ let
+@@ -38,7 +40,7 @@ buildGoPackage {
+ 
+   excludedPackages = [ "integration" ];
+ 
+-  nativeBuildInputs = [ pkg-config go-md2man installShellFiles ];
++  nativeBuildInputs = [ pkg-config go-md2man installShellFiles makeWrapper ];
+   buildInputs = [ gpgme ]
+   ++ stdenv.lib.optionals stdenv.isLinux [ libgpgerror lvm2 btrfs-progs libselinux ];
+ 
+@@ -56,6 +58,11 @@ buildGoPackage {
+     popd
+   '';
+ 
++  postInstall = stdenv.lib.optionals stdenv.isLinux ''
++    wrapProgram $out/bin/skopeo \
++      --prefix PATH : ${stdenv.lib.makeBinPath [ fuse-overlayfs ]}
++  '';
++
+   meta = with stdenv.lib; {
+     description = "A command line utility for various operations on container images and image repositories";
+     homepage = "https://github.com/containers/skopeo";
