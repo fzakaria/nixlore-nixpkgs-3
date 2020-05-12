@@ -1,15 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Deno: init at 1.0.0
-Date: Tue, 12 May 2020 13:27:04 +0000
-Message-ID: <87653.c627344373@nixpkgs.nixlore.dev>
-In-Reply-To: <87653@nixpkgs.nixlore.dev>
-References: <87653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skopeo: add wrapper
+Date: Tue, 12 May 2020 13:29:48 +0000
+Message-ID: <87659.r410041689@nixpkgs.nixlore.dev>
+In-Reply-To: <87659@nixpkgs.nixlore.dev>
+References: <87659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87653#issuecomment-627344373
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87659#pullrequestreview-410041689
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force-pushed `1.0.0-rc3`
+Approved.
+
+LGTM :tiger:
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
