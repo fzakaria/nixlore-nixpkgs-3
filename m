@@ -1,33 +1,17 @@
-From: "Gaelan Steele" <gbs@canishe.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kexectools: always pass host and target to configure
-Date: Tue, 12 May 2020 18:57:36 +0000
-Message-ID: <87690.patch.b6beb43dd7c2@nixpkgs.nixlore.dev>
-In-Reply-To: <87690@nixpkgs.nixlore.dev>
-References: <87690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: 1.15.0 -> 1.15.1
+Date: Tue, 12 May 2020 19:00:44 +0000
+Message-ID: <87647.r410336253@nixpkgs.nixlore.dev>
+In-Reply-To: <87647@nixpkgs.nixlore.dev>
+References: <87647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87690/commits/b6beb43dd7c20e34d3d9e2078b0fa2945009c9b9
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87647#pullrequestreview-410336253
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #56290.
----
- pkgs/os-specific/linux/kexectools/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kexectools/default.nix b/pkgs/os-specific/linux/kexectools/default.nix
-index b1abf50f5f1f..a70cb2e087fc 100644
---- a/pkgs/os-specific/linux/kexectools/default.nix
-+++ b/pkgs/os-specific/linux/kexectools/default.nix
-@@ -14,6 +14,9 @@ stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "format" "pic" "relro" "pie" ];
- 
-+  # Prevent kexec-tools from using uname to detect target, which is wrong in
-+  # cases like compiling for aarch32 on aarch64
-+  configurePlatforms = [ "build" "host" ];
-   configureFlags = [ "BUILD_CC=${buildPackages.stdenv.cc.targetPrefix}cc" ];
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   buildInputs = [ zlib ];
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
