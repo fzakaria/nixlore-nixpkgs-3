@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jadx: init at 1.1.0
-Date: Mon, 11 May 2020 19:12:34 +0000
-Message-ID: <83745.merged.1589224354@nixpkgs.nixlore.dev>
-In-Reply-To: <83745@nixpkgs.nixlore.dev>
-References: <83745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fcmaes: init at 0.9.5.7
+Date: Tue, 12 May 2020 07:18:37 +0000
+Message-ID: <83787.c627160801@nixpkgs.nixlore.dev>
+In-Reply-To: <83787@nixpkgs.nixlore.dev>
+References: <83787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83745
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83787#issuecomment-627160801
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bcb1dec8ea16f20e6404631668cf69e76424eef.
+Closed since fcmaes has a new release, with new dependencies, and I don't want to maintain that.
