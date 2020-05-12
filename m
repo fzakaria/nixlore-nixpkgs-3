@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.phonenumbers: 8.12.0 -> 8.12.2
-Date: Tue, 12 May 2020 18:52:46 +0000
-Message-ID: <87371.r410330405@nixpkgs.nixlore.dev>
-In-Reply-To: <87371@nixpkgs.nixlore.dev>
-References: <87371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krop: install desktop file
+Date: Tue, 12 May 2020 21:30:29 +0000
+Message-ID: <87282.merged.1589319029@nixpkgs.nixlore.dev>
+In-Reply-To: <87282@nixpkgs.nixlore.dev>
+References: <87282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87371#pullrequestreview-410330405
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87282
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 87371 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-- matrix-synapse  - python27Packages.phonenumbers  - python37Packages.phonenumbers  - python38Packages.phonenumbers
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 83b618a11b77a53d30c3a3f768486a78bae5fd4f.
