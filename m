@@ -1,41 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "mitchellh" <mitchellh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.qiskit: 0.18.2 -> 0.19.1
-Date: Tue, 12 May 2020 01:01:58 +0000
-Message-ID: <87631.c627046324@nixpkgs.nixlore.dev>
-In-Reply-To: <87631@nixpkgs.nixlore.dev>
-References: <87631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimUtils: customize accepts alternate {g}vimExecutable value
+Date: Tue, 12 May 2020 01:03:49 +0000
+Message-ID: <87639.c627046814@nixpkgs.nixlore.dev>
+In-Reply-To: <87639@nixpkgs.nixlore.dev>
+References: <87639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87631#issuecomment-627046324
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87639#issuecomment-627046814
+X-GitHub-Login: mitchellh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 87631` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-- python38Packages.qiskit-ibmq-provider
-
-  11 packages built:
-- python37Packages.qasm2image
-
-- python37Packages.qiskit
-
-- python37Packages.qiskit-aer
-
-- python37Packages.qiskit-aqua
-
-- python37Packages.qiskit-ibmq-provider
-
-- python37Packages.qiskit-ignis
-
-- python37Packages.qiskit-terra
-
-- python38Packages.qiskit-aer
-
-- python38Packages.qiskit-aqua
-
-- python38Packages.qiskit-ignis
-
-- python38Packages.qiskit-terra
+An alternate idea I had but more invasive was to change `customize` or `vimWithRC` to accept a list of binary names to write a script for, i.e. `vimExecutables = [ "vim" "gvim" ]` or something so we could accommodate _additional_ binaries. But, it felt too invasive and difficult to maintain backwards compatibility.
