@@ -1,21 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "gnprice" <gnprice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cpython: Use optimizations, for a 25% speedup.
-Date: Tue, 12 May 2020 06:26:09 +0000
-Message-ID: <84072.rc423489329@nixpkgs.nixlore.dev>
-In-Reply-To: <84072.rc412637286@nixpkgs.nixlore.dev>
-References: <84072@nixpkgs.nixlore.dev> <84072.rc412637286@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2020 06:39:17 +0000
+Message-ID: <84072.c627144397@nixpkgs.nixlore.dev>
+In-Reply-To: <84072@nixpkgs.nixlore.dev>
+References: <84072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#discussion_r423489329
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#issuecomment-627144397
+X-GitHub-Login: gnprice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/link-opt.patch b/pkgs/development/interpreters/python/cpython/2.7/link-opt.patch
-> @@ -0,0 +1,30 @@
-> +Call the linker with -O1 -Bsymbolic-functions.
-> +
-> +Based on debian/patches/link-opt.diff in the Debian package `python3`.
+> gnprice requested review from edolstra, Infinisil, jonringer, nbp and Profpatsch as code owners 1 minute ago
 
-Regenerating `configure` is not a bad idea either, just add the hook.
+Sorry about this bit -- I accidentally rebased the branch onto current master. Undid that, but it seems the code-owners review requests persist.
