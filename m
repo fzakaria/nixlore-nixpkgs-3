@@ -1,42 +1,32 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffsend: 0.2.59 -> 0.2.61
-Date: Tue, 12 May 2020 08:04:00 +0000
-Message-ID: <87650.patch.48ce423f647c@nixpkgs.nixlore.dev>
-In-Reply-To: <87650@nixpkgs.nixlore.dev>
-References: <87650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vultr: 1.15.0 -> 2.0.1
+Date: Tue, 12 May 2020 08:30:03 +0000
+Message-ID: <87651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87650/commits/48ce423f647c6341d816b438e58a1a5479f872d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87651
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ffsend/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://github.com/JamesClonk/vultr/releases/tag/v2.0.1
 
-diff --git a/pkgs/tools/misc/ffsend/default.nix b/pkgs/tools/misc/ffsend/default.nix
-index 62c2aa36dc19..fc4c44e01cd4 100644
---- a/pkgs/tools/misc/ffsend/default.nix
-+++ b/pkgs/tools/misc/ffsend/default.nix
-@@ -16,16 +16,16 @@ with rustPlatform;
- 
- buildRustPackage rec {
-   pname = "ffsend";
--  version = "0.2.59";
-+  version = "0.2.61";
- 
-   src = fetchFromGitLab {
-     owner = "timvisee";
-     repo = "ffsend";
-     rev = "v${version}";
--    sha256 = "14a7mb1a1s74hi124v4jscc72m09zq2bd8xrhq5agz9z27plqm2c";
-+    sha256 = "1d0rx5gcp9z06kxjknqa1r2b4m5c4vrhp4a9spkawvgiky5a9x07";
-   };
- 
--  cargoSha256 = "1945s3ajpy55fzh5wbl7fchqck0fh69shl18lxni9hvg04smq39i";
-+  cargoSha256 = "1bmyhg1y4gz719nsfdfjf4y73f9l6aag17dx9iazfzwnwwaq46m9";
- 
-   nativeBuildInputs = [ cmake pkgconfig installShellFiles ];
-   buildInputs = [ openssl ]
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87651
+base-commit: 90c0191735bc729acd36e4ba72ef3ffd88f679c6
