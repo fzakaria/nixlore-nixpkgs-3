@@ -1,15 +1,26 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.gh: 0.7.0 -> 0.8.0
-Date: Tue, 12 May 2020 01:40:34 +0000
-Message-ID: <87615.merged.1589247634@nixpkgs.nixlore.dev>
-In-Reply-To: <87615@nixpkgs.nixlore.dev>
-References: <87615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: 0.15.0 -> 0.15.1
+Date: Tue, 12 May 2020 01:46:31 +0000
+Message-ID: <87622.c627058783@nixpkgs.nixlore.dev>
+In-Reply-To: <87622@nixpkgs.nixlore.dev>
+References: <87622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87622#issuecomment-627058783
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4996ecff5082dd3f198c9178782fb9092b95e0ce.
+Result of `nixpkgs-review pr 87622` [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+- bat
+
+- bat-extras.batgrep
+
+- bat-extras.batman
+
+- bat-extras.batwatch
+
+- bat-extras.prettybat
