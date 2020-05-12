@@ -1,32 +1,31 @@
-From: "tzx" <tzx@users.noreply.github.com>
+From: "Timmy Xiao" <timmyxiao1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam: fix spelling mistake in configuration
-Date: Tue, 12 May 2020 19:58:56 +0000
-Message-ID: <87699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam: fix spelling mistake in configuration
+Date: Tue, 12 May 2020 19:58:57 +0000
+Message-ID: <87699.patch.fd13ca9f84f4@nixpkgs.nixlore.dev>
+In-Reply-To: <87699@nixpkgs.nixlore.dev>
+References: <87699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87699/commits/fd13ca9f84f4b22e60af6c19ff018f956443e779
 X-GitHub-Login: tzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Just a small spelling mistake that needs to be corrected.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87699
-base-commit: d623b3cb071f87c59c2e5ccd73ed8ab74887445a
+ nixos/modules/security/pam.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index b99316803f35..e1a94b0121ac 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -54,7 +54,7 @@ let
+         description = ''
+           If set, users listed in
+           <filename>~/.yubico/authorized_yubikeys</filename>
+-          are able to log in with the asociated Yubikey tokens.
++          are able to log in with the associated Yubikey tokens.
+         '';
+       };
+ 
