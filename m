@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.11.0 -> 1.11.1
-Date: Tue, 12 May 2020 16:48:33 +0000
-Message-ID: <87671.c627463186@nixpkgs.nixlore.dev>
-In-Reply-To: <87671@nixpkgs.nixlore.dev>
-References: <87671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-sandbox: A generic sandboxing module
+Date: Tue, 12 May 2020 16:57:11 +0000
+Message-ID: <87661.c627467885@nixpkgs.nixlore.dev>
+In-Reply-To: <87661@nixpkgs.nixlore.dev>
+References: <87661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87671#issuecomment-627463186
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87661#issuecomment-627467885
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qutebrowser is at 1.10.0 on release-20.03. Is it fine to upgrade from 1.10.0 to 1.11.1 there? (I.e. cherry-pick both updates?)
+An alternative to this module would be to set some hardening flags by default and only unset them in the services that actually need them. This will also remove the over all bloat of flags we need to set in every module.
