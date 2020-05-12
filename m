@@ -1,38 +1,27 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome-shell doesn't see new applications without restarting
-Date: Tue, 12 May 2020 13:43:10 +0000
-Message-ID: <87668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixUnstable: pre7346_5e7ccdc9 -> pre7534_b92f58f6
+Date: Tue, 12 May 2020 13:44:00 +0000
+Message-ID: <87663.rc423744114@nixpkgs.nixlore.dev>
+In-Reply-To: <87663.rc423730532@nixpkgs.nixlore.dev>
+References: <87663@nixpkgs.nixlore.dev> <87663.rc423730532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87668
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87663#discussion_r423744114
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When installing e.g. Slack in my user account, it creates the `slack.desktop` file in `.nix-profile/share/applications` and updates `mimeinfo.cache` as well.
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -188,18 +191,18 @@ in rec {
+> [...]
+> +      rev = "b92f58f6d9e44f97002d1722bd77bad939824c1c";
+> +      sha256 = "1p791961y5v04kpz37g6hm98f1ig7i34inxl9dcj3pbqhf5kicxg";
+>      };
+>  
+>      crates = fetchurl {
+> -      url = "https://hydra.nixos.org/build/115942497/download/1/nix-vendored-crates-2.4pre20200403_3473b19.tar.xz";
+> -      sha256 = "a83785553bb4bc5b28220562153e201ec555a00171466ac08b716f0c97aee45a";
+> +      url = "https://hydra.nixos.org/build/118797694/download/1/nix-vendored-crates-2.4pre7534_b92f58f6.tar.xz";
 
-However, Gnome-shell doesn't know about these applications until you restart it (for normal users this means actually rebooting), a bit drastic.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Run gnome3 as your desktop
-2. get Slack in your profile (nix-env or home-manager)
-3. notice gnome-shell doesn't know about Slack
-
-**Expected behavior**
-NixOS would kick gnome-shell into rescanning
-
-**Additional context**
-It could be that gnome-shell has listeners on the mimeinfo.cache files, but they don't work on NixOS since all store files are immutable and have the same mtime. Furthermore, the parent directories are symlinks.
-
-It seems to me that we need to patch gnome-shell to e.g. poll the inode of the cache files or fix the listener to understand trees of symlinks.
-
-**Notify maintainers**
-      @hedning
-      @jtojnar
-      @worldofpeace
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/87668
+Done.
