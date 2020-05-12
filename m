@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "nathantalewis" <nathantalewis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 63: gnome-keyring-3.28.2: 1 advisory
-Date: Tue, 12 May 2020 11:57:47 +0000
-Message-ID: <57144.closed.1589284667@nixpkgs.nixlore.dev>
-In-Reply-To: <57144@nixpkgs.nixlore.dev>
-References: <57144@nixpkgs.nixlore.dev>
+Subject: Re: gnucash: No suitable backend for sqlite save files
+Date: Tue, 12 May 2020 16:56:11 +0000
+Message-ID: <57445.c627467320@nixpkgs.nixlore.dev>
+In-Reply-To: <57445@nixpkgs.nixlore.dev>
+References: <57445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57144
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57445#issuecomment-627467320
+X-GitHub-Login: nathantalewis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I never found a way to fix the issue, so I used GnuCash on another machine to convert my files to 'xml' from 'mysql'.
