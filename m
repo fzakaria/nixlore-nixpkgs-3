@@ -1,27 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
-Date: Tue, 12 May 2020 09:40:35 +0000
-Message-ID: <86900.rc423601719@nixpkgs.nixlore.dev>
-In-Reply-To: <86900.rc422957515@nixpkgs.nixlore.dev>
-References: <86900@nixpkgs.nixlore.dev> <86900.rc422957515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blockbook: 0.3.2 -> 0.3.3
+Date: Tue, 12 May 2020 09:51:30 +0000
+Message-ID: <86957.rc423608484@nixpkgs.nixlore.dev>
+In-Reply-To: <86957.rc423365927@nixpkgs.nixlore.dev>
+References: <86957@nixpkgs.nixlore.dev> <86957.rc423365927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#discussion_r423601719
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86957#discussion_r423608484
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -61,6 +61,19 @@
+> diff --git a/pkgs/servers/blockbook/default.nix b/pkgs/servers/blockbook/default.nix
+> @@ -12,25 +12,31 @@
 > [...]
-> +      MariaDB has been updated to 10.4, MariaDB Galera to 26.4.
-> +      Before you upgrade, it would be best to take a backup of your database.
-> +      For MariaDB Galera Cluster, see <link xlink:href="https://mariadb.com/kb/en/upgrading-from-mariadb-103-to-mariadb-104-with-galera-cluster/">Upgrading
-> +      from MariaDB 10.3 to MariaDB 10.4 with Galera Cluster</link> instead.
-> +      Before doing the upgrade read <link xlink:href="https://mariadb.com/kb/en/upgrading-from-mariadb-103-to-mariadb-104/#incompatible-changes-between-103-and-104">Incompatible
-> +      Changes Between 10.3 and 10.4</link>.
-> +      MariaDB 10.4 introduces a number of changes to the authentication process, intended to make things easier and more
-> +      intuitive. See <link xlink:href="https://mariadb.com/kb/en/authentication-from-mariadb-104/">Authentication from MariaDB 10.4</link>.
+>    buildInputs = [ bzip2 zlib snappy zeromq lz4 ];
+>  
+>    nativeBuildInputs = [ pkg-config packr ];
+>  
+> +  buildFlagsArray = ''
+> +    -ldflags=
+> +       -X github.com/trezor/blockbook/common.version=${version}
+> +       -X github.com/trezor/blockbook/common.gitcommit=${commit}
 
-@flokli update release notes.
+Let's keep it that way then. It looks nice.
