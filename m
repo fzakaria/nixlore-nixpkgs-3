@@ -1,15 +1,15 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fcmaes: init at 0.9.5.7
-Date: Tue, 12 May 2020 07:18:37 +0000
-Message-ID: <83787.closed.1589267917@nixpkgs.nixlore.dev>
-In-Reply-To: <83787@nixpkgs.nixlore.dev>
-References: <83787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteor: 1.10.1 -> 1.10.2
+Date: Tue, 12 May 2020 19:58:23 +0000
+Message-ID: <83970.c627560578@nixpkgs.nixlore.dev>
+In-Reply-To: <83970@nixpkgs.nixlore.dev>
+References: <83970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83787
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83970#issuecomment-627560578
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There are conflicts because of #87042. cc @jonringer
