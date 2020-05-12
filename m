@@ -1,23 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blockbook: 0.3.2 -> 0.3.3
-Date: Tue, 12 May 2020 09:58:36 +0000
-Message-ID: <86957.rc423612546@nixpkgs.nixlore.dev>
-In-Reply-To: <86957.rc423366241@nixpkgs.nixlore.dev>
-References: <86957@nixpkgs.nixlore.dev> <86957.rc423366241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
+Date: Tue, 12 May 2020 10:06:00 +0000
+Message-ID: <86900.rc423616841@nixpkgs.nixlore.dev>
+In-Reply-To: <86900.patch.a4c7e0f502be@nixpkgs.nixlore.dev>
+References: <86900@nixpkgs.nixlore.dev> <86900.patch.a4c7e0f502be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86957#discussion_r423612546
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#discussion_r423616841
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/blockbook/default.nix b/pkgs/servers/blockbook/default.nix
-> @@ -45,7 +51,7 @@ buildGoPackage rec {
->      description = "Trezor address/account balance backend";
->      homepage = "https://github.com/trezor/blockbook";
->      license = licenses.agpl3;
-> -    maintainers = with maintainers; [ mmahut ];
-> +    maintainers = with maintainers; [ mmahut maintainers."1000101" ];
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -61,6 +61,28 @@
+> [...]
+> +      the traditional mysql_native_password plugin method, one must run the following:
+> +<programlisting>
+> +services.mysql.initialScript = pkgs.writeText "mariadb-init.sql" ''
+> +  ALTER USER root@localhost IDENTIFIED VIA mysql_native_password USING PASSWORD("verysecret");
+> +'';
+> +</programlisting>
+> +      When MariaDB data directory is just upgraded (not initialized), the users are not created or modified.
+> +      After the upgrade you will need to run <literal>mysql_upgrade</literal>.
 
-Maybe we should only allow maintainer names that can be safely expressed as variables in nix.
+I'd move that line after line 71: ("Before doing the upgrade read <link xlink:href="https://mariadb.com/kb/en/upgrading-from-mariadb-103-to-mariadb-104/#incompatible-changes-between-103-and-104">Incompatible Changes Between 10.3 and 10.4</link>.").
+
+Running `mysql_upgrade` is what all upgrading need to do for sure, so it should come before the authentication parts.
