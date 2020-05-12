@@ -1,19 +1,32 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.async_extra: remove at 112.24.00
-Date: Tue, 12 May 2020 17:04:04 +0000
-Message-ID: <87606.r410246761@nixpkgs.nixlore.dev>
-In-Reply-To: <87606@nixpkgs.nixlore.dev>
-References: <87606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoom-us: 5.0.399860.0429 -> 5.0.403652.0509
+Date: Tue, 12 May 2020 17:10:37 +0000
+Message-ID: <87686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87606#pullrequestreview-410246761
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87686
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Zoom complained it was out of date
 
-Looks fine to me.
+###### Things done
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87686
+base-commit: 54f5bff2b5e02a5a6ac0d8f8caf6716cd2a22bd5
