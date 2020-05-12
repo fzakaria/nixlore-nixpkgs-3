@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.parse: 1.12.1 -> 1.15.0
-Date: Tue, 12 May 2020 18:50:42 +0000
-Message-ID: <87350.r410328771@nixpkgs.nixlore.dev>
-In-Reply-To: <87350@nixpkgs.nixlore.dev>
-References: <87350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.phonenumbers: 8.12.0 -> 8.12.2
+Date: Tue, 12 May 2020 18:52:46 +0000
+Message-ID: <87371.r410330405@nixpkgs.nixlore.dev>
+In-Reply-To: <87371@nixpkgs.nixlore.dev>
+References: <87371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87350#pullrequestreview-410328771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87371#pullrequestreview-410330405
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,7 @@ Approved.
 
 LGTM
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/87350
-3 packages failed to build:
-nrfutil python38Packages.behave python38Packages.python-docx
-
-16 packages built:
-python27Packages.behave python27Packages.parse python27Packages.parse-type python27Packages.pyparser python27Packages.pytest-bdd python27Packages.python-docx python37Packages.behave python37Packages.parse python37Packages.parse-type python37Packages.pyparser python37Packages.pytest-bdd python37Packages.python-docx python38Packages.parse python38Packages.parse-type python38Packages.pyparser python38Packages.pytest-bdd
-```
+Result of nixpkgs-review pr 87371 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+- matrix-synapse  - python27Packages.phonenumbers  - python37Packages.phonenumbers  - python38Packages.phonenumbers
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
