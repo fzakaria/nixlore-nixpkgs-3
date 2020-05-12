@@ -1,31 +1,48 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cri-o: drop flavor
-Date: Tue, 12 May 2020 11:38:19 +0000
-Message-ID: <87660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cri-o: drop flavor
+Date: Tue, 12 May 2020 11:38:20 +0000
+Message-ID: <87660.patch.1d909f5fdba5@nixpkgs.nixlore.dev>
+In-Reply-To: <87660@nixpkgs.nixlore.dev>
+References: <87660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87660/commits/1d909f5fdba521a78064da16b23ad8c4a95fb1ae
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87660
-base-commit: ebf030b4ff2dd73fb2a093fa23f1045120493dda
+ pkgs/applications/virtualization/cri-o/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
+index 4c3d9ffc937c..0851f1f716be 100644
+--- a/pkgs/applications/virtualization/cri-o/default.nix
++++ b/pkgs/applications/virtualization/cri-o/default.nix
+@@ -1,5 +1,4 @@
+-{ flavor ? ""
+-, stdenv
++{ stdenv
+ , btrfs-progs
+ , buildGoPackage
+ , fetchFromGitHub
+@@ -18,7 +17,6 @@
+ buildGoPackage rec {
+   pname = "cri-o";
+   version = "1.18.0";
+-  name = "${pname}-${version}${flavor}";
+ 
+   goPackagePath = "github.com/cri-o/cri-o";
+ 
+@@ -54,9 +52,7 @@ buildGoPackage rec {
+   '';
+ 
+   installPhase = ''
+-    install -Dm755 bin/crio $out/bin/crio${flavor}
+-    install -Dm755 bin/crio-status $out/bin/crio-status${flavor}
+-    install -Dm755 bin/pinns $out/bin/pinns${flavor}
++    install -Dm755 bin/* -t $out/bin
+ 
+     for shell in bash fish zsh; do
+       installShellCompletion --$shell completions/$shell/*
