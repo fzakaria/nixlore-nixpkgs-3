@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unrpa: init at 2.3.0
-Date: Wed, 13 May 2020 01:33:11 +0000
-Message-ID: <87677.r410529338@nixpkgs.nixlore.dev>
-In-Reply-To: <87677@nixpkgs.nixlore.dev>
-References: <87677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: remove --skip-getting-started option
+Date: Wed, 13 May 2020 01:33:43 +0000
+Message-ID: <87703.merged.1589333623@nixpkgs.nixlore.dev>
+In-Reply-To: <87703@nixpkgs.nixlore.dev>
+References: <87703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87677#pullrequestreview-410529338
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87703
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 87677 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- unrpa (python37Packages.unrpa)  - python38Packages.unrpa
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 8da416730380507a06efa21a033a454daea3b7dd.
