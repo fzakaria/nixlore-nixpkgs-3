@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uefitool: update
-Date: Tue, 12 May 2020 21:10:06 +0000
-Message-ID: <83326.merged.1589317806@nixpkgs.nixlore.dev>
-In-Reply-To: <83326@nixpkgs.nixlore.dev>
-References: <83326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools: only add macos flags when targeting macOS
+Date: Wed, 13 May 2020 15:34:41 +0000
+Message-ID: <83180.merged.1589384081@nixpkgs.nixlore.dev>
+In-Reply-To: <83180@nixpkgs.nixlore.dev>
+References: <83180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83326
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83180
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a74d41c0ea6e37abab948896d9da73402a8d40a.
+Merged into staging as d38bad590e75fb792ffdf4d223c9294d8e508808.
