@@ -1,33 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] welle-io: fix, add qtgraphicaleffects to inputs
-Date: Wed, 13 May 2020 10:12:22 +0000
-Message-ID: <87732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] welle-io: add qtgraphicaleffects to inputs
+Date: Wed, 13 May 2020 10:12:23 +0000
+Message-ID: <87732.patch.68160d7b7823@nixpkgs.nixlore.dev>
+In-Reply-To: <87732@nixpkgs.nixlore.dev>
+References: <87732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87732/commits/68160d7b782360c5e7431d9a71503dae021b44bb
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Welle-io refuses to start without the `qtgraphicaleffects` package.
-Needs backport to 20.03.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+programm fails to start without this package
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87732
-base-commit: a1f68b7f938bb7fa9e56a6e93f03a83089f363b9
+ pkgs/applications/radio/welle-io/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/radio/welle-io/default.nix b/pkgs/applications/radio/welle-io/default.nix
+index 05187440899b..ce4c872821ec 100644
+--- a/pkgs/applications/radio/welle-io/default.nix
++++ b/pkgs/applications/radio/welle-io/default.nix
+@@ -1,5 +1,5 @@
+ { mkDerivation, lib, fetchFromGitHub, cmake, pkgconfig
+-, qtbase, qtcharts, qtmultimedia, qtquickcontrols, qtquickcontrols2
++, qtbase, qtcharts, qtmultimedia, qtquickcontrols, qtquickcontrols2, qtgraphicaleffects
+ , faad2, rtl-sdr, soapysdr-with-plugins, libusb-compat-0_1, fftwSinglePrec, lame, mpg123 }:
+ let
+ 
+@@ -30,6 +30,7 @@ in mkDerivation {
+     qtmultimedia
+     qtquickcontrols
+     qtquickcontrols2
++    qtgraphicaleffects
+     rtl-sdr
+     soapysdr-with-plugins
+   ];
