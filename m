@@ -1,26 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimUtils: customize accepts alternate {g}vimExecutable value
-Date: Wed, 13 May 2020 10:53:01 +0000
-Message-ID: <87639.c627906396@nixpkgs.nixlore.dev>
-In-Reply-To: <87639@nixpkgs.nixlore.dev>
-References: <87639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthingtray: test --help in installCheckPhase
+Date: Wed, 13 May 2020 10:56:17 +0000
+Message-ID: <87734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87639#issuecomment-627906396
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87734
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Those are the two ends of the complexity spectrum, with your solution living somewhere in the middle. I think I'd favor the simplest option, configuring vim is already complicated enough.
-> 
-> What do you view as the “simplest”? I’m fine with whatever you think should be done and I’m happy to make those changes.
+###### Motivation for this change
 
+To spare my self the need to test this package every time @r-ryantm updates it for me, I want to be sure it passes this sanity test.
 
-The second option, having it "just work". That means `withVimRC` just checks if there's a `mvim` executable and if there is one just wraps that one as well. No additional configuration necessary.
+###### Things done
 
-I'd wait until at least one other person agrees with this before implementing it though. The current implementation is also fine, but I'm very hesitant to add even more complexity to the vim configuration from a user perspective.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> I'm good with those suggestions of reusing the existing arguments in a smarter way. I think that has a bigger risk of breaking userspace if anyone out there is doing something wacky like `vimExecutableName = "something-else"` (which would've worked prior).
-
-Yes, support renaming the executable is exactly the thing which I think should not have been added in the first place. Now it would need proper deprecation to remove though, which is out of scope for this PR.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87734
+base-commit: ac97b19a2ab6901af26cee6878ffa73de68d1fcb
