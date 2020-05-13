@@ -1,123 +1,144 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] smallwm: init at 2020-02-28
-Date: Wed, 13 May 2020 05:01:29 +0000
-Message-ID: <87716.patch.58a93ee62d9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] yeahwm: init at 0.3.5
+Date: Wed, 13 May 2020 05:01:30 +0000
+Message-ID: <87716.patch.6aeaa1019c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <87716@nixpkgs.nixlore.dev>
 References: <87716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87716/commits/58a93ee62d9cd318934993e7d88660ef1ad61490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87716/commits/6aeaa1019c5fca8876b8f9ab1845619d15d1ceaf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+yeahwm is a small window manager for X11, inspired by evilwm
 ---
  .../services/x11/window-managers/default.nix  |  1 +
- .../services/x11/window-managers/smallwm.nix  | 25 ++++++++++++
- .../window-managers/smallwm/default.nix       | 38 +++++++++++++++++++
+ .../services/x11/window-managers/yeahwm.nix   | 25 ++++++++
+ .../window-managers/yeahwm/default.nix        | 58 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 66 insertions(+)
- create mode 100644 nixos/modules/services/x11/window-managers/smallwm.nix
- create mode 100644 pkgs/applications/window-managers/smallwm/default.nix
+ 4 files changed, 86 insertions(+)
+ create mode 100644 nixos/modules/services/x11/window-managers/yeahwm.nix
+ create mode 100644 pkgs/applications/window-managers/yeahwm/default.nix
 
 diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
-index b815c5f16a1e..51096d804981 100644
+index 51096d804981..af211e3b5349 100644
 --- a/nixos/modules/services/x11/window-managers/default.nix
 +++ b/nixos/modules/services/x11/window-managers/default.nix
-@@ -28,6 +28,7 @@ in
-     ./notion.nix
-     ./ratpoison.nix
-     ./sawfish.nix
-+    ./smallwm.nix
-     ./stumpwm.nix
-     ./spectrwm.nix
-     ./tinywm.nix
-diff --git a/nixos/modules/services/x11/window-managers/smallwm.nix b/nixos/modules/services/x11/window-managers/smallwm.nix
+@@ -36,6 +36,7 @@ in
+     ./windowmaker.nix
+     ./wmii.nix
+     ./xmonad.nix
++    ./yeahwm.nix
+     ./qtile.nix
+     ./none.nix ];
+ 
+diff --git a/nixos/modules/services/x11/window-managers/yeahwm.nix b/nixos/modules/services/x11/window-managers/yeahwm.nix
 new file mode 100644
-index 000000000000..091ba4f92b94
+index 000000000000..351bd7dfe48b
 --- /dev/null
-+++ b/nixos/modules/services/x11/window-managers/smallwm.nix
++++ b/nixos/modules/services/x11/window-managers/yeahwm.nix
 @@ -0,0 +1,25 @@
 +{ config, lib, pkgs, ... }:
 +
 +with lib;
 +
 +let
-+  cfg = config.services.xserver.windowManager.smallwm;
++  cfg = config.services.xserver.windowManager.yeahwm;
 +in
 +{
 +  ###### interface
 +  options = {
-+    services.xserver.windowManager.smallwm.enable = mkEnableOption "smallwm";
++    services.xserver.windowManager.yeahwm.enable = mkEnableOption "yeahwm";
 +  };
 +
 +  ###### implementation
 +  config = mkIf cfg.enable {
 +    services.xserver.windowManager.session = singleton {
-+      name = "smallwm";
++      name = "yeahwm";
 +      start = ''
-+        ${pkgs.smallwm}/bin/smallwm &
++        ${pkgs.yeahwm}/bin/yeahwm &
 +        waitPID=$!
 +      '';
 +    };
-+    environment.systemPackages = [ pkgs.smallwm ];
++    environment.systemPackages = [ pkgs.yeahwm ];
 +  };
 +}
-diff --git a/pkgs/applications/window-managers/smallwm/default.nix b/pkgs/applications/window-managers/smallwm/default.nix
+diff --git a/pkgs/applications/window-managers/yeahwm/default.nix b/pkgs/applications/window-managers/yeahwm/default.nix
 new file mode 100644
-index 000000000000..b6d3821e8d06
+index 000000000000..a8323ff1d386
 --- /dev/null
-+++ b/pkgs/applications/window-managers/smallwm/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub
-+, doxygen, graphviz, libX11, libXrandr }:
++++ b/pkgs/applications/window-managers/yeahwm/default.nix
+@@ -0,0 +1,58 @@
++{ stdenv, fetchurl
++, lesstif
++, libX11, libXext, libXmu, libXinerama }:
 +
 +stdenv.mkDerivation rec {
 +
-+  pname = "smallwm";
-+  version = "2020-02-28";
++  pname = "yeahwm";
++  version = "0.3.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "adamnew123456";
-+    repo = "SmallWM";
-+    rev = "c2dc72afa87241bcf7e646630f4aae216ce78613";
-+    sha256 = "0cqhy81ymdcdyvgi55a401rr96h2akskcxi9ddzjbln4a71yjlz8";
++  src = fetchurl {
++    url = "http://phrat.de/${pname}_${version}.tar.gz";
++    sha256 = "01gfzjvb40n16m2ja4238nk08k4l203y6a61cydqvf68924fjb69";
 +  };
 +
-+  nativeBuildInputs = [ doxygen graphviz ];
-+  buildInputs = [ libX11 libXrandr ];
++  buildInputs = [ lesstif libX11 libXext libXinerama libXmu ];
 +
 +  dontConfigure = true;
 +
-+  makeFlags = [ "CC=${stdenv.cc}/bin/cc" "CXX=${stdenv.cc}/bin/c++" ];
++  preBuild = ''
++    makeFlagsArray+=( CC="${stdenv.cc}/bin/cc" \
++                      XROOT="${libX11}" \
++                      INCLUDES="-I${libX11.dev}/include -I${libXext.dev}/include -I${libXinerama.dev}/include -I${libXmu.dev}/include" \
++                      LDPATH="-L${libX11}/lib -L${libXext}/lib -L${libXinerama}/lib -L${libXmu}/lib" \
++                      prefix="${placeholder "out"}" )
++  '';
 +
-+  buildFlags = [ "all" "doc" ];
-+
-+  installPhase = ''
-+    install -dm755 $out/bin $out/share/doc/${pname}-${version}
-+    install -m755 bin/smallwm -t $out/bin
-+    cp -r README.markdown doc/html doc/latex $out/share/doc/${pname}-${version}
++  postInstall = ''
++    gzip -9 --stdout yeahwm.1 > yeahwm.1.gz
++    install -m644 yeahwm.1.gz ${placeholder "out"}/share/man/man1/
 +  '';
 +
 +  meta = with stdenv.lib;{
-+    description = "A small X window manager, extended from tinywm";
-+    homepage = "https://github.com/adamnew123456/SmallWM";
-+    license = licenses.bsd2;
++    description = "An X window manager based on evilwm and aewm";
++    longDescription = ''
++      YeahWM is a h* window manager for X based on evilwm and aewm.
++
++      Features
++      - Sloppy Focus.
++      - BeOS-like tabbed titles, which can be repositioned.
++      - Support for Xinerama.
++      - Simple Appearance.
++      - Good keyboard control.
++      - Creative usage of the mouse.
++      - Respects aspect size hints.
++      - Solid resize and move operations.
++      - Virtual Desktops.
++      - "Magic" Screen edges for desktop switching.
++      - Snapping to other windows and screen borders when moving windows.
++      - Small binary size(ca. 23kb).
++      - Little resource usage.
++      - It's slick.
++    '';
++    homepage = "http://phrat.de/index.html";
++    license = licenses.isc;
 +    maintainers = [ maintainers.AndersonTorres ];
-+    platforms = platforms.linux;
++    platforms = libX11.meta.platforms;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9f21ed5b6dce..6e394097bd6b 100644
+index 6e394097bd6b..93cc914b5837 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19997,6 +19997,8 @@ in
+@@ -22536,6 +22536,8 @@ in
  
-   spectmorph = callPackage ../applications/audio/spectmorph { };
+   vwm = callPackage ../applications/window-managers/vwm { };
  
-+  smallwm = callPackage ../applications/window-managers/smallwm { };
++  yeahwm = callPackage ../applications/window-managers/yeahwm { };
 +
-   spectrwm = callPackage ../applications/window-managers/spectrwm { };
+   vym = qt5.callPackage ../applications/misc/vym { };
  
-   spectral = qt5.callPackage ../applications/networking/instant-messengers/spectral { };
+   waon = callPackage ../applications/audio/waon { };
