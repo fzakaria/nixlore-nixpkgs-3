@@ -1,13 +1,13 @@
-From: "gnprice" <gnprice@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cpython: Use optimizations, for a 25% speedup.
-Date: Wed, 13 May 2020 02:15:35 +0000
-Message-ID: <84072.rc424134868@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2020 02:49:57 +0000
+Message-ID: <84072.rc424143448@nixpkgs.nixlore.dev>
 In-Reply-To: <84072.rc412637286@nixpkgs.nixlore.dev>
 References: <84072@nixpkgs.nixlore.dev> <84072.rc412637286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#discussion_r424134868
-X-GitHub-Login: gnprice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#discussion_r424143448
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,10 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Based on debian/patches/link-opt.diff in the Debian package `python3`.
 
-> If the patches from Debian apply, it is better to fetch them using `fetchpatch`.
-
-OK, can do.
-
-Any preference on fetching from Salsa vs. sources.debian.org? (The latter being a record of actual releases.)
-
-I think I can find all 4 of the needed versions of the patch (the context keeps changing slightly) on Salsa, and 3 of the 4 on sources -- Debian skipped Python 3.6.
+Salsa is better since it is a git repository – we can pin it to a commit and it will always be there. Sources might remove older debian releases after they are no longer supported.
