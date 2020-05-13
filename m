@@ -1,31 +1,55 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] enlightenment.efl: enable connman network backend
-Date: Wed, 13 May 2020 18:55:27 +0000
-Message-ID: <87757.patch.7bb9ae7be7e4@nixpkgs.nixlore.dev>
-In-Reply-To: <87757@nixpkgs.nixlore.dev>
-References: <87757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: stop setting GOPATH
+Date: Wed, 13 May 2020 19:03:02 +0000
+Message-ID: <87758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87757/commits/7bb9ae7be7e4c8e6f43e0af3bb8e5ff18f4be6da
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87758
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Default is none.
----
- pkgs/desktops/enlightenment/efl.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/enlightenment/efl.nix b/pkgs/desktops/enlightenment/efl.nix
-index 07443cfd7815..78f8f3966ed5 100644
---- a/pkgs/desktops/enlightenment/efl.nix
-+++ b/pkgs/desktops/enlightenment/efl.nix
-@@ -142,6 +142,7 @@ stdenv.mkDerivation rec {
-     "-D ecore-imf-loaders-disabler=ibus,scim" # ibus is disalbed by default, scim is not availabe in nixpkgs
-     "-D embedded-lz4=false"
-     "-D fb=true"
-+    "-D network-backend=connman"
-     "-D sdl=true"
-   ];
- 
+The compiler does not need it anymore, has not needed it for many years
+iirc. This just goes in and pollutes the environment overriding the users
+GOPATH and causing grief.
+
+Go even warns about it itself, without vs with this commit:
+```sh
+~> go env GOPATH
+/home/manny/go
+~> nix-shell -p go
+~> go env GOPATH
+warning: GOPATH set to GOROOT (/nix/store/gvw1mfpdrk7i82884yhxf9lf5j3c12zm-go-1.14.1/share/go) has no effect
+/nix/store/gvw1mfpdrk7i82884yhxf9lf5j3c12zm-go-1.14.1/share/go
+~> exit
+~> nix-shell -I nixpkgs=cloned/NixOS/nixpkgs -p go
+~> go env GOPATH
+/home/manny/go
+~> exit
+```
+https://discourse.nixos.org/t/what-do-you-do-with-gopath/7113
+
+###### Things done
+
+Removed setup-hook.sh which was only being used to add GOPATH to the env.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @cstrahan @orivej @Mic92 @rvolosatovs @kalbasit @Frostman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87758
+base-commit: 8ba41a1e14961fe43523f29b8b39acb569b70e72
