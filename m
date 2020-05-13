@@ -1,77 +1,32 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "Badi' Abdul-Wahid" <io@badi.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] visidata: add setuptools
-Date: Wed, 13 May 2020 14:49:43 +0000
-Message-ID: <87743.patch.3310a6b66814@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] visidata: add darwin to supported platforms
+Date: Wed, 13 May 2020 14:49:44 +0000
+Message-ID: <87743.patch.05d17d06c906@nixpkgs.nixlore.dev>
 In-Reply-To: <87743@nixpkgs.nixlore.dev>
 References: <87743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87743/commits/3310a6b6681461b4735668c3ca3b6d3060bc40d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87743/commits/05d17d06c906a50c1e31fe9c8eed91c19216e537
 X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and ran nixpkgs-fmt.
-
-This allows to access visidata's help via ctrl+H.
-
-(cherry picked from commit d21cf30353369ff1facbc4af4a9fadd31934f0ca)
+(cherry picked from commit b3329478be02f807fd3d6fdf137a407a9cecc2e6)
 ---
- pkgs/applications/misc/visidata/default.nix | 33 +++++++++++++++++----
- 1 file changed, 27 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/visidata/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/visidata/default.nix b/pkgs/applications/misc/visidata/default.nix
-index 64645e00bd85..cc88cb1751ef 100644
+index cc88cb1751ef..4cecf07f0fa3 100644
 --- a/pkgs/applications/misc/visidata/default.nix
 +++ b/pkgs/applications/misc/visidata/default.nix
-@@ -1,5 +1,16 @@
--{ buildPythonApplication, lib, fetchFromGitHub
--, dateutil, pyyaml, openpyxl, xlrd, h5py, fonttools, lxml, pandas, pyshp
-+{ buildPythonApplication
-+, lib
-+, fetchFromGitHub
-+, dateutil
-+, pyyaml
-+, openpyxl
-+, xlrd
-+, h5py
-+, fonttools
-+, lxml
-+, pandas
-+, pyshp
-+, setuptools
- }:
- buildPythonApplication rec {
-   pname = "visidata";
-@@ -12,16 +23,26 @@ buildPythonApplication rec {
-     sha256 = "19gs8i6chrrwibz706gib5sixx1cjgfzh7v011kp3izcrn524mc0";
-   };
- 
--  propagatedBuildInputs = [dateutil pyyaml openpyxl xlrd h5py fonttools
--    lxml pandas pyshp ];
-+  propagatedBuildInputs = [
-+    dateutil
-+    pyyaml
-+    openpyxl
-+    xlrd
-+    h5py
-+    fonttools
-+    lxml
-+    pandas
-+    pyshp
-+    setuptools
-+  ];
- 
-   doCheck = false;
- 
-   meta = {
-     inherit version;
+@@ -43,7 +43,7 @@ buildPythonApplication rec {
      description = "Interactive terminal multitool for tabular data";
--    license = lib.licenses.gpl3 ;
--    maintainers = [lib.maintainers.raskin];
-+    license = lib.licenses.gpl3;
-+    maintainers = [ lib.maintainers.raskin ];
-     platforms = lib.platforms.linux;
+     license = lib.licenses.gpl3;
+     maintainers = [ lib.maintainers.raskin ];
+-    platforms = lib.platforms.linux;
++    platforms = with lib.platforms; linux ++ darwin;
      homepage = "http://visidata.org/";
    };
+ }
