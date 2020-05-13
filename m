@@ -1,15 +1,19 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lite: init at 1.03
-Date: Wed, 13 May 2020 16:20:55 +0000
-Message-ID: <87434.merged.1589386855@nixpkgs.nixlore.dev>
-In-Reply-To: <87434@nixpkgs.nixlore.dev>
-References: <87434@nixpkgs.nixlore.dev>
+Subject: Re: Wrongly configured org.freedesktop.systemd1 service on user's dbus session with i3
+Date: Wed, 13 May 2020 17:15:33 +0000
+Message-ID: <87502.c628128917@nixpkgs.nixlore.dev>
+In-Reply-To: <87502@nixpkgs.nixlore.dev>
+References: <87502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87434
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87502#issuecomment-628128917
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d977371a8b907afb5b613eca9f0fdc62c0f14d6f.
+I don't know if it's helpful, but I also get this on SDDM+Plasma5. This on the other hand works:
+
+```
+busctl status org.freedesktop.systemd1
+```
