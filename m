@@ -1,36 +1,37 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enlightenment.terminology: 1.6.0 -> 1.7.0
-Date: Wed, 13 May 2020 19:07:00 +0000
-Message-ID: <87759.patch.91234c6a8878@nixpkgs.nixlore.dev>
-In-Reply-To: <87759@nixpkgs.nixlore.dev>
-References: <87759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freeimage: mark as broken on aarch64
+Date: Wed, 13 May 2020 19:19:50 +0000
+Message-ID: <87760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87759/commits/91234c6a887847ce5e5b315e01b4672023c0c54e
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87760
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/enlightenment/terminology.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/enlightenment/terminology.nix b/pkgs/desktops/enlightenment/terminology.nix
-index 205d133e1d29..3eff9292cb6c 100644
---- a/pkgs/desktops/enlightenment/terminology.nix
-+++ b/pkgs/desktops/enlightenment/terminology.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "terminology";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchurl {
-     url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0xxx4xyhis6fy3frgb34ip0aj0kc4zashf60gzbxmq5gadbb0p5r";
-+    sha256 = "11qan2k6w94cglysh95yxkbv6hw9x15ri927hkiy3k0hbmpbrxc8";
-   };
- 
-   nativeBuildInputs = [
+Prevent ofborg/hydra from trying to build things that depend on freeimage until #77653 is fixed, and add a comment to consider unvendoring these dependencies since they'll probably cause a lot of issues like this in the future.
+
+This came up while reviewing #86694.
+
+cc @colemickens @viric
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87760
+base-commit: a9e3b1103cb3ccf2c2a2083055c4d8ff0e8b518c
