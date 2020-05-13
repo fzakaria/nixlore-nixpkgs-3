@@ -1,34 +1,35 @@
-From: "pmeiyu" <pmeiyu@users.noreply.github.com>
+From: "Peng Mei Yu" <pengmyu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add ibus-engines.rime
-Date: Wed, 13 May 2020 11:13:27 +0000
-Message-ID: <87735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Add pengmeiyu
+Date: Wed, 13 May 2020 11:13:28 +0000
+Message-ID: <87735.patch.ea6976156af6@nixpkgs.nixlore.dev>
+In-Reply-To: <87735@nixpkgs.nixlore.dev>
+References: <87735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87735/commits/ea6976156af61078e1862d0311ffdc9845d50578
 X-GitHub-Login: pmeiyu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-This pull request adds ibus-engines.rime.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87735
-base-commit: 2161ba80af41d7df431bcf0a2418d5d621dfd22e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1967e7bee86f..8f01887a9a24 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6759,6 +6759,12 @@
+     githubId = 8641;
+     name = "Pierre Carrier";
+   };
++  pengmeiyu = {
++    email = "pengmyu@gmail.com";
++    github = "pmeiyu";
++    githubId = 8529551;
++    name = "Peng Mei Yu";
++  };
+   penguwin = {
+     email = "penguwin@penguwin.eu";
+     github = "penguwin";
