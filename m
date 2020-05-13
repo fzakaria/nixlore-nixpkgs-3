@@ -1,67 +1,67 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/binfmt: move systemd-binfmt.service to binfmt module
-Date: Wed, 13 May 2020 14:33:40 +0000
-Message-ID: <87742.patch.4e2715934e2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.systemd-binfmt: init
+Date: Wed, 13 May 2020 14:33:41 +0000
+Message-ID: <87742.patch.fd49155848a8@nixpkgs.nixlore.dev>
 In-Reply-To: <87742@nixpkgs.nixlore.dev>
 References: <87742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87742/commits/4e2715934e2c995554c5d70fe4eea12716425480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87742/commits/fd49155848a8ee8aa2f103fe765ddb9aed1b3d2d
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, remove the dangling systemd.services.systemd-binfmt.wants = [
-"proc-sys-fs-binfmt_misc.mount" ]; in systemd.nix.
+This adds a simple test running GNU Hello cross-compiled for armv7l and
+aarch64 inside a x86_64 VM with configured binfmt.
 
-If boot.binfmt.registrations != {}, systemd will install
-proc-sys-fs-binfmt_misc.automount, which will auto-mount
-`/proc/sys/fs/binfmt_misc` as soon as systemd-binfmt tries to access it.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/87687
-Fixes https://github.com/NixOS/nixops/issues/574
+We already build the cross toolchains in other invocations, and building
+hello itself is small.
 ---
- nixos/modules/system/boot/binfmt.nix  | 9 +++++----
- nixos/modules/system/boot/systemd.nix | 2 --
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ nixos/tests/all-tests.nix      |  1 +
+ nixos/tests/systemd-binfmt.nix | 24 ++++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 nixos/tests/systemd-binfmt.nix
 
-diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
-index a677ab4cb71a..9eeae0c3ef44 100644
---- a/nixos/modules/system/boot/binfmt.nix
-+++ b/nixos/modules/system/boot/binfmt.nix
-@@ -268,9 +268,10 @@ in {
-       mkdir -p -m 0755 /run/binfmt
-       ${lib.concatStringsSep "\n" (lib.mapAttrsToList activationSnippet config.boot.binfmt.registrations)}
-     '';
--    systemd.additionalUpstreamSystemUnits = lib.mkIf (config.boot.binfmt.registrations != {})
--      [ "proc-sys-fs-binfmt_misc.automount"
--        "proc-sys-fs-binfmt_misc.mount"
--      ];
-+    systemd.additionalUpstreamSystemUnits = lib.mkIf (config.boot.binfmt.registrations != {}) [
-+      "proc-sys-fs-binfmt_misc.automount"
-+      "proc-sys-fs-binfmt_misc.mount"
-+      "systemd-binfmt.service"
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 525e97c039e7..0acded892c7a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -304,6 +304,7 @@ in
+   syncthing-relay = handleTest ./syncthing-relay.nix {};
+   systemd = handleTest ./systemd.nix {};
+   systemd-analyze = handleTest ./systemd-analyze.nix {};
++  systemd-binfmt = handleTestOn ["x86_64-linux"] ./systemd-binfmt.nix {};
+   systemd-boot = handleTestOn ["x86_64-linux"] ./systemd-boot.nix {};
+   systemd-confinement = handleTest ./systemd-confinement.nix {};
+   systemd-timesyncd = handleTest ./systemd-timesyncd.nix {};
+diff --git a/nixos/tests/systemd-binfmt.nix b/nixos/tests/systemd-binfmt.nix
+new file mode 100644
+index 000000000000..2a676f3da98b
+--- /dev/null
++++ b/nixos/tests/systemd-binfmt.nix
+@@ -0,0 +1,24 @@
++# Teach the kernel how to run armv7l and aarch64-linux binaries,
++# and run GNU Hello for these architectures.
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "systemd-binfmt";
++  machine = {
++    boot.binfmt.emulatedSystems = [
++      "armv7l-linux"
++      "aarch64-linux"
 +    ];
-   };
- }
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 7c4dc93e2fb6..99892a28115c 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -164,7 +164,6 @@ let
-       "systemd-timedated.service"
-       "systemd-localed.service"
-       "systemd-hostnamed.service"
--      "systemd-binfmt.service"
-       "systemd-exit.service"
-       "systemd-update-done.service"
-     ] ++ optionals config.services.journald.enableHttpGateway [
-@@ -1056,7 +1055,6 @@ in
-     systemd.targets.local-fs.unitConfig.X-StopOnReconfiguration = true;
-     systemd.targets.remote-fs.unitConfig.X-StopOnReconfiguration = true;
-     systemd.targets.network-online.wantedBy = [ "multi-user.target" ];
--    systemd.services.systemd-binfmt.wants = [ "proc-sys-fs-binfmt_misc.mount" ];
-     systemd.services.systemd-importd.environment = proxy_env;
- 
-     # Don't bother with certain units in containers.
++  };
++
++  testScript = let
++    helloArmv7l = pkgs.pkgsCross.armv7l-hf-multiplatform.hello;
++    helloAarch64 = pkgs.pkgsCross.aarch64-multiplatform.hello;
++  in ''
++    machine.start()
++    assert "world" in machine.succeed(
++        "${helloArmv7l}/bin/hello"
++    )
++    assert "world" in machine.succeed(
++        "${helloAarch64}/bin/hello"
++    )
++  '';
++})
