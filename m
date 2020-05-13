@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synthv1: 0.9.13 -> 0.9.14
-Date: Wed, 13 May 2020 05:25:56 +0000
-Message-ID: <87515.r410596286@nixpkgs.nixlore.dev>
-In-Reply-To: <87515@nixpkgs.nixlore.dev>
-References: <87515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 3.26.1 -> 3.27.1
+Date: Wed, 13 May 2020 06:15:41 +0000
+Message-ID: <87490.merged.1589350541@nixpkgs.nixlore.dev>
+In-Reply-To: <87490@nixpkgs.nixlore.dev>
+References: <87490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87515#pullrequestreview-410596286
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87490
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 87515 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- synthv1
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 410d6a7dc749fe3eb8a04b281dd0d3b679239181.
