@@ -1,17 +1,35 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add high-dpi module
-Date: Wed, 13 May 2020 12:41:39 +0000
-Message-ID: <87730.r410882151@nixpkgs.nixlore.dev>
-In-Reply-To: <87730@nixpkgs.nixlore.dev>
-References: <87730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidndkPkgs: expose libc in cc.lib
+Date: Wed, 13 May 2020 12:43:41 +0000
+Message-ID: <87737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87730#pullrequestreview-410882151
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87737
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+This fixes evaluation of packages in pkgsCross.armv7a-android-prebuilt and pkgsCross.aarch64-android-prebuilt — see https://github.com/NixOS/nixpkgs/pull/74806#issuecomment-569505246 . This allowed me to build pkgsCross.armv7a-android-prebuilt.libffi.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/cc @Ericson2314
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87737
+base-commit: aa35d565ffdfffbfa8159a3aab649959b5e86cdb
