@@ -1,35 +1,19 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidndkPkgs: expose libc in cc.lib
-Date: Wed, 13 May 2020 12:43:42 +0000
-Message-ID: <87737.patch.5d7577e1deb5@nixpkgs.nixlore.dev>
-In-Reply-To: <87737@nixpkgs.nixlore.dev>
-References: <87737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueman 2.1.2 -> 2.1.3
+Date: Wed, 13 May 2020 12:44:50 +0000
+Message-ID: <87672.r410884759@nixpkgs.nixlore.dev>
+In-Reply-To: <87672@nixpkgs.nixlore.dev>
+References: <87672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87737/commits/5d7577e1deb58e16cb2e662d6d9e9e36d2bab332
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87672#pullrequestreview-410884759
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes cross compiling gdb that uses targetPackages.stdenv.cc.cc.lib.
----
- pkgs/development/androidndk-pkgs/androidndk-pkgs.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-index f8be40eecab5..04420370ff1c 100644
---- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-+++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-@@ -82,7 +82,10 @@ rec {
-   };
- 
-   clang = wrapCCWith {
--    cc = binaries;
-+    cc = binaries // {
-+      # for packages expecting libcompiler-rt, etc. to come from here (stdenv.cc.cc.lib)
-+      lib = targetAndroidndkPkgs.libraries;
-+    };
-     bintools = binutils;
-     libc = targetAndroidndkPkgs.libraries;
-     extraBuildCommands = ''
+Changes: https://github.com/blueman-project/blueman/releases/tag/2.1.3
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
