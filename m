@@ -1,44 +1,32 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Our `element-desktop` is not built with encrypted chat search support
-Date: Wed, 13 May 2020 17:53:39 +0000
-Message-ID: <87752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xwallpaper: init at 0.6.5
+Date: Wed, 13 May 2020 18:16:46 +0000
+Message-ID: <87753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87752
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87753
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Adds [xwallpaper](https://github.com/stoeckmann/xwallpaper), a minimalist wallpaper changing tool for X.
 
-1. Open Riot-Desktop
-2. Settings -> Security & Privacy
+###### Things done
 
-Under the "Message search" heading, observe:
-
->Riot is missing some components required for securely caching encrypted messages locally. If you'd like to experiment with this feature, build a custom Riot Desktop with search components added.
-
-it links to here: https://github.com/vector-im/riot-web/blob/develop/docs/native-node-modules.md#adding-seshat-for-search-in-e2e-encrypted-rooms
-
-**Notify maintainers**
-cc: @pacien @worldofpeace 
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.12, NixOS, 20.09pre-git (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - nixpkgs: `/home/cole/code/nixpkgs/cmpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: riot-desktop
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87752
+GitHub: https://github.com/NixOS/nixpkgs/pull/87753
+base-commit: 7b35e2dd7393dda99387c3b32c050da4aecafea1
