@@ -1,33 +1,18 @@
-From: "ajs124" <git@ajs124.de>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxModules.fancyindex: 0.4.3 -> 0.4.4
-Date: Wed, 13 May 2020 11:47:00 +0000
-Message-ID: <87736.patch.deadc2303422@nixpkgs.nixlore.dev>
-In-Reply-To: <87736@nixpkgs.nixlore.dev>
-References: <87736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.pcmanfm-qt: fix default wallpaper
+Date: Wed, 13 May 2020 11:51:45 +0000
+Message-ID: <87623.c627931478@nixpkgs.nixlore.dev>
+In-Reply-To: <87623@nixpkgs.nixlore.dev>
+References: <87623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87736/commits/deadc230342238b067bff84a61183836d954b76b
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87623#issuecomment-627931478
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 1111990435a5..4ea74019692b 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -73,8 +73,8 @@ in
-     src = fetchFromGitHub {
-       owner = "aperezdc";
-       repo = "ngx-fancyindex";
--      rev = "v0.4.3";
--      sha256 = "12xdx6a76sfrq0yciylvyjlnvyczszpadn31jqya8c2dzdkyyx7f";
-+      rev = "v0.4.4";
-+      sha256 = "14xmzcl608pr7hb7wng6hpz7by51cfnxlszbka3zhp3kk86ljsi6";
-     };
-   };
- 
+Yes, setting a branded wallpaper is an opinionated decision.
+The current default points at a non-existent wallpaper, sets a black background. Together with the default panel background, this is a bad UX.
+Fixing the wallpaper is easy and a quick win, while the panel/theme issue linger around for some more time, I suspect.
+Regarding the branded wallpaper, I was inspired by https://github.com/NixOS/nixpkgs/pull/86163 but I favour the blue wallpaper.
