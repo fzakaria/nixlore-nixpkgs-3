@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] rustPlatform: increase build-speed of `checkPhase` for rust-packages
-Date: Wed, 13 May 2020 00:02:22 +0000
-Message-ID: <82342.rc424100703@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2020 00:12:54 +0000
+Message-ID: <82342.rc424103378@nixpkgs.nixlore.dev>
 In-Reply-To: <82342.rc397345174@nixpkgs.nixlore.dev>
 References: <82342@nixpkgs.nixlore.dev> <82342.rc397345174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#discussion_r424100703
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#discussion_r424103378
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,17 @@ Content-Transfer-Encoding: 8bit
 > +    # all binaries to install.
 > +    bins=$(find $releaseDir \
 
-I reverted this change again. This would break packages like `uutils-coreutils` with custom `build`/`installPhase` where you'd have to set `postBuild = ""` otherwise.
+Unfortunate. What if you did the above suggestion but for `buildPhase` instead of `postBuild`? Like
+
+```nix
+buildPhase = with builtins; args.buildPhase or ''
+      # the stuff that's already there
+    '' + ''
+      bins=$(find $releaseDir \
+        -maxdepth 1 \
+        -type f \
+        -executable ! \( -regex ".*\.\(so.[0-9.]+\|so\|a\|dylib\)" \))
+    '';
+```
+
+Do you think that would work for `uutils-coreutils` (and the others having problems)?
