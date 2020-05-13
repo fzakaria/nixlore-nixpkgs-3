@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Wrap pkg-config
-Date: Wed, 13 May 2020 02:09:57 +0000
-Message-ID: <87705.rc424133296@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2020 03:21:18 +0000
+Message-ID: <87705.rc424150830@nixpkgs.nixlore.dev>
 In-Reply-To: <87705.rc424106351@nixpkgs.nixlore.dev>
 References: <87705@nixpkgs.nixlore.dev> <87705.rc424106351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87705#discussion_r424133296
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87705#discussion_r424150830
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       ${crossPkgs.pkgsBuildHost.pkg-config.targetPrefix}pkg-config --cflags zlib > "$out/for-host"
 > +       !diff "$out/for-build" "$out/for-host"
 
-what does ! do?
+logically negate the exit code, at least that is what I intend.
