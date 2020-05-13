@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools: only add macos flags when targeting macOS
-Date: Wed, 13 May 2020 15:34:41 +0000
-Message-ID: <83180.merged.1589384081@nixpkgs.nixlore.dev>
-In-Reply-To: <83180@nixpkgs.nixlore.dev>
-References: <83180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nix-daemon: Organize buildMachine options with a submodule
+Date: Wed, 13 May 2020 22:15:31 +0000
+Message-ID: <83104.c628273964@nixpkgs.nixlore.dev>
+In-Reply-To: <83104@nixpkgs.nixlore.dev>
+References: <83104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83180
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83104#issuecomment-628273964
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d38bad590e75fb792ffdf4d223c9294d8e508808.
+@Valodim thanks for picking this up for me! And @Infinisil, thanks for letting me know.
