@@ -1,17 +1,17 @@
-From: "ktor" <ktor@users.noreply.github.com>
+From: "RohanHart" <RohanHart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcompare - 4.3.2.24472 -> 4.3.4.24657
-Date: Wed, 13 May 2020 20:43:22 +0000
-Message-ID: <84521.r411284444@nixpkgs.nixlore.dev>
-In-Reply-To: <84521@nixpkgs.nixlore.dev>
-References: <84521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Lutris/proton depends on security lib
+Date: Wed, 13 May 2020 20:52:30 +0000
+Message-ID: <84420.c628239586@nixpkgs.nixlore.dev>
+In-Reply-To: <84420@nixpkgs.nixlore.dev>
+References: <84420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84521#pullrequestreview-411284444
-X-GitHub-Login: ktor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84420#issuecomment-628239586
+X-GitHub-Login: RohanHart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+So, for future reference that should have been:
 
-Reviewed-by: ktor <ktor@users.noreply.github.com>
+lutris: proton 5 runner depends on libselinux
