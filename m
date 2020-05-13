@@ -1,29 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Various window managers
-Date: Wed, 13 May 2020 23:25:06 +0000
-Message-ID: <87716.rc424786587@nixpkgs.nixlore.dev>
-In-Reply-To: <87716.rc424400106@nixpkgs.nixlore.dev>
-References: <87716@nixpkgs.nixlore.dev> <87716.rc424400106@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2020 23:26:22 +0000
+Message-ID: <87716.rc424786982@nixpkgs.nixlore.dev>
+In-Reply-To: <87716.rc424174881@nixpkgs.nixlore.dev>
+References: <87716@nixpkgs.nixlore.dev> <87716.rc424174881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87716#discussion_r424786587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87716#discussion_r424786982
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/lwm.nix b/nixos/modules/services/x11/window-managers/lwm.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/applications/window-managers/smallwm/default.nix b/pkgs/applications/window-managers/smallwm/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
+> +  nativeBuildInputs = [ doxygen graphviz ];
+> +  buildInputs = [ libX11 libXrandr ];
 > +
-> +let
-> +  cfg = config.services.xserver.windowManager.lwm;
-> +in
-> +{
-> +  ###### interface
-> +  options = {
-> +    services.xserver.windowManager.lwm.enable = mkEnableOption "lwm";
+> +  dontConfigure = true;
+> +
+> +  makeFlags = [ "CC=${stdenv.cc}/bin/cc" "CXX=${stdenv.cc}/bin/c++" ];
+> +
+> +  postBuild = ''make doc'';
 
-How could it be done?
-
-I'm just using a small template I have used in Ouroboros...
+I didn't remember this flag. I will fix it.
