@@ -1,17 +1,27 @@
-From: "gares" <gares@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.elpi: 1.10.2 -> 1.11.0
-Date: Wed, 13 May 2020 15:17:25 +0000
-Message-ID: <87711.c628060278@nixpkgs.nixlore.dev>
-In-Reply-To: <87711@nixpkgs.nixlore.dev>
-References: <87711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add high-dpi module
+Date: Wed, 13 May 2020 15:25:36 +0000
+Message-ID: <87730.rc424526810@nixpkgs.nixlore.dev>
+In-Reply-To: <87730.patch.6b793af3d8ef@nixpkgs.nixlore.dev>
+References: <87730@nixpkgs.nixlore.dev> <87730.patch.6b793af3d8ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87711#issuecomment-628060278
-X-GitHub-Login: gares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87730#discussion_r424526810
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that the version of ppxlib you use is *too* old, even if I don't specify any version in the opam file. I'll update the opam file upstream.
+> diff --git a/nixos/modules/hardware/video/high-dpi.nix b/nixos/modules/hardware/video/high-dpi.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +      "${pkgs.terminus_font}/share/consolefonts/ter-u28n.psf.gz";
+> +
+> +    # Needed when typing in passwords for full disk encryption
+> +    console.earlySetup = mkDefault true;
+> +    boot.loader.systemd-boot.consoleMode = mkDefault "max";
+> +
+> +    services.xserver.dpi = mkDefault 196;
+> +    fonts.fontconfig.dpi = mkDefault 196;
 
-You use 0.8.x while I need >= 0.12.0
+So I assume that everything starting from here should be only set, if x11 is enabled, or will wayland not be bothered by it?
