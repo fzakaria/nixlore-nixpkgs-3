@@ -1,29 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 3.0.8 -> 3.0.9
-Date: Wed, 13 May 2020 05:12:57 +0000
-Message-ID: <87569.r410592033@nixpkgs.nixlore.dev>
-In-Reply-To: <87569@nixpkgs.nixlore.dev>
-References: <87569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yoshimi: 1.7.0.1 -> 1.7.1
+Date: Wed, 13 May 2020 05:14:11 +0000
+Message-ID: <87572.r410592443@nixpkgs.nixlore.dev>
+In-Reply-To: <87572@nixpkgs.nixlore.dev>
+References: <87572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87569#pullrequestreview-410592033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87572#pullrequestreview-410592443
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
-
-failures are broken on target branch
+no longer builds on master:
 ```
-https://github.com/NixOS/nixpkgs/pull/87569
-1 package failed to build:
-ib-controller
-
-2 packages built:
-run-scaled xpra
+/build/yoshimi-1.7.1/src/LV2_Plugin/YoshimiLV2Plugin.cpp:833:25: error: invalid conversion from 'void* (*)(const _LV2UI_Descriptor*, const char*, const char*, LV2UI_Write_Function, LV2UI_Controller, void**, const LV2_Feature* const*)' {aka 'void* (*)(const _LV2UI_Descriptor*, const char*, const char*, void (*)(void*, unsigned int, unsigned int, unsigned int, const void*), void*, void**, const LV2_Feature* const*)'} to 'void* (*)(const LV2UI_Descriptor*, const char*, const char*, LV2UI_Write_Function, LV2UI_Controller, void**, const LV2_Feature* const*)' {aka 'void* (*)(const LV2UI_Descriptor*, const char*, const char*, void (*)(void*, unsigned int, unsigned int, unsigned int, const void*), void*, void**, const LV2_Feature* const*)'} [-fpermissive]
+  833 |     YoshimiLV2PluginUI::instantiate,
+      |     ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+      |                         |
+      |                         void* (*)(const _LV2UI_Descriptor*, const char*, const char*, LV2UI_Write_Function, LV2UI_Controller, void**, const LV2_Feature* const*) {aka void* (*)(const _LV2UI_Descriptor*, const char*, const char*, void (*)(void*, unsigned int, unsigned int, unsigned int, const void*), void*, void**, const LV2_Feature* const*)}
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
