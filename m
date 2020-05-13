@@ -1,61 +1,71 @@
 From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libbtbb: init at 2018-12-R1
-Date: Wed, 13 May 2020 16:45:56 +0000
-Message-ID: <87750.patch.0458e69021f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ubertooth: init at 2018-12-R1
+Date: Wed, 13 May 2020 16:45:57 +0000
+Message-ID: <87750.patch.623c10ac79fd@nixpkgs.nixlore.dev>
 In-Reply-To: <87750@nixpkgs.nixlore.dev>
 References: <87750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87750/commits/0458e69021f1964e786f01eb77e5727d99127788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87750/commits/623c10ac79fd8cca12d40f182bd1aed87388035d
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libbtbb/default.nix | 22 +++++++++++++++++++
+ pkgs/applications/radio/ubertooth/default.nix | 32 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/libraries/libbtbb/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/radio/ubertooth/default.nix
 
-diff --git a/pkgs/development/libraries/libbtbb/default.nix b/pkgs/development/libraries/libbtbb/default.nix
+diff --git a/pkgs/applications/radio/ubertooth/default.nix b/pkgs/applications/radio/ubertooth/default.nix
 new file mode 100644
-index 000000000000..18a656cefdac
+index 000000000000..f9626ea4c363
 --- /dev/null
-+++ b/pkgs/development/libraries/libbtbb/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchFromGitHub, cmake }:
++++ b/pkgs/applications/radio/ubertooth/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, lib, fetchFromGitHub, cmake, pkgconfig, libbtbb, libpcap , libusb1, bluez }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libbtbb";
++  pname = "ubertooth";
 +  version = "2018-12-R1";
 +
 +  src = fetchFromGitHub {
 +    owner = "greatscottgadgets";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "07g7yapnbfgm7by8i2ppvx8s66jzha61d1bvm064jb2yi1734ppr";
++    sha256 = "1da5fsjwc5szclq6h5wznvgwikd1qqv8gbmv38h0fpc12lwn85c4";
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
++  sourceRoot = "source/host";
++
++  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [ libbtbb libpcap libusb1 bluez ];
++
++  cmakeFlags = lib.optionals stdenv.isLinux [
++    "-DINSTALL_UDEV_RULES=TRUE"
++    "-DUDEV_RULES_PATH=etc/udev/rules.d"
++    "-DUDEV_RULES_GROUP=ubertooth"
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Bluetooth baseband decoding library";
-+    homepage = "https://github.com/greatscottgadgets/libbtbb";
++    description = "Open source wireless development platform suitable for Bluetooth experimentation";
++    homepage = "https://github.com/greatscottgadgets/ubertooth";
 +    license = licenses.gpl2;
 +    maintainers = with maintainers; [ oxzi ];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa9f0fe1de53..1a682c5d0f64 100644
+index 1a682c5d0f64..adb020d948b8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4036,6 +4036,8 @@ in
+@@ -8092,6 +8092,8 @@ in
  
-   libbladeRF = callPackage ../development/libraries/libbladeRF { };
+   ubridge = callPackage ../tools/networking/ubridge { };
  
-+  libbtbb = callPackage ../development/libraries/libbtbb { };
++  ubertooth = callPackage ../applications/radio/ubertooth { };
 +
-   lp_solve = callPackage ../applications/science/math/lp_solve { };
+   ucl = callPackage ../development/libraries/ucl { };
  
-   lprof = callPackage ../tools/graphics/lprof { };
+   ucspi-tcp = callPackage ../tools/networking/ucspi-tcp { };
