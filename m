@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qutebrowser: 1.10.0 -> 1.11.1
-Date: Wed, 13 May 2020 07:42:48 +0000
-Message-ID: <87701.c627809687@nixpkgs.nixlore.dev>
-In-Reply-To: <87701@nixpkgs.nixlore.dev>
-References: <87701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-machete: 2.13.6 -> 2.14.0
+Date: Wed, 13 May 2020 07:45:29 +0000
+Message-ID: <87613.c627811097@nixpkgs.nixlore.dev>
+In-Reply-To: <87613@nixpkgs.nixlore.dev>
+References: <87613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87701#issuecomment-627809687
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87613#issuecomment-627811097
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this mean moving from 1.10 to 1.11 on the stable branch is too much? (If it's acceptible, it seems like the simpler way: just cherry-pick straight from master.)
+@Ma27 @worldofpeace @tfc I appreciate a look here. :)
