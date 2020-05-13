@@ -1,20 +1,34 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt.pcmanfm-qt: fix default wallpaper
-Date: Wed, 13 May 2020 11:43:14 +0000
-Message-ID: <87623.c627927715@nixpkgs.nixlore.dev>
-In-Reply-To: <87623@nixpkgs.nixlore.dev>
-References: <87623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginxModules.fancyindex: 0.4.3 -> 0.4.4
+Date: Wed, 13 May 2020 11:46:59 +0000
+Message-ID: <87736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87623#issuecomment-627927715
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87736
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change sets the wallpaper to one with a NixOS brand.
+###### Motivation for this change
+New upstream release.
 
-What other distributions have done is make a new branding theme and set it as the default. Maybe we should follow them as soon as the [panel/theme issue](https://github.com/NixOS/nixpkgs/issues/70780) is fixed.
+cc @Lassulus (I think you use this)
 
-I am not sure about committing this change and would like to see other opinions.
-cc @worldofpeace @jtojnar
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87736
+base-commit: 88974f971213b98bf807665a7b85090ac2a82a38
