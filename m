@@ -1,39 +1,29 @@
-From: "samdoshi" <samdoshi@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodi build fails
-Date: Wed, 13 May 2020 13:32:32 +0000
-Message-ID: <86770.c627988963@nixpkgs.nixlore.dev>
-In-Reply-To: <86770@nixpkgs.nixlore.dev>
-References: <86770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
+Date: Wed, 13 May 2020 14:51:28 +0000
+Message-ID: <86900.c628043118@nixpkgs.nixlore.dev>
+In-Reply-To: <86900@nixpkgs.nixlore.dev>
+References: <86900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86770#issuecomment-627988963
-X-GitHub-Login: samdoshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#issuecomment-628043118
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The relevant bit of the error is:  **`Could NOT find XRandR (missing: XRANDR_INCLUDE_DIR)`**.
-
-From the looks of it the include files for `libXrandr` are in the `libXrandr.dev` derivation, so I've been able to fix it on `master` with the following:
-
-```diff
-diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
-index e4da20c8487..1ef3c9ee70f 100644
---- a/pkgs/applications/video/kodi/default.nix
-+++ b/pkgs/applications/video/kodi/default.nix
-@@ -179,8 +179,8 @@ in stdenv.mkDerivation {
-       # libdvdcss libdvdnav libdvdread
-     ]
-     ++ lib.optional x11Support [
--      libX11 xorgproto libXt libXmu libXext libXdmcp
--      libXinerama libXrandr libXtst libXfixes
-+      libX11 xorgproto libXt libXmu libXext.dev libXdmcp
-+      libXinerama libXrandr.dev libXtst libXfixes
-     ]
-     ++ lib.optional  dbusSupport     dbus
-     ++ lib.optional joystickSupport cwiid
+With protobuf 3.8 mysql 5.7 anf 8.0 error build:
 ```
+In file included from /build/mysql-5.7.27/rapid/plugin/x/ngs/include/ngs/protocol/message.h:24,
+                 from /build/mysql-5.7.27/rapid/plugin/x/ngs/include/ngs/protocol_encoder.h:23,
+                 from /build/mysql-5.7.27/rapid/plugin/x/ngs/include/ngs/client_session.h:24,
+                 from /build/mysql-5.7.27/rapid/plugin/x/src/xpl_session.h:25,
+                 from /build/mysql-5.7.27/rapid/plugin/x/src/xpl_plugin.cc:23:
+/build/mysql-5.7.27/rapid/plugin/x/ngs/include/ngs_common/protocol_protobuf.h:32:10: fatal error: google/protobuf/wire_format_lite_inl.h: No such file or directory
+   32 | #include <google/protobuf/wire_format_lite_inl.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [rapid/plugin/x/CMakeFiles/mysqlx.dir/build.make:203: rapid/plugin/x/CMakeFiles/mysqlx.dir/src/xpl_plugin.cc.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
 
-(I also had to use `libXext.dev` so that `dpms.h` could be found too.)
-
-The main question I have is, is this diff the best way to fix the issue?
+```
