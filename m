@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vultr: 1.15.0 -> 2.0.1
-Date: Wed, 13 May 2020 01:46:04 +0000
-Message-ID: <87651.merged.1589334364@nixpkgs.nixlore.dev>
-In-Reply-To: <87651@nixpkgs.nixlore.dev>
-References: <87651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Wrap pkg-config
+Date: Wed, 13 May 2020 02:09:57 +0000
+Message-ID: <87705.rc424133296@nixpkgs.nixlore.dev>
+In-Reply-To: <87705.rc424106351@nixpkgs.nixlore.dev>
+References: <87705@nixpkgs.nixlore.dev> <87705.rc424106351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87651
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87705#discussion_r424133296
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9489281f67f3a63bff03ddccda93420c1a92f83.
+> diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+> @@ -91,6 +91,19 @@ let
+> [...]
+> +      nativeBuildInputs = [ crossPkgs.pkgsBuildHost.pkg-config crossPkgs.pkgsBuildHost.zlib ];
+> +      depsBuildTarget = [ crossPkgs.pkgsBuildTarget.pkg-config ];
+> +      buildInputs = [ crossPkgs.zlib ];
+> +    } ''
+> +       mkdir $out
+> +       ${crossPkgs.pkgsBuildBuild.pkg-config.targetPrefix}pkg-config --cflags zlib > "$out/for-build"
+> +       ${crossPkgs.pkgsBuildHost.pkg-config.targetPrefix}pkg-config --cflags zlib > "$out/for-host"
+> +       !diff "$out/for-build" "$out/for-host"
+
+what does ! do?
