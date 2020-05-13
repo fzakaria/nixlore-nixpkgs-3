@@ -1,35 +1,35 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidndkPkgs: expose libc in cc.lib
-Date: Wed, 13 May 2020 12:43:41 +0000
-Message-ID: <87737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidndkPkgs: expose libc in cc.lib
+Date: Wed, 13 May 2020 12:43:42 +0000
+Message-ID: <87737.patch.5d7577e1deb5@nixpkgs.nixlore.dev>
+In-Reply-To: <87737@nixpkgs.nixlore.dev>
+References: <87737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87737/commits/5d7577e1deb58e16cb2e662d6d9e9e36d2bab332
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes evaluation of packages in pkgsCross.armv7a-android-prebuilt and pkgsCross.aarch64-android-prebuilt — see https://github.com/NixOS/nixpkgs/pull/74806#issuecomment-569505246 . This allowed me to build pkgsCross.armv7a-android-prebuilt.libffi.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/cc @Ericson2314
-
+Fixes cross compiling gdb that uses targetPackages.stdenv.cc.cc.lib.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87737
-base-commit: aa35d565ffdfffbfa8159a3aab649959b5e86cdb
+ pkgs/development/androidndk-pkgs/androidndk-pkgs.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+index f8be40eecab5..04420370ff1c 100644
+--- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
++++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+@@ -82,7 +82,10 @@ rec {
+   };
+ 
+   clang = wrapCCWith {
+-    cc = binaries;
++    cc = binaries // {
++      # for packages expecting libcompiler-rt, etc. to come from here (stdenv.cc.cc.lib)
++      lib = targetAndroidndkPkgs.libraries;
++    };
+     bintools = binutils;
+     libc = targetAndroidndkPkgs.libraries;
+     extraBuildCommands = ''
