@@ -1,37 +1,32 @@
-From: "Cody Yu" <codyleyu45@gmail.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redis: 5.0.8 -> 6.0.1
-Date: Wed, 13 May 2020 19:36:07 +0000
-Message-ID: <87762.patch.d65a3d969df2@nixpkgs.nixlore.dev>
-In-Reply-To: <87762@nixpkgs.nixlore.dev>
-References: <87762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golangci-lint: 1.26.0 -> 1.27.0
+Date: Wed, 13 May 2020 20:07:03 +0000
+Message-ID: <87763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87762/commits/d65a3d969df20bdbe25070f010643e0d97c6369b
-X-GitHub-Login: codyleyu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87763
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Bump golangci-lint's version.
 
-diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
-index 8e75ee4fbde2..16d985f65598 100644
---- a/pkgs/servers/nosql/redis/default.nix
-+++ b/pkgs/servers/nosql/redis/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, lua, jemalloc, nixosTests }:
- 
- stdenv.mkDerivation rec {
--  version = "5.0.8";
-+  version = "6.0.1";
-   pname = "redis";
- 
-   src = fetchurl {
-     url = "http://download.redis.io/releases/${pname}-${version}.tar.gz";
--    sha256 = "1msfxr97aflk5zdgq8xvdbsgmzb906x0vdc1v6l2ccs35z2fmizk";
-+    sha256 = "0wzjjcjy2pyd3fwwcb9g936ichrrmj4xqi4wp9ic3vbr0i1nwxdq";
-   };
- 
-   # Cross-compiling fixes
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87763
+base-commit: a9e3b1103cb3ccf2c2a2083055c4d8ff0e8b518c
