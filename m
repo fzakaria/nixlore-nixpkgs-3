@@ -1,33 +1,64 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] arc-theme: 20200416 -> 20200513
-Date: Wed, 13 May 2020 20:08:00 +0000
-Message-ID: <87764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] arc-theme: format with nixpkgs-fmt
+Date: Wed, 13 May 2020 20:08:01 +0000
+Message-ID: <87764.patch.e413f4b5051a@nixpkgs.nixlore.dev>
+In-Reply-To: <87764@nixpkgs.nixlore.dev>
+References: <87764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87764/commits/e413f4b5051a1aa08c6c5f74abaae35845bb8594
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [20200513](https://github.com/jnsh/arc-theme/releases/tag/20200513).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87764
-base-commit: a9e3b1103cb3ccf2c2a2083055c4d8ff0e8b518c
+ pkgs/data/themes/arc/default.nix | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/data/themes/arc/default.nix b/pkgs/data/themes/arc/default.nix
+index 14e1b248261a..a0747ae0e50a 100644
+--- a/pkgs/data/themes/arc/default.nix
++++ b/pkgs/data/themes/arc/default.nix
+@@ -1,14 +1,23 @@
+-{ stdenv, fetchFromGitHub, sassc, autoreconfHook, pkgconfig, gtk3, gnome3
+-, gtk-engine-murrine, optipng, inkscape }:
++{ stdenv
++, fetchFromGitHub
++, sassc
++, autoreconfHook
++, pkgconfig
++, gtk3
++, gnome3
++, gtk-engine-murrine
++, optipng
++, inkscape
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "arc-theme";
+   version = "20200416";
+ 
+   src = fetchFromGitHub {
+-    owner  = "jnsh";
+-    repo   = pname;
+-    rev    = "0779e1ca84141d8b443cf3e60b85307a145169b6";
++    owner = "jnsh";
++    repo = pname;
++    rev = "0779e1ca84141d8b443cf3e60b85307a145169b6";
+     sha256 = "1ddyi8g4rkd4mxadjvl66wc0lxpa4qdr98nbbhm5abaqfs2yldd4";
+   };
+ 
+@@ -45,9 +54,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Flat theme with transparent elements for GTK 3, GTK 2 and Gnome Shell";
+-    homepage    = "https://github.com/jnsh/arc-theme";
+-    license     = licenses.gpl3;
++    homepage = "https://github.com/jnsh/arc-theme";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ simonvandel romildo ];
+-    platforms   = platforms.linux;
+   };
+ }
