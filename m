@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Deno: init at 1.0.0
-Date: Wed, 13 May 2020 15:26:50 +0000
-Message-ID: <87653.c628065984@nixpkgs.nixlore.dev>
-In-Reply-To: <87653@nixpkgs.nixlore.dev>
-References: <87653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rpi: use bcm2709 on arm32 rpi3
+Date: Wed, 13 May 2020 15:35:21 +0000
+Message-ID: <87691.merged.1589384121@nixpkgs.nixlore.dev>
+In-Reply-To: <87691@nixpkgs.nixlore.dev>
+References: <87691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87653#issuecomment-628065984
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87691
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/deno-an-expression-in-need-of-love/6978/5
+Merged into master as 233e60ca24f931ef3fcaf629fe2ca4f225fdeaa4.
