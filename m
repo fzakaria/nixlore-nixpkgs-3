@@ -1,17 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jslight90" <jslight90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add high-dpi module
-Date: Wed, 13 May 2020 18:57:29 +0000
-Message-ID: <87730.c628182349@nixpkgs.nixlore.dev>
-In-Reply-To: <87730@nixpkgs.nixlore.dev>
-References: <87730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/logrotate: Add options for basic paths
+Date: Wed, 13 May 2020 19:16:53 +0000
+Message-ID: <87702.c628192667@nixpkgs.nixlore.dev>
+In-Reply-To: <87702@nixpkgs.nixlore.dev>
+References: <87702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87730#issuecomment-628182349
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87702#issuecomment-628192667
+X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Edit: Sorry, missed your mention of Plasma... not finding any clear-cut information online, but I think it's worth twiddling with the QT_* variables to see if it gets things working for you.
+> You're good with giving up control over sort order? I can't recall if that would be important at all... 🤔
 
-So it looks like setting `QT_FONT_DPI=196` and `GDK_DPI_SCALE=1` are enough to get most apps working. Emacs still looks at xorg dpi though. I wish I didn't have to specify QT_FONT_DPI though, maybe this is a bug? Also I think this fails in sddm since all of the plasma5 stuff hasn't been run yet.
+I changed `attrsOf` to `loaOf` in case order was important.
