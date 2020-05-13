@@ -1,44 +1,53 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] runc: add libselinux, update buildtags
-Date: Wed, 13 May 2020 12:58:15 +0000
-Message-ID: <87739.patch.b57ae988643e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] buildah: remove propagated input, add libapparmor
+Date: Wed, 13 May 2020 12:58:16 +0000
+Message-ID: <87739.patch.65be068b0b4e@nixpkgs.nixlore.dev>
 In-Reply-To: <87739@nixpkgs.nixlore.dev>
 References: <87739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87739/commits/b57ae988643eed4d05e5b2671e42abb054edee0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87739/commits/65be068b0b4ea88f9636a28a472fd2f28dfcc967
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/runc/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/tools/buildah/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
-index 95db2a1d9e9a..1bf6b3d574a9 100644
---- a/pkgs/applications/virtualization/runc/default.nix
-+++ b/pkgs/applications/virtualization/runc/default.nix
-@@ -8,6 +8,7 @@
- , libapparmor
- , apparmor-parser
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 0171dfc0543c..d033fe52e6c2 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -4,9 +4,9 @@
+ , installShellFiles
+ , pkg-config
+ , gpgme
+-, libgpgerror
+ , lvm2
+ , btrfs-progs
++, libapparmor
+ , libselinux
  , libseccomp
-+, libselinux
  }:
+@@ -27,9 +27,18 @@ buildGoModule rec {
+   vendorSha256 = null;
  
- buildGoPackage rec {
-@@ -25,9 +26,11 @@ buildGoPackage rec {
-   outputs = [ "out" "man" ];
- 
-   nativeBuildInputs = [ go-md2man installShellFiles pkg-config which ];
--  buildInputs = [ libseccomp libapparmor apparmor-parser ];
- 
--  makeFlags = [ "BUILDTAGS+=seccomp" "BUILDTAGS+=apparmor" ];
-+  buildInputs = [ libselinux libseccomp libapparmor apparmor-parser ];
+   nativeBuildInputs = [ installShellFiles pkg-config ];
+-  buildInputs = [ gpgme libgpgerror lvm2 btrfs-progs libselinux libseccomp ];
 +
-+  # these will be the default in the next release
-+  makeFlags = [ "BUILDTAGS+=seccomp" "BUILDTAGS+=apparmor" "BUILDTAGS+=selinux" ];
++  buildInputs = [
++    btrfs-progs
++    gpgme
++    libapparmor
++    libseccomp
++    libselinux
++    lvm2
++  ];
  
    buildPhase = ''
-     cd go/src/${goPackagePath}
++    patchShebangs .
+     make GIT_COMMIT="unknown"
+     make -C docs
+   '';
