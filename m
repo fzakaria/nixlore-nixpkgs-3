@@ -1,27 +1,33 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-sandbox: A generic sandboxing module
-Date: Wed, 13 May 2020 07:19:47 +0000
-Message-ID: <87661.c627797837@nixpkgs.nixlore.dev>
-In-Reply-To: <87661@nixpkgs.nixlore.dev>
-References: <87661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jdupes: build with additional hardening
+Date: Wed, 13 May 2020 07:20:20 +0000
+Message-ID: <87722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87661#issuecomment-627797837
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87722
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also think `sandbox = 2` is a bit optimistic and won't play nice with other security mechanisms we have (ProtectSystem and DynamicUser don't play well with `systemd.services._name_.confinement`); I'd rather see something more integrated if possible...
+###### Motivation for this change
 
-For example `PrivateDevice=yes` will mount a new `/dev` within the service chroot, but with confinement set to `full` it will actually lower the service security because there is now a /dev that didn't exist before! this stuff really isn't obvious to compose. And yes it's not reflected in systemd-analyse security as they don't know about what we've done.
-So maybe we can do something more well thought out with the existing confinement module e.g. extend `confinement.mode` to have intermediate levels maybe?
+jdupes supports additional compilation hardening flags, so use those.
 
-For some other missing options though (mostly sandbox 1, ProtectHostname or RestrictRealtime really make sense to have always set by default... Even RestrictAddressFamilies...), I like the idea but I think it will be tricky.. Maybe a 3-steps process, like:
- - add option
- - let services use it and set workarounds if required
- - make option default (conditioned on stateVersion)
-I'm not too sure how nixos deals with this kind of changes usually, just setting it by default based on stateVersion might work?
-But just adding the option isn't enough for me, many system modules that could benefit from it will never use it.
+###### Things done
 
-cc @aszlig for further opinion on this, I'm just a user of his superb confinement module :)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87722
+base-commit: 8e09ba3b595f1341b7dfb23a72b9062f2eb18b0f
