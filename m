@@ -1,19 +1,31 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] ssm-session-manager-plugin: rename
-Date: Wed, 13 May 2020 00:52:39 +0000
-Message-ID: <87707.r410517202@nixpkgs.nixlore.dev>
-In-Reply-To: <87707@nixpkgs.nixlore.dev>
-References: <87707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] the-way: init at 0.3.2
+Date: Wed, 13 May 2020 01:02:01 +0000
+Message-ID: <87710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87707#pullrequestreview-410517202
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87710
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-The attribute name is still `ssm-session-manager-plugin`; you might want to adjust `pkgs/top-level/all-packages.nix`. Usually this would also involve adding an alias for the old name, but since it's only been in tree for a week I don't think that should be necessary :)
+###### Things done
 
-Edit: Oops, missed the previous comments, never mind...
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87710
+base-commit: 410ac1128799353726eca94bb4972bb40a92eb35
