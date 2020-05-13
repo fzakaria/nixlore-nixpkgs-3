@@ -1,83 +1,39 @@
-From: "Peng Mei Yu" <pengmyu@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ibus-engines.rime: init at 1.4.0
-Date: Wed, 13 May 2020 11:13:29 +0000
-Message-ID: <87735.patch.a23830fb970f@nixpkgs.nixlore.dev>
-In-Reply-To: <87735@nixpkgs.nixlore.dev>
-References: <87735@nixpkgs.nixlore.dev>
+Subject: Re: enlightenment: module uses import-from-derivation
+Date: Wed, 13 May 2020 11:28:41 +0000
+Message-ID: <87678.c627921245@nixpkgs.nixlore.dev>
+In-Reply-To: <87678@nixpkgs.nixlore.dev>
+References: <87678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87735/commits/a23830fb970fad0f1c19f5225fe8f8450e4ca410
-X-GitHub-Login: pmeiyu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87678#issuecomment-627921245
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ibus-engines/ibus-rime/default.nix        | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-rime/default.nix
+A new release of Enlightenment will happen very soon. The [Enlightenment DR 0.24.0-beta1 Release announcement](https://www.enlightenment.org/news/e24.0-beta1) highlights:
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-rime/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-rime/default.nix
-new file mode 100644
-index 000000000000..03a801abbeb0
---- /dev/null
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-rime/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv, fetchFromGitHub, cmake, pkg-config, gdk-pixbuf, glib, ibus, libnotify
-+, librime, brise }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ibus-rime";
-+  version = "1.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "rime";
-+    repo = "ibus-rime";
-+    rev = version;
-+    sha256 = "0zbajz7i18vrqwdyclzywvsjg6qzaih64jhi3pkxp7mbw8jc5vhy";
-+  };
-+
-+  buildInputs = [ gdk-pixbuf glib ibus libnotify librime brise ];
-+  nativeBuildInputs = [ cmake pkg-config ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+  dontUseCmakeConfigure = true;
-+
-+  prePatch = ''
-+    substituteInPlace Makefile \
-+       --replace 'cmake' 'cmake -DRIME_DATA_DIR=${brise}/share/rime-data'
-+
-+    substituteInPlace rime_config.h \
-+       --replace '/usr' $out
-+
-+    substituteInPlace rime_config.h \
-+       --replace 'IBUS_RIME_SHARED_DATA_DIR IBUS_RIME_INSTALL_PREFIX' \
-+                 'IBUS_RIME_SHARED_DATA_DIR "${brise}"'
-+
-+    substituteInPlace rime.xml \
-+       --replace '/usr' $out
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    isIbusEngine = true;
-+    description = "Rime input method engine for IBus";
-+    homepage = "https://rime.im/";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ pengmeiyu ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c7d2fbb6241..a62078421aaa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3035,6 +3035,8 @@ in
-       protobuf = pkgs.protobuf3_8.overrideDerivation (oldAttrs: { stdenv = clangStdenv; });
-     };
- 
-+    rime = callPackage ../tools/inputmethods/ibus-engines/ibus-rime { };
-+
-     table = callPackage ../tools/inputmethods/ibus-engines/ibus-table { };
- 
-     table-chinese = callPackage ../tools/inputmethods/ibus-engines/ibus-table-chinese {
+> * Reduced number of setuid tools (merged many into single system tool)
+
+There are some changes regarding setuid programas discussed in the thread [[E-devel] Updates from E Development land](https://sourceforge.net/p/enlightenment/mailman/message/36918076/) from their development mailing list:
+
+>  this requires the revamp i did of the setuid root tools and merging them all into
+one root service daemon e spawns to do these things
+
+> Setuid helper rewrite
+> ---------------------
+> 
+> I merged all the functionality of the various setuid root tools e uses for
+things like /sys/ fs backlight control etc. into a single daemon that hangs
+about and e talks to via stdin/out. This reduces the number of these and has a
+single access point now. This has replaced everything except the eeze mount
+helper stuff in EFM, the new tool can replace the mounting/unmounting needs
+and the code is there, but the way eeze works means I can't slot it in easily.
+I have to rewrite the way EFM works to do this, but this is a nice "invisible
+cleanup" that should provide a single gateway for permissions on who can run
+this tool etc. and was necessary for the DDC stuff to not be glacially slow.
+
+[Various security issues in setuid-root binary `enlightenment_system`](https://sourceforge.net/p/enlightenment/mailman/message/36994273/) has been reported but they have already been fixed.
+
+My suggestion is to fix this issue starting with the [Enlightenment DR 0.24.0-beta1 Release](https://www.enlightenment.org/news/e24.0-beta1).
