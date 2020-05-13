@@ -1,19 +1,15 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Concerning warning log related to networking.interfaces.<name?>.tempAddress
-Date: Wed, 13 May 2020 05:16:25 +0000
-Message-ID: <86764.c627751217@nixpkgs.nixlore.dev>
-In-Reply-To: <86764@nixpkgs.nixlore.dev>
-References: <86764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gspeech: init at 0.9.2
+Date: Wed, 13 May 2020 07:00:00 +0000
+Message-ID: <86641.c627788863@nixpkgs.nixlore.dev>
+In-Reply-To: <86641@nixpkgs.nixlore.dev>
+References: <86641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86764#issuecomment-627751217
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86641#issuecomment-627788863
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It may seem related but it is not a duplicate.
-
-First the concerning logs are warning (PRIORITY=4) which makes me less inclined to whitelist it in journalwatch.
-
-Also, there are no interfaces named `eth0` and `eth1`. It seems [Predictable Network Interface Names](https://www.freedesktop.org/wiki/Software/systemd/PredictableNetworkInterfaceNames/) is not respected.
+hmm, running `gspeech` does nothing for me. I need to kill it with ctrl+c. What is it supposed to do?
