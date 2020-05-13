@@ -1,17 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "mhennings" <mhennings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cpython: Use optimizations, for a 25% speedup.
-Date: Wed, 13 May 2020 13:05:10 +0000
-Message-ID: <84072.c627970159@nixpkgs.nixlore.dev>
-In-Reply-To: <84072@nixpkgs.nixlore.dev>
-References: <84072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.stgit: Fix broken package.
+Date: Wed, 13 May 2020 14:25:05 +0000
+Message-ID: <84198.c628024798@nixpkgs.nixlore.dev>
+In-Reply-To: <84198@nixpkgs.nixlore.dev>
+References: <84198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#issuecomment-627970159
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84198#issuecomment-628024798
+X-GitHub-Login: mhennings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, I find that the rebuild of GCC requires something over 5 GB of free disk space. The bulk of that gets freed as soon as that build is done, it doesn't accumulate; but between that and the stuff that does accumulate, I had to spend some time freeing up space elsewhere on my disk when I started working on this PR.
+> Maybe we can also include this change in this pull request.
 
-Yeah, I have ~500 GB free, so no idea what's causing this. Maybe a SWAP partition or something. Oh well. Not really relevant.
+As the change is unrelated I would prefer not to include it.
