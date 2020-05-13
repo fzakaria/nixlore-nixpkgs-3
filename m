@@ -1,36 +1,35 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Confluent Platform's confluent-hub command doesn't work
-Date: Wed, 13 May 2020 05:33:47 +0000
-Message-ID: <87718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sarasa-gothic: 0.8.0 -> 0.12.6
+Date: Wed, 13 May 2020 05:38:15 +0000
+Message-ID: <87719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87718
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87719
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The confluent-platform's `confluent-hub` command doesn't work out of the box.
+###### Motivation for this change
+Bump version and get rid of insecure package `p7zip`.
 
-First it tries to install components into `/nix/store/yhihaa7dqnr4qpkys65ibjbmkch6h0yh-confluent-platform-5.4.1/share/confluent-hub-components`. This of course doesn't work because the `/nix/store` is a read only directory.
+Related: #86417 https://github.com/be5invis/Sarasa-Gothic/issues/164#issuecomment-627710940
 
-Now if I use `--component-dir=./tmp/confluent-hub-components` it still doesn't work because it tries to run `/bin/bash`.
+###### Things done
 
-For example:
-
-```
-> confluent-hub install --component-dir=./tmp/confluent-hub-components --no-prompt confluentinc/kafka-connect-datagen:latestRunning in a "--no-prompt" mode latest
-Implicit acceptance of the license below:  
-Apache License 2.0 
-https://www.apache.org/licenses/LICENSE-2.0 
-Downloading component Kafka Connect Datagen 0.3.2, provided by Confluent, Inc. from Confluent Hub and installing into ./tmp/confluent-hub-components 
-Unable to list processes 
-Cannot run program "/bin/bash": error=2, No such file or directory 
- 
-Error: Unknown error 
-```
-
-It seems that the `confluent-platform` on NixOS hasn't been properly thought out as a development tool or as a service since I don't see any service configurations for NixOS and confluent-platform?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - 638.3M -> 561.2M
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87718
+GitHub: https://github.com/NixOS/nixpkgs/pull/87719
+base-commit: d11e5f1a4ec7871fd35348b0505b1db2ead08a21
