@@ -1,35 +1,36 @@
-From: "Matt Huszagh" <huszaghmatt@gmail.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] colmap: update boost to 1.72 to fix build
-Date: Wed, 13 May 2020 05:28:46 +0000
-Message-ID: <87717.patch.4bd4c1e9ab90@nixpkgs.nixlore.dev>
-In-Reply-To: <87717@nixpkgs.nixlore.dev>
-References: <87717@nixpkgs.nixlore.dev>
+Subject: Confluent Platform's confluent-hub command doesn't work
+Date: Wed, 13 May 2020 05:33:47 +0000
+Message-ID: <87718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87717/commits/4bd4c1e9ab90fdd554f9782c475e592a05d64b2c
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87718
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/colmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The confluent-platform's `confluent-hub` command doesn't work out of the box.
 
-diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
-index 02adb689e20b..83dff3e08f15 100644
---- a/pkgs/applications/science/misc/colmap/default.nix
-+++ b/pkgs/applications/science/misc/colmap/default.nix
-@@ -1,10 +1,10 @@
--{ mkDerivation, lib, fetchpatch, fetchFromGitHub, cmake, boost, ceres-solver, eigen,
-+{ mkDerivation, lib, fetchpatch, fetchFromGitHub, cmake, boost17x, ceres-solver, eigen,
-   freeimage, glog, libGLU, glew, qtbase,
-   cudaSupport ? false, cudatoolkit ? null }:
+First it tries to install components into `/nix/store/yhihaa7dqnr4qpkys65ibjbmkch6h0yh-confluent-platform-5.4.1/share/confluent-hub-components`. This of course doesn't work because the `/nix/store` is a read only directory.
+
+Now if I use `--component-dir=./tmp/confluent-hub-components` it still doesn't work because it tries to run `/bin/bash`.
+
+For example:
+
+```
+> confluent-hub install --component-dir=./tmp/confluent-hub-components --no-prompt confluentinc/kafka-connect-datagen:latestRunning in a "--no-prompt" mode latest
+Implicit acceptance of the license below:  
+Apache License 2.0 
+https://www.apache.org/licenses/LICENSE-2.0 
+Downloading component Kafka Connect Datagen 0.3.2, provided by Confluent, Inc. from Confluent Hub and installing into ./tmp/confluent-hub-components 
+Unable to list processes 
+Cannot run program "/bin/bash": error=2, No such file or directory 
  
- assert !cudaSupport || cudatoolkit != null;
- 
--let boost_static = boost.override { enableStatic = true; };
-+let boost_static = boost17x.override { enableStatic = true; };
- in
- mkDerivation rec {
-   version = "3.5";
+Error: Unknown error 
+```
+
+It seems that the `confluent-platform` on NixOS hasn't been properly thought out as a development tool or as a service since I don't see any service configurations for NixOS and confluent-platform?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87718
