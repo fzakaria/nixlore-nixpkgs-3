@@ -1,32 +1,51 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zabbix: 4.4.8 -> 5.0.2
-Date: Wed, 13 May 2020 01:42:06 +0000
-Message-ID: <87712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zabbix.server: fix broken build
+Date: Wed, 13 May 2020 01:42:07 +0000
+Message-ID: <87712.patch.927bd3e66553@nixpkgs.nixlore.dev>
+In-Reply-To: <87712@nixpkgs.nixlore.dev>
+References: <87712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87712/commits/927bd3e66553ffd1dfb19b11c464ff7664dfd0d5
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New LTS release of `zabbix` :tada:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87712
-base-commit: 0a84375ddb9c41fb5ffa9bf9785debcec84b0614
+ pkgs/servers/monitoring/zabbix/server.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/zabbix/server.nix b/pkgs/servers/monitoring/zabbix/server.nix
+index fdf3fd476df1..9d0e1c199d32 100644
+--- a/pkgs/servers/monitoring/zabbix/server.nix
++++ b/pkgs/servers/monitoring/zabbix/server.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, curl, libevent, libiconv, libxml2, openssl, pcre, zlib
++{ stdenv, fetchurl, autoreconfHook, pkgconfig, curl, libevent, libiconv, libxml2, openssl, pcre, zlib
+ , jabberSupport ? true, iksemel
+ , ldapSupport ? true, openldap
+ , odbcSupport ? true, unixODBC
+@@ -25,7 +25,7 @@ in
+         inherit sha256;
+       };
+ 
+-      nativeBuildInputs = [ pkgconfig ];
++      nativeBuildInputs = [ autoreconfHook pkgconfig ];
+       buildInputs = [
+         curl
+         libevent
+@@ -65,6 +65,13 @@ in
+         find database -name data.sql -exec sed -i 's|/usr/bin/||g' {} +
+       '';
+ 
++      preAutoreconf = ''
++        for i in $(find . -type f -name "*.m4"); do
++          substituteInPlace $i \
++            --replace 'test -x "$PKG_CONFIG"' 'type -P "$PKG_CONFIG" >/dev/null'
++        done
++      '';
++
+       postInstall = ''
+         mkdir -p $out/share/zabbix/database/
+         cp -r include $out/
