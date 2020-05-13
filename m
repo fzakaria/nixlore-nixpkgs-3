@@ -1,37 +1,34 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rounded-mgenplus: replace p7zip with libarchive
-Date: Wed, 13 May 2020 09:10:14 +0000
-Message-ID: <87727.patch.d6b980f3b932@nixpkgs.nixlore.dev>
-In-Reply-To: <87727@nixpkgs.nixlore.dev>
-References: <87727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cypress: 4.4.1 -> 4.5.0
+Date: Wed, 13 May 2020 09:19:09 +0000
+Message-ID: <87728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87727/commits/d6b980f3b9320f6bf7d85af2bc23b121dd688d91
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87728
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/rounded-mgenplus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/fonts/rounded-mgenplus/default.nix b/pkgs/data/fonts/rounded-mgenplus/default.nix
-index eccbddd1851d..9b8c84f5b987 100644
---- a/pkgs/data/fonts/rounded-mgenplus/default.nix
-+++ b/pkgs/data/fonts/rounded-mgenplus/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchzip, p7zip }:
-+{ lib, fetchzip, libarchive }:
- 
- let
-   pname = "rounded-mgenplus";
-@@ -8,7 +8,7 @@ in fetchzip rec {
- 
-   url = "https://osdn.jp/downloads/users/8/8598/${name}.7z";
-   postFetch = ''
--    ${p7zip}/bin/7z x $downloadedFile
-+    ${libarchive}/bin/bsdtar xf $downloadedFile
-     install -m 444 -D -t $out/share/fonts/${pname} ${pname}-*.ttf
-   '';
-   sha256 = "0vwdknagdrl5dqwpb1x5lxkbfgvbx8dpg7cb6yamgz71831l05v1";
+###### Motivation for this change
+
+Update Cypress
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87728
+base-commit: 42c85f251da799548a9d0f445b981ee22733d68c
