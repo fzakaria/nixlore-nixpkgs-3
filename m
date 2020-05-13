@@ -1,29 +1,46 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mariadb: 10.3.22 -> 10.4.12
-Date: Wed, 13 May 2020 14:51:28 +0000
-Message-ID: <86900.c628043118@nixpkgs.nixlore.dev>
-In-Reply-To: <86900@nixpkgs.nixlore.dev>
-References: <86900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] horizon-eda: init at 1.1.1
+Date: Wed, 13 May 2020 15:37:34 +0000
+Message-ID: <86694.rc424535931@nixpkgs.nixlore.dev>
+In-Reply-To: <86694.patch.50c7b7703530@nixpkgs.nixlore.dev>
+References: <86694@nixpkgs.nixlore.dev> <86694.patch.50c7b7703530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86900#issuecomment-628043118
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86694#discussion_r424535931
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With protobuf 3.8 mysql 5.7 anf 8.0 error build:
-```
-In file included from /build/mysql-5.7.27/rapid/plugin/x/ngs/include/ngs/protocol/message.h:24,
-                 from /build/mysql-5.7.27/rapid/plugin/x/ngs/include/ngs/protocol_encoder.h:23,
-                 from /build/mysql-5.7.27/rapid/plugin/x/ngs/include/ngs/client_session.h:24,
-                 from /build/mysql-5.7.27/rapid/plugin/x/src/xpl_session.h:25,
-                 from /build/mysql-5.7.27/rapid/plugin/x/src/xpl_plugin.cc:23:
-/build/mysql-5.7.27/rapid/plugin/x/ngs/include/ngs_common/protocol_protobuf.h:32:10: fatal error: google/protobuf/wire_format_lite_inl.h: No such file or directory
-   32 | #include <google/protobuf/wire_format_lite_inl.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [rapid/plugin/x/CMakeFiles/mysqlx.dir/build.make:203: rapid/plugin/x/CMakeFiles/mysqlx.dir/src/xpl_plugin.cc.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
+> diff --git a/pkgs/applications/science/electronics/horizon-eda/default.nix b/pkgs/applications/science/electronics/horizon-eda/default.nix
+> @@ -0,0 +1,50 @@
+> +{ stdenv, fetchFromGitHub, pkgconfig, sqlite, libyamlcpp, libuuid, gnome3, epoxy, librsvg, zeromq, cppzmq, glm, libgit2, curl, boost, python3, opencascade, libzip, podofo, wrapGAppsHook, coreutils }:
 
+Overly long line; should be split into multiple lines and preferably include `lib` directly rather than through `stdenv`; I personally prefer one package per line like this:
+
+```diff
+-{ stdenv, fetchFromGitHub, pkgconfig, sqlite, libyamlcpp, libuuid, gnome3, epoxy, librsvg, zeromq, cppzmq, glm, libgit2, curl, boost, python3, opencascade, libzip, podofo, wrapGAppsHook, coreutils }:
++{ stdenv
++, lib
++, fetchFromGitHub
++, pkgconfig
++, sqlite
++, libyamlcpp
++, libuuid
++, gnome3
++, epoxy
++, librsvg
++, zeromq
++, cppzmq
++, glm
++, libgit2
++, curl
++, boost
++, python3
++, opencascade
++, libzip
++, podofo
++, wrapGAppsHook
++, coreutils
++}:
 ```
