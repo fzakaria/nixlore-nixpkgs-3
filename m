@@ -1,50 +1,37 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdupes: build with additional hardening
-Date: Wed, 13 May 2020 07:20:21 +0000
-Message-ID: <87722.patch.89448e98a0e9@nixpkgs.nixlore.dev>
-In-Reply-To: <87722@nixpkgs.nixlore.dev>
-References: <87722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] IPFS,Fix: Require the ipfs-migrator package for handling upgrades
+Date: Wed, 13 May 2020 07:22:35 +0000
+Message-ID: <87723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87722/commits/89448e98a0e99ec87964b62eb57393bce912ed5d
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87723
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/jdupes/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Without it, the services get stuck on startup when the IPFS repo needs upgrades.
 
-diff --git a/pkgs/tools/misc/jdupes/default.nix b/pkgs/tools/misc/jdupes/default.nix
-index 109a84de6310..2898cfb67982 100644
---- a/pkgs/tools/misc/jdupes/default.nix
-+++ b/pkgs/tools/misc/jdupes/default.nix
-@@ -15,8 +15,11 @@ stdenv.mkDerivation rec {
-     extraPostFetch = "rm -r $out/testdir";
-   };
- 
-+  dontConfigure = true;
-+
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
-+    "HARDEN=1"
-   ] ++ stdenv.lib.optionals stdenv.isLinux [
-     "ENABLE_DEDUPE=1"
-     "STATIC_DEDUPE_H=1"
-@@ -27,7 +30,7 @@ stdenv.mkDerivation rec {
-   doCheck = false; # broken Makefile, the above also removes tests
- 
-   postInstall = ''
--    install -Dm644 -t $out/share/doc/jdupes CHANGES LICENSE README.md
-+    install -Dm444 -t $out/share/doc/jdupes CHANGES LICENSE README.md
-   '';
- 
-   meta = with stdenv.lib; {
-@@ -40,6 +43,5 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/jbruchon/jdupes";
-     license = licenses.mit;
-     maintainers = with maintainers; [ romildo ];
--    platforms = platforms.all;
-   };
- }
+###### Motivation for this change
+
+This should help towards #86242 
+
+###### Things done
+
+First contribution. Please advice on what to do and how.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87723
+base-commit: 8e09ba3b595f1341b7dfb23a72b9062f2eb18b0f
