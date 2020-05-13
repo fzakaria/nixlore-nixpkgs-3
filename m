@@ -1,39 +1,33 @@
-From: "Emily" <vcs@emily.moe>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeimage: mark as broken on aarch64
-Date: Wed, 13 May 2020 19:19:51 +0000
-Message-ID: <87760.patch.089c6660b0fb@nixpkgs.nixlore.dev>
-In-Reply-To: <87760@nixpkgs.nixlore.dev>
-References: <87760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.textutils: remove at 112.17.00
+Date: Wed, 13 May 2020 19:28:23 +0000
+Message-ID: <87761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87760/commits/089c6660b0fb3cde60cae7b2e15b6d8c2b576e4c
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87761
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/freeimage/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
-index 878299f725a6..c31f858850c9 100644
---- a/pkgs/development/libraries/freeimage/default.nix
-+++ b/pkgs/development/libraries/freeimage/default.nix
-@@ -1,5 +1,8 @@
- { lib, stdenv, fetchurl, unzip, darwin }:
- 
-+# TODO: consider unvendoring various dependencies (libpng, libjpeg,
-+# libwebp, zlib, ...)
-+
- stdenv.mkDerivation {
-   name = "freeimage-3.18.0";
- 
-@@ -50,5 +53,7 @@ stdenv.mkDerivation {
-     license = "GPL";
-     maintainers = with lib.maintainers; [viric];
-     platforms = with lib.platforms; unix;
-+    # see https://github.com/NixOS/nixpkgs/issues/77653
-+    broken = stdenv.isAarch64;
-   };
- }
+This is a legacy version for OCaml 4.02
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87761
+base-commit: a9e3b1103cb3ccf2c2a2083055c4d8ff0e8b518c
