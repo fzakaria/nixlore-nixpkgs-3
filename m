@@ -1,22 +1,23 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: stop setting GOPATH
-Date: Wed, 13 May 2020 19:03:02 +0000
-Message-ID: <87758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: stop setting GOPATH
+Date: Wed, 13 May 2020 19:03:03 +0000
+Message-ID: <87758.patch.9785e9851047@nixpkgs.nixlore.dev>
+In-Reply-To: <87758@nixpkgs.nixlore.dev>
+References: <87758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87758/commits/9785e98510476d9171ae5038f9db337bb487c38d
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The compiler does not need it anymore, has not needed it for many years
-iirc. This just goes in and pollutes the environment overriding the users
-GOPATH and causing grief.
+iirc. This just goes in and pollutes the environment overriding the
+users GOPATH and causing grief.
 
 Go even warns about it itself, without vs with this commit:
+
 ```sh
 ~> go env GOPATH
 /home/manny/go
@@ -30,26 +31,47 @@ warning: GOPATH set to GOROOT (/nix/store/gvw1mfpdrk7i82884yhxf9lf5j3c12zm-go-1.
 /home/manny/go
 ~> exit
 ```
-https://discourse.nixos.org/t/what-do-you-do-with-gopath/7113
-
-###### Things done
-
-Removed setup-hook.sh which was only being used to add GOPATH to the env.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @cstrahan @orivej @Mic92 @rvolosatovs @kalbasit @Frostman
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87758
-base-commit: 8ba41a1e14961fe43523f29b8b39acb569b70e72
+ pkgs/development/compilers/go/1.14.nix      | 2 --
+ pkgs/development/compilers/go/1.4.nix       | 2 --
+ pkgs/development/compilers/go/setup-hook.sh | 5 -----
+ 3 files changed, 9 deletions(-)
+ delete mode 100644 pkgs/development/compilers/go/setup-hook.sh
+
+diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
+index 9ee5b6fa6242..4d83e12b3b2a 100644
+--- a/pkgs/development/compilers/go/1.14.nix
++++ b/pkgs/development/compilers/go/1.14.nix
+@@ -229,8 +229,6 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  setupHook = ./setup-hook.sh;
+-
+   disallowedReferences = [ goBootstrap ];
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/development/compilers/go/1.4.nix b/pkgs/development/compilers/go/1.4.nix
+index fc3fb0ad0e5a..af125d60ed0a 100644
+--- a/pkgs/development/compilers/go/1.4.nix
++++ b/pkgs/development/compilers/go/1.4.nix
+@@ -151,8 +151,6 @@ stdenv.mkDerivation rec {
+     ./all.bash
+   '';
+ 
+-  setupHook = ./setup-hook.sh;
+-
+   meta = with stdenv.lib; {
+     branch = "1.4";
+     homepage = "http://golang.org/";
+diff --git a/pkgs/development/compilers/go/setup-hook.sh b/pkgs/development/compilers/go/setup-hook.sh
+deleted file mode 100644
+index 7dce15eeb102..000000000000
+--- a/pkgs/development/compilers/go/setup-hook.sh
++++ /dev/null
+@@ -1,5 +0,0 @@
+-addToGoPath() {
+-    addToSearchPath GOPATH $1/share/go
+-}
+-
+-addEnvHooks "$targetOffset" addToGoPath
