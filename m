@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sogo: init at 4.3.2
-Date: Tue, 12 May 2020 17:11:01 +0000
-Message-ID: <79175.rc423898064@nixpkgs.nixlore.dev>
-In-Reply-To: <79175.rc411090811@nixpkgs.nixlore.dev>
-References: <79175@nixpkgs.nixlore.dev> <79175.rc411090811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] glibc: 2.30 -> 2.31
+Date: Wed, 13 May 2020 00:03:51 +0000
+Message-ID: <79391.c627663830@nixpkgs.nixlore.dev>
+In-Reply-To: <79391@nixpkgs.nixlore.dev>
+References: <79391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79175#discussion_r423898064
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79391#issuecomment-627663830
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sope/default.nix b/pkgs/development/libraries/sope/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    # Exclude NIX_ variables
-> +    sed -i 's/grep GNUSTEP_/grep ^GNUSTEP_/g' configure
-> +  '';
-> +
-> +  preConfigure = ''
-> +    export DESTDIR="$out"
-
-ok. makes sense.
+It would be awesome if someone could restart the failing builds in https://hydra.nixos.org/eval/1585901 since almost all of them are timeouts.
