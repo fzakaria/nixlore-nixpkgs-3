@@ -1,15 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "martinbaillie" <martinbaillie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.ConfigProperties: init at 1.80
-Date: Tue, 12 May 2020 23:25:49 +0000
-Message-ID: <87595.merged.1589325949@nixpkgs.nixlore.dev>
-In-Reply-To: <87595@nixpkgs.nixlore.dev>
-References: <87595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] ssm-session-manager-plugin: rename
+Date: Wed, 13 May 2020 00:18:34 +0000
+Message-ID: <87707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87595
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87707
+X-GitHub-Login: martinbaillie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f5e9ef4b71a2a1ea8efef56f5876cdc846d6387.
+###### Motivation for this change
+
+Rename recently added `ssm-session-manager-plugin` to `aws-session-manager-plugin` to match AUR. Also add @socksy as maintainer.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87707
+base-commit: 3437d3c64fd7578651d2695f9c43b4c972dfa9a5
