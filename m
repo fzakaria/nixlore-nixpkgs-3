@@ -1,27 +1,171 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cpython: Use optimizations, for a 25% speedup.
-Date: Wed, 13 May 2020 05:01:57 +0000
-Message-ID: <84072.rc424173483@nixpkgs.nixlore.dev>
-In-Reply-To: <84072.rc412637286@nixpkgs.nixlore.dev>
-References: <84072@nixpkgs.nixlore.dev> <84072.rc412637286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: add statements option to replace the ensureDatabases and ensureUsers options
+Date: Wed, 13 May 2020 05:44:22 +0000
+Message-ID: <84146.c627759148@nixpkgs.nixlore.dev>
+In-Reply-To: <84146@nixpkgs.nixlore.dev>
+References: <84146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#discussion_r424173483
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84146#issuecomment-627759148
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/link-opt.patch b/pkgs/development/interpreters/python/cpython/2.7/link-opt.patch
-> @@ -0,0 +1,30 @@
-> +Call the linker with -O1 -Bsymbolic-functions.
-> +
-> +Based on debian/patches/link-opt.diff in the Debian package `python3`.
+I avoid using these options because of their lack of flexibility.
 
-IIRC, sources only carry the latest revision they have for a given Debian release:
+Instead I uses a [Sqitch](https://sqitch.org/) project that contains all the things I need to ensure. I have created a `sqitch` NixOS module to run the deployments:
+```nix
+{ config, lib, pkgs, ... }:
+with lib;
+let
 
-https://sources.debian.org/src/python3.2/
+  cfg = config.services.sqitch;
 
-Maybe there is some archive site but I do not see revision `-6` in the above link.
+  deploymentOptions = {
+    options = {
+      bundle = mkOption {
+        type = types.package;
+        example = "pkgs.mybundle";
+        description = ''
+          PostgreSQL Sqitch bundle to deploy.
+        '';
+      };
 
-Salsa should be stable enough, we can always deal with breakage like we did when they switched from Alioth to Salsa. And Hydra caches the sources so even if they switch, users will still get it from there.
+      targetURI = mkOption {
+        type = types.str;
+        example = "db:pg://postgres@localhost:5432/postgres";
+        description = ''
+          Database database connection URI of the target. Only PostgreSQL targets are supported.
+        '';
+      };
+
+      user = mkOption {
+        type = types.str;
+        default = "postgres";
+        description = ''
+          User running the Sqitch deployment.
+        '';
+      };
+
+      group = mkOption {
+        type = types.str;
+        default = "postgres";
+        description = ''
+          Group running the Sqitch deployment.
+        '';
+      };
+
+      requires = mkOption {
+        default = [];
+        type = types.listOf types.str;
+        description = ''
+          systemd `Requires=` dependencies to add to the Sqitch deployment service.
+        '';
+      };
+
+      after = mkOption {
+        default = [];
+        type = types.listOf types.str;
+        description = ''
+          systemd `After=` dependencies to add to the Sqitch deployment service.
+        '';
+      };
+    };
+  };
+
+in
+
+{
+  options = {
+
+    services.sqitch = {
+
+      enable = mkOption {
+        type = types.bool;
+        default = true;
+        description = ''
+          Whether to run Sqitch deployments.
+        '';
+      };
+
+      deployments = mkOption {
+        default = { };
+        type = with types; attrsOf (submodule deploymentOptions);
+        description = ''
+          Attribute set of deployments to run. Creates
+          <literal>sqitch-''${deployment}.service</literal> systemd units for
+          each deployments defined here. Other services can add dependencies
+          to those services if they rely on the deployments.
+        '';
+      };
+    };
+  };
+
+  config = mkIf (cfg.enable && cfg.deployments != { }) {
+
+    assertions = let
+      deployments = (mapAttrsToList (deployment: options: options) cfg.deployments);
+    in [
+      {
+        assertion = all (deployment: hasPrefix "db:pg://" deployment.targetURI) deployments;
+        message = ''
+          Options `service.sqitch.deployments.<name>.targetURI` must start with "db:pg://" because only PostgreSQL is supported.
+        '';
+      }
+    ];
+
+    environment.systemPackages = [
+      pkgs.sqitchPg
+    ];
+
+    systemd.services =
+    let
+      toServicePair = deployment: options:
+        let
+          deploymentService = {
+            description = "Sqitch deployment for ${deployment}";
+
+            requires = options.requires;
+            after = options.after;
+
+            path = [
+              config.services.postgresql.package
+              pkgs.sqitchPg
+            ];
+
+            script = ''
+              sqitch --cd ${options.bundle} deploy --target ${options.targetURI}
+            '';
+
+            serviceConfig = {
+
+              Type = "oneshot";
+
+              RemainAfterExit = true;
+
+              User = options.user;
+              Group = options.group;
+
+              PrivateTmp = true;
+
+              ProtectSystem = "strict";
+              ProtectHome = true;
+
+              ProtectKernelTunables = true;
+              ProtectKernelModules = true;
+              ProtectControlGroups = true;
+
+              SyslogIdentifier = "sqitch-${deployment}";
+            };
+          };
+        in {
+          name = "sqitch-${deployment}";
+          value = deploymentService;
+        };
+      toServices = deployments: listToAttrs (mapAttrsToList toServicePair deployments);
+    in
+      toServices cfg.deployments;
+  };
+}
+```
