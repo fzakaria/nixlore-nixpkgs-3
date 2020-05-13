@@ -1,47 +1,33 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dpkg: 1.20.0 -> 1.20.5
-Date: Wed, 13 May 2020 18:34:18 +0000
-Message-ID: <87755.patch.5a29435e2e5c@nixpkgs.nixlore.dev>
-In-Reply-To: <87755@nixpkgs.nixlore.dev>
-References: <87755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] enlightenment.efl: 1.24.0 -> 1.24.1
+Date: Wed, 13 May 2020 18:55:19 +0000
+Message-ID: <87757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87755/commits/5a29435e2e5cf97bf2b4422397f9daa6a71348f0
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87757
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes broken Darwin build in 1.20.0
+###### Motivation for this change
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
+Update to version [1.24.1](https://www.enlightenment.org/news/efl-1.24.1).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/package-management/dpkg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/package-management/dpkg/default.nix b/pkgs/tools/package-management/dpkg/default.nix
-index 8d012c90f928..8b9d812ee363 100644
---- a/pkgs/tools/package-management/dpkg/default.nix
-+++ b/pkgs/tools/package-management/dpkg/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dpkg";
--  version = "1.20.0";
-+  version = "1.20.5";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/d/dpkg/dpkg_${version}.tar.xz";
--    sha256 = "0009dp4p3d2j5vd956achqczf8qizfixha8hw5hzn3h31qmwqcxn";
-+    sha256 = "1pg0yd1q9l5cx7pr0853yds1n3mh5b28zkw79gjqjzcmjwqkzwpj";
-   };
- 
-   configureFlags = [
-@@ -69,6 +69,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://wiki.debian.org/Teams/Dpkg";
-     license = licenses.gpl2Plus;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ siriobalmelli ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/87757
+base-commit: a9e3b1103cb3ccf2c2a2083055c4d8ff0e8b518c
