@@ -1,56 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam icon is broken and huge with gnome-shell
-Date: Wed, 13 May 2020 23:10:29 +0000
-Message-ID: <87774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] firefox: Add patch to fix AES GCM IV bit size
+Date: Wed, 13 May 2020 23:35:15 +0000
+Message-ID: <87773.c628300051@nixpkgs.nixlore.dev>
+In-Reply-To: <87773@nixpkgs.nixlore.dev>
+References: <87773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87774
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87773#issuecomment-628300051
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The steam icon is broken and makes the systray huge.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. install steam system wide (environment.systemPackages)
-2. run Steam with gnome
-
-**Expected behavior**
-
-**Screenshots**
-
-The flameshot icon will return to the normal size if I close steam.
-
-The Steam icon is the first ugly one on the left.
-
-![image](https://user-images.githubusercontent.com/24027/81874776-a23a3c00-954c-11ea-8b71-22f910b994ee.png)
-
-**Additional context**
-Resolution: 1920x1080
-
-**Notify maintainers**
-@jagajaga
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.39, NixOS, 20.09pre225264.683c68232e9 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(bbigras): `"home-manager, unstable-20.09pre225264.683c68232e9"`
- - channels(root): `"nixos-20.09pre225264.683c68232e9, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/87774
+This patch is only relevant when using NSS 3.52; 20.03 uses [3.49.2](https://github.com/NixOS/nixpkgs/blob/release-20.03/pkgs/development/libraries/nss/default.nix) and 19.09 uses [3.46.1](https://github.com/NixOS/nixpkgs/blob/release-19.09/pkgs/development/libraries/nss/default.nix), so I don't think it should need backporting unless the plan is to bump the NSS versions on those releases too?
