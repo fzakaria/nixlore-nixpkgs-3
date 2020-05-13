@@ -1,37 +1,37 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-beancount: fix broken
-Date: Wed, 13 May 2020 18:46:38 +0000
-Message-ID: <87756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-beancount: fix broken
+Date: Wed, 13 May 2020 18:46:39 +0000
+Message-ID: <87756.patch.ffb210870bbb@nixpkgs.nixlore.dev>
+In-Reply-To: <87756@nixpkgs.nixlore.dev>
+References: <87756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87756/commits/ffb210870bbb2e98f1ef95f79a95068533cd22a9
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Runtime dependency on python3 'beancount' package needed
+for autocompletion engine.
+
 Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
-
-###### Motivation for this change
-
-vim-beancount package would fail to invoke autocompletion at runtime with: `ModuleNotFoundError: No module named 'beancount'`
-
-###### Things done
-
-Add python3 dependency to vim-beancount override.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87756
-base-commit: 40178ea3a2fc68205e921c7708b0a08a99a395c1
+ pkgs/misc/vim-plugins/overrides.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index d9a68b90041e..b2ff6c79f5aa 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -556,6 +556,10 @@ self: super: {
+     dependencies = with super; [ vim-maktaba ];
+   });
+ 
++  vim-beancount = super.vim-beancount.overrideAttrs(old: {
++    passthru.python3Dependencies = ps: with ps; [ beancount ];
++  });
++
+   vim-codefmt = super.vim-codefmt.overrideAttrs(old: {
+     dependencies = with super; [ vim-maktaba ];
+   });
