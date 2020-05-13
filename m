@@ -1,38 +1,27 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] welle-io: add qtgraphicaleffects to inputs
-Date: Wed, 13 May 2020 10:12:23 +0000
-Message-ID: <87732.patch.68160d7b7823@nixpkgs.nixlore.dev>
-In-Reply-To: <87732@nixpkgs.nixlore.dev>
-References: <87732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add high-dpi module
+Date: Wed, 13 May 2020 10:32:46 +0000
+Message-ID: <87730.rc424337574@nixpkgs.nixlore.dev>
+In-Reply-To: <87730.rc424325129@nixpkgs.nixlore.dev>
+References: <87730@nixpkgs.nixlore.dev> <87730.rc424325129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87732/commits/68160d7b782360c5e7431d9a71503dae021b44bb
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87730#discussion_r424337574
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-programm fails to start without this package
----
- pkgs/applications/radio/welle-io/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/hardware/video/high-dpi.nix b/nixos/modules/hardware/video/high-dpi.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +    # Needed when typing in passwords for full disk encryption
+> +    console.earlySetup = mkDefault true;
+> +    boot.loader.systemd-boot.consoleMode = mkDefault "max";
+> +
+> +    services.xserver.dpi = mkDefault 196;
+> +    fonts.fontconfig.dpi = mkDefault 196;
+> +    environment.variables = mkDefault {
 
-diff --git a/pkgs/applications/radio/welle-io/default.nix b/pkgs/applications/radio/welle-io/default.nix
-index 05187440899b..ce4c872821ec 100644
---- a/pkgs/applications/radio/welle-io/default.nix
-+++ b/pkgs/applications/radio/welle-io/default.nix
-@@ -1,5 +1,5 @@
- { mkDerivation, lib, fetchFromGitHub, cmake, pkgconfig
--, qtbase, qtcharts, qtmultimedia, qtquickcontrols, qtquickcontrols2
-+, qtbase, qtcharts, qtmultimedia, qtquickcontrols, qtquickcontrols2, qtgraphicaleffects
- , faad2, rtl-sdr, soapysdr-with-plugins, libusb-compat-0_1, fftwSinglePrec, lame, mpg123 }:
- let
- 
-@@ -30,6 +30,7 @@ in mkDerivation {
-     qtmultimedia
-     qtquickcontrols
-     qtquickcontrols2
-+    qtgraphicaleffects
-     rtl-sdr
-     soapysdr-with-plugins
-   ];
+As far as I know QT now automatically detects the correct DPI by default. At least on my desktop it looks alright without further configuration.
