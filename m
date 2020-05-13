@@ -1,36 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] github/CODEOWNERS: Add myself to updaters
-Date: Wed, 13 May 2020 10:11:36 +0000
-Message-ID: <87731.patch.96f3c622afee@nixpkgs.nixlore.dev>
-In-Reply-To: <87731@nixpkgs.nixlore.dev>
-References: <87731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] welle-io: fix, add qtgraphicaleffects to inputs
+Date: Wed, 13 May 2020 10:12:22 +0000
+Message-ID: <87732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87731/commits/96f3c622afee15aff241763d2c1a14c65e2fb113
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87732
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
+Welle-io refuses to start without the `qtgraphicaleffects` package.
+Needs backport to 20.03.
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 7c39ce48a3fe..211779a470e3 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -55,6 +55,13 @@
- # NixOS integration test driver
- /nixos/lib/test-driver  @tfc
- 
-+# Updaters
-+## update.nix
-+/maintainers/scripts/update.nix   @jtojnar
-+/maintainers/scripts/update.py    @jtojnar
-+## common-updater-scripts
-+/pkgs/common-updater/scripts/update-source-version    @jtojnar
-+
- # Python-related code and docs
- /maintainers/scripts/update-python-libraries	@FRidh
- /pkgs/top-level/python-packages.nix     @FRidh @jonringer
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87732
+base-commit: a1f68b7f938bb7fa9e56a6e93f03a83089f363b9
