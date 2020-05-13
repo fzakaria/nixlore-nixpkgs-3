@@ -1,38 +1,56 @@
-From: "HenkKalkwater" <HenkKalkwater@users.noreply.github.com>
+From: "Henk Kalkwater" <chris@netsoj.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5.qtgamepad: init at 5.12.7
-Date: Wed, 13 May 2020 17:48:24 +0000
-Message-ID: <87751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5.qtgamepad: init at 5.12.7
+Date: Wed, 13 May 2020 17:48:25 +0000
+Message-ID: <87751.patch.fb895d4121b9@nixpkgs.nixlore.dev>
+In-Reply-To: <87751@nixpkgs.nixlore.dev>
+References: <87751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87751/commits/fb895d4121b9213e4842a9cc44fe1df89dbede4e
 X-GitHub-Login: HenkKalkwater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Qt Gamepad was missing as a Qt module. I do not know many projects which depend on it, but one of my personal ones does.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-       (Since it's a library, there are none)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-       (Is there any to update?)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Things not done
-* Actually trying to build an existing application with this library, since my CMake doesn't behave as it used to on other distros.
-* I believe QtGamepad has the option to link against libsdl, but it's not required. This option is not implemented.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87751
-base-commit: d5ba826821ae7d895c6385ea99af73c7052e2e79
+ pkgs/development/libraries/qt-5/5.12/default.nix      | 3 ++-
+ pkgs/development/libraries/qt-5/modules/qtgamepad.nix | 9 +++++++++
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtgamepad.nix
+
+diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
+index 78d711e969b5..afca6c7969b4 100644
+--- a/pkgs/development/libraries/qt-5/5.12/default.nix
++++ b/pkgs/development/libraries/qt-5/5.12/default.nix
+@@ -139,6 +139,7 @@ let
+       qtconnectivity = callPackage ../modules/qtconnectivity.nix {};
+       qtdeclarative = callPackage ../modules/qtdeclarative.nix {};
+       qtdoc = callPackage ../modules/qtdoc.nix {};
++      qtgamepad = callPackage ../modules/qtgamepad.nix {};
+       qtgraphicaleffects = callPackage ../modules/qtgraphicaleffects.nix {};
+       qtimageformats = callPackage ../modules/qtimageformats.nix {};
+       qtlocation = callPackage ../modules/qtlocation.nix {};
+@@ -171,7 +172,7 @@ let
+ 
+       env = callPackage ../qt-env.nix {};
+       full = env "qt-full-${qtbase.version}" ([
+-        qtcharts qtconnectivity qtdeclarative qtdoc qtgraphicaleffects
++        qtcharts qtconnectivity qtdeclarative qtdoc qtgamepad qtgraphicaleffects
+         qtimageformats qtlocation qtmultimedia qtquickcontrols qtquickcontrols2
+         qtscript qtsensors qtserialport qtsvg qttools qttranslations
+         qtvirtualkeyboard qtwebchannel qtwebengine qtwebkit qtwebsockets
+diff --git a/pkgs/development/libraries/qt-5/modules/qtgamepad.nix b/pkgs/development/libraries/qt-5/modules/qtgamepad.nix
+new file mode 100644
+index 000000000000..281f6e0b8ecd
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/modules/qtgamepad.nix
+@@ -0,0 +1,9 @@
++{ qtModule, qtbase, qtdeclarative, pkgconfig }:
++
++qtModule {
++  name = "qtgamepad";
++  qtInputs = [ qtbase qtdeclarative ];
++  buildInputs = [ ];
++  nativeBuildInputs = [ pkgconfig ];
++  outputs = [ "out" "dev" "bin" ];
++}
