@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmer: 0.16.2 -> 0.17.0
-Date: Wed, 13 May 2020 05:58:59 +0000
-Message-ID: <87649.merged.1589349539@nixpkgs.nixlore.dev>
-In-Reply-To: <87649@nixpkgs.nixlore.dev>
-References: <87649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.0.399860.0429 -> 5.0.403652.0509
+Date: Wed, 13 May 2020 06:00:16 +0000
+Message-ID: <87686.r410608702@nixpkgs.nixlore.dev>
+In-Reply-To: <87686@nixpkgs.nixlore.dev>
+References: <87686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87649
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87686#pullrequestreview-410608702
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a16787d263c96a772bbc74d527e71415811fd3a.
+Approved.
+
+Builds and works fine when rebased on latest nixos-unstable channel :+1:.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
