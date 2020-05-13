@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meteor: 1.10.1 -> 1.10.2
-Date: Wed, 13 May 2020 07:18:47 +0000
-Message-ID: <83970.c627797399@nixpkgs.nixlore.dev>
-In-Reply-To: <83970@nixpkgs.nixlore.dev>
-References: <83970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] installShellFiles: Enhance installShellCompletion
+Date: Wed, 13 May 2020 10:58:53 +0000
+Message-ID: <83630.c627908786@nixpkgs.nixlore.dev>
+In-Reply-To: <83630@nixpkgs.nixlore.dev>
+References: <83630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83970#issuecomment-627797399
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-627908786
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, should be good now.
+According to https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch, PRs with mass-rebuilds should be made to the staging branch. Does this apply to this PR?
