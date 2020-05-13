@@ -1,27 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP nixos/nix-daemon: Organize buildMachine options with a submodule
-Date: Wed, 13 May 2020 20:27:02 +0000
-Message-ID: <47636.rc424711002@nixpkgs.nixlore.dev>
-In-Reply-To: <47636.patch.bef47ff9f33c@nixpkgs.nixlore.dev>
-References: <47636@nixpkgs.nixlore.dev> <47636.patch.bef47ff9f33c@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2020 21:25:27 +0000
+Message-ID: <47636.c628254280@nixpkgs.nixlore.dev>
+In-Reply-To: <47636@nixpkgs.nixlore.dev>
+References: <47636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47636#discussion_r424711002
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47636#issuecomment-628254280
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-> @@ -189,7 +189,92 @@ in
-> [...]
-> +            hostName = mkOption {
-> +              type = types.string;
-> +              description = ''
-> +                The hostname of the build machine.
-> +              '';
-> +            };
-> +            system = mkOption {
-> +              type = types.string;
-
-should use "nullOr"
+https://github.com/NixOS/nixpkgs/pull/83104 is an updated version of this, closing
