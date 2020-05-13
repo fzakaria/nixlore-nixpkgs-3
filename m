@@ -1,29 +1,29 @@
 From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] libbtbb: 2018-12-R1 -> 2020-12-R1
-Date: Wed, 13 May 2020 16:45:59 +0000
-Message-ID: <87750.patch.a1724d186050@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ubertooth: 2018-12-R1 -> 2020-12-R1
+Date: Wed, 13 May 2020 16:46:00 +0000
+Message-ID: <87750.patch.3f2942458880@nixpkgs.nixlore.dev>
 In-Reply-To: <87750@nixpkgs.nixlore.dev>
 References: <87750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87750/commits/a1724d186050307cb18baba090a4dade1b17979d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87750/commits/3f2942458880e81f01c6e338fc53d4225e3252a0
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libbtbb/default.nix | 4 ++--
+ pkgs/applications/radio/ubertooth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libbtbb/default.nix b/pkgs/development/libraries/libbtbb/default.nix
-index 18a656cefdac..72d842a55b5d 100644
---- a/pkgs/development/libraries/libbtbb/default.nix
-+++ b/pkgs/development/libraries/libbtbb/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/radio/ubertooth/default.nix b/pkgs/applications/radio/ubertooth/default.nix
+index 2ea240618c70..fc9361971e72 100644
+--- a/pkgs/applications/radio/ubertooth/default.nix
++++ b/pkgs/applications/radio/ubertooth/default.nix
+@@ -4,13 +4,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libbtbb";
+   pname = "ubertooth";
 -  version = "2018-12-R1";
 +  version = "2020-12-R1";
  
@@ -31,8 +31,8 @@ index 18a656cefdac..72d842a55b5d 100644
      owner = "greatscottgadgets";
      repo = pname;
      rev = version;
--    sha256 = "07g7yapnbfgm7by8i2ppvx8s66jzha61d1bvm064jb2yi1734ppr";
-+    sha256 = "1byv8174xam7siakr1p0523x97wkh0fmwmq341sd3g70qr2g767d";
+-    sha256 = "1da5fsjwc5szclq6h5wznvgwikd1qqv8gbmv38h0fpc12lwn85c4";
++    sha256 = "11r5ag2l5xn4pr7ycicm30w9c3ldn9yiqj1sqnjc79csxl2vrcfw";
    };
  
-   nativeBuildInputs = [ cmake ];
+   sourceRoot = "source/host";
