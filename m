@@ -1,56 +1,44 @@
-From: "Henk Kalkwater" <chris@netsoj.nl>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.qtgamepad: init at 5.12.7
-Date: Wed, 13 May 2020 17:48:25 +0000
-Message-ID: <87751.patch.fb895d4121b9@nixpkgs.nixlore.dev>
-In-Reply-To: <87751@nixpkgs.nixlore.dev>
-References: <87751@nixpkgs.nixlore.dev>
+Subject: Our `element-desktop` is not built with encrypted chat search support
+Date: Wed, 13 May 2020 17:53:39 +0000
+Message-ID: <87752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87751/commits/fb895d4121b9213e4842a9cc44fe1df89dbede4e
-X-GitHub-Login: HenkKalkwater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87752
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/5.12/default.nix      | 3 ++-
- pkgs/development/libraries/qt-5/modules/qtgamepad.nix | 9 +++++++++
- 2 files changed, 11 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtgamepad.nix
+**Describe the bug**
 
-diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-index 78d711e969b5..afca6c7969b4 100644
---- a/pkgs/development/libraries/qt-5/5.12/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.12/default.nix
-@@ -139,6 +139,7 @@ let
-       qtconnectivity = callPackage ../modules/qtconnectivity.nix {};
-       qtdeclarative = callPackage ../modules/qtdeclarative.nix {};
-       qtdoc = callPackage ../modules/qtdoc.nix {};
-+      qtgamepad = callPackage ../modules/qtgamepad.nix {};
-       qtgraphicaleffects = callPackage ../modules/qtgraphicaleffects.nix {};
-       qtimageformats = callPackage ../modules/qtimageformats.nix {};
-       qtlocation = callPackage ../modules/qtlocation.nix {};
-@@ -171,7 +172,7 @@ let
- 
-       env = callPackage ../qt-env.nix {};
-       full = env "qt-full-${qtbase.version}" ([
--        qtcharts qtconnectivity qtdeclarative qtdoc qtgraphicaleffects
-+        qtcharts qtconnectivity qtdeclarative qtdoc qtgamepad qtgraphicaleffects
-         qtimageformats qtlocation qtmultimedia qtquickcontrols qtquickcontrols2
-         qtscript qtsensors qtserialport qtsvg qttools qttranslations
-         qtvirtualkeyboard qtwebchannel qtwebengine qtwebkit qtwebsockets
-diff --git a/pkgs/development/libraries/qt-5/modules/qtgamepad.nix b/pkgs/development/libraries/qt-5/modules/qtgamepad.nix
-new file mode 100644
-index 000000000000..281f6e0b8ecd
---- /dev/null
-+++ b/pkgs/development/libraries/qt-5/modules/qtgamepad.nix
-@@ -0,0 +1,9 @@
-+{ qtModule, qtbase, qtdeclarative, pkgconfig }:
-+
-+qtModule {
-+  name = "qtgamepad";
-+  qtInputs = [ qtbase qtdeclarative ];
-+  buildInputs = [ ];
-+  nativeBuildInputs = [ pkgconfig ];
-+  outputs = [ "out" "dev" "bin" ];
-+}
+1. Open Riot-Desktop
+2. Settings -> Security & Privacy
+
+Under the "Message search" heading, observe:
+
+>Riot is missing some components required for securely caching encrypted messages locally. If you'd like to experiment with this feature, build a custom Riot Desktop with search components added.
+
+it links to here: https://github.com/vector-im/riot-web/blob/develop/docs/native-node-modules.md#adding-seshat-for-search-in-e2e-encrypted-rooms
+
+**Notify maintainers**
+cc: @pacien @worldofpeace 
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.12, NixOS, 20.09pre-git (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - nixpkgs: `/home/cole/code/nixpkgs/cmpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: riot-desktop
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87752
