@@ -1,133 +1,131 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] berry: init at 0.1.5
-Date: Wed, 13 May 2020 05:01:31 +0000
-Message-ID: <87716.patch.43ce2a521991@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lwm: init at 1.2.4
+Date: Wed, 13 May 2020 05:01:32 +0000
+Message-ID: <87716.patch.1c2c0b2eb8ea@nixpkgs.nixlore.dev>
 In-Reply-To: <87716@nixpkgs.nixlore.dev>
 References: <87716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87716/commits/43ce2a52199100976b18e95c731a2b7879db8091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87716/commits/1c2c0b2eb8ead11d06bd840e9a1d6b4d1f86d49e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-berry is a small window manager for X11
+lwm is a lightweight window manager
 ---
- .../services/x11/window-managers/berry.nix    | 25 ++++++++++
  .../services/x11/window-managers/default.nix  |  1 +
- .../window-managers/berry/default.nix         | 47 +++++++++++++++++++
+ .../services/x11/window-managers/lwm.nix      | 25 +++++++++++
+ .../window-managers/lwm/default.nix           | 45 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 75 insertions(+)
- create mode 100644 nixos/modules/services/x11/window-managers/berry.nix
- create mode 100644 pkgs/applications/window-managers/berry/default.nix
+ 4 files changed, 73 insertions(+)
+ create mode 100644 nixos/modules/services/x11/window-managers/lwm.nix
+ create mode 100644 pkgs/applications/window-managers/lwm/default.nix
 
-diff --git a/nixos/modules/services/x11/window-managers/berry.nix b/nixos/modules/services/x11/window-managers/berry.nix
+diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
+index c8af8fdc29a4..87702c58727a 100644
+--- a/nixos/modules/services/x11/window-managers/default.nix
++++ b/nixos/modules/services/x11/window-managers/default.nix
+@@ -22,6 +22,7 @@ in
+     ./i3.nix
+     ./jwm.nix
+     ./leftwm.nix
++    ./lwm.nix
+     ./metacity.nix
+     ./mwm.nix
+     ./openbox.nix
+diff --git a/nixos/modules/services/x11/window-managers/lwm.nix b/nixos/modules/services/x11/window-managers/lwm.nix
 new file mode 100644
-index 000000000000..0d2285e7a60e
+index 000000000000..e2aa062fd13b
 --- /dev/null
-+++ b/nixos/modules/services/x11/window-managers/berry.nix
++++ b/nixos/modules/services/x11/window-managers/lwm.nix
 @@ -0,0 +1,25 @@
 +{ config, lib, pkgs, ... }:
 +
 +with lib;
 +
 +let
-+  cfg = config.services.xserver.windowManager.berry;
++  cfg = config.services.xserver.windowManager.lwm;
 +in
 +{
 +  ###### interface
 +  options = {
-+    services.xserver.windowManager.berry.enable = mkEnableOption "berry";
++    services.xserver.windowManager.lwm.enable = mkEnableOption "lwm";
 +  };
 +
 +  ###### implementation
 +  config = mkIf cfg.enable {
 +    services.xserver.windowManager.session = singleton {
-+      name = "berry";
++      name = "lwm";
 +      start = ''
-+        ${pkgs.berry}/bin/berry &
++        ${pkgs.lwm}/bin/lwm &
 +        waitPID=$!
 +      '';
 +    };
-+    environment.systemPackages = [ pkgs.berry ];
++    environment.systemPackages = [ pkgs.lwm ];
 +  };
 +}
-diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
-index af211e3b5349..c8af8fdc29a4 100644
---- a/nixos/modules/services/x11/window-managers/default.nix
-+++ b/nixos/modules/services/x11/window-managers/default.nix
-@@ -10,6 +10,7 @@ in
-   imports = [
-     ./2bwm.nix
-     ./afterstep.nix
-+    ./berry.nix
-     ./bspwm.nix
-     ./cwm.nix
-     ./dwm.nix
-diff --git a/pkgs/applications/window-managers/berry/default.nix b/pkgs/applications/window-managers/berry/default.nix
+diff --git a/pkgs/applications/window-managers/lwm/default.nix b/pkgs/applications/window-managers/lwm/default.nix
 new file mode 100644
-index 000000000000..2a41a3d3c073
+index 000000000000..49cdc81b9ce0
 --- /dev/null
-+++ b/pkgs/applications/window-managers/berry/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv, fetchFromGitHub
-+, libX11, libXft, libXinerama, fontconfig, freetype }:
++++ b/pkgs/applications/window-managers/lwm/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv, fetchurl
++, imake, libX11, libSM, libXext, libICE }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "berry";
-+  version = "0.1.5";
++  pname = "lwm";
++  version = "1.2.4";
 +
-+  src = fetchFromGitHub {
-+    owner = "JLErvin";
-+    repo = "berry";
-+    rev = version;
-+    sha256 = "1wxbjzpwqb9x7vd7kb095fiqj271rki980dnwcxjxpqlmmrmjzyl";
++  src = fetchurl {
++    url = "http://www.jfc.org.uk/files/lwm/${pname}-${version}.tar.gz";
++    sha256 = "1bcdr173f0gl61fyl43p3gr145angci7lvjqb8rl00y9f9amvh3y";
 +  };
 +
-+  buildInputs = [ libX11 libXft libXinerama fontconfig freetype ];
++  nativeBuildInputs = [ imake ];
++
++  buildInputs = [ libX11 libSM libXext libICE ];
++
++  dontConfigure = true;
 +
 +  preBuild = ''
-+    makeFlagsArray+=( PREFIX="${placeholder "out"}"
-+                      X11INC="${libX11.dev}/include"
-+                      X11LIB="${libX11}/lib"
-+                      XINERAMALIBS="-lXinerama"
-+                      XINERAMAFLAGS="-DXINERAMA"
-+                      FREETYPELIBS="-lfontconfig -lXft"
-+                      FREETYPEINC="${freetype.dev}/include/freetype2" )
++    sed -i 's|^LOCAL_LIBRARIES.*|& $(ICELIB)|' Imakefile
++    xmkmf
++  '';
++
++  installPhase = ''
++    install -dm755 $out/bin $out/share/man/man1
++    install -m755 lwm $out/bin/lwm
++    install -m644 lwm.man $out/share/man/man1/lwm.1
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "A healthy, bite-sized window manager";
++    description = "Lightweight Window Manager";
 +    longDescription = ''
-+      berry is a healthy, bite-sized window manager written in C for unix
-+      systems. Its main features include:
-+
-+      - Controlled via a powerful command-line client, allowing users to control
-+        windows via a hotkey daemon such as sxhkd or expand functionality via
-+        shell scripts.
-+      - Small, hackable source code.
-+      - Extensible themeing options with double borders, title bars, and window
-+        text.
-+      - Intuitively place new windows in unoccupied spaces.
-+      - Virtual desktops.
++      lwm is a window manager for X that tries to keep out of your face. There
++      are no icons, no button bars, no icon docks, no root menus, no nothing: if
++      you want all that, then other programs can provide it. There's no
++      configurability either: if you want that, you want a different window
++      manager; one that helps your operating system in its evil conquest of your
++      disc space and its annexation of your physical memory.
 +    '';
-+    homepage = "https://berrywm.org/";
-+    license = licenses.mit;
++    homepage = "http://www.jfc.org.uk/software/lwm.html";
++    license = licenses.gpl2;
 +    maintainers = [ maintainers.AndersonTorres ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93cc914b5837..cdd7d348e492 100644
+index cdd7d348e492..ef1fe6ead6e4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18675,6 +18675,8 @@ in
+@@ -19978,6 +19978,8 @@ in
  
-   bb =  callPackage ../applications/misc/bb { };
+   leftwm = callPackage ../applications/window-managers/leftwm { };
  
-+  berry = callPackage ../applications/window-managers/berry { };
++  lwm = callPackage ../applications/window-managers/lwm { };
 +
-   bevelbar = callPackage ../applications/window-managers/bevelbar { };
+   musikcube = callPackage ../applications/audio/musikcube {};
  
-   bibletime = libsForQt5.callPackage ../applications/misc/bibletime { };
+   pinboard-notes-backup = haskell.lib.overrideCabal
