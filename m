@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: 2018-07-01 -> 2020-02-15
-Date: Thu, 14 May 2020 19:16:27 +0000
-Message-ID: <83711.merged.1589483787@nixpkgs.nixlore.dev>
-In-Reply-To: <83711@nixpkgs.nixlore.dev>
-References: <83711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] installShellFiles: Enhance installShellCompletion
+Date: Thu, 14 May 2020 23:59:57 +0000
+Message-ID: <83630.c628947496@nixpkgs.nixlore.dev>
+In-Reply-To: <83630@nixpkgs.nixlore.dev>
+References: <83630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83711
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-628947496
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7625e2771f25ac2e4e3f4b361903ccd10dc98320.
+It looks as though `darwin.cctools` (which is part of the darwin stdenv) has sprouted a dependency on `installShellFiles` at some point between this PR's creation and current master. This is why the PR suddenly requires a rebuild of the entire darwin world.
