@@ -1,21 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] podman, etc packages: switch to buildGoModule
-Date: Thu, 14 May 2020 07:48:58 +0000
-Message-ID: <87794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cni-plugins: switch to buildGoModule
+Date: Thu, 14 May 2020 07:48:59 +0000
+Message-ID: <87794.patch.aade6fc7b002@nixpkgs.nixlore.dev>
+In-Reply-To: <87794@nixpkgs.nixlore.dev>
+References: <87794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87794/commits/aade6fc7b002e74629b977f7f44572f6622dc279
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/86376 allows us to use `buildGoModule` with a vendor folder.
-
-`runc` currently doesn't work with `buildGoModule`. It will in the next release, I think we can wait for then to switch over as I don't think hacking around it is worth it, especially as `runc` is widely used.
-
-`cri-o` already has an open PR for this change #86378
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87794
-base-commit: 1694c0b3f7ab9416f266e719001f74116878e1fa
+ pkgs/applications/networking/cluster/cni/plugins.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/cni/plugins.nix b/pkgs/applications/networking/cluster/cni/plugins.nix
+index 34eb6a8ee28d..6aaf67bd1d18 100644
+--- a/pkgs/applications/networking/cluster/cni/plugins.nix
++++ b/pkgs/applications/networking/cluster/cni/plugins.nix
+@@ -1,6 +1,6 @@
+-{ lib, fetchFromGitHub, buildGoPackage }:
++{ lib, fetchFromGitHub, buildGoModule }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "cni-plugins";
+   version = "0.8.6";
+ 
+@@ -11,10 +11,10 @@ buildGoPackage rec {
+     sha256 = "0f1cqxjf26sy1c4aw6y7pyd9lrz0vknby4q5j6xj77a1pab9073m";
+   };
+ 
+-  goPackagePath = "github.com/containernetworking/plugins";
++  vendorSha256 = null;
+ 
+   buildFlagsArray = [
+-    "-ldflags=-X ${goPackagePath}/pkg/utils/buildversion.BuildVersion=${version}"
++    "-ldflags=-X github.com/containernetworking/plugins/pkg/utils/buildversion.BuildVersion=${version}"
+   ];
+ 
+   subPackages = [
