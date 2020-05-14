@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_3: refactor
-Date: Wed, 13 May 2020 15:50:45 +0000
-Message-ID: <86230.c628080695@nixpkgs.nixlore.dev>
-In-Reply-To: <86230@nixpkgs.nixlore.dev>
-References: <86230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio: 25.0.3 -> 25.0.8, use addOpenGLRunpath
+Date: Thu, 14 May 2020 06:49:23 +0000
+Message-ID: <86214.c628426368@nixpkgs.nixlore.dev>
+In-Reply-To: <86214@nixpkgs.nixlore.dev>
+References: <86214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86230#issuecomment-628080695
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86214#issuecomment-628426368
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build electron_3 obinskit
+Restored original formatting to ease reviewing.
