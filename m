@@ -1,41 +1,31 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "mtekman" <mtekman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] slirp4netns: 0.4.4 -> 0.4.5
-Date: Thu, 14 May 2020 10:36:35 +0000
-Message-ID: <87808.patch.def173f8ff80@nixpkgs.nixlore.dev>
-In-Reply-To: <87808@nixpkgs.nixlore.dev>
-References: <87808@nixpkgs.nixlore.dev>
+Subject: Package Request: Upgrade Ly recipe
+Date: Thu, 14 May 2020 10:38:50 +0000
+Message-ID: <87809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87808/commits/def173f8ff80d0ed4d37e8cbde9f8b6011b81f05
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87809
+X-GitHub-Login: mtekman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rootless-containers/slirp4netns/releases/tag/v0.4.5
+**Project description**
 
-Fixes: https://nvd.nist.gov/vuln/detail/CVE-2020-1983
+There [already exists a Ly](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/display-managers/ly/default.nix) (display manager) recipe in nixpkgs, but it cannot be enabled as a service and it is lacking in other features.
+
+On Gitlab, there exists [this fantastic ly recipe](https://gitlab.com/roosemberth/dotfiles/-/commit/dc50bb9e36613cad6612c46decaa74ea087bd66f) from @roosemberth which already improves functionality.
+
+Would it be easy to make this the default?
+
+(apologies if I'm breaking some kind of cross-site decorum...)
+
+**Metadata**
+
+* homepage URL: https://github.com/cylgom/ly
+* source URL: https://github.com/cylgom/ly
+* license: wtfpl
+* platforms: linux
+
 ---
- pkgs/tools/networking/slirp4netns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/slirp4netns/default.nix b/pkgs/tools/networking/slirp4netns/default.nix
-index b70bf2952f7a..11cb97076c1d 100644
---- a/pkgs/tools/networking/slirp4netns/default.nix
-+++ b/pkgs/tools/networking/slirp4netns/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slirp4netns";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "rootless-containers";
-     repo = "slirp4netns";
-     rev = "v${version}";
--    sha256 = "1932q80s6187k4fsvgia5iwc9lqsdkxzqqwpw1ksy0mx8wzmwbih";
-+    sha256 = "09vfa26a6cxyswpjv4chx602k9xq2nqx8a5jzvpiryyk7iq3h2hk";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/87809
