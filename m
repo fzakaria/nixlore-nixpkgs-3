@@ -1,15 +1,15 @@
 From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] obs-studio: 25.0.3 -> 25.0.8, use addOpenGLRunpath
-Date: Thu, 14 May 2020 06:49:23 +0000
-Message-ID: <86214.c628426368@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2020 06:50:06 +0000
+Message-ID: <86214.c628426671@nixpkgs.nixlore.dev>
 In-Reply-To: <86214@nixpkgs.nixlore.dev>
 References: <86214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86214#issuecomment-628426368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86214#issuecomment-628426671
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restored original formatting to ease reviewing.
+@flokli could you take a look at this PR? It's similar to the ffmpeg PR you've reviewed.
