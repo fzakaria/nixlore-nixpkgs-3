@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel 3
-Date: Thu, 14 May 2020 16:38:09 +0000
-Message-ID: <87726.c628751615@nixpkgs.nixlore.dev>
-In-Reply-To: <87726@nixpkgs.nixlore.dev>
-References: <87726@nixpkgs.nixlore.dev>
+Subject: Re: There is no 32-bit libglvnd package
+Date: Thu, 14 May 2020 16:45:21 +0000
+Message-ID: <87747.closed.1589474721@nixpkgs.nixlore.dev>
+In-Reply-To: <87747@nixpkgs.nixlore.dev>
+References: <87747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87726#issuecomment-628751615
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87747
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @uri-canva who wrote the first update PR.
+Closed.
