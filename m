@@ -1,31 +1,37 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] tdm: fix desktop entry
-Date: Thu, 14 May 2020 18:56:07 +0000
-Message-ID: <87837.patch.d46d41f068df@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] marathi-cursive: replace p7zip with libarchive
+Date: Thu, 14 May 2020 18:56:08 +0000
+Message-ID: <87837.patch.4e423575c763@nixpkgs.nixlore.dev>
 In-Reply-To: <87837@nixpkgs.nixlore.dev>
 References: <87837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87837/commits/d46d41f068df3a00f27b43ec23fc2c2ca42d5076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87837/commits/4e423575c763780e727fcdfecae6d184cfde679f
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/tdm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/data/fonts/marathi-cursive/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/tdm/default.nix b/pkgs/games/tdm/default.nix
-index 5bcec58e6529..130e2b4c2807 100644
---- a/pkgs/games/tdm/default.nix
-+++ b/pkgs/games/tdm/default.nix
-@@ -11,7 +11,7 @@ let
-     name = pname;
-     exec = "@out@/bin/${pname}";
-     icon = pname;
--    terminal = "False";
-+    terminal = "false";
-     comment = "The Dark Mod - stealth FPS inspired by the Thief series";
-     type = "Application";
-     categories = "Game;";
+diff --git a/pkgs/data/fonts/marathi-cursive/default.nix b/pkgs/data/fonts/marathi-cursive/default.nix
+index 724d975e53a7..4c43b8c361f4 100644
+--- a/pkgs/data/fonts/marathi-cursive/default.nix
++++ b/pkgs/data/fonts/marathi-cursive/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchzip, p7zip }:
++{ lib, fetchzip, libarchive }:
+ 
+ let
+   version = "1.2";
+@@ -8,7 +8,7 @@ in fetchzip rec {
+   url = "https://github.com/MihailJP/MarathiCursive/releases/download/${version}/MarathiCursive-${version}.7z";
+ 
+   postFetch = ''
+-    ${p7zip}/bin/7z x $downloadedFile
++    ${libarchive}/bin/bsdtar -xf $downloadedFile
+     cd MarathiCursive
+ 
+     install -m444 -Dt $out/share/fonts/marathi-cursive *.otf *.ttf
