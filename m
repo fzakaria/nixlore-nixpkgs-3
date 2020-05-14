@@ -1,15 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.9.1 -> 1.9.2
-Date: Thu, 14 May 2020 11:13:11 +0000
-Message-ID: <87779.merged.1589454791@nixpkgs.nixlore.dev>
-In-Reply-To: <87779@nixpkgs.nixlore.dev>
-References: <87779@nixpkgs.nixlore.dev>
+Subject: Re: VSCodium desktop file specifies wrong StartupWMClass
+Date: Thu, 14 May 2020 11:14:18 +0000
+Message-ID: <87768.c628565026@nixpkgs.nixlore.dev>
+In-Reply-To: <87768@nixpkgs.nixlore.dev>
+References: <87768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87779
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87768#issuecomment-628565026
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc3440f93a6d37ce079442d48e142a71043f9151.
+> Since I don't know whether that could be changed, it's probably easier to simply change the .desktop file
+
+I had a quick look at the history of the  [Arch Linux package](https://aur.archlinux.org/cgit/aur.git/tree/vscodium-bin.desktop?h=vscodium-bin)  and they had it this way since the beginning. So I think it's safe to assume this won't change anytime soon.
