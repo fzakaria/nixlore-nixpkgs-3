@@ -1,33 +1,29 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_apostrophe:_2.2.0.2_=E2=86=92_2.2.0.3?=
-Date: Thu, 14 May 2020 10:10:27 +0000
-Message-ID: <87798.r411659025@nixpkgs.nixlore.dev>
-In-Reply-To: <87798@nixpkgs.nixlore.dev>
-References: <87798@nixpkgs.nixlore.dev>
+Subject: Re: networking.enableIPv6 is broken
+Date: Thu, 14 May 2020 10:12:13 +0000
+Message-ID: <87802.c628536317@nixpkgs.nixlore.dev>
+In-Reply-To: <87802@nixpkgs.nixlore.dev>
+References: <87802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87798#pullrequestreview-411659025
-X-GitHub-Login: milibopp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87802#issuecomment-628536317
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+A temporary fix that works for me is:
+```
+  # Fixing IPv6 bug
+  networking.networkmanager.dispatcherScripts = [{
+    source = pkgs.writeText "upHook" ''
+      if [ "$2" != "up" ]; then
+        logger "exit: event $2 != up"
+        exit
+      fi
+      echo 1 > /proc/sys/net/ipv6/conf/all/disable_ipv6
+    '';
+    type = "basic";
+  }];
 
-##### Reviewed points
-
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64, NixOS
-- [x] executables tested on x86_64, NixOS
-- [x] all depending packages build (there are none)
-
-##### Possible improvements
-
-none
-
-##### Comments
-
-none
-
-Reviewed-by: milibopp <milibopp@users.noreply.github.com>
+```
