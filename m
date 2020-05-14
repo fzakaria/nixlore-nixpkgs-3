@@ -1,27 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/manual: document use of systemd to mount filesystems
-Date: Thu, 14 May 2020 15:59:32 +0000
-Message-ID: <87684.rc425250053@nixpkgs.nixlore.dev>
-In-Reply-To: <87684.rc424433727@nixpkgs.nixlore.dev>
-References: <87684@nixpkgs.nixlore.dev> <87684.rc424433727@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2020 16:00:02 +0000
+Message-ID: <87684.merged.1589472002@nixpkgs.nixlore.dev>
+In-Reply-To: <87684@nixpkgs.nixlore.dev>
+References: <87684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87684#discussion_r425250053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87684
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/file-systems.xml b/nixos/doc/manual/configuration/file-systems.xml
-> @@ -16,6 +16,12 @@
-> [...]
->    };
->  </programlisting>
-> +  This will create the <filename>fstab</filename> entry and a
-> +  <command>systemd</command> unit file for the filesystem, as well as
-> +  automatically mount it, unless <literal>"noauto"</literal> is present in
-> +  <link linkend="opt-fileSystems._name__.options">options</link>.
-> +  <literal>"noauto"</literal> filesystems can be mounted explicitly using
-> +  <command>systemctl</command> e.g. <command>systemctl start data.mount</command>.
-
-Hm, then it's probably as it is :-)
+Merged into master as b59b7414c35e5c4026c53453329a25e4260b958b.
