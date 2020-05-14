@@ -1,33 +1,31 @@
-From: "sgrb" <sgrb@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The generated wpa_supplicant.conf should not be world-readable
-Date: Thu, 14 May 2020 16:50:00 +0000
-Message-ID: <87829@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.x509:_0.11.1_=E2=86=92_0.11.2?=
+Date: Thu, 14 May 2020 16:58:06 +0000
+Message-ID: <87830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87829
-X-GitHub-Login: sgrb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87830
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-If I specify my wireless networks configuration in networking.wireless.networks, the generated wpa_supplicant.conf has mode 0444 (i.e. it is world-readable). It is bad idea, because it contains potentially sensitive data, such as AP pre-shared keys, private key passwords ets. It shold be readable only by root
+###### Motivation for this change
 
-**To Reproduce**
-Write in configuration.nix:
-```
-  networking.wireless.enable = true;
-  networking.wireless.networks = { 
-     "example" = { psk = "example"; };
- };
-```
-Look at the generated wpa_supplicant.conf mode - it is 0444
+###### Things done
 
-**Expected behavior**
-It should be 0440 or  0400 (not world-readable)
-
-**Notify maintainers**
-@globin
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87829
+GitHub: https://github.com/NixOS/nixpkgs/pull/87830
+base-commit: a5b42d64ada130b5f9c891b01b7064f596b50c96
