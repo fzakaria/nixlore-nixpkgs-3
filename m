@@ -1,35 +1,49 @@
-From: "matthias-t" <matthias-t@users.noreply.github.com>
+From: "Matthias Totschnig" <matthias@totschnig.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rethinkdb: 2.3.6 -> 2.4.0, fix
-Date: Thu, 14 May 2020 16:22:00 +0000
-Message-ID: <87828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python2.pkgs.rethinkdb: fix
+Date: Thu, 14 May 2020 16:22:01 +0000
+Message-ID: <87828.patch.02e72108cf49@nixpkgs.nixlore.dev>
+In-Reply-To: <87828@nixpkgs.nixlore.dev>
+References: <87828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87828/commits/02e72108cf49071261c079e6c2d61c63e7ad6c29
 X-GitHub-Login: matthias-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `rethinkdb` package for the RethinkDB database server fails to build and is marked as broken. The `python2.pkgs.rethinkdb` package for the python client errors because of a missing dependency. This fixes the two packages. Please see the commit messages for details.
-
-Also, I changed the license meta fields as the codebase was relicensed to Apache 2.0 after ownership was transferred to the Linux foundation.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Add missing dependency on `setuptools`, reflect changed license.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87828
-base-commit: bf777413f98f8c9925f4add06b3aa0e1f37f7b06
+ pkgs/development/python-modules/rethinkdb/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rethinkdb/default.nix b/pkgs/development/python-modules/rethinkdb/default.nix
+index 64de384dcb14..616cabc29a01 100644
+--- a/pkgs/development/python-modules/rethinkdb/default.nix
++++ b/pkgs/development/python-modules/rethinkdb/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , six
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+@@ -13,7 +14,7 @@ buildPythonPackage rec {
+     sha256 = "945b5efdc10f468fc056bd53a4e4224ec4c2fe1a7e83ae47443bbb6e7c7a1f7d";
+   };
+ 
+-  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [ six setuptools ];
+ 
+   doCheck = false;
+   pythonImportsCheck = [ "rethinkdb" ];
+@@ -21,7 +22,7 @@ buildPythonPackage rec {
+   meta = with stdenv.lib; {
+     description = "Python driver library for the RethinkDB database server";
+     homepage = "https://pypi.python.org/pypi/rethinkdb";
+-    license = licenses.agpl3;
++    license = licenses.asl20;
+   };
+ 
+ }
