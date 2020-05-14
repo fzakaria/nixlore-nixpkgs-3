@@ -1,39 +1,37 @@
-From: "sternenseemann" <git@lukasepple.de>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_apostrophe:_2.2.0.2_=E2=86=92_2.2.0.3?=
-Date: Thu, 14 May 2020 08:15:55 +0000
-Message-ID: <87798.patch.b381e9a50464@nixpkgs.nixlore.dev>
-In-Reply-To: <87798@nixpkgs.nixlore.dev>
-References: <87798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscodium: Fix .desktop file
+Date: Thu, 14 May 2020 08:16:10 +0000
+Message-ID: <87799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87798/commits/b381e9a5046491c1917140fb793148fbebb5f882
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87799
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/apostrophe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/apostrophe/default.nix b/pkgs/applications/editors/apostrophe/default.nix
-index 391a87345632..b3902293718e 100644
---- a/pkgs/applications/editors/apostrophe/default.nix
-+++ b/pkgs/applications/editors/apostrophe/default.nix
-@@ -11,14 +11,14 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "apostrophe";
--  version = "2.2.0.2";
-+  version = "2.2.0.3";
- 
-   src = fetchFromGitLab {
-     owner  = "somas";
-     repo   = pname;
-     domain = "gitlab.gnome.org";
-     rev    = "v${version}";
--    sha256 = "13wvfkg0jw9mayd9ifzkqnhf8fmfjgr1lsj4niqbyrw130y9r9f6";
-+    sha256 = "06bl1hc69ixk2vcb2ig74mwid14sl5zq6rfna7lx9na6j3l04879";
-   };
- 
-   nativeBuildInputs = [ meson ninja cmake pkgconfig desktop-file-utils
+###### Motivation for this change
+
+Fix #87768.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@piegamesde as reporter, can you test this PR by using `nix-shell -p nixpkgs-review --run "nixpkgs-review 87799"`?
+@Synthetica9 Can you review and/or merge?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87799
+base-commit: 2bf4a22e5a139aa84d5b17e3ddabd1dd8ff60e93
