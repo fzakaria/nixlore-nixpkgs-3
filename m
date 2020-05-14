@@ -1,48 +1,39 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] linuxPackages.ply: replace p7zip with libarchive
-Date: Thu, 14 May 2020 18:56:12 +0000
-Message-ID: <87837.patch.8517518c694a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] win-virtio: replace p7zip with libarchive
+Date: Thu, 14 May 2020 18:56:13 +0000
+Message-ID: <87837.patch.650afdd88ddd@nixpkgs.nixlore.dev>
 In-Reply-To: <87837@nixpkgs.nixlore.dev>
 References: <87837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87837/commits/8517518c694a453c258ce0d3e2445a861b378441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87837/commits/650afdd88ddd5488477eb9a77123e5718dbdacdb
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/ply/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../virtualization/driver/win-virtio/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ply/default.nix b/pkgs/os-specific/linux/ply/default.nix
-index 1d98cfb0cd18..7676370d37ef 100644
---- a/pkgs/os-specific/linux/ply/default.nix
-+++ b/pkgs/os-specific/linux/ply/default.nix
+diff --git a/pkgs/applications/virtualization/driver/win-virtio/default.nix b/pkgs/applications/virtualization/driver/win-virtio/default.nix
+index f8a52f5b898d..3958966fd6f5 100644
+--- a/pkgs/applications/virtualization/driver/win-virtio/default.nix
++++ b/pkgs/applications/virtualization/driver/win-virtio/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, kernel, fetchFromGitHub, autoreconfHook, yacc, flex, p7zip, rsync }:
-+{ stdenv, kernel, fetchFromGitHub, autoreconfHook, yacc, flex, libarchive, rsync }:
+-{ stdenv, fetchurl, p7zip }:
++{ stdenv, fetchurl, libarchive }:
+ stdenv.mkDerivation rec {
+   pname = "win-virtio";
+   version = "0.1.141-1";
+@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
+   };
  
- assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "4.0";
+   buildPhase = ''
+-    ${p7zip}/bin/7z x $src
+-    '';
++    ${libarchive}/bin/bsdtar -xf $src
++  '';
  
-@@ -7,7 +7,7 @@ let
- in stdenv.mkDerivation {
-   pname = "ply";
-   inherit version;
--  nativeBuildInputs = [ autoreconfHook flex yacc p7zip rsync ];
-+  nativeBuildInputs = [ autoreconfHook flex yacc rsync ];
- 
-   src = fetchFromGitHub {
-     owner = "iovisor";
-@@ -25,8 +25,8 @@ in stdenv.mkDerivation {
-       chmod -R a+w linux-${kernel.version}
-     else
-       # ply wants to install header files to its build directory
--      # use 7z to handle multiple archive formats transparently
--      7z x ${kernel.src} -so | 7z x -aoa -si -ttar
-+      # use libarchive to handle multiple archive formats transparently
-+      ${libarchive}/bin/bsdtar -xf ${kernel.src}
-     fi
- 
-     configureFlagsArray+=(--with-kerneldir=$(echo $(pwd)/linux-*))
+   installPhase =
+     let
