@@ -1,19 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Thu, 14 May 2020 12:41:46 +0000
-Message-ID: <76653.r411758913@nixpkgs.nixlore.dev>
-In-Reply-To: <76653@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2020 17:08:42 +0000
+Message-ID: <76653.rc425297839@nixpkgs.nixlore.dev>
+In-Reply-To: <76653.rc425102445@nixpkgs.nixlore.dev>
+References: <76653@nixpkgs.nixlore.dev> <76653.rc425102445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#pullrequestreview-411758913
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r425297839
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+> @@ -0,0 +1,94 @@
+> [...]
+> +```
+> +
+> +or
+> +
+> +```
+> +agda.withPackages (p: [ p.standard-library ])
+> +```
+> +
 
-I think everything is fine, just two small comments that I noticed
-
-Reviewed-by: turion <turion@users.noreply.github.com>
+I don't think this needs to be changed
