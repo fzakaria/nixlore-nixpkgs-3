@@ -1,17 +1,29 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: netlify-cli init at 2.59.1
-Date: Wed, 13 May 2020 03:24:14 +0000
-Message-ID: <80770.c627721667@nixpkgs.nixlore.dev>
-In-Reply-To: <80770@nixpkgs.nixlore.dev>
-References: <80770@nixpkgs.nixlore.dev>
+Subject: Re: nomachine-client hash mismatch
+Date: Thu, 14 May 2020 08:43:31 +0000
+Message-ID: <80577.c628488287@nixpkgs.nixlore.dev>
+In-Reply-To: <80577@nixpkgs.nixlore.dev>
+References: <80577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80770#issuecomment-627721667
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80577#issuecomment-628488287
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this on NixOS and deployed a website with it without any problems.
+There's a PR to upgrade `nomachine-client`: https://github.com/NixOS/nixpkgs/pull/87797
 
-I think it might also make sense to add an entry to the top-level package set too.
+I added this to my `confiuration.nix` and it seems to be working for me:
+
+```
+  nixpkgs.overlays = [
+    (self: super: {
+      nomachine-client = (import (builtins.fetchTarball {
+        url =
+          "https://github.com/plumelo/nixpkgs/archive/feature/nomachine-client-6.10.12.tar.gz";
+        sha256 = "0i881bzwagp4p36y51q97d6fdn74d0rzy1r3n5j59yy5qdanrhy0";
+      }) { config = { allowUnfree = true; }; }).nomachine-client;
+    })
+  ];
+```
