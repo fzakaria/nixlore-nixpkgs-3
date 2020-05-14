@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agedu: 20180918 -> 20200206
-Date: Thu, 14 May 2020 19:07:30 +0000
-Message-ID: <85062.merged.1589483250@nixpkgs.nixlore.dev>
-In-Reply-To: <85062@nixpkgs.nixlore.dev>
-References: <85062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: bootstrap from source
+Date: Thu, 14 May 2020 19:30:34 +0000
+Message-ID: <85542.c628843175@nixpkgs.nixlore.dev>
+In-Reply-To: <85542@nixpkgs.nixlore.dev>
+References: <85542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85062
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85542#issuecomment-628843175
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32d58830da12c91549c826bbd69071b743083677.
+This doesn't work on Darwin. There's a PR against mrustc that's supposed to fix this, but applying that PR (against mrustc's master branch) doesn't seem to quite fix it either. I'll investigate further.
