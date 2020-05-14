@@ -1,15 +1,22 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jgmenu: optionally install a xfce4 panel plugin
-Date: Thu, 14 May 2020 22:44:48 +0000
-Message-ID: <87597.merged.1589496288@nixpkgs.nixlore.dev>
-In-Reply-To: <87597@nixpkgs.nixlore.dev>
-References: <87597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cirq: 0.6.1 -> 0.8.0
+Date: Thu, 14 May 2020 23:45:55 +0000
+Message-ID: <87635.r412257789@nixpkgs.nixlore.dev>
+In-Reply-To: <87635@nixpkgs.nixlore.dev>
+References: <87635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87597
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87635#pullrequestreview-412257789
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as effd2173c911468f450c6da336f709a62a29ee55.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 87635 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- python37Packages.cirq  - python38Packages.cirq
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
