@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.moviepy: 1.0.2 -> 1.0.3
-Date: Thu, 14 May 2020 11:47:00 +0000
-Message-ID: <87814.patch.3318f07156d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.msgpack-numpy: 0.4.4.3 -> 0.4.5
+Date: Thu, 14 May 2020 11:47:01 +0000
+Message-ID: <87814.patch.0f29ebd79572@nixpkgs.nixlore.dev>
 In-Reply-To: <87814@nixpkgs.nixlore.dev>
 References: <87814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814/commits/3318f07156d20831dc8e1b9950df2df1a21ef19e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814/commits/0f29ebd79572b4414311af5116a4672395131631
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/moviepy/default.nix | 4 ++--
+ pkgs/development/python-modules/msgpack-numpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/moviepy/default.nix b/pkgs/development/python-modules/moviepy/default.nix
-index 2daabf22d9e7..1e08d5dc3af2 100644
---- a/pkgs/development/python-modules/moviepy/default.nix
-+++ b/pkgs/development/python-modules/moviepy/default.nix
-@@ -25,13 +25,13 @@ assert advancedProcessing -> (
+diff --git a/pkgs/development/python-modules/msgpack-numpy/default.nix b/pkgs/development/python-modules/msgpack-numpy/default.nix
+index 354498836a97..ef0bbaadc9b5 100644
+--- a/pkgs/development/python-modules/msgpack-numpy/default.nix
++++ b/pkgs/development/python-modules/msgpack-numpy/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "moviepy";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   disabled = !(pythonAtLeast "3.4");
+   pname = "msgpack-numpy";
+-  version = "0.4.4.3";
++  version = "0.4.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0ajw2xmcd962qw2kxxnbp08l5vgk5k78sls9bb227lw8aa51ln80";
-+    sha256 = "2884e35d1788077db3ff89e763c5ba7bfddbd7ae9108c9bc809e7ba58fa433f5";
+-    sha256 = "a02c0069fb580c6a2dda9b98d40d34fda3840863112a5465ba9b54fa2ee005a5";
++    sha256 = "af26f6f839b954bf072b3e47f6d954517d6b6d6956d26097331b571545d1747c";
    };
  
-   # No tests, require network connection
+   buildInputs = [
