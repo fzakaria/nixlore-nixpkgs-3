@@ -1,15 +1,34 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.terminology: 1.6.0 -> 1.7.0
-Date: Thu, 14 May 2020 22:39:10 +0000
-Message-ID: <87759.merged.1589495950@nixpkgs.nixlore.dev>
-In-Reply-To: <87759@nixpkgs.nixlore.dev>
-References: <87759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotify: adapt update script to use vendor sha
+Date: Thu, 14 May 2020 22:41:02 +0000
+Message-ID: <87849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87759
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87849
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62ee53fccff15ea3412ccd35258e06fc1f9978d4.
+
+###### Motivation for this change
+
+Adapt update script and derivation to use vendor sha etc.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87849
+base-commit: 62ee53fccff15ea3412ccd35258e06fc1f9978d4
