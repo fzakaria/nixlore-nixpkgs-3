@@ -1,10 +1,12 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "Eduard Bopp" <eduard.bopp@aepsil0n.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_alot:_0.9_=E2=86=92_0.9.1?=
-Date: Thu, 14 May 2020 09:37:46 +0000
-Message-ID: <87803@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_alot:_0.9_=E2=86=92_0.9.1?=
+Date: Thu, 14 May 2020 09:37:47 +0000
+Message-ID: <87803.patch.0682ec40c68b@nixpkgs.nixlore.dev>
+In-Reply-To: <87803@nixpkgs.nixlore.dev>
+References: <87803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87803/commits/0682ec40c68bf86fc002b56395e68dd5fe754738
 X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,40 @@ Content-Transfer-Encoding: 8bit
 Dropped the patch, as it is included in the point release.
 
 Switched the hash representation to regular base32.
-
-###### Motivation for this change
-
-New release came out. There are a few bug fixes in it including but not limited to the patch that was already in nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87803
-base-commit: e4d710b1c94b81709d8d31479d1cf522385143c0
+ pkgs/development/python-modules/alot/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/alot/default.nix b/pkgs/development/python-modules/alot/default.nix
+index d15d1ea0110e..71ad0c85fcbd 100644
+--- a/pkgs/development/python-modules/alot/default.nix
++++ b/pkgs/development/python-modules/alot/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "alot";
+-  version = "0.9";
++  version = "0.9.1";
+   outputs = [ "out" ] ++ lib.optional withManpage "man";
+ 
+   disabled = !isPy3k;
+@@ -16,18 +16,9 @@ buildPythonPackage rec {
+     owner = "pazz";
+     repo = "alot";
+     rev = version;
+-    sha256 = "sha256-WUwOJcq8JE7YO8sFeZwYikCRhpufO0pL6MKu54ZYsHI=";
++    sha256 = "0s94m17yph1gq9f2svipb3bbwbw1s4j3zf2xkg5h91006v8286r6";
+   };
+ 
+-  patches = [
+-    # can't compose email if signature is set: https://github.com/pazz/alot/issues/1468
+-    (fetchpatch {
+-      name = "envelope-body.patch";
+-      url = "https://github.com/pazz/alot/commit/28a4296c7f556c251d71d9502681980d46d9fa55.patch";
+-      sha256 = "1iwvmjyz4mh1g08vr85ywhah2xarcqg8dazagygk19icgsn45w06";
+-    })
+-  ];
+-
+   nativeBuildInputs = lib.optional withManpage sphinx;
+ 
+   propagatedBuildInputs = [
