@@ -1,48 +1,33 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nomachine-client: Add archive.org to source urls
-Date: Thu, 14 May 2020 21:28:54 +0000
-Message-ID: <87844.patch.2fbd4848677e@nixpkgs.nixlore.dev>
-In-Reply-To: <87844@nixpkgs.nixlore.dev>
-References: <87844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgcrypt: always pass build and host to configure
+Date: Thu, 14 May 2020 21:29:41 +0000
+Message-ID: <87845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87844/commits/2fbd4848677e87bb633bdd1b9905de06ac365258
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87845
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NoMachine removes each old release as soon as a new one is available,
-resulting in failed downloads. Thankfully, the Internet Archive
-provides backups of old downloads, so we can use it as a fallback.
+###### Motivation for this change
 
-(cherry picked from commit 022f2cc02f75ea44f96d1a7174e6da3d612a4b01)
+When building for aarch32 on aarch64 with extraPlatforms, libgcrypt fails to build because it tries to guess the host platform from uname, which returns the wrong result in this case. We fix this by always telling libgcrypt what platform to build for.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/admin/nomachine-client/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
-index edc8ec3183f8..fe52ddde63ad 100644
---- a/pkgs/tools/admin/nomachine-client/default.nix
-+++ b/pkgs/tools/admin/nomachine-client/default.nix
-@@ -13,12 +13,18 @@ in
-     src =
-       if stdenv.hostPlatform.system == "x86_64-linux" then
-         fetchurl {
--          url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz";
-+          urls = [
-+            "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz"
-+            "https://web.archive.org/web/https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz"
-+          ];
-           sha256 = "17yb377ry7i7cmkb72xmhyqkfggv1ygqlz55ymvmrs7psbh7ql01";
-         }
-       else if stdenv.hostPlatform.system == "i686-linux" then
-         fetchurl {
--          url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz";
-+          urls = [
-+            "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz"
-+            "https://web.archive.org/web/https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz"
-+          ];
-           sha256 = "0k6dspmwdkm0zf0c2zqlqy0jya8qgsg90wwv9wa12fn4chp66gqg";
-         }
-       else
+GitHub: https://github.com/NixOS/nixpkgs/pull/87845
+base-commit: bf60834d6dfa41a87f357f48f74a56b718860be8
