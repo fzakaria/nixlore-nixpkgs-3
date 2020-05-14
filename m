@@ -1,38 +1,51 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghostscript: 9.50 -> 9.52, jbig2dec: 0.17 -> 0.18
-Date: Thu, 14 May 2020 12:18:28 +0000
-Message-ID: <87815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jbig2dec: 0.17 -> 0.18
+Date: Thu, 14 May 2020 12:18:29 +0000
+Message-ID: <87815.patch.4b6ba5c233ba@nixpkgs.nixlore.dev>
+In-Reply-To: <87815@nixpkgs.nixlore.dev>
+References: <87815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87815/commits/4b6ba5c233ba26673a1879491c43c9aceb65b9c6
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://www.ghostscript.com/doc/9.51/News.htm
-* https://www.ghostscript.com/doc/9.52/News.htm
+Fixes https://nvd.nist.gov/vuln/detail/CVE-2020-12268
 
-###### Motivation for this change
-
-https://nvd.nist.gov/vuln/detail/CVE-2020-12268
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @risicle
-
+autoreconfHook was added because the build was failing on missing
+install-sh.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87815
-base-commit: 3f08d642feb52ec08b09cff2ef668f3753a1803a
+ pkgs/development/libraries/jbig2dec/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/jbig2dec/default.nix b/pkgs/development/libraries/jbig2dec/default.nix
+index 8cc2ce008716..22d38a080cab 100644
+--- a/pkgs/development/libraries/jbig2dec/default.nix
++++ b/pkgs/development/libraries/jbig2dec/default.nix
+@@ -1,18 +1,19 @@
+-{ stdenv, fetchurl, python3, autoconf }:
++{ stdenv, fetchurl, python3, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "jbig2dec-0.17";
++  pname = "jbig2dec";
++  version = "0.18";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs950/${name}.tar.gz";
+-    sha256 = "0wpvslmwazia3z8gyk343kbq6yj47pxr4x5yjvx332v309qssazp";
++    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs952/${pname}-${version}.tar.gz";
++    sha256 = "0pigfw2v0ppvr0lbysm69gx0zsa5q2q92yrb8af2j3im6x97f6cy";
+   };
+ 
+   postPatch = ''
+     patchShebangs test_jbig2dec.py
+   '';
+ 
+-  buildInputs = [ autoconf ];
++  buildInputs = [ autoreconfHook ];
+ 
+   checkInputs = [ python3 ];
+   doCheck = true;
