@@ -1,34 +1,48 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/rl-2009: Remove unnecessary </programlisting>
-Date: Thu, 14 May 2020 10:03:59 +0000
-Message-ID: <87806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/rl-2009: Remove unnecessary </programlisting>
+Date: Thu, 14 May 2020 10:04:00 +0000
+Message-ID: <87806.patch.f36ebec3ea78@nixpkgs.nixlore.dev>
+In-Reply-To: <87806@nixpkgs.nixlore.dev>
+References: <87806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87806/commits/f36ebec3ea789851eafe24189bbe01ded24bf541
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduced in c5f18c44b14eb9b0834cb4633339c321d1f73223, this removes the unnecessary tag and unbreaks document building.
-
-###### Motivation for this change
-Unbreak documentation build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Introduced in c5f18c44b14eb9b0834cb4633339c321d1f73223, this removes the
+unnecessary tag and unbreaks document building.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87806
-base-commit: a33eb1a0e45ca2c1deb616f8dc93993e8d4c819a
+ nixos/doc/manual/release-notes/rl-2009.xml | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 315a2eaeacb6..9a8fbab72d86 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -102,7 +102,6 @@
+     <para>
+      The go-modules builder now uses vendorSha256 instead of modSha256 to pin
+      fetched version data. This is currently a warning, but will be removed in the next release.
+-</programlisting>
+     </para>
+    </listitem>
+    <listitem>
+@@ -196,13 +195,13 @@ environment.systemPackages = [
+              customizable to your liking by using
+              <literal>php.withExtensions</literal> or
+              <literal>php.buildEnv</literal> instead of writing config files
+-             or changing configure flags.             
++             or changing configure flags.
+            </para>
+          </listitem>
+          <listitem>
+            <para>
+              The remaining configuration flags can now be set directly on
+-             the <literal>php</literal> attribute. For example, instead of 
++             the <literal>php</literal> attribute. For example, instead of
+ 
+              <programlisting>
+ php.override {
