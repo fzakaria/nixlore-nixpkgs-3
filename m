@@ -1,33 +1,41 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.batteries: fix for OCaml 4.10
-Date: Thu, 14 May 2020 06:32:45 +0000
-Message-ID: <87791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.batteries: fix for OCaml 4.10
+Date: Thu, 14 May 2020 06:32:46 +0000
+Message-ID: <87791.patch.0112564cf723@nixpkgs.nixlore.dev>
+In-Reply-To: <87791@nixpkgs.nixlore.dev>
+References: <87791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87791/commits/0112564cf723e90c64e8b972bf2131449897d270
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Tests fail with OCaml 4.10
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87791
-base-commit: ce9ed9baed6e8761ac83e5c86f340195bc856395
+ pkgs/development/ocaml-modules/batteries/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/batteries/default.nix b/pkgs/development/ocaml-modules/batteries/default.nix
+index 2ed697d42df4..3032df7b8fd5 100644
+--- a/pkgs/development/ocaml-modules/batteries/default.nix
++++ b/pkgs/development/ocaml-modules/batteries/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, qtest, num }:
++{ stdenv, fetchurl, fetchpatch, ocaml, findlib, ocamlbuild, qtest, num }:
+ 
+ let version = "3.0.0"; in
+ 
+@@ -10,6 +10,12 @@ stdenv.mkDerivation {
+     sha256 = "0d833amm4p0pczgl7wriv99f3r5r6345p5gi9d97sm0hqx27vzwi";
+   };
+ 
++  # Fixes tests with OCaml 4.10
++  patches = [(fetchpatch {
++    url = "https://github.com/ocaml-batteries-team/batteries-included/commit/6d8d67f9fb48181be3d527b32df15899b00cd5dd.patch";
++    sha256 = "0msk8c5bjm6gm011i75b1rza332i1r4adj58qzli6gyjlvfj1hx4";
++  })];
++
+   buildInputs = [ ocaml findlib ocamlbuild qtest ];
+   propagatedBuildInputs = [ num ];
+ 
