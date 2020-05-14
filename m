@@ -1,25 +1,31 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: Fix .desktop file
-Date: Thu, 14 May 2020 11:44:37 +0000
-Message-ID: <87799.c628579230@nixpkgs.nixlore.dev>
-In-Reply-To: <87799@nixpkgs.nixlore.dev>
-References: <87799@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Staging next
+Date: Thu, 14 May 2020 11:45:29 +0000
+Message-ID: <87814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87799#issuecomment-628579230
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-shell -p nixpkgs-review --run "nixpkgs-review 87799"` errors out with 
+###### Motivation for this change
 
-```
-usage: /nix/store/13ww51z1jlw5rsb0bvidd1nz9hiv4jfg-nixpkgs-review-2.3.1/bin/nixpkgs-review
-       [-h] {post-result,approve,merge,pr,rev,wip} ...
-/nix/store/13ww51z1jlw5rsb0bvidd1nz9hiv4jfg-nixpkgs-review-2.3.1/bin/nixpkgs-review: error: argument subcommand: invalid choice: '87799' (choose from 'post-result', 'approve', 'merge', 'pr', 'rev', 'wip')
-```
+###### Things done
 
-But `nix-shell -p nixpkgs-review --run "nixpkgs-review 87799"` runs just fine, if that's the correct thing I should do (disclaimer: this is my first nixpkgs bug report).
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I also tried simply running vscodium from the PR branch and it resolves the issue for me.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87814
+base-commit: 3bc5b8593be638dd9fc7d0f427eccdb2a6c8485b
