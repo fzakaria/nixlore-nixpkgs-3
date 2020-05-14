@@ -1,17 +1,26 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/podman: libpod.conf -> containers.conf
-Date: Thu, 14 May 2020 14:08:30 +0000
-Message-ID: <87792.c628661267@nixpkgs.nixlore.dev>
-In-Reply-To: <87792@nixpkgs.nixlore.dev>
-References: <87792@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zfs/zed: email notifications are missing the hostname
+Date: Thu, 14 May 2020 14:11:20 +0000
+Message-ID: <87823.c628662833@nixpkgs.nixlore.dev>
+In-Reply-To: <87823@nixpkgs.nixlore.dev>
+References: <87823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87792#issuecomment-628661267
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87823#issuecomment-628662833
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This file is also used by buildah so we might want to move it out of virtualisation.podman?
+I just noticed in my logs:
+```
+# journalctl -u zfs-zed.service -b
+[…]
+May 14 13:50:45 myhostname 6hlzsqli5dqindln5m2741rhzm9lfg2d-unit-script-zfs-zed-pre-start[10345]: /nix/store/6hlzsqli5dqindln5m2741rhzm9lfg2d-unit-script-zfs-zed-pre-start: line 2: hostname: command not found
+May 14 13:50:45 myhostname 6hlzsqli5dqindln5m2741rhzm9lfg2d-unit-script-zfs-zed-pre-start[10345]: DEBUG hostname=''
+May 14 13:50:45 myhostname 6hlzsqli5dqindln5m2741rhzm9lfg2d-unit-script-zfs-zed-pre-start[10345]: DEBUG pwd='/'
+May 14 13:50:45 myhostname 6hlzsqli5dqindln5m2741rhzm9lfg2d-unit-script-zfs-zed-pre-start[10345]: DEBUG whoami='root'
+[…]
+```
 
-Yes, please move it over to `virtualisation.containers` :)
+So the environment is probably missing something for the `hostname` command to be available.
