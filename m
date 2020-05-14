@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gotify: adapt update script to use vendor sha
-Date: Thu, 14 May 2020 22:53:16 +0000
-Message-ID: <87849.rc425474249@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2020 23:03:48 +0000
+Message-ID: <87849.rc425477487@nixpkgs.nixlore.dev>
 In-Reply-To: <87849.rc425472443@nixpkgs.nixlore.dev>
 References: <87849@nixpkgs.nixlore.dev> <87849.rc425472443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87849#discussion_r425474249
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87849#discussion_r425477487
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -echo zeroing modSha256 in $dirname/mod-sha.nix
 > +echo zeroing vendorSha256 in $dirname/vendor-sha.nix
 
-You mean with the `--fetcher` argument?
+You just need to pass a nix function as string to `nix-prefetch`: https://github.com/Mic92/nix-update/blob/master/nix_update/update.py#L37
