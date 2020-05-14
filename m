@@ -1,27 +1,27 @@
 From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Modify buildGoModules to use -mod=vendor instead of the go package cache.
-Date: Thu, 14 May 2020 04:10:36 +0000
-Message-ID: <86376.rc424860046@nixpkgs.nixlore.dev>
-In-Reply-To: <86376.rc424300749@nixpkgs.nixlore.dev>
-References: <86376@nixpkgs.nixlore.dev> <86376.rc424300749@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2020 04:11:42 +0000
+Message-ID: <86376.rc424860306@nixpkgs.nixlore.dev>
+In-Reply-To: <86376.rc424302666@nixpkgs.nixlore.dev>
+References: <86376@nixpkgs.nixlore.dev> <86376.rc424302666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376#discussion_r424860046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376#discussion_r424860306
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
-> @@ -1,29 +1,29 @@
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -13,12 +13,12 @@
 > [...]
->    rev = "v${version}";
->  
-> -  src = fetchFromGitHub {
-> -    owner = "ipfs";
-> -    repo = "go-ipfs";
-> -    inherit rev;
-> -    sha256 = "11l55hlbixv1i25d3n216pkrwgcgac99fa88lyy3dailvminqxw7";
-> +  src = fetchurl {
+> -# modSha256 is the sha256 of the vendored dependencies
+> +# vendorSha256 is the sha256 of the vendored dependencies
+>  #
+> -# CAUTION: if `null` is used as a value, the derivation won't be a
+> -# fixed-output derivation but disable the build sandbox instead. Don't use
+> -# this in nixpkgs as Hydra won't build those packages.
+> -, modSha256
+> +# if vendorSha256 is null, then we won't fetch any dependencies and # rely on the vendor folder within the source.
 
-These sources are from a release, not from git. There are changes (namely the addition of the vendor folder), that let it build. Added comment.
+Fixed.
