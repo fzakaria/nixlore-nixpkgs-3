@@ -1,15 +1,32 @@
-From: "ysndr" <ysndr@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.mermaid-cli: init 8.4.8
-Date: Thu, 14 May 2020 07:34:57 +0000
-Message-ID: <87766.c628449239@nixpkgs.nixlore.dev>
-In-Reply-To: <87766@nixpkgs.nixlore.dev>
-References: <87766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] jrnl: 1.9.8 -> 2.4.2
+Date: Thu, 14 May 2020 07:47:30 +0000
+Message-ID: <87793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87766#issuecomment-628449239
-X-GitHub-Login: ysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87793
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Notice:** I added it as `nodePackages.mermaid-cli`
+###### Motivation for this change
+https://github.com/jrnl-org/jrnl/releases/tag/v2.4.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87793
+base-commit: 1694c0b3f7ab9416f266e719001f74116878e1fa
