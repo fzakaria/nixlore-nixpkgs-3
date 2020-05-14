@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.avro-python3: 1.9.1 -> 1.9.2.1
-Date: Thu, 14 May 2020 11:45:47 +0000
-Message-ID: <87814.patch.fdd49e1fe5a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.avro: 1.9.1 -> 1.9.2
+Date: Thu, 14 May 2020 11:45:48 +0000
+Message-ID: <87814.patch.2defc695efc5@nixpkgs.nixlore.dev>
 In-Reply-To: <87814@nixpkgs.nixlore.dev>
 References: <87814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814/commits/fdd49e1fe5a297fee4aeb16290f151b85ad2586e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814/commits/2defc695efc5d9051d15f488bc8e0bca628f3f4a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/avro-python3/default.nix | 4 ++--
+ pkgs/development/python-modules/avro/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/avro-python3/default.nix b/pkgs/development/python-modules/avro-python3/default.nix
-index 3efb1dd00694..1ec3d296222c 100644
---- a/pkgs/development/python-modules/avro-python3/default.nix
-+++ b/pkgs/development/python-modules/avro-python3/default.nix
+diff --git a/pkgs/development/python-modules/avro/default.nix b/pkgs/development/python-modules/avro/default.nix
+index d4d14ce97443..48ccd891c857 100644
+--- a/pkgs/development/python-modules/avro/default.nix
++++ b/pkgs/development/python-modules/avro/default.nix
 @@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "avro-python3";
+   pname = "avro";
 -  version = "1.9.1";
-+  version = "1.9.2.1";
-   disabled = !isPy3k;
++  version = "1.9.2";
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "daab2cea71b942a1eb57d700d4a729e9d6cd93284d4dd4d65a378b9f958aa0d2";
-+    sha256 = "ca1e77a3da5ac98e8833588f71fb2e170b38e34787ee0e04920de0e9470b7d32";
+-    sha256 = "16pvgdv5pqx4zgjj0a4v5fz4brfjcrfx72mcmyvb2xqqp7q6ph4z";
++    sha256 = "4487f0e91d0d44142bd08b3c6da57073b720c3effb02eeb4e2e822804964c56b";
    };
  
-   doCheck = false;        # No such file or directory: './run_tests.py
+   meta = with stdenv.lib; {
