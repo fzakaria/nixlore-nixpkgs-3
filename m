@@ -1,15 +1,19 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] installShellFiles: Enhance installShellCompletion
-Date: Wed, 13 May 2020 18:07:35 +0000
-Message-ID: <83630.c628156858@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2020 15:55:10 +0000
+Message-ID: <83630.c628726755@nixpkgs.nixlore.dev>
 In-Reply-To: <83630@nixpkgs.nixlore.dev>
 References: <83630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-628156858
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-628726755
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm surprised at how much stuff indirectly depends on this. I guess cargo is using it for something, not sure what other non-leaf packages use it. I'm also wondering why ofborg slapped the more extreme labels on here when I added the test; AFAIK the addition of the test file shouldn't affect anything at all unless you explicitly build the test by name (should I be adding it to `installShellFiles.passthru.tests`? I'm not familiar with that).
+Looks like these tests are called in the release tarball: 
+
+https://github.com/NixOS/nixpkgs/blob/7af4f066881fabddc31c41cc0194a87c3aaa02fe/pkgs/top-level/release.nix#L87-L125
+
+I don’t think your test it’s currently called anywhere, so the test should not increase the number of reverse dependencies it invalidates
