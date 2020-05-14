@@ -1,70 +1,37 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: networking.enableIPv6 is broken
-Date: Thu, 14 May 2020 09:33:17 +0000
-Message-ID: <87802@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_alot:_0.9_=E2=86=92_0.9.1?=
+Date: Thu, 14 May 2020 09:37:46 +0000
+Message-ID: <87803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87802
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87803
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The option
-```
-networking.enableIPv6 = false;
-```
-Still allows ipv6 connections and ips on my wifi interface, this is a big security concern for people that use a vpn
-service which only can route ipv4 and then your ipv6 leaks out. 
-[Nixos source](https://github.com/NixOS/nixpkgs/blob/release-20.03/nixos/modules/tasks/network-interfaces.nix#L1007)
+Dropped the patch, as it is included in the point release.
 
-The strange thing is that if I do a
-```
-$ sysctl net.ipv6.conf.all.disable_ipv6
-net.ipv6.conf.all.disable_ipv6 = 1
- $ sysctl net.ipv6.conf.default.disable_ipv6
-net.ipv6.conf.default.disable_ipv6 = 1
-```
-it reports that all settings are set correctly. The weird thing is
-only through a 
-```
- $ echo 1 > /proc/sys/net/ipv6/conf/all/disable_ipv6
-```
-it starts to ignore ipv6 if I instead execute a
-```
-$ sysctl -w net.ipv6.conf.default.disable_ipv6=1 
-```
-it still accepts ipv6 ips.
+Switched the hash representation to regular base32.
 
-I also tried to set the interface in question explicitly with
-```
-boot.kernel.sysctl = {
-    "net.ipv6.conf.wlp4s0.disable_ipv6" = true;
- };
-```
-but without success.
+###### Motivation for this change
 
-Wifi pci device:
-```
-04:00.0 Unassigned class [ff00]: Realtek Semiconductor Co., Ltd. RTL8822BE 802.11a/b/g/n/ac WiFi adapter
-```
-Drivers for that device:
-```
-rtwpci             
-rtw88
-```
+New release came out. There are a few bug fixes in it including but not limited to the patch that was already in nixpkgs.
 
-**Metadata**
-```
-- system: `"x86_64-linux"`
- - host os: `Linux 5.5.19-hardened, NixOS, 20.03.1822.5adf2a6c116 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.03.1822.5adf2a6c116, nixos-unstable-20.09pre225264.683c68232e9"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87802
+GitHub: https://github.com/NixOS/nixpkgs/pull/87803
+base-commit: e4d710b1c94b81709d8d31479d1cf522385143c0
