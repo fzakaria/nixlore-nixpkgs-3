@@ -1,15 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.x509:_0.11.1_=E2=86=92_0.11.2?=
-Date: Thu, 14 May 2020 19:34:27 +0000
-Message-ID: <87822.c628844940@nixpkgs.nixlore.dev>
-In-Reply-To: <87822@nixpkgs.nixlore.dev>
-References: <87822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] mkl: fix expectation of MKLROOT being set in pkg-config files
+Date: Thu, 14 May 2020 19:49:28 +0000
+Message-ID: <87836.c628851871@nixpkgs.nixlore.dev>
+In-Reply-To: <87836@nixpkgs.nixlore.dev>
+References: <87836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87822#issuecomment-628844940
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87836#issuecomment-628851871
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.x509 jackline ocamlPackages.irmin-unix
+Result of `nixpkgs-review pr 87836` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+- arrayfire
+
+- forge
+
+  5 packages built:
+- clmagma
+
+- mkl
+
+- python27Packages.mkl-service
+
+- python37Packages.mkl-service
+
+- python38Packages.mkl-service
