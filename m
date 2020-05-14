@@ -1,15 +1,15 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/zfs/zed: email notifications are missing the hostname
-Date: Thu, 14 May 2020 14:16:12 +0000
-Message-ID: <87823.c628665596@nixpkgs.nixlore.dev>
-In-Reply-To: <87823@nixpkgs.nixlore.dev>
-References: <87823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wxGTK31: 3.1.2 -> 3.1.3
+Date: Thu, 14 May 2020 14:25:54 +0000
+Message-ID: <87810.c628671392@nixpkgs.nixlore.dev>
+In-Reply-To: <87810@nixpkgs.nixlore.dev>
+References: <87810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87823#issuecomment-628665596
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87810#issuecomment-628671392
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, it would have been nice if such a problem would not have been silent, maybe by using `-e` in bash scripts.
+Hmm, sorry about that. I used nix-prefetch-url to obtain the hashes, which must be the wrong tool to use for patches.
