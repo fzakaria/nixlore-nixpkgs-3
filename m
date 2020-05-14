@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.nilearn: 0.6.0 -> 0.6.2
-Date: Thu, 14 May 2020 11:47:06 +0000
-Message-ID: <87814.patch.ff81114e2529@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.numpy-stl: 2.11.0 -> 2.11.2
+Date: Thu, 14 May 2020 11:47:07 +0000
+Message-ID: <87814.patch.a1eade661bbe@nixpkgs.nixlore.dev>
 In-Reply-To: <87814@nixpkgs.nixlore.dev>
 References: <87814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814/commits/ff81114e252902efa13dcef409dfd7632c511894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814/commits/a1eade661bbec92acdf2e8b214cc430ca1e6515a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nilearn/default.nix | 4 ++--
+ pkgs/development/python-modules/numpy-stl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
-index 1e58aee503b2..c01715470f60 100644
---- a/pkgs/development/python-modules/nilearn/default.nix
-+++ b/pkgs/development/python-modules/nilearn/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/numpy-stl/default.nix b/pkgs/development/python-modules/numpy-stl/default.nix
+index 5acdfd6f8c6d..2f480a85e04f 100644
+--- a/pkgs/development/python-modules/numpy-stl/default.nix
++++ b/pkgs/development/python-modules/numpy-stl/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "nilearn";
--  version = "0.6.0";
-+  version = "0.6.2";
+   pname = "numpy-stl";
+-  version = "2.11.0";
++  version = "2.11.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "07eb764f2b7b39b487f806a067e394d8ebffff21f57cd1ecdb5c4030b7210210";
-+    sha256 = "cfc6cfda59a6f4247189f8ccf92e364de450460a15c0ec21bdb857c420dd198c";
+-    sha256 = "1z6b740fpkr8fbbhw79l29hmwf76xcda6ni804sqz0jghm7883yy";
++    sha256 = "192556df794b9ef0c1333fd5f034e4a3905d63f52345a0cc1e359045670e34b6";
    };
  
-   postPatch = ''
+   checkInputs = [ pytest pytestrunner ];
