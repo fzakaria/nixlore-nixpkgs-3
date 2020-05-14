@@ -1,35 +1,45 @@
-From: "garrison" <garrison@users.noreply.github.com>
+From: "Jim Garrison" <jim@garrison.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bibtool: 2.67 -> 2.68
-Date: Thu, 14 May 2020 09:07:35 +0000
-Message-ID: <87800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bibtool: 2.67 -> 2.68
+Date: Thu, 14 May 2020 09:07:36 +0000
+Message-ID: <87800.patch.99f4db3d954d@nixpkgs.nixlore.dev>
+In-Reply-To: <87800@nixpkgs.nixlore.dev>
+References: <87800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87800/commits/99f4db3d954dd0e861b696fc60cf49f45997a371
 X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 cf. https://github.com/ge-ne/bibtool/issues/76
-
-###### Motivation for this change
-
-Bug fixes in new version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87800
-base-commit: 9d55751754345d4fcf52e417b4304722e89ea27b
+ pkgs/tools/misc/bibtool/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/bibtool/default.nix b/pkgs/tools/misc/bibtool/default.nix
+index 2f90745785a2..041dabeee775 100644
+--- a/pkgs/tools/misc/bibtool/default.nix
++++ b/pkgs/tools/misc/bibtool/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bibtool";
+-  version = "2.67";
++  version = "2.68";
+ 
+   src = fetchurl {
+     url = "http://www.gerd-neugebauer.de/software/TeX/BibTool/BibTool-${version}.tar.gz";
+-    sha256 = "116pv532mz0q954y5b7c6zipnamc05f0x7g5x1b674jsjxh42v2v";
++    sha256 = "1ymq901ckaysq2n1bplk1064rb2njq9n30pii15w157y0lxcwd3i";
+   };
+ 
+   # Perl for running test suite.
+@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
+   installTargets = [ "install" "install.man" ];
+ 
+   doCheck = true;
++  checkTarget = "test";
+ 
+   meta = with stdenv.lib; {
+     description = "Tool for manipulating BibTeX bibliographies";
