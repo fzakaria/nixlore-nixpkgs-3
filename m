@@ -1,27 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.jingoo:_1.2.18_=E2=86=92_1.3.4?=
-Date: Thu, 14 May 2020 08:07:49 +0000
-Message-ID: <87765.rc424947298@nixpkgs.nixlore.dev>
-In-Reply-To: <87765.rc424896347@nixpkgs.nixlore.dev>
-References: <87765@nixpkgs.nixlore.dev> <87765.rc424896347@nixpkgs.nixlore.dev>
+Subject: Re: VSCodium desktop file specifies wrong StartupWMClass
+Date: Thu, 14 May 2020 08:08:44 +0000
+Message-ID: <87768.c628469101@nixpkgs.nixlore.dev>
+In-Reply-To: <87768@nixpkgs.nixlore.dev>
+References: <87768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87765#discussion_r424947298
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87768#issuecomment-628469101
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/jingoo/default.nix b/pkgs/development/ocaml-modules/jingoo/default.nix
-> @@ -1,26 +1,25 @@
-> [...]
->      rev = "v${version}";
-> -    sha256 = "0gciiysrjy5r4yiisc41k4h0p530yawzqnr364xg8fdkk444fgkn";
-> +    sha256 = "0fsmm6wxa3axwbcgwdidik3drg754wyh2vxri2w12d662221m98s";
->    };
->  
-> -  buildInputs = [ ocaml findlib ];
-> -  propagatedBuildInputs = [ pcre uutf ];
-> +  propagatedBuildInputs = [ menhir ppx_deriving re uutf uucp ];
+I'm surprised `xprop` says that the `WM_CLASS` is `vscodium`. After all, for `vscode` it seems to be `code`, as [some digging in the interwebz shows](https://github.com/Microsoft/vscode/issues/65460#issuecomment-450215432), and as I also just tested on my system:
+```
+WM_CLASS(STRING) = "code", "Code"
+```
+After all, the executable for vscode is `code` and for vscodium it's `codium`.
 
-fixed
+Nevertheless, I can reproduce your `xprop` output. Since I don't know whether that could be changed, it's probably easier to simply change the `.desktop` file. Will push a PR in a moment.
