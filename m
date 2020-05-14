@@ -1,31 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.x509:_0.11.1_=E2=86=92_0.11.2?=
-Date: Thu, 14 May 2020 16:58:06 +0000
-Message-ID: <87830@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.x509:_0.11.1_=E2=86=92_0.11.2?=
+Date: Thu, 14 May 2020 16:58:07 +0000
+Message-ID: <87830.patch.a0909fbae4da@nixpkgs.nixlore.dev>
+In-Reply-To: <87830@nixpkgs.nixlore.dev>
+References: <87830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87830/commits/a0909fbae4dacd92ae14a5e1c882340a18ace4a2
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87830
-base-commit: a5b42d64ada130b5f9c891b01b7064f596b50c96
+ pkgs/development/ocaml-modules/x509/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
+index eae40d4dfaed..289a3891c783 100644
+--- a/pkgs/development/ocaml-modules/x509/default.nix
++++ b/pkgs/development/ocaml-modules/x509/default.nix
+@@ -8,11 +8,11 @@ buildDunePackage rec {
+   minimumOCamlVersion = "4.07";
+ 
+   pname = "x509";
+-  version = "0.11.1";
++  version = "0.11.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirleft/ocaml-x509/releases/download/v${version}/x509-v${version}.tbz";
+-    sha256 = "1vmjqwmxf7zz157rlp3wp3zp88kw62m4f22i0xmxhinssd0dvr9c";
++    sha256 = "1b4lcphmlyjhdgqi0brakgjp3diwmrj1y9hx87svi5xklw3zik22";
+   };
+ 
+   useDune2 = true;
