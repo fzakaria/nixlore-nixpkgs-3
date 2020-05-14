@@ -1,17 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel 3
-Date: Thu, 14 May 2020 18:55:45 +0000
-Message-ID: <87726.c628826005@nixpkgs.nixlore.dev>
-In-Reply-To: <87726@nixpkgs.nixlore.dev>
-References: <87726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rounded-mgenplus: replace p7zip with libarchive
+Date: Thu, 14 May 2020 18:57:23 +0000
+Message-ID: <87727.c628826884@nixpkgs.nixlore.dev>
+In-Reply-To: <87727@nixpkgs.nixlore.dev>
+References: <87727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87726#issuecomment-628826005
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87727#issuecomment-628826884
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note you need to update all the hashes of the fetch derivations that use `buildBazelPackage`, as they depend on the bazel version.
-
-Ok, thanks for that hint. I'll look into this...
+Just a note: this is duplicated slightly in #87837 (sorry, didn't see this PR before submitting!). However, this can land earlier as mine is blocked on fixing derivations that extract `.msi`s.
