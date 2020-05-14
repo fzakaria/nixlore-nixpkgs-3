@@ -1,47 +1,21 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba: 4.11.5 -> 4.11.9
-Date: Thu, 14 May 2020 10:20:21 +0000
-Message-ID: <87807.patch.8830690924d8@nixpkgs.nixlore.dev>
-In-Reply-To: <87807@nixpkgs.nixlore.dev>
-References: <87807@nixpkgs.nixlore.dev>
+Subject: Re: nvidia.nix provides wrong udev when nvidia is card1
+Date: Thu, 14 May 2020 10:31:32 +0000
+Message-ID: <87788.c628545273@nixpkgs.nixlore.dev>
+In-Reply-To: <87788@nixpkgs.nixlore.dev>
+References: <87788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87807/commits/8830690924d800e3bef08870e3d9f2dc773721ac
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87788#issuecomment-628545273
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
+That is the line, where the nvidiaX file is created.
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/hardware/video/nvidia.nix#L298
 
-* https://www.samba.org/samba/history/samba-4.11.6.html
-* https://www.samba.org/samba/history/samba-4.11.7.html
-* https://www.samba.org/samba/history/samba-4.11.8.html
-* https://www.samba.org/samba/history/samba-4.11.9.html
-
-The 4.11.8 release fixes:
-
-* https://nvd.nist.gov/vuln/detail/CVE-2020-10700
-* https://nvd.nist.gov/vuln/detail/CVE-2020-10704
----
- pkgs/servers/samba/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 27139ed846c1..77004870c825 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -20,11 +20,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "samba";
--  version = "4.11.5";
-+  version = "4.11.9";
- 
-   src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
--    sha256 = "0gyr773dl0krcra6pvyp8i9adj3r16ihrrm2b71c0974cbzrkqpk";
-+    sha256 = "1k4dxjspl0xgabdl3nb3wyz714l3df89dj04bf1siwzk9hsyz35d";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+Ubuntu is calling nvidia-smi to create the node files
+https://github.com/tseliot/nvidia-graphics-drivers/blob/435/debian/71-nvidia.rules#L22
+But there is a pull request to stop doing it, because it is a workaround https://github.com/tseliot/nvidia-graphics-drivers/pull/35
+see https://bugs.launchpad.net/nvidia-drivers-ubuntu/+bug/1839309
