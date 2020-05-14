@@ -1,33 +1,49 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] balsa: 2.5.9 -> 2.6.1
-Date: Thu, 14 May 2020 00:48:57 +0000
-Message-ID: <87777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] balsa: format with nixpkgs-fmt
+Date: Thu, 14 May 2020 00:48:58 +0000
+Message-ID: <87777.patch.717656fd03ef@nixpkgs.nixlore.dev>
+In-Reply-To: <87777@nixpkgs.nixlore.dev>
+References: <87777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87777/commits/717656fd03ef561a9d6384c3702a16e4707547c1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2.6.1](https://gitlab.gnome.org/GNOME/balsa/-/blob/master/NEWS).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87777
-base-commit: 51b5b5415231dd41af350c8af690f25b6963a1a1
+ .../networking/mailreaders/balsa/default.nix  | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/balsa/default.nix b/pkgs/applications/networking/mailreaders/balsa/default.nix
+index 04d00a166aa8..5202606b9932 100644
+--- a/pkgs/applications/networking/mailreaders/balsa/default.nix
++++ b/pkgs/applications/networking/mailreaders/balsa/default.nix
+@@ -1,7 +1,22 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, glib, gtk3, gmime, gnutls,
+-  webkitgtk, libesmtp, openssl, libnotify, gtkspell3, gpgme,
+-  libcanberra-gtk3, libsecret, gtksourceview, gobject-introspection,
+-  wrapGAppsHook
++{ stdenv
++, fetchurl
++, pkgconfig
++, intltool
++, glib
++, gtk3
++, gmime
++, gnutls
++, webkitgtk
++, libesmtp
++, openssl
++, libnotify
++, gtkspell3
++, gpgme
++, libcanberra-gtk3
++, libsecret
++, gtksourceview
++, gobject-introspection
++, wrapGAppsHook
+ }:
+ 
+ stdenv.mkDerivation rec {
