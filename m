@@ -1,49 +1,32 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] cri-tools: switch to buildGoModule
-Date: Thu, 14 May 2020 07:49:03 +0000
-Message-ID: <87794.patch.64ce60e2b366@nixpkgs.nixlore.dev>
-In-Reply-To: <87794@nixpkgs.nixlore.dev>
-References: <87794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] topgrade: 4.4.0 -> 4.5.0
+Date: Thu, 14 May 2020 07:49:56 +0000
+Message-ID: <87795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87794/commits/64ce60e2b36623286f0bf8bb43aec37e527228f4
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87795
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/cri-tools/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
+https://github.com/r-darwish/topgrade/releases/tag/v4.5.0
 
-diff --git a/pkgs/tools/virtualization/cri-tools/default.nix b/pkgs/tools/virtualization/cri-tools/default.nix
-index 7254b3d63d97..ef622f055ee6 100644
---- a/pkgs/tools/virtualization/cri-tools/default.nix
-+++ b/pkgs/tools/virtualization/cri-tools/default.nix
-@@ -1,10 +1,10 @@
- { lib
--, buildGoPackage
-+, buildGoModule
- , fetchFromGitHub
- , installShellFiles
- }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "cri-tools";
-   version = "1.18.0";
- 
-@@ -15,12 +15,11 @@ buildGoPackage rec {
-     sha256 = "06sxjhjpd893fn945c1s4adri2bf7s50ddvcw5pnwb6qndzfljw6";
-   };
- 
--  goPackagePath = "github.com/kubernetes-sigs/cri-tools";
-+  vendorSha256 = null;
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-   buildPhase = ''
--    pushd go/src/${goPackagePath}
-     make binaries VERSION=${version}
-   '';
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87795
+base-commit: 1694c0b3f7ab9416f266e719001f74116878e1fa
