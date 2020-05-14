@@ -1,27 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Various window managers
-Date: Thu, 14 May 2020 01:33:38 +0000
-Message-ID: <87716.rc424822006@nixpkgs.nixlore.dev>
-In-Reply-To: <87716.rc424400106@nixpkgs.nixlore.dev>
-References: <87716@nixpkgs.nixlore.dev> <87716.rc424400106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Deno: init at 1.0.0
+Date: Thu, 14 May 2020 01:57:53 +0000
+Message-ID: <87653.rc424828171@nixpkgs.nixlore.dev>
+In-Reply-To: <87653.patch.409a1f074e16@nixpkgs.nixlore.dev>
+References: <87653@nixpkgs.nixlore.dev> <87653.patch.409a1f074e16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87716#discussion_r424822006
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87653#discussion_r424828171
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/lwm.nix b/nixos/modules/services/x11/window-managers/lwm.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+> @@ -0,0 +1,103 @@
 > [...]
+> +    installShellFiles # Install completions post-install
+> +  ];
 > +
-> +let
-> +  cfg = config.services.xserver.windowManager.lwm;
-> +in
-> +{
-> +  ###### interface
-> +  options = {
-> +    services.xserver.windowManager.lwm.enable = mkEnableOption "lwm";
+> +  preBuild = ''
+> +    # Check the rusty_v8 lib downloaded matches the Cargo.lock file
+> +    rusty_v8_ver="$(grep 'name = "rusty_v8"' -A 1 Cargo.lock | grep "version =" | cut -d\" -f2)"
+> +    if [ "$rusty_v8_ver" != "${rustyV8Ver}" ]; then
+> +      printf "%s\n%s\n%s\n" 2>&1 \
 
-You may use a string similar to the description meta attribute of the respective package as the argument for `mkEnableOption`, instead of using only the window manager name.
+Nit: you mean `1>&2` (or `>&2`).
