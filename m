@@ -1,16 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skopeo: add wrapper
-Date: Thu, 14 May 2020 12:18:25 +0000
-Message-ID: <87659.c628595896@nixpkgs.nixlore.dev>
-In-Reply-To: <87659@nixpkgs.nixlore.dev>
-References: <87659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sane-airscan: 0.9.17 -> 0.99.0
+Date: Thu, 14 May 2020 13:04:23 +0000
+Message-ID: <87745.merged.1589461463@nixpkgs.nixlore.dev>
+In-Reply-To: <87745@nixpkgs.nixlore.dev>
+References: <87745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87659#issuecomment-628595896
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87745
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The user who wants to use Skopeo from nixpkgs would then have to understand what this flag means and why it is needed. So, this is a bit annoying...
-What about opening an issue on Skopeo to ask if it could work without this file?
+Merged into master as c8010f6a13822a0f28f7014a3ed61afb6e833371.
