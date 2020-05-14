@@ -1,15 +1,15 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] pythonPackages.nevergrad: init at 0.3.2
-Date: Wed, 13 May 2020 15:34:49 +0000
-Message-ID: <80424.closed.1589384089@nixpkgs.nixlore.dev>
-In-Reply-To: <80424@nixpkgs.nixlore.dev>
-References: <80424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma and qtquick2 controls theme: init at 5.68
+Date: Thu, 14 May 2020 17:12:25 +0000
+Message-ID: <80521.c628771075@nixpkgs.nixlore.dev>
+In-Reply-To: <80521@nixpkgs.nixlore.dev>
+References: <80521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80424
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80521#issuecomment-628771075
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Not using it as a dependency for anything yet (to avoid rebuilding) but it's now ready for experimenting.
