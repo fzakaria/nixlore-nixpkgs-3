@@ -1,31 +1,32 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifiStable: 5.12.66 -> 5.12.72
-Date: Thu, 14 May 2020 20:08:53 +0000
-Message-ID: <87841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifiStable: 5.12.66 -> 5.12.72
+Date: Thu, 14 May 2020 20:08:54 +0000
+Message-ID: <87841.patch.a2f39e2f6c76@nixpkgs.nixlore.dev>
+In-Reply-To: <87841@nixpkgs.nixlore.dev>
+References: <87841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87841/commits/a2f39e2f6c768d1209af89af229cc5378ffd9bc9
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87841
-base-commit: 9732342fe8c4a720f22c86e8dc2638a16be0c04f
+ pkgs/servers/unifi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index 3d49d4d71b5b..56141be5f0ab 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -49,7 +49,7 @@ in {
+   };
+ 
+   unifiStable = generic {
+-    version = "5.12.66";
+-    sha256 = "119jdwk2ys3vzg9wa4h25rwgl6sjly6v52k1g1ycrq0bspzxdhm2";
++    version = "5.12.72";
++    sha256 = "00d7kxn3f1c0i4kg81hz2hf9bdbccb3d1zs7js414rpc5k3xg3kz";
+   };
+ }
