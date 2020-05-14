@@ -1,35 +1,27 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krop: move libsForQt5.poppler out of propagatedBuildInputs
-Date: Thu, 14 May 2020 06:07:33 +0000
-Message-ID: <87790.patch.e90ea27b5464@nixpkgs.nixlore.dev>
-In-Reply-To: <87790@nixpkgs.nixlore.dev>
-References: <87790@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.jingoo:_1.2.18_=E2=86=92_1.3.4?=
+Date: Thu, 14 May 2020 06:24:06 +0000
+Message-ID: <87765.rc424896347@nixpkgs.nixlore.dev>
+In-Reply-To: <87765.patch.d7e669c60f47@nixpkgs.nixlore.dev>
+References: <87765@nixpkgs.nixlore.dev> <87765.patch.d7e669c60f47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87790/commits/e90ea27b546423fb2d9ae0a7f5bfc0afa333b876
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87765#discussion_r424896347
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/krop/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/ocaml-modules/jingoo/default.nix b/pkgs/development/ocaml-modules/jingoo/default.nix
+> @@ -1,26 +1,25 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "0gciiysrjy5r4yiisc41k4h0p530yawzqnr364xg8fdkk444fgkn";
+> +    sha256 = "0fsmm6wxa3axwbcgwdidik3drg754wyh2vxri2w12d662221m98s";
+>    };
+>  
+> -  buildInputs = [ ocaml findlib ];
+> -  propagatedBuildInputs = [ pcre uutf ];
+> +  propagatedBuildInputs = [ menhir ppx_deriving re uutf uucp ];
 
-diff --git a/pkgs/applications/graphics/krop/default.nix b/pkgs/applications/graphics/krop/default.nix
-index 2337dfb370ef..d13fe9392af2 100644
---- a/pkgs/applications/graphics/krop/default.nix
-+++ b/pkgs/applications/graphics/krop/default.nix
-@@ -15,9 +15,11 @@ python3Packages.buildPythonApplication rec {
-     pyqt5
-     pypdf2
-     poppler-qt5
--    libsForQt5.poppler
-     ghostscript
-   ];
-+  buildInputs = [
-+    libsForQt5.poppler
-+  ];
- 
-   nativeBuildInputs = [ qt5.wrapQtAppsHook ];
-   makeWrapperArgs = [
+`menhir` does not need to be propagated.
