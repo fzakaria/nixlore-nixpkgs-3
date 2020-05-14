@@ -1,53 +1,48 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] zdoom: replace p7zip with unar
-Date: Thu, 14 May 2020 18:56:11 +0000
-Message-ID: <87837.patch.4f7691036c2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] linuxPackages.ply: replace p7zip with libarchive
+Date: Thu, 14 May 2020 18:56:12 +0000
+Message-ID: <87837.patch.8517518c694a@nixpkgs.nixlore.dev>
 In-Reply-To: <87837@nixpkgs.nixlore.dev>
 References: <87837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87837/commits/4f7691036c2e1ff3a9cc8f6b032f6cb7b64ee28f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87837/commits/8517518c694a453c258ce0d3e2445a861b378441
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libarchive can't handle this `.7z` file:
-
-    zdoom> unpacking sources
-    zdoom> tools/re2c/CHANGELOG: Lzma library error: Invalid options
-    zdoom> bsdtar: Error exit delayed from previous errors.
 ---
- pkgs/games/zdoom/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/ply/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/zdoom/default.nix b/pkgs/games/zdoom/default.nix
-index 646021eb2fcc..494c75ba92ef 100644
---- a/pkgs/games/zdoom/default.nix
-+++ b/pkgs/games/zdoom/default.nix
+diff --git a/pkgs/os-specific/linux/ply/default.nix b/pkgs/os-specific/linux/ply/default.nix
+index 1d98cfb0cd18..7676370d37ef 100644
+--- a/pkgs/os-specific/linux/ply/default.nix
++++ b/pkgs/os-specific/linux/ply/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, p7zip, cmake
-+{ stdenv, fetchurl, unar, cmake
- , SDL2, openal, fluidsynth, soundfont-fluid, bzip2, zlib, libjpeg, game-music-emu
- , libsndfile, mpg123 }:
+-{ stdenv, kernel, fetchFromGitHub, autoreconfHook, yacc, flex, p7zip, rsync }:
++{ stdenv, kernel, fetchFromGitHub, autoreconfHook, yacc, flex, libarchive, rsync }:
  
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0453fqrh9l00xwphfxni5qkf9y134n3s1mr1dvi5cbkxcva7j8bq";
-   };
+ assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "4.0";
  
--  nativeBuildInputs = [ p7zip cmake ];
-+  nativeBuildInputs = [ cmake ];
-   buildInputs = [
-     SDL2 openal fluidsynth bzip2 zlib libjpeg game-music-emu libsndfile mpg123
-   ];
-@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
+@@ -7,7 +7,7 @@ let
+ in stdenv.mkDerivation {
+   pname = "ply";
+   inherit version;
+-  nativeBuildInputs = [ autoreconfHook flex yacc p7zip rsync ];
++  nativeBuildInputs = [ autoreconfHook flex yacc rsync ];
  
-   NIX_CFLAGS_LINK = [ "-lopenal" "-lfluidsynth" ];
+   src = fetchFromGitHub {
+     owner = "iovisor";
+@@ -25,8 +25,8 @@ in stdenv.mkDerivation {
+       chmod -R a+w linux-${kernel.version}
+     else
+       # ply wants to install header files to its build directory
+-      # use 7z to handle multiple archive formats transparently
+-      7z x ${kernel.src} -so | 7z x -aoa -si -ttar
++      # use libarchive to handle multiple archive formats transparently
++      ${libarchive}/bin/bsdtar -xf ${kernel.src}
+     fi
  
-+  unpackPhase = ''
-+    ${unar}/bin/unar -no-directory ${src}
-+  '';
-+
-   preConfigure = ''
-     sed -i \
-       -e "s@/usr/share/sounds/sf2/@${soundfont-fluid}/share/soundfonts/@g" \
+     configureFlagsArray+=(--with-kerneldir=$(echo $(pwd)/linux-*))
