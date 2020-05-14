@@ -1,68 +1,51 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] msitools: 0.98 -> 0.100
-Date: Thu, 14 May 2020 18:56:15 +0000
-Message-ID: <87837.patch.08effe83aac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] TODO win-spice
+Date: Thu, 14 May 2020 18:56:16 +0000
+Message-ID: <87837.patch.8c425c4657e0@nixpkgs.nixlore.dev>
 In-Reply-To: <87837@nixpkgs.nixlore.dev>
 References: <87837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87837/commits/08effe83aac81c3286acdb0ff4429841c8b181ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87837/commits/8c425c4657e0ec273e48af312a40975822329b81
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/msitools/default.nix           | 26 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ .../virtualization/driver/win-spice/default.nix    | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/msitools/default.nix b/pkgs/development/tools/misc/msitools/default.nix
-index 0e28f729fe9d..4114085241d4 100644
---- a/pkgs/development/tools/misc/msitools/default.nix
-+++ b/pkgs/development/tools/misc/msitools/default.nix
-@@ -1,15 +1,27 @@
--{ stdenv, fetchurl, intltool, glib, pkgconfig, libgsf, libuuid, gcab, bzip2, gnome3 }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, intltool
-+, pkgconfig
-+, bison
-+, glib
-+, libgsf
-+, libuuid
-+, gcab
-+, bzip2
-+, gnome3
-+}:
+diff --git a/pkgs/applications/virtualization/driver/win-spice/default.nix b/pkgs/applications/virtualization/driver/win-spice/default.nix
+index f327512b128e..59c29ad1417b 100644
+--- a/pkgs/applications/virtualization/driver/win-spice/default.nix
++++ b/pkgs/applications/virtualization/driver/win-spice/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, p7zip, win-virtio }:
++{ stdenv, fetchurl, libarchive, msitools, win-virtio }:
  
- stdenv.mkDerivation rec {
-   pname = "msitools";
--  version = "0.98";
-+  version = "0.100";
+ let
+   src_usbdk_x86 = fetchurl {
+@@ -36,16 +36,16 @@ stdenv.mkDerivation  {
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "19wb3n3nwkpc6bjr0q3f1znaxsfaqgjbdxxnbx8ic8bb5b49hwac";
-+    hash = "sha256-u/Gm46nCMjuGCjInrBdnNqPq/EpEpnNGxoRFkfEJeOo=";
-   };
+   buildPhase = ''
+     mkdir -p usbdk/x86 usbdk/amd64
+-    (cd usbdk/x86; ${p7zip}/bin/7z x ${src_usbdk_x86})
+-    (cd usbdk/amd64; ${p7zip}/bin/7z x ${src_usbdk_amd64})
++    (cd usbdk/x86; ${msitools}/bin/msiextract ${src_usbdk_x86})
++    (cd usbdk/amd64; ${msitools}/bin/msiextract ${src_usbdk_amd64})
  
--  nativeBuildInputs = [ intltool pkgconfig ];
-+  nativeBuildInputs = [ intltool pkgconfig bison ];
-   buildInputs = [ glib libgsf libuuid gcab bzip2 ];
+     mkdir -p vdagent/x86 vdagent/amd64
+-    (cd vdagent/x86; ${p7zip}/bin/7z x ${src_vdagent_x86}; mv vdagent_0_7_3_x86/* .; rm -r vdagent_0_7_3_x86)
+-    (cd vdagent/amd64; ${p7zip}/bin/7z x ${src_vdagent_amd64}; mv vdagent_0_7_3_x64/* .; rm -r vdagent_0_7_3_x64)
++    (cd vdagent/x86; ${libarchive}/bin/bsdtar -xf ${src_vdagent_x86}; mv vdagent_0_7_3_x86/* .; rm -r vdagent_0_7_3_x86)
++    (cd vdagent/amd64; ${libarchive}/bin/bsdtar -xf ${src_vdagent_amd64}; mv vdagent_0_7_3_x64/* .; rm -r vdagent_0_7_3_x64)
  
-   passthru = {
-@@ -18,10 +30,10 @@ stdenv.mkDerivation rec {
-     };
-   };
+     mkdir -p qxlwddm
+-    (cd qxlwddm; ${p7zip}/bin/7z x ${src_qxlwddm}; mv Win8 w8.1; cd w8.1; mv x64 amd64)
+-    '';
++    (cd qxlwddm; ${libarchive}/bin/bsdtar -xf ${src_qxlwddm}; mv Win8 w8.1; cd w8.1; mv x64 amd64)
++  '';
  
--  meta = with stdenv.lib; {
-+  meta = {
-     description = "Set of programs to inspect and build Windows Installer (.MSI) files";
-     homepage = "https://wiki.gnome.org/msitools";
--    license = [ licenses.gpl2 licenses.lgpl21 ];
--    platforms = platforms.unix;
-+    license = [ lib.licenses.gpl2 lib.licenses.lgpl21 ];
-+    platforms = lib.platforms.unix;
-   };
- }
+   installPhase =
+     let
