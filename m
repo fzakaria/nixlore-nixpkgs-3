@@ -1,55 +1,41 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] slirp4netns: 0.4.3 -> 0.4.4
-Date: Thu, 14 May 2020 10:36:34 +0000
-Message-ID: <87808.patch.6de57b4148eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] slirp4netns: 0.4.4 -> 0.4.5
+Date: Thu, 14 May 2020 10:36:35 +0000
+Message-ID: <87808.patch.def173f8ff80@nixpkgs.nixlore.dev>
 In-Reply-To: <87808@nixpkgs.nixlore.dev>
 References: <87808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87808/commits/6de57b4148eb1eb9d2e2f2a1cc0c472f048fb2c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87808/commits/def173f8ff80d0ed4d37e8cbde9f8b6011b81f05
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rootless-containers/slirp4netns/releases/tag/v0.4.4
+https://github.com/rootless-containers/slirp4netns/releases/tag/v0.4.5
 
-(cherry picked from commit b4cf1c96faa60afaeea477dfff95f50ad08bf5f8)
+Fixes: https://nvd.nist.gov/vuln/detail/CVE-2020-1983
 ---
- pkgs/tools/networking/slirp4netns/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/networking/slirp4netns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/slirp4netns/default.nix b/pkgs/tools/networking/slirp4netns/default.nix
-index f9add47dd3fd..b70bf2952f7a 100644
+index b70bf2952f7a..11cb97076c1d 100644
 --- a/pkgs/tools/networking/slirp4netns/default.nix
 +++ b/pkgs/tools/networking/slirp4netns/default.nix
-@@ -1,24 +1,24 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, glib, libcap, libseccomp }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkg-config, glib, libcap, libseccomp }:
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
    pname = "slirp4netns";
--  version = "0.4.3";
-+  version = "0.4.4";
+-  version = "0.4.4";
++  version = "0.4.5";
  
    src = fetchFromGitHub {
      owner = "rootless-containers";
      repo = "slirp4netns";
      rev = "v${version}";
--    sha256 = "0g7apfw33wkxxj7qwvlnnhv7qy13s1gkbmvns8612c0yfv9jrsvq";
-+    sha256 = "1932q80s6187k4fsvgia5iwc9lqsdkxzqqwpw1ksy0mx8wzmwbih";
+-    sha256 = "1932q80s6187k4fsvgia5iwc9lqsdkxzqqwpw1ksy0mx8wzmwbih";
++    sha256 = "09vfa26a6cxyswpjv4chx602k9xq2nqx8a5jzvpiryyk7iq3h2hk";
    };
  
--  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-   buildInputs = [ libcap libseccomp glib ];
- 
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/rootless-containers/slirp4netns;
-+    homepage = "https://github.com/rootless-containers/slirp4netns";
-     description = "User-mode networking for unprivileged network namespaces";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ orivej saschagrunert ];
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
