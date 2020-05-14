@@ -1,21 +1,31 @@
-From: "caseyhoward" <caseyhoward@users.noreply.github.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 4 support
-Date: Thu, 14 May 2020 19:41:52 +0000
-Message-ID: <63720.c628848322@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2020 20:03:22 +0000
+Message-ID: <63720.c628858247@nixpkgs.nixlore.dev>
 In-Reply-To: <63720@nixpkgs.nixlore.dev>
 References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-628848322
-X-GitHub-Login: caseyhoward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-628858247
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@santicalcagno I think you're right that it has to do with the boot since there is nothing mounted at /boot. When I first ssh into the raspberry pi the /etc/nixos directory is empty. The first thing I tried was copying the sd-card.nix used to build the image to /etc/nixos/configuration.nix. It works fine when I make changes and run `nixos-rebuild switch` but like stated earlier, the changes aren't persisted on reboot.
+Here's what worked for me, from my recollection:
 
-Where are you getting a hardware-configuration.nix from? If I run `nixos-generate-config` it gives me some stuff that doesn't work. I get the error "You must set the option ‘boot.loader.grub.devices’ or 'boot.loader.grub.mirroredBoots' to make the system bootable." There are no boot partitions on my SD card though.
+1. Boot the pi4 from sd-image-raspberrypi4.nix
+2. `sudo mount /dev/mmcblk0p1 /boot` (this doesn't happen by default for some reason, but is necessary to make things work)
+2. Run `nixos-generate-config`. Because we already mounted /boot, the `hardware-configuration.nix` will be generated correctly.
+3. Edit /etc/nixos/configuration.nix by removing (or commenting out) the grub stuff and adding this instead:
+```nix
+{
+  boot.loader.grub.enable = false;
+  boot.loader.raspberryPi.enable = true;
+  boot.loader.raspberryPi.version = 4;
+  boot.kernelPackages = pkgs.linuxPackages_rpi4;
+}
+```
+4. `sudo nixos-rebuild switch`
 
-Anyway, I think my main confusion is the going from generating an SD card (which the linked project does make trivial) to being able to treat my raspberry pi like a normal NixOS install. There is no mention of that in the wiki, just how to generate the SD card. I supposed I could use the raspberry pi to build the new image (instead of relying on QEMU) then copy it back to another machine, use that machine to reflash the raspberry pi SD card, then boot the raspberry pi back up, but that's pretty tedious.
-
-I should also mention I'm using a raspberry pi 4 btw and using the sd-image-raspberrypi4.nix module.
+Also make sure you have some way to log in before rebooting. :)
