@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.minio: 5.0.6 -> 5.0.10
-Date: Thu, 14 May 2020 11:46:59 +0000
-Message-ID: <87814.patch.5d727cf466fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.moviepy: 1.0.2 -> 1.0.3
+Date: Thu, 14 May 2020 11:47:00 +0000
+Message-ID: <87814.patch.3318f07156d2@nixpkgs.nixlore.dev>
 In-Reply-To: <87814@nixpkgs.nixlore.dev>
 References: <87814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814/commits/5d727cf466fb1042ae6b6a19b05e2aa57bc5da7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814/commits/3318f07156d20831dc8e1b9950df2df1a21ef19e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/minio/default.nix | 4 ++--
+ pkgs/development/python-modules/moviepy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/minio/default.nix b/pkgs/development/python-modules/minio/default.nix
-index a3d6cb8879ea..f1255f3636c8 100644
---- a/pkgs/development/python-modules/minio/default.nix
-+++ b/pkgs/development/python-modules/minio/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/moviepy/default.nix b/pkgs/development/python-modules/moviepy/default.nix
+index 2daabf22d9e7..1e08d5dc3af2 100644
+--- a/pkgs/development/python-modules/moviepy/default.nix
++++ b/pkgs/development/python-modules/moviepy/default.nix
+@@ -25,13 +25,13 @@ assert advancedProcessing -> (
  
  buildPythonPackage rec {
-   pname = "minio";
--  version = "5.0.6";
-+  version = "5.0.10";
+   pname = "moviepy";
+-  version = "1.0.2";
++  version = "1.0.3";
+ 
+   disabled = !(pythonAtLeast "3.4");
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1p6gnbapwzpg7h0wv52fn4dd3dlhxl5qziadkiqjl8xaz8yp3vys";
-+    sha256 = "6ecb7637a35f806733e9d112eacfa599a58d7c3d4698fda2b5c86fff5d34b417";
+-    sha256 = "0ajw2xmcd962qw2kxxnbp08l5vgk5k78sls9bb227lw8aa51ln80";
++    sha256 = "2884e35d1788077db3ff89e763c5ba7bfddbd7ae9108c9bc809e7ba58fa433f5";
    };
  
-   disabled = !isPy3k;
+   # No tests, require network connection
