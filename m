@@ -1,38 +1,33 @@
 From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] jrnl: disable on Python 2.7
-Date: Thu, 14 May 2020 07:47:33 +0000
-Message-ID: <87793.patch.75c35b93c156@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] jrnl: add cryptography to propagatedBuildInputs
+Date: Thu, 14 May 2020 07:47:34 +0000
+Message-ID: <87793.patch.aebefab9e7c3@nixpkgs.nixlore.dev>
 In-Reply-To: <87793@nixpkgs.nixlore.dev>
 References: <87793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87793/commits/75c35b93c1568c19e135c8f94f0ee924c4c9b530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87793/commits/aebefab9e7c3b821b7a98124a765b70774c1c327
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jon <jonringer@users.noreply.github.com>
----
- pkgs/development/python-modules/asteval/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Fixes build on Darwin.
 
-diff --git a/pkgs/development/python-modules/asteval/default.nix b/pkgs/development/python-modules/asteval/default.nix
-index 66eb6106bf0d..e83618ad02d7 100644
---- a/pkgs/development/python-modules/asteval/default.nix
-+++ b/pkgs/development/python-modules/asteval/default.nix
-@@ -1,12 +1,14 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, isPy27
- , pytest
- }:
- 
- buildPythonPackage rec {
-   pname = "asteval";
-   version = "0.9.18";
-+  disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
+Co-authored-by: Gaelan <gbs@canishe.com>
+---
+ pkgs/applications/misc/jrnl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/misc/jrnl/default.nix b/pkgs/applications/misc/jrnl/default.nix
+index a98a89098723..dda716df2645 100644
+--- a/pkgs/applications/misc/jrnl/default.nix
++++ b/pkgs/applications/misc/jrnl/default.nix
+@@ -17,6 +17,7 @@ buildPythonApplication rec {
+     ansiwrap
+     asteval
+     colorama
++    cryptography
+     dateutil
+     keyring
+     parsedatetime
