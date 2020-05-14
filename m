@@ -1,33 +1,37 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "Gaelan Steele" <gbs@canishe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgcrypt: always pass build and host to configure
-Date: Thu, 14 May 2020 21:29:41 +0000
-Message-ID: <87845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgcrypt: always pass build and host to configure
+Date: Thu, 14 May 2020 21:29:42 +0000
+Message-ID: <87845.patch.a462135df622@nixpkgs.nixlore.dev>
+In-Reply-To: <87845@nixpkgs.nixlore.dev>
+References: <87845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87845/commits/a462135df622f1d7f51899516c95e4a94436fcdf
 X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When building for aarch32 on aarch64 with extraPlatforms, libgcrypt fails to build because it tries to guess the host platform from uname, which returns the wrong result in this case. We fix this by always telling libgcrypt what platform to build for.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+When building for aarch32 on aarch64 with extraPlatforms, libgcrypt
+fails to build because it tries to guess the host platform from uname,
+which returns the wrong result in this case. We fix this by always
+telling libgcrpyt what platform to build for.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87845
-base-commit: bf60834d6dfa41a87f357f48f74a56b718860be8
+ pkgs/development/libraries/libgcrypt/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
+index a3d515c50472..49aaec66c29b 100644
+--- a/pkgs/development/libraries/libgcrypt/default.nix
++++ b/pkgs/development/libraries/libgcrypt/default.nix
+@@ -30,6 +30,10 @@ stdenv.mkDerivation rec {
+   configureFlags = [ "--with-libgpg-error-prefix=${libgpgerror.dev}" ]
+    ++ stdenv.lib.optional stdenv.hostPlatform.isMusl "--disable-asm";
+ 
++  # Necessary to generate correct assembly when compiling for aarch32 on
++  # aarch64
++  configurePlatforms = [ "host" "build" ];
++
+   # Make sure libraries are correct for .pc and .la files
+   # Also make sure includes are fixed for callers who don't use libgpgcrypt-config
+   postFixup = ''
