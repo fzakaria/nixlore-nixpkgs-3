@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: fix building for aarch32 on aarch64
-Date: Thu, 14 May 2020 09:44:38 +0000
-Message-ID: <87748.c628523024@nixpkgs.nixlore.dev>
-In-Reply-To: <87748@nixpkgs.nixlore.dev>
-References: <87748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skopeo: add wrapper
+Date: Thu, 14 May 2020 09:50:45 +0000
+Message-ID: <87659.c628526026@nixpkgs.nixlore.dev>
+In-Reply-To: <87659@nixpkgs.nixlore.dev>
+References: <87659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87748#issuecomment-628523024
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87659#issuecomment-628526026
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good. I am trying this out on an aarch64 box right now. Can you make sure the information you provided in the PR description is also present in the commit?
+@zowoq When there is no `/etc/containers/policy.json` file, will `skopeo` still be working without having to manually specifying it?
