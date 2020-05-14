@@ -1,33 +1,21 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] jrnl: add cryptography to propagatedBuildInputs
-Date: Thu, 14 May 2020 07:47:34 +0000
-Message-ID: <87793.patch.aebefab9e7c3@nixpkgs.nixlore.dev>
-In-Reply-To: <87793@nixpkgs.nixlore.dev>
-References: <87793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] podman, etc packages: switch to buildGoModule
+Date: Thu, 14 May 2020 07:48:58 +0000
+Message-ID: <87794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87793/commits/aebefab9e7c3b821b7a98124a765b70774c1c327
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87794
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build on Darwin.
+https://github.com/NixOS/nixpkgs/pull/86376 allows us to use `buildGoModule` with a vendor folder.
 
-Co-authored-by: Gaelan <gbs@canishe.com>
+`runc` currently doesn't work with `buildGoModule`. It will in the next release, I think we can wait for then to switch over as I don't think hacking around it is worth it, especially as `runc` is widely used.
+
+`cri-o` already has an open PR for this change #86378
+
 ---
- pkgs/applications/misc/jrnl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/misc/jrnl/default.nix b/pkgs/applications/misc/jrnl/default.nix
-index a98a89098723..dda716df2645 100644
---- a/pkgs/applications/misc/jrnl/default.nix
-+++ b/pkgs/applications/misc/jrnl/default.nix
-@@ -17,6 +17,7 @@ buildPythonApplication rec {
-     ansiwrap
-     asteval
-     colorama
-+    cryptography
-     dateutil
-     keyring
-     parsedatetime
+GitHub: https://github.com/NixOS/nixpkgs/pull/87794
+base-commit: 1694c0b3f7ab9416f266e719001f74116878e1fa
