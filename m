@@ -1,32 +1,69 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] jrnl: 1.9.8 -> 2.4.2
-Date: Thu, 14 May 2020 07:47:30 +0000
-Message-ID: <87793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.asteval: init at 0.9.18
+Date: Thu, 14 May 2020 07:47:31 +0000
+Message-ID: <87793.patch.0b04f1a4335d@nixpkgs.nixlore.dev>
+In-Reply-To: <87793@nixpkgs.nixlore.dev>
+References: <87793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87793/commits/0b04f1a4335d74e1387a8da60aa92a6199ab7d1e
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/jrnl-org/jrnl/releases/tag/v2.4.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87793
-base-commit: 1694c0b3f7ab9416f266e719001f74116878e1fa
+ .../python-modules/asteval/default.nix        | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asteval/default.nix
+
+diff --git a/pkgs/development/python-modules/asteval/default.nix b/pkgs/development/python-modules/asteval/default.nix
+new file mode 100644
+index 000000000000..66eb6106bf0d
+--- /dev/null
++++ b/pkgs/development/python-modules/asteval/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "asteval";
++  version = "0.9.18";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "11mw14rd12alqd3p038wijlwmfv81gwd2w4viypcghkjia5y2r2x";
++  };
++
++  checkInputs = [
++    pytest
++  ];
++
++  checkPhase = ''
++    pytest
++  '';
++
++  meta = with lib; {
++    description = "Minimalistic evaluator of python expression using ast module";
++    homepage = "https://github.com/newville/asteval";
++    license = licenses.mit;
++    maintainers = with maintainers; [ filalex77 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 513b5876bf0f..c28a366b5e76 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -226,6 +226,8 @@ in {
+ 
+   aspy-yaml = callPackage ../development/python-modules/aspy.yaml { };
+ 
++  asteval = callPackage ../development/python-modules/asteval { };
++
+   astral = callPackage ../development/python-modules/astral { };
+ 
+   astropy = callPackage ../development/python-modules/astropy { };
