@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: pin to 12.x by default
-Date: Thu, 14 May 2020 17:59:32 +0000
-Message-ID: <79753.closed.1589479172@nixpkgs.nixlore.dev>
-In-Reply-To: <79753@nixpkgs.nixlore.dev>
-References: <79753@nixpkgs.nixlore.dev>
+Subject: Re: Theme is broken on several tabs of systemsettings5
+Date: Thu, 14 May 2020 23:12:32 +0000
+Message-ID: <79713.c628933740@nixpkgs.nixlore.dev>
+In-Reply-To: <79713@nixpkgs.nixlore.dev>
+References: <79713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79753
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79713#issuecomment-628933740
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+>   Are you sure it's #80521? Looks completely unrelated to me.
+
+https://github.com/NixOS/nixpkgs/pull/80521 is indeed the right one.
