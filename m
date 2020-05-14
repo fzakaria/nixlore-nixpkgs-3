@@ -1,61 +1,53 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: factorio: hash mismatch
-Date: Thu, 14 May 2020 02:11:13 +0000
-Message-ID: <87786@nixpkgs.nixlore.dev>
+Subject: Firefox crashes when opening file picker on first launch
+Date: Thu, 14 May 2020 02:13:59 +0000
+Message-ID: <87787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87786
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87787
+X-GitHub-Login: Soundtoxin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-shell -p factorio
-these derivations will be built:
-  /nix/store/zcvahc2w22qkg325lfk5q18x91y0qylh-factorio_alpha_x64-0.17.79.tar.xz.drv
-  /nix/store/wzjzgvvmsllf4s7larn0kivfcbhnz291-factorio-alpha-0.17.79.drv
-these paths will be fetched (0.02 MiB download, 0.08 MiB unpacked):
-  /nix/store/1v0410l20p343l6cvpijz8bi4if2ysh6-gcc-wrapper-9.2.0
-  /nix/store/vilh5ays3ymz3xkwk0fri2a70lha7pfc-stdenv-linux
-copying path '/nix/store/1v0410l20p343l6cvpijz8bi4if2ysh6-gcc-wrapper-9.2.0' from 'https://cache.nixos.org'...
-building '/nix/store/zcvahc2w22qkg325lfk5q18x91y0qylh-factorio_alpha_x64-0.17.79.tar.xz.drv'...
-copying path '/nix/store/vilh5ays3ymz3xkwk0fri2a70lha7pfc-stdenv-linux' from 'https://cache.nixos.org'...
+**Describe the bug**
+In certain cases, opening the file picker (whether to save an image or upload an image to a file host) will freeze the browser for a few seconds until it crashes.
 
-trying https://factorio.com/get-download/0.17.79/alpha/linux64
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   317    0   317    0     0    551      0 --:--:-- --:--:-- --:--:--   550
-100  9595    0  9595    0     0   8699      0 --:--:--  0:00:01 --:--:--  8699
-hash mismatch in fixed-output derivation '/nix/store/82dlfppb96jn66xljn3z02nacmb2pxn2-factorio_alpha_x64-0.17.79.tar.xz':
-  wanted: sha256:1fg2wnia6anzya4m53jf2xqwwspvwskz3awdb3j0v3fzijps94wc
-  got:    sha256:184zvbk4l8ra32lhcb5jx5skn9qpw9mknf5l2nfqaj08zpp63wy2
-cannot build derivation '/nix/store/wzjzgvvmsllf4s7larn0kivfcbhnz291-factorio-alpha-0.17.79.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/wzjzgvvmsllf4s7larn0kivfcbhnz291-factorio-alpha-0.17.79.drv' failed
-```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Launch Firefox
+2. Browse to a file host such as https://catbox.moe/
+3. Attempt to upload a file.
+
+**Expected behavior**
+Needless to say, I expect basic functionality to not freeze and crash the whole browser.
+
+**Additional context**
+I'm running Sway on Wayland. Firefox version 75.
+This seems to happen pretty consistently after a fresh boot + browser launch. If I just rebooted, launched Firefox, and then try to use the file picker, I get a crash. After re-launching the browser, it tends to work normally afterward. I had a day recently where crashing was constant, but I can't re-create this. I think it was something like Sway had crashed and then I re-launched it from the same TTY instead of a new one, and in that session Firefox was buggier than usual, even having crashes when pasting things.
 
 **Notify maintainers**
-@Baughn @elitak 
+
+@edolstra
 
 **Metadata**
-```
- nix-shell -p nix-info --run "nix-info -m"
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
  - system: `"x86_64-linux"`
- - host os: `Linux 5.4.35, NixOS, 20.03.1619.ab3adfe1c76 (Markhor)`
+ - host os: `Linux 4.19.118, NixOS, 20.09pre225264.683c68232e9 (Nightingale)`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.03.1619.ab3adfe1c76, nixos-unstable-20.09pre223023.fce7562cf46"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
-```
+ - channels(root): `"nixos-20.09pre225264.683c68232e9"`
+ - channels(brad): `"home-manager, nixos-20.09pre225264.683c68232e9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute:
+attribute: firefox
 # a list of nixos modules affected by the problem
 module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87786
+GitHub: https://github.com/NixOS/nixpkgs/issues/87787
