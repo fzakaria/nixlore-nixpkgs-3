@@ -1,65 +1,49 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] skopeo: switch to buildGoModule
-Date: Thu, 14 May 2020 07:49:02 +0000
-Message-ID: <87794.patch.e56116f752f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cri-tools: switch to buildGoModule
+Date: Thu, 14 May 2020 07:49:03 +0000
+Message-ID: <87794.patch.64ce60e2b366@nixpkgs.nixlore.dev>
 In-Reply-To: <87794@nixpkgs.nixlore.dev>
 References: <87794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87794/commits/e56116f752f355ca9dead8983f053783f2516bba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87794/commits/64ce60e2b36623286f0bf8bb43aec37e527228f4
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/skopeo/default.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/tools/virtualization/cri-tools/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
-index 1d4afc0a4ec2..e9fc9a969a70 100644
---- a/pkgs/development/tools/skopeo/default.nix
-+++ b/pkgs/development/tools/skopeo/default.nix
-@@ -1,5 +1,5 @@
- { stdenv
+diff --git a/pkgs/tools/virtualization/cri-tools/default.nix b/pkgs/tools/virtualization/cri-tools/default.nix
+index 7254b3d63d97..ef622f055ee6 100644
+--- a/pkgs/tools/virtualization/cri-tools/default.nix
++++ b/pkgs/tools/virtualization/cri-tools/default.nix
+@@ -1,10 +1,10 @@
+ { lib
 -, buildGoPackage
 +, buildGoModule
  , fetchFromGitHub
- , runCommand
- , gpgme
-@@ -26,18 +26,18 @@ let
+ , installShellFiles
+ }:
  
-   defaultPolicyFile = runCommand "skopeo-default-policy.json" {} "cp ${src}/default-policy.json $out";
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "cri-tools";
+   version = "1.18.0";
  
--  goPackagePath = "github.com/containers/skopeo";
--
--  vendorPath = "${goPackagePath}/vendor/github.com/containers/image/v5";
-+  vendorPath = "github.com/containers/skopeo/vendor/github.com/containers/image/v5";
+@@ -15,12 +15,11 @@ buildGoPackage rec {
+     sha256 = "06sxjhjpd893fn945c1s4adri2bf7s50ddvcw5pnwb6qndzfljw6";
+   };
  
- in
--buildGoPackage {
-+buildGoModule {
-   pname = "skopeo";
-   inherit version;
--  inherit src goPackagePath;
-+  inherit src;
- 
-   outputs = [ "out" "man" ];
- 
+-  goPackagePath = "github.com/kubernetes-sigs/cri-tools";
 +  vendorSha256 = null;
-+
-   excludedPackages = [ "integration" ];
  
-   nativeBuildInputs = [ pkg-config go-md2man installShellFiles makeWrapper ];
-@@ -51,11 +51,8 @@ buildGoPackage {
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   buildPhase = ''
+-    pushd go/src/${goPackagePath}
+     make binaries VERSION=${version}
    '';
  
-   postBuild = ''
--    # depends on buildGoPackage not changing …
--    pushd ./go/src/${goPackagePath}
-     make install-docs MANINSTALLDIR="$man/share/man"
-     installShellCompletion --bash completions/bash/skopeo
--    popd
-   '';
- 
-   postInstall = stdenv.lib.optionals stdenv.isLinux ''
