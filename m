@@ -1,18 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel 3
-Date: Thu, 14 May 2020 18:40:21 +0000
-Message-ID: <87726.c628817779@nixpkgs.nixlore.dev>
-In-Reply-To: <87726@nixpkgs.nixlore.dev>
-References: <87726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: fix building for aarch32 on aarch64
+Date: Thu, 14 May 2020 18:42:26 +0000
+Message-ID: <87748.merged.1589481746@nixpkgs.nixlore.dev>
+In-Reply-To: <87748@nixpkgs.nixlore.dev>
+References: <87748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87726#issuecomment-628817779
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87748
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's probably why you're getting this failure:
-```
-error: build of '/nix/store/h4pv5mg2qif45075qc06iaqv5ib07r38-bazel-watcher-0.13.0.drv', '/nix/store/k63r46x8vz7nf58m009im1r1d4mmffa6-bazel-test-shebangs.drv' failed
-```
+Merged into staging as bf60834d6dfa41a87f357f48f74a56b718860be8.
