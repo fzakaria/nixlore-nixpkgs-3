@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkl: fix expectation of MKLROOT being set in pkg-config files
-Date: Thu, 14 May 2020 17:55:11 +0000
-Message-ID: <87789.merged.1589478911@nixpkgs.nixlore.dev>
-In-Reply-To: <87789@nixpkgs.nixlore.dev>
-References: <87789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.kubernetes: port tests to python
+Date: Thu, 14 May 2020 18:02:32 +0000
+Message-ID: <87820.merged.1589479352@nixpkgs.nixlore.dev>
+In-Reply-To: <87820@nixpkgs.nixlore.dev>
+References: <87820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87789
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87820
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a61ce54b9a4ec22e0f18a58ac3cfee2df1eb183.
+Merged into master as 3c911d48cc5fec6fa13df31068bc3a62666c212d.
