@@ -1,27 +1,33 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.jingoo:_1.2.18_=E2=86=92_1.3.4?=
-Date: Thu, 14 May 2020 06:24:06 +0000
-Message-ID: <87765.rc424896347@nixpkgs.nixlore.dev>
-In-Reply-To: <87765.patch.d7e669c60f47@nixpkgs.nixlore.dev>
-References: <87765@nixpkgs.nixlore.dev> <87765.patch.d7e669c60f47@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.batteries: fix for OCaml 4.10
+Date: Thu, 14 May 2020 06:32:45 +0000
+Message-ID: <87791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87765#discussion_r424896347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87791
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/jingoo/default.nix b/pkgs/development/ocaml-modules/jingoo/default.nix
-> @@ -1,26 +1,25 @@
-> [...]
->      rev = "v${version}";
-> -    sha256 = "0gciiysrjy5r4yiisc41k4h0p530yawzqnr364xg8fdkk444fgkn";
-> +    sha256 = "0fsmm6wxa3axwbcgwdidik3drg754wyh2vxri2w12d662221m98s";
->    };
->  
-> -  buildInputs = [ ocaml findlib ];
-> -  propagatedBuildInputs = [ pcre uutf ];
-> +  propagatedBuildInputs = [ menhir ppx_deriving re uutf uucp ];
+##### Motivation for this change
 
-`menhir` does not need to be propagated.
+Tests fail with OCaml 4.10
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87791
+base-commit: ce9ed9baed6e8761ac83e5c86f340195bc856395
