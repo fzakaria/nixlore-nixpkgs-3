@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rounded-mgenplus: replace p7zip with libarchive
-Date: Thu, 14 May 2020 18:57:23 +0000
-Message-ID: <87727.c628826884@nixpkgs.nixlore.dev>
-In-Reply-To: <87727@nixpkgs.nixlore.dev>
-References: <87727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cirq: 0.6.1 -> 0.8.0
+Date: Thu, 14 May 2020 21:51:29 +0000
+Message-ID: <87635.c628905435@nixpkgs.nixlore.dev>
+In-Reply-To: <87635@nixpkgs.nixlore.dev>
+References: <87635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87727#issuecomment-628826884
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87635#issuecomment-628905435
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a note: this is duplicated slightly in #87837 (sorry, didn't see this PR before submitting!). However, this can land earlier as mine is blocked on fixing derivations that extract `.msi`s.
+@GrahamcOfBorg build python37Packages.cirq python38Packages.cirq
