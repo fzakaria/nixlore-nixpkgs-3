@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.autobahn: 19.11.1 -> 19.11.2
-Date: Thu, 14 May 2020 11:45:46 +0000
-Message-ID: <87814.patch.789f42c41a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.avro-python3: 1.9.1 -> 1.9.2.1
+Date: Thu, 14 May 2020 11:45:47 +0000
+Message-ID: <87814.patch.fdd49e1fe5a2@nixpkgs.nixlore.dev>
 In-Reply-To: <87814@nixpkgs.nixlore.dev>
 References: <87814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814/commits/789f42c41a456dd09c21300751e3d6c67aef0731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814/commits/fdd49e1fe5a297fee4aeb16290f151b85ad2586e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/autobahn/default.nix | 4 ++--
+ pkgs/development/python-modules/avro-python3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
-index c3d95f8915c7..1f2972c7663b 100644
---- a/pkgs/development/python-modules/autobahn/default.nix
-+++ b/pkgs/development/python-modules/autobahn/default.nix
-@@ -4,11 +4,11 @@
- }:
+diff --git a/pkgs/development/python-modules/avro-python3/default.nix b/pkgs/development/python-modules/avro-python3/default.nix
+index 3efb1dd00694..1ec3d296222c 100644
+--- a/pkgs/development/python-modules/avro-python3/default.nix
++++ b/pkgs/development/python-modules/avro-python3/default.nix
+@@ -2,12 +2,12 @@
+ 
  buildPythonPackage rec {
-   pname = "autobahn";
--  version = "19.11.1";
-+  version = "19.11.2";
+   pname = "avro-python3";
+-  version = "1.9.1";
++  version = "1.9.2.1";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "201b9879b49c6e259d4126dbafe9e3c73807de0c242d50065fbebc62c6ccb181";
-+    sha256 = "64fa063b3a1ab16588037d4713f13f66167f7ad2a2e95fd675decbc3bc85c089";
+-    sha256 = "daab2cea71b942a1eb57d700d4a729e9d6cd93284d4dd4d65a378b9f958aa0d2";
++    sha256 = "ca1e77a3da5ac98e8833588f71fb2e170b38e34787ee0e04920de0e9470b7d32";
    };
  
-   propagatedBuildInputs = [ six txaio twisted zope_interface cffi cryptography pynacl ] ++
+   doCheck = false;        # No such file or directory: './run_tests.py
