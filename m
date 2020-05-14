@@ -1,31 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Thu, 14 May 2020 11:45:29 +0000
-Message-ID: <87814@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] pythonPackages.requests: 2.22.0 -> 2.23.0
+Date: Thu, 14 May 2020 11:45:30 +0000
+Message-ID: <87814.patch.f14d4b45b860@nixpkgs.nixlore.dev>
+In-Reply-To: <87814@nixpkgs.nixlore.dev>
+References: <87814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87814/commits/f14d4b45b860bad3b55e66a1c2bdbbe599164ea5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87814
-base-commit: 3bc5b8593be638dd9fc7d0f427eccdb2a6c8485b
+ pkgs/development/python-modules/requests/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
+index 3d216e4bc44f..a3c0252b6e80 100644
+--- a/pkgs/development/python-modules/requests/default.nix
++++ b/pkgs/development/python-modules/requests/default.nix
+@@ -4,11 +4,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "requests";
+-  version = "2.22.0";
++  version = "2.23.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "11e007a8a2aa0323f5a921e9e6a2d7e4e67d9877e85773fba9ba6419025cbeb4";
++    hash = "sha256:1rhpg0jb08v0gd7f19jjiwlcdnxpmqi1fhvw7r4s9avddi4kvx5k";
+   };
+ 
+   nativeBuildInputs = [ pytest ];
