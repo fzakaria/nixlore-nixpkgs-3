@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cirq: 0.6.1 -> 0.8.0
-Date: Thu, 14 May 2020 23:45:55 +0000
-Message-ID: <87635.r412257789@nixpkgs.nixlore.dev>
-In-Reply-To: <87635@nixpkgs.nixlore.dev>
-References: <87635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Various window managers
+Date: Fri, 15 May 2020 01:17:52 +0000
+Message-ID: <87716.rc425514138@nixpkgs.nixlore.dev>
+In-Reply-To: <87716.rc424400106@nixpkgs.nixlore.dev>
+References: <87716@nixpkgs.nixlore.dev> <87716.rc424400106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87635#pullrequestreview-412257789
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87716#discussion_r425514138
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/x11/window-managers/lwm.nix b/nixos/modules/services/x11/window-managers/lwm.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +let
+> +  cfg = config.services.xserver.windowManager.lwm;
+> +in
+> +{
+> +  ###### interface
+> +  options = {
+> +    services.xserver.windowManager.lwm.enable = mkEnableOption "lwm";
 
-LGTM
-
-Result of nixpkgs-review pr 87635 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.cirq  - python38Packages.cirq
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I will do it in a "treewide" fashion.
