@@ -1,15 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox crashes when opening file picker on first launch
-Date: Fri, 15 May 2020 15:04:49 +0000
-Message-ID: <87787.c629285458@nixpkgs.nixlore.dev>
-In-Reply-To: <87787@nixpkgs.nixlore.dev>
-References: <87787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/buildbot: enable configurable rotation of twistd.log files
+Date: Fri, 15 May 2020 15:08:05 +0000
+Message-ID: <87861.c629288700@nixpkgs.nixlore.dev>
+In-Reply-To: <87861@nixpkgs.nixlore.dev>
+References: <87861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87787#issuecomment-629285458
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87861#issuecomment-629288700
+X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you try this with firefox-wayland-76?
+@nand0p  @Mic92  can you take a look at this?
