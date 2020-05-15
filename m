@@ -1,30 +1,32 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: 1.14.2 -> 1.14.3
-Date: Fri, 15 May 2020 16:31:44 +0000
-Message-ID: <87851.c629357548@nixpkgs.nixlore.dev>
-In-Reply-To: <87851@nixpkgs.nixlore.dev>
-References: <87851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.03] megasync 4.2.3.0 -> 4.3.0.9 (backport)
+Date: Fri, 15 May 2020 16:39:00 +0000
+Message-ID: <87901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87851#issuecomment-629357548
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87901
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems no new failures, mainly not related to the Go update IMO.
+###### Motivation for this change
+Megasync does not currently build on 20.03
 
-nixpkgs-review pr results:
+###### Things done
 
-7 package marked as broken and skipped:
-dcrd dcrwallet meguca packetbeat packetbeat6 rkt storebrowse
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-43 package failed to build:
-aerc bat-extras.prettybat bazel-remote bazel-watcher coyim datadog-agent deepin.dbus-factory deepin.dde-api deepin.dde-control-ce$
-ter deepin.dde-daemon deepin.dde-dock deepin.dde-file-manager deepin.dde-kwin deepin.dde-launcher deepin.dde-session-ui deepin.de$
-pin-desktop-base deepin.deepin-desktop-schemas deepin.deepin-wallpapers deepin.go-dbus-generator deepin.startdde dep2nix gocryptf$
- gvisor hound imgproxy minishift onionshare onionshare-gui out-of-tree pond prometheus-varnish-exporter syncthing-gtk python37Pac$
-ages.jupyter-repo2docker python38Packages.jupyter-repo2docker qmk_firmware sourcehut.buildsrht sourcehut.gitsrht sourcehut.hgsrht
-styx vimPlugins.YouCompleteMe xmloscopy ycmd zoxide
-
-773 package built
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87901
+base-commit: a8650ff909b4bdd3aa4c8b8f2cd30819a5c83cdd
