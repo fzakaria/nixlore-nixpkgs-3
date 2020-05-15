@@ -1,15 +1,15 @@
-From: "pandaman64" <pandaman64@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python: qiskit: 0.6.1 -> 0.7.3
-Date: Fri, 08 May 2020 06:56:23 +0000
-Message-ID: <56078.closed.1588920983@nixpkgs.nixlore.dev>
-In-Reply-To: <56078@nixpkgs.nixlore.dev>
-References: <56078@nixpkgs.nixlore.dev>
+Subject: Re: DFHack cannot initialize Ruby plugin
+Date: Fri, 15 May 2020 03:53:28 +0000
+Message-ID: <56485.c629010971@nixpkgs.nixlore.dev>
+In-Reply-To: <56485@nixpkgs.nixlore.dev>
+References: <56485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56078
-X-GitHub-Login: pandaman64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56485#issuecomment-629010971
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reproduced in `0.47.04-alpha0`.
