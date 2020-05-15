@@ -1,15 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add agda-pkg
-Date: Fri, 15 May 2020 15:38:41 +0000
-Message-ID: <87897.c629319810@nixpkgs.nixlore.dev>
-In-Reply-To: <87897@nixpkgs.nixlore.dev>
-References: <87897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GitHub Actions: check editorconfig in PRs
+Date: Fri, 15 May 2020 15:39:16 +0000
+Message-ID: <87853.c629320392@nixpkgs.nixlore.dev>
+In-Reply-To: <87853@nixpkgs.nixlore.dev>
+References: <87853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87897#issuecomment-629319810
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87853#issuecomment-629320392
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could be wrong though
+> Also cc @zimbatm and @Rizary who want to integrate nixpkgs-fmt into nixpkgs.
+
+IMO both are complementary. As long as the indent for nix is set to 2 spaces both tools shouldn't conflict. So :+1: for this initiative.
