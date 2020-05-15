@@ -1,71 +1,68 @@
 From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] firectl: use regenGoMod instead of a patch
-Date: Fri, 15 May 2020 02:02:29 +0000
-Message-ID: <87855.patch.081362f79ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] bazelisk: use regenGoMod instead of a patch
+Date: Fri, 15 May 2020 02:02:30 +0000
+Message-ID: <87855.patch.15e017f59179@nixpkgs.nixlore.dev>
 In-Reply-To: <87855@nixpkgs.nixlore.dev>
 References: <87855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87855/commits/081362f79ddf93280ccb3752dd4867d5a7de1d5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87855/commits/15e017f591795e468ee9656bac5c59d40165f70b
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/firectl/default.nix            |  7 +++----
- .../virtualization/firectl/gomod.patch            | 15 ---------------
- 2 files changed, 3 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/firectl/gomod.patch
+ pkgs/development/tools/bazelisk/default.nix |  7 +++----
+ pkgs/development/tools/bazelisk/gomod.patch | 12 ------------
+ 2 files changed, 3 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/development/tools/bazelisk/gomod.patch
 
-diff --git a/pkgs/applications/virtualization/firectl/default.nix b/pkgs/applications/virtualization/firectl/default.nix
-index 47ae4637b57e..5905c772d222 100644
---- a/pkgs/applications/virtualization/firectl/default.nix
-+++ b/pkgs/applications/virtualization/firectl/default.nix
+diff --git a/pkgs/development/tools/bazelisk/default.nix b/pkgs/development/tools/bazelisk/default.nix
+index d59e409b5ddf..168cf5e4f98f 100644
+--- a/pkgs/development/tools/bazelisk/default.nix
++++ b/pkgs/development/tools/bazelisk/default.nix
 @@ -4,8 +4,6 @@ buildGoModule rec {
-   pname = "firectl";
-   version = "0.1.0";
+   pname = "bazelisk";
+   version = "1.4.0";
  
 -  patches = [ ./gomod.patch ];
 -
    src = fetchFromGitHub {
-     owner = "firecracker-microvm";
+     owner = "bazelbuild";
      repo = pname;
 @@ -13,7 +11,8 @@ buildGoModule rec {
-     sha256 = "1ni3yx4rjhrkqk2038c6hkb2jwsdj2llx233wd5wgpvb6c57652p";
+     sha256 = "14zp0bi0p1rfbx1pxi5y28ndxwbqbvfx0pvy3jh1mnx5qsii1gcq";
    };
  
--  vendorSha256 = "1xbpck1gvzl75xgrajf5yzl199l4f2f6j3mac5586i7b00b9jxqj";
+-  vendorSha256 = "10156k90ky3znb9rxhy7zasskxmlcs5cn9f3xk25ana1c66vxszr";
++  vendorSha256 = "1333nq5cy4q105zj1qg3zxdn4ymfnq2cd1kg2r0d6qq2jab7iawh";
 +  regenGoMod = true;
-+  vendorSha256 = "156bcnc0z6pbcaa75prd4xjdpkg80gdz7wwpb1z86nmj09skavni";
  
-   meta = with stdenv.lib; {
-     description = "A command-line tool to run Firecracker microVMs";
-@@ -22,4 +21,4 @@ buildGoModule rec {
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ xrelkd ];
+   buildFlagsArray = [ "-ldflags=-s -w -X main.BazeliskVersion=${version}" ];
+ 
+@@ -26,4 +25,4 @@ buildGoModule rec {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ elasticdog ];
    };
 -}
 \ No newline at end of file
 +}
-diff --git a/pkgs/applications/virtualization/firectl/gomod.patch b/pkgs/applications/virtualization/firectl/gomod.patch
+diff --git a/pkgs/development/tools/bazelisk/gomod.patch b/pkgs/development/tools/bazelisk/gomod.patch
 deleted file mode 100644
-index 96c65e728221..000000000000
---- a/pkgs/applications/virtualization/firectl/gomod.patch
+index e5ff46bfa7bf..000000000000
+--- a/pkgs/development/tools/bazelisk/gomod.patch
 +++ /dev/null
-@@ -1,15 +0,0 @@
+@@ -1,12 +0,0 @@
 -diff --git a/go.mod b/go.mod
--index 1044001..7bafeda 100644
+-index 8eef134..54382cb 100644
 ---- a/go.mod
 -+++ b/go.mod
--@@ -1,7 +1,10 @@
-- module github.com/firecracker-microvm/firectl
+-@@ -3,6 +3,7 @@ module github.com/bazelbuild/bazelisk
+- go 1.14
 - 
--+go 1.14
--+
 - require (
-- 	github.com/firecracker-microvm/firecracker-go-sdk v0.15.1
--+	github.com/go-openapi/strfmt v0.17.1
-- 	github.com/jessevdk/go-flags v1.4.0
-- 	github.com/pkg/errors v0.8.0
-- 	github.com/sirupsen/logrus v1.1.1
+-+	github.com/bazelbuild/rules_go v0.22.4
+- 	github.com/hashicorp/go-version v1.2.0
+- 	github.com/mitchellh/go-homedir v1.1.0
+- )
