@@ -1,47 +1,18 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starship: 0.41.1 -> 0.41.3
-Date: Fri, 15 May 2020 15:24:30 +0000
-Message-ID: <87896.patch.48c4f434fa3b@nixpkgs.nixlore.dev>
-In-Reply-To: <87896@nixpkgs.nixlore.dev>
-References: <87896@nixpkgs.nixlore.dev>
+Subject: Add agda-pkg
+Date: Fri, 15 May 2020 15:36:18 +0000
+Message-ID: <87897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87896/commits/48c4f434fa3b05331ac4fe6f43941d9025df512c
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87897
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/starship/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+After #76653, agda is working on nixpkgs, with libraries. It would be great if we can add the package manager `agda-pkg`/`apkg`. Possibly we can make it interoperable with the existing agda infrastructure. The grand vision would be that the agda infrastructure in `nixpkgs` can play the role of a curated, compatible package set, similar to what `stackage` means to the Haskell environment.
 
-diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-index c1fd2fedde79..d6ff65adb4ca 100644
---- a/pkgs/tools/misc/starship/default.nix
-+++ b/pkgs/tools/misc/starship/default.nix
-@@ -3,13 +3,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "starship";
--  version = "0.41.1";
-+  version = "0.41.3";
- 
-   src = fetchFromGitHub {
-     owner = "starship";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0q41f1zj27vz5sg7harmk9zvmyc37w8hr5f74ipws438wz27qwm3";
-+    sha256 = "0f3d95abivbmjqdzw9pbdbis96sfds26xv3k8k9skxml8iqzq29c";
-   };
- 
-   nativeBuildInputs = stdenv.lib.optionals stdenv.isLinux [ pkg-config ];
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
-       --replace "/bin/echo" "echo"
-   '';
- 
--  cargoSha256 = "1i6d2vsgcjclk0r6j5lmynk5m0my2yphn0q9rm53s43n1vyf2g2v";
-+  cargoSha256 = "10h0arvl3gf5hg530d24ypj4yzk3zhm8mgkhz0v61y0jcdy2zdrm";
-   checkPhase = "cargo test -- --skip directory::home_directory --skip directory::directory_in_root";
- 
-   meta = with stdenv.lib; {
+* homepage URL: https://github.com/agda/agda-pkg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87897
