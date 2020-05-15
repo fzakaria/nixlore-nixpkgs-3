@@ -1,19 +1,20 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: 1.14.2 -> 1.14.3
-Date: Fri, 15 May 2020 00:07:40 +0000
-Message-ID: <87851.r412264840@nixpkgs.nixlore.dev>
-In-Reply-To: <87851@nixpkgs.nixlore.dev>
-References: <87851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38: 3.8.2 -> 3.8.3
+Date: Fri, 15 May 2020 00:22:27 +0000
+Message-ID: <87813.r412269579@nixpkgs.nixlore.dev>
+In-Reply-To: <87813@nixpkgs.nixlore.dev>
+References: <87813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87851#pullrequestreview-412264840
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87813#pullrequestreview-412269579
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me - waiting for nix-review pr to finish, but given the minor bump I would be surprised if it failed.
+* [x] Diff LGTM.
+* [x] Built & trivially tested via ``nixpkgs-review pr 87813 -p python38``, didn't test downstream packages.
 
-Reviewed-by: c00w <c00w@users.noreply.github.com>
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
