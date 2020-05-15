@@ -1,33 +1,31 @@
-From: "Colin L Rice" <colin@daedrum.net>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] manual: Add documentation for regenGoMod
-Date: Fri, 15 May 2020 02:02:32 +0000
-Message-ID: <87855.patch.9feb4b26ca66@nixpkgs.nixlore.dev>
-In-Reply-To: <87855@nixpkgs.nixlore.dev>
-References: <87855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kernel.nix: ensure same kernel is used
+Date: Fri, 15 May 2020 02:23:23 +0000
+Message-ID: <87856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87855/commits/9feb4b26ca66ba04ee8325242fdc2b49406b9d6e
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87856
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/go.xml | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
-index ff39276f640e..5e2b711df6e9 100644
---- a/doc/languages-frameworks/go.xml
-+++ b/doc/languages-frameworks/go.xml
-@@ -75,6 +75,10 @@ pet = buildGoModule rec {
-     If you'd like to not have to update this field on dependency changes, 
-     run `go mod vendor` in your source repo and set 'vendorSha256 = null;'
-   </para>
-+
-+  <para>
-+    <varname>regenGoMod</varname> runs `go mod tidy` before attempting to vendor the package. This is frequently useful when the go.mod file is out of date or incorrect + doesn't match the underlying source code.
-+  </para>
-  </section>
- 
-  <section xml:id="ssec-go-legacy">
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87856
+base-commit: d90f50ed409097817f0e5a6050276e259e573a8d
