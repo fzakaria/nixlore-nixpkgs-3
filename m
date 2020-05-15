@@ -1,17 +1,25 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciidoctor: add asciidoctor-bibliography
-Date: Fri, 15 May 2020 13:05:34 +0000
-Message-ID: <87882.c629224721@nixpkgs.nixlore.dev>
-In-Reply-To: <87882@nixpkgs.nixlore.dev>
-References: <87882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jugglinglab: init at 1.2
+Date: Fri, 15 May 2020 13:13:42 +0000
+Message-ID: <87875.rc425792286@nixpkgs.nixlore.dev>
+In-Reply-To: <87875.patch.b94e8cc448e1@nixpkgs.nixlore.dev>
+References: <87875@nixpkgs.nixlore.dev> <87875.patch.b94e8cc448e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87882#issuecomment-629224721
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87875#discussion_r425792286
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should probably be merged to staging (i'm switching my #87646 to that now)
+> diff --git a/pkgs/tools/misc/jugglinglab/default.nix b/pkgs/tools/misc/jugglinglab/default.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, fetchgit, jre, makeWrapper, ant, jdk }:
+> +stdenv.mkDerivation rec {
+> +  major= "1";
+> +  minor = "2";
+> +  version = "${major}.${minor}";
 
-i haven't tried the result, but since i think closure size was a concern for https://github.com/NixOS/rfcs/pull/64, this takes `asciidoctor`'s `nix path-info -S` from `337247856` to `374326416`
+Looks like the most recent version is 1.2.1 and the program gives me a pop-up saying that there is an update. So I would suggest an update ;)
+
+Minor nit-pick: since you are not really using major/minor version info for anything other than the version, I would collapse this down to `version = "1.2.1"`, as it makes the code easier to follow.
