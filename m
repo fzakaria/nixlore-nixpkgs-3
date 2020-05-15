@@ -1,126 +1,62 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] megasync: format with nixfmt
-Date: Fri, 15 May 2020 16:39:01 +0000
-Message-ID: <87901.patch.fd6368a88a20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] megasync: 4.2.3.0 -> 4.2.5.0
+Date: Fri, 15 May 2020 16:39:02 +0000
+Message-ID: <87901.patch.79160c7ed349@nixpkgs.nixlore.dev>
 In-Reply-To: <87901@nixpkgs.nixlore.dev>
 References: <87901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87901/commits/fd6368a88a20e3e200fb003d5d165f46a6dfe1f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87901/commits/79160c7ed349b09bcb97fb3364d96edf4c9d089e
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e55ebb2b40910a970a8562c1ab434e47f8dc838)
+Also pull in an (as of yet unmerged) upstream patch to fix
+the build, it was failing on both .3 and .5
+
+(cherry picked from commit 080a6b0dab56b625dbd4b508624414a6bb362d93)
 ---
- pkgs/applications/misc/megasync/default.nix | 78 +++++++--------------
- 1 file changed, 25 insertions(+), 53 deletions(-)
+ pkgs/applications/misc/megasync/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/misc/megasync/default.nix b/pkgs/applications/misc/megasync/default.nix
-index 6e51e3cda762..5de4cb002dcd 100644
+index 5de4cb002dcd..27e1b9d1f462 100644
 --- a/pkgs/applications/misc/megasync/default.nix
 +++ b/pkgs/applications/misc/megasync/default.nix
-@@ -1,28 +1,6 @@
--{ stdenv
--, autoconf
--, automake
--, c-ares
--, cryptopp
--, curl
--, doxygen
--, fetchFromGitHub
--, ffmpeg
--, libmediainfo
--, libraw
--, libsodium
--, libtool
--, libuv
--, libzen
--, lsb-release
--, mkDerivation
--, pkgconfig
--, qtbase
--, qttools
--, sqlite
--, swig
--, unzip
--, wget
--}:
-+{ stdenv, autoconf, automake, c-ares, cryptopp, curl, doxygen, fetchFromGitHub
-+, ffmpeg, libmediainfo, libraw, libsodium, libtool, libuv, libzen, lsb-release
-+, mkDerivation, pkgconfig, qtbase, qttools, sqlite, swig, unzip, wget }:
+@@ -1,16 +1,17 @@
+ { stdenv, autoconf, automake, c-ares, cryptopp, curl, doxygen, fetchFromGitHub
+-, ffmpeg, libmediainfo, libraw, libsodium, libtool, libuv, libzen, lsb-release
+-, mkDerivation, pkgconfig, qtbase, qttools, sqlite, swig, unzip, wget }:
++, fetchpatch, ffmpeg, libmediainfo, libraw, libsodium, libtool, libuv, libzen
++, lsb-release, mkDerivation, pkgconfig, qtbase, qttools, sqlite, swig, unzip
++, wget }:
  
  mkDerivation rec {
    pname = "megasync";
-@@ -36,15 +14,8 @@ mkDerivation rec {
+-  version = "4.2.3.0";
++  version = "4.2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "meganz";
+     repo = "MEGAsync";
+     rev = "v${version}_Linux";
+-    sha256 = "0l4yfrxjb62vc9dnlzy8rjqi68ga1bys5x5rfzs40daw13yf1adv";
++    sha256 = "1zw7x8gpvzhnzyirs5ishjl5idzyyin4wdxa67d6gzfgvqi33n7w";
      fetchSubmodules = true;
    };
  
--  nativeBuildInputs = [
--    autoconf
--    automake
--    doxygen
--    lsb-release
--    pkgconfig
--    qttools
--    swig
--  ];
-+  nativeBuildInputs =
-+    [ autoconf automake doxygen lsb-release pkgconfig qttools swig ];
-   buildInputs = [
-     c-ares
-     cryptopp
-@@ -85,21 +56,21 @@ mkDerivation rec {
-   '';
+@@ -39,6 +40,13 @@ mkDerivation rec {
+     ./noinstall-distro-version.patch
+     # megasync target is not part of the install rule thanks to a commented block
+     ./install-megasync.patch
++
++    # Fix build errror also described upstream:
++    # https://github.com/meganz/MEGAsync/pull/313
++    (fetchpatch {
++      url = "https://github.com/meganz/MEGAsync/pull/313.patch";
++      sha256 = "1ld00cnh9afxibvkzkqi8gz59xlzidw2dy4yqngwwdqy76sfsn3w";
++    })
+   ];
  
-   configureFlags = [
--          "--disable-examples"
--          "--disable-java"
--          "--disable-php"
--          "--enable-chat"
--          "--with-cares"
--          "--with-cryptopp"
--          "--with-curl"
--          "--with-ffmpeg"
--          "--without-freeimage"  # unreferenced even when found
--          "--without-readline"
--          "--without-termcap"
--          "--with-sodium"
--          "--with-sqlite"
--          "--with-zlib"
--    ];
-+    "--disable-examples"
-+    "--disable-java"
-+    "--disable-php"
-+    "--enable-chat"
-+    "--with-cares"
-+    "--with-cryptopp"
-+    "--with-curl"
-+    "--with-ffmpeg"
-+    "--without-freeimage" # unreferenced even when found
-+    "--without-readline"
-+    "--without-termcap"
-+    "--with-sodium"
-+    "--with-sqlite"
-+    "--with-zlib"
-+  ];
- 
-   postConfigure = ''
-     cd ../..
-@@ -114,10 +85,11 @@ mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    description = "Easy automated syncing between your computers and your MEGA Cloud Drive";
--    homepage    = https://mega.nz/;
--    license     = licenses.unfree;
--    platforms   = [ "i686-linux" "x86_64-linux" ];
-+    description =
-+      "Easy automated syncing between your computers and your MEGA Cloud Drive";
-+    homepage = "https://mega.nz/";
-+    license = licenses.unfree;
-+    platforms = [ "i686-linux" "x86_64-linux" ];
-     maintainers = [ maintainers.michojel ];
-   };
- }
+   postPatch = ''
