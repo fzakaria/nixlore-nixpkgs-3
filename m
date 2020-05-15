@@ -1,38 +1,24 @@
-From: "ysndr" <ysndr@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.mermaid-cli: init 8.4.8
-Date: Fri, 15 May 2020 11:19:11 +0000
-Message-ID: <87766.c629179844@nixpkgs.nixlore.dev>
-In-Reply-To: <87766@nixpkgs.nixlore.dev>
-References: <87766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell/generic-builder.nix: Fix C lib multiple inclusions
+Date: Fri, 15 May 2020 11:23:55 +0000
+Message-ID: <87881.c629181629@nixpkgs.nixlore.dev>
+In-Reply-To: <87881@nixpkgs.nixlore.dev>
+References: <87881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87766#issuecomment-629179844
-X-GitHub-Login: ysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87881#issuecomment-629181629
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It works! Thank you!
+I think there is also a fix for this in https://github.com/NixOS/nixpkgs/pull/84985?
 
-Glad to hear that!
+However, I don't understand the following things, which is part of the reason why this hasn't been fixed yet:
 
-
->```
-> # Diagrams as code.
-> 
-> { pkgs, ... }:
-> let
->   mermaid-cli = pkgs.writeScriptBin "mmdc" ''
->     #!${pkgs.mpr.stdenv.shell}
->     exec ${pkgs.mpr.nodePackages.mermaid-cli}/bin/mmdc \
->     --set PUPPETEER_EXECUTABLE_PATH ${pkgs.mpr.chromium.outPath}/bin/chromium \
->     "$@" \
->     --cssFile ${./mermaid.css} \
->     --configFile ${./mermaid.json}
->   '';
-> in { environment.systemPackages = [ mermaid-cli ]; }
->```
-
-You should not need `#!${pkgs.mpr.stdenv.shell}` as this is added if you used `writeShellScriptBin`. Other than that this should work definitely fine.
-
-@svanderburg are we good to merge this?
+- What exactly is the problem here?  (I get the direct problem, using `ln -s` instead of `ln -sf`, but what is this chunk of code doing in the first place?  I can't seem to make heads or tails of the comments on this chunk of code.)
+- Why does this only happen on OSX?
+- How can I reproduce this locally?
+- Why do we need to unprettify all package conf files?
+- Why do we need to use this `$out/lib/links` directory?
+- Why is https://github.com/NixOS/nixpkgs/pull/84985 so much more complicated than this PR?
