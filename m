@@ -1,25 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] skopeo: 0.2.0 -> 1.0.0, don't set policy and tmpdir during build
-Date: Fri, 15 May 2020 08:40:54 +0000
-Message-ID: <87821.c629110746@nixpkgs.nixlore.dev>
-In-Reply-To: <87821@nixpkgs.nixlore.dev>
-References: <87821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Sylk: 2.7.0 -> 2.7.2
+Date: Fri, 15 May 2020 08:41:53 +0000
+Message-ID: <87873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87821#issuecomment-629110746
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87873
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think Skopeo should work out of the box without having to specify any specific arguments, excepting for security reasons.
+###### Motivation for this change
 
-I think `skopeo` disregarding the NixOS managed `/etc/containers/policy.json` without communicating that to the user could perhaps be called a security issue.
+Simple version bump.
 
-> We should instead work on Skopeo to improve its current configuration file management: they are working hard on rootless stuffs but a root account is required to use Skopeo out-of-the-box
+###### Things done
 
-I agree with this, if they change this upstream in a consistent way for all of the tools that would be good. 
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-However I see this as a inconsistency that we should resolve as we are the ones that are setting the policy at build time causing `/etc/containers/policy.json` to be ignored by `skopeo` while the other tools respect it and actually require it to function.
-
-I think we should just accept that it doesn't work out of the box.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87873
+base-commit: 98a723e6b3977093ab783836dda46cb6084f547c
