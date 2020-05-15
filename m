@@ -1,32 +1,38 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polybar: 3.4.2 -> 3.4.3
-Date: Fri, 15 May 2020 07:52:13 +0000
-Message-ID: <87869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polybar: 3.4.2 -> 3.4.3
+Date: Fri, 15 May 2020 07:52:14 +0000
+Message-ID: <87869.patch.ca1e48ae31c9@nixpkgs.nixlore.dev>
+In-Reply-To: <87869@nixpkgs.nixlore.dev>
+References: <87869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87869/commits/ca1e48ae31c923c4d8e359c2298d055ee9899707
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/polybar/polybar/releases/tag/3.4.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87869
-base-commit: c956b591b4fcba9f0ca02f24b9a0bf318771736a
+ pkgs/applications/misc/polybar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
+index 1fc0162f8d08..a793ee887243 100644
+--- a/pkgs/applications/misc/polybar/default.nix
++++ b/pkgs/applications/misc/polybar/default.nix
+@@ -26,13 +26,13 @@ assert i3GapsSupport -> ! i3Support     && jsoncpp != null && i3-gaps != null;
+ 
+ stdenv.mkDerivation rec {
+     pname = "polybar";
+-    version = "3.4.2";
++    version = "3.4.3";
+ 
+     src = fetchFromGitHub {
+       owner = pname;
+       repo = pname;
+       rev = version;
+-      sha256 = "1ss4wzy68dpqr5a4m090nn36v8wsp4a7pj6whcxxdrrimgww5r88";
++      sha256 = "0fsfh3xv0c0hz10xqzvd01c0p0wvzcnanbyczi45zhaxfrisb39w";
+       fetchSubmodules = true;
+     };
+ 
