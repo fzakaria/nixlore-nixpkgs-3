@@ -1,27 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urserver: init at 3.6.0.745
+Subject: Re: [PATCH 0/3] melpa-packages: 2020-05-11
 Date: Fri, 15 May 2020 11:03:31 +0000
-Message-ID: <87369.rc425727661@nixpkgs.nixlore.dev>
-In-Reply-To: <87369.rc422485059@nixpkgs.nixlore.dev>
-References: <87369@nixpkgs.nixlore.dev> <87369.rc422485059@nixpkgs.nixlore.dev>
+Message-ID: <87409.merged.1589540611@nixpkgs.nixlore.dev>
+In-Reply-To: <87409@nixpkgs.nixlore.dev>
+References: <87409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369#discussion_r425727661
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87409
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/urserver.nix b/nixos/modules/services/x11/urserver.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +      type = types.bool;
-> +      default = false;
-> +      description = ''
-> +        Enable Unified Remote server.
-> +      '';
-> +    };
-> +
-> +    usedTCPPorts = mkOption {
-
-Ok, I followed your suggestions. Didn't know about the `types.port` thing!
+Merged into master as e4d710b1c94b81709d8d31479d1cf522385143c0.
