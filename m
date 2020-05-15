@@ -1,23 +1,32 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_alot:_0.9_=E2=86=92_0.9.1?=
-Date: Fri, 15 May 2020 11:58:57 +0000
-Message-ID: <87803.rc425752698@nixpkgs.nixlore.dev>
-In-Reply-To: <87803.rc425561292@nixpkgs.nixlore.dev>
-References: <87803@nixpkgs.nixlore.dev> <87803.rc425561292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackage.bleak: init at 0.6.2
+Date: Fri, 15 May 2020 11:59:19 +0000
+Message-ID: <87886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87803#discussion_r425752698
-X-GitHub-Login: milibopp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87886
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/alot/default.nix b/pkgs/development/python-modules/alot/default.nix
-> @@ -16,18 +16,9 @@ buildPythonPackage rec {
->      owner = "pazz";
->      repo = "alot";
->      rev = version;
-> -    sha256 = "sha256-WUwOJcq8JE7YO8sFeZwYikCRhpufO0pL6MKu54ZYsHI=";
-> +    hash = "sha256:0s94m17yph1gq9f2svipb3bbwbw1s4j3zf2xkg5h91006v8286r6";
+###### Motivation for this change
+Adds [`bleak`](https://github.com/hbldh/bleak) and its dependency [`txdbus`](https://github.com/cocagne/txdbus).
 
-Oh, really? Curiously [someone on IRC](https://logs.nix.samueldr.com/nixos/2020-05-14#3458998;) implied that would not be the best way to go, but no worries I'll change it.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87886
+base-commit: 84765451c2f6b1205694ab4f0fecbd04e69a8340
