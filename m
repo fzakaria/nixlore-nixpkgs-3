@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add agda-pkg
-Date: Fri, 15 May 2020 18:05:20 +0000
-Message-ID: <87897.c629402081@nixpkgs.nixlore.dev>
-In-Reply-To: <87897@nixpkgs.nixlore.dev>
-References: <87897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-connector-c: 3.1.7 -> 3.1.8
+Date: Fri, 15 May 2020 18:06:59 +0000
+Message-ID: <87891.c629402784@nixpkgs.nixlore.dev>
+In-Reply-To: <87891@nixpkgs.nixlore.dev>
+References: <87891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87897#issuecomment-629402081
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87891#issuecomment-629402784
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/87903
+Sorry, fixed.
