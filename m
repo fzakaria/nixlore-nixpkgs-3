@@ -1,61 +1,73 @@
 From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackage.txdbus: init at 1.1.0
-Date: Fri, 15 May 2020 11:59:20 +0000
-Message-ID: <87886.patch.2eb247563bac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackage.bleak: init at 0.6.2
+Date: Fri, 15 May 2020 11:59:21 +0000
+Message-ID: <87886.patch.070294be9733@nixpkgs.nixlore.dev>
 In-Reply-To: <87886@nixpkgs.nixlore.dev>
 References: <87886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87886/commits/2eb247563bacce95a7f6694a7860fc527c47b04b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87886/commits/070294be97334a8af5199d927a700da4be4900b7
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/txdbus/default.nix         | 22 +++++++++++++++++++
+ .../python-modules/bleak/default.nix          | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/txdbus/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bleak/default.nix
 
-diff --git a/pkgs/development/python-modules/txdbus/default.nix b/pkgs/development/python-modules/txdbus/default.nix
+diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
 new file mode 100644
-index 000000000000..0fbe4900f9e5
+index 000000000000..559fd33e8eb0
 --- /dev/null
-+++ b/pkgs/development/python-modules/txdbus/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi, six, twisted }:
++++ b/pkgs/development/python-modules/bleak/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, buildPythonPackage, isPy3k, fetchPypi, bluez, txdbus, pytest, pytestcov }:
 +
 +buildPythonPackage rec {
-+  pname = "txdbus";
-+  version = "1.1.0";
++  pname = "bleak";
++  version = "0.6.2";
++
++  disabled = !isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0z41n1ikpdvk0nm8dbyh6g9bg781q4j6hg2b09b5k4wdqm17zxbg";
++    sha256 = "1kmq2z3dhq6dd20i5w71gshjrfvyw0pkpnld8iib9ai2rz6a8aj0";
 +  };
 +
-+  propagatedBuildInputs = [ six twisted ];
-+  pythonImportsCheck = [ "txdbus" ];
++  postPatch = ''
++    # bleak checks BlueZ's version with a call to `bluetoothctl -v` twice
++    substituteInPlace bleak/__init__.py \
++      --replace \"bluetoothctl\" \"${bluez}/bin/bluetoothctl\"
++    substituteInPlace bleak/backends/bluezdbus/client.py \
++      --replace \"bluetoothctl\" \"${bluez}/bin/bluetoothctl\"
++  '';
++
++  propagatedBuildInputs = [ txdbus ];
++  checkInputs = [ pytest pytestcov ];
++
++  checkPhase = "AGENT_OS=linux py.test";
 +
 +  meta = with stdenv.lib; {
-+    description = "Native Python implementation of DBus for Twisted";
-+    homepage = "https://github.com/cocagne/txdbus";
++    description = "Bluetooth Low Energy platform Agnostic Klient for Python";
++    homepage = "https://github.com/hbldh/bleak";
 +    license = licenses.mit;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ geistesk ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 513b5876bf0f..5f6afccb3409 100644
+index 5f6afccb3409..d8e68c9e6e4b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5945,6 +5945,8 @@ in {
+@@ -2095,6 +2095,8 @@ in {
  
-   txtorcon = callPackage ../development/python-modules/txtorcon { };
+   bleach = callPackage ../development/python-modules/bleach { };
  
-+  txdbus = callPackage ../development/python-modules/txdbus { };
++  bleak = callPackage ../development/python-modules/bleak { };
 +
-   tzlocal = callPackage ../development/python-modules/tzlocal { };
+   blinker = callPackage ../development/python-modules/blinker { };
  
-   u-msgpack-python = callPackage ../development/python-modules/u-msgpack-python { };
+   blockdiag = callPackage ../development/python-modules/blockdiag { };
