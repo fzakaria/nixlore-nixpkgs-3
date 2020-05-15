@@ -1,15 +1,18 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backport to 19.09: python: pytz: 2019.1 -> 2019.3
-Date: Fri, 15 May 2020 01:38:59 +0000
-Message-ID: <87767.c628975228@nixpkgs.nixlore.dev>
-In-Reply-To: <87767@nixpkgs.nixlore.dev>
-References: <87767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniserve: 0.6.0 -> 0.7.0
+Date: Fri, 15 May 2020 01:45:35 +0000
+Message-ID: <87852.c628976999@nixpkgs.nixlore.dev>
+In-Reply-To: <87852@nixpkgs.nixlore.dev>
+References: <87852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87767#issuecomment-628975228
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87852#issuecomment-628976999
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This causes a fairly large rebuild, hence why it was originally targeted against ``staging``. Why do you need this particular package? It's not a security fix. Can you override it just for a particular package?
+Result of `nixpkgs-review pr 87852` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- miniserve
