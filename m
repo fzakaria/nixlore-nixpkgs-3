@@ -1,32 +1,126 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.03] megasync 4.2.3.0 -> 4.3.0.9 (backport)
-Date: Fri, 15 May 2020 16:39:00 +0000
-Message-ID: <87901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] megasync: format with nixfmt
+Date: Fri, 15 May 2020 16:39:01 +0000
+Message-ID: <87901.patch.fd6368a88a20@nixpkgs.nixlore.dev>
+In-Reply-To: <87901@nixpkgs.nixlore.dev>
+References: <87901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87901/commits/fd6368a88a20e3e200fb003d5d165f46a6dfe1f0
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Megasync does not currently build on 20.03
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 5e55ebb2b40910a970a8562c1ab434e47f8dc838)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87901
-base-commit: a8650ff909b4bdd3aa4c8b8f2cd30819a5c83cdd
+ pkgs/applications/misc/megasync/default.nix | 78 +++++++--------------
+ 1 file changed, 25 insertions(+), 53 deletions(-)
+
+diff --git a/pkgs/applications/misc/megasync/default.nix b/pkgs/applications/misc/megasync/default.nix
+index 6e51e3cda762..5de4cb002dcd 100644
+--- a/pkgs/applications/misc/megasync/default.nix
++++ b/pkgs/applications/misc/megasync/default.nix
+@@ -1,28 +1,6 @@
+-{ stdenv
+-, autoconf
+-, automake
+-, c-ares
+-, cryptopp
+-, curl
+-, doxygen
+-, fetchFromGitHub
+-, ffmpeg
+-, libmediainfo
+-, libraw
+-, libsodium
+-, libtool
+-, libuv
+-, libzen
+-, lsb-release
+-, mkDerivation
+-, pkgconfig
+-, qtbase
+-, qttools
+-, sqlite
+-, swig
+-, unzip
+-, wget
+-}:
++{ stdenv, autoconf, automake, c-ares, cryptopp, curl, doxygen, fetchFromGitHub
++, ffmpeg, libmediainfo, libraw, libsodium, libtool, libuv, libzen, lsb-release
++, mkDerivation, pkgconfig, qtbase, qttools, sqlite, swig, unzip, wget }:
+ 
+ mkDerivation rec {
+   pname = "megasync";
+@@ -36,15 +14,8 @@ mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    doxygen
+-    lsb-release
+-    pkgconfig
+-    qttools
+-    swig
+-  ];
++  nativeBuildInputs =
++    [ autoconf automake doxygen lsb-release pkgconfig qttools swig ];
+   buildInputs = [
+     c-ares
+     cryptopp
+@@ -85,21 +56,21 @@ mkDerivation rec {
+   '';
+ 
+   configureFlags = [
+-          "--disable-examples"
+-          "--disable-java"
+-          "--disable-php"
+-          "--enable-chat"
+-          "--with-cares"
+-          "--with-cryptopp"
+-          "--with-curl"
+-          "--with-ffmpeg"
+-          "--without-freeimage"  # unreferenced even when found
+-          "--without-readline"
+-          "--without-termcap"
+-          "--with-sodium"
+-          "--with-sqlite"
+-          "--with-zlib"
+-    ];
++    "--disable-examples"
++    "--disable-java"
++    "--disable-php"
++    "--enable-chat"
++    "--with-cares"
++    "--with-cryptopp"
++    "--with-curl"
++    "--with-ffmpeg"
++    "--without-freeimage" # unreferenced even when found
++    "--without-readline"
++    "--without-termcap"
++    "--with-sodium"
++    "--with-sqlite"
++    "--with-zlib"
++  ];
+ 
+   postConfigure = ''
+     cd ../..
+@@ -114,10 +85,11 @@ mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "Easy automated syncing between your computers and your MEGA Cloud Drive";
+-    homepage    = https://mega.nz/;
+-    license     = licenses.unfree;
+-    platforms   = [ "i686-linux" "x86_64-linux" ];
++    description =
++      "Easy automated syncing between your computers and your MEGA Cloud Drive";
++    homepage = "https://mega.nz/";
++    license = licenses.unfree;
++    platforms = [ "i686-linux" "x86_64-linux" ];
+     maintainers = [ maintainers.michojel ];
+   };
+ }
