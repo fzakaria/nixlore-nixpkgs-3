@@ -1,17 +1,25 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoshimi: 1.7.0.1 -> 1.7.1
-Date: Fri, 15 May 2020 15:13:49 +0000
-Message-ID: <87572.c629294669@nixpkgs.nixlore.dev>
-In-Reply-To: <87572@nixpkgs.nixlore.dev>
-References: <87572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-build-uncached: init at 0.1.1
+Date: Fri, 15 May 2020 16:25:04 +0000
+Message-ID: <87575.rc425912353@nixpkgs.nixlore.dev>
+In-Reply-To: <87575.patch.021662cf1357@nixpkgs.nixlore.dev>
+References: <87575@nixpkgs.nixlore.dev> <87575.patch.021662cf1357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87572#issuecomment-629294669
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87575#discussion_r425912353
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that `infamousPlugins` has the same error and it might be from the minor bump of lv2 that breaks API: #86985
+> diff --git a/pkgs/development/tools/misc/nix-build-uncached/default.nix b/pkgs/development/tools/misc/nix-build-uncached/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, buildGoPackage, fetchFromGitHub, nix, makeWrapper }:
+> +
+> +buildGoPackage rec {
 
-Exemple fix: https://github.com/openAVproductions/openAV-ArtyFX/commit/6010d1a6034ea684cc2edb22021f034122ccf814
+```suggestion
+buildGoModule rec {
+```
+
+and then set `vendorSha256 = null;`
