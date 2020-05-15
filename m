@@ -1,35 +1,33 @@
-From: "Franklin Yu" <franklinyu@google.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add note for necessary step of setting password
-Date: Fri, 15 May 2020 05:25:27 +0000
-Message-ID: <87863.patch.69f6ca7421ad@nixpkgs.nixlore.dev>
-In-Reply-To: <87863@nixpkgs.nixlore.dev>
-References: <87863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] todoman: Make it not reference glibLocale which is ~210Mb in closure size
+Date: Fri, 15 May 2020 05:28:56 +0000
+Message-ID: <87864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87863/commits/69f6ca7421ada0559cbfe3a60e3ca41db009011d
-X-GitHub-Login: FranklinYu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87864
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/installation/installing.xml | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index 673df8f2e4c4..41862e8c5698 100644
---- a/nixos/doc/manual/installation/installing.xml
-+++ b/nixos/doc/manual/installation/installing.xml
-@@ -442,7 +442,11 @@ Retype new UNIX password: ***</screen>
-       <para>
-        For unattended installations, it is possible to use
-        <command>nixos-install --no-root-passwd</command> in order to disable
--       the password prompt entirely.
-+       the password prompt entirely. Note that at least one user with valid
-+       password is required; you can do this later with
-+       <command>chpasswd --root /mnt</command> (unattended version for
-+       <command>passwd</command>). Be aware of security implication of setting
-+       password non-interactively.
-       </para>
-      </note>
-     </para>
+`todoman` references `glibLocales` which is ~210Mb in size. This PR removes this reference. I have no idea why the original maintainer has reached the conclusion it is needed. I tested it thoroughly and everything seems ok without the wrapping which I removed.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87864
+base-commit: f6bfb371cba2b5a02f200c2747c1fe2c72bd782f
