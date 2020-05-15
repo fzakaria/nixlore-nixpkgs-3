@@ -1,52 +1,35 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nVidia prime results in missing symbols
-Date: Fri, 15 May 2020 03:13:27 +0000
-Message-ID: <87859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r-statmod: Add libiconv to buildInputs
+Date: Fri, 15 May 2020 03:24:38 +0000
+Message-ID: <87860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87859
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87860
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When I try to run
-```
-$ LD_DEBUG=libs __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia glxinfo
-```
+###### Motivation for this change
 
-It fails apparently due to missing symbols:
-```
-(...)
-      4645:     /nix/store/p83sv8s88ba6sys2k90i7qd4a5m56f39-nvidia-x11-440.82-5.4.39/lib/libnvidia-glcore.so.440.82: error: symbol lookup error: undefined symbol: ErrorF (fatal)
-      4645:     /nix/store/9hy6c2hv8lcwc6clnc1p2jf09cs5q9dp-glibc-2.30/lib/libpthread.so.0: error: symbol lookup error: undefined symbol: pthread_setname_np, version GLIBC_2.2.5 (fatal)
-(...)
-```
+Fixes build failure with `ld: library not found for -liconv`.
 
-**To Reproduce**
-1. Enable nVidia prime
-2. Set video drivers `services.xserver.videoDrivers = [ "modesetting" "nvidia" ]``
-3. Add mesa to extraPackages to get iGPU acceleration `hardware.opengl.extraPackages = [ pkgs.mesa_drivers ];`
+Similar to #82504.
 
-**Expected behavior**
-Render offloading works
+###### Things done
 
-**Notify maintainers**
-@baracoder 
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.39, NixOS, 20.03.1822.5adf2a6c116 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.03.1822.5adf2a6c116"`
- - channels(mpiechotka): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87859
+GitHub: https://github.com/NixOS/nixpkgs/pull/87860
+base-commit: d0ef94bfd80a376528a3e06a8946f0e1300596c0
