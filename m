@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] kernel: enable module signing
-Date: Fri, 15 May 2020 02:17:21 +0000
-Message-ID: <87426.rc425529012@nixpkgs.nixlore.dev>
-In-Reply-To: <87426.patch.35f733f1bbca@nixpkgs.nixlore.dev>
-References: <87426@nixpkgs.nixlore.dev> <87426.patch.35f733f1bbca@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2020 02:26:55 +0000
+Message-ID: <87426.rc425531384@nixpkgs.nixlore.dev>
+In-Reply-To: <87426.rc425529012@nixpkgs.nixlore.dev>
+References: <87426@nixpkgs.nixlore.dev> <87426.rc425529012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87426#discussion_r425529012
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87426#discussion_r425531384
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        done
 > +
 
-With the private signing key in the store, wouldn't this allow anyone on the system to sign arbitrary modules?
+I thought it wouldn't be as much of a problem as the certs are generated on every kernel build since we don't supply one by default.
+
+I also assumed that derivations in /nix/store wouldn't be writable by other things (if that's compromised I don't think anything I could do would be much better).
