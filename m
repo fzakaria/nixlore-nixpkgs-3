@@ -1,59 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell packages that depend on the same C libraries as a dependency fail to build on darwin.
-Date: Fri, 15 May 2020 10:14:50 +0000
-Message-ID: <87880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grimshot: init at 2020-05-08
+Date: Fri, 15 May 2020 10:15:00 +0000
+Message-ID: <87831.rc425704379@nixpkgs.nixlore.dev>
+In-Reply-To: <87831.patch.ddb3f86c7b27@nixpkgs.nixlore.dev>
+References: <87831@nixpkgs.nixlore.dev> <87831.patch.ddb3f86c7b27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87880
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87831#discussion_r425704379
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/tools/graphics/grimshot/default.nix b/pkgs/tools/graphics/grimshot/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  # after sway-1.5 this may be switched to sway-unwrapped.src
+> +  src = fetchFromGitHub {
+> +    owner = "swaywm";
+> +    repo = "sway";
+> +    # latest change to contrib/grimshot*
+> +    rev = "b1d08db5f5112ab562f89564825e3e791b0682c4";
+> +    sha256 = "1j9wk2m79grhjxyx8fzgcza0virlkansl2fvlvjszk526i0igri6";
+> +  };
 
-Haskell packages that depend on the same C libraries as a dependency fail to build on darwin.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-
-```
-macos$ git clone https://gist.github.com/roberth/39e450b211a485ae8418107781d3e56f
-macos$ cd 39e450b211a485ae8418107781d3e56f/
-macos$ nix-build --arg 'pkgs' 'import ~/nixpkgs {}'
-building '/nix/store/s8dnpd1gh0pn5ds839zql3xlbzlnn9m3-example-0.1.0.0.drv'...
-setupCompilerEnvironmentPhase
-Build with /nix/store/blamkv8vbxc4nyzs61llligwi1bz9v4f-ghc-8.8.3.
-ln: failed to create symbolic link '/nix/store/9l6986vbhzr0q3j42pgy3pc49h02xnlv-example-0.1.0.0/lib/links/libboost_context.dylib': File exists
-builder for '/nix/store/s8dnpd1gh0pn5ds839zql3xlbzlnn9m3-example-0.1.0.0.drv' failed with exit code 1
-error: build of '/nix/store/s8dnpd1gh0pn5ds839zql3xlbzlnn9m3-example-0.1.0.0.drv' failed
-```
-
-See [gist](https://gist.github.com/roberth/39e450b211a485ae8418107781d3e56f)
-
-**Expected behavior**
-
-A successful build
-
-**Additional context**
-
-PR available #87881
-
-**Notify maintainers**
-
-@peti 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - haskellPackages
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/87880
+Are there major issues with grimshot from Sway 1.4?
