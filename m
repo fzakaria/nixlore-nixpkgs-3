@@ -1,32 +1,15 @@
 From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/acme: more 20.03 release notes updates
-Date: Fri, 15 May 2020 22:31:45 +0000
-Message-ID: <87911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Merge pull request #1 from NixOS/master
+Date: Fri, 15 May 2020 22:31:46 +0000
+Message-ID: <87911.patch.1c81622853f0@nixpkgs.nixlore.dev>
+In-Reply-To: <87911@nixpkgs.nixlore.dev>
+References: <87911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87911/commits/1c81622853f0702d67c45a1618738b98870af6c1
 X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Failures during 20.03 upgrade.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/87911
-base-commit: 32b8ed738096bafb4cdb7f70347a0f63f9f40151
+[nixlore: commit 1c81622853f0702d67c45a1618738b98870af6c1 is a merge and has no patch of its own.]
