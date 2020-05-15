@@ -1,15 +1,22 @@
-From: "kolloch" <kolloch@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python2Packages.nixpart0 doesn't build
-Date: Fri, 15 May 2020 06:49:18 +0000
-Message-ID: <86403.c629062375@nixpkgs.nixlore.dev>
-In-Reply-To: <86403@nixpkgs.nixlore.dev>
-References: <86403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webcamoid: init at 8.7.1
+Date: Fri, 15 May 2020 10:55:36 +0000
+Message-ID: <86261.rc425723927@nixpkgs.nixlore.dev>
+In-Reply-To: <86261.patch.06ac702738a7@nixpkgs.nixlore.dev>
+References: <86261@nixpkgs.nixlore.dev> <86261.patch.06ac702738a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86403#issuecomment-629062375
-X-GitHub-Login: kolloch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86261#discussion_r425723927
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this ancient stuff is hard to fix, the dependent code should probably be based on the newer nixpart.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6496,6 +6496,12 @@
+>      githubId = 353885;
+>      name = "Rob Vermaas";
+>    };
+> +  robaca = {
+
+Please add in a separate commit before the package addition.
