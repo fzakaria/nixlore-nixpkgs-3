@@ -1,73 +1,17 @@
-From: "geistesk" <github.jyf300hj@0x21.biz>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackage.bleak: init at 0.6.2
-Date: Fri, 15 May 2020 11:59:21 +0000
-Message-ID: <87886.patch.070294be9733@nixpkgs.nixlore.dev>
-In-Reply-To: <87886@nixpkgs.nixlore.dev>
-References: <87886@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_alot:_0.9_=E2=86=92_0.9.1?=
+Date: Fri, 15 May 2020 12:00:02 +0000
+Message-ID: <87803.c629195224@nixpkgs.nixlore.dev>
+In-Reply-To: <87803@nixpkgs.nixlore.dev>
+References: <87803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87886/commits/070294be97334a8af5199d927a700da4be4900b7
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87803#issuecomment-629195224
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bleak/default.nix          | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/bleak/default.nix
+> Thanks for this change. Would you like to become the maintainer of this package? I'm no longer a user of `alot` and don't have the resources to _maintain_ this package. Feel free to alter `maintainers` and change our names or at least drop mine.
 
-diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
-new file mode 100644
-index 000000000000..559fd33e8eb0
---- /dev/null
-+++ b/pkgs/development/python-modules/bleak/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, buildPythonPackage, isPy3k, fetchPypi, bluez, txdbus, pytest, pytestcov }:
-+
-+buildPythonPackage rec {
-+  pname = "bleak";
-+  version = "0.6.2";
-+
-+  disabled = !isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1kmq2z3dhq6dd20i5w71gshjrfvyw0pkpnld8iib9ai2rz6a8aj0";
-+  };
-+
-+  postPatch = ''
-+    # bleak checks BlueZ's version with a call to `bluetoothctl -v` twice
-+    substituteInPlace bleak/__init__.py \
-+      --replace \"bluetoothctl\" \"${bluez}/bin/bluetoothctl\"
-+    substituteInPlace bleak/backends/bluezdbus/client.py \
-+      --replace \"bluetoothctl\" \"${bluez}/bin/bluetoothctl\"
-+  '';
-+
-+  propagatedBuildInputs = [ txdbus ];
-+  checkInputs = [ pytest pytestcov ];
-+
-+  checkPhase = "AGENT_OS=linux py.test";
-+
-+  meta = with stdenv.lib; {
-+    description = "Bluetooth Low Energy platform Agnostic Klient for Python";
-+    homepage = "https://github.com/hbldh/bleak";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ geistesk ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f6afccb3409..d8e68c9e6e4b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2095,6 +2095,8 @@ in {
- 
-   bleach = callPackage ../development/python-modules/bleach { };
- 
-+  bleak = callPackage ../development/python-modules/bleak { };
-+
-   blinker = callPackage ../development/python-modules/blinker { };
- 
-   blockdiag = callPackage ../development/python-modules/blockdiag { };
+Yes, I use it as my daily driver at least for private mails, so I definitely want alot to keep running smoothly on NixOS. I will update the maintainers field accordingly.
