@@ -1,15 +1,16 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb-connector-c: 3.1.7 -> 3.1.8
-Date: Fri, 15 May 2020 17:43:56 +0000
-Message-ID: <87891.c629392207@nixpkgs.nixlore.dev>
-In-Reply-To: <87891@nixpkgs.nixlore.dev>
-References: <87891@nixpkgs.nixlore.dev>
+Subject: Re: firefox-wayland cannot be started if it is already running
+Date: Fri, 15 May 2020 17:43:58 +0000
+Message-ID: <87895.c629392235@nixpkgs.nixlore.dev>
+In-Reply-To: <87895@nixpkgs.nixlore.dev>
+References: <87895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87891#issuecomment-629392207
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87895#issuecomment-629392235
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something seems to have gone wrong here. Was this based off of staging or something?
+@andir are you sure about that? i'm finding neither `MOZ_ENABLE_WAYLAND` or `MOZ_DBUS_REMOTE` in `pkgs/application/networking/browsers/firefox`
+neither do i see it in the generated `firefox.desktop` file or the wrapper that is `$out/bin/firefox`
