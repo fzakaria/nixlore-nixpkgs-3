@@ -1,55 +1,34 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox-wayland cannot be started if it is already running
-Date: Fri, 15 May 2020 15:23:08 +0000
-Message-ID: <87895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 0.41.1 -> 0.41.3
+Date: Fri, 15 May 2020 15:24:29 +0000
+Message-ID: <87896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87895
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87896
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-running `firefox` when firefox is already open fails
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env -iA nixpkgs.firefox-wayland` (in a wayland environment, in my case, `sway`)
-2. `firefox` or `xdg-open https://nixos.org`
+###### Things done
 
-**Expected behavior**
-firefox to open
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Screenshots**
-![2020-05-15T17:11:45,386625390+02:00](https://user-images.githubusercontent.com/30512529/82066036-30d6c680-96cf-11ea-9092-a3917206bc1d.png)
-
-**Additional context**
-[this](https://www.guyrutenberg.com/2020/03/21/xdg-open-fails-when-using-firefox-under-wayland/) didn't help
-i suspect firefox isn't listening on dbus
-
-**Notify maintainers**
-@andir
-
-**Metadata**
-  doesn't seem particularly relevant
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.0-rc4, NixOS, 20.09.git.989228702ef (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `""`
- - channels(evils): `"nixos-20.09pre225673.8ba41a1e149, nixos-stable-20.03.1866.a7c70f2e10b, nixos-unstable-small-20.09pre225882.e4d710b1c94, nixpkgs-20.09pre225882.e4d710b1c94"`
- - nixpkgs: `/home/evils/.nix-defexpr/channels/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: firefox-wayland
-# a list of nixos modules affected by the problem
-module:
-```
+/nix/store/3vzqcldzy9mw7ikqhbsigl34yj1f3wym-starship-0.41.1	  40.1M
+/nix/store/bqj7a9bm8dw3ra2azg48r9byi87fq23g-starship-0.41.3	  40.1M
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87895
+GitHub: https://github.com/NixOS/nixpkgs/pull/87896
+base-commit: 7319061eef4fc9acafa0f67b6b38b79ef465e556
