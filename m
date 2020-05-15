@@ -1,33 +1,40 @@
-From: "CheariX" <CheariX@users.noreply.github.com>
+From: "Christian Mainka" <Christian.Mainka@rub.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joplin-desktop: 1.0.201 -> 1.0.207
-Date: Fri, 15 May 2020 15:40:40 +0000
-Message-ID: <87898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joplin-desktop: 1.0.201 -> 1.0.207
+Date: Fri, 15 May 2020 15:40:41 +0000
+Message-ID: <87898.patch.1148520c99a3@nixpkgs.nixlore.dev>
+In-Reply-To: <87898@nixpkgs.nixlore.dev>
+References: <87898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87898/commits/1148520c99a3dbac00c546475ac1ceedb403c9e8
 X-GitHub-Login: CheariX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New version release. (Edit: 1.0.207 is a pre-release)
-Simply chaged version and hash.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87898
-base-commit: 7319061eef4fc9acafa0f67b6b38b79ef465e556
+ pkgs/applications/misc/joplin-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index 3c84588530cc..23294a820a11 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "joplin-desktop";
+-  version = "1.0.201";
++  version = "1.0.207";
+   desktopItem = makeDesktopItem {
+      name = "Joplin";
+      exec = "joplin-desktop";
+@@ -13,7 +13,7 @@ in appimageTools.wrapType2 rec {
+   name = "${pname}-${version}";
+   src = fetchurl {
+     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.AppImage";
+-    sha256 = "060dkgamsv59vgslqyjfh1g8wg3nldrvfb9lf0y9sxjlbsv8bc55";
++    sha256 = "1icl3h2xmpmfh450kvvw0zjc4mnpmghwf02wbcjs4r9x0z371wjn";
+   };
+ 
+ 
