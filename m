@@ -1,13 +1,13 @@
-From: "robaca" <robaca@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] webcamoid: init at 8.7.1
-Date: Fri, 15 May 2020 14:16:41 +0000
-Message-ID: <86261.rc425832450@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2020 14:19:45 +0000
+Message-ID: <86261.rc425834557@nixpkgs.nixlore.dev>
 In-Reply-To: <86261.rc425723927@nixpkgs.nixlore.dev>
 References: <86261@nixpkgs.nixlore.dev> <86261.rc425723927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86261#discussion_r425832450
-X-GitHub-Login: robaca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86261#discussion_r425834557
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  robaca = {
 
-Is this just general best practice or do I have to create a new PR? Might have overread this in the docs.
+No need for a new PR, just rewrite the commit history.
