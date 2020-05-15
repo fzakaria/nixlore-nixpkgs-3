@@ -1,71 +1,77 @@
 From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] go-modules: Add a regenGoMod option to run go tidy
-Date: Fri, 15 May 2020 02:02:27 +0000
-Message-ID: <87855.patch.495e35e0b3f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] gomuks: Use regenGoMod instead of a patch.
+Date: Fri, 15 May 2020 02:02:28 +0000
+Message-ID: <87855.patch.383b9e9ba2c4@nixpkgs.nixlore.dev>
 In-Reply-To: <87855@nixpkgs.nixlore.dev>
 References: <87855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87855/commits/495e35e0b3f4b2efda6d5dfceffe70c592ba3d4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87855/commits/383b9e9ba2c4c780b690e3ad82d308095aa356a2
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/go-modules/generic/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ .../instant-messengers/gomuks/default.nix     |  8 +++-----
+ .../instant-messengers/gomuks/gomod.patch     | 20 -------------------
+ 2 files changed, 3 insertions(+), 25 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/gomuks/gomod.patch
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index 9baeefe1b2cb..3cb62209de9a 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -20,6 +20,8 @@
- , vendorSha256 ? null
- # Whether to delete the vendor folder supplied with the source.
- , deleteVendor ? false
-+# Lots of packages don't have a good go.mod file, this regenerates it and uses it for downloading & building.
-+, regenGoMod ? false
+diff --git a/pkgs/applications/networking/instant-messengers/gomuks/default.nix b/pkgs/applications/networking/instant-messengers/gomuks/default.nix
+index c58940c6c32c..ed13a1172276 100644
+--- a/pkgs/applications/networking/instant-messengers/gomuks/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gomuks/default.nix
+@@ -4,9 +4,6 @@ buildGoModule rec {
+   pname = "gomuks";
+   version = "2020-03-20";
  
- , modSha256 ? null
+-  goPackagePath = "maunium.net/go/gomuks";
+-  patches = [ ./gomod.patch ];
+-
+   src = fetchFromGitHub {
+     owner = "tulir";
+     repo = pname;
+@@ -14,7 +11,8 @@ buildGoModule rec {
+     sha256 = "0f7i88vrvl1xl4hmjplq3wwihqwijbgxy6nk5fkvc8pfmm5hsjcs";
+   };
  
-@@ -47,6 +49,7 @@ let
-   removeExpr = refs: ''remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}'';
+-  vendorSha256 = "0awiw41nzgp4gj9fd8lcgk880aa07n535jksn0ya1cmsgavcfbvc";
++  vendorSha256 = "0paaqiycgp8xg5kz4inqvxxgqjrn8i6qj2yh6yw377l7h6frf4yc";
++  regenGoMod = true;
  
-   deleteFlag = if deleteVendor then "true" else "false";
-+  regenFlag = if regenGoMod then "true" else "false";
- 
-   go-modules = if vendorSha256 != null then go.stdenv.mkDerivation (let modArgs = {
- 
-@@ -83,6 +86,10 @@ let
-         rm -rf vendor
-       fi
- 
-+      if [ ${regenFlag} == "true" ]; then
-+        go mod tidy
-+      fi
-+
-       if [ -e vendor ]; then
-         echo "vendor folder exists, please set 'vendorSha256=null;' or 'deleteVendor=true;' in your expression"
-         exit 10
-@@ -90,6 +97,10 @@ let
-       go mod vendor
-       mkdir -p vendor
- 
-+      if [ ${regenFlag} == "true" ]; then
-+        cp go.mod vendor/go.mod
-+      fi
-+
-       runHook postBuild
-     '';
- 
-@@ -130,6 +141,9 @@ let
-       if [ -n "${go-modules}" ]; then 
-           rm -rf vendor
-           ln -s ${go-modules} vendor
-+          if [ ${regenFlag} == "true" ]; then
-+            cp -f vendor/go.mod go.mod
-+          fi
-       fi
- 
-       runHook postConfigure
+   postInstall = ''
+     cp -r ${
+@@ -38,4 +36,4 @@ buildGoModule rec {
+     maintainers = with maintainers; [ tilpner emily ];
+     platforms = platforms.unix;
+   };
+-}
+\ No newline at end of file
++}
+diff --git a/pkgs/applications/networking/instant-messengers/gomuks/gomod.patch b/pkgs/applications/networking/instant-messengers/gomuks/gomod.patch
+deleted file mode 100644
+index ca8a32a4d2fb..000000000000
+--- a/pkgs/applications/networking/instant-messengers/gomuks/gomod.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index 75d4a09..ef2a7ef 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -9,13 +9,14 @@ require (
+- 	github.com/lithammer/fuzzysearch v1.1.0
+- 	github.com/lucasb-eyer/go-colorful v1.0.3
+- 	github.com/mattn/go-runewidth v0.0.8
+-+	github.com/nu7hatch/gouuid v0.0.0-20131221200532-179d4d0c4d8d // indirect
+- 	github.com/petermattis/goid v0.0.0-20180202154549-b0b1615b78e5 // indirect
+- 	github.com/pkg/errors v0.9.1
+- 	github.com/rivo/uniseg v0.1.0
+- 	github.com/russross/blackfriday/v2 v2.0.1
+- 	github.com/sasha-s/go-deadlock v0.2.0
+- 	github.com/shurcooL/sanitized_anchor_name v1.0.0 // indirect
+--	github.com/stretchr/testify v1.5.1
+-+    github.com/stretchr/testify v1.3.0
+- 	go.etcd.io/bbolt v1.3.3
+- 	golang.org/x/image v0.0.0-20200119044424-58c23975cae1
+- 	golang.org/x/net v0.0.0-20200324143707-d3edc9973b7e
