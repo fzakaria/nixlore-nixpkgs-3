@@ -1,20 +1,28 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grimshot: init at 2020-05-08
-Date: Fri, 15 May 2020 10:25:29 +0000
-Message-ID: <87831.r412520398@nixpkgs.nixlore.dev>
-In-Reply-To: <87831@nixpkgs.nixlore.dev>
-References: <87831@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2020 10:28:58 +0000
+Message-ID: <87831.rc425711608@nixpkgs.nixlore.dev>
+In-Reply-To: <87831.rc425704379@nixpkgs.nixlore.dev>
+References: <87831@nixpkgs.nixlore.dev> <87831.rc425704379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87831#pullrequestreview-412520398
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87831#discussion_r425711608
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/graphics/grimshot/default.nix b/pkgs/tools/graphics/grimshot/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  # after sway-1.5 this may be switched to sway-unwrapped.src
+> +  src = fetchFromGitHub {
+> +    owner = "swaywm";
+> +    repo = "sway";
+> +    # latest change to contrib/grimshot*
+> +    rev = "b1d08db5f5112ab562f89564825e3e791b0682c4";
+> +    sha256 = "1j9wk2m79grhjxyx8fzgcza0virlkansl2fvlvjszk526i0igri6";
+> +  };
 
-I once looked into this but seem to have forgotten about it or dropped it for some reason. My plan was to add a package `sway-contrib` with all scripts from the `contrib` directory. I just pushed the latest version I could find here: https://github.com/primeos/nixpkgs/commit/2b079e57ddd470db7ea28debb8066035eb5ab10c
-Could you have a look at this and maybe finish it (IIRC I never tested it and some dependencies are most likely still missing)? Feel free to use `--reset-author` on my existing commit ;)
-
-**Edit:** Ideally all scripts should work with `nix-shell --pure` (forgot to mention that :o).
+there were a bunch of improvements 2 weeks ago
+a man page was also added
