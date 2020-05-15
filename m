@@ -1,17 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "goertzenator" <goertzenator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] melpa-packages: 2020-05-11
-Date: Fri, 15 May 2020 11:03:48 +0000
-Message-ID: <87409.c629173621@nixpkgs.nixlore.dev>
-In-Reply-To: <87409@nixpkgs.nixlore.dev>
-References: <87409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces-scripted: fix dhcpcd when mac address set
+Date: Fri, 15 May 2020 13:15:11 +0000
+Message-ID: <87116.c629229535@nixpkgs.nixlore.dev>
+In-Reply-To: <87116@nixpkgs.nixlore.dev>
+References: <87116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87409#issuecomment-629173621
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87116#issuecomment-629229535
+X-GitHub-Login: goertzenator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've updated my PR using it and also mentioned it in melpa/elpa-packages.nix so the next soul could find it.
+Thanks, I was finally able to try your suggested work-around but it did not work for me.  Possibly because I'm working on a bridge that may not yet exist when systemd wants to set its MAC address.
 
-Cool, thanks!
+I should probably attempt a pure `networkd` setup to see if that works for me, but I have some learning to do before attempting that. (I wasn't even aware of it until your last message).
