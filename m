@@ -1,19 +1,19 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pytest: 5.3.5 -> 5.4.1
-Date: Fri, 15 May 2020 14:50:50 +0000
-Message-ID: <86735.r412717826@nixpkgs.nixlore.dev>
-In-Reply-To: <86735@nixpkgs.nixlore.dev>
-References: <86735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2020.04.05 -> 2020.06.12
+Date: Fri, 15 May 2020 16:34:14 +0000
+Message-ID: <86592.r412799772@nixpkgs.nixlore.dev>
+In-Reply-To: <86592@nixpkgs.nixlore.dev>
+References: <86592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86735#pullrequestreview-412717826
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86592#pullrequestreview-412799772
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM. Didn't build. ``nix-review`` doesn't work because of merge conflicts.
+Tested it with graalvm11-ee and looks fine. Good catch with the buildInputs
 
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
