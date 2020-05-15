@@ -1,20 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govc: 0.21.0 -> 0.22.1
-Date: Fri, 15 May 2020 16:52:33 +0000
-Message-ID: <87893.rc425927822@nixpkgs.nixlore.dev>
-In-Reply-To: <87893.rc425891264@nixpkgs.nixlore.dev>
-References: <87893@nixpkgs.nixlore.dev> <87893.rc425891264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomachine-client: Add archive.org to source urls
+Date: Fri, 15 May 2020 16:53:28 +0000
+Message-ID: <87843.merged.1589561608@nixpkgs.nixlore.dev>
+In-Reply-To: <87843@nixpkgs.nixlore.dev>
+References: <87843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87893#discussion_r425927822
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87843
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/govc/default.nix b/pkgs/tools/virtualization/govc/default.nix
-> @@ -1,8 +1,10 @@
-> +
-> +
-
-oops!
+Merged into master as ecb1d7de2966ebcd5de129af6ce738925fded1e0.
