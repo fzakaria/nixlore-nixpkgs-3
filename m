@@ -1,18 +1,32 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbox: Use python3 instead of python2
-Date: Fri, 15 May 2020 22:22:25 +0000
-Message-ID: <87846.c629529421@nixpkgs.nixlore.dev>
-In-Reply-To: <87846@nixpkgs.nixlore.dev>
-References: <87846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/acme: more 20.03 release notes updates
+Date: Fri, 15 May 2020 22:31:45 +0000
+Message-ID: <87911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87846#issuecomment-629529421
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87911
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl I tried to implement your requested change but I ran into two problems
+###### Motivation for this change
+Failures during 20.03 upgrade.
 
-* The patch from the PR you linked doesn't apply to the tarball nixpkgs uses. I tried to switch over our `src` to pull from GitHub, but then we need an additional `./bootstrap` command, which doesn't seem to play nicely with the `autoreconfHook`?
-* The PR patch includes a rename which doesn't work with fetchpatch (https://github.com/NixOS/nixpkgs/issues/32084). Indeed when I do a build with `-K` and look in the build dir, files are not correctly renamed. Note that we don't actually need the part of the patch that renames, since it's about using autoconf to set the Python shebangs, which we modify ourselves anyway.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87911
+base-commit: 32b8ed738096bafb4cdb7f70347a0f63f9f40151
