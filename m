@@ -1,19 +1,33 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "cryptix" <cryptix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] skopeo: 0.2.0 -> 1.0.0, don't set policy and tmpdir during build
-Date: Fri, 15 May 2020 09:28:47 +0000
-Message-ID: <87821.c629133612@nixpkgs.nixlore.dev>
-In-Reply-To: <87821@nixpkgs.nixlore.dev>
-References: <87821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopls: 0.4.0 -> 0.4.1
+Date: Fri, 15 May 2020 09:39:10 +0000
+Message-ID: <87876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87821#issuecomment-629133612
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87876
+X-GitHub-Login: cryptix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should instead work on Skopeo to improve its current configuration file management: they are working hard on rootless stuffs but a root account is required to use Skopeo out-of-the-box
+###### Motivation for this change
 
-This is a very good longer term goal, but in the mean time setting the policy to a built-in causing Skopeo to ignore `/etc/containers/policy.json` is the wrong call and completely inconsistent with the rest of the libpod/libcontainer ecosystem.
+Long list of [fixed issues in gopls](https://github.com/golang/go/milestone/146?closed=1). I don't want to toot the LSP horn too much but since this is a development tool, every editor wins.
 
-This issue is about more than just Skopeo, and more than just this one file. See https://github.com/containers/libpod/issues/6053.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87876
+base-commit: 730133e130a03f074b489b13ee2a3f3df8197b2f
