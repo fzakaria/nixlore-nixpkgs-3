@@ -1,23 +1,31 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-wayland cannot be started if it is already running
-Date: Fri, 15 May 2020 19:29:51 +0000
-Message-ID: <87895.c629439073@nixpkgs.nixlore.dev>
-In-Reply-To: <87895@nixpkgs.nixlore.dev>
-References: <87895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] gobject-introspection: clean-ups & build docs
+Date: Fri, 15 May 2020 19:35:45 +0000
+Message-ID: <87904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87895#issuecomment-629439073
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87904
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> with a firefox session started like this:
-> `nix-shell '<nixpkgs>' -p firefox --pure --command 'env MOZ_ENABLE_WAYLAND=1 firefox'`
+###### Motivation for this change
 
-by the fact i'm getting https://github.com/swaywm/wlroots/issues/1595 i'm fairly sure this resulted in an X11 firefox session
+###### Things done
 
-edit as to not pile on notifications:
-`nix-shell '<nixpkgs>' -p firefox-wayland --pure --command 'firefox'`
-yields
-`(firefox:3489): Gtk-WARNING **: 21:31:59.004: cannot open display: :1`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87904
+base-commit: 282cb2f8d6ca4bbd18eacfa5ca8a05481def71fa
