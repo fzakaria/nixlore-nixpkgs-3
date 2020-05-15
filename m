@@ -1,35 +1,40 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulseaudio: enable soxr (resampler) support
-Date: Fri, 15 May 2020 12:43:46 +0000
-Message-ID: <87889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulseaudio: enable soxr (resampler) support
+Date: Fri, 15 May 2020 12:43:47 +0000
+Message-ID: <87889.patch.e7d4b315daf7@nixpkgs.nixlore.dev>
+In-Reply-To: <87889@nixpkgs.nixlore.dev>
+References: <87889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87889/commits/e7d4b315daf79752a1d6df1754395f68fdb90484
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for additional resamplers.
-
-###### Things done
-
-Been running this on my system for a good while. The closure size increase is marginal (79.1M → 79.4M).
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87889
-base-commit: bf60834d6dfa41a87f357f48f74a56b718860be8
+ pkgs/servers/pulseaudio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+index b9fb104d5f6c..e15efd4b47d1 100644
+--- a/pkgs/servers/pulseaudio/default.nix
++++ b/pkgs/servers/pulseaudio/default.nix
+@@ -3,7 +3,7 @@
+ , xorg, libcap, alsaLib, glib, dconf
+ , avahi, libjack2, libasyncns, lirc, dbus
+ , sbc, bluez5, udev, openssl, fftwFloat
+-, speexdsp, systemd, webrtc-audio-processing
++, soxr, speexdsp, systemd, webrtc-audio-processing
+ 
+ , x11Support ? false
+ 
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     lib.optionals stdenv.isLinux [ libcap ];
+ 
+   buildInputs =
+-    [ libtool libsndfile speexdsp fftwFloat ]
++    [ libtool libsndfile soxr speexdsp fftwFloat ]
+     ++ lib.optionals stdenv.isLinux [ glib dbus ]
+     ++ lib.optionals stdenv.isDarwin [ CoreServices AudioUnit Cocoa ]
+     ++ lib.optionals (!libOnly) (
