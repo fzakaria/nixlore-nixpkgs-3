@@ -1,10 +1,12 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnupg22: reproducible build
-Date: Fri, 15 May 2020 20:33:53 +0000
-Message-ID: <87908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnupg22: reproducible build
+Date: Fri, 15 May 2020 20:33:54 +0000
+Message-ID: <87908.patch.1c4919ecf3f8@nixpkgs.nixlore.dev>
+In-Reply-To: <87908@nixpkgs.nixlore.dev>
+References: <87908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87908/commits/1c4919ecf3f845135fe6f19e89e20a8a1a31d555
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,25 +21,22 @@ Thus, the build date ends up in the documentation.
 
 Creating and populating `doc/defsincdate` with the the value of
 `SOURCE_DATE_EPOCH` provided by NixPkgs' stdEnv fixes this.
-
-###### Motivation for this change
-
-GnuPG build was not fully reproducible according to [r13y.com](https://r13y.com/diff/140a9642a0b950574206f6c5514036b9b82303add34553c60ceb16fa1c3561a3-f5f8344c2c1e5ba661ca4f371408b81329ca8db64814904b606b5890003bc94b.html)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87908
-base-commit: 16d7f7edae6847e7a792d79b533b245f71907f46
+ pkgs/tools/security/gnupg/22.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index 7c095cffa311..8220dafb1d23 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -53,6 +53,10 @@ stdenv.mkDerivation rec {
+     "--with-npth-prefix=${npth}"
+   ] ++ optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}";
+ 
++  preBuild = ''
++    echo $SOURCE_DATE_EPOCH > doc/defsincdate
++  '';
++
+   postInstall = if enableMinimal
+   then ''
+     rm -r $out/{libexec,sbin,share}
