@@ -1,19 +1,17 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Modify buildGoModules to use -mod=vendor instead of the go package cache.
-Date: Fri, 15 May 2020 00:01:01 +0000
-Message-ID: <86376.rc425493895@nixpkgs.nixlore.dev>
-In-Reply-To: <86376.rc425254396@nixpkgs.nixlore.dev>
-References: <86376@nixpkgs.nixlore.dev> <86376.rc425254396@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2020 00:10:45 +0000
+Message-ID: <86376.c628950678@nixpkgs.nixlore.dev>
+In-Reply-To: <86376@nixpkgs.nixlore.dev>
+References: <86376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376#discussion_r425493895
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376#issuecomment-628950678
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/documize-community/vendor.patch b/pkgs/servers/documize-community/vendor.patch
-> @@ -0,0 +1,2392 @@
-> +diff --git a/vendor/github.com/microcosm-cc/bluemonday/.coveralls.yml b/vendor/github.com/microcosm-cc/bluemonday/.coveralls.yml
+You can build the manual through release.nix, e.g. `nix-build nixos/release.nix -A manual.x86_64-linux`.
 
-Feel free to send a PR, everything that was manually patched was pretty gnarly.
+Alternatively, to check more things than just the manual, you can also build a "dummy" nixos system with `nix-build nixos/release.nix -A dummy`. This builds a basically empty nixos system, but that way, you can make sure you're not breaking basic nixos evaluation.
