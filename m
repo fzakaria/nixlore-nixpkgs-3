@@ -1,34 +1,39 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Alexander Tomokhov" <alexoundos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] youtube-viewer: 3.3.0 -> 3.7.5
-Date: Fri, 15 May 2020 08:11:20 +0000
-Message-ID: <87870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-viewer: 3.3.0 -> 3.7.5
+Date: Fri, 15 May 2020 08:11:21 +0000
+Message-ID: <87870.patch.46a0104bc940@nixpkgs.nixlore.dev>
+In-Reply-To: <87870@nixpkgs.nixlore.dev>
+References: <87870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87870/commits/46a0104bc9406a3aa6826b23cfec50df94c9114d
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 52ad14bbee1c44688acdffc6a3ac595b80adca15)
-
-###### Motivation for this change
-backport #84723
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87870
-base-commit: a7c70f2e10bc7efc93b2a7cd73ddd4084d7c0099
+ pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix b/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
+index 6a3ed466e8f7..ea05ecd299da 100644
+--- a/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
++++ b/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPerlPackage rec {
+   pname = "WWW-YoutubeViewer";
+-  version = "3.3.0";
++  version = "3.7.5";
+ 
+   src = fetchFromGitHub {
+     owner  = "trizen";
+     repo   = "youtube-viewer";
+     rev    = version;
+-    sha256 = "15xyrwv08fw8jmpydwzks26ipxnzliwddgyjcfqiaj0p7lwlhmx1";
++    sha256 = "1caz56sxy554avz2vdv9gm7gyqcq0gyixzrh5v9ixmg6vxif5d4f";
+   };
+ 
+   nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
