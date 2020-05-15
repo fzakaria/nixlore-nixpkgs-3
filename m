@@ -1,34 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb-connector-c: 3.1.7 -> 3.1.8
-Date: Fri, 15 May 2020 13:39:57 +0000
-Message-ID: <87891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb-connector-c: 3.1.7 -> 3.1.8
+Date: Fri, 15 May 2020 13:39:58 +0000
+Message-ID: <87891.patch.c1983f71a275@nixpkgs.nixlore.dev>
+In-Reply-To: <87891@nixpkgs.nixlore.dev>
+References: <87891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87891/commits/c1983f71a275f8d68ab8bbe9c99f5870235434db
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update mariadb connector-c to 3.1.8
-Changelog - https://mariadb.com/kb/en/mariadb-connector-c-318-changelog/
-
-сс @aanderse @flokli @Mic92
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87891
-base-commit: 282cb2f8d6ca4bbd18eacfa5ca8a05481def71fa
+ pkgs/servers/sql/mariadb/connector-c/3_1.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/connector-c/3_1.nix b/pkgs/servers/sql/mariadb/connector-c/3_1.nix
+index e3fc66045301..fb6835775fbf 100644
+--- a/pkgs/servers/sql/mariadb/connector-c/3_1.nix
++++ b/pkgs/servers/sql/mariadb/connector-c/3_1.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... } @ args:
+ 
+ callPackage ./. (args // {
+-  version = "3.1.7";
+-  sha256 = "16pmdms454jbralaw6rpx0rjlf2297p6h3q8wfk0n87kbn7vrxv4";
++  version = "3.1.8";
++  sha256 = "0yrzhsxmjiwkhchagx8dymzhvxl3k5h40wn9wpicqjvgjb9k8523";
+ })
