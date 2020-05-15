@@ -1,31 +1,39 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bs-platform: 7.3.1 -> 7.3.2
-Date: Fri, 15 May 2020 04:00:56 +0000
-Message-ID: <87862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bs-platform: 7.3.1 -> 7.3.2
+Date: Fri, 15 May 2020 04:00:57 +0000
+Message-ID: <87862.patch.90e5b2a44eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <87862@nixpkgs.nixlore.dev>
+References: <87862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87862/commits/90e5b2a44eb9c6bde33abaa6322b65fa78e45482
 X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87862
-base-commit: d0ef94bfd80a376528a3e06a8946f0e1300596c0
+ pkgs/development/compilers/bs-platform/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/bs-platform/default.nix b/pkgs/development/compilers/bs-platform/default.nix
+index ee4123a23c13..0fd696c69f0a 100644
+--- a/pkgs/development/compilers/bs-platform/default.nix
++++ b/pkgs/development/compilers/bs-platform/default.nix
+@@ -4,14 +4,14 @@ let
+ in
+ (build-bs-platform rec {
+   inherit stdenv runCommand fetchFromGitHub ninja nodejs python3;
+-  version = "7.3.1";
++  version = "7.3.2";
+   ocaml-version = "4.06.1";
+ 
+   src = fetchFromGitHub {
+     owner = "BuckleScript";
+     repo = "bucklescript";
+     rev = version;
+-    sha256 = "14vp6cl5ml7xb3pd0paqajb50qv62l8j5m8hi3b6fh0pm68j1yxd";
++    sha256 = "1nvp7wiiv149r4qf9bgc84bm4w7s44sjq9i7j103v24wllzz218s";
+     fetchSubmodules = true;
+   };
+ }).overrideAttrs (attrs: {
