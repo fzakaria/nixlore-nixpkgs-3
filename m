@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netadata: enable simple sandboxing
-Date: Fri, 15 May 2020 07:52:30 +0000
-Message-ID: <87867.rc425627950@nixpkgs.nixlore.dev>
-In-Reply-To: <87867.rc425624838@nixpkgs.nixlore.dev>
-References: <87867@nixpkgs.nixlore.dev> <87867.rc425624838@nixpkgs.nixlore.dev>
+Subject: Re: factorio: hash mismatch
+Date: Fri, 15 May 2020 08:10:42 +0000
+Message-ID: <87786.closed.1589530242@nixpkgs.nixlore.dev>
+In-Reply-To: <87786@nixpkgs.nixlore.dev>
+References: <87786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87867#discussion_r425627950
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87786
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-> @@ -158,11 +158,28 @@ in {
-> [...]
-> -        RuntimeDirectoryMode = "0755";
->          # Performance
->          LimitNOFILE = "30000";
-> +        # Runtime directory and mode
-> +        RuntimeDirectory = "netdata";
-> +        RuntimeDirectoryMode = "0750";
-> +        # State directory and mode
-> +        StateDirectory = "netdata";
-
-Fixed.
+Closed.
