@@ -1,15 +1,18 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netadata: enable simple sandboxing
-Date: Fri, 15 May 2020 19:22:29 +0000
-Message-ID: <87867.c629435773@nixpkgs.nixlore.dev>
-In-Reply-To: <87867@nixpkgs.nixlore.dev>
-References: <87867@nixpkgs.nixlore.dev>
+Subject: Re: firefox-wayland cannot be started if it is already running
+Date: Fri, 15 May 2020 19:23:50 +0000
+Message-ID: <87895.c629436383@nixpkgs.nixlore.dev>
+In-Reply-To: <87895@nixpkgs.nixlore.dev>
+References: <87895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87867#issuecomment-629435773
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87895#issuecomment-629436383
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed `ProtectHome` to `"read-only";`. Mounted folders in `/home` were not viewed.
+> with a firefox session started like this:
+> `nix-shell '<nixpkgs>' -p firefox --pure --command 'env MOZ_ENABLE_WAYLAND=1 firefox'`
+
+oh joy, no audio
