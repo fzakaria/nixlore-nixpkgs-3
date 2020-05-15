@@ -1,15 +1,15 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pytest: 5.3.5 -> 5.4.1
-Date: Fri, 15 May 2020 19:14:09 +0000
-Message-ID: <83675.c629432067@nixpkgs.nixlore.dev>
-In-Reply-To: <83675@nixpkgs.nixlore.dev>
-References: <83675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] installShellFiles: Enhance installShellCompletion
+Date: Fri, 15 May 2020 19:42:13 +0000
+Message-ID: <83630.c629445007@nixpkgs.nixlore.dev>
+In-Reply-To: <83630@nixpkgs.nixlore.dev>
+References: <83630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83675#issuecomment-629432067
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-629445007
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drewrisinger This functionality did not exist back when I closed this pull request, I believe it was added a few days afterwards.
+I wasn't sure if I should put it in the release file or not. Are you recommending that I do? Or should I just put it in `installShellFiles.passthru.tests`?
