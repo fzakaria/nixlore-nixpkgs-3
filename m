@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GitHub Actions: check editorconfig in PRs
-Date: Fri, 15 May 2020 01:37:35 +0000
-Message-ID: <87853.c628974741@nixpkgs.nixlore.dev>
-In-Reply-To: <87853@nixpkgs.nixlore.dev>
-References: <87853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backport to 19.09: python: pytz: 2019.1 -> 2019.3
+Date: Fri, 15 May 2020 01:38:59 +0000
+Message-ID: <87767.c628975228@nixpkgs.nixlore.dev>
+In-Reply-To: <87767@nixpkgs.nixlore.dev>
+References: <87767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87853#issuecomment-628974741
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87767#issuecomment-628975228
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure, over time it would require every file be updated to match. I'm not saying this is a bad thing or undesirable, but it is maybe a bigger change than you might be expecting :). For example, the first patch to all-packages.nix would probably be a big one!
+This causes a fairly large rebuild, hence why it was originally targeted against ``staging``. Why do you need this particular package? It's not a security fix. Can you override it just for a particular package?
