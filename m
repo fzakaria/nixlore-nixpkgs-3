@@ -1,22 +1,17 @@
-From: "monacoremo" <monacoremo@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: split the (mostly empty) runtime dependencies of static builds into a separate output
-Date: Fri, 15 May 2020 21:14:50 +0000
-Message-ID: <87879.rc426050291@nixpkgs.nixlore.dev>
-In-Reply-To: <87879.rc425956197@nixpkgs.nixlore.dev>
-References: <87879@nixpkgs.nixlore.dev> <87879.rc425956197@nixpkgs.nixlore.dev>
+Subject: Re: firefox-wayland cannot be started if it is already running
+Date: Fri, 15 May 2020 21:16:55 +0000
+Message-ID: <87895.c629490819@nixpkgs.nixlore.dev>
+In-Reply-To: <87895@nixpkgs.nixlore.dev>
+References: <87895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87879#discussion_r426050291
-X-GitHub-Login: monacoremo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87895#issuecomment-629490819
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -34,9 +34,20 @@ let
->        substituteInPlace crypto/async/arch/async_posix.h \
->          --replace '!defined(__ANDROID__) && !defined(__OpenBSD__)' \
->                    '!defined(__ANDROID__) && !defined(__OpenBSD__) && 0'
-> +    '' + optionalString (versionAtLeast version "1.1.1" && static)
+@andir Yes, I do agree with everything you said. I think I was/am getting a bit lost on this one and what the exact cause of issue is.
 
-It should probably also be good for 1.0.2. I'll test that and remove the check if it works!
+@evils if you're ever confused, `pkill Xwayland` is a good way to quickly check to see what exactly is running on X.
