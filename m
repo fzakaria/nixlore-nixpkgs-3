@@ -1,38 +1,30 @@
-From: "jakobrs" <jakobrs100@gmail.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schismtracker: Add x86_64-darwin support
-Date: Fri, 15 May 2020 16:31:06 +0000
-Message-ID: <87900.patch.4621fe7889e0@nixpkgs.nixlore.dev>
-In-Reply-To: <87900@nixpkgs.nixlore.dev>
-References: <87900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.14.2 -> 1.14.3
+Date: Fri, 15 May 2020 16:31:44 +0000
+Message-ID: <87851.c629357548@nixpkgs.nixlore.dev>
+In-Reply-To: <87851@nixpkgs.nixlore.dev>
+References: <87851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87900/commits/4621fe7889e0f81eba5d91367a5d796ca6e08001
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87851#issuecomment-629357548
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/schismtracker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Seems no new failures, mainly not related to the Go update IMO.
 
-diff --git a/pkgs/applications/audio/schismtracker/default.nix b/pkgs/applications/audio/schismtracker/default.nix
-index 36125489e3a2..59f8c82ba02c 100644
---- a/pkgs/applications/audio/schismtracker/default.nix
-+++ b/pkgs/applications/audio/schismtracker/default.nix
-@@ -17,13 +17,13 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook python ];
- 
--  buildInputs = [ alsaLib SDL ];
-+  buildInputs = [ SDL ] ++ stdenv.lib.optional stdenv.isLinux alsaLib;
- 
-   meta = with stdenv.lib; {
-     description = "Music tracker application, free reimplementation of Impulse Tracker";
-     homepage = "http://schismtracker.org/";
-     license = licenses.gpl2;
--    platforms = [ "x86_64-linux" "i686-linux" ];
-+    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
-     maintainers = with maintainers; [ ftrvxmtrx ];
-   };
- }
+nixpkgs-review pr results:
+
+7 package marked as broken and skipped:
+dcrd dcrwallet meguca packetbeat packetbeat6 rkt storebrowse
+
+43 package failed to build:
+aerc bat-extras.prettybat bazel-remote bazel-watcher coyim datadog-agent deepin.dbus-factory deepin.dde-api deepin.dde-control-ce$
+ter deepin.dde-daemon deepin.dde-dock deepin.dde-file-manager deepin.dde-kwin deepin.dde-launcher deepin.dde-session-ui deepin.de$
+pin-desktop-base deepin.deepin-desktop-schemas deepin.deepin-wallpapers deepin.go-dbus-generator deepin.startdde dep2nix gocryptf$
+ gvisor hound imgproxy minishift onionshare onionshare-gui out-of-tree pond prometheus-varnish-exporter syncthing-gtk python37Pac$
+ages.jupyter-repo2docker python38Packages.jupyter-repo2docker qmk_firmware sourcehut.buildsrht sourcehut.gitsrht sourcehut.hgsrht
+styx vimPlugins.YouCompleteMe xmloscopy ycmd zoxide
+
+773 package built
