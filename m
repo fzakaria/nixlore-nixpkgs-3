@@ -1,33 +1,36 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] otpgen: init at 97c7aa
-Date: Fri, 15 May 2020 12:10:27 +0000
-Message-ID: <87887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell/generic-builder.nix: Fix C lib multiple inclusions
+Date: Fri, 15 May 2020 12:15:20 +0000
+Message-ID: <87881.c629201701@nixpkgs.nixlore.dev>
+In-Reply-To: <87881@nixpkgs.nixlore.dev>
+References: <87881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87887
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87881#issuecomment-629201701
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-OTPGen wasn't packaged yet.
+Thanks @cdepillabout ! I didn't find that PR for some reason. It seems like at some point it solved the problem but it's back to creating a more informative error message instead.
 
-###### Things done
-Packaged OTPGen GUI and CLI + migration tools.
+> What exactly is the problem here?
 
-- [ ] Tested using sandboxing
-- Built on platform(s)
-   - [X ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s)
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X - normally] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+Multiple packages may write links for the same C lib with the same name, causing the issue. I don't think this is a bug. If for example `cachix` adds `libnixstore.dylib` and `hercules-ci-agent` depends on `cachix` but also `libnixstore.dylib`, it will try to write a link that already exists.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/87887
-base-commit: e07fcb95b5985b74c70973f15f54cc68ec2315c2
+> Why does this only happen on OSX?
+> Why do we need to use this $out/lib/links directory?
+
+The darwin linker puts a limit on the total size of the section that references dynamic libraries (correct my wording if needed). Putting them in the links directory means we can reference them with short names via `rpath`. This has been painstakingly iterated on by haskellPackages contributors.
+
+> Why do we need to unprettify all package conf files?
+
+I've seen a commit by infinisil in the git blame earlier talking about the reasons why. Basically we it's the best we have.
+
+> Why is #84985 so much more complicated than this PR?
+
+That PR also updates the package set, bumps ghcHEAD and has a lot of code to print a more useful error message. It doesn't actually solve #87880. It only provides a more detailed error message.
+
+> How can I reproduce this locally?
+
+This is detailed in #87880. To summarize, build [this gist](https://gist.github.com/roberth/39e450b211a485ae8418107781d3e56f) on macOS.
