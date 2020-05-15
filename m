@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "chrissound" <chrissound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboot: docs: building netboot should specify an arch
-Date: Mon, 11 May 2020 20:55:10 +0000
-Message-ID: <75116.r409523428@nixpkgs.nixlore.dev>
-In-Reply-To: <75116@nixpkgs.nixlore.dev>
-References: <75116@nixpkgs.nixlore.dev>
+Subject: Re: Unit -.mount is masked.
+Date: Fri, 15 May 2020 22:06:20 +0000
+Message-ID: <75233.c629520746@nixpkgs.nixlore.dev>
+In-Reply-To: <75233@nixpkgs.nixlore.dev>
+References: <75233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75116#pullrequestreview-409523428
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75233#issuecomment-629520746
+X-GitHub-Login: chrissound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+I think it's the same issue here: https://github.com/NixOS/nixpkgs/issues/4002
