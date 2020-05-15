@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] GitHub Actions: check editorconfig in PRs
-Date: Fri, 15 May 2020 01:25:00 +0000
-Message-ID: <87853.c628971003@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2020 01:26:18 +0000
+Message-ID: <87853.c628971440@nixpkgs.nixlore.dev>
 In-Reply-To: <87853@nixpkgs.nixlore.dev>
 References: <87853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87853#issuecomment-628971003
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87853#issuecomment-628971440
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe instead ofborg could build the manual by default?
-
-👍 Whatever works best! I'll drop it from this PR.
+For the editorconfig check, is there a way for users to do that validation without pushing to github? I guess I'm wondering how we'll know if we're going to merge this and have everything be broken.
