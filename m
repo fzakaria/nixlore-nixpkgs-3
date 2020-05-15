@@ -1,15 +1,15 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: bootstrap from source
-Date: Thu, 14 May 2020 19:30:34 +0000
-Message-ID: <85542.c628843175@nixpkgs.nixlore.dev>
-In-Reply-To: <85542@nixpkgs.nixlore.dev>
-References: <85542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
+Date: Fri, 15 May 2020 06:01:26 +0000
+Message-ID: <85169.c629045466@nixpkgs.nixlore.dev>
+In-Reply-To: <85169@nixpkgs.nixlore.dev>
+References: <85169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85542#issuecomment-628843175
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#issuecomment-629045466
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't work on Darwin. There's a PR against mrustc that's supposed to fix this, but applying that PR (against mrustc's master branch) doesn't seem to quite fix it either. I'll investigate further.
+Guix actually managed to unbundle the dependencies: https://lists.gnu.org/archive/html/guix-patches/2020-05/msg00365.html
