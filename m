@@ -1,27 +1,38 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "ysndr" <ysndr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimshot: init at 2020-05-08
-Date: Fri, 15 May 2020 11:17:51 +0000
-Message-ID: <87831.rc425734163@nixpkgs.nixlore.dev>
-In-Reply-To: <87831.rc425703613@nixpkgs.nixlore.dev>
-References: <87831@nixpkgs.nixlore.dev> <87831.rc425703613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.mermaid-cli: init 8.4.8
+Date: Fri, 15 May 2020 11:19:11 +0000
+Message-ID: <87766.c629179844@nixpkgs.nixlore.dev>
+In-Reply-To: <87766@nixpkgs.nixlore.dev>
+References: <87766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87831#discussion_r425734163
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87766#issuecomment-629179844
+X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/grimshot/default.nix b/pkgs/tools/graphics/grimshot/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  buildInputs = [
-> +    sway-unwrapped
-> +    wl-clipboard
-> +    libnotify
-> +    slurp
-> +    grim
-> +    jq
-> +  ];
+> It works! Thank you!
 
-i've changed to `wrapProgram` as you did in sway-contrib
+Glad to hear that!
+
+
+>```
+> # Diagrams as code.
+> 
+> { pkgs, ... }:
+> let
+>   mermaid-cli = pkgs.writeScriptBin "mmdc" ''
+>     #!${pkgs.mpr.stdenv.shell}
+>     exec ${pkgs.mpr.nodePackages.mermaid-cli}/bin/mmdc \
+>     --set PUPPETEER_EXECUTABLE_PATH ${pkgs.mpr.chromium.outPath}/bin/chromium \
+>     "$@" \
+>     --cssFile ${./mermaid.css} \
+>     --configFile ${./mermaid.json}
+>   '';
+> in { environment.systemPackages = [ mermaid-cli ]; }
+>```
+
+You should not need `#!${pkgs.mpr.stdenv.shell}` as this is added if you used `writeShellScriptBin`. Other than that this should work definitely fine.
+
+@svanderburg are we good to merge this?
