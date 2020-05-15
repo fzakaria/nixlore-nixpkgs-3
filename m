@@ -1,21 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Agda rework
-Date: Fri, 15 May 2020 10:41:42 +0000
-Message-ID: <76653.c629165180@nixpkgs.nixlore.dev>
-In-Reply-To: <76653@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Agda cubical
+Date: Fri, 15 May 2020 18:14:30 +0000
+Message-ID: <76994.c629406005@nixpkgs.nixlore.dev>
+In-Reply-To: <76994@nixpkgs.nixlore.dev>
+References: <76994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#issuecomment-629165180
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76994#issuecomment-629406005
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > One issue is most libraries don't seem to be publishing a release when a new agda version comes out though I was just planning on pinning some commits for each so that they at least work
-> 
-> You mean pinning an agda commit or a library commit?
-> 
-> Yeah, `nixpkgs` could play the role that `stackage` plays in the Haskell world. (Except that the Agda ecosystem a few orders of magnitude smaller.)
-
-By that I mean that we can ping the library maintainers in a more systematic way, and point them to a reproducible failing build.
+@ryanorendorff This will need to be adapted for the new Agda infrastructure. See manual https://github.com/NixOS/nixpkgs/blob/d30e2468e0c7875d3d4d47404f52647ccea76fcf/doc/languages-frameworks/agda.section.md
