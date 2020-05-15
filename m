@@ -1,34 +1,41 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] radare2: use our CC variable
-Date: Fri, 15 May 2020 21:18:50 +0000
-Message-ID: <87909.patch.7e5a87a0f04c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] openldap: make STRIP_OPTS= unconditional
+Date: Fri, 15 May 2020 21:18:51 +0000
+Message-ID: <87909.patch.2b41c5714db8@nixpkgs.nixlore.dev>
 In-Reply-To: <87909@nixpkgs.nixlore.dev>
 References: <87909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87909/commits/7e5a87a0f04c11f37f03f48f6a588521f2f4b11b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87909/commits/2b41c5714db8d2bf08edad390514dab6cead9690
 X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+mindavi added it a a couple of days ago and it was made conditional
+since it targeted staging-next
 ---
- pkgs/development/tools/analysis/radare2/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/openldap/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
-index 6bb7d2545c0f..b4edce36de37 100644
---- a/pkgs/development/tools/analysis/radare2/default.nix
-+++ b/pkgs/development/tools/analysis/radare2/default.nix
-@@ -53,6 +53,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0fpz63dfac1i6wwf5wp3v1vs3r5yzh05g95m5vidx56h0g4dcp44";
-   };
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index c57aa560fc2b..8eb8cd3b4545 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -62,15 +62,13 @@ stdenv.mkDerivation rec {
+   makeFlags= [
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "STRIP="  # Disable install stripping as it breaks cross-compiling. We strip binaries anyway in fixupPhase.
++    "STRIP_OPTS="
+     "prefix=${placeholder "out"}"
+     "sysconfdir=${placeholder "out"}/etc"
+     "systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+     # contrib modules require these
+     "moduledir=${placeholder "out"}/lib/modules"
+     "mandir=${placeholder "out"}/share/man"
+-  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+-    # Can be unconditional, doing it like this to prevent a mass rebuild.
+-    "STRIP_OPTS="
+   ];
  
-+  postPatch = ''
-+    substituteInPlace ./configure \
-+      --replace 'CC="''${HOST}-''${CC}"' 'CC="''${CC}"'
-+  '';
-+
-   preBuild = ''
-     cp -r ${arm64} libr/asm/arch/arm/v35arm64/arch-arm64
-     chmod -R +w libr/asm/arch/arm/v35arm64/arch-arm64
+   extraContribModules = [
