@@ -1,31 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-tools: 2020.1.3 -> 2020.1.4
-Date: Fri, 15 May 2020 02:41:53 +0000
-Message-ID: <87857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-tools: 2020.1.3 -> 2020.1.4
+Date: Fri, 15 May 2020 02:41:54 +0000
+Message-ID: <87857.patch.516553d7bc31@nixpkgs.nixlore.dev>
+In-Reply-To: <87857@nixpkgs.nixlore.dev>
+References: <87857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87857/commits/516553d7bc31bce759dac189c66d7d48d01150ce
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87857
-base-commit: d0ef94bfd80a376528a3e06a8946f0e1300596c0
+ pkgs/development/tools/go-tools/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/go-tools/default.nix b/pkgs/development/tools/go-tools/default.nix
+index faf2e9938d0d..8362d1db02c7 100644
+--- a/pkgs/development/tools/go-tools/default.nix
++++ b/pkgs/development/tools/go-tools/default.nix
+@@ -5,15 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "go-tools";
+-  version = "2020.1.3";
+-
+-  excludedPackages = ''\(simple\|ssa\|ssa/ssautil\|lint\|staticcheck\|stylecheck\|unused\)/testdata'';
++  version = "2020.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "dominikh";
+     repo = "go-tools";
+     rev = version;
+-    sha256 = "0pvi1mzhy6zgx4zfgdypbl4zhvgg11hl5qv7blf2qs0a96j2djhf";
++    sha256 = "182j3zzx1bj4j4jiamqn49v9nd3vcrx727f7i9zgcrgmiscvw3mh";
+   };
+ 
+   vendorSha256 = "0nbbngsphklzhcmqafrw1im2l1vnfcma9sb4vskdpdrsadv5ss5r";
