@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma and qtquick2 controls theme: init at 5.68
-Date: Thu, 14 May 2020 17:34:08 +0000
-Message-ID: <80521.merged.1589477648@nixpkgs.nixlore.dev>
-In-Reply-To: <80521@nixpkgs.nixlore.dev>
-References: <80521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.10.1.507 -> 1.10.1.510
+Date: Fri, 15 May 2020 16:36:22 +0000
+Message-ID: <80553.c629359660@nixpkgs.nixlore.dev>
+In-Reply-To: <80553@nixpkgs.nixlore.dev>
+References: <80553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80521
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80553#issuecomment-629359660
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d037d06defd1803c0f0d4afef4e3826a57d3d155.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/162
