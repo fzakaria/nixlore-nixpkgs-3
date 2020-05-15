@@ -1,49 +1,30 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kernel.nix: ensure same kernel is used
-Date: Fri, 15 May 2020 02:23:24 +0000
-Message-ID: <87856.patch.78f915a0025a@nixpkgs.nixlore.dev>
-In-Reply-To: <87856@nixpkgs.nixlore.dev>
-References: <87856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add regenGoMod option
+Date: Fri, 15 May 2020 02:24:13 +0000
+Message-ID: <87855.c628988070@nixpkgs.nixlore.dev>
+In-Reply-To: <87855@nixpkgs.nixlore.dev>
+References: <87855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87856/commits/78f915a0025a594b334bccd3a56023d5c6f8310c
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87855#issuecomment-628988070
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Originally, changes to the kernel don't propagate to the other
-derivation within the same package set. This commit allows for the
-changes in the kernel to be propagated.
+Rebased #87854 on top of this branch and the build errors out.
 
-A distinct example is setting `boot.kernel.randstructSeed` to a non-zero
-length string which would result in building 2 kernels, one with the
-correct seed and the other with the zero length seed. Then, when using
-an out-of-tree kernel driver, it would be built with the zero length
-seed which differs from the non-zero length seed used to boot,
-contradicting the purpose of the `boot.kernel.randstructSeed`.
----
- nixos/modules/system/boot/kernel.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-index ed7226331d70..9287852bacfd 100644
---- a/nixos/modules/system/boot/kernel.nix
-+++ b/nixos/modules/system/boot/kernel.nix
-@@ -37,12 +37,10 @@ in
-     boot.kernelPackages = mkOption {
-       default = pkgs.linuxPackages;
-       type = types.unspecified // { merge = mergeEqualOption; };
--      apply = kernelPackages: kernelPackages.extend (self: super: {
--        kernel = super.kernel.override {
--          inherit randstructSeed;
--          kernelPatches = super.kernel.kernelPatches ++ kernelPatches;
--          features = lib.recursiveUpdate super.kernel.features features;
--        };
-+      apply = kernelPackages: pkgs.linuxPackagesFor (kernelPackages.kernel.override {
-+        inherit randstructSeed;
-+        kernelPatches = kernelPackages.kernel.kernelPatches ++ kernelPatches;
-+        features = lib.recursiveUpdate kernelPackages.kernel.features features;
-       });
-       # We don't want to evaluate all of linuxPackages for the manual
-       # - some of it might not even evaluate correctly.
+```
+❯ nix-build -A go-neb
+these derivations will be built:
+  /nix/store/684dm913a8cxm17d28bll4xisdmyb9ns-go-neb-unstable-2020-04-09.drv
+building '/nix/store/684dm913a8cxm17d28bll4xisdmyb9ns-go-neb-unstable-2020-04-09.drv'...
+unpacking sources
+unpacking source archive /nix/store/hkgrpqcwqizxxgsq0rpp5brv1rpm5ag0-source
+source root is source
+patching sources
+configuring
+cp: cannot stat 'vendor/go.mod': No such file or directory
+builder for '/nix/store/684dm913a8cxm17d28bll4xisdmyb9ns-go-neb-unstable-2020-04-09.drv' failed with exit code 1
+error: build of '/nix/store/684dm913a8cxm17d28bll4xisdmyb9ns-go-neb-unstable-2020-04-09.drv' failed
+```
