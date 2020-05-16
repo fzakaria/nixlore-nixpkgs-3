@@ -1,24 +1,17 @@
-From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Agda cubical
-Date: Fri, 15 May 2020 18:51:01 +0000
-Message-ID: <76994.c629421752@nixpkgs.nixlore.dev>
-In-Reply-To: <76994@nixpkgs.nixlore.dev>
-References: <76994@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: `steamlink`
+Date: Sat, 16 May 2020 18:44:02 +0000
+Message-ID: <77026.c629689817@nixpkgs.nixlore.dev>
+In-Reply-To: <77026@nixpkgs.nixlore.dev>
+References: <77026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76994#issuecomment-629421752
-X-GitHub-Login: ryanorendorff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77026#issuecomment-629689817
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I’ll find a good commit and update the PR when it builds correctly.
-
-> On May 15, 2020, at 12:47, Alex Rice <notifications@github.com> wrote:
->
-> ﻿
-> I feel this is the sensible option
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub, or unsubscribe.
+Was just trying to install steamlink on my rpi4, then realized it is not packaged yet.
+@smgb66 the issue for libstdc++ seems to be fixed, maybe we can build it now?
+How did u try to build it, is there some source or did you try to pick their *.deb file to build a package?
