@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] mycroft: init at 0.9.19 [WIP]
-Date: Mon, 11 May 2020 20:21:31 +0000
-Message-ID: <36248.c626938582@nixpkgs.nixlore.dev>
-In-Reply-To: <36248@nixpkgs.nixlore.dev>
-References: <36248@nixpkgs.nixlore.dev>
+Subject: Re: Azure version of NixOS blob
+Date: Sat, 16 May 2020 10:10:40 +0000
+Message-ID: <36262.c629621882@nixpkgs.nixlore.dev>
+In-Reply-To: <36262@nixpkgs.nixlore.dev>
+References: <36262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36248#issuecomment-626938582
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36262#issuecomment-629621882
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: #87621
+@colemickens I think for now we have to make shared image gallery. But do we need to pay for the gallery?
