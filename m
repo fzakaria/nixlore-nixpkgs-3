@@ -1,35 +1,16 @@
-From: "Enno Lohmeier" <enno@nerdworks.de>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: extend addOpenGLRunpath to handle libcuda referencing libraries
-Date: Sat, 16 May 2020 17:59:22 +0000
-Message-ID: <87968.patch.78987e2af034@nixpkgs.nixlore.dev>
-In-Reply-To: <87968@nixpkgs.nixlore.dev>
-References: <87968@nixpkgs.nixlore.dev>
+Subject: Re: Firefox crashes when opening file picker on first launch
+Date: Sat, 16 May 2020 18:01:54 +0000
+Message-ID: <87787.c629684685@nixpkgs.nixlore.dev>
+In-Reply-To: <87787@nixpkgs.nixlore.dev>
+References: <87787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87968/commits/78987e2af0346fd6d5abf9597102188e5d1cfedf
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87787#issuecomment-629684685
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index f56447668ea6..500d99765ba2 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -199,9 +199,10 @@ stdenv.mkDerivation rec {
-         --replace "includedir=$out" "includedir=''${!outputInclude}"
-     done
-   '' + optionalString stdenv.isLinux ''
--    # Set RUNPATH so that libnvcuvid in /run/opengl-driver(-32)/lib can be found.
-+    # Set RUNPATH so that libnvcuvid and libcuda in /run/opengl-driver(-32)/lib can be found.
-     # See the explanation in addOpenGLRunpath.
--    addOpenGLRunpath $out/lib/libavcodec.so*
-+    addOpenGLRunpath $out/lib/libavcodec.so
-+    addOpenGLRunpath $out/lib/libavutil.so
-   '';
- 
-   installFlags = [ "install-man" ];
+i'm given to understand setting that env var should be equivalent to using firefox-wayland  
+so while i can't offer a solution, trying it with the latest package is always a good idea (we're at 76.0.1 by now)
