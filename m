@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vscode: 02/2020 backports
-Date: Sat, 16 May 2020 17:24:23 +0000
-Message-ID: <87961.c629679711@nixpkgs.nixlore.dev>
-In-Reply-To: <87961@nixpkgs.nixlore.dev>
-References: <87961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeowners: Move code ownership to php maintainer team
+Date: Sat, 16 May 2020 17:26:29 +0000
+Message-ID: <87955.c629679961@nixpkgs.nixlore.dev>
+In-Reply-To: <87955@nixpkgs.nixlore.dev>
+References: <87955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87961#issuecomment-629679711
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87955#issuecomment-629679961
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/87611#issuecomment-629606540
+Could you change the commit message to clarify that this is for php?
