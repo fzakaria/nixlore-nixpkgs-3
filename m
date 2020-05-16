@@ -1,36 +1,32 @@
-From: "Joe" <55846624+rtldg@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] vscode: remove unused option
-Date: Sat, 16 May 2020 17:17:25 +0000
-Message-ID: <87961.patch.8396a9f8283a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] vscodium: Fix .desktop file
+Date: Sat, 16 May 2020 17:17:26 +0000
+Message-ID: <87961.patch.9624df4bc67c@nixpkgs.nixlore.dev>
 In-Reply-To: <87961@nixpkgs.nixlore.dev>
 References: <87961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87961/commits/8396a9f8283aea7cb7dbeb72328437ad55b57506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87961/commits/9624df4bc67c0889b546f3f2b0783e057c009b09
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The option "--skip-getting-started" no longer exists in vscode and causes files in "$@" to not be opened.
-Message from stdout: "Warning: 'skip-getting-started' is not in the list of known options, but still passed to Electron/Chromium."
-"--skip-getting-started" being removed: https://github.com/microsoft/vscode/commit/6a8b201c8aff79ae04d69038e815500a04f06401
-
-(cherry picked from commit f1e6d96a7831c7c9ea8243ea6d632ac604bbfe3a)
+(cherry picked from commit 91f58ec9ccdc07165e35902748cb60b40492e3ff)
 ---
- pkgs/applications/editors/vscode/generic.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/editors/vscode/vscodium.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index a573c518b5d6..7d5c313a912c 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -78,8 +78,6 @@ in
-         mkdir -p $out/lib/vscode $out/bin
-         cp -r ./* $out/lib/vscode
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index 019ceedecab9..7c119f99fa80 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -32,7 +32,7 @@ in
  
--        substituteInPlace $out/lib/vscode/bin/${executableName} --replace '"$CLI" "$@"' '"$CLI" "--skip-getting-started" "$@"'
--
-         ln -s $out/lib/vscode/bin/${executableName} $out/bin
+     executableName = "codium";
+     longName = "VSCodium";
+-    shortName = "Codium";
++    shortName = "vscodium";
  
-         mkdir -p $out/share/applications
+     src = fetchurl {
+       url = "https://github.com/VSCodium/vscodium/releases/download/${version}/VSCodium-${plat}-${version}.${archive_fmt}";
