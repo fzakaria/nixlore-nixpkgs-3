@@ -1,43 +1,36 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "Joe" <55846624+rtldg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vscodium: 1.44.2 -> 1.45.0
-Date: Sat, 16 May 2020 17:17:24 +0000
-Message-ID: <87961.patch.b33349c60752@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] vscode: remove unused option
+Date: Sat, 16 May 2020 17:17:25 +0000
+Message-ID: <87961.patch.8396a9f8283a@nixpkgs.nixlore.dev>
 In-Reply-To: <87961@nixpkgs.nixlore.dev>
 References: <87961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87961/commits/b33349c607521565b71b6bb8a2f3f7aecfcd3513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87961/commits/8396a9f8283aea7cb7dbeb72328437ad55b57506
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36fb04be08b1f8c601e39b80db05032916f5b405)
----
- pkgs/applications/editors/vscode/vscodium.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The option "--skip-getting-started" no longer exists in vscode and causes files in "$@" to not be opened.
+Message from stdout: "Warning: 'skip-getting-started' is not in the list of known options, but still passed to Electron/Chromium."
+"--skip-getting-started" being removed: https://github.com/microsoft/vscode/commit/6a8b201c8aff79ae04d69038e815500a04f06401
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 5da2da0b8680..019ceedecab9 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+(cherry picked from commit f1e6d96a7831c7c9ea8243ea6d632ac604bbfe3a)
+---
+ pkgs/applications/editors/vscode/generic.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index a573c518b5d6..7d5c313a912c 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -78,8 +78,6 @@ in
+         mkdir -p $out/lib/vscode $out/bin
+         cp -r ./* $out/lib/vscode
  
-   sha256 = {
--    x86_64-linux = "141hwj1a2bsgzpfk354dnnmg4ak00fss3xsgqplyk949pbk6v1af";
--    x86_64-darwin = "0fi8nz1gayzw5dp6d3m7jsmij3jj4yjg5rk1s9w6falpgka76dm1";
-+    x86_64-linux = "1wb4s2jw90irlawgl6539gwl0xwaxglaksmbcddbvnr6rq3ypn8n";
-+    x86_64-darwin = "16c1r7knfd5pfqhnk77nanh82azkc28pwkqfcyasbdgm70k17d3p";
-   }.${system};
+-        substituteInPlace $out/lib/vscode/bin/${executableName} --replace '"$CLI" "$@"' '"$CLI" "--skip-getting-started" "$@"'
+-
+         ln -s $out/lib/vscode/bin/${executableName} $out/bin
  
-   sourceRoot = {
-@@ -27,7 +27,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.44.2";
-+    version = "1.45.0";
-     pname = "vscodium";
- 
-     executableName = "codium";
+         mkdir -p $out/share/applications
