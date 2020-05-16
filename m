@@ -1,35 +1,71 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonaprieto" <jonaprieto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbox: Use python3 instead of python2
-Date: Sat, 16 May 2020 22:49:46 +0000
-Message-ID: <87846.rc426197932@nixpkgs.nixlore.dev>
-In-Reply-To: <87846.patch.e38ef6faa07d@nixpkgs.nixlore.dev>
-References: <87846@nixpkgs.nixlore.dev> <87846.patch.e38ef6faa07d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP agda: Add libraries semi-automatically from package-index
+Date: Sat, 16 May 2020 22:54:31 +0000
+Message-ID: <87903.c629716337@nixpkgs.nixlore.dev>
+In-Reply-To: <87903@nixpkgs.nixlore.dev>
+References: <87903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87846#discussion_r426197932
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87903#issuecomment-629716337
+X-GitHub-Login: jonaprieto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/openbox/default.nix b/pkgs/applications/window-managers/openbox/default.nix
-> @@ -22,15 +27,37 @@ stdenv.mkDerivation rec {
-> [...]
-> +    sha256 = "0k9ad731xf3l1zi3mf6ac80pal9azz4siwsv1zzg9qniksm2v0fn";
->    };
->  
-> +  patches = [
-> +    # Add python3 support
-> +    (fetchpatch {
-> +      name = "openbox-python3";
-> +      url = "https://github.com/Mikachu/openbox/pull/9.patch";
+> I am still not sure how often the package index is updated either, I still think it is better to maintain our own package versions
 
-This is not a stable url. It may change contents in the case of force push (unlikely in this case, but still).
-Could fetch individual commits:
+I update the package-index every once in a while, without any periodicity. Unfortunately, some packages do not have any release, so we keep the last commit seen as their version. 
 
-* https://github.com/Mikachu/openbox/commit/acfbbc4ea40932f183617bb7006700140fe5f61e.patch
-* https://github.com/Mikachu/openbox/commit/bd0ca516f57a7ee6d43c663d09a275953ce56b4e.diff
+One may think to have one script to keep the package-index updated. It can not take longer. However, I have not found time to do that, to be honest.
 
-or just the first patch from AUR
+> It's avoided because it means that the build graph cannot be determined statically, and you can't answer questions like "what attributes are available in `agdaPackages`?" without doing arbitrary fetches/builds. Practical implications include not working well with `--dry-run` and `nix-env(1)`. I'm afraid I don't know a pointer to a specific central discussion on this, but see e.g. [#24590 (comment)](https://github.com/NixOS/nixpkgs/issues/24590#issuecomment-291474018), [#11319 (comment)](https://github.com/NixOS/nixpkgs/pull/11319#issuecomment-167248770), [#87592 (comment)](https://github.com/NixOS/nixpkgs/issues/87592#issuecomment-627391267).
+> 
+> The approach I would suggest is to have a script (in Nix itself, or Python, or even just a bash script if you really want) that downloads the package index and extracts the package names, URLs and hashes to a JSON file; then you can construct `agdaPackages` from the underlying data with `builtins.fromJSON (builtins.readFile ./packages.json)`.
 
-* https://git.archlinux.org/svntogit/community.git/plain/openbox/trunk/py3.patch?id=90cb57ef53d952bb6ab4c33a184f815bbe1791c0
+Agda-pkg may help you with that. Run the following commands, each command have their own flags, so check them with `--help`.
+
+```bash
+$ pip3 install agda-pkg
+$ apkg init
+$ apkg list
+Library name         Latest version  URL
+---------------------------------------------------------------------------------------------------------
+agda-base            v0.2            https://github.com/pcapriotti/agda-base.git
+agda-categories      v0.1            https://github.com/agda/agda-categories.git.
+...
+$ apkg info standard-library
+{ 'cached': False,
+  'default': True,
+  'depend': [],
+  'description': None,
+  'editable': False,
+  'fromGit': True,
+  'fromIndex': True,
+  'fromUrl': False,
+  'include': 'src/',
+  'index_path': PosixPath('/Users/jonaprieto/.apkg@agda-2.6.1/package-index/src/standard-library/versions/v1.3'),
+  'installed': False,
+  'keywords': [],
+  'library': 'standard-library',
+  'license': '',
+  'origin': 'https://github.com/agda/agda-stdlib.git',
+  'sha': '9f929b4fe28bb7ba74b6b95d01ed0958343f3451',
+  'source_path': PosixPath('/Users/jonaprieto/.apkg@agda-2.6.1/package-sources/standard-library@v1.3'),
+  'testedWith': [],
+  'version': 'v1.3'}
+```
+
+> Hmmm, `package-index` seems to be a one-person project run by @jonaprieto, but still it's in the `agda` organisation, and it seems to receive updates every odd months. Also, since it's open, we can as well send PRs there. Then the non-Nix-using (part of the) Agda community can also profit.
+
+Indeed.
+
+
+
+> I personally don't see how `agda-pkg` will help, as I believe the main purpose of it is to download the git repos, which nix will do for us
+
+Download git repos is one thing. Agda-pkg has more usages. See the documentation https://agda.github.io/agda-pkg/#/?id=usage-manual
+If there is something you want to add, please add an issue, or PR.
+
+BTW, someone a few weeks ago added something related to NixOS, you might be interested.
+
+https://agda.github.io/agda-pkg/#/?id=using-with-nix-or-nixos
