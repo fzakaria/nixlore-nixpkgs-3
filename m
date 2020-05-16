@@ -1,48 +1,33 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zram: make zstd the default
-Date: Sat, 16 May 2020 02:07:36 +0000
-Message-ID: <87917.patch.d53fc1e29258@nixpkgs.nixlore.dev>
-In-Reply-To: <87917@nixpkgs.nixlore.dev>
-References: <87917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.@nestjs/cli: init at 7.2.0
+Date: Sat, 16 May 2020 02:17:22 +0000
+Message-ID: <87918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87917/commits/d53fc1e29258b99846311951bae259950fd55e8d
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87918
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2009.xml | 5 +++++
- nixos/modules/config/zram.nix              | 2 +-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 341b304cb9e2..b967a17d6d66 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -413,6 +413,11 @@ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
-      The default output of <literal>buildGoPackage</literal> is now <literal>$out</literal> instead of <literal>$bin</literal>.
-    </para>
-    </listitem>
-+   <listitem>
-+   <para>
-+     Default algorithm for ZRAM swap was changed to <literal>zstd</literal>.
-+   </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- </section>
-diff --git a/nixos/modules/config/zram.nix b/nixos/modules/config/zram.nix
-index 5d411c73a560..5e9870bf6b1c 100644
---- a/nixos/modules/config/zram.nix
-+++ b/nixos/modules/config/zram.nix
-@@ -91,7 +91,7 @@ in
-       };
- 
-       algorithm = mkOption {
--        default = "lzo";
-+        default = "zstd";
-         example = "lz4";
-         type = with types; either (enum [ "lzo" "lz4" "zstd" ]) str;
-         description = ''
+Add nestjs/cli, a NPM package
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87918
+base-commit: eca6581a34563f167a9e44d6ccdb549d2850b636
