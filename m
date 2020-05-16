@@ -1,33 +1,34 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] php74: 7.4.4 -> 7.4.6
-Date: Sat, 16 May 2020 12:25:05 +0000
-Message-ID: <87937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php74: 7.4.4 -> 7.4.5
+Date: Sat, 16 May 2020 12:25:06 +0000
+Message-ID: <87937.patch.0cf13dd97d8a@nixpkgs.nixlore.dev>
+In-Reply-To: <87937@nixpkgs.nixlore.dev>
+References: <87937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87937/commits/0cf13dd97d8a04a0bead193e99f703efd844cd05
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Backport of #87907
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changelog: https://www.php.net/ChangeLog-7.php#7.4.5
+(cherry picked from commit 52d2e991826d94ac8ca5fc424f12848b9b3e5927)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87937
-base-commit: 8c1977c54a9671c73783d729c9d860b217147ccf
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 34785b2548ec..bee93ec45061 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -279,7 +279,7 @@ in {
+   };
+ 
+   php74 = generic {
+-    version = "7.4.4";
+-    sha256 = "17w2m4phhpj76x5fx67vgjrlkcczqvky3f5in1kjg2pch90qz3ih";
++    version = "7.4.5";
++    sha256 = "0vrxy5ymfkpi2sxbnh6967nc4xnxcwlc27bivaa36g5nslrsbnir";
+   };
+ }
