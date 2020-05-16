@@ -1,21 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.enableIPv6 is broken
-Date: Sat, 16 May 2020 11:24:31 +0000
-Message-ID: <87802.c629630690@nixpkgs.nixlore.dev>
-In-Reply-To: <87802@nixpkgs.nixlore.dev>
-References: <87802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tflint: 0.15.5 -> 0.16.0
+Date: Sat, 16 May 2020 11:26:39 +0000
+Message-ID: <87936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87802#issuecomment-629630690
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87936
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, `networking.enableIPv6` is just setting some `sysctl` values and hopes nothing else sets them back - which seems to be problematic in the case of both NetworkManager or networkd.
 
-I don't think replacing it with a more drastical footgun (kernel module blacklisting, kernel cmdline) that also doesn't really work in all cases, or can possibly break other stuff would be an improvement either. Same goes for trying to patch around every possible userland that will set this too.
+###### Motivation for this change
+Changelog: https://github.com/terraform-linters/tflint/releases/tag/v0.16.0
 
-IMHO, if someone decides to disable IPv6, this should really be a sentient decision, taking into consideration the rest of the system configuration.
+###### Things done
 
-The [manual](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/configuration/ipv6-config.xml) already explains how to archieve "disabling IPv6" for an individual interface - I'd be inclined to remove the global `enableIPv6` NixOS module option (as it doesn't reliably work anyway), document the "all interfaces" `sysctl` in the current "single interface" section, and mention userland, with the examples of networkd and NetworkManager can set these back, while refering to their docs on how to disable IPv6 in these cases. WDYT?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87936
+base-commit: 9fbb82f46ef990d74a69692fa230e76d10e8f16d
