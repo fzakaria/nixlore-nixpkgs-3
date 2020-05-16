@@ -1,32 +1,53 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "husseinraoouf" <husseinraoouf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netadata: enable simple sandboxing
-Date: Sat, 16 May 2020 13:51:48 +0000
-Message-ID: <87867.rc426155442@nixpkgs.nixlore.dev>
-In-Reply-To: <87867.rc426128284@nixpkgs.nixlore.dev>
-References: <87867@nixpkgs.nixlore.dev> <87867.rc426128284@nixpkgs.nixlore.dev>
+Subject: Open in Visual Studio Code doesn't work in pantheon
+Date: Sat, 16 May 2020 13:52:35 +0000
+Message-ID: <87948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87867#discussion_r426155442
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87948
+X-GitHub-Login: husseinraoouf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-> @@ -133,16 +133,6 @@ in {
-> [...]
-> -    systemd.tmpfiles.rules = [
-> -      "d /var/cache/netdata 0755 ${cfg.user} ${cfg.group} -"
-> -      "Z /var/cache/netdata - ${cfg.user} ${cfg.group} -"
-> -      "d /var/log/netdata 0755 ${cfg.user} ${cfg.group} -"
-> -      "Z /var/log/netdata - ${cfg.user} ${cfg.group} -"
-> -      "d /var/lib/netdata 0755 ${cfg.user} ${cfg.group} -"
-> -      "Z /var/lib/netdata - ${cfg.user} ${cfg.group} -"
-> -      "d /etc/netdata 0755 ${cfg.user} ${cfg.group} -"
+**Describe the bug**
+clicking on a file or folder in pantheon and selecting "Open in Visual Studio Code" doesn't work and shows "Could not open files or URIs with this app"
 
-Replaced to
+**To Reproduce**
+1. right-click on any file or folder
+2. select Open in Visual Studio Code
+
+**Expected behavior**
+the file or folder will be opened in vs code
+
+**Screenshots**
+![Screenshot from 2020-05-16 15-41-13](https://user-images.githubusercontent.com/23583726/82121329-7c02df00-978c-11ea-9f55-73a0234565be.png)
+
+**Additional context**
+I think I could open files in vs code before I switch to pantheon
+
+**Notify maintainers**
+@eadwu @Synthetica9 
+
+**Metadata**
 ```
-        # Configuration directory and mode
-        ConfigurationDirectory = "netdata";
-        ConfigurationDirectoryMode = "0755";
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.5.17, NixOS, 20.03.1445.95b9c99f6d0 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(hussein): `"home-manager-20.03"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+  - vscode
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87948
