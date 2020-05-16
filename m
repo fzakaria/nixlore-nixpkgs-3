@@ -1,32 +1,41 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codeowners: Move code ownership to php maintainer team
-Date: Sat, 16 May 2020 16:16:44 +0000
-Message-ID: <87955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CODEOWNERS: Move code ownership to php maintainer team
+Date: Sat, 16 May 2020 16:16:45 +0000
+Message-ID: <87955.patch.3d3519e2c3af@nixpkgs.nixlore.dev>
+In-Reply-To: <87955@nixpkgs.nixlore.dev>
+References: <87955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87955/commits/3d3519e2c3af00fd75c58364ae93f8cac5879e43
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Since we now have a maintainer team and @NixOS/php, I thought we can move the code ownership to the team :slightly_smiling_face:
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87955
-base-commit: 347882f36ae2ba0c1da747e530deeab21c9799ed
+ .github/CODEOWNERS | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 93688a326fed..5376d51a6178 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -181,12 +181,12 @@
+ /nixos/modules/services/monitoring/prometheus/exporters.xml  @WilliButz
+ /nixos/tests/prometheus-exporters.nix                        @WilliButz
+ 
+-# PHP
+-/doc/languages-frameworks/php.section.md @etu
+-/nixos/tests/php                         @etu
+-/pkgs/build-support/build-pecl.nix       @etu
+-/pkgs/development/interpreters/php       @etu
+-/pkgs/top-level/php-packages.nix         @etu
++# PHP interpreter, packages, extensions, tests and documentation
++/doc/languages-frameworks/php.section.md @NixOS/php
++/nixos/tests/php                         @NixOS/php
++/pkgs/build-support/build-pecl.nix       @NixOS/php
++/pkgs/development/interpreters/php       @NixOS/php
++/pkgs/top-level/php-packages.nix         @NixOS/php
+ 
+ # Podman, CRI-O modules and related
+ /nixos/modules/virtualisation/containers.nix @NixOS/podman
