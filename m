@@ -1,33 +1,32 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] palp: 2.1 -> 2.11
-Date: Sat, 16 May 2020 13:09:54 +0000
-Message-ID: <87944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] palp: add meta.changelog
+Date: Sat, 16 May 2020 13:09:55 +0000
+Message-ID: <87944.patch.51de3203532b@nixpkgs.nixlore.dev>
+In-Reply-To: <87944@nixpkgs.nixlore.dev>
+References: <87944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87944/commits/51de3203532bd5c9d34a2575397f6c6101190182
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump, gcc 10 compatibility.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87944
-base-commit: 80a4efc3bd08341b5f5f02c5d4c65abc18294255
+ pkgs/applications/science/math/palp/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/science/math/palp/default.nix b/pkgs/applications/science/math/palp/default.nix
+index 4912b82d158f..409324d4abbe 100644
+--- a/pkgs/applications/science/math/palp/default.nix
++++ b/pkgs/applications/science/math/palp/default.nix
+@@ -78,6 +78,9 @@ stdenv.mkDerivation rec {
+       facet enumeration compares well with existing packages.
+     '';
+     homepage = "http://hep.itp.tuwien.ac.at/~kreuzer/CY/CYpalp.html";
++    # Not really a changelog, but a one-line summary of each update that should
++    # be reviewed on update.
++    changelog = "http://hep.itp.tuwien.ac.at/~kreuzer/CY/CYpalp.html";
+     # Just a link on the website pointing to gpl -- now gplv3. When the last
+     # version was released that pointed to gplv2 however, so thats probably
+     # the right license.
