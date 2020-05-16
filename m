@@ -1,30 +1,31 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libfakeXinerama: fix dangling symlinks
-Date: Sat, 16 May 2020 21:30:09 +0000
-Message-ID: <87983.patch.15002bf1fb27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libfakeXinerama: remove deprecated pattern per #28910
+Date: Sat, 16 May 2020 21:30:10 +0000
+Message-ID: <87983.patch.3573aef27443@nixpkgs.nixlore.dev>
 In-Reply-To: <87983@nixpkgs.nixlore.dev>
 References: <87983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87983/commits/15002bf1fb27dbb4e595c8eaeccf8685137766f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87983/commits/3573aef274435abd0eb4b93a3a232391cc6efbf9
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/xpra/libfakeXinerama.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/X11/xpra/libfakeXinerama.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/tools/X11/xpra/libfakeXinerama.nix b/pkgs/tools/X11/xpra/libfakeXinerama.nix
-index 712f47fb2c81..da5be29cae17 100644
+index da5be29cae17..e43043d78f2e 100644
 --- a/pkgs/tools/X11/xpra/libfakeXinerama.nix
 +++ b/pkgs/tools/X11/xpra/libfakeXinerama.nix
-@@ -20,6 +20,7 @@ stdenv.mkDerivation  rec {
-   installPhase = ''
-     mkdir -p $out/lib
-     cp libfakeXinerama.so.1.0 $out/lib
-+    ln -s libfakeXinerama.so.1.0 $out/lib/libXinerama.so.1.0
-     ln -s libXinerama.so.1.0 $out/lib/libXinerama.so.1
-     ln -s libXinerama.so.1 $out/lib/libXinerama.so
+@@ -11,8 +11,6 @@ stdenv.mkDerivation  rec {
+ 
+   buildInputs = [ libX11 libXinerama ];
+ 
+-  phases = [ "unpackPhase" "buildPhase" "installPhase" ];
+-
+   buildPhase = ''
+     gcc -O2 -Wall fakeXinerama.c -fPIC -o libfakeXinerama.so.1.0 -shared
    '';
