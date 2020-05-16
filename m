@@ -1,27 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Wrap pkg-config
-Date: Sat, 16 May 2020 01:06:56 +0000
-Message-ID: <87705.rc426101903@nixpkgs.nixlore.dev>
-In-Reply-To: <87705.rc424106351@nixpkgs.nixlore.dev>
-References: <87705@nixpkgs.nixlore.dev> <87705.rc424106351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-build-uncached: init at 0.1.1
+Date: Sat, 16 May 2020 07:00:10 +0000
+Message-ID: <87575.rc426126674@nixpkgs.nixlore.dev>
+In-Reply-To: <87575.patch.021662cf1357@nixpkgs.nixlore.dev>
+References: <87575@nixpkgs.nixlore.dev> <87575.patch.021662cf1357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87705#discussion_r426101903
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87575#discussion_r426126674
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
-> @@ -91,6 +91,19 @@ let
+> diff --git a/pkgs/development/tools/misc/nix-build-uncached/default.nix b/pkgs/development/tools/misc/nix-build-uncached/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +      nativeBuildInputs = [ crossPkgs.pkgsBuildHost.pkg-config crossPkgs.pkgsBuildHost.zlib ];
-> +      depsBuildTarget = [ crossPkgs.pkgsBuildTarget.pkg-config ];
-> +      buildInputs = [ crossPkgs.zlib ];
-> +    } ''
-> +       mkdir $out
-> +       ${crossPkgs.pkgsBuildBuild.pkg-config.targetPrefix}pkg-config --cflags zlib > "$out/for-build"
-> +       ${crossPkgs.pkgsBuildHost.pkg-config.targetPrefix}pkg-config --cflags zlib > "$out/for-host"
-> +       !diff "$out/for-build" "$out/for-host"
+> +    owner = "Mic92";
+> +    repo = "nix-build-uncached";
+> +    rev = "v${version}";
+> +    sha256 = "0jkpg3ab56lg2kdms9w9ka9ba89py3ajksjsi1rd3iqi74zz2mmh";
+> +  };
+> +
+> +  goPackagePath = "github.com/Mic92/nix-build-uncached";
+> +  modSha256 = "1fl0wb1xj4v4whqm6ivzqjpac1iwpq7m12g37gr4fpgqp8kzi6cn";
 
-Ah, I needed the space `! diff`
+`modSha256` is deprecated use `vendorSha256` now. And set it to `null`. You should get it after a rebase.
