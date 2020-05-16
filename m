@@ -1,32 +1,55 @@
-From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vscodium: Fix .desktop file
-Date: Sat, 16 May 2020 17:17:26 +0000
-Message-ID: <87961.patch.9624df4bc67c@nixpkgs.nixlore.dev>
-In-Reply-To: <87961@nixpkgs.nixlore.dev>
-References: <87961@nixpkgs.nixlore.dev>
+Subject: reloading sway crashes stuff
+Date: Sat, 16 May 2020 17:19:32 +0000
+Message-ID: <87962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87961/commits/9624df4bc67c0889b546f3f2b0783e057c009b09
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87962
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 91f58ec9ccdc07165e35902748cb60b40492e3ff)
----
- pkgs/applications/editors/vscode/vscodium.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
+reloading (not restarting) sway's config file causes apps to crash
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 019ceedecab9..7c119f99fa80 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -32,7 +32,7 @@ in
- 
-     executableName = "codium";
-     longName = "VSCodium";
--    shortName = "Codium";
-+    shortName = "vscodium";
- 
-     src = fetchurl {
-       url = "https://github.com/VSCodium/vscodium/releases/download/${version}/VSCodium-${plat}-${version}.${archive_fmt}";
+**To Reproduce**
+Steps to reproduce the behavior:
+1. in `sway`, run wayland native firefox (`firefox-wayland` or `firefox` with `MOZ_ENABLE_WAYLAND=1` environmental variable set)
+2. reload sway's configuration (i believe `swaymsg reload` does this though i do it via a keybinding)
+3. observe firefox disappearing, its stdout contains something like: `Gdk-Message: 02:14:11.949: Lost connection to Wayland compositor.`
+
+**Expected behavior**
+sway to reload and firefox staying active just like the other open apps
+
+**Additional context**
+found trying to mess with `waybar`, reproduced by @betaboon who's running the same, though likely not related to that
+on freenode `#sway` someone (presumably not running NixOS) couldn't reproduce this
+@primeos is reporting sway itself crashing
+
+**Notify maintainers**
+@primeos @Synthetica9 for sway
+
+**Metadata**
+`/nix/store/jdvyrg22d1i8wf3mk5ajw6jr9angcj16-sway-1.4`
+  nix-info -m
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.0-rc4, NixOS, 20.09.git.954fc73349a (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `""`
+ - channels(evils): `"nixos-20.09pre225673.8ba41a1e149, nixos-stable-20.03.1866.a7c70f2e10b, nixos-unstable-small-20.09pre225882.e4d710b1c94, nixpkgs-20.09pre225882.e4d710b1c94"`
+ - nixpkgs: `/home/evils/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: sway
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87962
