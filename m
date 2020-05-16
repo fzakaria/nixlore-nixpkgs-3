@@ -1,12 +1,12 @@
 From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Add shamilton to maintainers
-Date: Sat, 16 May 2020 11:51:31 +0000
-Message-ID: <87935.rc426146822@nixpkgs.nixlore.dev>
+Date: Sat, 16 May 2020 11:51:54 +0000
+Message-ID: <87935.rc426146851@nixpkgs.nixlore.dev>
 In-Reply-To: <87935.patch.36dd31501ab2@nixpkgs.nixlore.dev>
 References: <87935@nixpkgs.nixlore.dev> <87935.patch.36dd31501ab2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87935#discussion_r426146822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87935#discussion_r426146851
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/security/otpgen/default.nix b/pkgs/tools/security/otpgen/default.nix
 > @@ -0,0 +1,42 @@
 > [...]
-> +
 > +  name = "OTPGen";
 > +
 > +  meta = {
@@ -23,7 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.mit;
 > +    homepage = "https://github.com/magiruuvelvet/OTPGen";
 > +    maintainers = [ "Scott Hamilton <sgn'dot'hamilton'at'protonmail'dot'com>" ];
+> +    priority = "10";
 
-```suggestion
-    maintainers = with lib.maintainers; [ shamilton ];
-```
+why does this package need to be low-priority?
