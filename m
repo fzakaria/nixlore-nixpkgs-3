@@ -1,33 +1,43 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wasmtime: 0.15.0 -> 0.16.0
-Date: Sat, 16 May 2020 02:38:35 +0000
-Message-ID: <87921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wasmtime: 0.15.0 -> 0.16.0
+Date: Sat, 16 May 2020 02:38:36 +0000
+Message-ID: <87921.patch.b39717abffae@nixpkgs.nixlore.dev>
+In-Reply-To: <87921@nixpkgs.nixlore.dev>
+References: <87921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87921/commits/b39717abffae28c363ba5440fa38fd59fd601c1e
 X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Get all the goodness from the new release!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87921
-base-commit: 82263944a73ed7526e623bac9be69a811e335c86
+ pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index 67d54af7bb2a..00b0fc6f9d85 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -2,17 +2,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmtime";
+-  version = "0.15.0";
++  version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = "${pname}";
+     rev = "v${version}";
+-    sha256 = "1df99iak0psydlg9m8f8qq4zyh4wbi5l4qgsdjr2lm74ci3483xy";
++    sha256 = "1zlljqkkcw8h94ff1w47sqn9pn0zal06s06i8nciv5i2d1xaqg5n";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoSha256 = "170bz48jrc1k2ylfmd3bcry0xpcxx8p3rzzv9mprlfmrfpb0b28r";
++  cargoSha256 = "1hb7l7a76lgbji0qm9qd80m35cp346hyi4rphfk6p80v142cw8hh";
+ 
+   nativeBuildInputs = [ python cmake clang ];
+   buildInputs = [ llvmPackages.libclang ] ++
