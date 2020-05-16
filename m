@@ -1,29 +1,78 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/transmission: Require encryption by default
-Date: Sat, 16 May 2020 08:02:52 +0000
-Message-ID: <87920.c629606273@nixpkgs.nixlore.dev>
-In-Reply-To: <87920@nixpkgs.nixlore.dev>
-References: <87920@nixpkgs.nixlore.dev>
+Subject: dosfstools broken on staging
+Date: Sat, 16 May 2020 08:04:35 +0000
+Message-ID: <87930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87920#issuecomment-629606273
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87930
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+**Describe the bug**
+#87705 appears to have broken the dosfstools build.
 
-I'm a transmission user and I checked what's currently my `encryption` value in my live `settings.json` and it's `1` which seems like upstream's default:
+**To Reproduce**
 
-https://github.com/transmission/transmission/wiki/Editing-Configuration-Files#misc
+1. Check out staging.
+2. `nix-build . -A dosfstools`
 
-This default makes sense to me. Why should we enforce encryption? BTW, this module is written so badly that it needs a thorough rewrite. The reason is that it's setting other defaults to the `settings.json` which are impossible to overwrite without almost rewriting the module in your own `configuration.nix` entirely. Your change just adds such an impossible to override settings value to the list.
+**Expected behavior**
+The build completes successfully.
 
-I once tried to enable my self overriding such a default in https://github.com/NixOS/nixpkgs/pull/76552 but I closed it in favor of a better PR which I don't have time yet to write because I need to write an RFC for declarative systemd-tmpfiles management, per https://discourse.nixos.org/t/nixpkgs-policy-as-for-systemd-prestart-setup-scripts-vs-systemd-tmpfiles/5839 . Also, the settings of the default and the user's need to be merged somehow, probably with the `//` operator...
+**Screenshots**
+```
+$ nix-build . -A dosfstools 
+these derivations will be built:
+  /nix/store/pnin14rp57xwvgcjkdrxsi4739q4dlkx-dosfstools-4.1.drv
+building '/nix/store/pnin14rp57xwvgcjkdrxsi4739q4dlkx-dosfstools-4.1.drv'...
+unpacking sources
+unpacking source archive /nix/store/fcwfh7ym57709z3ja46p624zwcq1fnyd-source
+source root is source
+patching sources
+autoreconfPhase
+autoreconf: Entering directory `.'
+autoreconf: configure.ac: not using Gettext
+autoreconf: running: aclocal --force
+autoreconf: configure.ac: tracing
+autoreconf: configure.ac: not using Libtool
+autoreconf: running: /nix/store/vm3501i6fcmz913yljwamji4hpc4hvq0-autoconf-2.69/bin/autoconf --force
+configure.ac:58: error: possibly undefined macro: AC_DEFINE
+      If this token and others are legitimate, please use m4_pattern_allow.
+      See the Autoconf documentation.
+autoreconf: /nix/store/vm3501i6fcmz913yljwamji4hpc4hvq0-autoconf-2.69/bin/autoconf failed with exit status: 1
+builder for '/nix/store/pnin14rp57xwvgcjkdrxsi4739q4dlkx-dosfstools-4.1.drv' failed with exit code 1
+error: build of '/nix/store/pnin14rp57xwvgcjkdrxsi4739q4dlkx-dosfstools-4.1.drv' failed
+```
 
-Other issue (I haven't opened it but I noted it to myself) with the module, is that passwords are impossible to set in a manner that doesn't put them world readable in the store. That's because the preStart script is hardcoded and the settingsFile is written to the store unconditionally:
+**Additional context**
+I bisected staging; #87705 is definitely the culprit.
 
-https://github.com/NixOS/nixpkgs/blob/fc0390590261eb9a148e13ab424e5b097757b4e9/nixos/modules/services/torrent/transmission.nix#L15-L30
+**Notify maintainers**
+@Ericson2314 (author of #87705)
 
-Anyway, I'm sorry but I vote against your change, not only because it's a change to upstream's which I think was set like that for a good reason, but also because the module can't handle overrides to the defaults by the user.
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```yaml
+ - system: `"aarch64-linux"`
+ - host os: `Linux 4.19.75, NixOS, 20.09.20200509.02acd0b (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200501_941f952`
+ - channels(gaelan): `"nixos-20.09pre225673.8ba41a1e149"`
+ - channels(root): `"nixos-20.09pre224185.ed755a65570"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - dosfstools
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/87930
