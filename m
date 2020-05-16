@@ -1,15 +1,15 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "BananchickPasha" <BananchickPasha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lutris: 0.5.5 -> 0.5.6
-Date: Sat, 16 May 2020 14:16:10 +0000
-Message-ID: <86204.c629652711@nixpkgs.nixlore.dev>
-In-Reply-To: <86204@nixpkgs.nixlore.dev>
-References: <86204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains rider: backend on .Net Core support
+Date: Sat, 16 May 2020 17:33:22 +0000
+Message-ID: <86227.c629680843@nixpkgs.nixlore.dev>
+In-Reply-To: <86227@nixpkgs.nixlore.dev>
+References: <86227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86204#issuecomment-629652711
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86227#issuecomment-629680843
+X-GitHub-Login: BananchickPasha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:  Works like intended, after rebasing on master (Otherwise steam dependency is missing sources)
+@Elyhaka, please, try to execute dotnet in ``/nix/store/{rider}/rider-2020.1.2/lib/ReSharperHost/linux-x64/dotnet/dotnet``. If it fails, check wether  ``/nix/store/{rider}/rider-2020.1.2/lib/ReSharperHost/linux-x64/dotnet`` is symlink or not.
