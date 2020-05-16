@@ -1,30 +1,30 @@
-From: "ccellado" <ccellado@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glpaper: init at unstable-2020-03-30
-Date: Sat, 16 May 2020 20:17:45 +0000
-Message-ID: <87953.rc426187423@nixpkgs.nixlore.dev>
-In-Reply-To: <87953.rc426186217@nixpkgs.nixlore.dev>
-References: <87953@nixpkgs.nixlore.dev> <87953.rc426186217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bind: allow zone declaration in nix expression
+Date: Sat, 16 May 2020 20:17:57 +0000
+Message-ID: <87973.rc426187435@nixpkgs.nixlore.dev>
+In-Reply-To: <87973.patch.e6048fe7ddf6@nixpkgs.nixlore.dev>
+References: <87973@nixpkgs.nixlore.dev> <87973.patch.e6048fe7ddf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87953#discussion_r426187423
-X-GitHub-Login: ccellado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87973#discussion_r426187435
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/glpaper/default.nix b/pkgs/development/tools/glpaper/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+> @@ -33,31 +50,176 @@ let
 > [...]
-> +  src = fetchhg {
-> +    url = "https://hg.sr.ht/~scoopta/glpaper";
-> +    rev = "a95db77088dfb5636a87f3743fc9b5eca70c1ae2";
-> +    sha256 = "04y12910wvhy4aqx2sa63dy9l6nbs7b77yqpdhc96x2b3mgzgjfs";
-> +  };
-> +
-> +  nativeBuildInputs = [ meson ninja pkg-config ];
-> +  buildInputs = [ wayland wayland-protocols wlroots libX11 libGL ];
+> +        { name, file, master, slaves, masters, extraConfig }:
+> +        # TODO: there has to be a better way:
+> +        # generate zone-file if file is an attrset, else use file
+> +        # checks if the attrs isn't a derivation incase something like pkgs.writeText was assigned to the file.
+> +          ''
+> +            zone "${name}" {
+> +              type ${if master then "master" else "slave"};
+> +              file "${if (builtins.isAttrs file) && !(isDerivation file) then zoneFile { inherit name; opts = file; } else file}";
 
-By removing non-meson deps one by one this is the list. 
-Compilation failed otherwise.
+Is there a better way to solve this?
 
-How should i comment this then?
+`file` was previously untyped, thus `str`, `path`, or `derivation` (which result in a path) was accepted (maybe even more types?)
+Now `file` should allow the previous types OR the new submodule, what's the best way to check which one it is?
