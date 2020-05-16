@@ -1,50 +1,57 @@
 From: "Mathnerd314" <mathnerd314.gph+hs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] marathi-cursive: 1.2 -> 2.0
-Date: Sat, 16 May 2020 03:42:17 +0000
-Message-ID: <87925.patch.49436a7613b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oldsindshi: 0.1 -> 1.0
+Date: Sat, 16 May 2020 03:42:18 +0000
+Message-ID: <87925.patch.26cbda79292f@nixpkgs.nixlore.dev>
 In-Reply-To: <87925@nixpkgs.nixlore.dev>
 References: <87925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87925/commits/49436a7613b6412111322bc20b5602c10dae9fd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87925/commits/26cbda79292f229e703b75e307729f8f711e97da
 X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/marathi-cursive/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/data/fonts/oldsindhi/default.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/data/fonts/marathi-cursive/default.nix b/pkgs/data/fonts/marathi-cursive/default.nix
-index 724d975e53a7..8c228fd91a75 100644
---- a/pkgs/data/fonts/marathi-cursive/default.nix
-+++ b/pkgs/data/fonts/marathi-cursive/default.nix
-@@ -1,21 +1,19 @@
+diff --git a/pkgs/data/fonts/oldsindhi/default.nix b/pkgs/data/fonts/oldsindhi/default.nix
+index fbca0283d231..e0e783fd80a5 100644
+--- a/pkgs/data/fonts/oldsindhi/default.nix
++++ b/pkgs/data/fonts/oldsindhi/default.nix
+@@ -1,26 +1,25 @@
 -{ lib, fetchzip, p7zip }:
 +{ lib, fetchzip }:
  
  let
--  version = "1.2";
-+  version = "2.0";
+-  version = "0.1";
++  version = "1.0";
  in fetchzip rec {
-   name = "marathi-cursive-${version}";
+   name = "oldsindhi-${version}";
  
--  url = "https://github.com/MihailJP/MarathiCursive/releases/download/${version}/MarathiCursive-${version}.7z";
-+  url = "https://github.com/MihailJP/MarathiCursive/releases/download/v${version}/MarathiCursive-${version}.tar.xz";
+-  url = "https://github.com/MihailJP/oldsindhi/releases/download/0.1/OldSindhi-0.1.7z";
++  url = "https://github.com/MihailJP/oldsindhi/releases/download/v${version}/OldSindhi-${version}.tar.xz";
  
    postFetch = ''
 -    ${p7zip}/bin/7z x $downloadedFile
--    cd MarathiCursive
 -
+-    install -m444 -Dt $out/share/fonts/truetype OldSindhi/*.ttf
+-    install -m444 -Dt $out/share/doc/${name}    OldSindhi/README OldSindhi/*.txt
 +    tar -xJf $downloadedFile --strip-components=1
-     install -m444 -Dt $out/share/fonts/marathi-cursive *.otf *.ttf
--    install -m444 -Dt $out/share/doc/${name}           README *.txt
++    install -m444 -Dt $out/share/fonts/truetype *.ttf
 +    install -m444 -Dt $out/share/doc/${name} README *.txt
    '';
  
--  sha256 = "0wq4w79x8r5w6ikm9amcmapf0jcdgifs9zf1pbnw3fk4ncz5s551";
-+  sha256 = "17pj60ajnjghxhxka8a046mz6vfwr79wnby7xd6pg5hgncin2hgg";
+-  sha256 = "0d4l9cg2vmh2pvnqsla8mgcwvc7wjxzcabhlli6633h3ifj2yp7b";
++  sha256 = "03c483vbrwz2fpdfbys42fmik9788zxfmjmc4fgq4s2d0mraa0j1";
  
    meta = with lib; {
-     homepage = "https://github.com/MihailJP/MarathiCursive";
+     homepage = "https://github.com/MihailJP/oldsindhi";
+     description = "Free Sindhi Khudabadi font";
+     maintainers = with maintainers; [ mathnerd314 ];
+-    license = licenses.bsd2;
++    license = with licenses; [mit ofl];
+     platforms = platforms.all;
+   };
+ }
