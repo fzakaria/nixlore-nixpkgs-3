@@ -1,15 +1,68 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm 3.8, 3.9, 4: WIP split out compiler-rt for other versions
-Date: Fri, 08 May 2020 03:14:32 +0000
-Message-ID: <44206.closed.1588907672@nixpkgs.nixlore.dev>
-In-Reply-To: <44206@nixpkgs.nixlore.dev>
-References: <44206@nixpkgs.nixlore.dev>
+Subject: Re: Python's packageOverrides isn't composable
+Date: Sat, 16 May 2020 12:02:49 +0000
+Message-ID: <44426.c629635102@nixpkgs.nixlore.dev>
+In-Reply-To: <44426@nixpkgs.nixlore.dev>
+References: <44426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44206
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44426#issuecomment-629635102
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> > if the interpreter package pulled in the package set instead of producing it
+> 
+> But, having the `overrides` is enough:
+> 
+> `overlay_a.nix`:
+> 
+> ```
+> self: super: {
+>   pythonOverrides = selfPython: superPython: {
+>     py.overridePythonAttrs (oldAttrs: {
+>       pname = "foo";
+>     });
+>   };
+>   python36 = python36.pkgs.override { packageOverrides = pythonOverrides; };
+> }
+> ```
+> 
+> `overlay_b.nix`:
+> 
+> ```
+> self: super: {
+>   pythonOverrides = lib.composeExtensions (selfPython: superPython: {
+>     pytest.overridePythonAttrs (oldAttrs: {
+>       pname = "foobar";
+>     });
+>   }) super.pythonOverrides;
+> }
+> ```
+> 
+> (not tested)
+
+Thanks, with this i got it working. Though, it needed a few modifications to work. Here the corrected version in case anyone needs it:
+
+`overlay_a.nix`:
+```nix
+self: super: {
+  pythonOverrides = selfPython: superPython: {
+    py = superPython.py.overridePythonAttrs (oldAttrs: {
+      pname = "foo";
+    });
+  };
+}
+```
+`overlay_b.nix`:
+```nix
+self: super: rec {
+  pythonOverrides = self.lib.composeExtensions super.pythonOverrides (selfPython: superPython: {
+    pytest = superPython.pytest.overridePythonAttrs (oldAttrs: {
+      pname = "foobar";
+    });
+  });
+  python36 = super.python36.override { packageOverrides = pythonOverrides; };
+}
+```
