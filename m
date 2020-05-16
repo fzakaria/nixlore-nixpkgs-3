@@ -1,32 +1,31 @@
-From: "Las" <las@protonmail.ch>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/transmission: Require encryption by default
-Date: Sat, 16 May 2020 02:32:38 +0000
-Message-ID: <87920.patch.72becf621bcd@nixpkgs.nixlore.dev>
-In-Reply-To: <87920@nixpkgs.nixlore.dev>
-References: <87920@nixpkgs.nixlore.dev>
+Subject: Re: nVidia prime results in missing symbols
+Date: Sat, 16 May 2020 02:38:20 +0000
+Message-ID: <87859.c629576523@nixpkgs.nixlore.dev>
+In-Reply-To: <87859@nixpkgs.nixlore.dev>
+References: <87859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87920/commits/72becf621bcd03a16f57b30c4c8cfe0a11b6d63d
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87859#issuecomment-629576523
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems like the sane default, since you typically always want your traffic to be encrypted.
-This *is* kind of a breaking change, but I assume that people who have not explicitly set their settings most likely just don't know that encryption isn't enforced by default.
----
- nixos/modules/services/torrent/transmission.nix | 1 +
- 1 file changed, 1 insertion(+)
+Hmm. `xrandr --listproviders` displays only modesetting:
 
-diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-index fd28b94f7be3..e9d6e7875740 100644
---- a/nixos/modules/services/torrent/transmission.nix
-+++ b/nixos/modules/services/torrent/transmission.nix
-@@ -53,6 +53,7 @@ in
-             download-dir = downloadDir;
-             incomplete-dir = incompleteDir;
-             incomplete-dir-enabled = true;
-+            encryption = 2;
-           };
-         example =
-           {
+```
+Providers: number : 1
+Provider 0: id: 0x43 cap: 0xf, Source Output, Sink Output, Source Offload, Sink Offload crtcs: 3 outputs: 1 associated providers: 0 name:modesetting
+```
+
+The setup
+```
+  services.xserver.videoDrivers = [ "nvidia" "modesetting" ];
+  hardware.nvidia.modesetting.enable = true;
+  hardware.nvidia.optimus_prime.enable = true;
+  hardware.nvidia.optimus_prime.nvidiaBusId = "PCI:01:00:0";
+  hardware.nvidia.optimus_prime.intelBusId = "PCI:00:02:0";
+```
+
+Interesting from logs it looks like Xorg sees both cards.
