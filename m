@@ -1,31 +1,54 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] direnv: switch to buildGoModule
-Date: Sat, 16 May 2020 09:37:38 +0000
-Message-ID: <87932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] direnv: switch to buildGoModule
+Date: Sat, 16 May 2020 09:37:39 +0000
+Message-ID: <87932.patch.f93addd0a046@nixpkgs.nixlore.dev>
+In-Reply-To: <87932@nixpkgs.nixlore.dev>
+References: <87932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87932/commits/f93addd0a0462763bf81a72c9cc9e15efe68f852
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87932
-base-commit: d028c74c3c07a9108379d123644b6b8ef5847075
+ pkgs/tools/misc/direnv/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
+index e261b95fde5a..1b6b87984c6f 100644
+--- a/pkgs/tools/misc/direnv/default.nix
++++ b/pkgs/tools/misc/direnv/default.nix
+@@ -1,9 +1,10 @@
+-{ stdenv, fetchFromGitHub, buildGoPackage, bash }:
++{ stdenv, fetchFromGitHub, buildGoModule, bash }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "direnv";
+   version = "2.21.3";
+-  goPackagePath = "github.com/direnv/direnv";
++
++  vendorSha256 = null;
+ 
+   src = fetchFromGitHub {
+     owner = "direnv";
+@@ -12,17 +13,12 @@ buildGoPackage rec {
+     sha256 = "1adi6ld9g4zgz0f6q0kkzrywclqrmikyp7yh22zm9lfdvd5hs8wp";
+   };
+ 
+-  postConfigure = ''
+-    cd $NIX_BUILD_TOP/go/src/$goPackagePath
+-  '';
+-
+   # we have no bash at the moment for windows
+   makeFlags = stdenv.lib.optional (!stdenv.hostPlatform.isWindows) [
+     "BASH_PATH=${bash}/bin/bash"
+   ];
+ 
+   installPhase = ''
+-    mkdir -p $out
+     make install DESTDIR=$out
+     mkdir -p $out/share/fish/vendor_conf.d
+     echo "eval ($out/bin/direnv hook fish)" > $out/share/fish/vendor_conf.d/direnv.fish
