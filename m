@@ -1,28 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell/generic-builder.nix: Fix C lib multiple inclusions
-Date: Sat, 16 May 2020 01:35:44 +0000
-Message-ID: <87881.c629569696@nixpkgs.nixlore.dev>
-In-Reply-To: <87881@nixpkgs.nixlore.dev>
-References: <87881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] highlight: 3.56 -> 3.57
+Date: Sat, 16 May 2020 01:51:52 +0000
+Message-ID: <87916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87881#issuecomment-629569696
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87916
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth @peti Thanks for these detailed explanations!
+###### Motivation for this change
+<https://gitlab.com/saalen/highlight/-/releases/v3.57>
 
-There is one other question I had from #84985 (that also applies here):  What would happen if a Haskell library depended on two different C libraries that happened to have the same name?
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-For instance, what if my Haskell library `mmmonad` depended on the following two packages:
-
-- the Haskell package `ffffunctor`, which uses a C library called `libfoobar.dylib`
-- the Haskell package `aaaaplicative`, which uses a _different_ C library that also happens to be called `libfoobar.dylib`
-
-Reading the code in this PR, it appears that the first `libfoobar.dylib` would be overwritten by the second `libfoobar.dylib`?  In this case, maybe `mmmonad` wouldn't be able to correctly link to `ffffunctor`'s `libfoobar.dylib` (since it has been overwritten).
-
-I was thinking this would be a problem, but maybe I'm interpreting the code incorrectly?
-
-In either case, I imagine it is pretty unlikely we run into this error, since different C libraries will probably (hopefully?) have different names.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87916
+base-commit: 82263944a73ed7526e623bac9be69a811e335c86
