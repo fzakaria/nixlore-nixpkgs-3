@@ -1,31 +1,90 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Gnome more updates
-Date: Sat, 16 May 2020 20:13:45 +0000
-Message-ID: <87974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] simple-scan: format with nixpkgs-fmt
+Date: Sat, 16 May 2020 20:13:46 +0000
+Message-ID: <87974.patch.2434754d1c0a@nixpkgs.nixlore.dev>
+In-Reply-To: <87974@nixpkgs.nixlore.dev>
+References: <87974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87974/commits/2434754d1c0ab7876f0495c6d422c7639fd637e0
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87974
-base-commit: 4756e2eb0c3e712c7a815bc7417d3c10dce072a8
+ .../gnome-3/core/simple-scan/default.nix      | 56 +++++++++++++++----
+ 1 file changed, 46 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/simple-scan/default.nix b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
+index d38339425ce7..b96b0f4a2052 100644
+--- a/pkgs/desktops/gnome-3/core/simple-scan/default.nix
++++ b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
+@@ -1,6 +1,26 @@
+-{ stdenv, fetchurl, meson, ninja, pkgconfig, gettext, itstool, python3, wrapGAppsHook
+-, cairo, gdk-pixbuf, colord, glib, gtk3, gusb, packagekit, libwebp
+-, libxml2, sane-backends, vala, gnome3, gobject-introspection }:
++{ stdenv
++, fetchurl
++, meson
++, ninja
++, pkgconfig
++, gettext
++, itstool
++, python3
++, wrapGAppsHook
++, cairo
++, gdk-pixbuf
++, colord
++, glib
++, gtk3
++, gusb
++, packagekit
++, libwebp
++, libxml2
++, sane-backends
++, vala
++, gnome3
++, gobject-introspection
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "simple-scan";
+@@ -11,14 +31,30 @@ stdenv.mkDerivation rec {
+     sha256 = "1ya4k63q75w8xwv3vrk1gvbvbpxq876dvnkn3ym1wxzfd29pznxf";
+   };
+ 
+-  buildInputs = [
+-    cairo gdk-pixbuf colord glib gnome3.adwaita-icon-theme gusb
+-    gtk3 libwebp packagekit sane-backends vala
+-  ];
+   nativeBuildInputs = [
+-    meson ninja gettext itstool pkgconfig python3 wrapGAppsHook libxml2
+-    # For setup hook
+-    gobject-introspection
++    meson
++    ninja
++    gettext
++    itstool
++    pkgconfig
++    python3
++    wrapGAppsHook
++    libxml2
++    gobject-introspection # For setup hook
++  ];
++
++  buildInputs = [
++    cairo
++    gdk-pixbuf
++    colord
++    glib
++    gnome3.adwaita-icon-theme
++    gusb
++    gtk3
++    libwebp
++    packagekit
++    sane-backends
++    vala
+   ];
+ 
+   postPatch = ''
