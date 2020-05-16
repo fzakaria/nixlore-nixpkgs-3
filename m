@@ -1,30 +1,33 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VNC-Server module
-Date: Sat, 16 May 2020 21:58:09 +0000
-Message-ID: <87987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] Backport SOF
+Date: Sat, 16 May 2020 21:58:54 +0000
+Message-ID: <87988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87987
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87988
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I would like to connect to a headless NixOS system via VNC.
+This allows using SOF in 20.03 by switching to a new kernel. I figure this should be okay because it doesn't touch the default kernel. The commits come from https://github.com/NixOS/nixpkgs/pull/86168.
 
-I looked many times for ["vnc" in NixOS options](https://nixos.org/nixos/options.html#vnc), but found nothing.
+###### Things done
 
-Now i found out, that there is a [x11vnc package](https://nixos.org/nixos/packages.html?channel=nixos-20.03&query=x11vnc), but again no option.
-
-So i searched nixpkgs for "x11vnc" and found: [terminal-server.nix](https://github.com/NixOS/nixpkgs/blob/nixos-20.03/nixos/modules/services/x11/terminal-server.nix)
-
-It looks like what i want, but has no option to enable and is not documented anywhere.
-
-Please provide a proper vnc-server option!
-
-cc who edited  terminal-server: @domenkozar @edolstra
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87987
+GitHub: https://github.com/NixOS/nixpkgs/pull/87988
+base-commit: 7ca97fcde8a5e3166b0067330554e8975ab29707
