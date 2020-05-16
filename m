@@ -1,86 +1,72 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] gnome3.gnome-logs: format with nixpkgs-fmt
-Date: Sat, 16 May 2020 20:13:49 +0000
-Message-ID: <87974.patch.f99e02946b4c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/6]_gnome3.gnome-clocks:_3.36.0_=E2=86=92_3.36.2?=
+Date: Sat, 16 May 2020 20:13:50 +0000
+Message-ID: <87974.patch.9da932fc0d1d@nixpkgs.nixlore.dev>
 In-Reply-To: <87974@nixpkgs.nixlore.dev>
 References: <87974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87974/commits/f99e02946b4c2c61d8d1fcbaddb2d2f11927536a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87974/commits/9da932fc0d1dd7b9b513fdcb47d2a67967b69687
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/gnome-clocks/-/commit/48f29ab8230bfcd15ea5dfb682192d8e1c33cd39
 ---
- .../gnome-3/apps/gnome-logs/default.nix       | 50 +++++++++++++++----
- 1 file changed, 41 insertions(+), 9 deletions(-)
+ .../gnome-3/apps/gnome-clocks/default.nix     | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-logs/default.nix b/pkgs/desktops/gnome-3/apps/gnome-logs/default.nix
-index 3c35f6fce373..acd4386d2e73 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-logs/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-logs/default.nix
-@@ -1,5 +1,22 @@
--{ stdenv, fetchurl, meson, ninja, pkgconfig, gnome3, glib, gtk3, wrapGAppsHook
--, gettext, itstool, libxml2, libxslt, docbook_xsl, docbook_xml_dtd_43, systemd, python3, gsettings-desktop-schemas }:
-+{ stdenv
-+, fetchurl
-+, meson
-+, ninja
-+, pkgconfig
-+, gnome3
-+, glib
-+, gtk3
-+, wrapGAppsHook
-+, gettext
-+, itstool
-+, libxml2
-+, libxslt
-+, docbook_xsl
-+, docbook_xml_dtd_43
-+, systemd
-+, python3
-+, gsettings-desktop-schemas
-+}:
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix
+index 7494d66cc0d9..b64094002bb8 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix
+@@ -27,22 +27,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-logs";
-@@ -10,16 +27,31 @@ stdenv.mkDerivation rec {
-     sha256 = "RHZrYaaJnhtMUe16iEBgjmuSd/NB+Fah5cCNvXpzNnA=";
+   pname = "gnome-clocks";
+-  version = "3.36.0";
++  version = "3.36.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-clocks/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1ij9xwp3c96gsnnlhkqkiw3y45a4lpw7a09d4yysx7bvgw68p5sc";
++    sha256 = "8RsbIuwfKF5QmINoTAsfSlFJauoQVZEjnlsm+JhnUeY=";
    };
  
--  mesonFlags = [
--    "-Dman=true"
--  ];
+-  passthru = {
+-    updateScript = gnome3.updateScript {
+-      packageName = "gnome-clocks";
+-      attrPath = "gnome3.gnome-clocks";
+-    };
+-  };
+-
+-  doCheck = true;
 -
    nativeBuildInputs = [
-     python3
--    meson ninja pkgconfig wrapGAppsHook gettext itstool
--    libxml2 libxslt docbook_xsl docbook_xml_dtd_43
-+    meson
-+    ninja
-+    pkgconfig
-+    wrapGAppsHook
-+    gettext
-+    itstool
-+    libxml2
-+    libxslt
-+    docbook_xsl
-+    docbook_xml_dtd_43
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk3
-+    systemd
-+    gsettings-desktop-schemas
-+    gnome3.adwaita-icon-theme
-+  ];
-+
-+  mesonFlags = [
-+    "-Dman=true"
+     vala
+     meson
+@@ -55,6 +46,7 @@ stdenv.mkDerivation rec {
+     libxml2
+     gobject-introspection # for finding vapi files
    ];
--  buildInputs = [ glib gtk3 systemd gsettings-desktop-schemas gnome3.adwaita-icon-theme ];
++
+   buildInputs = [
+     gtk3
+     glib
+@@ -76,6 +68,15 @@ stdenv.mkDerivation rec {
+     )
+   '';
  
-   postPatch = ''
-     chmod +x meson_post_install.py
++  doCheck = true;
++
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = "gnome-clocks";
++      attrPath = "gnome3.gnome-clocks";
++    };
++  };
++
+   meta = with stdenv.lib; {
+     homepage = "https://wiki.gnome.org/Apps/Clocks";
+     description = "Clock application designed for GNOME 3";
