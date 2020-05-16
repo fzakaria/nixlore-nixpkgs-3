@@ -1,15 +1,22 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wabt: fix patch hash
-Date: Sat, 16 May 2020 16:41:24 +0000
-Message-ID: <87951.c629673042@nixpkgs.nixlore.dev>
-In-Reply-To: <87951@nixpkgs.nixlore.dev>
-References: <87951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fdkaac: init at 1.0.0
+Date: Sat, 16 May 2020 16:46:13 +0000
+Message-ID: <87952.rc426169914@nixpkgs.nixlore.dev>
+In-Reply-To: <87952.patch.f3352f3240ba@nixpkgs.nixlore.dev>
+References: <87952@nixpkgs.nixlore.dev> <87952.patch.f3352f3240ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87951#issuecomment-629673042
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87952#discussion_r426169914
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, wasn't a temporary failure from github -- looks like the sha256 you want is 1nh1ddsak6w51np17xf2r7i0czxrjslz1i4impmmp88h5bp2yjba
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4603,6 +4603,16 @@
+>      githubId = 26020062;
+>      name = "lumi";
+>    };
+> +  lunik1 = {
+
+The creation of this entry should be a separate commit
