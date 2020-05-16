@@ -1,41 +1,34 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.google-pasta: 0.1.8 -> 0.2.0
-Date: Sat, 16 May 2020 13:23:29 +0000
-Message-ID: <87946.patch.5ce2f6c5c922@nixpkgs.nixlore.dev>
-In-Reply-To: <87946@nixpkgs.nixlore.dev>
-References: <87946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shattered-pixel-dungeon: 0.7.5f -> 0.8.0b
+Date: Sat, 16 May 2020 13:25:45 +0000
+Message-ID: <87947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87946/commits/5ce2f6c5c922350eabf3f0082d839bc713634481
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87947
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the release tag[1]:
+###### Motivation for this change
 
-> Support for python 3.8 features
+The desktop and mobile versions are now unified. This required a few
+changes to dependencies and patching.
 
-[1] https://github.com/google/pasta/releases/tag/v0.2.0
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/google-pasta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-pasta/default.nix b/pkgs/development/python-modules/google-pasta/default.nix
-index a7a25118478d..608ab9ccd1bc 100644
---- a/pkgs/development/python-modules/google-pasta/default.nix
-+++ b/pkgs/development/python-modules/google-pasta/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-pasta";
--  version = "0.1.8";
-+  version = "0.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "713813a9f7d6589e5defdaf21e80e4392eb124662f8bd829acd51a4f8735c0cb";
-+    sha256 = "0vm1r1jlaiagj0l9yf7j6zn9w3733dr2169911c0svgrr3gwiwn9";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/87947
+base-commit: 3776123c6632ef95b791c09e8d249e6c4c31be36
