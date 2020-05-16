@@ -1,53 +1,27 @@
-From: "husseinraoouf" <husseinraoouf@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open in Visual Studio Code doesn't work in pantheon
-Date: Sat, 16 May 2020 13:52:35 +0000
-Message-ID: <87948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netadata: enable simple sandboxing
+Date: Sat, 16 May 2020 13:54:20 +0000
+Message-ID: <87867.rc426155608@nixpkgs.nixlore.dev>
+In-Reply-To: <87867.rc426128428@nixpkgs.nixlore.dev>
+References: <87867@nixpkgs.nixlore.dev> <87867.rc426128428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87948
-X-GitHub-Login: husseinraoouf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87867#discussion_r426155608
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-clicking on a file or folder in pantheon and selecting "Open in Visual Studio Code" doesn't work and shows "Could not open files or URIs with this app"
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -158,11 +148,31 @@ in {
+> [...]
+> +        # Capabilities
+> +        CapabilityBoundingSet = [ "CAP_DAC_OVERRIDE" "CAP_DAC_READ_SEARCH" "CAP_SETPCAP" "CAP_SYS_ADMIN" "CAP_SYS_PTRACE" "CAP_NET_RAW" ];
+> +        # Sandboxing
+> +        ProtectSystem = "full";
+> +        ProtectHome = "read-only";
+> +        PrivateTmp = true;
+> +        ProtectControlGroups = true;
+> +        PrivateMounts = true;
 
-**To Reproduce**
-1. right-click on any file or folder
-2. select Open in Visual Studio Code
-
-**Expected behavior**
-the file or folder will be opened in vs code
-
-**Screenshots**
-![Screenshot from 2020-05-16 15-41-13](https://user-images.githubusercontent.com/23583726/82121329-7c02df00-978c-11ea-9f55-73a0234565be.png)
-
-**Additional context**
-I think I could open files in vs code before I switch to pantheon
-
-**Notify maintainers**
-@eadwu @Synthetica9 
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.17, NixOS, 20.03.1445.95b9c99f6d0 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(hussein): `"home-manager-20.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-  - vscode
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/87948
+Checked. After a while he sees the mount point.
