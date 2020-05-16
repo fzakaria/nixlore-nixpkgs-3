@@ -1,62 +1,35 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: amdgpu-pro not usable
-Date: Sat, 16 May 2020 21:38:55 +0000
-Message-ID: <87984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xpra: fix #85694
+Date: Sat, 16 May 2020 21:39:15 +0000
+Message-ID: <87985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87984
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87985
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I try to use OpenCL on a Radeon RX 480 GPU. It don't work with `amdgpu` driver, so i wanted to try `amdgpu-pro`. But nixos-rebuild fails:
+###### Motivation for this change
+Fix #85694
 
-```
-[root@gaming:~]# nixos-rebuild switch
-building Nix...
-building the system configuration...
-error: unsupported xorg abiCompat 1.19 for xorg-server-1.20.8
-(use '--show-trace' to show detailed location information)
-```
+###### Things done
+Hard-code the default libfakeXinerama location instead of relying on the automatic detection dance that upstream does.
 
-There where ABI incompatibilities before. Maybe that helps: https://github.com/NixOS/nixpkgs/blob/b0ccd6dd16909c8639c2d9bee7dd2a2a0ac74c30/nixos/doc/manual/release-notes/rl-1703.xml#L48-L50
+I tried to make the dance succeed but couldn't do it. It would require at least bringing in binutils so ctypes.util can call ld and adding a SONAME to libfakeXinerama, but in fine it would still be quite fragile.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. select `amdgpu-pro` driver
-
-```
-  services.xserver.videoDrivers = [ "amdgpu-pro" ];
-  nixpkgs.config.allowUnfree = true;
-```
-
-2. `nixos-rebuild switch`
-
-**Expected behavior**
-usable driver
-
-**Notify maintainers**
-for amdgpu-pro: @corngood
-for xorg: ?
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.13, NixOS, 20.03.1879.91cdcf31357 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.03.1879.91cdcf31357, nixos-hardware, nixos-unstable-20.09pre225931.32b8ed73809"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/87984
+GitHub: https://github.com/NixOS/nixpkgs/pull/87985
+base-commit: 044e733e8dbb652984f0db45506b8eed514b267e
