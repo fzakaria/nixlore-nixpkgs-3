@@ -1,21 +1,17 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add shamilton to maintainers
-Date: Sat, 16 May 2020 12:01:33 +0000
-Message-ID: <87935.r413070836@nixpkgs.nixlore.dev>
-In-Reply-To: <87935@nixpkgs.nixlore.dev>
-References: <87935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php74: 7.4.4 -> 7.4.6
+Date: Sat, 16 May 2020 12:09:00 +0000
+Message-ID: <87907.r413071874@nixpkgs.nixlore.dev>
+In-Reply-To: <87907@nixpkgs.nixlore.dev>
+References: <87907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87935#pullrequestreview-413070836
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87907#pullrequestreview-413071874
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-your package should be inserted in the wider nixpkgs with a `callPackage` expression in `pkgs/top-level/all-packages.nix`
-
-Also please confirm that the point of this PR is to init otpgen.
-
-EDIT: #87887
+Reviewed-by: talyz <talyz@users.noreply.github.com>
