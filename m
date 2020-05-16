@@ -1,15 +1,15 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katago: 1.3.5 -> 1.4.2
-Date: Sat, 16 May 2020 17:43:08 +0000
-Message-ID: <87676.c629682027@nixpkgs.nixlore.dev>
-In-Reply-To: <87676@nixpkgs.nixlore.dev>
-References: <87676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: setup addOpenGLRunpath
+Date: Sat, 16 May 2020 18:00:50 +0000
+Message-ID: <87588.c629684542@nixpkgs.nixlore.dev>
+In-Reply-To: <87588@nixpkgs.nixlore.dev>
+References: <87588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87676#issuecomment-629682027
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87588#issuecomment-629684542
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, minimum CMake version required is 3.10.2
+@flokli I've just split it up into another PR for ffmpeg (to staging), #87968.
