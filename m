@@ -1,64 +1,32 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/6]_pipewire:_0.3.2_=E2=86=92_0.3.5?=
-Date: Sat, 16 May 2020 20:13:51 +0000
-Message-ID: <87974.patch.6f15e3170286@nixpkgs.nixlore.dev>
-In-Reply-To: <87974@nixpkgs.nixlore.dev>
-References: <87974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkger: init at 0.16.0
+Date: Sat, 16 May 2020 20:15:47 +0000
+Message-ID: <87975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87974/commits/6f15e3170286c04749ef287c31242a583475e81c
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87975
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/002bcae856fbd9b11a1fa8c7a011a61b7de5f42a
-https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/33398d7de83fad1c67c691e0712e3e0108c5e966
-https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/ba215efed0da8d6c9f3f2414d76a8e2c75352501
----
- pkgs/development/libraries/pipewire/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+###### Motivation for this change
+https://blog.gobuffalo.io/introducing-pkger-static-file-embedding-in-go-1ce76dc79c65
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index d873555c0fa4..f9cc7b56fff0 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -1,6 +1,5 @@
- { stdenv
- , fetchFromGitLab
--, fetchpatch
- , meson
- , ninja
- , pkgconfig
-@@ -33,7 +32,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "pipewire";
--  version = "0.3.2";
-+  version = "0.3.5";
- 
-   outputs = [ "out" "lib" "dev" "doc" ];
- 
-@@ -42,7 +41,7 @@ stdenv.mkDerivation rec {
-     owner = "pipewire";
-     repo = "pipewire";
-     rev = version;
--    sha256 = "U7lqvn2vMIxARNplzNX9H3Ztlfv1IH8LozJsq7JSEKs=";
-+    sha256 = "mgfhfKpUtHycXCUVKFs9A58E1D1pPKHvSoPqjQzWGfQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -73,13 +72,6 @@ stdenv.mkDerivation rec {
-     vulkan-loader
-     xorg.libX11
-   ];
--  patches = [
--      # fix SIGILL in fmt-ops: https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/227
--      (fetchpatch {
--        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/1b3aaba206f48e75bb34ff0cd00321bd3d6db2b4.patch";
--        sha256 = "08bmr9k2r0q4r7vhhm28k558nk3mz3jfnqswvq9mcj7p0srmfb4x";
--      })
--  ];
- 
-   mesonFlags = [
-     "-Ddocs=true"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87975
+base-commit: d5522d62d209bc4ed7f9d6739eb2fdaa9d20d310
