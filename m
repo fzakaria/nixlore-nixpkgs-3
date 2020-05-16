@@ -1,23 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: added otpgen callPackage in lexical order
-Date: Sat, 16 May 2020 20:19:47 +0000
-Message-ID: <87963.c629700850@nixpkgs.nixlore.dev>
-In-Reply-To: <87963@nixpkgs.nixlore.dev>
-References: <87963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] testssl: 3.0.1 -> 3.0.2
+Date: Sat, 16 May 2020 20:24:29 +0000
+Message-ID: <87976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87963#issuecomment-629700850
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87976
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you use `nix-env -i` without `-A` it will evaluate all packages and try to match their `name` attribute. So in your case, you would need `nix-env -i OTPGen`.
+###### Motivation for this change
+Changelog: https://github.com/drwetter/testssl.sh/releases/tag/3.0.2
 
-But it is better to use `-A` which will find it via attribute name listed in `all-packages.nix`:
+###### Things done
 
-```
-nix-env -iA optgen
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-That will also be much faster.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87976
+base-commit: 4756e2eb0c3e712c7a815bc7417d3c10dce072a8
