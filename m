@@ -1,15 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_13: 1.13.8 -> 1.13.11, stop setting GOPATH
-Date: Sat, 16 May 2020 00:33:33 +0000
-Message-ID: <87913.c629561020@nixpkgs.nixlore.dev>
-In-Reply-To: <87913@nixpkgs.nixlore.dev>
-References: <87913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add `enableSound` parameter to `dwarf-fortress` derivation
+Date: Sat, 16 May 2020 00:36:37 +0000
+Message-ID: <87915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87913#issuecomment-629561020
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87915
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When staging merges to master go_1_13 will break as it was readded after the hook was deleted.
+###### Motivation for this change
+
+The init file for this derivation can include `[SOUND:NO]` or `[SOUND:YES]`. This adds a parameter to control it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87915
+base-commit: f648016c0bc3173c26620de8c4271f6e435f0e34
