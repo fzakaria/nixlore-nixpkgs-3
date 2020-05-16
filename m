@@ -1,18 +1,21 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.03] php74: 7.4.4 -> 7.4.6
-Date: Sat, 16 May 2020 12:26:00 +0000
-Message-ID: <87937.c629637829@nixpkgs.nixlore.dev>
-In-Reply-To: <87937@nixpkgs.nixlore.dev>
-References: <87937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added shamilton to maintainers list (sorted)
+Date: Sat, 16 May 2020 12:27:07 +0000
+Message-ID: <87938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87937#issuecomment-629637829
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87938
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/php 
+## Motivation for this change
+Wasn't yet on the maintainers list.
 
-@ofborg build php
-@ofborg build nixosTests.php
+## Things done
+Added Scott Hamilton to the maintainer list. (with sorted fields).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87938
+base-commit: 9c25fd7f406bd3830138bd14b78d03082d58fcc6
