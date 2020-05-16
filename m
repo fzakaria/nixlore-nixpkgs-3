@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Godot should be built with gcc-5 instead of 6
-Date: Fri, 08 May 2020 22:44:13 +0000
-Message-ID: <31584.closed.1588977853@nixpkgs.nixlore.dev>
-In-Reply-To: <31584@nixpkgs.nixlore.dev>
-References: <31584@nixpkgs.nixlore.dev>
+Subject: Re: CDE / cdesktopenv is not packaged
+Date: Sat, 16 May 2020 12:42:45 +0000
+Message-ID: <31932.c629639998@nixpkgs.nixlore.dev>
+In-Reply-To: <31932@nixpkgs.nixlore.dev>
+References: <31932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31584
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31932#issuecomment-629639998
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Some info is available on wiki https://nixos.wiki/wiki/CDE
