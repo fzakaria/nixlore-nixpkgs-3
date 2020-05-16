@@ -1,53 +1,34 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "jonaprieto" <jonaprieto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: can not rotate screen
-Date: Sat, 16 May 2020 22:28:20 +0000
-Message-ID: <87989@nixpkgs.nixlore.dev>
+Subject: Re: Add agda-pkg
+Date: Sat, 16 May 2020 22:30:24 +0000
+Message-ID: <87897.c629714058@nixpkgs.nixlore.dev>
+In-Reply-To: <87897@nixpkgs.nixlore.dev>
+References: <87897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87989
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87897#issuecomment-629714058
+X-GitHub-Login: jonaprieto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I have two monitors of which one of them I want to rotate counterclockwise, but I am unable to do so.
+Hi, I'm not NixOS user, so I might not fully understand this discussion. 
 
-**To Reproduce**
-First I tried to just rotate using plasma's settings which didn't do anything.
-Then I tried to rotate using xrandr:
-```console
-$ xrandr --output HDMI-A-0 --rotate left
-xrandr: output HDMI-A-0 cannot use rotation "left" reflection "none"
-```
-So then I tried to use the `services.xserver.xrandrHeads ` option in my nixos configuration:
-```nix
-services.xserver.xrandrHeads = [
-   { monitorConfig = ''Option "Rotate" "normal"''; output = "DisplayPort-2"; }
-   { monitorConfig = ''Option "Rotate" "left"''; output = "HDMI-A-0"; }
-];
-```
-But this stopped the xserver from even starting.
+> I don't believe that agda-pkg has any sort of version control. In particular most the commits it retrieves won't work on Agda 2.6.1
 
-**Expected behavior**
-I expected that I could easily rotate my screen using my display manager's settings, but no matter which one I tried to rotate as long as I didn't use `normal` it would fail.
+@alexarice Do you mean that the libraries in the package-index (their commits) do not compile at the moment with Agda v2.6.1? 
 
-**Additional context**
-```console
-$ xrandr --version
-xrandr program version       1.5.0
-Server reports RandR version 1.6
-```
+I don't know, that's probably true. Agda changes quite often. In the package-index, we have a few developments in Agda with no specific agda version supported. However that might change in the future, when we have something similar to cabal files. The first attempt could be use
+a more detailed library file ".agda-pkg". See https://agda.github.io/agda-pkg/#/?id=agda-pkg-library-file
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.39, NixOS, 20.03.1822.5adf2a6c116 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.03.1822.5adf2a6c116"`
- - channels(kaine): `"home-manager-20.03, nixpkgs-unstable-20.09pre225085.cfe68f2b68b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+What version control do you mean? 
+Apkg can install the version you need of a library. You can use as the source, many things, for example: the package-index, or the url of a git repository. See more options here https://agda.github.io/agda-pkg/#/?id=installation-of-packages.  If the package-index gets some update, apkg will let you know you need to update the database. It can also update all the libraries after. In the database, there is versioning to control what you are installing, etc.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/87989
+> which doesn't have anything like a mutually compatible package set, or dependency resolution.
+
+@turion apkg doesn't have "mutually compatible package set" but it has a basic dependency resolution. It will install any library from the field "depend" in the ".agda-lib" file. However, it will only install libraries already indexed in the package-index. However, there is no logic to solve
+"version" conflicts between the dependencies. I didn't solve that, based on my experience with Agda. There is no such a need at the moment. It's not Haskell. For Agda, there are just a few packages.
+
+> I am not sure if it is worth doing something like this at the moment when there will likely only be 3-4 working packages
+
+Yes, as I said, there are just a few of packages, so I may agree on this.
