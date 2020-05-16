@@ -1,19 +1,32 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schismtracker: Add x86_64-darwin support
-Date: Sat, 16 May 2020 13:47:58 +0000
-Message-ID: <87900.c629648557@nixpkgs.nixlore.dev>
-In-Reply-To: <87900@nixpkgs.nixlore.dev>
-References: <87900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netadata: enable simple sandboxing
+Date: Sat, 16 May 2020 13:51:48 +0000
+Message-ID: <87867.rc426155442@nixpkgs.nixlore.dev>
+In-Reply-To: <87867.rc426128284@nixpkgs.nixlore.dev>
+References: <87867@nixpkgs.nixlore.dev> <87867.rc426128284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87900#issuecomment-629648557
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87867#discussion_r426155442
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, that's weird, it takes less than a minute for me:
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -133,16 +133,6 @@ in {
+> [...]
+> -    systemd.tmpfiles.rules = [
+> -      "d /var/cache/netdata 0755 ${cfg.user} ${cfg.group} -"
+> -      "Z /var/cache/netdata - ${cfg.user} ${cfg.group} -"
+> -      "d /var/log/netdata 0755 ${cfg.user} ${cfg.group} -"
+> -      "Z /var/log/netdata - ${cfg.user} ${cfg.group} -"
+> -      "d /var/lib/netdata 0755 ${cfg.user} ${cfg.group} -"
+> -      "Z /var/lib/netdata - ${cfg.user} ${cfg.group} -"
+> -      "d /etc/netdata 0755 ${cfg.user} ${cfg.group} -"
 
-https://user-images.githubusercontent.com/10761079/82121347-8fae4580-978c-11ea-9133-b0c30b2f112d.png
-
-Edit: [build log](https://gist.github.com/jakobrs/dfdd388baf24c9f7a5ced154a57878b6)
+Replaced to
+```
+        # Configuration directory and mode
+        ConfigurationDirectory = "netdata";
+        ConfigurationDirectoryMode = "0755";
+```
