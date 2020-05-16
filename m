@@ -1,44 +1,31 @@
-From: "Jean-Philippe Braun" <eon@patapon.info>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cue: 0.1.1 -> 0.1.2
-Date: Sat, 16 May 2020 17:16:54 +0000
-Message-ID: <87960.patch.13c5bbbe2aaa@nixpkgs.nixlore.dev>
-In-Reply-To: <87960@nixpkgs.nixlore.dev>
-References: <87960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] vscode: 02/2020 backports
+Date: Sat, 16 May 2020 17:17:21 +0000
+Message-ID: <87961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87960/commits/13c5bbbe2aaaeaa296a90fbf3d36104d0d0bda75
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87961
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cue/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/cue/default.nix b/pkgs/development/tools/cue/default.nix
-index 0b9bc192c3ee..d106ca3ef449 100644
---- a/pkgs/development/tools/cue/default.nix
-+++ b/pkgs/development/tools/cue/default.nix
-@@ -2,12 +2,12 @@
- 
- buildGoModule rec {
-   pname = "cue";
--  version = "0.1.1";
-+  version = "0.1.2";
- 
-   src = fetchgit {
-     url = "https://cue.googlesource.com/cue";
-     rev = "v${version}";
--    sha256 = "1qbnm3qb8jz9bljw2gb5bb9g41s5lbq4xvcaj3zgi4fc3708hlji";
-+    sha256 = "0pmw7gnh4z5sbri8464rpwp3hbrz23zwig82nk9wdjkg1qahyy13";
-   };
- 
-   vendorSha256 = "12w2rxp0s3i1ck0qvp2dkg9kk6pyymycdfnfxggcyg4fjshh8afg";
-@@ -24,4 +24,4 @@ buildGoModule rec {
-     maintainers = with stdenv.lib.maintainers; [ solson ];
-     license = stdenv.lib.licenses.asl20;
-   };
--}
-\ No newline at end of file
-+}
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87961
+base-commit: 8c1977c54a9671c73783d729c9d860b217147ccf
