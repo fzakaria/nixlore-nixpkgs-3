@@ -1,20 +1,19 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] otpgen: init at 97c7aa
-Date: Sat, 16 May 2020 12:40:59 +0000
-Message-ID: <87887.rc426150298@nixpkgs.nixlore.dev>
-In-Reply-To: <87887.rc426059802@nixpkgs.nixlore.dev>
-References: <87887@nixpkgs.nixlore.dev> <87887.rc426059802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpd: Add support for meson options
+Date: Sat, 16 May 2020 12:44:18 +0000
+Message-ID: <87940.c629640216@nixpkgs.nixlore.dev>
+In-Reply-To: <87940@nixpkgs.nixlore.dev>
+References: <87940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87887#discussion_r426150298
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87940#issuecomment-629640216
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/otpgen/default.nix b/pkgs/tools/security/otpgen/default.nix
-> @@ -0,0 +1,42 @@
-> +{
-> +  pkgs ? import <nixpkgs> {}
+@GrahamcOfBorg build mpd mpd-small mpd-full
 
-Fixed here https://github.com/NixOS/nixpkgs/commit/5664fd4112b3dfedc09e489d46a269f97d566a61
+@GrahamcOfBorg test mpd.aarch64-linux
+
+@GrahamcOfBorg test mpd.x86_64-linux
