@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/netadata: enable simple sandboxing
-Date: Sat, 16 May 2020 07:27:03 +0000
-Message-ID: <87867.rc426128284@nixpkgs.nixlore.dev>
-In-Reply-To: <87867.patch.2f6a18af5a76@nixpkgs.nixlore.dev>
-References: <87867@nixpkgs.nixlore.dev> <87867.patch.2f6a18af5a76@nixpkgs.nixlore.dev>
+Date: Sat, 16 May 2020 07:28:06 +0000
+Message-ID: <87867.rc426128367@nixpkgs.nixlore.dev>
+In-Reply-To: <87867.rc426128284@nixpkgs.nixlore.dev>
+References: <87867@nixpkgs.nixlore.dev> <87867.rc426128284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87867#discussion_r426128284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87867#discussion_r426128367
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      "Z /var/lib/netdata - ${cfg.user} ${cfg.group} -"
 > -      "d /etc/netdata 0755 ${cfg.user} ${cfg.group} -"
 
-We need `/etc` here.
+Nevermind it also is created.
