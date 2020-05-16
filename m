@@ -1,36 +1,30 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fakeXinerama: clean up minor issues
-Date: Sat, 16 May 2020 21:30:08 +0000
-Message-ID: <87983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libfakeXinerama: fix dangling symlinks
+Date: Sat, 16 May 2020 21:30:09 +0000
+Message-ID: <87983.patch.15002bf1fb27@nixpkgs.nixlore.dev>
+In-Reply-To: <87983@nixpkgs.nixlore.dev>
+References: <87983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87983/commits/15002bf1fb27dbb4e595c8eaeccf8685137766f3
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Originally I was putting fire on a xpra bug, but now it seems that this isn't strictly necessary. Still, applying some hygiene on this package now could help maintainers in the future.
-
-###### Things done
-- Fix dangling symlinks
-- don't set phases on derivation because that's discouraged
-
-TODO: e-mail maintainer Thomas Strobel
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87983
-base-commit: 044e733e8dbb652984f0db45506b8eed514b267e
+ pkgs/tools/X11/xpra/libfakeXinerama.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/X11/xpra/libfakeXinerama.nix b/pkgs/tools/X11/xpra/libfakeXinerama.nix
+index 712f47fb2c81..da5be29cae17 100644
+--- a/pkgs/tools/X11/xpra/libfakeXinerama.nix
++++ b/pkgs/tools/X11/xpra/libfakeXinerama.nix
+@@ -20,6 +20,7 @@ stdenv.mkDerivation  rec {
+   installPhase = ''
+     mkdir -p $out/lib
+     cp libfakeXinerama.so.1.0 $out/lib
++    ln -s libfakeXinerama.so.1.0 $out/lib/libXinerama.so.1.0
+     ln -s libXinerama.so.1.0 $out/lib/libXinerama.so.1
+     ln -s libXinerama.so.1 $out/lib/libXinerama.so
+   '';
