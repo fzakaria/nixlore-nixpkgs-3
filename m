@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpd: Add support for meson options
-Date: Sat, 16 May 2020 12:44:18 +0000
-Message-ID: <87940.c629640216@nixpkgs.nixlore.dev>
-In-Reply-To: <87940@nixpkgs.nixlore.dev>
-References: <87940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php72: 7.2.29 -> 7.2.31
+Date: Sat, 16 May 2020 12:45:40 +0000
+Message-ID: <87905.c629640393@nixpkgs.nixlore.dev>
+In-Reply-To: <87905@nixpkgs.nixlore.dev>
+References: <87905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87940#issuecomment-629640216
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87905#issuecomment-629640393
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mpd mpd-small mpd-full
-
-@GrahamcOfBorg test mpd.aarch64-linux
-
-@GrahamcOfBorg test mpd.x86_64-linux
+Hm, we get two test failures on `aarch64`.. Wonder if it's us or upstream; either way, we should probably disable the tests for `php72` on `aarch64`.
