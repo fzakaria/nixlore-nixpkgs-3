@@ -1,31 +1,33 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nVidia prime results in missing symbols
-Date: Sat, 16 May 2020 02:38:20 +0000
-Message-ID: <87859.c629576523@nixpkgs.nixlore.dev>
-In-Reply-To: <87859@nixpkgs.nixlore.dev>
-References: <87859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wasmtime: 0.15.0 -> 0.16.0
+Date: Sat, 16 May 2020 02:38:35 +0000
+Message-ID: <87921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87859#issuecomment-629576523
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87921
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. `xrandr --listproviders` displays only modesetting:
+###### Motivation for this change
 
-```
-Providers: number : 1
-Provider 0: id: 0x43 cap: 0xf, Source Output, Sink Output, Source Offload, Sink Offload crtcs: 3 outputs: 1 associated providers: 0 name:modesetting
-```
+Get all the goodness from the new release!
 
-The setup
-```
-  services.xserver.videoDrivers = [ "nvidia" "modesetting" ];
-  hardware.nvidia.modesetting.enable = true;
-  hardware.nvidia.optimus_prime.enable = true;
-  hardware.nvidia.optimus_prime.nvidiaBusId = "PCI:01:00:0";
-  hardware.nvidia.optimus_prime.intelBusId = "PCI:00:02:0";
-```
+###### Things done
 
-Interesting from logs it looks like Xorg sees both cards.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87921
+base-commit: 82263944a73ed7526e623bac9be69a811e335c86
