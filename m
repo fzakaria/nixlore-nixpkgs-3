@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Uninformative error "operation is only supported by LocalStore" after 17.09->18.09 upgrade
-Date: Sun, 10 May 2020 22:01:17 +0000
-Message-ID: <48470.closed.1589148077@nixpkgs.nixlore.dev>
-In-Reply-To: <48470@nixpkgs.nixlore.dev>
-References: <48470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cedille: init at v1.0.0
+Date: Sat, 16 May 2020 09:53:25 +0000
+Message-ID: <48288.c629619487@nixpkgs.nixlore.dev>
+In-Reply-To: <48288@nixpkgs.nixlore.dev>
+References: <48288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48470
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48288#issuecomment-629619487
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@mpickering The `cedille` build is failing both on unstable and 20.03.
