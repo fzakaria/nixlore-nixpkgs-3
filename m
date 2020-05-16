@@ -1,50 +1,31 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomacs: 3.12 -> 3.14.2
-Date: Sat, 16 May 2020 10:06:58 +0000
-Message-ID: <87933.patch.4007543e660a@nixpkgs.nixlore.dev>
-In-Reply-To: <87933@nixpkgs.nixlore.dev>
-References: <87933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cde: add extraPackages option
+Date: Sat, 16 May 2020 10:07:46 +0000
+Message-ID: <87934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87933/commits/4007543e660a0d3de1dcaf470da1047e066f910f
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87934
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/nomacs/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
-index f0d9329bc5a9..a6bda01ebb64 100644
---- a/pkgs/applications/graphics/nomacs/default.nix
-+++ b/pkgs/applications/graphics/nomacs/default.nix
-@@ -18,25 +18,15 @@
- 
- mkDerivation rec {
-   pname = "nomacs";
--  version = "3.12";
-+  version = "3.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "nomacs";
-     repo = "nomacs";
-     rev = version;
--    sha256 = "12582i5v85da7vwjxj8grj99hxg34ij5cn3b1578wspdfw1xfy1i";
-+    sha256 = "1vms13kyg7cpqi2hxvrrhlnl7cq92ijr7dm1kl5ryglpcagqv811";
-   };
- 
--  patches = [
--    ./nomacs-iostream.patch
--    (fetchpatch {
--      name = "darwin-less-restrictive-opencv.patch";
--      url = "https://github.com/nomacs/nomacs/commit/d182fce4bcd9a25bd15e3de065ca67849a32458c.patch";
--      sha256 = "0j6sviwrjn69nqf59hjn30c4j838h8az7rnlwcx8ymlb21vd9x2h";
--      stripLen = 1;
--    })
--  ];
--
-   enableParallelBuilding = true;
- 
-   setSourceRoot = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87934
+base-commit: 21537c43ab05f6cb16b138282eea74c68ced78ab
