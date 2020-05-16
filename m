@@ -1,15 +1,21 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direnv: switch to buildGoModule
-Date: Sat, 16 May 2020 10:10:40 +0000
-Message-ID: <87932.merged.1589623840@nixpkgs.nixlore.dev>
-In-Reply-To: <87932@nixpkgs.nixlore.dev>
-References: <87932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add shamilton to maintainers
+Date: Sat, 16 May 2020 10:18:57 +0000
+Message-ID: <87935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87932
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87935
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3871cee01c75510dce7152f7c1e55de80471e63f.
+###### Motivation for this change
+Wasn't yet on the maintainers list.
+
+###### Things done
+Added Scott Hamilton aka me to the list.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87935
+base-commit: ae2a2be11d648e5ac6aaf91b37e31f0d0e2a41e8
