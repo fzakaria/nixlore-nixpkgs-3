@@ -1,41 +1,46 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "samdoshi" <samdoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 1.34.0 -> 1.34.1
-Date: Sat, 16 May 2020 17:29:40 +0000
-Message-ID: <87964.patch.9f0c972d210f@nixpkgs.nixlore.dev>
-In-Reply-To: <87964@nixpkgs.nixlore.dev>
-References: <87964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi: Fix build
+Date: Sat, 16 May 2020 17:35:27 +0000
+Message-ID: <87965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87964/commits/9f0c972d210f4f6eb0c706b6f175b8ffbbcfd319
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87965
+X-GitHub-Login: samdoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 347882f36ae2ba0c1da747e530deeab21c9799ed)
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index be9cdbecc0bf..309da8f296c5 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -23,7 +23,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "1.34.0"; # Please backport all updates to the stable channel.
-+  version = "1.34.1"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "175iir85qlign5ns8wk4x4mf7xw8sriq8jyj61n76is79jjk7b3d";
-+    sha256 = "0v9mqn43vn1w6wppzydkgpbx2752bp7mmpf50wqgvrmhchnywnkj";
-   };
- 
-   nativeBuildInputs = [
+Fixes the `kodi` build. See #86770.
+
+From the looks of it, the build was unable to find the following headers: `<X11/extensions/Xrandr.h>` & `<X11/extensions/dpms.h>`
+```
+Could NOT find XRandR (missing: XRANDR_INCLUDE_DIR)
+```
+```
+/build/source/xbmc/powermanagement/DPMSSupport.cpp:99:10: fatal error: X11/extensions/dpms.h: No such file or directory
+   99 | #include <X11/extensions/dpms.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+```
+I've fixed this by switching `libXext` to `libXext.dev` and `libXrandr` to `libXrandr.dev` in the `buildInputs`.
+
+I have checked that `kodi` runs, but only the `kodi` derivation, not `kodi-gbm` or `kodi-wayland`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87965
+base-commit: 347882f36ae2ba0c1da747e530deeab21c9799ed
