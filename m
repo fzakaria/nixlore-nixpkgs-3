@@ -1,37 +1,35 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] accountsservice: add patch for upstream issue #55
-Date: Sat, 16 May 2020 13:04:15 +0000
-Message-ID: <87943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] accountsservice: add patch for upstream issue #55
+Date: Sat, 16 May 2020 13:04:16 +0000
+Message-ID: <87943.patch.b67e25bf89bf@nixpkgs.nixlore.dev>
+In-Reply-To: <87943@nixpkgs.nixlore.dev>
+References: <87943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87943/commits/b67e25bf89bf5db5e615a23e56bf1c5105332703
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add upstream patch for https://gitlab.freedesktop.org/accountsservice/accountsservice/-/issues/55, fixes #47475.
-
-Asked for a possibility of a new upstream release at https://gitlab.freedesktop.org/accountsservice/accountsservice/-/issues/55#note_500692 so marking this PR as draft for now pending upstream's response.
-
-###### Things done
-
-Been running my system with the patch applied locally and can confirm it fixes the issue on my end.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://gitlab.freedesktop.org/accountsservice/accountsservice/-/issues/55
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87943
-base-commit: c034e19e76e69be6972c1d089639e94a8fef68cb
+ pkgs/development/libraries/accountsservice/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/accountsservice/default.nix b/pkgs/development/libraries/accountsservice/default.nix
+index 85b23de0c1c8..6bd76c62b974 100644
+--- a/pkgs/development/libraries/accountsservice/default.nix
++++ b/pkgs/development/libraries/accountsservice/default.nix
+@@ -54,6 +54,11 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   patches = [
++    # https://gitlab.freedesktop.org/accountsservice/accountsservice/-/issues/55
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/accountsservice/accountsservice/-/merge_requests/58.patch";
++      sha256 = "1pnwq4ycnryb2kkgvnz44qzm71240ybqj6507wynlkdsw8180fdw";
++    })
+     (substituteAll {
+       src = ./fix-paths.patch;
+       inherit shadow coreutils;
