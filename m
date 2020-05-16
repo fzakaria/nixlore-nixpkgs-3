@@ -1,33 +1,37 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zulip: 5.0.0 -> 5.2.0
-Date: Sat, 16 May 2020 12:57:48 +0000
-Message-ID: <87942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zulip: 5.0.0 -> 5.2.0
+Date: Sat, 16 May 2020 12:57:49 +0000
+Message-ID: <87942.patch.294ce528e276@nixpkgs.nixlore.dev>
+In-Reply-To: <87942@nixpkgs.nixlore.dev>
+References: <87942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87942/commits/294ce528e27694d858022f08735ef5be5cfdbefb
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Just a version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87942
-base-commit: 726cbe0d405dd520bd4c81f917e57469d6b5153d
+ .../networking/instant-messengers/zulip/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zulip/default.nix b/pkgs/applications/networking/instant-messengers/zulip/default.nix
+index 8245f5febc4c..1adfb71dd9b6 100644
+--- a/pkgs/applications/networking/instant-messengers/zulip/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zulip/default.nix
+@@ -5,12 +5,12 @@
+ 
+ let
+   pname = "zulip";
+-  version = "5.0.0";
++  version = "5.2.0";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/zulip/zulip-desktop/releases/download/v${version}/Zulip-${version}-x86_64.AppImage";
+-    sha256 = "0qwlhkzb3lbzk3piyfx8nn827kcafrl3j1nxrn18f8px9gwasinz";
++    sha256 = "0rgvllm1pzg6smyjrhh8v1ial0dvav0h2zccxp4p5nqmq6zdvs3h";
+     name="${pname}-${version}.AppImage";
+   };
+ 
