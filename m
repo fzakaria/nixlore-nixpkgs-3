@@ -1,25 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: `steamlink`
-Date: Sat, 16 May 2020 19:39:18 +0000
-Message-ID: <77026.c629696318@nixpkgs.nixlore.dev>
-In-Reply-To: <77026@nixpkgs.nixlore.dev>
-References: <77026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sway: 1.2 -> 1.4, wlroots: 0.8.1 -> 0.10.0
+Date: Sat, 16 May 2020 20:40:23 +0000
+Message-ID: <76787.c629702968@nixpkgs.nixlore.dev>
+In-Reply-To: <76787@nixpkgs.nixlore.dev>
+References: <76787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77026#issuecomment-629696318
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76787#issuecomment-629702968
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The steamlink package from the Raspbian repos contains an updater script that downloads a tarball from the link in:
-http://media.steampowered.com/steamlink/rpi/public_build.txt
-and extracts it to .local/share/SteamLink.
+FYI: I've opened #87979 regarding the packaging of the tools in `contrib/` (mainly Grimshot).
 
-I fixed all of the dependency errors in a local nixpkgs repo but could never get it to run without crashing immediately.
-The repo is gone now though, because I accidentally wiped my microSD.
-You can take a look at [my nixpkgs fork](https://github.com/smgb66/nixpkgs) for an older version of the commits.
-
-And I also think I got the libstdc++ libraries from stdenv.cc.cc, since the libstdc++ package has version 5 and steamlink needs version 6.
-
-Unfortunately, I won't have the time to get SteamLink running on NixOS because of other responsibilties. I hope someone else can get around to though.
+(Thought I'd also mention this here since we discussed it a bit and it was an optional TODO:)
+> Will be done later in a separate PR:
+> - [ ] Grimshot (should we ship the dependencies by default?)
+>   - Extra tools in contrib/ aren't installed by default but we could e.g. create an additional package >     like sway-contrib. (or sway-tools, sway-extras, etc.).
