@@ -1,32 +1,36 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] go_1_13: stop setting GOPATH
-Date: Sat, 16 May 2020 00:27:01 +0000
-Message-ID: <87913.patch.469f14ceecf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] go_1_13: 1.13.8 -> 1.13.11
+Date: Sat, 16 May 2020 00:27:02 +0000
+Message-ID: <87913.patch.d1e7b0049ca5@nixpkgs.nixlore.dev>
 In-Reply-To: <87913@nixpkgs.nixlore.dev>
 References: <87913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87913/commits/469f14ceecf94dd13527c9153c25984d674768a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87913/commits/d1e7b0049ca5bfb48a3fd597278acdc5b97b700f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a1e13f6140a568b73c1c36bb9ef79d7876ccaae3
 ---
- pkgs/development/compilers/go/1.13.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/compilers/go/1.13.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/go/1.13.nix b/pkgs/development/compilers/go/1.13.nix
-index 8fee93cc4abe..57be5672bf64 100644
+index 57be5672bf64..b524d3d6b093 100644
 --- a/pkgs/development/compilers/go/1.13.nix
 +++ b/pkgs/development/compilers/go/1.13.nix
-@@ -229,8 +229,6 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
+@@ -30,11 +30,11 @@ in
  
--  setupHook = ./setup-hook.sh;
--
-   disallowedReferences = [ goBootstrap ];
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.13.8";
++  version = "1.13.11";
  
-   meta = with stdenv.lib; {
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "0d7cxffk72568h46srzswrxd0bsdip7amgkf499wzn6l6d3g0fxi";
++    sha256 = "0y86q2k00lh8c7wj3lha43g804iwr61nap8j3i907l2sway1mvc9";
+   };
+ 
+   # perl is used for testing go vet
