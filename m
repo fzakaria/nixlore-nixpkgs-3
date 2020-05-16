@@ -1,19 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiality2, koboredux: init
-Date: Sat, 16 May 2020 09:46:19 +0000
-Message-ID: <85203.c629618669@nixpkgs.nixlore.dev>
-In-Reply-To: <85203@nixpkgs.nixlore.dev>
-References: <85203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] [RFC] Declarative wrappers
+Date: Sat, 16 May 2020 09:50:08 +0000
+Message-ID: <85103.c629619115@nixpkgs.nixlore.dev>
+In-Reply-To: <85103@nixpkgs.nixlore.dev>
+References: <85103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85203#issuecomment-629618669
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103#issuecomment-629619115
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau that's a great idea, I'll change it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> The biggest downside is that the unfree license could prevent people from even giving it a shot and seeing the error message
-
-Yes, this is a shame, I wish we had an exception or a special license attribute for this case. If the descriptions reference each other it isn't so bad though
+https://discourse.nixos.org/t/any-way-to-get-a-derivations-inputdrvs-from-within-nix/7212/5
