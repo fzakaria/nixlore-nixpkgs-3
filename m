@@ -1,68 +1,32 @@
-From: "ccellado" <annplague@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glpaper: init at unstable-2020-03-30
-Date: Sat, 16 May 2020 16:05:28 +0000
-Message-ID: <87953.patch.221e5eba4711@nixpkgs.nixlore.dev>
-In-Reply-To: <87953@nixpkgs.nixlore.dev>
-References: <87953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] postgresql: 9.5.21 -> 9.5.22, 9.6.17 -> 9.6.18, 10.12 -> 10.13, 11.7 -> 11.8, 12.2 -> 12.3
+Date: Sat, 16 May 2020 16:10:05 +0000
+Message-ID: <87954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87953/commits/221e5eba47110ef9a174e2c5caf66351609c16ba
-X-GitHub-Login: ccellado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87954
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/glpaper/default.nix | 29 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/tools/glpaper/default.nix
+###### Motivation for this change
+https://www.postgresql.org/about/news/2038/
 
-diff --git a/pkgs/development/tools/glpaper/default.nix b/pkgs/development/tools/glpaper/default.nix
-new file mode 100644
-index 000000000000..94d140552a10
---- /dev/null
-+++ b/pkgs/development/tools/glpaper/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchhg, meson, ninja, pkg-config, wlroots, wayland, wayland-protocols
-+, libX11, libGL }:
-+
-+stdenv.mkDerivation {
-+  name = "glpaper";
-+  version = "unstable-2020-03-30";
-+
-+  src = fetchhg {
-+    url = "https://hg.sr.ht/~scoopta/glpaper";
-+    rev = "a95db77088dfb5636a87f3743fc9b5eca70c1ae2";
-+    sha256 = "04y12910wvhy4aqx2sa63dy9l6nbs7b77yqpdhc96x2b3mgzgjfs";
-+  };
-+
-+  nativeBuildInputs = [ meson ninja pkg-config ];
-+  buildInputs = [
-+    wayland
-+    libX11 # required by libglvnd
-+    libGL
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description =
-+      "Wallpaper program for wlroots based Wayland compositors such as sway that allows you to render glsl shaders as your wallpaper";
-+    homepage = "https://hg.sr.ht/~scoopta/glpaper";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ccellado ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a22878b284e8..d4e6c6df5baf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1856,6 +1856,8 @@ in
- 
-   gixy = callPackage ../tools/admin/gixy { };
- 
-+  glpaper = callPackage ../development/tools/glpaper { };
-+  
-   gllvm = callPackage ../development/tools/gllvm { };
- 
-   glide = callPackage ../development/tools/glide { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/87954
+base-commit: 75c55c4fe2a3defd87cfee7e6f997e6445207cb9
