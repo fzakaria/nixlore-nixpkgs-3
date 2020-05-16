@@ -1,36 +1,37 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mpd: enable tests + install docs + split outputs
-Date: Sat, 16 May 2020 14:10:29 +0000
-Message-ID: <87949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mpd: use pkg-config instead of pkgconfig
+Date: Sat, 16 May 2020 14:10:30 +0000
+Message-ID: <87949.patch.5a94a29eec51@nixpkgs.nixlore.dev>
+In-Reply-To: <87949@nixpkgs.nixlore.dev>
+References: <87949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87949/commits/5a94a29eec5194e1c8a968a4f1be1ee2e5761335
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-I want to have the docs installed and they aren't installed if `mesonFlags` don't include `-Ddocumentation=true`.
-
-Also, I noticed there are tests which I enabled.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/87949
-base-commit: 3776123c6632ef95b791c09e8d249e6c4c31be36
+ pkgs/servers/mpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
+index 8d862373b995..fdb73c7a5be1 100644
+--- a/pkgs/servers/mpd/default.nix
++++ b/pkgs/servers/mpd/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, glib, systemd, boost, darwin
++{ stdenv, fetchFromGitHub, meson, ninja, pkg-config, glib, systemd, boost, darwin
+ # Inputs
+ , curl, libmms, libnfs, samba
+ # Archive support
+@@ -116,7 +116,7 @@ let
+         ++ (lib.concatLists (lib.attrVals features_ featureDependencies))
+         ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.AudioToolbox darwin.apple_sdk.frameworks.AudioUnit ];
+ 
+-      nativeBuildInputs = [ meson ninja pkgconfig ];
++      nativeBuildInputs = [ meson ninja pkg-config ];
+ 
+       enableParallelBuilding = true;
+ 
