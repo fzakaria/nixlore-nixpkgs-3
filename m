@@ -1,31 +1,19 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] otpgen: init at 97c7aa
-Date: Sat, 16 May 2020 13:27:38 +0000
-Message-ID: <87887.rc426153596@nixpkgs.nixlore.dev>
-In-Reply-To: <87887.r413076751@nixpkgs.nixlore.dev>
-References: <87887@nixpkgs.nixlore.dev> <87887.r413076751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpd: Add support for meson options
+Date: Sat, 16 May 2020 13:28:03 +0000
+Message-ID: <87940.c629645759@nixpkgs.nixlore.dev>
+In-Reply-To: <87940@nixpkgs.nixlore.dev>
+References: <87940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87887#discussion_r426153596
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87940#issuecomment-629645759
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/otpgen/default.nix b/pkgs/tools/security/otpgen/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  , pkg-config
-> +  , cryptopp
-> +  , qtbase
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +
-> +  name = "OTPGen";
+There were several threads discussing whether this is something we should do, as opposed to providing a reasonable defaults and having people who want to change them use the standard mechanisms for overriding derivations (`overrideAttrs`). The main question is whether this is something large enough fraction of users will want to justify the added maintenance burden (expression harder to read, the option list getting out of sync with upstream…).
 
-```suggestion
-  pname = "OTPGen";
-  version = "0.9.3";
-```
-The package version should be in the metadata. This is the preferred convention right now
+Cannot find them at the moment.
+
+Edit: https://github.com/NixOS/nixpkgs/pull/51766#pullrequestreview-182993881
