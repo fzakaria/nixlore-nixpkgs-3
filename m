@@ -1,37 +1,56 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jamulus: init at 3.5.3
-Date: Sun, 17 May 2020 20:25:44 +0000
-Message-ID: <87914.rc426301267@nixpkgs.nixlore.dev>
-In-Reply-To: <87914.rc426266039@nixpkgs.nixlore.dev>
-References: <87914@nixpkgs.nixlore.dev> <87914.rc426266039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/scripted-networking: use udev to configure link MACAddress and MTUBytes
+Date: Sun, 17 May 2020 20:27:27 +0000
+Message-ID: <88032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87914#discussion_r426301267
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88032
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/jamulus/default.nix b/pkgs/applications/audio/jamulus/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  buildPhase = ''
-> +    make clean
-> +    make
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
+The `network-link-${i.name}` units raced with other things trying to
+configure the interface, or ran before the interface was available.
 
-I have no experience with qmake but looking at their documentation, they apparently consider installing files an advanced feature:
+Instead of running our own set of shell scripts on boot, and hoping
+they're executed at the right time, we can make use of udev to configure
+the interface *while they appear*, by providing `.link` files in
+/etc/systemd/network/*.link to set MACAddress and MTUBytes.
 
-https://doc.qt.io/qt-5/qmake-advanced-usage.html#installing-files
+This doesn't require networkd to be enabled, and is populated properly
+on non-networkd systems since
+https://github.com/NixOS/nixpkgs/pull/82941.
 
-It would likely consist of adding something like:
+This continues clean-up work done in
+https://github.com/NixOS/nixpkgs/pull/85170 for the scripted networking
+stack.
 
-https://github.com/NixOS/nixpkgs/blob/4b4e2b390ae53e1213081504b201a8e0e2e566f7/pkgs/applications/misc/qt-box-editor/default.nix#L26-L30
+The only leftover part of the `network-link-${i.name}` unit (bringing
+the interface up) is moved to the beginning of the
+`network-addresses-${i.name}` unit.
 
-somewhere inside the unix section of the project file:
+Fixes: https://github.com/NixOS/nixpkgs/issues/74471
+Closes: https://github.com/NixOS/nixpkgs/pull/87116
 
-https://github.com/corrados/jamulus/blob/d1966d94232a37a7a9233c68d8d8ec3184040e98/Jamulus.pro#L264-L304
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @goertzenator
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88032
+base-commit: 68eb2c30856e23cf9349f2b093aa9f2d02ab4a9c
