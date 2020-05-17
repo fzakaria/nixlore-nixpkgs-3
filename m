@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvi: fix linux build
-Date: Sun, 17 May 2020 14:49:58 +0000
-Message-ID: <87590.closed.1589726998@nixpkgs.nixlore.dev>
-In-Reply-To: <87590@nixpkgs.nixlore.dev>
-References: <87590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: 1.3.5 -> 1.4.2
+Date: Sun, 17 May 2020 16:56:33 +0000
+Message-ID: <87676.rc426282188@nixpkgs.nixlore.dev>
+In-Reply-To: <87676.rc426083642@nixpkgs.nixlore.dev>
+References: <87676@nixpkgs.nixlore.dev> <87676.rc426083642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87590
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87676#discussion_r426282188
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
+> @@ -34,15 +35,24 @@ let
+> [...]
+>      owner = "lightvector";
+>      repo = "katago";
+>      rev = "v${version}";
+> -    sha256 = "1625s3fh0xc2ldgyl6sjdjmpliyys7rzzkcys6h9x6k828g8n0lq";
+> +    sha256 = "0qdc9hgbzd175b2xkjs62dy6gyybcn9lf1mifiyhjbzjpgv192h4";
+>    };
+>  
+> +  # To workaround CMake 3.17.0's new buggy behavior wrt CUDA Compiler testing
+
+The PR now has all relevant tracking issues.
