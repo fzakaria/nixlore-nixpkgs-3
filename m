@@ -1,15 +1,20 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cue: 0.1.1 -> 0.1.2
-Date: Sun, 17 May 2020 08:39:29 +0000
-Message-ID: <87960.merged.1589704769@nixpkgs.nixlore.dev>
-In-Reply-To: <87960@nixpkgs.nixlore.dev>
-References: <87960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] maintainers: add mudrii
+Date: Sun, 17 May 2020 08:43:13 +0000
+Message-ID: <88010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87960
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88010
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeb14812caca18d2f406292a5db38abc2aa4b2a5.
+I want to be a maintainer for some packages. This, I guess, is a prerequisite
+
+Please can you add my github id as a mentainer
+Thx
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88010
+base-commit: 1ccc512b39a439fc9fc24945ffb9b94284dd70bd
