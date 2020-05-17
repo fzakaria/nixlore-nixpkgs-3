@@ -1,20 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Connect non-functional on Sway
-Date: Sun, 17 May 2020 10:03:03 +0000
-Message-ID: <87785.c629772723@nixpkgs.nixlore.dev>
-In-Reply-To: <87785@nixpkgs.nixlore.dev>
-References: <87785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fdtools: init at 2020.05.04
+Date: Sun, 17 May 2020 10:06:21 +0000
+Message-ID: <88014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87785#issuecomment-629772723
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88014
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have firewall enabled? Try
- https://userbase.kde.org/KDEConnect#I_have_two_devices_running_KDE_Connect_on_the_same_network.2C_but_they_can.27t_see_each_other
+###### Motivation for this change
 
-Usually upstream is better at debugging this. Although NixOS is a weird beast, it's not that different in certain senses compared to other distros. If you'll open a thread at their community forums, I'll be happy to help you if they ask you "what is the output of this command?" or "what are the contents of your "/etc/file" and you don't have that command or that file available. Commenting to such questions by other distros' users will need just a bit of adaptation from you, as a NixOS user but it's not impossible.
+###### Things done
 
-Feel free to ping me here if you need help. Also, tell them you use NixOS and don't worry that they won't help you because of that.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88014
+base-commit: 4f6cd4f6c6f3ae16bdc4dfb6830a446856d3f783
