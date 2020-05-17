@@ -1,39 +1,40 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfarranger: 1.5.1 -> 1.5.3
-Date: Sun, 17 May 2020 18:55:09 +0000
-Message-ID: <88029.patch.f3cd040e20fc@nixpkgs.nixlore.dev>
-In-Reply-To: <88029@nixpkgs.nixlore.dev>
-References: <88029@nixpkgs.nixlore.dev>
+Subject: Stepmania: missing icon
+Date: Sun, 17 May 2020 18:56:39 +0000
+Message-ID: <88030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88029/commits/f3cd040e20fc7b46c30f662b3db9c1509ff7edc1
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88030
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/jeromerobert/pdfarranger/releases
----
- pkgs/applications/misc/pdfarranger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+The menu icon for Stepmania is missing.
 
-diff --git a/pkgs/applications/misc/pdfarranger/default.nix b/pkgs/applications/misc/pdfarranger/default.nix
-index 4d2576aaadce..c43ae1de9a1e 100644
---- a/pkgs/applications/misc/pdfarranger/default.nix
-+++ b/pkgs/applications/misc/pdfarranger/default.nix
-@@ -5,13 +5,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pdfarranger";
--  version = "1.5.1";
-+  version = "1.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "jeromerobert";
-     repo = pname;
-     rev = version;
--    sha256 = "0n4jw0dsqw929a34ff077kz8w89vkjkqf8dy4c356zh6gf23cdxr";
-+    sha256 = "0a9ap7p8iw57sn5nmhim7gp5as8gj6ir6l3p0bpmg4iqjsr4169h";
-   };
- 
-   nativeBuildInputs = [
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install `stepmania`
+2. Try to find it in the Applications menu.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.41, NixOS, 20.03.1866.a7c70f2e10b (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.03.1879.91cdcf31357, u-20.09pre225976.2608a278ffb"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: stepmania
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88030
