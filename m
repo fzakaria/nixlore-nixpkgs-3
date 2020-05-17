@@ -1,35 +1,65 @@
-From: "mudrii" <mudreac@gmail.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] I want to be a maintainer for some packages. This, I guess, is a prerequisite
-Date: Sun, 17 May 2020 08:43:14 +0000
-Message-ID: <88010.patch.1f11fbaad9d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pkger: init at 0.16.0
+Date: Sun, 17 May 2020 08:43:15 +0000
+Message-ID: <88010.patch.a68358643200@nixpkgs.nixlore.dev>
 In-Reply-To: <88010@nixpkgs.nixlore.dev>
 References: <88010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88010/commits/1f11fbaad9d28e21eb8baa6dd97b1ddde0223572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88010/commits/a68358643200c5978225b895659f1a53e89e884c
 X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/libraries/pkger/default.nix | 26 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/pkger/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fda8fd8d204c..bcd580f867d2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5400,6 +5400,12 @@
-     githubId = 5139265;
-     name = "James Wood";
-   };
-+  mudrii = {
-+    email = "mudreac@gmail.com";
-+    github = "mudrii";
-+    githubId = 220262;
-+    name = "Ion Mudreac";
+diff --git a/pkgs/development/libraries/pkger/default.nix b/pkgs/development/libraries/pkger/default.nix
+new file mode 100644
+index 000000000000..4a489127ca56
+--- /dev/null
++++ b/pkgs/development/libraries/pkger/default.nix
+@@ -0,0 +1,26 @@
++{ buildGoModule
++, fetchFromGitHub
++, lib
++, stdenv
++}:
++
++buildGoModule rec {
++  pname = "pkger";
++  version = "0.16.0";
++
++  src = fetchFromGitHub {
++    owner = "markbates";
++    repo = "pkger";
++    rev = "v${version}";
++    sha256 = "0fpvrgww5h40l2js7raarx6gpysafvj75x26ljx4qz925x8nb6zn";
 +  };
-   muflax = {
-     email = "mail@muflax.com";
-     github = "muflax";
++
++  vendorSha256 = "1b9gpym6kb4hpdbrixphfh1qylmqr265jrmcd4vxb87ahvrsrvgp";
++
++  meta = with stdenv.lib; {
++    description = "Embed static files in Go binaries (replacement for gobuffalo/packr) ";
++    homepage = "https://github.com/markbates/pkger";
++    license = licenses.mit;
++    maintainers = with maintainers; [ flokli ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc8f53db0ad2..f38c94f1bcf7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -302,6 +302,8 @@ in
+ 
+   pet = callPackage ../development/tools/pet { };
+ 
++  pkger = callPackage ../development/libraries/pkger { };
++
+   run = callPackage ../development/tools/run { };
+ 
+   mod = callPackage ../development/tools/mod { };
