@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geekbench5 don't find compute devices
-Date: Sun, 17 May 2020 01:01:34 +0000
-Message-ID: <87990.c629727028@nixpkgs.nixlore.dev>
-In-Reply-To: <87990@nixpkgs.nixlore.dev>
-References: <87990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ksuperkey: git-2015-07-21 -> 0.4
+Date: Sun, 17 May 2020 01:01:51 +0000
+Message-ID: <87995.c629727059@nixpkgs.nixlore.dev>
+In-Reply-To: <87995@nixpkgs.nixlore.dev>
+References: <87995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87990#issuecomment-629727028
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87995#issuecomment-629727059
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My next step would be to add `ocl-icd` as dependency and to the PATH. It works in BOINC.
+All done :+1:
