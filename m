@@ -1,13 +1,13 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] otpgen: init at 97c7aa
-Date: Sun, 17 May 2020 17:13:26 +0000
-Message-ID: <87887.rc426283814@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2020 17:15:44 +0000
+Message-ID: <87887.rc426284028@nixpkgs.nixlore.dev>
 In-Reply-To: <87887.rc426283514@nixpkgs.nixlore.dev>
 References: <87887@nixpkgs.nixlore.dev> <87887.rc426283514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87887#discussion_r426283814
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87887#discussion_r426284028
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +
 
-Sorry for the dumb question but which space?
+I mean the empty line.
