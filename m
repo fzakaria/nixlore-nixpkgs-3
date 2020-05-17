@@ -1,31 +1,30 @@
-From: "seb314" <seb314@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jamulus: init at 3.5.3
-Date: Sun, 17 May 2020 15:23:22 +0000
-Message-ID: <87914.rc426273402@nixpkgs.nixlore.dev>
-In-Reply-To: <87914.rc426266039@nixpkgs.nixlore.dev>
-References: <87914@nixpkgs.nixlore.dev> <87914.rc426266039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] otpgen: init at 97c7aa
+Date: Sun, 17 May 2020 15:24:30 +0000
+Message-ID: <87887.rc426273484@nixpkgs.nixlore.dev>
+In-Reply-To: <87887.rc426265385@nixpkgs.nixlore.dev>
+References: <87887@nixpkgs.nixlore.dev> <87887.rc426265385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87914#discussion_r426273402
-X-GitHub-Login: seb314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87887#discussion_r426273484
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/jamulus/default.nix b/pkgs/applications/audio/jamulus/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/tools/security/otpgen/default.nix b/pkgs/tools/security/otpgen/default.nix
+> @@ -22,7 +22,14 @@ stdenv.mkDerivation rec {
 > [...]
+> +  # patches: 
+> +  #    - core-cmake-libcrypto++:
+> +  #       Fix on ./Source/Core/CMakeLists.txt, replacing libcrypto++ with 
+> +  #         libcryptopp.
+> +  #    - cmakelists-rpath;
+> +  #       Fix on ./CMakeLists.txt, removing unrecognized -rpath option.
 > +
-> +  buildPhase = ''
-> +    make clean
-> +    make
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
+> +  patches = [ ./core-cmake-libcrypto++.patch ./cmakelists-rpath.patch ];
 
-without this custom installPhase there didn't seem to be any binaries in the directory that was is printed in the last line of nix-build:
-`/nix/store/8ajb9gy55ms8dfi7hljpz8xg342qggaj-jamulus-3.5.3
-➜  nixpkgs git:(submit/jamulus) ✗ ls /nix/store/8ajb9gy55ms8dfi7hljpz8xg342qggaj-jamulus-3.5.3 
-➜  nixpkgs git:(submit/jamulus) ✗ 
-`
+OTPGen PR for -rpath patch is here https://github.com/magiruuvelvet/OTPGen/pull/2.
+PR for libcryptopp is here https://github.com/magiruuvelvet/OTPGen/pull/3.
+
+Thanks for them (;
