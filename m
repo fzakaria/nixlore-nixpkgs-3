@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fprintd, libfprint : update to 1.90.1
-Date: Sun, 17 May 2020 17:03:33 +0000
-Message-ID: <75435.rc426282859@nixpkgs.nixlore.dev>
-In-Reply-To: <75435.patch.131a28e9f2e5@nixpkgs.nixlore.dev>
-References: <75435@nixpkgs.nixlore.dev> <75435.patch.131a28e9f2e5@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2020 17:25:46 +0000
+Message-ID: <75435.rc426285017@nixpkgs.nixlore.dev>
+In-Reply-To: <75435.rc426282859@nixpkgs.nixlore.dev>
+References: <75435@nixpkgs.nixlore.dev> <75435.rc426282859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75435#discussion_r426282859
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75435#discussion_r426285017
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  pythonPath = with python37Packages; [
 
-Is Python 3.7 specifically needed or any Python 3 version will work? Either use `python3.pkgs` or add a comment.
+It should work with all python3 version.
