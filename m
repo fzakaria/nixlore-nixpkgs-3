@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell/generic-builder.nix: Fix C lib multiple inclusions
-Date: Sun, 17 May 2020 20:37:47 +0000
-Message-ID: <87881.c629857181@nixpkgs.nixlore.dev>
-In-Reply-To: <87881@nixpkgs.nixlore.dev>
-References: <87881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 1.14.0 -> 1.14.1
+Date: Sun, 17 May 2020 20:38:18 +0000
+Message-ID: <88027.r413196645@nixpkgs.nixlore.dev>
+In-Reply-To: <88027@nixpkgs.nixlore.dev>
+References: <88027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87881#issuecomment-629857181
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88027#pullrequestreview-413196645
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah the libraries would override each other, which is why in https://github.com/NixOS/nixpkgs/pull/84985#pullrequestreview-405946347 I mentioned how it should be properly fixable
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
