@@ -1,19 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] otpgen: init at 97c7aa
-Date: Sun, 17 May 2020 10:34:52 +0000
-Message-ID: <87887.c629776184@nixpkgs.nixlore.dev>
-In-Reply-To: <87887@nixpkgs.nixlore.dev>
-References: <87887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added shamilton to maintainers list (sorted)
+Date: Sun, 17 May 2020 10:38:46 +0000
+Message-ID: <87938.c629776597@nixpkgs.nixlore.dev>
+In-Reply-To: <87938@nixpkgs.nixlore.dev>
+References: <87938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87887#issuecomment-629776184
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87938#issuecomment-629776597
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries.
-
-Yes, that should help OfBorg.
-
-Yes go ahead and close it.
+Merged to https://github.com/NixOS/nixpkgs/pull/87887 for OfBorg.
