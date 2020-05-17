@@ -1,68 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] canta-theme: format with nixpkgs-fmt
-Date: Sun, 17 May 2020 14:18:07 +0000
-Message-ID: <88020.patch.7c0e73581096@nixpkgs.nixlore.dev>
-In-Reply-To: <88020@nixpkgs.nixlore.dev>
-References: <88020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] otpgen: init at 97c7aa
+Date: Sun, 17 May 2020 14:24:25 +0000
+Message-ID: <87887.rc426267463@nixpkgs.nixlore.dev>
+In-Reply-To: <87887.rc426265385@nixpkgs.nixlore.dev>
+References: <87887@nixpkgs.nixlore.dev> <87887.rc426265385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88020/commits/7c0e735810966ac8db6d2a613506bfd70e4f83fc
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87887#discussion_r426267463
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/canta/default.nix | 32 +++++++++++++++++++++++++-----
- 1 file changed, 27 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/tools/security/otpgen/default.nix b/pkgs/tools/security/otpgen/default.nix
+> @@ -22,7 +22,14 @@ stdenv.mkDerivation rec {
+> [...]
+> +  # patches: 
+> +  #    - core-cmake-libcrypto++:
+> +  #       Fix on ./Source/Core/CMakeLists.txt, replacing libcrypto++ with 
+> +  #         libcryptopp.
+> +  #    - cmakelists-rpath;
+> +  #       Fix on ./CMakeLists.txt, removing unrecognized -rpath option.
+> +
+> +  patches = [ ./core-cmake-libcrypto++.patch ./cmakelists-rpath.patch ];
 
-diff --git a/pkgs/data/themes/canta/default.nix b/pkgs/data/themes/canta/default.nix
-index 8da4fea30b8c..8534fe7a5064 100644
---- a/pkgs/data/themes/canta/default.nix
-+++ b/pkgs/data/themes/canta/default.nix
-@@ -1,4 +1,14 @@
--{ stdenv, fetchFromGitHub, gdk-pixbuf, librsvg, gtk-engine-murrine, gtk3, gnome3, gnome-icon-theme, numix-icon-theme-circle, hicolor-icon-theme }:
-+{ stdenv
-+, fetchFromGitHub
-+, gdk-pixbuf
-+, librsvg
-+, gtk-engine-murrine
-+, gtk3
-+, gnome3
-+, gnome-icon-theme
-+, numix-icon-theme-circle
-+, hicolor-icon-theme
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "canta-theme";
-@@ -11,13 +21,25 @@ stdenv.mkDerivation rec {
-     sha256 = "0b9ffkw611xxb2wh43sjqla195jp0ygxph5a8dvifkxdw6nxc2y0";
-   };
- 
--  nativeBuildInputs = [ gtk3 ];
-+  nativeBuildInputs = [
-+    gtk3
-+  ];
- 
--  buildInputs = [ gdk-pixbuf librsvg ];
-+  buildInputs = [
-+    gdk-pixbuf
-+    librsvg
-+  ];
- 
--  propagatedBuildInputs = [ gnome3.adwaita-icon-theme gnome-icon-theme numix-icon-theme-circle hicolor-icon-theme ];
-+  propagatedBuildInputs = [
-+    gnome3.adwaita-icon-theme
-+    gnome-icon-theme
-+    numix-icon-theme-circle
-+    hicolor-icon-theme
-+  ];
- 
--  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+  propagatedUserEnvPkgs = [
-+    gtk-engine-murrine
-+  ];
- 
-   dontDropIconThemeCache = true;
- 
+I would assume OPTgen would want a pull request against their default branch.
+
+This might help you to show them that `libcryptopp.pc` is the correct name:
+
+https://github.com/weidai11/cryptopp/blob/b30600683178f613de9f72071d5d61bbb7ba0e0e/GNUmakefile#L1423-L1437
