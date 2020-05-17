@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] phpPackages.phpstan: 0.12.4 -> 0.12.25
-Date: Sun, 17 May 2020 11:34:36 +0000
-Message-ID: <87980.merged.1589715276@nixpkgs.nixlore.dev>
-In-Reply-To: <87980@nixpkgs.nixlore.dev>
-References: <87980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capstone: 4.0.1 -> 4.0.2
+Date: Sun, 17 May 2020 11:35:14 +0000
+Message-ID: <87991.c629782754@nixpkgs.nixlore.dev>
+In-Reply-To: <87991@nixpkgs.nixlore.dev>
+References: <87991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87980
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87991#issuecomment-629782754
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as a1fe90977e6b06837495e3198666da9064bc2f90.
+`nix-review` is happy on macos 10.14
