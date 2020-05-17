@@ -1,33 +1,36 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mercurial: 5.3.1 -> 5.4.1
-Date: Sun, 17 May 2020 01:51:53 +0000
-Message-ID: <88003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mercurial: 5.3.1 -> 5.4.1
+Date: Sun, 17 May 2020 01:51:54 +0000
+Message-ID: <88003.patch.5a8de771660e@nixpkgs.nixlore.dev>
+In-Reply-To: <88003@nixpkgs.nixlore.dev>
+References: <88003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88003/commits/5a8de771660e9160e8a1cbd160d272727d6c2b5e
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Mercurial from 5.3.1 to 5.4.1, skipping 5.3.2 and 5.4.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88003
-base-commit: 19e939d98e204c94561b95dc23803d58bde99ab9
+ pkgs/applications/version-management/mercurial/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+index ffbd98791358..47453cb5e6fe 100644
+--- a/pkgs/applications/version-management/mercurial/default.nix
++++ b/pkgs/applications/version-management/mercurial/default.nix
+@@ -8,11 +8,11 @@ let
+ 
+ in python3Packages.buildPythonApplication rec {
+   pname = "mercurial";
+-  version = "5.3.1";
++  version = "5.4.1";
+ 
+   src = fetchurl {
+     url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
+-    sha256 = "1nbjpzjrzgql4hrvslpxwbcgn885ikq6ba1yb4w6p78rw9nzkhgp";
++    sha256 = "1ilam0dz121nn4852jgkgyzyrvk3hn5cqnivy8gk1qg815mh4763";
+   };
+ 
+   format = "other";
