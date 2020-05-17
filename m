@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enhanced support for Gerbil, Gambit
-Date: Sun, 17 May 2020 23:22:21 +0000
-Message-ID: <86843.merged.1589757741@nixpkgs.nixlore.dev>
-In-Reply-To: <86843@nixpkgs.nixlore.dev>
-References: <86843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 1.3.1 -> 1.3.2
+Date: Sun, 17 May 2020 23:59:07 +0000
+Message-ID: <86857.c629881889@nixpkgs.nixlore.dev>
+In-Reply-To: <86857@nixpkgs.nixlore.dev>
+References: <86857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86843
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86857#issuecomment-629881889
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4961e598233796c83d165c51c9361cd3b2e868d1.
+I do not understand why if one maintainer changes to the package, and already went through the review process - why other same-level maintained should "mandatory" review it.
+
+The Mertens for example probably or too busy or do not care for it long time ago.
+
+The review is done.
