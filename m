@@ -1,27 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cri-o, buildah: add wrappers
-Date: Sun, 17 May 2020 02:29:47 +0000
-Message-ID: <86637.rc426209799@nixpkgs.nixlore.dev>
-In-Reply-To: <86637.patch.efa149a74471@nixpkgs.nixlore.dev>
-References: <86637@nixpkgs.nixlore.dev> <86637.patch.efa149a74471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Update Haskell package set to LTS 15.11 (plus other fixes)
+Date: Sun, 17 May 2020 05:03:53 +0000
+Message-ID: <86961.c629743869@nixpkgs.nixlore.dev>
+In-Reply-To: <86961@nixpkgs.nixlore.dev>
+References: <86961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86637#discussion_r426209799
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86961#issuecomment-629743869
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-> @@ -23,55 +25,90 @@ in
-> [...]
-> +      ${optionalString (cfg.pauseCommand != null) ''pause_command = "${cfg.pauseCommand}"''}
->  
->        [crio.network]
->        plugin_dirs = ["${pkgs.cni-plugins}/bin/"]
-> -      network_dir = "/etc/cni/net.d/"
->  
->        [crio.runtime]
-> -      conmon = "${pkgs.conmon}/bin/conmon"
+Hi @peti, ccb81f56cf6b5f1769c32b3638783717c7746694 seems to have a very negative effect on building haskell packages on my machine. I frequently see loads of 100+, on a 8 core (16 virtual, `Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz`) machine. I've not done any detailed benchmarking but this can't be good. Do you have a script I can run to generate some compile times on my machine?
 
-@saschagrunert Apologies for asking you to keep this in #86290 and then removing it here anyway, the wrapper end up being the best approach.
+![image](https://user-images.githubusercontent.com/857308/82136325-5edb1880-983f-11ea-98aa-532fba94d8c2.png)
