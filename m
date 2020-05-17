@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Adds support for infiniband network interfaces
-Date: Sun, 17 May 2020 20:16:53 +0000
-Message-ID: <74283.rc426300360@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2020 20:18:30 +0000
+Message-ID: <74283.rc426300551@nixpkgs.nixlore.dev>
 In-Reply-To: <74283.rc351325619@nixpkgs.nixlore.dev>
 References: <74283@nixpkgs.nixlore.dev> <74283.rc351325619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74283#discussion_r426300360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74283#discussion_r426300551
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    services.udev.packages =
 > +      let patchedUdevRules = pkgs.stdenv.mkDerivation {
 
-Is there any reason not to patch these udev rules inside `pkgs/os-specific/linux/rdma-core/default.nix` itself?
-Then you could just set services.udev.packages = [ pkgs.rdma-core ]; and be done.
+Also, I couldn't find this file in the current `rdma-core-29.0` - any idea where it went?
