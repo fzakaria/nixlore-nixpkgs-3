@@ -1,27 +1,21 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails, when xserver.videoDrivers is set to [ "amdgpu-pro" ]
-Date: Sun, 17 May 2020 02:37:14 +0000
-Message-ID: <78031.c629733815@nixpkgs.nixlore.dev>
-In-Reply-To: <78031@nixpkgs.nixlore.dev>
-References: <78031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pillow: 6.2.1 -> 7.1.2
+Date: Sun, 17 May 2020 05:27:38 +0000
+Message-ID: <77714.c629745716@nixpkgs.nixlore.dev>
+In-Reply-To: <77714@nixpkgs.nixlore.dev>
+References: <77714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78031#issuecomment-629733815
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77714#issuecomment-629745716
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I didn't look up the versions at that point, since I find it is quite cumbersome to find the kernel being used in the distribution (maybe I just look in the wrong places?).
+Progress!
 
-You can find versions of ubuntu packages here: https://packages.ubuntu.com/bionic/kernel-image
+I set the `checkPhase` to the script invocation found in [ci.sh](https://github.com/python-pillow/Pillow/blob/a995cc094f887d0c8045203427f52404a5521dd3/.ci/test.sh#L5) and tests seem to be working now. 
 
-I also found this page: https://ubuntu.com/kernel/lifecycle
+However, I currently do not have access to a computer with enough HDD space for a `nixpkgs-review`, and plan on running one ASAP.
 
-Here are also information: https://en.wikipedia.org/wiki/Ubuntu_version_history#Ubuntu_18.04_LTS_(Bionic_Beaver)
-
-So the initial release of Ubuntu 18.04 seem to has kernel 4.15 and later had 5.3.
-
->I use rocm, which I use for at the moment to get OpenCL.
-
-OpenCL works with amdgpu in this PR: https://github.com/NixOS/nixpkgs/issues/87990
+_Hopefully_ this will let me get a full run and I can list which packages actually need to be addressed.
