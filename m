@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nixos/open-with: init
-Date: Sun, 17 May 2020 16:41:48 +0000
-Message-ID: <88025.c629826259@nixpkgs.nixlore.dev>
-In-Reply-To: <88025@nixpkgs.nixlore.dev>
-References: <88025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] otpgen: init at 97c7aa
+Date: Sun, 17 May 2020 16:45:23 +0000
+Message-ID: <87887.c629826732@nixpkgs.nixlore.dev>
+In-Reply-To: <87887@nixpkgs.nixlore.dev>
+References: <87887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88025#issuecomment-629826259
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87887#issuecomment-629826732
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/configure-how-xdg-open-opens-html-files/6419/24
+Patches have been merged upstream https://github.com/magiruuvelvet/OTPGen/
