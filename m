@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-iso9660-image: produce stable GPT disk GUID
-Date: Fri, 15 May 2020 15:17:51 +0000
-Message-ID: <74174.c629298816@nixpkgs.nixlore.dev>
-In-Reply-To: <74174@nixpkgs.nixlore.dev>
-References: <74174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Adds support for infiniband network interfaces
+Date: Sun, 17 May 2020 20:14:43 +0000
+Message-ID: <74283.rc426300158@nixpkgs.nixlore.dev>
+In-Reply-To: <74283.patch.c86c1bd4afc0@nixpkgs.nixlore.dev>
+References: <74283@nixpkgs.nixlore.dev> <74283.patch.c86c1bd4afc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74174#issuecomment-629298816
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74283#discussion_r426300158
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/infiniband.nix b/nixos/modules/services/networking/infiniband.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    services.udev.packages =
+> +      let patchedUdevRules = pkgs.stdenv.mkDerivation {
+> +        name = "patched-${pkgs.rdma-core.name}-udev-rules";
+> +        src = "${pkgs.rdma-core}/lib/udev/rules.d";
+> +        phases = ["unpackPhase" "patchPhase" "installPhase"];
+> +        patchPhase = ''
+> +          substituteInPlace 60-srp_daemon.rules \
+> +            --replace /bin/systemctl ${systemd}/bin/systemctl
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/161
+This should be `/run/current-system/sw/bin/systemctl` - we always want to talk with the systemctl of the running system.
