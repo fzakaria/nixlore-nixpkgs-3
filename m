@@ -1,27 +1,28 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "seb314" <seb314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gobject-introspection: clean-ups & build docs
-Date: Sun, 17 May 2020 20:10:21 +0000
-Message-ID: <87904.rc426299771@nixpkgs.nixlore.dev>
-In-Reply-To: <87904.rc426297697@nixpkgs.nixlore.dev>
-References: <87904@nixpkgs.nixlore.dev> <87904.rc426297697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jamulus: init at 3.5.3
+Date: Sun, 17 May 2020 20:11:57 +0000
+Message-ID: <87914.rc426299916@nixpkgs.nixlore.dev>
+In-Reply-To: <87914.rc426266039@nixpkgs.nixlore.dev>
+References: <87914@nixpkgs.nixlore.dev> <87914.rc426266039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87904#discussion_r426299771
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87914#discussion_r426299916
+X-GitHub-Login: seb314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-> @@ -1,61 +1,94 @@
+> diff --git a/pkgs/applications/audio/jamulus/default.nix b/pkgs/applications/audio/jamulus/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +  buildInputs = [
-> +    flex
-> +    bison
-> +    python3
-> +    setupHook /*move .gir*/
-> +  ] ++ stdenv.lib.optionals stdenv.isDarwin [
-> +    cctools
-> +  ];
+> +
+> +  buildPhase = ''
+> +    make clean
+> +    make
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
 
-Thanks for pointing this out.
+so {pre,post}Install are hooks that might not be used right now, but that every installPhase should call so someone could use them if they want?
+In [another package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/generic-builder.nix) they seem to be simply called as first/last step of installPhase, so I did the same now
