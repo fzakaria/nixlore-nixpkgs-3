@@ -1,40 +1,37 @@
-From: "mehlon" <mehlon@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Stepmania: missing icon
-Date: Sun, 17 May 2020 18:56:39 +0000
-Message-ID: <88030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: split name into pname/version for unstable packages
+Date: Sun, 17 May 2020 18:57:52 +0000
+Message-ID: <88023.c629844186@nixpkgs.nixlore.dev>
+In-Reply-To: <88023@nixpkgs.nixlore.dev>
+References: <88023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88030
-X-GitHub-Login: mehlon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88023#issuecomment-629844186
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The menu icon for Stepmania is missing.
+> explicitly says it should be part of the package name and not the version
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install `stepmania`
-2. Try to find it in the Applications menu.
+That's not what the documentation says, it only says the `name` should be `pkgname-unstable-2014-09-23` - it does not say where the `unstable` comes from, whether from `pname` or `version`.
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.41, NixOS, 20.03.1866.a7c70f2e10b (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.03.1879.91cdcf31357, u-20.09pre225976.2608a278ffb"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+And AFAIK there is no consensus yet (as confirmed by @jtojnar on IRC).
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: stepmania
-# a list of nixos modules affected by the problem
-module:
+```
+$ rg 'pname.*unstable' | wc -l
+112
+$ rg 'version.*unstable' | wc -l
+316
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/88030
+Currently, there are at least 3 options being discussed:
+
+a) `pname = "foo-unstable"; version = "YYYY-MM-DD";`
+b) `pname = "foo"; version = "unstable-YYYY-MM-DD";`
+c) `pname = "foo"; version = "YYYY-MM-DD-unstable";`
+... + some others (such as introducing `unstable = true;` or `unofficial = true;` flags)
+
+My intention with this change is to untangle `name` into `pname` and `version` in unstable packages and make the transition to whichever option easier.
+
+If there is a strong opposition against b) option in this PR, I will rework it to be in a) format. I am fine with both options, honestly.
