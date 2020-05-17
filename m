@@ -1,83 +1,33 @@
-From: "Alex Rice" <alexrice999@hotmail.co.uk>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] agda-pkg: init at 0.1.50
-Date: Sun, 17 May 2020 10:22:15 +0000
-Message-ID: <88015.patch.db1bed388503@nixpkgs.nixlore.dev>
-In-Reply-To: <88015@nixpkgs.nixlore.dev>
-References: <88015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] amarok: add last.fm support, bump version
+Date: Sun, 17 May 2020 10:31:49 +0000
+Message-ID: <88016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88015/commits/db1bed388503c493fca9387c06981adbd0b86cf1
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88016
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/agda-pkg/default.nix | 44 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/tools/agda-pkg/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/agda-pkg/default.nix b/pkgs/development/tools/agda-pkg/default.nix
-new file mode 100644
-index 000000000000..0d93694b50fe
---- /dev/null
-+++ b/pkgs/development/tools/agda-pkg/default.nix
-@@ -0,0 +1,44 @@
-+{ lib, python3Packages }:
-+
-+with python3Packages;
-+
-+buildPythonApplication rec {
-+  pname = "agda-pkg";
-+  version = "0.1.50";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0wpw90kw3danw91m3jzfdn7zmclimmiz74f77mpij9b1w6wvhm11";
-+  };
-+
-+  # Checks need internet access, so we just check the program executes
-+  # At the moment the help page needs to write to $HOME, this can
-+  # be removed if https://github.com/agda/agda-pkg/issues/40 is fixed
-+  checkPhase = ''
-+    HOME=$NIX_BUILD_TOP $out/bin/apkg --help > /dev/null
-+  '';
-+
-+  propagatedBuildInputs = [
-+    click
-+    GitPython
-+    pony
-+    whoosh
-+    natsort
-+    click-log
-+    requests
-+    humanize
-+    distlib
-+    jinja2
-+    pyyaml
-+    ponywhoosh
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://agda.github.io/agda-pkg/";
-+    description = "Package manager for Agda";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ alexarice ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f38c94f1bcf7..a63da8146549 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -599,6 +599,8 @@ in
- 
-   afpfs-ng = callPackage ../tools/filesystems/afpfs-ng { };
- 
-+  agda-pkg = callPackage ../development/tools/agda-pkg { };
-+
-   agrep = callPackage ../tools/text/agrep { };
- 
-   aha = callPackage ../tools/text/aha { };
+This PR bumps amarok to the most recent commit in master and adds liblastfm as a dependency to make use of the last.fm integration that has been re-enabled in upstream master (it was disabled for a while due to breakage on Qt5).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88016
+base-commit: 8520ec69c602becde66de89c1e3725188049407a
