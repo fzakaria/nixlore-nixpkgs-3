@@ -1,15 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP agda: Add libraries semi-automatically from package-index
-Date: Sun, 17 May 2020 11:30:04 +0000
-Message-ID: <87903.c629782212@nixpkgs.nixlore.dev>
-In-Reply-To: <87903@nixpkgs.nixlore.dev>
-References: <87903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] backport haskell/generic-builder.nix: Fix C lib multiple inclusions
+Date: Sun, 17 May 2020 11:30:15 +0000
+Message-ID: <88017.merged.1589715015@nixpkgs.nixlore.dev>
+In-Reply-To: <88017@nixpkgs.nixlore.dev>
+References: <88017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87903#issuecomment-629782212
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88017
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once you do option 3 I don't see the point of having automatic package generation
+Merged into staging-20.03 as 710c339b4d0f7d21ada3424817df70aec9fe69e3.
