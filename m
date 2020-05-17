@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Adds support for infiniband network interfaces
-Date: Sun, 17 May 2020 20:18:30 +0000
-Message-ID: <74283.rc426300551@nixpkgs.nixlore.dev>
-In-Reply-To: <74283.rc351325619@nixpkgs.nixlore.dev>
-References: <74283@nixpkgs.nixlore.dev> <74283.rc351325619@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2020 20:19:16 +0000
+Message-ID: <74283.rc426300633@nixpkgs.nixlore.dev>
+In-Reply-To: <74283.patch.c86c1bd4afc0@nixpkgs.nixlore.dev>
+References: <74283@nixpkgs.nixlore.dev> <74283.patch.c86c1bd4afc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74283#discussion_r426300551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74283#discussion_r426300633
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/infiniband.nix b/nixos/modules/services/networking/infiniband.nix
-> @@ -0,0 +1,78 @@
+> @@ -0,0 +1,92 @@
 > [...]
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +
-> +    environment.systemPackages = [ pkgs.rdma-core ];
-> +    services.udev.packages =
-> +      let patchedUdevRules = pkgs.stdenv.mkDerivation {
+> +          substituteInPlace 60-srp_daemon.rules \
+> +            --replace /bin/systemctl ${systemd}/bin/systemctl
+> +        '';
+> +        installPhase = ''
+> +          mkdir -p $out/lib/udev/rules.d
+> +          cp -r . $out/lib/udev/rules.d/
+> +        '';
+> +      }; in [ patchedUdevRules ];
 
-Also, I couldn't find this file in the current `rdma-core-29.0` - any idea where it went?
+If this needs to stay, the `let foo = mkDerivation … in [ foo ];` can probably be replaced by just inlining it inside the list: `[ mkDerivation …]`
