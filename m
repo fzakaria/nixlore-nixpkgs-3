@@ -1,55 +1,32 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: BOINC use local config only after restart
-Date: Sun, 17 May 2020 01:15:14 +0000
-Message-ID: <88000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pueue: 0.4.0 -> 0.5.0
+Date: Sun, 17 May 2020 01:19:17 +0000
+Message-ID: <88001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88000
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88001
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I have configured BOINC to use all GPUs. But when the computer is bootet, BOINC starts only with one GPU.
+###### Motivation for this change
+https://github.com/Nukesor/pueue/releases/tag/v0.5.0
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Setup BOINC to use OpenCL GPU and setup project with GPU WUs (e.g. PrimeGrid)
-2. add `<use_all_gpus>1</use_all_gpus>` to `/var/lib/boinc/cc_config.xml`
+###### Things done
 
-my full config:
-```
-<cc_config>
-    <log_flags>
-    </log_flags>
-    <options>
-		<report_results_immediately>1</report_results_immediately>
-        <use_all_gpus>1</use_all_gpus>
-    </options>
-</cc_config>
-```
-3. restart boinc: `systemctl restart boinc`
-
-**Expected behavior**
-BOINC using config from local files
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.41, NixOS, 20.03.1879.91cdcf31357 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.03.1879.91cdcf31357, nixos-hardware, nixos-unstable-20.09pre225931.32b8ed73809"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: boinc
-# a list of nixos modules affected by the problem
-module: services.boinc
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/88000
+GitHub: https://github.com/NixOS/nixpkgs/pull/88001
+base-commit: a1ebd82176449787245ef3f7f520b59836028f90
