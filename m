@@ -1,13 +1,13 @@
-From: "seb314" <seb314@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jamulus: init at 3.5.3
-Date: Sun, 17 May 2020 20:13:52 +0000
-Message-ID: <87914.rc426300102@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2020 20:14:13 +0000
+Message-ID: <87914.rc426300127@nixpkgs.nixlore.dev>
 In-Reply-To: <87914.rc426266039@nixpkgs.nixlore.dev>
 References: <87914@nixpkgs.nixlore.dev> <87914.rc426266039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87914#discussion_r426300102
-X-GitHub-Login: seb314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87914#discussion_r426300127
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  installPhase = ''
 > +    mkdir -p $out/bin
 
-I assume there there isn't a clean way to add an install target for make, so we just do `install -Dt $out/bin Jamulus`, right?
+Right, people can do `jamulus.overrideAttrs (attrs: { postInstall = ''foo''; })` and without `runHook`, they would need to override the whole `installPhase`.
