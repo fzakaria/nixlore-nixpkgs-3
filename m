@@ -1,13 +1,13 @@
-From: "seb314" <seb314@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jamulus: init at 3.5.3
-Date: Sun, 17 May 2020 21:51:09 +0000
-Message-ID: <87914.rc426308839@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2020 21:54:44 +0000
+Message-ID: <87914.rc426309116@nixpkgs.nixlore.dev>
 In-Reply-To: <87914.rc426266039@nixpkgs.nixlore.dev>
 References: <87914@nixpkgs.nixlore.dev> <87914.rc426266039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87914#discussion_r426308839
-X-GitHub-Login: seb314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87914#discussion_r426309116
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  installPhase = ''
 > +    mkdir -p $out/bin
 
-hm I wonder if this would be somewhat brittle on future versions (unless we'd do some smart parsing of the Jamulus.pro file maybe), and might be less readable than the straightforward `install -Dt $out/bin Jamulus`... or is there some real advantage to be gained here?
+Sending the change as a pull request upstream would be best. No need for brittle text replacement, you can add the patch file directly (downloaded from the upstream commit using `fetchpatch`) to `patches` attribute.
