@@ -1,19 +1,17 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pillow: 6.2.1 -> 7.1.2
-Date: Sun, 17 May 2020 05:34:19 +0000
-Message-ID: <77714.c629746199@nixpkgs.nixlore.dev>
-In-Reply-To: <77714@nixpkgs.nixlore.dev>
-References: <77714@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg Cannot load libcuda.so.1
+Date: Sun, 17 May 2020 18:46:50 +0000
+Message-ID: <77834.c629842889@nixpkgs.nixlore.dev>
+In-Reply-To: <77834@nixpkgs.nixlore.dev>
+References: <77834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77714#issuecomment-629746199
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77834#issuecomment-629842889
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I also added JPEG2K and imagequant support, as it seemed like fairly low-hanging fruit 🤷‍♂️ 
+> @flokli I can write something here https://nixos.org/nixpkgs/manual/#sec-opengl (and in fact fix it because it is out of date saying we rely on LD_LIBRARY_PATH), does that seem like the right place?
 
-This is based on the assumption that it was not building with such features enabled already, which the logs seemed to indicate. 
-
-Anyway, these can be “optionalized” later if needed.
+That'd be :heart:! Feel free to highlight be on the PR for review.
