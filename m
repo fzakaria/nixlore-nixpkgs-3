@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gobject-introspection: clean-ups & build docs
-Date: Sun, 17 May 2020 19:47:02 +0000
-Message-ID: <87904.rc426297561@nixpkgs.nixlore.dev>
-In-Reply-To: <87904.rc426297387@nixpkgs.nixlore.dev>
-References: <87904@nixpkgs.nixlore.dev> <87904.rc426297387@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2020 19:48:27 +0000
+Message-ID: <87904.rc426297697@nixpkgs.nixlore.dev>
+In-Reply-To: <87904.patch.c9857dee7db3@nixpkgs.nixlore.dev>
+References: <87904@nixpkgs.nixlore.dev> <87904.patch.c9857dee7db3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87904#discussion_r426297561
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87904#discussion_r426297697
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch b/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch
-> @@ -140,3 +140,46 @@
+> diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
+> @@ -1,61 +1,94 @@
 > [...]
-> ++++ b/tests/scanner/test_shlibs.py
-> +@@ -7,6 +7,30 @@ from giscanner.shlibs import resolve_from_ldd_output, sanitize_shlib_path
-> + 
-> + class TestLddParser(unittest.TestCase):
-> + 
-> ++    def test_resolve_from_ldd_output_nix(self):
-> ++        output = '''\
-> ++            libglib-2.0.so.0 => @nixStoreDir@/gmrf09y7sfxrr0mcx90dba7w41jj2kzk-glib-2.58.1/lib/libglib-2.0.so.0 (0x00007f0ee1b28000)
+> +  buildInputs = [
+> +    flex
+> +    bison
+> +    python3
+> +    setupHook /*move .gir*/
+> +  ] ++ stdenv.lib.optionals stdenv.isDarwin [
+> +    cctools
+> +  ];
 
-That is just a random string for a test of pattern matching.
+I would say that all of these tools should be in `nativeBuildInputs`.
