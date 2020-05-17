@@ -1,18 +1,27 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] resholve: init at 0.4.0
-Date: Sun, 17 May 2020 22:26:40 +0000
-Message-ID: <85827.c629870154@nixpkgs.nixlore.dev>
-In-Reply-To: <85827@nixpkgs.nixlore.dev>
-References: <85827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] remarkable-mouse: init at 5.2.1
+Date: Sun, 17 May 2020 23:10:54 +0000
+Message-ID: <85899.rc426315400@nixpkgs.nixlore.dev>
+In-Reply-To: <85899.rc414521710@nixpkgs.nixlore.dev>
+References: <85899@nixpkgs.nixlore.dev> <85899.rc414521710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85827#issuecomment-629870154
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85899#discussion_r426315400
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as draft for a few days while I refactored how it packages and consumes its Oil-shell dependency. Not super relevant, but the main changes are:
+> diff --git a/pkgs/development/python-modules/screeninfo/default.nix b/pkgs/development/python-modules/screeninfo/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  '' + ''
+> +    substituteInPlace screeninfo/enumerators/xinerama.py \
+> +      --replace "load_library(\"X11\")" "ctypes.cdll.LoadLibrary(\"${libX11}/lib/libX11.so\")" \
+> +      --replace "load_library(\"Xinerama\")" "ctypes.cdll.LoadLibrary(\"${libXinerama}/lib/libXinerama.so\")"
+> +    substituteInPlace screeninfo/enumerators/xrandr.py \
+> +      --replace "load_library(\"X11\")" "ctypes.cdll.LoadLibrary(\"${libX11}/lib/libX11.so\")" \
+> +      --replace "load_library(\"Xrandr\")" "ctypes.cdll.LoadLibrary(\"${libXrandr}/lib/libXrandr.so\")"
+> +  '';
 
-- It previously built from a fork of Oil where I fixed a few issues and added a setup.py, but I collapsed these changes into a set of patches maintained in the resholved repo. It now builds against a commit in the official repo.
-- Oil isn't structured with being turned into a Python package in mind, so I also hacked through forcing an `oil` namespace on its subpackages, which were previously just leaking into the Python package namespace. Some of them have very generic names (like core, misc, frontend, tools, etc.) so I've been a little concerned about them causing namespace clashes. To make this work (without patching all of the oil source) resholved now rewrites oil's imports.
+I could patch the `load_library` function in `utils.py`, but it felt neater to me to just use `substituteInPlace` as those libraries are highly unlikely to appear anywhere except in the files which get patched
