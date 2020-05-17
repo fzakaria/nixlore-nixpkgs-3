@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ptrhlm" <ptrhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skaffold: 1.8.0 -> 1.9.1
-Date: Sun, 17 May 2020 23:41:40 +0000
-Message-ID: <88033.merged.1589758900@nixpkgs.nixlore.dev>
-In-Reply-To: <88033@nixpkgs.nixlore.dev>
-References: <88033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.ptvsd: init at 4.3.2
+Date: Sun, 17 May 2020 23:42:35 +0000
+Message-ID: <88005.rc426318397@nixpkgs.nixlore.dev>
+In-Reply-To: <88005.patch.800cbee8aa89@nixpkgs.nixlore.dev>
+References: <88005@nixpkgs.nixlore.dev> <88005.patch.800cbee8aa89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88033
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88005#discussion_r426318397
+X-GitHub-Login: ptrhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1003df398306083e79277a5c3348038c056049dd.
+> diff --git a/pkgs/development/python-modules/ptvsd/default.nix b/pkgs/development/python-modules/ptvsd/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  checkInputs = [ pytest ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/Microsoft/ptvsd/";
+> +    description = "An implementation of the Debug Adapter Protocol for Python";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ leungbk ];
+
+Please add yourself to maintainers list: https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
