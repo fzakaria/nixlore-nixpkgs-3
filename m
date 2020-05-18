@@ -1,37 +1,40 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dovecot: 2.3.10 -> 2.3.10.1
-Date: Mon, 18 May 2020 16:49:04 +0000
-Message-ID: <88078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dovecot: 2.3.10 -> 2.3.10.1
+Date: Mon, 18 May 2020 16:49:05 +0000
+Message-ID: <88078.patch.6724ba5a0230@nixpkgs.nixlore.dev>
+In-Reply-To: <88078@nixpkgs.nixlore.dev>
+References: <88078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88078/commits/6724ba5a0230b1fc52db09d94b314ae685b0c337
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Multiple vulnerabilities in Dovecot](https://dovecot.org/pipermail/dovecot-news/2020-May/000438.html)
-
- - CVE-2020-10957
- - CVE-2020-10958
- - CVE-2020-10967
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88078
-base-commit: b47873026c7e356a340d0e1de7789d4e8428ac66
+ pkgs/servers/mail/dovecot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index fd27d18b5035..f1711449c343 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "dovecot-2.3.10";
++  name = "dovecot-2.3.10.1";
+ 
+   nativeBuildInputs = [ perl pkgconfig ];
+   buildInputs =
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://dovecot.org/releases/2.3/${name}.tar.gz";
+-    sha256 = "1ibiz3k2flablkcqbkvfzsjnq5b5kxximhcrplflsjl57mr88ca7";
++    sha256 = "035idr2j81s5mngnhd58rih79dhwwak7q01mqbx3rcmi4cpychk6";
+   };
+ 
+   enableParallelBuilding = true;
