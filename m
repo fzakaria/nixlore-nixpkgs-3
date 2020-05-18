@@ -1,32 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] python3Packages.azure*: bump, azure-cli: 2.40 -> 2.5.1
-Date: Mon, 18 May 2020 23:41:06 +0000
-Message-ID: <88103@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python3Packages.azure-mgmt-batch: 7.0.0 -> 8.0.0
+Date: Mon, 18 May 2020 23:41:07 +0000
+Message-ID: <88103.patch.752bc7f9ea5a@nixpkgs.nixlore.dev>
+In-Reply-To: <88103@nixpkgs.nixlore.dev>
+References: <88103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88103/commits/752bc7f9ea5a0d2b440324e358e9f5d663822adf
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It was out of date
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88103
-base-commit: 0f5ce2fac0c726036ca69a5524c59a49e2973dd4
+ pkgs/development/python-modules/azure-mgmt-batch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-mgmt-batch/default.nix b/pkgs/development/python-modules/azure-mgmt-batch/default.nix
+index 91936af014f5..19be6d28e170 100644
+--- a/pkgs/development/python-modules/azure-mgmt-batch/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-batch/default.nix
+@@ -10,12 +10,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-batch";
+-  version = "7.0.0";
++  version = "8.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "18dwgbwk1kc0pdqa85hbsm9312l50rf8ymb60fia1c9rni9bdi8n";
++    sha256 = "228ea058361763a5a31273df7d813b9134d0ecff4567c533eb7e1afaf772fbc7";
+   };
+ 
+   propagatedBuildInputs = [
