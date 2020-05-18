@@ -1,10 +1,12 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreswan: 3.31 -> 3.32
-Date: Mon, 18 May 2020 22:45:27 +0000
-Message-ID: <88098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreswan: 3.31 -> 3.32
+Date: Mon, 18 May 2020 22:45:28 +0000
+Message-ID: <88098.patch.d0cb57b10c25@nixpkgs.nixlore.dev>
+In-Reply-To: <88098@nixpkgs.nixlore.dev>
+References: <88098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88098/commits/d0cb57b10c25c966878217cac8d29eab472f3e22
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,24 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/libreswan/libreswan/releases/tag/v3.32
 
-###### Motivation for this change
-
-https://nvd.nist.gov/vuln/detail/CVE-2020-1763
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes: https://nvd.nist.gov/vuln/detail/CVE-2020-1763
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88098
-base-commit: 1607e821ff226800dad176545eeee759edf87578
+ pkgs/tools/networking/libreswan/default.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
+index 71fdcc947d3a..3e7719c40d41 100644
+--- a/pkgs/tools/networking/libreswan/default.nix
++++ b/pkgs/tools/networking/libreswan/default.nix
+@@ -5,9 +5,6 @@
+   }:
+ 
+ let
+-  optional = stdenv.lib.optional;
+-  version = "3.31";
+-  name = "libreswan-${version}";
+   binPath = stdenv.lib.makeBinPath [
+     bash iproute iptables procps coreutils gnused gawk nss.tools which python
+   ];
+@@ -16,13 +13,13 @@ in
+ assert docs -> xmlto != null;
+ assert stdenv.isLinux -> libselinux != null;
+ 
+-stdenv.mkDerivation {
+-  inherit name;
+-  inherit version;
++stdenv.mkDerivation rec {
++  pname = "libreswan";
++  version = "3.32";
+ 
+   src = fetchurl {
+-    url = "https://download.libreswan.org/${name}.tar.gz";
+-    sha256 = "1wxqsv11nqgfj5and5xzfgh6ayqvl47midcghd5ryynh60mp7naa";
++    url = "https://download.libreswan.org/${pname}-${version}.tar.gz";
++    sha256 = "0bj3g6qwd3ir3gk6hdl9npy3k44shf56vcgjahn30qpmx3z5fsr3";
+   };
+ 
+   # These flags were added to compile v3.18. Try to lift them when updating.
+@@ -37,8 +34,8 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ makeWrapper pkgconfig ];
+   buildInputs = [ bash iproute iptables systemd coreutils gnused gawk gmp unbound bison flex pam libevent
+                   libcap_ng curl nspr nss python ldns ]
+-                ++ optional docs xmlto
+-                ++ optional stdenv.isLinux libselinux;
++                ++ stdenv.lib.optional docs xmlto
++                ++ stdenv.lib.optional stdenv.isLinux libselinux;
+ 
+   prePatch = ''
+     # Correct bash path
