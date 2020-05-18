@@ -1,27 +1,17 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/acme: more 20.03 release notes updates
-Date: Mon, 18 May 2020 09:46:43 +0000
-Message-ID: <87911.rc426502162@nixpkgs.nixlore.dev>
-In-Reply-To: <87911.patch.50361cce6399@nixpkgs.nixlore.dev>
-References: <87911@nixpkgs.nixlore.dev> <87911.patch.50361cce6399@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2020 09:47:30 +0000
+Message-ID: <87911.r413434250@nixpkgs.nixlore.dev>
+In-Reply-To: <87911@nixpkgs.nixlore.dev>
+References: <87911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87911#discussion_r426502162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87911#pullrequestreview-413434250
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -1145,11 +1145,29 @@ systemd.services.nginx.serviceConfig.User = lib.mkForce "root";
-> [...]
-> +        If you have several certificates, this may trigger Let's-Encrypt account rate limits during the update
-> +        (currently max. 10 accounts each 3h). To prevent this, you can use the same email-address for all your
-> +        certificates.
-> +       </para>
-> +      </listitem>
-> +      <listitem><para>By default, now "ec384"-certificates are created instead of rsa-certificates.
-> +        You may want to change this by setting <literal>security.acme.certs.&lt;name&gt;.keyType</literal>
-> +        back to e.g. <literal>rsa4096</literal>, especially if you are using the certificate for a mailserver.
+Changes requested.
 
-Can you elaborate a bit on this? Why do my mailservers need different certificates?
+Some notes. Also, please rebase the commit on top of master, squash it to one commit, and update the PR title to comething matching `CONTRIBUTING.md`.
