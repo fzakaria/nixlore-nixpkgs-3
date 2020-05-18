@@ -1,27 +1,21 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tt-rss: small improvements
-Date: Mon, 18 May 2020 00:36:05 +0000
-Message-ID: <87261.rc426324040@nixpkgs.nixlore.dev>
-In-Reply-To: <87261.patch.8fc8eec0e769@nixpkgs.nixlore.dev>
-References: <87261@nixpkgs.nixlore.dev> <87261.patch.8fc8eec0e769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zabbix: 3.0.29 -> 3.0.31 [20.03]
+Date: Mon, 18 May 2020 00:40:53 +0000
+Message-ID: <87180.c629888778@nixpkgs.nixlore.dev>
+In-Reply-To: <87180@nixpkgs.nixlore.dev>
+References: <87180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87261#discussion_r426324040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87180#issuecomment-629888778
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
-> @@ -631,9 +631,12 @@ let
-> [...]
->            Group = "tt_rss";
-> -          ExecStart = "${pkgs.php}/bin/php ${cfg.root}/update.php --daemon";
-> +          ExecStart = "${pkgs.php}/bin/php ${cfg.root}/update.php --daemon --quiet";
->            StandardOutput = "syslog";
->            StandardError = "syslog";
-> +          Restart = "on-failure";
-> +          RestartSec = "60";
-> +          SyslogIdentifier = "tt-rss";
-
-@symphorien see https://github.com/NixOS/nixpkgs/issues/86797#issuecomment-629872567 and let me know what you think :thinking:
+@GrahamcOfBorg build zabbix30.agent zabbix40.agent zabbix44.agent
+@GrahamcOfBorg build zabbix30.proxy-mysql zabbix40.proxy-mysql zabbix44.proxy-mysql
+@GrahamcOfBorg build zabbix30.proxy-pgsql zabbix40.proxy-pgsql zabbix44.proxy-pgsql
+@GrahamcOfBorg build zabbix30.proxy-sqlite zabbix40.proxy-sqlite zabbix44.proxy-sqlite
+@GrahamcOfBorg build zabbix30.server-mysql zabbix40.server-mysql zabbix44.server-mysql
+@GrahamcOfBorg build zabbix30.server-pgsql zabbix40.server-pgsql zabbix44.server-pgsql
+@GrahamcOfBorg build zabbix30.web zabbix40.web zabbix44.web
