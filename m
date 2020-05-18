@@ -1,15 +1,18 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "pizza-eater" <pizza-eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zxing-cpp: init at latest commit from march-20-2019
-Date: Mon, 18 May 2020 13:00:50 +0000
-Message-ID: <88065.c630166844@nixpkgs.nixlore.dev>
-In-Reply-To: <88065@nixpkgs.nixlore.dev>
-References: <88065@nixpkgs.nixlore.dev>
+Subject: linuxPackages.rtl8821ce can't be compiled
+Date: Mon, 18 May 2020 13:06:50 +0000
+Message-ID: <88068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88065#issuecomment-630166844
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88068
+X-GitHub-Login: pizza-eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW the project seems to be a bit neglected. Not sure if it is worth packaging it.
+**Describe**
+The package rtl8821ce can't be compiled due to errors.
+https://github.com/NixOS/nixpkgs/blob/8568f68e612d203c54c14f39f38350d0043364b6/pkgs/os-specific/linux/rtl8821ce/default.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88068
