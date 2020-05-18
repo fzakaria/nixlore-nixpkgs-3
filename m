@@ -1,25 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: 1.3.1 -> 1.3.2
-Date: Mon, 18 May 2020 12:34:47 +0000
-Message-ID: <86857.c630152639@nixpkgs.nixlore.dev>
-In-Reply-To: <86857@nixpkgs.nixlore.dev>
-References: <86857@nixpkgs.nixlore.dev>
+Subject: Re: gnujump: crashes with segmentation fault
+Date: Mon, 18 May 2020 13:41:01 +0000
+Message-ID: <86906.c630190648@nixpkgs.nixlore.dev>
+In-Reply-To: <86906@nixpkgs.nixlore.dev>
+References: <86906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86857#issuecomment-630152639
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86906#issuecomment-630190648
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar
-
-Thanks to you a lot. You are a great guy.
-
-How is auto update bot there.
-
-I see that it still not pipelined to autotrack and automerge
-
-Why? It seems really strange.
-
-I think most people, and you, would've preferred for minor updates to go without bothering them.
+This seems to be a SDL_image issue, since other packages that depend on it started failing, for example `zaz` and `kobodeluxe`. Gdb says the segfault happens on SDL_SetAlpha, line 589 of surface.c.
