@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GitHub Actions: check editorconfig in PRs
-Date: Mon, 18 May 2020 08:22:26 +0000
-Message-ID: <87853.c630025009@nixpkgs.nixlore.dev>
-In-Reply-To: <87853@nixpkgs.nixlore.dev>
-References: <87853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] processing: 3.5.3 -> 3.5.4 | fix / refactor
+Date: Mon, 18 May 2020 08:24:07 +0000
+Message-ID: <88034.c630025913@nixpkgs.nixlore.dev>
+In-Reply-To: <88034@nixpkgs.nixlore.dev>
+References: <88034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87853#issuecomment-630025009
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88034#issuecomment-630025913
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-20 concurrent jobs sounds fine to me. This check is quite fast. I don't think there would be a large backlog. We may have around 500 PRs a week which should be well below the 20 jobs at-the-time limit. This task can be moved over to ofborg or even disabled without if it ever leads to issues.
+Builds and launches well on NixOS x86_64 provided an oraclejdk8. Some of my sketches have issues with libraries, but that's still better than status quo. Nicely done with the bytecode patch. LGTM
