@@ -1,33 +1,23 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive: build all official schemes on Hydra
-Date: Mon, 18 May 2020 04:07:56 +0000
-Message-ID: <88047.patch.73e0138f7ca2@nixpkgs.nixlore.dev>
-In-Reply-To: <88047@nixpkgs.nixlore.dev>
-References: <88047@nixpkgs.nixlore.dev>
+Subject: Re: KDE Connect non-functional on Sway
+Date: Mon, 18 May 2020 04:13:25 +0000
+Message-ID: <87785.c629935325@nixpkgs.nixlore.dev>
+In-Reply-To: <87785@nixpkgs.nixlore.dev>
+References: <87785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88047/commits/73e0138f7ca21e8b992f34cf21b62e9051fe40b6
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87785#issuecomment-629935325
+X-GitHub-Login: Soundtoxin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are already building texlive.combined.scheme-full as a dependency
-for manim.
----
- pkgs/tools/typesetting/tex/texlive/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> `networking.firewall.enable` defaults to `true`, so if you aren't explicitly disabling the firewall or opening ports, then it's possible you have a firewall enabled which is blocking the necessary ports. You could try temporarily setting it to false, and if that works
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index bb6432fc3e61..29c07408e7e1 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -175,7 +175,7 @@ in
-             description = "TeX Live environment for ${pname}";
-             platforms = lib.platforms.all;
-             hydraPlatforms = lib.optionals
--              (lib.elem pname ["scheme-small" "scheme-basic"]) platforms;
-+              (!lib.elem pname ["scheme-infraonly"]) platforms;
-             maintainers = with lib.maintainers;  [ veprbl ];
-           }
-           (combine {
+Holy cow! That really did work.
+
+> `network.firewall.allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];` and `network.firewall.allowedUDPPortRanges = [ { from = 1714; to = 1764; } ];`
+
+It seems like it's `networking` rather than `network` (got an error pasting your exact thing at first), but it seems like this worked now! I did the pairing while the firewall was disabled, then enabled it and added your suggest settings and I'm still paired, so I think that means it worked. I will consider this solved for now and close the issue. If it's broken on reboot or something, guess I'll then come back.
+
+Thank you for the help @Thra11 (and also @doronbehar )
