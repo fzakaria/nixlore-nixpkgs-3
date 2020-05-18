@@ -1,36 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive: build all official schemes on Hydra
-Date: Mon, 18 May 2020 04:07:55 +0000
-Message-ID: <88047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: build all official schemes on Hydra
+Date: Mon, 18 May 2020 04:07:56 +0000
+Message-ID: <88047.patch.73e0138f7ca2@nixpkgs.nixlore.dev>
+In-Reply-To: <88047@nixpkgs.nixlore.dev>
+References: <88047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88047/commits/73e0138f7ca21e8b992f34cf21b62e9051fe40b6
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are already building `texlive.combined.scheme-full` as a dependency
-for `manim`.
-
-###### Motivation for this change
-
-Fixes: #88045
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We are already building texlive.combined.scheme-full as a dependency
+for manim.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88047
-base-commit: 71c33d9a35b031897ea7bfbb9cef6b1eab5ed00d
+ pkgs/tools/typesetting/tex/texlive/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index bb6432fc3e61..29c07408e7e1 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -175,7 +175,7 @@ in
+             description = "TeX Live environment for ${pname}";
+             platforms = lib.platforms.all;
+             hydraPlatforms = lib.optionals
+-              (lib.elem pname ["scheme-small" "scheme-basic"]) platforms;
++              (!lib.elem pname ["scheme-infraonly"]) platforms;
+             maintainers = with lib.maintainers;  [ veprbl ];
+           }
+           (combine {
