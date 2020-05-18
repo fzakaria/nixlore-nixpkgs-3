@@ -1,37 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_[20.03]_dovecot:_v2.3.9.3_=E2=86=92_v2.3.10.1?=
-Date: Mon, 18 May 2020 17:34:31 +0000
-Message-ID: <88081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dovecot: 2.3.9.3 -> 2.3.10
+Date: Mon, 18 May 2020 17:34:32 +0000
+Message-ID: <88081.patch.9e7813354c91@nixpkgs.nixlore.dev>
+In-Reply-To: <88081@nixpkgs.nixlore.dev>
+References: <88081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88081/commits/9e7813354c91960a209f16e4c869b960674c3d78
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes: CVE-2020-10957, CVE-2020-10958, CVE-2020-10967
-
-Backported #88076 and #82036
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@peti @rickynils @fpletz @globin
-
+(cherry picked from commit 8d08f4536828387c6a2ba03cb4a0c23637e83774)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88081
-base-commit: 94492e861a007d7fccdf9c0f2bdc7e1672c01d1a
+ pkgs/servers/mail/dovecot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index 12da51f9f239..fd27d18b5035 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "dovecot-2.3.9.3";
++  name = "dovecot-2.3.10";
+ 
+   nativeBuildInputs = [ perl pkgconfig ];
+   buildInputs =
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://dovecot.org/releases/2.3/${name}.tar.gz";
+-    sha256 = "0lcnqib63nv32xr3nr4s3x8k77mbgrhc13swjl2xqnzw4fabd7zq";
++    sha256 = "1ibiz3k2flablkcqbkvfzsjnq5b5kxximhcrplflsjl57mr88ca7";
+   };
+ 
+   enableParallelBuilding = true;
+@@ -81,7 +81,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional withSQLite "--with-sqlite";
+ 
+   meta = {
+-    homepage = https://dovecot.org/;
++    homepage = "https://dovecot.org/";
+     description = "Open source IMAP and POP3 email server written with security primarily in mind";
+     maintainers = with stdenv.lib.maintainers; [ peti rickynils fpletz globin ];
+     platforms = stdenv.lib.platforms.unix;
