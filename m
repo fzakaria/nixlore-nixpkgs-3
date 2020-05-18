@@ -1,15 +1,33 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "claudiiii" <claudiiii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[20.03]_dovecot:_v2.3.9.3_=E2=86=92_v2.3.10.1?=
-Date: Mon, 18 May 2020 17:37:18 +0000
-Message-ID: <88081.c630333367@nixpkgs.nixlore.dev>
-In-Reply-To: <88081@nixpkgs.nixlore.dev>
-References: <88081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mu: 1.4.5 -> 1.4.6
+Date: Mon, 18 May 2020 17:40:15 +0000
+Message-ID: <88082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88081#issuecomment-630333367
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88082
+X-GitHub-Login: claudiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a lot of patches to backport; the [security advisory](https://dovecot.org/pipermail/dovecot-news/2020-May/000438.html) only advises upgrading without any recommendations of what patches are safe to backport. Maybe it'd be better to just bump to v2.3.10.1 on stable too?
+###### Motivation for this change
+
+mu version 1.4.6 got released recently.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88082
+base-commit: b5caab6f7e6c520da2744d12b75f84a09df5ba64
