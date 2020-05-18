@@ -1,18 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: console.extraTTYs has no effect
-Date: Mon, 18 May 2020 18:35:36 +0000
-Message-ID: <88085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmw-tes3mp: fix working
+Date: Mon, 18 May 2020 18:46:14 +0000
+Message-ID: <88061.r413849550@nixpkgs.nixlore.dev>
+In-Reply-To: <88061@nixpkgs.nixlore.dev>
+References: <88061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88085
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88061#pullrequestreview-413849550
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-82e1d0c8b1b removes any effects of `console.extraTTYs`, so it now has no effect. We should just remove this option, or replace it with a warning.
+Approved.
 
-/cc @rnhmjoj @edolstra
+LGTM. tes3mp seems to work, when started from server browser.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/88085
+Reviewed-by: SeTSeR <SeTSeR@users.noreply.github.com>
