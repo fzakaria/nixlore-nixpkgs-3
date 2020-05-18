@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_[20.03]_ansible:_v2.9.2_=E2=86=92_v2.9.9,_v2.8.?= =?utf-8?q?11_=E2=86=92_v2.8.12,_v2.7.17_=E2=86=92_v2.7.18,_mark_v2.6_as_i?= =?utf-8?q?nsecure?=
-Date: Mon, 18 May 2020 11:50:21 +0000
-Message-ID: <88038.merged.1589802621@nixpkgs.nixlore.dev>
-In-Reply-To: <88038@nixpkgs.nixlore.dev>
-References: <88038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GitHub Actions: check editorconfig in PRs
+Date: Mon, 18 May 2020 11:51:24 +0000
+Message-ID: <87853.c630129957@nixpkgs.nixlore.dev>
+In-Reply-To: <87853@nixpkgs.nixlore.dev>
+References: <87853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88038
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87853#issuecomment-630129957
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 66901f08186905dfff4831e8572ebbccc9dc147a.
+Unfortunately `.editorconfig` and its linters doesn't seem to offer that much control over how it's enforced or have the concept of existing/new errors.
+
+A couple of linters do have some options e.g. exclude some files or disable a type of check but that's about it.
