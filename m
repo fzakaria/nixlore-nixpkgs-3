@@ -1,27 +1,52 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchurl "name" can be a little surprising when the url has parameters
-Date: Mon, 18 May 2020 00:26:14 +0000
-Message-ID: <88039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.ptvsd: init at 4.3.2
+Date: Mon, 18 May 2020 00:45:07 +0000
+Message-ID: <88005.c629889577@nixpkgs.nixlore.dev>
+In-Reply-To: <88005@nixpkgs.nixlore.dev>
+References: <88005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88039
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88005#issuecomment-629889577
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-[This patch](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/attr/default.nix#L18) for attr gets named after its URL parameter:
+@ptrhlm done, sorry
 
-> copying path '/nix/store/6afjbhgxgl3jrwiwackzslkjcn0bhd1z-?id=14adc898a36948267bfe5c63b399996879e94c98' from 'https://cache.nixos.org'...
+On Sun, May 17, 2020 at 4:42 PM ptrhlm <notifications@github.com> wrote:
 
-This, in turn, freaks people out a little. As soon as I saw it, I remembered someone mentioning it in #nixos a few days ago: https://logs.nix.samueldr.com/nixos/2020-05-13#1589349075-1589349302;
-
-I mentioned this in #nixos myself, and clever added the following:
-> 19:04           clever | abathur: ah, the nix function just grabs whatever is after the last / and uses that as a name
-> 19:05           clever | abathur: it should probably have a name= added to the fetchurl, to make it cleaner, and/or use fetchpatch
-
-I assume clever is correct that these would "fix" the odd name here, but I wanted to open a general/broad issue first since it isn't obvious to me whether the fetchurl naming should change.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/88039
+> *@ptrhlm* commented on this pull request.
+> ------------------------------
+>
+> In pkgs/development/python-modules/ptvsd/default.nix
+> <https://github.com/NixOS/nixpkgs/pull/88005#discussion_r426318397>:
+>
+> > +  version = "4.3.2";
+> +
+> +  format = "wheel";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version format;
+> +    sha256 = "459137736068bb02515040b2ed2738169cb30d69a38e0fd5dffcba255f41e68d";
+> +  };
+> +
+> +  checkInputs = [ pytest ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/Microsoft/ptvsd/";
+> +    description = "An implementation of the Debug Adapter Protocol for Python";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ leungbk ];
+>
+> Please add yourself to maintainers list:
+> https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/88005#pullrequestreview-413211079>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AG65GOX4JI3GIRXPN7OIHO3RSBY7NANCNFSM4NDF5BVQ>
+> .
+>
