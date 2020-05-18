@@ -1,31 +1,49 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.discordpy: 1.2.5 -> 1.3.3
-Date: Mon, 18 May 2020 12:49:24 +0000
-Message-ID: <88066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.discordpy: 1.2.5 -> 1.3.3
+Date: Mon, 18 May 2020 12:49:25 +0000
+Message-ID: <88066.patch.a2a146c74f5e@nixpkgs.nixlore.dev>
+In-Reply-To: <88066@nixpkgs.nixlore.dev>
+References: <88066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88066/commits/a2a146c74f5e571afe5b4a6c04846568c6369512
 X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88066
-base-commit: c29124b67c7b8ccc31e1b5042713ff562e0903cf
+ pkgs/development/python-modules/discordpy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+index 971b811a221f..47419ec559e0 100644
+--- a/pkgs/development/python-modules/discordpy/default.nix
++++ b/pkgs/development/python-modules/discordpy/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "discord.py";
+-  version = "1.2.5";
++  version = "1.3.3";
+   disabled = pythonOlder "3.5.3";
+ 
+   # only distributes wheels on pypi now
+@@ -18,14 +18,14 @@ buildPythonPackage rec {
+     owner = "Rapptz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "17l6mlfi9ikqndpmi4pwlvb53g132cycyfm9nzdyiqr96k8ly4ig";
++    sha256 = "0ld92vh7kjk3f02nbqyib68844yi4p2kmkyir6v9wi00y1l287l3";
+   };
+ 
+   propagatedBuildInputs = [ aiohttp websockets ];
+   patchPhase = ''
+     substituteInPlace "requirements.txt" \
+-      --replace "aiohttp>=3.3.0,<3.6.0" "aiohttp~=3.3" \
+-      --replace "websockets>=6.0,<7.0" "websockets>=6"
++      --replace "aiohttp>=3.6.0,<3.7.0" "aiohttp~=3.6.0" \
++      --replace "websockets>=6.0,!=7.0,!=8.0,!=8.0.1,<9.0" "websockets>=6"
+   '' + lib.optionalString withVoice ''
+     substituteInPlace "discord/opus.py" \
+       --replace "ctypes.util.find_library('opus')" "'${libopus}/lib/libopus.so.0'"
