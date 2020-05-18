@@ -1,17 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ModemManager should set --filter-policy to STRICT
-Date: Mon, 18 May 2020 22:44:08 +0000
-Message-ID: <88089.c630473576@nixpkgs.nixlore.dev>
-In-Reply-To: <88089@nixpkgs.nixlore.dev>
-References: <88089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreswan: 3.31 -> 3.32
+Date: Mon, 18 May 2020 22:45:27 +0000
+Message-ID: <88098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88089#issuecomment-630473576
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88098
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it was mentioned in 1.8 news: https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/blob/1.8.0/NEWS#L28
+Changes: https://github.com/libreswan/libreswan/releases/tag/v3.32
 
-I guess we should add it then.
+###### Motivation for this change
+
+https://nvd.nist.gov/vuln/detail/CVE-2020-1763
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88098
+base-commit: 1607e821ff226800dad176545eeee759edf87578
