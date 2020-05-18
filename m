@@ -2,42 +2,14 @@ From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: woeusb: "exit 0" failed with exit status "1"
 Date: Mon, 18 May 2020 10:20:43 +0000
-Message-ID: <73454.c630089801@nixpkgs.nixlore.dev>
+Message-ID: <73454.closed.1589797243@nixpkgs.nixlore.dev>
 In-Reply-To: <73454@nixpkgs.nixlore.dev>
 References: <73454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73454#issuecomment-630089801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73454
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce
-
-```shell
-[nix-shell:~]$ sudo woeusb --device /tmp/Windows\ 7\ with\ SP1\ U\ Russian/ru_windows_7_enterprise_with_sp1_x86_dvd_u_677692.iso /dev/sdb
-WoeUSB v3.3.1
-==============================
-Mounting source filesystem...
-Wiping all existing partition table and filesystem signatures in /dev/sdb...
-/dev/sdb: 2 bytes were erased at offset 0x000001fe (dos): 55 aa
-/dev/sdb: calling ioctl to re-read partition table: Success
-Ensure that /dev/sdb is really wiped...
-Creating new partition table on /dev/sdb...
-Creating target partition...
-Making system realize that partition table has changed...
-Wait 3 seconds for block device nodes to populate...
-mkfs.fat 4.1 (2017-01-24)
-mkfs.fat: warning - lowercase labels might not work properly with DOS or Windows
-Mounting target filesystem...
-Copying files from source media...
-Installing GRUB bootloader for legacy PC booting support...
-Installing for i386-pc platform.
-Installation finished. No error reported.
-Installing custom GRUB config for legacy PC booting...
-Unmounting and removing "/run/woeusb/woeusb_source_1589796800_21651"...
-Unmounting and removing "/run/woeusb/woeusb_target_1589796800_21651"...
-You may now safely detach the target device
-Done :)
-The target device should be bootable now
-```
+Closed.
