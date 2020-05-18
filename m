@@ -1,33 +1,39 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kernelPackages.ena: 2.1.2 -> 2.2.7
-Date: Mon, 18 May 2020 02:31:02 +0000
-Message-ID: <88043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kernelPackages.ena: 2.1.2 -> 2.2.7
+Date: Mon, 18 May 2020 02:31:03 +0000
+Message-ID: <88043.patch.ac3e9096857a@nixpkgs.nixlore.dev>
+In-Reply-To: <88043@nixpkgs.nixlore.dev>
+References: <88043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88043/commits/ac3e9096857acfa6d34029955e63f6eaf07712fb
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-2.1.2 fails to compile with kernel 5.6.13.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88043
-base-commit: f648016c0bc3173c26620de8c4271f6e435f0e34
+ pkgs/os-specific/linux/ena/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+index de3bc092faa3..a3935d0069e3 100644
+--- a/pkgs/os-specific/linux/ena/default.nix
++++ b/pkgs/os-specific/linux/ena/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, kernel }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.1.2";
++  version = "2.2.7";
+   name = "ena-${version}-${kernel.version}";
+ 
+   src = fetchFromGitHub {
+     owner = "amzn";
+     repo = "amzn-drivers";
+     rev = "ena_linux_${version}";
+-    sha256 = "1dp1q99m2x8hq99his6n62yw0v1lbzrlyv67w1ndc774m2k77r5w";
++    sha256 = "1ap100xh5wrdvy5h2ydcy6rqcklb4fz6xxs33ad3j9yx3h1ixj2d";
+   };
+ 
+   hardeningDisable = [ "pic" ];
