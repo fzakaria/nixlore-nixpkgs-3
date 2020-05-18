@@ -1,17 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "monacoremo" <monacoremo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reaper: update to 6.10, fix libjack2 missing dependency
-Date: Mon, 18 May 2020 07:01:34 +0000
-Message-ID: <88049.r413317951@nixpkgs.nixlore.dev>
-In-Reply-To: <88049@nixpkgs.nixlore.dev>
-References: <88049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: split the (mostly empty) runtime dependencies of static builds into a separate output
+Date: Mon, 18 May 2020 07:30:42 +0000
+Message-ID: <87879.c629998797@nixpkgs.nixlore.dev>
+In-Reply-To: <87879@nixpkgs.nixlore.dev>
+References: <87879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88049#pullrequestreview-413317951
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87879#issuecomment-629998797
+X-GitHub-Login: monacoremo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ajs124 I've tested it with 1.0.2, the version check was not needed and I removed it.
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+I also renamed the new output from `openssldir` to `etc`, as it also contains the ENGINESDIR and reflects the content better, I think.
