@@ -1,35 +1,59 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_linux=5Frpi,_rasperrypifw:_1.20190925_=E2=86=92_1.2?= =?utf-8?q?0200212,_raspberrypiWirelessFirmware:_2019-08-16_=E2=86=92_2020?= =?utf-8?q?-04-17?=
-Date: Mon, 18 May 2020 11:53:26 +0000
-Message-ID: <88059@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_raspberrypiWirelessFirmware:_2019-08-16_=E2=86=92_2?= =?utf-8?q?020-04-17?=
+Date: Mon, 18 May 2020 11:53:27 +0000
+Message-ID: <88059.patch.378f1788d667@nixpkgs.nixlore.dev>
+In-Reply-To: <88059@nixpkgs.nixlore.dev>
+References: <88059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88059/commits/378f1788d6671430b10910622b73612a33b55902
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-WLAN was flaky on my rpi4, so I decided to bump kernel and firmware packages. It has been stable since.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@lopsided98 @dezgeg @tavyc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88059
-base-commit: c29124b67c7b8ccc31e1b5042713ff562e0903cf
+ .../linux/firmware/raspberrypi-wireless/default.nix  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
+index 233386847649..5f29f09350b6 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
+@@ -2,22 +2,22 @@
+ 
+ stdenv.mkDerivation {
+   pname = "raspberrypi-wireless-firmware";
+-  version = "2019-08-16";
++  version = "2020-04-17";
+ 
+   srcs = [
+     (fetchFromGitHub {
+       name = "bluez-firmware";
+       owner = "RPi-Distro";
+       repo = "bluez-firmware";
+-      rev = "96eefffcccc725425fd83be5e0704a5c32b79e54";
+-      sha256 = "05h57gcxhb2c84h99cyxxx4mzi6kd5fm8pjqkz3nq5vs3nv8cqhr";
++      rev = "fff76cb15527c435ce99a9787848eacd6288282c";
++      sha256 = "0wflk5cwxi2x82n633j89fqjydajn1f6dm8lrghs9gqdy16xpz32";
+     })
+     (fetchFromGitHub {
+       name = "firmware-nonfree";
+       owner = "RPi-Distro";
+       repo = "firmware-nonfree";
+-      rev = "130cb86fa30cafbd575d38865fa546350d4c5f9c";
+-      sha256 = "0jmhgbpldzz8n8lncpzwfl5ym8zgss05y952rfpwcf9v5c7vgabx";
++      rev = "616fc2dd4df421e3974179d9e46d45e7006aeb28";
++      sha256 = "1aa95szbn7gii4zm9daimcikmbqjmppj0zn4nfr1ms7yladbjsdm";
+     })
+   ];
+ 
+@@ -41,7 +41,7 @@ stdenv.mkDerivation {
+ 
+   outputHashMode = "recursive";
+   outputHashAlgo = "sha256";
+-  outputHash = "1r4alf1fbj6vkkf54d0anm47ymb6gn2ykl4a2hhd34b0hnf1dnhn";
++  outputHash = "0ifjivysipf8al133r9a35ls1lf34z0nyh2p61zlr6j9w8nfspnz";
+ 
+   meta = with stdenv.lib; {
+     description = "Firmware for builtin Wifi/Bluetooth devices in the Raspberry Pi 3 and Zero W";
