@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/acme: more 20.03 release notes updates
-Date: Mon, 18 May 2020 09:43:30 +0000
-Message-ID: <87911.rc426500235@nixpkgs.nixlore.dev>
-In-Reply-To: <87911.patch.50361cce6399@nixpkgs.nixlore.dev>
-References: <87911@nixpkgs.nixlore.dev> <87911.patch.50361cce6399@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2020 09:44:49 +0000
+Message-ID: <87911.rc426500991@nixpkgs.nixlore.dev>
+In-Reply-To: <87911.rc426500235@nixpkgs.nixlore.dev>
+References: <87911@nixpkgs.nixlore.dev> <87911.rc426500235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87911#discussion_r426500235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87911#discussion_r426500991
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       <para>
 > +        A separate Let's-Encyrpt-account is registered for each distinctive
 
-```suggestion
-        A separate Let's-Encrypt-account is registered for each distinctive
-```
+Also, the rest of the changelog/documentation seems to be pretty `Let's-Encrypt` unspecific - the module uses the ACME protocol, and Let's-Encrypt is the default provider. I'd propose to reword this to match this style.
