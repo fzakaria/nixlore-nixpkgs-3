@@ -1,13 +1,13 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] otpgen: init at 97c7aa
-Date: Mon, 18 May 2020 16:28:25 +0000
-Message-ID: <87887.rc426751170@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2020 16:32:48 +0000
+Message-ID: <87887.rc426753785@nixpkgs.nixlore.dev>
 In-Reply-To: <87887.rc426658256@nixpkgs.nixlore.dev>
 References: <87887@nixpkgs.nixlore.dev> <87887.rc426658256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87887#discussion_r426751170
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87887#discussion_r426753785
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  preConfigurePhases = [ "prePatch" ];
 
-Oh, interesting, I didn't know prePatch existed.
+Yeah, almost every phase runs `pre` and `post` hook these days: https://nixos.org/nixpkgs/manual/#ssec-patch-phase
