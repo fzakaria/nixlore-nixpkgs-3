@@ -1,15 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Kitty does not start more
-Date: Mon, 18 May 2020 20:46:31 +0000
-Message-ID: <80936.closed.1589834791@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2020 21:03:23 +0000
+Message-ID: <80936.c630433839@nixpkgs.nixlore.dev>
 In-Reply-To: <80936@nixpkgs.nixlore.dev>
 References: <80936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-630433839
+X-GitHub-Login: Fresheyeball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@shyim please don't close this. We still need to be able to install it without nix-env. A workaround is not a bug fix!
