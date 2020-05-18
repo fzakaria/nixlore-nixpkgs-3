@@ -1,19 +1,15 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw-tes3mp: fix working
-Date: Mon, 18 May 2020 18:46:14 +0000
-Message-ID: <88061.r413849550@nixpkgs.nixlore.dev>
-In-Reply-To: <88061@nixpkgs.nixlore.dev>
-References: <88061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffsend: 0.2.61 -> 0.2.64
+Date: Mon, 18 May 2020 19:06:35 +0000
+Message-ID: <88063.c630380134@nixpkgs.nixlore.dev>
+In-Reply-To: <88063@nixpkgs.nixlore.dev>
+References: <88063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88061#pullrequestreview-413849550
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88063#issuecomment-630380134
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. tes3mp seems to work, when started from server browser.
-
-Reviewed-by: SeTSeR <SeTSeR@users.noreply.github.com>
+We could also opt to enable a feature that restores direct usage of openssl everywhere (default now is to use ring instead), but I don't see any benefit to doing that.
