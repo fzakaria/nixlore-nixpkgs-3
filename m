@@ -1,18 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yq: 2.8.1 -> 2.9.2
-Date: Tue, 12 May 2020 20:29:15 +0000
-Message-ID: <73424.c627576078@nixpkgs.nixlore.dev>
-In-Reply-To: <73424@nixpkgs.nixlore.dev>
-References: <73424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
+Date: Mon, 18 May 2020 08:02:50 +0000
+Message-ID: <73223.c630015153@nixpkgs.nixlore.dev>
+In-Reply-To: <73223@nixpkgs.nixlore.dev>
+References: <73223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73424#issuecomment-627576078
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#issuecomment-630015153
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 73424` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-- yq
+Found bug - after change `pool.${pool}.user` and `group` service php-fpm not restarted.
