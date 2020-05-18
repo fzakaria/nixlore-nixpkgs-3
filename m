@@ -1,15 +1,21 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpu-x: 3.2.4 -> 4.0.0
-Date: Mon, 18 May 2020 17:44:49 +0000
-Message-ID: <88053.merged.1589823889@nixpkgs.nixlore.dev>
-In-Reply-To: <88053@nixpkgs.nixlore.dev>
-References: <88053@nixpkgs.nixlore.dev>
+Subject: Re: sway: How to package the scripts in contrib/
+Date: Mon, 18 May 2020 18:05:39 +0000
+Message-ID: <87979.c630347664@nixpkgs.nixlore.dev>
+In-Reply-To: <87979@nixpkgs.nixlore.dev>
+References: <87979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88053
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87979#issuecomment-630347664
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 567f0a3df11b67572a52a05766fe258787bace9a.
+> otherwise we risk creating a recommended set of sway related utilities, and get questions like, "why isn't swaylock-effects included in this"
+
+Right
+
+> how about this? https://github.com/NixOS/nixpkgs/compare/master...evils:sway-contrib
+
+The `sway-contrib` part LGTM (but I e.g. don't see the need for the alias).
