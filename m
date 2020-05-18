@@ -1,15 +1,15 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zxing-cpp: init at latest commit from march-20-2019
-Date: Mon, 18 May 2020 13:36:27 +0000
-Message-ID: <88065.closed.1589808987@nixpkgs.nixlore.dev>
-In-Reply-To: <88065@nixpkgs.nixlore.dev>
-References: <88065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: fix wiki template incompatibility with go 1.14
+Date: Mon, 18 May 2020 13:46:16 +0000
+Message-ID: <88057.c630193680@nixpkgs.nixlore.dev>
+In-Reply-To: <88057@nixpkgs.nixlore.dev>
+References: <88057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88065
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88057#issuecomment-630193680
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Great, thank you!
