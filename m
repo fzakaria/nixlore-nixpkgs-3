@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: optionally wrap mediaplayer.py
-Date: Mon, 18 May 2020 17:04:02 +0000
-Message-ID: <85507.c630315406@nixpkgs.nixlore.dev>
-In-Reply-To: <85507@nixpkgs.nixlore.dev>
-References: <85507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitlab: 12.8.10 -> 12.10.6
+Date: Mon, 18 May 2020 23:30:52 +0000
+Message-ID: <85293.c630487848@nixpkgs.nixlore.dev>
+In-Reply-To: <85293@nixpkgs.nixlore.dev>
+References: <85293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85507#issuecomment-630315406
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85293#issuecomment-630487848
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-holy shit. I'm sorry everyone. I clearly didn't push the right thing.
+Bumped to 12.10.6 and added one patch to gitaly to revert a change that prevents the gitlab shell secret from being read correctly. Someone should probably figure out why exactly it breaks but for now this fixes pushing to repositories.
