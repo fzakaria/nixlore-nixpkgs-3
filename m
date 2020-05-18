@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonaprieto" <jonaprieto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_ansible:_v2.9.7_=E2=86=92_v2.9.9,_v2.8.11_?= =?utf-8?q?=E2=86=92_v2.8.12,_v2.7.17_=E2=86=92_v2.7.18,_drop_v2.6.x?=
-Date: Mon, 18 May 2020 09:57:50 +0000
-Message-ID: <88037.merged.1589795870@nixpkgs.nixlore.dev>
-In-Reply-To: <88037@nixpkgs.nixlore.dev>
-References: <88037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP agda: Add libraries semi-automatically from package-index
+Date: Mon, 18 May 2020 10:02:03 +0000
+Message-ID: <87903.c630080315@nixpkgs.nixlore.dev>
+In-Reply-To: <87903@nixpkgs.nixlore.dev>
+References: <87903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88037
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87903#issuecomment-630080315
+X-GitHub-Login: jonaprieto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33b2ebba2e398eba921ecd1ac0cefa550080c97b.
+> 3\. Allow to override the `buildPhase` in `nixpkgs`.
+
+I'll choose this approach.
