@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[20.03]_dovecot:_v2.3.9.3_=E2=86=92_v2.3.10.1?=
-Date: Mon, 18 May 2020 18:17:15 +0000
-Message-ID: <88081.c630353569@nixpkgs.nixlore.dev>
-In-Reply-To: <88081@nixpkgs.nixlore.dev>
-References: <88081@nixpkgs.nixlore.dev>
+Subject: Re: Biber and BibLatex incompatibility
+Date: Mon, 18 May 2020 18:26:50 +0000
+Message-ID: <88067.c630358815@nixpkgs.nixlore.dev>
+In-Reply-To: <88067@nixpkgs.nixlore.dev>
+References: <88067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88081#issuecomment-630353569
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88067#issuecomment-630358815
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that its alot and if backporting v2.3.10.1 is fine I would prefer that as well.
+The version of biber that we ship corresponds to `texlive.biblatex`. `tectonic` ships with texlive 2018 (tectonic-typesetting/tectonic-staging#9). And doesn't yet have a builtin solution for biber tectonic-typesetting/tectonic#35. You can try overriding biber to version 2.11, which should be compatible.
+
+cc @lluchs as maintainer of `tectonic`
