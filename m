@@ -1,123 +1,80 @@
 From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] swapspace: update module
-Date: Mon, 18 May 2020 21:47:05 +0000
-Message-ID: <88093.patch.b95508166ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] swapspace: document
+Date: Mon, 18 May 2020 21:47:06 +0000
+Message-ID: <88093.patch.23811a9f8f30@nixpkgs.nixlore.dev>
 In-Reply-To: <88093@nixpkgs.nixlore.dev>
 References: <88093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88093/commits/b95508166ba88c5eb769c1112e85c498c2b49b32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88093/commits/23811a9f8f3052de8b94ede34505b917437e862c
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-based on reviews from langston-barrett, flokli and peterhoeg, thanks!
 ---
- nixos/modules/services/system/swapspace.nix  | 11 ++----
- pkgs/os-specific/linux/swapspace/default.nix | 37 +++++++++++---------
- 2 files changed, 23 insertions(+), 25 deletions(-)
+ .../manual/from_md/release-notes/rl-2205.section.xml  |  7 +++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md     | 11 +++++++----
+ 2 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/system/swapspace.nix b/nixos/modules/services/system/swapspace.nix
-index d3a10641c75c..10058a5db888 100644
---- a/nixos/modules/services/system/swapspace.nix
-+++ b/nixos/modules/services/system/swapspace.nix
-@@ -22,7 +22,7 @@ in {
-         type = types.path;
-         default = "/var/lib/swap";
-         description = ''
--          Location of the swap files. This directory will be restrticted to root.
-+          Location of the swap files. This directory will be restricted to root.
-         '';
-       };
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index ce45b0d79775..a2d9204bb65e 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -161,6 +161,13 @@
+           <link linkend="opt-services.prosody-filer.enable">services.prosody-filer</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://github.com/Tookmund/Swapspace">Swapspace</link>,
++          dynamic swap management via swapfiles. Avaliable at
++          <link linkend="opt-services.swapspace.enable">services.swapspace</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://timetagger.app">timetagger</link>,
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 25b3ada2c563..4f1168c59156 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -49,6 +49,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-@@ -66,16 +66,12 @@ in {
-   ###### implementation
+ - [prosody-filer](https://github.com/ThomasLeister/prosody-filer), a server for handling XMPP HTTP Upload requests. Available at [services.prosody-filer](#opt-services.prosody-filer.enable).
  
-   config = mkIf cfg.enable {
-+    systemd.tmpfiles.rules = [ "d '${cfg.path}' 0700 - - - - " ];
-     systemd.services.swapspace = with pkgs; {
-       description = "SwapSpace Daemon";
--      preStart = ''
--        mkdir -p "${cfg.path}"
--        chmod 700 "${cfg.path}"
--      '';
-       serviceConfig = {
-         Type = "simple";
--        ExecStart =
--          ''${pkgs.swapspace}/sbin/swapspace --swappath="${cfg.path}"''
-+        ExecStart = ''${pkgs.swapspace}/bin/swapspace --swappath="${cfg.path}"''
-           + optionalString (cfg.cooldown != null)
-           " --cooldown=${toString cfg.cooldown}"
-           + optionalString (cfg.minSwapSize != null)
-@@ -85,7 +81,6 @@ in {
-         Restart = "always";
-         RestartSec = 30;
-       };
--      after = [ "local-fs.target" "systemd-udev-settle.service" ];
-       wantedBy = [ "multi-user.target" ];
-     };
-   };
-diff --git a/pkgs/os-specific/linux/swapspace/default.nix b/pkgs/os-specific/linux/swapspace/default.nix
-index 890021c277cf..48d27649cd1b 100644
---- a/pkgs/os-specific/linux/swapspace/default.nix
-+++ b/pkgs/os-specific/linux/swapspace/default.nix
-@@ -1,16 +1,18 @@
--{ stdenv, fetchgit, autoconf, automake, utillinux }:
-+{ stdenv, lib, fetchFromGitHub, autoreconfHook, utillinux }:
- 
- stdenv.mkDerivation rec {
-+  pname = "swapspace";
-   version = "1.17";
--  name = "swapspace-${version}";
- 
--  src = fetchgit {
--    url = "https://github.com/Tookmund/Swapspace.git";
--    rev = "refs/tags/v${version}";
-+  src = fetchFromGitHub {
-+    owner = "Tookmund";
-+    repo = "Swapspace";
-+    rev = "v${version}";
-     sha256 = "06xvmyy1fp94h00k9nn929j00ca3w12fiz07wf9az6srxa8i4ndz";
--    fetchSubmodules = false;
-   };
- 
-+  nativeBuildInputs = [ autoreconfHook ];
++- [Swapspace](https://github.com/Tookmund/Swapspace), dynamic swap management via swapfiles. Avaliable at [services.swapspace](#opt-services.swapspace.enable).
 +
-   patchPhase = ''
-     sed -e 's@"mkswap"@"${utillinux}/bin/mkswap"@' \
-       -e 's@"/sbin/swapon"@"${utillinux}/bin/swapon"@' \
-@@ -18,21 +20,22 @@ stdenv.mkDerivation rec {
-       -i src/support.c src/swaps.c
-   '';
+ - [timetagger](https://timetagger.app), an open source time-tracker with an intuitive user experience and powerful reporting. [services.timetagger](options.html#opt-services.timetagger.enable).
  
--  enableParallelBuilding = true;
--
--  buildInputs = [ autoconf automake ];
--
--  preConfigure = ''
--    autoreconf -i
-+  postInstall = ''
-+    mkdir $out/bin
-+    mv $out/sbin/swapspace $out/bin/swapspace
-+    # This should be an empty directory, fail if not
-+    rmdir $out/sbin
-+    rm -r $out/var
-   '';
+ - [rstudio-server](https://www.rstudio.com/products/rstudio/#rstudio-server), a browser-based version of the RStudio IDE for the R programming language. Available as [services.rstudio-server](options.html#opt-services.rstudio-server.enable).
+@@ -58,7 +60,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+ ## Backward Incompatibilities {#sec-release-22.05-incompatibilities}
  
--  makeFlags = [ "PREFIX=$(out)" ];
-+  enableParallelBuilding = true;
+ - `pkgs.ghc` now refers to `pkgs.targetPackages.haskellPackages.ghc`.
+-  This *only* makes a difference if you are cross-compiling and will
++  This _only_ makes a difference if you are cross-compiling and will
+   ensure that `pkgs.ghc` always runs on the host platform and compiles
+   for the target platform (similar to `pkgs.gcc` for example).
+   `haskellPackages.ghc` still behaves as before, running on the build
+@@ -158,7 +160,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+   to allow users to make changes to the `nixos-rebuild build-vm` configuration
+   that do not apply to their normal system.
+ 
+-  The `config.system.build.vm` attribute now always exists and  defaults to the
++  The `config.system.build.vm` attribute now always exists and defaults to the
+   value from `vmVariant`. Configurations that import the `virtualisation/qemu-vm.nix`
+   module themselves will override this value, such that `vmVariant` is not used.
+ 
+@@ -207,8 +209,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+   Plugins are automatically repackaged using autoPatchelf.
+ 
+ - The `zrepl` package has been updated from 0.4.0 to 0.5:
+-    * The RPC protocol version was bumped; all zrepl daemons in a setup must be updated and restarted before replication can resume.
+-    * A bug involving encrypt-on-receive has been fixed.  Read the [zrepl documentation](https://zrepl.github.io/configuration/sendrecvoptions.html#job-recv-options-placeholder) and check the output of `zfs get -r encryption,zrepl:placeholder PATH_TO_ROOTFS` on the receiver.
 +
-+  nativeBuildInputs = [ autoreconfHook ];
++  - The RPC protocol version was bumped; all zrepl daemons in a setup must be updated and restarted before replication can resume.
++  - A bug involving encrypt-on-receive has been fixed. Read the [zrepl documentation](https://zrepl.github.io/configuration/sendrecvoptions.html#job-recv-options-placeholder) and check the output of `zfs get -r encryption,zrepl:placeholder PATH_TO_ROOTFS` on the receiver.
  
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = "https://github.com/Tookmund/Swapspace";
--    description =
--      "Dynamically add and remove swapfiles based on memory pressure";
--    license = licenses.gpl3;
-+    description = "Dynamically add and remove swapfiles based on memory pressure";
-+    license = licenses.gpl2;
-     maintainers = with maintainers; [ wmertens ];
-     platforms = platforms.linux;
-   };
+ - Renamed option `services.openssh.challengeResponseAuthentication` to `services.openssh.kbdInteractiveAuthentication`.
+   Reason is that the old name has been deprecated upstream.
