@@ -1,33 +1,66 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Swapspace: dynamically manage swapspace on NixOS
-Date: Mon, 18 May 2020 21:47:01 +0000
-Message-ID: <88093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] swapspace: v1.16.1
+Date: Mon, 18 May 2020 21:47:02 +0000
+Message-ID: <88093.patch.be5615a11bdf@nixpkgs.nixlore.dev>
+In-Reply-To: <88093@nixpkgs.nixlore.dev>
+References: <88093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88093/commits/be5615a11bdf33c324a2130877294ed6430572fb
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Using NixOS with dynamic swap size management, the way macOS does it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88093
-base-commit: e722007bf05802573b41701c49da6c8814878171
+ pkgs/os-specific/linux/swapspace/default.nix | 41 ++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/swapspace/default.nix
+
+diff --git a/pkgs/os-specific/linux/swapspace/default.nix b/pkgs/os-specific/linux/swapspace/default.nix
+new file mode 100644
+index 000000000000..b42dc6401727
+--- /dev/null
++++ b/pkgs/os-specific/linux/swapspace/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchgit, autoconf, automake, utillinux, btrfs-progs }:
++
++stdenv.mkDerivation rec {
++  version = "1.16.1";
++  name = "swapspace-${version}";
++
++  src = fetchgit {
++    url = "https://github.com/Tookmund/Swapspace.git";
++    rev = "refs/tags/v${version}";
++    sha256 = "1hbxaq05zdfhw5c8lypnl1qvh7n9ng0nawlizs9g6l77z8sn0ji8";
++    fetchSubmodules = false;
++  };
++
++  # TODO patch runcommands to include path to mkswap, swapon/off, btrfs (optional)
++  patchPhase = ''
++    sed -e 's@"mkswap"@"${utillinux}/bin/mkswap"@' \
++      -e 's@"/sbin/swapon"@"${utillinux}/bin/swapon"@' \
++      -e 's@"/sbin/swapoff"@"${utillinux}/bin/swapoff"@' \
++      -e 's@"btrfs"@"${btrfs-progs}/bin/btrfs"@' \
++      -i src/support.c src/swaps.c
++  '';
++
++  enableParallelBuilding = true;
++
++  buildInputs = [ autoconf automake ];
++
++  preConfigure = ''
++    autoreconf -i
++  '';
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/Tookmund/Swapspace/tree/v1.16.1";
++    description =
++      "Dynamically add and remove swapfiles based on memory pressure";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ wmertens ];
++    platforms = platforms.linux;
++  };
++}
