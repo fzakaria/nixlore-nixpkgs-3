@@ -1,61 +1,65 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ppxfind:_1.3_=E2=86=92_1.4?=
-Date: Mon, 18 May 2020 19:29:00 +0000
-Message-ID: <88087.patch.b7df666a9fb3@nixpkgs.nixlore.dev>
-In-Reply-To: <88087@nixpkgs.nixlore.dev>
-References: <88087@nixpkgs.nixlore.dev>
+Subject: oh-my-zsh prompt error
+Date: Mon, 18 May 2020 19:36:59 +0000
+Message-ID: <88088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88087/commits/b7df666a9fb30c70b80a78e1668d163c2b01c040
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88088
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ocamlPackages.ocaml-migrate-parsetree: 1.5.0 → 1.7.3
----
- .../ocaml-modules/ocaml-migrate-parsetree/default.nix        | 4 ++--
- pkgs/development/ocaml-modules/ppxfind/default.nix           | 5 +++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-index f633d17252cd..bcd0a519899c 100644
---- a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-@@ -2,13 +2,13 @@
- 
- buildDunePackage rec {
-    pname = "ocaml-migrate-parsetree";
--   version = "1.5.0";
-+   version = "1.7.3";
- 
-    src = fetchFromGitHub {
-      owner = "ocaml-ppx";
-      repo = pname;
-      rev = "v${version}";
--     sha256 = "0ms7nx7x16nkbm9rln3sycbzg6ad8swz8jw6bjndrill8bg3fipv";
-+     sha256 = "0336vz0galjnsazbmkxjwdv1qvdqsx2rgrvp778xgq2fzasz45cx";
-    };
- 
-    propagatedBuildInputs = [ ppx_derivers result ];
-diff --git a/pkgs/development/ocaml-modules/ppxfind/default.nix b/pkgs/development/ocaml-modules/ppxfind/default.nix
-index 75d1e57765e9..1008dfe62a9a 100644
---- a/pkgs/development/ocaml-modules/ppxfind/default.nix
-+++ b/pkgs/development/ocaml-modules/ppxfind/default.nix
-@@ -2,13 +2,14 @@
- 
- buildDunePackage (rec {
- 	pname = "ppxfind";
--	version = "1.3";
-+	version = "1.4";
- 	src = fetchurl {
- 		url = "https://github.com/diml/ppxfind/releases/download/${version}/ppxfind-${version}.tbz";
--		sha256 = "1r4jp0516378js62ss50a9s8ql2pm8lfdd3mnk214hp7s0kb17fl";
-+		sha256 = "0wa9vcrc26kirc2cqqs6kmarbi8gqy3dgdfiv9y7nzsgy1liqacq";
- 	};
- 
- 	minimumOCamlVersion = "4.03";
-+	useDune2 = true;
- 
- 	buildInputs = [ ocaml-migrate-parsetree ];
- 
+Error on prompt:
+
+```
+cdls:cd:1: no such file or directory: -q /nix/store/4fcnmsxa6yyscjh2cak4hlp9w60d8xw5-oh-my-zsh-2020-05-11/share/oh-my-zsh
+```
+
+This happens on every prompt.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+
+No clue to be honest. I'm assuming just using `zsh` with `oh-my-zsh` should reproduce this.
+It started happening after an upgrade today.
+
+
+**Additional context**
+Add any other context about the problem here.
+
+Given the path in the error, I'm guessing this started happening after https://github.com/NixOS/nixpkgs/commit/a9e3b1103cb3ccf2c2a2083055c4d8ff0e8b518c
+
+**Notify maintainers**
+
+@NeQuissimus 
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.35, NixOS, 20.09pre226012.b47873026c7 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.09pre226012.b47873026c7"`
+ - channels(syd): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- oh-my-zsh
+
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88088
