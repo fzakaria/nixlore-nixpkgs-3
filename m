@@ -1,38 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] reaper: update to 6.10, fix libjack2 missing dependency
-Date: Mon, 18 May 2020 06:43:57 +0000
-Message-ID: <88049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] reaper: fix libjack2 missing dependency
+Date: Mon, 18 May 2020 06:43:58 +0000
+Message-ID: <88049.patch.a25c953d71b6@nixpkgs.nixlore.dev>
+In-Reply-To: <88049@nixpkgs.nixlore.dev>
+References: <88049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88049/commits/a25c953d71b6ce56988cbf8b18b7929dce8ccde0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #79763
-Closes #80486
-
-cc @bignaux @t-cip
-
-![jack](https://user-images.githubusercontent.com/12064730/82182878-a7510f80-98ed-11ea-999c-b972ca52b603.png)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88049
-base-commit: 548872be20dcb78cdb1a554dcef51caf1d6055ca
+ pkgs/applications/audio/reaper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
+index 2e63a3e8c7cd..6778817ea7b9 100644
+--- a/pkgs/applications/audio/reaper/default.nix
++++ b/pkgs/applications/audio/reaper/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, autoPatchelfHook, makeWrapper
+-, alsaLib, xorg
++, alsaLib, xorg, libjack2
+ , gtk3, pango, gdk-pixbuf, cairo, glib, freetype
+ , libpulseaudio, xdg_utils
+ }:
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+     rm $out/opt/REAPER/uninstall-reaper.sh
+ 
+     wrapProgram $out/opt/REAPER/reaper \
+-      --prefix LD_LIBRARY_PATH : ${libpulseaudio}/lib
++      --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libpulseaudio libjack2 ]}"
+ 
+     mkdir $out/bin
+     ln -s $out/opt/REAPER/reaper $out/bin/
