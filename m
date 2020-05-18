@@ -1,15 +1,15 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: fix wiki template incompatibility with go 1.14
-Date: Mon, 18 May 2020 09:49:42 +0000
-Message-ID: <88057.c630073489@nixpkgs.nixlore.dev>
-In-Reply-To: <88057@nixpkgs.nixlore.dev>
-References: <88057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: add missing dependendy nettools
+Date: Mon, 18 May 2020 11:08:18 +0000
+Message-ID: <88056.merged.1589800098@nixpkgs.nixlore.dev>
+In-Reply-To: <88056@nixpkgs.nixlore.dev>
+References: <88056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88057#issuecomment-630073489
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88056
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @Ma27
+Merged into master as c29124b67c7b8ccc31e1b5042713ff562e0903cf.
