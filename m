@@ -1,50 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_[20.03]_ansible:_v2.9.2_=E2=86=92_v2.9.9,_v2.8.?= =?utf-8?q?11_=E2=86=92_v2.8.12,_v2.7.17_=E2=86=92_v2.7.18,_mark_v2.6_as_i?= =?utf-8?q?nsecure?=
-Date: Mon, 18 May 2020 00:25:27 +0000
-Message-ID: <88038.c629886028@nixpkgs.nixlore.dev>
-In-Reply-To: <88038@nixpkgs.nixlore.dev>
-References: <88038@nixpkgs.nixlore.dev>
+Subject: fetchurl "name" can be a little surprising when the url has parameters
+Date: Mon, 18 May 2020 00:26:14 +0000
+Message-ID: <88039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88038#issuecomment-629886028
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88039
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One remaining issue is that the "Known issues" message for `ansible_2_6` references the wrong ansible version (v2.9.9).
+**Describe the bug**
+[This patch](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/attr/default.nix#L18) for attr gets named after its URL parameter:
 
-```
-❯ nix-build -A ansible_2_6
-error: Package ‘python3.7-ansible-2.9.9’ in /home/hexa/git/nixos/release-20.03/pkgs/tools/admin/ansible/default.nix:30 is marked as insecure, refusing to evaluate.
+> copying path '/nix/store/6afjbhgxgl3jrwiwackzslkjcn0bhd1z-?id=14adc898a36948267bfe5c63b399996879e94c98' from 'https://cache.nixos.org'...
 
+This, in turn, freaks people out a little. As soon as I saw it, I remembered someone mentioning it in #nixos a few days ago: https://logs.nix.samueldr.com/nixos/2020-05-13#1589349075-1589349302;
 
-Known issues:
- - Ansible 2.6 is End-of-Life since 2019/11/06 and affected by multiple CVEs.
+I mentioned this in #nixos myself, and clever added the following:
+> 19:04           clever | abathur: ah, the nix function just grabs whatever is after the last / and uses that as a name
+> 19:05           clever | abathur: it should probably have a name= added to the fetchurl, to make it cleaner, and/or use fetchpatch
 
-You can install it anyway by whitelisting this package, using the
-following methods:
+I assume clever is correct that these would "fix" the odd name here, but I wanted to open a general/broad issue first since it isn't obvious to me whether the fetchurl naming should change.
 
-a) for `nixos-rebuild` you can add ‘python3.7-ansible-2.9.9’ to
-   `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-   like so:
-
-     {
-       nixpkgs.config.permittedInsecurePackages = [
-         "python3.7-ansible-2.9.9"
-       ];
-     }
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-‘python3.7-ansible-2.9.9’ to `permittedInsecurePackages` in
-~/.config/nixpkgs/config.nix, like so:
-
-     {
-       permittedInsecurePackages = [
-         "python3.7-ansible-2.9.9"
-       ];
-     }
-
-
-(use '--show-trace' to show detailed location information)
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88039
