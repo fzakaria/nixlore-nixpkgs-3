@@ -1,27 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adds support for infiniband network interfaces
-Date: Mon, 18 May 2020 11:58:14 +0000
-Message-ID: <74283.rc426572292@nixpkgs.nixlore.dev>
-In-Reply-To: <74283.rc351325619@nixpkgs.nixlore.dev>
-References: <74283@nixpkgs.nixlore.dev> <74283.rc351325619@nixpkgs.nixlore.dev>
+Subject: Re: tt-rss should be less verbose by default
+Date: Mon, 18 May 2020 20:59:06 +0000
+Message-ID: <74427.closed.1589835546@nixpkgs.nixlore.dev>
+In-Reply-To: <74427@nixpkgs.nixlore.dev>
+References: <74427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74283#discussion_r426572292
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74427
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/infiniband.nix b/nixos/modules/services/networking/infiniband.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +
-> +    environment.systemPackages = [ pkgs.rdma-core ];
-> +    services.udev.packages =
-> +      let patchedUdevRules = pkgs.stdenv.mkDerivation {
-
-@flokli We should patch udev rules directly in `rdma-core`
+Closed.
