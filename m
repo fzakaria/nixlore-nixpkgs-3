@@ -1,34 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: bootstrap from source
-Date: Mon, 18 May 2020 11:33:32 +0000
-Message-ID: <85542.c630122198@nixpkgs.nixlore.dev>
-In-Reply-To: <85542@nixpkgs.nixlore.dev>
-References: <85542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiality2, koboredux: init
+Date: Mon, 18 May 2020 16:14:38 +0000
+Message-ID: <85203.c630288172@nixpkgs.nixlore.dev>
+In-Reply-To: <85203@nixpkgs.nixlore.dev>
+References: <85203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85542#issuecomment-630122198
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85203#issuecomment-630288172
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 13:14 17.05.20, John Ericson wrote:
-> I don't really care what the default is, as long as there is some
-> effort to support this for at least some platforms, and it is merged
-> in Nixpkgs.
+Yeah, I doubt many people would be bothered by unfree assets in practice (especially if there are free substitutes).
 
-In the short term I do agree. In the long term we should favor source
-bootstrapped builds.
-
-We can still have a different default by platform. We do this elsewhere
-as well. Also providing an easy opt-out would probably not be entirely
-unthinkable for the scenarios described above (no hydra build, no mrustc
-support, …).
-
-As a first step we might want to get this into nixpkgs with the full
-bootstrap chain but not default to it yet.
-
-The important thing here is probably to get the integration right and
-not to stall that by debating what and when will be the default. I feel
-like this has very high potential to burn out the contributors that are
-willing to put the time in.
+Great, ping me when this is ready for another review.
