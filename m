@@ -1,17 +1,35 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "samdoshi" <samdoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git: Add a doc output for the HTML and text files
-Date: Mon, 18 May 2020 10:47:46 +0000
-Message-ID: <86848.c630101906@nixpkgs.nixlore.dev>
-In-Reply-To: <86848@nixpkgs.nixlore.dev>
-References: <86848@nixpkgs.nixlore.dev>
+Subject: Re: kodi build fails
+Date: Mon, 18 May 2020 12:30:02 +0000
+Message-ID: <86770.c630150189@nixpkgs.nixlore.dev>
+In-Reply-To: <86770@nixpkgs.nixlore.dev>
+References: <86770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86848#issuecomment-630101906
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86770#issuecomment-630150189
+X-GitHub-Login: samdoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* I like adding the `git-doc` attribute, at least that will show up in `nix search git`, no?
-* Let's add something to the changelog
-* Other than that, LGTM
+I've opened up a PR (https://github.com/NixOS/nixpkgs/pull/87965), but for anyone that wishes to fix this locally, you can change:
+
+```
+environment.systemPackages = with pkgs; [
+    ....
+    kodi
+    ....
+];
+```
+
+to
+
+```
+environment.systemPackages = with pkgs; [
+    ....
+    (kodiPlain.override { libXext=xorg.libXext.dev; libXrandr=xorg.libXrandr.dev; })
+    ....
+];
+```
+
+Just be warned, this will build `kodi` locally.
