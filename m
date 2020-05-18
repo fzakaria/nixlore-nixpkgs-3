@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis-dump: add redis-load
-Date: Mon, 18 May 2020 20:25:58 +0000
-Message-ID: <88083.merged.1589833558@nixpkgs.nixlore.dev>
-In-Reply-To: <88083@nixpkgs.nixlore.dev>
-References: <88083@nixpkgs.nixlore.dev>
+Subject: ModemManager should set --filter-policy to STRICT
+Date: Mon, 18 May 2020 20:38:33 +0000
+Message-ID: <88089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88083
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88089
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fdeb3f333e5b4021b2164bf5c0b5f6fbb33e5d1.
+**Describe the bug**
+I've been [told by upstream](https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/issues/212#note_502831) that we should consider passing `--filter-policy=STRICT` to our `ModemManager.service` unit.
+
+**Additional context**
+See https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/issues/212
+
+ping @worldofpeace @Mic92 @jtojnar @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88089
