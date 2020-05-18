@@ -1,15 +1,16 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Always cross compile
-Date: Fri, 15 May 2020 19:48:34 +0000
-Message-ID: <21471.c629448797@nixpkgs.nixlore.dev>
-In-Reply-To: <21471@nixpkgs.nixlore.dev>
-References: <21471@nixpkgs.nixlore.dev>
+Subject: Re: systemd user-units can't be easily enabled/disabled per user
+Date: Mon, 18 May 2020 08:31:01 +0000
+Message-ID: <21460.c630029605@nixpkgs.nixlore.dev>
+In-Reply-To: <21460@nixpkgs.nixlore.dev>
+References: <21460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21471#issuecomment-629448797
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21460#issuecomment-630029605
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's put it in staging and watch the world burn :)
+I see that current behaviour for 20.03 is that user services enabled for all users.
+Previous behaviour was so that user services are disabled, until user makes a link with hand
