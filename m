@@ -1,41 +1,59 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: optionally wrap mediaplayer.py
-Date: Mon, 18 May 2020 17:20:12 +0000
-Message-ID: <88080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: optionally wrap mediaplayer.py
+Date: Mon, 18 May 2020 17:20:13 +0000
+Message-ID: <88080.patch.271b78451f33@nixpkgs.nixlore.dev>
+In-Reply-To: <88080@nixpkgs.nixlore.dev>
+References: <88080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88080/commits/271b78451f33ecfc4512a7ecc77e1c481ff6e595
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a continuation of #85507 that I brok with a force push.
-
-###### Motivation for this change
-waybar has a `mediaplayer.py` script that uses mpris to show the current song.
-
-###### Things done
-
-Quite a package closure size increase.
-
-No idea if I should use `preFixup` or another phase.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/nix/store/igjl73fjbg42hdk4di4bpjb6gypjx3cl-waybar-0.9.2	 202.7M
-/nix/store/fg8j6fq4pqziscjnvy1lry96hb2k6pxa-waybar-0.9.2	 **847.6M**
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88080
-base-commit: b5caab6f7e6c520da2744d12b75f84a09df5ba64
+ pkgs/applications/misc/waybar/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index 408ef0a32330..7ecaabe9a922 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -7,6 +7,7 @@
+ , udevSupport  ? true,  udev
+ , swaySupport  ? true,  sway
+ , mpdSupport   ? true,  mpd_clientlib
++, withMediaPlayer ? false, glib, gobject-introspection, python3, python38Packages, playerctl
+ }:
+   stdenv.mkDerivation rec {
+     pname = "waybar";
+@@ -21,7 +22,14 @@
+ 
+     nativeBuildInputs = [
+       meson ninja pkgconfig scdoc wrapGAppsHook cmake
++    ] ++ stdenv.lib.optional withMediaPlayer gobject-introspection;
++
++    propagatedBuildInputs = stdenv.lib.optionals withMediaPlayer [
++      glib
++      playerctl
++      python38Packages.pygobject3
+     ];
++    strictDeps = false;
+ 
+     buildInputs = with stdenv.lib;
+       [ wayland wlroots gtkmm3 libinput libsigcxx jsoncpp fmt spdlog gtk-layer-shell howard-hinnant-date ]
+@@ -46,6 +54,13 @@
+       "-Dsystemd=disabled"
+     ];
+ 
++    preFixup = stdenv.lib.optional withMediaPlayer ''
++      cp $src/resources/custom_modules/mediaplayer.py $out/bin/waybar-mediaplayer.py
++
++      wrapProgram $out/bin/waybar-mediaplayer.py \
++        --prefix PYTHONPATH : "$PYTHONPATH:$out/${python3.sitePackages}"
++    '';
++
+     meta = with stdenv.lib; {
+       description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
+       license = licenses.mit;
