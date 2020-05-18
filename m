@@ -1,69 +1,37 @@
-From: "Michael Roitzsch" <reactorcontrol@icloud.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libmilter: fix compilation on Darwin
-Date: Mon, 18 May 2020 16:31:28 +0000
-Message-ID: <88075.patch.cb38977986f9@nixpkgs.nixlore.dev>
-In-Reply-To: <88075@nixpkgs.nixlore.dev>
-References: <88075@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_dovecot:_v2.3.10_=E2=86=92_v2.3.10.1?=
+Date: Mon, 18 May 2020 16:42:25 +0000
+Message-ID: <88076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88075/commits/cb38977986f9068fbba0a7e483a8ccbcd45f43ec
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88076
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* configure compilation options
-* patch sendmail.h header inclusion
----
- .../libraries/libmilter/darwin.patch          | 28 +++++++++++++++++++
- .../libraries/libmilter/default.nix           |  2 +-
- 2 files changed, 29 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/libmilter/darwin.patch
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libmilter/darwin.patch b/pkgs/development/libraries/libmilter/darwin.patch
-new file mode 100644
-index 000000000000..be46662d6b38
---- /dev/null
-+++ b/pkgs/development/libraries/libmilter/darwin.patch
-@@ -0,0 +1,28 @@
-+Fix build issues on Darwin.
-+
-+--- a/devtools/OS/Darwin	2014-03-05 01:59:45.000000000 +0100
-++++ b/devtools/OS/Darwin	2020-05-18 14:47:57.000000000 +0200
-+@@ -8,6 +8,8 @@
-+ #    We look a lot more like 4.4BSD than NeXTStep or OpenStep.
-+ #
-+ define(`confCC', `cc -traditional-cpp -pipe ${Extra_CC_Flags}')
-++define(`confCCOPTS_SO', `-fPIC')
-++define(`confSOEXT', `dylib')
-+ define(`confMAPDEF', `-DNEWDB -DNIS -DMAP_REGEX -DNETINFO -DAUTO_NETINFO_ALIASES -DAUTO_NETINFO_HOSTS')
-+ define(`confENVDEF', `-DDARWIN')
-+ define(`confLDOPTS', `${Extra_LD_Flags}')
-+--- a/sendmail/sendmail.h	2020-05-18 14:51:17.000000000 +0200
-++++ b/sendmail/sendmail.h	2020-05-18 14:51:00.000000000 +0200
-+@@ -104,7 +104,11 @@
-+ # endif /* NETX25 */
-+ 
-+ # if NAMED_BIND
-+-#  include <arpa/nameser.h>
-++#  ifdef __APPLE__
-++#   include <arpa/nameser_compat.h>
-++#  else
-++#   include <arpa/nameser.h>
-++#  endif
-+ #  ifdef NOERROR
-+ #   undef NOERROR		/* avoid <sys/streams.h> conflict */
-+ #  endif /* NOERROR */
-diff --git a/pkgs/development/libraries/libmilter/default.nix b/pkgs/development/libraries/libmilter/default.nix
-index 60ced27beac7..f937d818a559 100644
---- a/pkgs/development/libraries/libmilter/default.nix
-+++ b/pkgs/development/libraries/libmilter/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     sh Build -f ./a.m4
-   '';
- 
--  patches = [ ./install.patch ./sharedlib.patch ./glibc-2.30.patch ];
-+  patches = [ ./install.patch ./sharedlib.patch ./glibc-2.30.patch ./darwin.patch ];
- 
-   nativeBuildInputs = [ m4 ];
- 
+Fixes: CVE-2020-10957, CVE-2020-10958, CVE-2020-10967
+
+https://dovecot.org/pipermail/dovecot-news/2020-May/000438.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@peti @rickynils @fpletz @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88076
+base-commit: b5caab6f7e6c520da2744d12b75f84a09df5ba64
