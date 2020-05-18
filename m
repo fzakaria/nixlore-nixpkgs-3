@@ -1,38 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.azure-mgmt-network: 10.1.0 -> 10.2.0
-Date: Mon, 18 May 2020 23:41:12 +0000
-Message-ID: <88103.patch.edf28aa33060@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.azure-mgmt-storage: 9.0.0 -> 10.0.0
+Date: Mon, 18 May 2020 23:41:13 +0000
+Message-ID: <88103.patch.375000545638@nixpkgs.nixlore.dev>
 In-Reply-To: <88103@nixpkgs.nixlore.dev>
 References: <88103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88103/commits/edf28aa3306043a47ccb9ce34c8878232d540778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88103/commits/37500054563805adc6339ac4d023e1d1da78f821
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-network/default.nix | 4 ++--
+ .../development/python-modules/azure-mgmt-storage/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-network/default.nix b/pkgs/development/python-modules/azure-mgmt-network/default.nix
-index 82aa1d6fa014..24f7165281d4 100644
---- a/pkgs/development/python-modules/azure-mgmt-network/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-network/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
+index e786731dcd0b..e3ac0961542b 100644
+--- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
 @@ -7,13 +7,13 @@
  }:
  
  buildPythonPackage rec {
--  version = "10.1.0";
-+  version = "10.2.0";
-   pname = "azure-mgmt-network";
+-  version = "9.0.0";
++  version = "10.0.0";
+   pname = "azure-mgmt-storage";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "e5ac0ee14b71ab57035c45bef15d3698b0b6026ecafb8320a7c704eb3f6fba3a";
-+    sha256 = "d50c74cdc1c9be6861ddef9adffd3b05afc5a5092baf0209eea30f4439cba2d9";
+-    sha256 = "198r51av2rd1mr3q9j8jibhd14w0v8k59ipc3czsm4g1n44adgkl";
++    sha256 = "d1edead1ad36e957c9f9b605f547ad1ff7152f8f785fa03d3c7891bb428a68ef";
    };
  
-   postInstall = if isPy3k then "" else ''
+   propagatedBuildInputs = [ azure-mgmt-common ];
