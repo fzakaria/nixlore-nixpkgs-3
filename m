@@ -1,24 +1,33 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add `enableSound` parameter to `dwarf-fortress` derivation
-Date: Mon, 18 May 2020 02:23:27 +0000
-Message-ID: <87915.rc426340569@nixpkgs.nixlore.dev>
-In-Reply-To: <87915.rc426201664@nixpkgs.nixlore.dev>
-References: <87915@nixpkgs.nixlore.dev> <87915.rc426201664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernelPackages.ena: 2.1.2 -> 2.2.7
+Date: Mon, 18 May 2020 02:31:02 +0000
+Message-ID: <88043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87915#discussion_r426340569
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88043
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
-> @@ -67,7 +68,8 @@ let
->      substituteInPlace $out/data/init/init.txt \
->        --replace '[INTRO:YES]' '[INTRO:${unBool enableIntro}]' \
->        --replace '[TRUETYPE:YES]' '[TRUETYPE:${unBool enableTruetype}]' \
-> -      --replace '[FPS:NO]' '[FPS:${unBool enableFPS}]'
-> +      --replace '[FPS:NO]' '[FPS:${unBool enableFPS}]' \
-> +      --replace '[SOUND:YES]' '[SOUND:NO]'
+###### Motivation for this change
 
-Oh, how embarrassing, I squashed my test commit into the contribution. Thank you @Baughn, I've fixed it.
+2.1.2 fails to compile with kernel 5.6.13.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88043
+base-commit: f648016c0bc3173c26620de8c4271f6e435f0e34
