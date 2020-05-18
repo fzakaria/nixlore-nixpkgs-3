@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnuradio: incomplete dependencies for gnuradio-companion
-Date: Sat, 16 May 2020 19:48:29 +0000
-Message-ID: <87510.c629697383@nixpkgs.nixlore.dev>
-In-Reply-To: <87510@nixpkgs.nixlore.dev>
-References: <87510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SPAdes: 3.14.0 -> 3.14.1
+Date: Mon, 18 May 2020 14:02:43 +0000
+Message-ID: <87494.c630203590@nixpkgs.nixlore.dev>
+In-Reply-To: <87494@nixpkgs.nixlore.dev>
+References: <87494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87510#issuecomment-629697383
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87494#issuecomment-630203590
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea gnuradio is pretty broken and outdated. See https://github.com/NixOS/nixpkgs/issues/82263 .
+Local compilation in progress...
