@@ -1,33 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oniguruma: 6.9.4 -> 6.9.5_rev1
-Date: Mon, 18 May 2020 00:54:38 +0000
-Message-ID: <88040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oniguruma: 6.9.4 -> 6.9.5_rev1
+Date: Mon, 18 May 2020 00:54:39 +0000
+Message-ID: <88040.patch.044857e11cef@nixpkgs.nixlore.dev>
+In-Reply-To: <88040@nixpkgs.nixlore.dev>
+References: <88040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88040/commits/044857e11cef5759c21184595b405adc74af751c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/kkos/oniguruma/blob/v6.9.5_rev1/HISTORY
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88040
-base-commit: 1003df398306083e79277a5c3348038c056049dd
+ pkgs/development/libraries/oniguruma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/oniguruma/default.nix b/pkgs/development/libraries/oniguruma/default.nix
+index ccbb1e3a6650..8f6815788f09 100644
+--- a/pkgs/development/libraries/oniguruma/default.nix
++++ b/pkgs/development/libraries/oniguruma/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "onig";
+-  version = "6.9.4";
++  version = "6.9.5_rev1";
+ 
+   src = fetchFromGitHub {
+     owner = "kkos";
+     repo = "oniguruma";
+     rev = "v${version}";
+-    sha256 = "11imbhj4p5w8lvrmcczccm1zq014h9j85r51z2ibb8jhf5p3lslh";
++    sha256 = "1sx683hbb58gbjvla69n5vxdzwqhjqisqbfkf9xi95wr7p9ycjhl";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
