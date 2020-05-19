@@ -1,15 +1,27 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda cubical
-Date: Tue, 19 May 2020 09:01:19 +0000
-Message-ID: <76994.c630687722@nixpkgs.nixlore.dev>
-In-Reply-To: <76994@nixpkgs.nixlore.dev>
-References: <76994@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2020 10:08:44 +0000
+Message-ID: <76994.rc427185698@nixpkgs.nixlore.dev>
+In-Reply-To: <76994.patch.dbab07e72c96@nixpkgs.nixlore.dev>
+References: <76994@nixpkgs.nixlore.dev> <76994.patch.dbab07e72c96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76994#issuecomment-630687722
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76994#discussion_r427185698
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build agdaPackages.cubical
+> diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    repo = pname;
+> +    owner = "agda";
+> +    rev = "v${version}";
+> +    sha256 = "07qlp2f189jvzbn3aqvpqk2zxpkmkxhhkjsn62iq436kxqj3z6c2";
+> +  };
+> +
+> +  LC_ALL = "en_US.UTF-8";
+
+Does this not affect nearly every other Agda package? It feels like it should be the default.
