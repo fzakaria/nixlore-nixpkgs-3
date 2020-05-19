@@ -1,31 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubeseal: set build flags
-Date: Tue, 19 May 2020 09:09:38 +0000
-Message-ID: <88155.patch.69dff5ce8984@nixpkgs.nixlore.dev>
-In-Reply-To: <88155@nixpkgs.nixlore.dev>
-References: <88155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libexif: 0.6.21 -> 0.6.22
+Date: Tue, 19 May 2020 09:17:09 +0000
+Message-ID: <88100.c630696796@nixpkgs.nixlore.dev>
+In-Reply-To: <88100@nixpkgs.nixlore.dev>
+References: <88100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88155/commits/69dff5ce898444edcee1c10f9d1a31b25f438e9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88100#issuecomment-630696796
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubeseal/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+In #88096 I didn't look into cross compilation so it's probably better to merge this one.
 
-diff --git a/pkgs/applications/networking/cluster/kubeseal/default.nix b/pkgs/applications/networking/cluster/kubeseal/default.nix
-index d792547fe5cc..9ef8d943aaa2 100644
---- a/pkgs/applications/networking/cluster/kubeseal/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeseal/default.nix
-@@ -15,6 +15,8 @@ buildGoModule rec {
- 
-   subPackages = [ "cmd/kubeseal" ];
- 
-+  buildFlagsArray = [ "-ldflags=-s -w -X main.VERSION=${version}" ];
-+
-   meta = with lib; {
-     description = "A Kubernetes controller and tool for one-way encrypted Secrets";
-     homepage = "https://github.com/bitnami-labs/sealed-secrets";
+Another difference is that the other PR uses the release archive which doesn't need autoreconf, not sure what is preferable.
