@@ -1,37 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] matrix-synapse: 1.12.4 -> 1.13.0
-Date: Tue, 19 May 2020 14:21:38 +0000
-Message-ID: <88171.patch.2a5b0bc813a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse: 1.12.4 -> 1.13.0, riot-{web,desktop}: 1.6.0 -> 1.6.1
+Date: Tue, 19 May 2020 14:23:06 +0000
+Message-ID: <88171.r414497917@nixpkgs.nixlore.dev>
 In-Reply-To: <88171@nixpkgs.nixlore.dev>
 References: <88171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88171/commits/2a5b0bc813a1348c2724c2529e66f60b5a3d5fa8
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88171#pullrequestreview-414497917
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.13.0
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 3962f7b2da8c..1cb92baa9375 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -23,11 +23,11 @@ let
- 
- in buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.12.4";
-+  version = "1.13.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0psr17ai42ma9923g9bj3q9fd8kph9rx7jpxsxwbfzr2y6lwr306";
-+    sha256 = "10s34h1qh9k88bxv0l0whvy7kirmx9kwgdxrz7sv3rv42cyr1989";
-   };
- 
-   patches = [
+Reviewed-by: fadenb <fadenb@users.noreply.github.com>
