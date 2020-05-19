@@ -1,38 +1,39 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] usbguard: 0.7.6 -> 0.7.8 + systemd service update
-Date: Tue, 19 May 2020 19:45:21 +0000
-Message-ID: <88193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] usbguard: 0.7.6 -> 0.7.7
+Date: Tue, 19 May 2020 19:45:22 +0000
+Message-ID: <88193.patch.a32d6edced48@nixpkgs.nixlore.dev>
+In-Reply-To: <88193@nixpkgs.nixlore.dev>
+References: <88193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88193/commits/a32d6edced48c101cdb5f2a8c1bb20a7de289e97
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest USBGuard release and use upstream systemd service sandboxing.
-
-https://github.com/USBGuard/usbguard/releases/tag/usbguard-0.7.7
-https://github.com/USBGuard/usbguard/releases/tag/usbguard-0.7.8
-
-###### Things done
-
-I tested basic functionality. Such as allowing devices and writing persistent rules via `usbguard append-rule ...`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88193
-base-commit: d89160e7b03d75f4a5c07d6e5e8f95e4eabbb6b4
+ pkgs/os-specific/linux/usbguard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/usbguard/default.nix b/pkgs/os-specific/linux/usbguard/default.nix
+index 3b4c1c4b6655..69deac34cff3 100644
+--- a/pkgs/os-specific/linux/usbguard/default.nix
++++ b/pkgs/os-specific/linux/usbguard/default.nix
+@@ -12,14 +12,14 @@ with stdenv.lib;
+ assert libgcrypt != null -> libsodium == null;
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.6";
++  version = "0.7.7";
+   pname = "usbguard";
+ 
+   repo = "https://github.com/USBGuard/usbguard";
+ 
+   src = fetchurl {
+     url = "${repo}/releases/download/${pname}-${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0gzhs8s4aka86mkcjib36z54si939ki4bmk46p6v8kln1fixad3j";
++    sha256 = "0x2rrb8nq1x3p0gg70vnjgja44wg14sbw84im1i7lgksc3pxfcdk";
+   };
+ 
+   nativeBuildInputs = [
