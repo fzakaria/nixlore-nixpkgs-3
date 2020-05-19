@@ -1,31 +1,27 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "mveytsman" <mveytsman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.ptvsd: init at 4.3.2
-Date: Tue, 19 May 2020 01:27:18 +0000
-Message-ID: <88005.c630521024@nixpkgs.nixlore.dev>
-In-Reply-To: <88005@nixpkgs.nixlore.dev>
-References: <88005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] htmlbeautifier: init at 1.3.1
+Date: Tue, 19 May 2020 01:40:14 +0000
+Message-ID: <87928.rc426981523@nixpkgs.nixlore.dev>
+In-Reply-To: <87928.rc426179853@nixpkgs.nixlore.dev>
+References: <87928@nixpkgs.nixlore.dev> <87928.rc426179853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88005#issuecomment-630521024
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87928#discussion_r426981523
+X-GitHub-Login: mveytsman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests for `ptvsd` do not seem to be included in the `.zip`. Should we go
-ahead with the `.zip` with this in mind?
+> diff --git a/pkgs/development/web/htmlbeautifier/default.nix b/pkgs/development/web/htmlbeautifier/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  pname = "htmlbeautifier";
+> +  gemfile = ./Gemfile;
+> +  lockfile = ./Gemfile.lock;
+> +  gemset = ./gemset.nix;
+> +  exes = [ "htmlbeautifier" ];
+> +
+> +  # toString prevents the update script from being copied into the nix store
+> +  passthru.updateScript = toString ./update;
 
-edit: nvm, the wheel doesn't have tests either; I've now pushed the zip.
-
-On Mon, May 18, 2020 at 6:14 PM Jon <notifications@github.com> wrote:
-
-> thanks for opening your first PR! :)
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/88005#issuecomment-630517519>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AG65GOW2G4Y4DPZFOZ3QELDRSHMOFANCNFSM4NDF5BVQ>
-> .
->
+@doronbehar ah amazing! thanks for clarifying. I changed it as you suggested and it seems to work.
