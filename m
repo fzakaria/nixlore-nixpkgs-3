@@ -1,15 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Agda cubical
-Date: Tue, 19 May 2020 17:22:40 +0000
-Message-ID: <76994.c630963040@nixpkgs.nixlore.dev>
-In-Reply-To: <76994@nixpkgs.nixlore.dev>
-References: <76994@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: `steamlink`
+Date: Tue, 19 May 2020 17:31:33 +0000
+Message-ID: <77026.c630967797@nixpkgs.nixlore.dev>
+In-Reply-To: <77026@nixpkgs.nixlore.dev>
+References: <77026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76994#issuecomment-630963040
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77026#issuecomment-630967797
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @ryanorendorff , @Saizan , and @veprbl for merging 😄
+You can try running it with `LD_DEBUG=all`, it outputs additional debugging info about shared libraries.
+The issue is probably related to SteamLink loading the libraries in `$out/lib` and `$out/bin/Qt-5.14.1/lib`.
+We should really only be using libraries from nixpkgs to prevent version mismatches, I only added them to rpath for testing purposes.
