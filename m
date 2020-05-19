@@ -1,32 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nthorne" <nthorne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] handbrake: allow building from checkout
-Date: Tue, 19 May 2020 14:32:05 +0000
-Message-ID: <88127.c630858932@nixpkgs.nixlore.dev>
-In-Reply-To: <88127@nixpkgs.nixlore.dev>
-References: <88127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: 6.1.6 -> 6.1.8
+Date: Tue, 19 May 2020 14:33:08 +0000
+Message-ID: <88172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88127#issuecomment-630858932
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88172
+X-GitHub-Login: nthorne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Also, did the aarch64 build failed before this PR?
->
-> No clue - and I don't know where I would check...
+###### Motivation for this change
 
-There's a nit new tool called [hydra-check](https://github.com/makefu/hydra-check/issues). With it, I ran:
+###### Things done
 
-```
-hydra-check --arch=aarch64-linux handbrake
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-And I got:
-
-```
-Build Status for nixpkgs.handbrake.aarch64-linux on unstable
-✔ handbrake-1.1.2 from 2018-12-22 - https://hydra.nixos.org/build/86216172
-```
-
-Which is damn ancient so I don't really know what's going on. It's also worth mentioning that this didn't fail in [the CI of #86857](https://github.com/NixOS/nixpkgs/pull/86857/checks?check_run_id=645847055) so I don't know how to judge this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88172
+base-commit: 20998873e8924b7a4f9ec6c367475912ced0cf0a
