@@ -1,37 +1,32 @@
 From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] libressl: switch to 3.1 branch
-Date: Tue, 19 May 2020 19:57:43 +0000
-Message-ID: <88195.patch.e0cc9f323615@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] libressl_3_1: 3.1.1 -> 3.1.2
+Date: Tue, 19 May 2020 19:57:44 +0000
+Message-ID: <88195.patch.fd3f22f35d21@nixpkgs.nixlore.dev>
 In-Reply-To: <88195@nixpkgs.nixlore.dev>
 References: <88195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88195/commits/e0cc9f323615abb79f797d424d20aa5635532ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88195/commits/fd3f22f35d214c99c21e0f15f37ad79d93a6643c
 X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is the latest now, let's default to it. 3.0 will still be supported
-until October, when OpenBSD 6.6 turns one year old.
-
-Also add reminder to use the latest version, as suggested by doronbehar.
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libressl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1ac1dd818128..701e329a9df3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14002,7 +14002,9 @@ in
-     libressl_3_0
-     libressl_3_1;
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index fa710f482753..fc797cf32881 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -69,7 +69,7 @@ in {
+   };
  
--  libressl = libressl_3_0;
-+  # Please keep this pointed to the latest version. See also
-+  # https://discourse.nixos.org/t/nixpkgs-policy-regarding-libraries-available-in-multiple-versions/7026/2
-+  libressl = libressl_3_1;
- 
-   boringssl = callPackage ../development/libraries/boringssl { };
- 
+   libressl_3_1 = generic {
+-    version = "3.1.1";
+-    sha256 = "006vnr14499fdsvyy0ddpvcn13habymfxxvmqk2aybispdgcximx";
++    version = "3.1.2";
++    sha256 = "14nqg34yc9bm64hz96hhlvm00gwn2acjs0hcwhs9l50plrz2z2pq";
+   };
+ }
