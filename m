@@ -1,15 +1,15 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nat: substitute iptables for compat under nftables
-Date: Tue, 19 May 2020 08:42:23 +0000
-Message-ID: <85462.closed.1589877743@nixpkgs.nixlore.dev>
-In-Reply-To: <85462@nixpkgs.nixlore.dev>
-References: <85462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitlab: 12.8.10 -> 12.10.6
+Date: Tue, 19 May 2020 10:45:11 +0000
+Message-ID: <85293.c630740088@nixpkgs.nixlore.dev>
+In-Reply-To: <85293@nixpkgs.nixlore.dev>
+References: <85293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85462
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85293#issuecomment-630740088
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Somehow the build for gitaly succeeds with the revert patch, but it does not fix the issue. Reverting the commit in a local clone of gitaly and changing the src of the gitaly package to the "lib.cleanSource /path/to/gitaly" fixes the issue though.
