@@ -1,33 +1,30 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.vulkan: unbreak vulkan
-Date: Tue, 19 May 2020 04:58:46 +0000
-Message-ID: <88130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.vulkan: unbreak
+Date: Tue, 19 May 2020 04:58:47 +0000
+Message-ID: <88130.patch.27e5d3fb6e0d@nixpkgs.nixlore.dev>
+In-Reply-To: <88130@nixpkgs.nixlore.dev>
+References: <88130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88130/commits/27e5d3fb6e0d74c7638ce8a3ed6c77db955f4dea
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This package builds just fine, not sure why is it listed as broken.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88130
-base-commit: 64699a185e2a26b5f3704d52d531bf7ce020b73d
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index b751a2cd9cab..bf624426c982 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -10491,7 +10491,6 @@ broken-packages:
+   - vty-menu
+   - vty-ui
+   - vty-ui-extras
+-  - vulkan
+   - VulkanMemoryAllocator
+   - waargonaut
+   - wacom-daemon
