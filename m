@@ -1,17 +1,16 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcompare - 4.3.2.24472 -> 4.3.4.24657
-Date: Tue, 19 May 2020 19:45:25 +0000
-Message-ID: <84521.c631042342@nixpkgs.nixlore.dev>
-In-Reply-To: <84521@nixpkgs.nixlore.dev>
-References: <84521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mirage: init at 0.5.1
+Date: Tue, 19 May 2020 21:53:01 +0000
+Message-ID: <84150.c631103620@nixpkgs.nixlore.dev>
+In-Reply-To: <84150@nixpkgs.nixlore.dev>
+References: <84150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84521#issuecomment-631042342
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84150#issuecomment-631103620
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squash-merged and backported to 20.03 at 42b96df6bdb84297f7dcf2d57084ec299fff80cf :)
-
-Thank you both for the PR and the review!
+Well, I'm making some progress at least.
+![output](https://user-images.githubusercontent.com/327028/82382175-61c13f00-99e0-11ea-92f9-2f5556d75cea.png)
