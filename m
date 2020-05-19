@@ -1,15 +1,32 @@
-From: "pstch" <pstch@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow mpv to use youtube-dl provided at runtime
-Date: Tue, 19 May 2020 15:26:54 +0000
-Message-ID: <88136.c630896856@nixpkgs.nixlore.dev>
-In-Reply-To: <88136@nixpkgs.nixlore.dev>
-References: <88136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spirv-cross: 2020-04-03 -> 2020-05-19
+Date: Tue, 19 May 2020 15:32:26 +0000
+Message-ID: <88176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88136#issuecomment-630896856
-X-GitHub-Login: pstch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88176
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Oh yes sorry, that works as well (I tested it). It has the disadvantage (like the override) that it makes any user that want to provide his own youtube-dl recompile mpv, but it still may be a better solution than  allowing youtube-dl to leak from the environment. Not sure what's the best course here.
+###### Motivation for this change
+2020-05-19 got release: https://github.com/KhronosGroup/SPIRV-Cross/releases/tag/2020-05-19
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88176
+base-commit: 698e71db2c47b5d3a206c65288f88ab4320eaf1e
