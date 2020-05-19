@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/logrotate: Add options for basic paths
-Date: Tue, 19 May 2020 21:52:46 +0000
-Message-ID: <87702.c631103516@nixpkgs.nixlore.dev>
-In-Reply-To: <87702@nixpkgs.nixlore.dev>
-References: <87702@nixpkgs.nixlore.dev>
+Subject: Re: bintools-wrapper puts target binaries on the build system's path
+Date: Tue, 19 May 2020 22:26:47 +0000
+Message-ID: <87724.c631116651@nixpkgs.nixlore.dev>
+In-Reply-To: <87724@nixpkgs.nixlore.dev>
+References: <87724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87702#issuecomment-631103516
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87724#issuecomment-631116651
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm sorry I got tied up and this sorta dropped off my radar... Thanks! Looking forward to using it :tada:
+Well, this is embarrassing—I completely misdiagnosed the issue. The `ldconfig` does appear on the GCC builder's path, but GCC seems to take it in stride, and that isn't what actually breaks the build. I'll keep this open, because it probably shouldn't be happening, but it's not a pressing issue.
