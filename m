@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tt-rss should be less verbose by default
-Date: Mon, 18 May 2020 20:59:06 +0000
-Message-ID: <74427.closed.1589835546@nixpkgs.nixlore.dev>
-In-Reply-To: <74427@nixpkgs.nixlore.dev>
-References: <74427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: switch to opencv3
+Date: Tue, 19 May 2020 03:42:13 +0000
+Message-ID: <74288.c630560405@nixpkgs.nixlore.dev>
+In-Reply-To: <74288@nixpkgs.nixlore.dev>
+References: <74288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74427
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74288#issuecomment-630560405
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What about opencv4?
