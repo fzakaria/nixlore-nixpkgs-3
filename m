@@ -1,38 +1,37 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bind: 9.14.11 -> 9.14.12 (security)
-Date: Tue, 19 May 2020 09:38:19 +0000
-Message-ID: <88159.patch.13c485d63da8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] knot-resolver: 5.1.0 -> 5.1.1 (security)
+Date: Tue, 19 May 2020 09:38:20 +0000
+Message-ID: <88159.patch.d0d90908c8cf@nixpkgs.nixlore.dev>
 In-Reply-To: <88159@nixpkgs.nixlore.dev>
 References: <88159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88159/commits/13c485d63da8c7fa6a705dc0f4bbd42313beee6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88159/commits/d0d90908c8cf99f09be227b339c8369a0888054d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.isc.org/blogs/bind9-vulnerabilities-2020-05/
-$ nix build -f nixos/release.nix tests.bind.x86_64-linux
+https://en.blog.nic.cz/2020/05/19/nxnsattack-upgrade-resolvers-to-stop-new-kind-of-random-subdomain-attack/
 ---
- pkgs/servers/dns/bind/default.nix | 4 ++--
+ pkgs/servers/dns/knot-resolver/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index b641699c733f..a7581ccbb119 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -10,11 +10,11 @@ assert enablePython -> python3 != null;
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index 4964755332df..f596934a4298 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -16,11 +16,11 @@ lua = luajitPackages;
  
- stdenv.mkDerivation rec {
-   pname = "bind";
--  version = "9.14.11";
-+  version = "9.14.12";
+ unwrapped = stdenv.mkDerivation rec {
+   pname = "knot-resolver";
+-  version = "5.1.0";
++  version = "5.1.1";
  
    src = fetchurl {
-     url = "https://ftp.isc.org/isc/bind9/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1v4y9308w0gd98gjzni4cgxmh8g1s37lbnnkyhsn70xs3xki5b4c";
-+    sha256 = "1j7ldvdschmvzxrbajjhmdsl2iqxc1lm64vk0a5sdykxpy9y8kcw";
+     url = "https://secure.nic.cz/files/knot-resolver/${pname}-${version}.tar.xz";
+-    sha256 = "9ab179d1dccc6ba59aacac81a4cd10a039615c7a846d9f77f26b851da25d1a86";
++    sha256 = "f72214046df8aae2b1a5c6d1ad0bc8b166aa060df5b008f6e88b4f6ba79cbf4e";
    };
  
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+   outputs = [ "out" "dev" ];
