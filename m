@@ -1,17 +1,17 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-synapse: 1.12.4 -> 1.13.0, riot-{web,desktop}: 1.6.0 -> 1.6.1
-Date: Tue, 19 May 2020 14:23:06 +0000
-Message-ID: <88171.r414497917@nixpkgs.nixlore.dev>
-In-Reply-To: <88171@nixpkgs.nixlore.dev>
-References: <88171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.1.1 -> 2.1.3
+Date: Tue, 19 May 2020 14:24:20 +0000
+Message-ID: <88121.r414499653@nixpkgs.nixlore.dev>
+In-Reply-To: <88121@nixpkgs.nixlore.dev>
+References: <88121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88171#pullrequestreview-414497917
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88121#pullrequestreview-414499653
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fadenb <fadenb@users.noreply.github.com>
+Reviewed-by: jollheef <jollheef@users.noreply.github.com>
