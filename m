@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SPAdes: 3.14.0 -> 3.14.1
-Date: Mon, 18 May 2020 15:06:20 +0000
-Message-ID: <87494.merged.1589814380@nixpkgs.nixlore.dev>
-In-Reply-To: <87494@nixpkgs.nixlore.dev>
-References: <87494@nixpkgs.nixlore.dev>
+Subject: Re: Wrongly configured org.freedesktop.systemd1 service on user's dbus session with i3
+Date: Tue, 19 May 2020 00:46:37 +0000
+Message-ID: <87502.closed.1589849197@nixpkgs.nixlore.dev>
+In-Reply-To: <87502@nixpkgs.nixlore.dev>
+References: <87502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87494
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87502
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdf4439accb1690defcc94208112baa7159a341d.
+Closed.
