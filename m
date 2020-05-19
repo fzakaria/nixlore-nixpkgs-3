@@ -1,38 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dasht: 2.3.0 -> 2.4.0
-Date: Tue, 19 May 2020 04:14:10 +0000
-Message-ID: <88125.patch.0635b562ba63@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dasht: install completions
+Date: Tue, 19 May 2020 04:14:11 +0000
+Message-ID: <88125.patch.71c010670294@nixpkgs.nixlore.dev>
 In-Reply-To: <88125@nixpkgs.nixlore.dev>
 References: <88125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88125/commits/0635b562ba6343250b6ec3a411012680ff15e100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88125/commits/71c0106702948c5098d94170455fbbfd41c5eb5e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/dasht/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/dasht/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/misc/dasht/default.nix b/pkgs/tools/misc/dasht/default.nix
-index e12868207970..ef46cdb42ac5 100644
+index ef46cdb42ac5..7c2ff3548366 100644
 --- a/pkgs/tools/misc/dasht/default.nix
 +++ b/pkgs/tools/misc/dasht/default.nix
-@@ -14,13 +14,13 @@
+@@ -2,6 +2,7 @@
+ , lib
+ , fetchFromGitHub
+ , makeWrapper
++, installShellFiles
+ , coreutils
+ , gnused
+ , gnugrep
+@@ -35,7 +36,7 @@ stdenv.mkDerivation rec {
+     (placeholder "out")
+   ];
  
- stdenv.mkDerivation rec {
-   pname   = "dasht";
--  version = "2.3.0";
-+  version = "2.4.0";
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper installShellFiles ];
  
-   src = fetchFromGitHub {
-     owner  = "sunaku";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "0d0pcjalba58nvxdgn39m4b6n9ifajf3ygyjaqgvzwxzgpzw0a60";
-+    sha256 = "08wssmifxi7pnvn9gqrvpzpkc2qpkfbzbhxh0dk1gff2y2211qqk";
-   };
+   installPhase = ''
+     runHook preInstall
+@@ -43,8 +44,8 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin
+     cp bin/* $out/bin/
  
-   deps = lib.makeBinPath [
+-    mkdir -p $out/share/man/man1
+-    cp man/man1/* $out/share/man/man1/
++    installManPage man/man1/*
++    installShellCompletion --zsh etc/zsh/completions/*
+ 
+     for i in $out/bin/*; do
+       echo "Wrapping $i"
