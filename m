@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsi686Linux.cmake: compile with _FILE_OFFSET_BITS=64 for 32-bit targets
-Date: Tue, 19 May 2020 11:13:59 +0000
-Message-ID: <87704.merged.1589886839@nixpkgs.nixlore.dev>
-In-Reply-To: <87704@nixpkgs.nixlore.dev>
-References: <87704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vultr-cli: init at 0.3.0
+Date: Tue, 19 May 2020 14:18:39 +0000
+Message-ID: <87652.merged.1589897919@nixpkgs.nixlore.dev>
+In-Reply-To: <87652@nixpkgs.nixlore.dev>
+References: <87652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87704
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87652
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 694d80b17031bb8f26889f038f2402e1ed947bae.
+Merged into master as 20998873e8924b7a4f9ec6c367475912ced0cf0a.
