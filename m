@@ -1,32 +1,36 @@
-From: "FrauH0lle" <FrauH0lle@users.noreply.github.com>
+From: "DonHugo69" <10484857+DonHugo69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: 2.11 -> 3.0
-Date: Tue, 19 May 2020 12:52:32 +0000
-Message-ID: <88167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: 2.11 -> 3.0
+Date: Tue, 19 May 2020 12:52:33 +0000
+Message-ID: <88167.patch.20b3ba16c474@nixpkgs.nixlore.dev>
+In-Reply-To: <88167@nixpkgs.nixlore.dev>
+References: <88167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88167/commits/20b3ba16c4747a7661dfd1d09d8e76dceb165e9a
 X-GitHub-Login: FrauH0lle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Vivaldi has been updated to the 3.0 series
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88167
-base-commit: 84d161a940a250e00b1674d8b2dac4b19b7c4bea
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index 7a542a71d1e9..f793491afe15 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -18,11 +18,11 @@ let
+   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
+ in stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "2.11.1811.52-1";
++  version = "3.0.1874.38-1";
+ 
+   src = fetchurl {
+     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}_amd64.deb";
+-    sha256 = "0bq9ggk75xzka2nbrnc7vghq8s7jjy9nbfmyrf51kf0nni1zg1fp";
++    sha256 = "03667f8rlk8shxq6ghjg4q9hqhsaw4gwpqnjpyili49qczd5423w";
+   };
+ 
+   unpackPhase = ''
