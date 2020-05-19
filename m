@@ -1,19 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 1.23 -> 1.24
-Date: Tue, 19 May 2020 13:33:30 +0000
-Message-ID: <88139.r414449348@nixpkgs.nixlore.dev>
-In-Reply-To: <88139@nixpkgs.nixlore.dev>
-References: <88139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dasht: 2.3.0 -> 2.4.0
+Date: Tue, 19 May 2020 13:34:53 +0000
+Message-ID: <88125.merged.1589895293@nixpkgs.nixlore.dev>
+In-Reply-To: <88125@nixpkgs.nixlore.dev>
+References: <88125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88139#pullrequestreview-414449348
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88125
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The diff looks good, the program works
-
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+Merged into master as 82428c4456a6d2caf20e107e103047334d56a076.
