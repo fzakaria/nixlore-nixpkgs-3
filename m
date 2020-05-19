@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ArchiSteamFarm: init at 4.2.0.6
-Date: Tue, 19 May 2020 18:29:35 +0000
-Message-ID: <86219.rc427513223@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2020 18:54:07 +0000
+Message-ID: <86219.rc427527830@nixpkgs.nixlore.dev>
 In-Reply-To: <86219.rc427509864@nixpkgs.nixlore.dev>
 References: <86219@nixpkgs.nixlore.dev> <86219.rc427509864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86219#discussion_r427513223
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86219#discussion_r427527830
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ unzip makeWrapper autoPatchelfHook ];
 
-Upstream documentation on what is needed https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Compatibility
+@veprbl That was a problem for me.
+The docs you're refering are about development not packaing.
+For packaging some trickery around nuget is needed (see e.g. pkgs/servers/nosql/eventstore or pkgs/development/tools/build-managers/msbuild).
+I will look at how viable it is tomorrow.
