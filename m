@@ -1,15 +1,20 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernelPackages.ena: 2.1.2 -> 2.2.7
-Date: Tue, 19 May 2020 04:28:28 +0000
-Message-ID: <88044.merged.1589862508@nixpkgs.nixlore.dev>
-In-Reply-To: <88044@nixpkgs.nixlore.dev>
-References: <88044@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages.tsun doesn't start up
+Date: Tue, 19 May 2020 05:10:18 +0000
+Message-ID: <88046.c630583777@nixpkgs.nixlore.dev>
+In-Reply-To: <88046@nixpkgs.nixlore.dev>
+References: <88046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88044
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88046#issuecomment-630583777
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d14bfa4aca15795f71d66f1b52ebf578be9904a.
+Ah, it is a bit confusing, but seems you need nodejs as well, this works for me:
+```
+nix-shell -p nodejs nodePackages.typescript nodePackages.tsun --run tsun
+```
+
+It seems without nodejs it won't setup the `NODE_PATH` which is used for the modules to be found.
