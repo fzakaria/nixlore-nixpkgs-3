@@ -1,52 +1,35 @@
 From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/networkd: Make activatible through dbus and netlink
-Date: Tue, 19 May 2020 09:35:28 +0000
-Message-ID: <88158.patch.cd1dedac67d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/timesyncd: Make dbus-activatible
+Date: Tue, 19 May 2020 09:35:29 +0000
+Message-ID: <88158.patch.71a6d32c18ed@nixpkgs.nixlore.dev>
 In-Reply-To: <88158@nixpkgs.nixlore.dev>
 References: <88158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88158/commits/cd1dedac67d4b077a556a660ef5724c909da8006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88158/commits/71a6d32c18edd0312a7436910b00d21d5e6d4c0f
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this systemd buffers netlink messages in early boot from the kernel
-itself; and passes them on to networkd for processing once it's started.
-Makes sure no routing messages are missed.
-
-Also makes an alias so that dbus can activate this unit. Upstream has
-this too.
+Upstream has this alias too; so that dbus activation works.
+What I don't fully understand is why this would ever be useful given
+this unit is already started way in early boot; even before dbus is up.
+But lets just keep behaviour similar to upstream and then ask these
+questions to upstream.
 ---
- nixos/modules/system/boot/networkd.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ nixos/modules/system/boot/timesyncd.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 9b34b12e73a5..b0545363b330 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -1178,14 +1178,22 @@ in
-       users.users.systemd-network.group = "systemd-network";
+diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
+index 9e2f36ca01f8..35fb5578b070 100644
+--- a/nixos/modules/system/boot/timesyncd.nix
++++ b/nixos/modules/system/boot/timesyncd.nix
+@@ -41,6 +41,7 @@ with lib;
  
-       systemd.additionalUpstreamSystemUnits = [
--        "systemd-networkd.service" "systemd-networkd-wait-online.service"
-+        "systemd-networkd-wait-online.service"
-+        "systemd-networkd.service"
-+        "systemd-networkd.socket"
-       ];
+     systemd.services.systemd-timesyncd = {
+       wantedBy = [ "sysinit.target" ];
++      aliases = [ "dbus-org.freedesktop.timesync1.service" ];
+       restartTriggers = [ config.environment.etc."systemd/timesyncd.conf".source ];
+     };
  
-       systemd.network.units = mapAttrs' (n: v: nameValuePair "${n}.netdev" (netdevToUnit n v)) cfg.netdevs
-         // mapAttrs' (n: v: nameValuePair "${n}.network" (networkToUnit n v)) cfg.networks;
- 
-+      # systemd-networkd is socket-activated by kernel netlink route change
-+      # messages. It is important to have systemd buffer those on behalf of
-+      # networkd.
-+      systemd.sockets.systemd-networkd.wantedBy = [ "sockets.target" ];
-+
-       systemd.services.systemd-networkd = {
-         wantedBy = [ "multi-user.target" ];
-+        aliases = [ "dbus-org.freedesktop.network1.service" ];
-         restartTriggers = map (x: x.source) (attrValues unitFiles);
-         # prevent race condition with interface renaming (#39069)
-         requires = [ "systemd-udev-settle.service" ];
