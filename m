@@ -1,15 +1,15 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gambit: disable use of poll() on Darwin
-Date: Tue, 19 May 2020 01:49:17 +0000
-Message-ID: <88113.c630527247@nixpkgs.nixlore.dev>
-In-Reply-To: <88113@nixpkgs.nixlore.dev>
-References: <88113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.6.0 -> 3.6.1
+Date: Tue, 19 May 2020 02:07:49 +0000
+Message-ID: <88107.merged.1589854069@nixpkgs.nixlore.dev>
+In-Reply-To: <88107@nixpkgs.nixlore.dev>
+References: <88107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88113#issuecomment-630527247
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88107
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fare @7c6f434c  ^^. Hopefully, this is an easy one.
+Merged into master as 0588d686031084fe8e28b863847da2d6c95ae284.
