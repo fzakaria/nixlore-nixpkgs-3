@@ -1,27 +1,33 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.azure*: bump, azure-cli: 2.40 -> 2.5.1
-Date: Tue, 19 May 2020 12:37:57 +0000
-Message-ID: <88103.r414400648@nixpkgs.nixlore.dev>
-In-Reply-To: <88103@nixpkgs.nixlore.dev>
-References: <88103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeforlinux: 8.59.0.77 -> 8.60.0.76
+Date: Tue, 19 May 2020 12:47:13 +0000
+Message-ID: <88166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88103#pullrequestreview-414400648
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88166
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Diff LGTM.
-Result of ``nix-review pr 88103``:
-```
-2 package marked as broken and skipped:
-fluidasserts python37Packages.fluidasserts
+###### Things done
 
-17 package built:
-azure-cli python27Packages.azure-mgmt-batch python27Packages.azure-mgmt-cosmosdb python27Packages.azure-mgmt-eventhub python27Packages.azure-mgmt-iothub python27Packages.azure-mgmt-network python27Packages.azure-mgmt-storage python27Packages.azure-servicefabric python37Packages.azure-mgmt-batch python37Packages.azure-mgmt-core python37Packages.azure-mgmt-cosmosdb python37Packages.azure-mgmt-eventhub python37Packages.azure-mgmt-iothub python37Packages.azure-mgmt-network python37Packages.azure-mgmt-storage python37Packages.azure-multiapi-storage python37Packages.azure-servicefabric
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+cc @PanAeon @jraygauthier
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88166
+base-commit: 84d161a940a250e00b1674d8b2dac4b19b7c4bea
