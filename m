@@ -1,15 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoipupdate: 4.2.2 -> 4.3.0
-Date: Tue, 19 May 2020 13:53:04 +0000
-Message-ID: <88141.merged.1589896384@nixpkgs.nixlore.dev>
-In-Reply-To: <88141@nixpkgs.nixlore.dev>
-References: <88141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [20.03] Backport LLVM big-parallel and ghostscript patch
+Date: Tue, 19 May 2020 14:02:24 +0000
+Message-ID: <88169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88141
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88169
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a2a9392b5b9214fac8286428a637ccbb136f3d7.
+###### Motivation for this change
+Backport of LLVM and Ghostscript changes from master to 20.03. 
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88169
+base-commit: 190080c121ae79b6e2848a84c6f75559d4cd3781
