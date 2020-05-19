@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "pstch" <pstch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: 8.05 -> 8.10
-Date: Tue, 19 May 2020 15:20:12 +0000
-Message-ID: <88095.merged.1589901612@nixpkgs.nixlore.dev>
-In-Reply-To: <88095@nixpkgs.nixlore.dev>
-References: <88095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow mpv to use youtube-dl provided at runtime
+Date: Tue, 19 May 2020 15:26:54 +0000
+Message-ID: <88136.c630896856@nixpkgs.nixlore.dev>
+In-Reply-To: <88136@nixpkgs.nixlore.dev>
+References: <88136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88095
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88136#issuecomment-630896856
+X-GitHub-Login: pstch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 698e71db2c47b5d3a206c65288f88ab4320eaf1e.
+@jtojnar Oh yes sorry, that works as well (I tested it). It has the disadvantage (like the override) that it makes any user that want to provide his own youtube-dl recompile mpv, but it still may be a better solution than  allowing youtube-dl to leak from the environment. Not sure what's the best course here.
