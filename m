@@ -1,32 +1,27 @@
-From: "Hugo Geoffroy" <h.geoffroy@eden-3d.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Allow mpv to use youtube-dl provided at runtime
-Date: Tue, 19 May 2020 05:51:55 +0000
-Message-ID: <88136.patch.e9c380bc1fe8@nixpkgs.nixlore.dev>
-In-Reply-To: <88136@nixpkgs.nixlore.dev>
-References: <88136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] handbrake: allow building from checkout
+Date: Tue, 19 May 2020 05:54:06 +0000
+Message-ID: <88127.rc427045934@nixpkgs.nixlore.dev>
+In-Reply-To: <88127.patch.423296fc3543@nixpkgs.nixlore.dev>
+References: <88127@nixpkgs.nixlore.dev> <88127.patch.423296fc3543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88136/commits/e9c380bc1fe894877479d090d9d836b7c704455d
-X-GitHub-Login: pstch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88127#discussion_r427045934
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change the `mpv` wrapper to allow it to use a `youtube-dl` script provided in the user's `PATH`. This is necessary because `youtube-dl` is changing very frequently, and the version in `nixpkgs` does not always work.
----
- pkgs/applications/video/mpv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+> @@ -30,35 +30,62 @@
+> [...]
+> +    substituteInPlace libhb/module.defs \
+> +      --replace /usr/include/libxml2 ${libxml2.dev}/include/libxml2
+> +
+> +    # Force using nixpkgs dependencies
+> +    sed -i '/MODULES += contrib/d' make/include/main.defs
+> +    sed -e 's/^[[:space:]]*\(meson\|ninja\|nasm\)[[:space:]]*= ToolProbe.*$//g' \
+> +        -e '/    ## Additional library and tool checks/,/    ## MinGW specific library and tool checks/d' \
+> +        -i make/configure.py
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 50b67f455581..fa80fc228f74 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -186,7 +186,7 @@ in stdenv.mkDerivation rec {
-   wrapperFlags =
-     ''--prefix PATH : "${luaEnv}/bin" \''
-   + optionalString youtubeSupport ''
--      --prefix PATH : "${youtube-dl}/bin" \
-+      --suffix PATH : "${youtube-dl}/bin" \
-   '' + optionalString vapoursynthSupport ''
-       --prefix PYTHONPATH : "${vapoursynth}/lib/${python3.libPrefix}/site-packages:$PYTHONPATH"
-   '';
+This is hard to read. Can we have this as patches instead?
