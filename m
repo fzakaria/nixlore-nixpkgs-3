@@ -1,21 +1,17 @@
-From: "LightAndLight" <LightAndLight@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation for mkDerivation
-Date: Wed, 06 May 2020 23:57:16 +0000
-Message-ID: <18678.c624952016@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2020 19:49:25 +0000
+Message-ID: <18678.c631044394@nixpkgs.nixlore.dev>
 In-Reply-To: <18678@nixpkgs.nixlore.dev>
 References: <18678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18678#issuecomment-624952016
-X-GitHub-Login: LightAndLight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18678#issuecomment-631044394
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disagree that this issue should be resolved, having stumbled upon it today when trying to write a derivation. I'm familiar with nix but don't use `mkDerivation` often, so I needed a refresh.
+@LightAndLight, I like where you're going with that revision. I think it's important for "mkDerivation" to appear in the table of contents to make it more discoverable.
 
-I think that the documentation as it stands, while extensive, is not designed to efficiently convey the necessary information.
-
-[Here is an example I hacked together](http://blog.ielliott.io/nix-docs/mkDerivation.html) that's equivalent[^1] to https://nixos.org/nixpkgs/manual/#sec-using-stdenv, but I find much easier to consume. What do you think of this style of presentation?
-
-[^1]: Minus a few details that I left out for reasons of time
+I agree that there's a lot more information there than there used to be - I also agree that the documentation has room for improvement - but I feel like my original complaint has been addressed and remaining problems might be better refocused in a new issue if someone would like to take charge of leading this effort to better perfection.
