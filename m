@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fdtools: init at 2020.05.04
-Date: Tue, 19 May 2020 18:46:16 +0000
-Message-ID: <88014.rc427523178@nixpkgs.nixlore.dev>
-In-Reply-To: <88014.patch.a45376c4c9ea@nixpkgs.nixlore.dev>
-References: <88014@nixpkgs.nixlore.dev> <88014.patch.a45376c4c9ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add `enableSound` parameter to `dwarf-fortress` derivation
+Date: Tue, 19 May 2020 21:58:20 +0000
+Message-ID: <87915.c631105707@nixpkgs.nixlore.dev>
+In-Reply-To: <87915@nixpkgs.nixlore.dev>
+References: <87915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88014#discussion_r427523178
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87915#issuecomment-631105707
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fdtools/default.nix b/pkgs/tools/misc/fdtools/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  version = "2020.05.04";
-> +  sha256 = "0lnafcp4yipi0dl8gh33zjs8wlpz0mim8mwmiz9s49id0b0fmlla";
-> +
-> +in stdenv.mkDerivation {
-> +  inherit pname version;
-> +
-> +  src = fetchurl {
-> +    url = "https://code.dogmap.org/pname/releases/fdtools-${version}.tar.bz2";
-
-should be `${pname}`, right?
+We need someone with write access to merge it. To be honest, I'm not sure how to attract their attention from this side... let's give it a day and see what happens.
