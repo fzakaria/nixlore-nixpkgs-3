@@ -1,19 +1,17 @@
-From: "neumantm" <neumantm@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kwallet complain about pinetry not installed when trying to open it
-Date: Tue, 19 May 2020 15:54:53 +0000
-Message-ID: <73332.c630913237@nixpkgs.nixlore.dev>
-In-Reply-To: <73332@nixpkgs.nixlore.dev>
-References: <73332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: teach about nix's include path
+Date: Tue, 19 May 2020 19:11:25 +0000
+Message-ID: <73345.c631025493@nixpkgs.nixlore.dev>
+In-Reply-To: <73345@nixpkgs.nixlore.dev>
+References: <73345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73332#issuecomment-630913237
-X-GitHub-Login: neumantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73345#issuecomment-631025493
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this problem. I only have `sddm` and `plasma5` enabled and not `gnupg.agent`. I don't use home manager. KDE Wallet always just worked until I upgraded to `20-03` today.
+> Do you think changing the order of `CPATH` and libcpp_includes in the CPLUS_INCLUDE_PATH is feasible and would work?
 
-I don't care what options need to be set in the background. But I'd expect enabling `plasma5` would automatically set them correctly, so that KdeWallet works out of the box.
-
-EDIT: Just enabling `gnupg.agent` resolved it, but like I said I think KdeWallet should work out of the box. Especially as KDE is the desktop manager which is suggested to beginners in newly generated `configuration.nix`s.
+Did you ever get around to submitting a change like this? I'm running into what I suspect is the same error at the moment and am wondering how deep I should dig :)
