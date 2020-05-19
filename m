@@ -1,17 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 4.2.0 -> 5.0.0
-Date: Sun, 17 May 2020 12:05:31 +0000
-Message-ID: <86291.r413155609@nixpkgs.nixlore.dev>
-In-Reply-To: <86291@nixpkgs.nixlore.dev>
-References: <86291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos.users-groups: Set up subuid/subgid mappings for all normal users
+Date: Tue, 19 May 2020 17:18:47 +0000
+Message-ID: <86278.rc427468613@nixpkgs.nixlore.dev>
+In-Reply-To: <86278.patch.5733967290f1@nixpkgs.nixlore.dev>
+References: <86278@nixpkgs.nixlore.dev> <86278.patch.5733967290f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86291#pullrequestreview-413155609
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86278#discussion_r427468613
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
+> @@ -281,3 +281,58 @@ sub parseUser {
+> [...]
+> +    }
+> +
+> +    foreach my $range (@{$u->{subGidRanges}}) {
+> +        my $value = join(":", ($name, $range->{startGid}, $range->{count}));
+> +        push @subGids, $value;
+> +    }
+> +
+> +    if($u->{isNormalUser}) {
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+Are system users never going to need subuid mapping? Maybe it's best if there is a new `subuidMap` attribute on the user that defaults to `isNormalUser`?
