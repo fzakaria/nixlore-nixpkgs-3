@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] easyrpg-player: 0.6.1 -> 0.6.2
-Date: Tue, 19 May 2020 04:52:04 +0000
-Message-ID: <88129.patch.067a26a43b9c@nixpkgs.nixlore.dev>
-In-Reply-To: <88129@nixpkgs.nixlore.dev>
-References: <88129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.vulkan: unbreak vulkan
+Date: Tue, 19 May 2020 04:58:46 +0000
+Message-ID: <88130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88129/commits/067a26a43b9cae286ec26b5e4634461811531491
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88130
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/easyrpg-player/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/easyrpg-player/default.nix b/pkgs/games/easyrpg-player/default.nix
-index dfa57a728649..1a540c6489c6 100644
---- a/pkgs/games/easyrpg-player/default.nix
-+++ b/pkgs/games/easyrpg-player/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "easyrpg-player";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "EasyRPG";
-     repo = "Player";
-     rev = version;
--    sha256 = "0w4a4jg3py0phsp99nl7abyd31salnc57w4l05a228imvyy0maia";
-+    sha256 = "1xjisqxmx1jc1afsr55hyr0l9v20gvchllby76pygkfkgifyidyp";
-   };
- 
-   nativeBuildInputs = [ cmake doxygen pkgconfig ];
+This package builds just fine, not sure why is it listed as broken.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88130
+base-commit: 64699a185e2a26b5f3704d52d531bf7ce020b73d
