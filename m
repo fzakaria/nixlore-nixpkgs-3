@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dnaq" <dnaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mill: 0.6.2 -> 0.7.1
-Date: Tue, 19 May 2020 19:02:18 +0000
-Message-ID: <88187.patch.4eb2a7ef776f@nixpkgs.nixlore.dev>
-In-Reply-To: <88187@nixpkgs.nixlore.dev>
-References: <88187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifiStable: 5.12.66 -> 5.12.72
+Date: Tue, 19 May 2020 19:02:39 +0000
+Message-ID: <88188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88187/commits/4eb2a7ef776f2ffad6a3c195a9d58ee1922d19d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88188
+X-GitHub-Login: dnaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/mill/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
-index 0e7a4f3d9798..dffdbdb9aed4 100644
---- a/pkgs/development/tools/build-managers/mill/default.nix
-+++ b/pkgs/development/tools/build-managers/mill/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mill";
--  version = "0.6.2";
-+  version = "0.7.1";
- 
-   src = fetchurl {
-     url = "https://github.com/lihaoyi/mill/releases/download/${version}/${version}";
--    sha256 = "1s2ndry0mpjs8hy8rrxnyarkzqjz7zzh5h541v3fkzgc9rsd6ifb";
-+    sha256 = "1fa7cjrp16618hj6xzrxiy44ghxvzgkvygzdzyi8jj2y5jnwxf10";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88188
+base-commit: aeeb341c3e127db39699005e5928ad7ba30547d3
