@@ -1,19 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcint: 3.0.19 -> 3.0.20
-Date: Tue, 19 May 2020 12:25:46 +0000
-Message-ID: <88162.r414391253@nixpkgs.nixlore.dev>
-In-Reply-To: <88162@nixpkgs.nixlore.dev>
-References: <88162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] handbrake: allow building from checkout
+Date: Tue, 19 May 2020 12:33:04 +0000
+Message-ID: <88127.rc427265065@nixpkgs.nixlore.dev>
+In-Reply-To: <88127.patch.423296fc3543@nixpkgs.nixlore.dev>
+References: <88127@nixpkgs.nixlore.dev> <88127.patch.423296fc3543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88162#pullrequestreview-414391253
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88127#discussion_r427265065
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+> @@ -30,35 +30,62 @@
+> [...]
+> +      echo "DATE=$(date +"%F %T %z" -r $out/NEWS.markdown)" > $out/version.txt
+> +    '';
+>    };
+>  
+> +  # we put as little as possible in src.extraPostFetch as it's much easier to
+> +  # add to it here without having to fiddle with src.sha256
+> +  # only DATE and HASH are absolutely necessary
+> +  postPatch = ''
 
-LGTM. Upgraded a few days ago on my NUR stream, no issues. Changelog: https://github.com/sunqm/libcint/releases/tag/v3.0.20
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+So why not add that `echo DATE` command here is well?
