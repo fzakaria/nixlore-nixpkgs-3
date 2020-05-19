@@ -1,8 +1,8 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/display-managers: Use dbus socket unit shipped by upstream
-Date: Tue, 19 May 2020 00:12:47 +0000
-Message-ID: <88101.closed.1589847167@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2020 00:12:52 +0000
+Message-ID: <88101.reopened.1589847172@nixpkgs.nixlore.dev>
 In-Reply-To: <88101@nixpkgs.nixlore.dev>
 References: <88101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
