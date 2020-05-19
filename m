@@ -1,33 +1,127 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: 1.3.1 -> 1.3.2
-Date: Tue, 19 May 2020 01:34:14 +0000
-Message-ID: <86857.c630522827@nixpkgs.nixlore.dev>
-In-Reply-To: <86857@nixpkgs.nixlore.dev>
-References: <86857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.03] aws-sdk-cpp, boost: fix cmake installs
+Date: Tue, 19 May 2020 03:26:34 +0000
+Message-ID: <87032.c630556453@nixpkgs.nixlore.dev>
+In-Reply-To: <87032@nixpkgs.nixlore.dev>
+References: <87032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86857#issuecomment-630522827
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87032#issuecomment-630556453
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks to you a lot. You are a great guy.
+Result of `nixpkgs-review pr 87032` [1](https://github.com/Mic92/nixpkgs-review)
 
-:green_heart: 
+  3 packages marked as broken and skipped:
+- nix-exec
 
-> It is not like this is Linux Kernel development, and as I know they do multistage reviews, but do not require such multicross peer review signoff all the time, because nothing would get done then.
+- rippled-validator-keys-tool
 
-> How is auto update bot there.
-> I see that it still not pipelined to autotrack and automerge
-> Why? It seems really strange.
-> I think most people, and you, would've preferred for minor updates to go without bothering them.
+- vulnix
 
-Your phrasing is not that good but I think I understand you. See:
+  2 packages blacklisted:
+- tests.nixos-functions.nixos-test
 
-- https://github.com/NixOS/rfcs/pull/50
-- https://discourse.nixos.org/t/new-rfc-50-merge-bot-for-maintainers/3795
-- https://discourse.nixos.org/t/steps-towards-even-more-pr-automation/5634/13
-- https://discourse.nixos.org/t/suggestion-to-help-maintainers-with-nixpkgs-prs-bloat/4794/20
-- https://github.com/NixOS/rfcs/pull/51
-- https://github.com/NixOS/rfcs/pull/30
+- tests.nixos-functions.nixosTest-test
+
+  1 package failed to build:
+- python38Packages.nixpkgs
+
+  48 packages built:
+- aws-sdk-cpp
+
+- boost170
+
+- boost171 (boost17x)
+
+- bundix
+
+- cabal2nix
+
+- cachix
+
+- common-updater-scripts
+
+- crystal2nix
+
+- dep2nix
+
+- disnix
+
+- disnixos
+
+- fusionInventory
+
+- go2nix
+
+- haskellPackages.cachix
+
+- haskellPackages.nix-paths
+
+- hydra-migration
+
+- hydra-unstable
+
+- lispPackages.quicklisp-to-nix
+
+- lispPackages.quicklisp-to-nix-system-info
+
+- nix (nixStable)
+
+- nix-bundle
+
+- nix-du
+
+- nix-index
+
+- nix-pin
+
+- nix-plugins
+
+- nix-prefetch
+
+- nix-prefetch-bzr
+
+- nix-prefetch-cvs
+
+- nix-prefetch-docker
+
+- nix-prefetch-git
+
+- nix-prefetch-hg
+
+- nix-prefetch-scripts
+
+- nix-prefetch-svn
+
+- nix-serve
+
+- nix-update-source
+
+- nixFlakes
+
+- nixUnstable
+
+- nixos-generators
+
+- nixpkgs-review
+
+- nixui
+
+- pantheon.nixpkgs-github-update
+
+- python37Packages.nixpkgs
+
+- python37Packages.pythonix
+
+- python38Packages.pythonix
+
+- qmediathekview
+
+- rippled
+
+- vgo2nix
+
+- zcash
