@@ -1,31 +1,23 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Deno: init at 1.0.0
-Date: Tue, 19 May 2020 09:15:48 +0000
-Message-ID: <87653.rc427153293@nixpkgs.nixlore.dev>
-In-Reply-To: <87653.rc427000356@nixpkgs.nixlore.dev>
-References: <87653@nixpkgs.nixlore.dev> <87653.rc427000356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus: Split options listenAddress and port
+Date: Tue, 19 May 2020 09:40:06 +0000
+Message-ID: <87700.rc427168380@nixpkgs.nixlore.dev>
+In-Reply-To: <87700.patch.e1d80de838d3@nixpkgs.nixlore.dev>
+References: <87700@nixpkgs.nixlore.dev> <87700.patch.e1d80de838d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87653#discussion_r427153293
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87700#discussion_r427168380
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +    # Copy over the `librusty_v8.a` file inside target/XYZ/gn_out/obj, symlink not allowed
-> +    _rusty_v8_setup "debug" "release" "${arch}/release"
-> +  '';
-> +
-> +  preCheck = ''
-> +    # During build HOME is set to /homeless-shelter
-> +    # Set home to existing env var TMP dir so tests that write there work correctly
-> +    export HOME="$TMP"
+> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+> @@ -489,9 +489,17 @@ in {
+>        '';
+>      };
+>  
+> +    port = mkOption {
+> +      type = types.int;
 
-Ahh I got the original from here:
-https://github.com/NixOS/nixpkgs/blob/b87096c7fbe75d6e43e8e5110347afe962c69963/pkgs/applications/networking/cluster/terraform/default.nix#L37
-Updated to match https://nixos.org/nix/manual/#sec-common-env
-
-Thanks :smiley:
+`types.port`
