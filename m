@@ -1,17 +1,53 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.elpi: 1.10.2 -> 1.11.0
-Date: Tue, 19 May 2020 01:41:01 +0000
-Message-ID: <87711.c630524725@nixpkgs.nixlore.dev>
-In-Reply-To: <87711@nixpkgs.nixlore.dev>
-References: <87711@nixpkgs.nixlore.dev>
+Subject: Re: Thunderbird U2F support doesn't work
+Date: Tue, 19 May 2020 01:52:53 +0000
+Message-ID: <87642.c630528526@nixpkgs.nixlore.dev>
+In-Reply-To: <87642@nixpkgs.nixlore.dev>
+References: <87642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87711#issuecomment-630524725
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87642#issuecomment-630528526
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is no need for the complexity of several versions of OMP and ppxfind.
+I am logging my progress on this to motivate myself, and in case anybody else chooses to work on it. I don't know when or whether I'll have time to finish.
 
-Good to know, I did not know how to check whether a change like #88087 broke stuff, so I worked-around. I will update this PR as soon as #88087 is merged. But anyway I am still waiting for coq-elpi's next release before changing this pr to "ready".
+I wanted to verify my hypothesis that libudev isn't being found at runtime. I made the following change to the Thunderbird source:
+
+```
+diff --git a/src/dom/webauthn/libudev-sys/src/lib.rs b/src/dom/webauthn/libudev-sys/src/lib.rs
+index c422399d85..3999a95505 100644
+--- a/src/dom/webauthn/libudev-sys/src/lib.rs
++++ b/src/dom/webauthn/libudev-sys/src/lib.rs
+@@ -56,9 +56,17 @@ impl Library {
+     let name = CString::new(name).unwrap();
+     let name = name.as_ptr();
+ 
+-    Library(unsafe {
++    let result = Library(unsafe {
+       ifnull!(dlopen(name, flags_noload), dlopen(name, flags))
+-    })
++    });
++
++    match result {
++        Library(pointer) => {
++            println!("IAK libudev.so.1 {:?}", pointer)
++        }
++    };
++
++    result
+   }
+ 
+   fn get(&self, name: &'static str) -> *mut c_void {
+
+```
+
+When I ran it, this printed out the following output:
+
+```
+IAK libudev.so.1 0x0
+```
+
+That's a void pointer. So I'm now reasonably confident that this dlopen() failure is the problem. I think simply putting `libudev` in the `buildInputs` isn't sufficient for the Thunderbird build system to find it. I'll try my best to understand the build system and figure out what else is needed.
