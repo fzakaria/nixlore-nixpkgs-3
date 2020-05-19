@@ -1,36 +1,47 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] libressl: add 3.1.3, default to it, remove 2.9
-Date: Tue, 19 May 2020 19:57:40 +0000
-Message-ID: <88195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] libressl_3_1: init at 3.1.1
+Date: Tue, 19 May 2020 19:57:41 +0000
+Message-ID: <88195.patch.5a287e710223@nixpkgs.nixlore.dev>
+In-Reply-To: <88195@nixpkgs.nixlore.dev>
+References: <88195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88195/commits/5a287e71022341abdd91f327d091348ab25ad390
 X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* [LibreSSL 3.1.1 has been released upstream](https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-3.1.1-relnotes.txt).
-* LibreSSL 2.9, which was part of [OpenBSD 6.5](https://www.openbsd.org/65.html), is no longer supported, because OpenBSD 6.5 is now more than one year old.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I also tested compiling Nginx against this LibreSSL, which succeeded.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88195
-base-commit: 72066757c8bd31cc592914cb944f8d7da569d741
+ pkgs/development/libraries/libressl/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix                 | 3 ++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index 285d7b607e7b..6a93ecb8e890 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -79,4 +79,9 @@ in {
+     version = "3.0.2";
+     sha256 = "13ir2lpxz8y1m151k7lrx306498nzfhwlvgkgv97v5cvywmifyyz";
+   };
++
++  libressl_3_1 = generic {
++    version = "3.1.1";
++    sha256 = "006vnr14499fdsvyy0ddpvcn13habymfxxvmqk2aybispdgcximx";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b92c8e91b5b6..404beb50228b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14000,7 +14000,8 @@ in
+ 
+   inherit (callPackages ../development/libraries/libressl { })
+     libressl_2_9
+-    libressl_3_0;
++    libressl_3_0
++    libressl_3_1;
+ 
+   libressl = libressl_3_0;
+ 
