@@ -1,38 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightdm webkit greeter package request
-Date: Mon, 18 May 2020 22:46:33 +0000
-Message-ID: <81133.c630474371@nixpkgs.nixlore.dev>
-In-Reply-To: <81133@nixpkgs.nixlore.dev>
-References: <81133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] swaylock-effects: init at 1.6.0
+Date: Tue, 19 May 2020 00:41:04 +0000
+Message-ID: <81306.c630507927@nixpkgs.nixlore.dev>
+In-Reply-To: <81306@nixpkgs.nixlore.dev>
+References: <81306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81133#issuecomment-630474371
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81306#issuecomment-630507927
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have it available in my [NUR repo](https://github.com/MetaDark/nur-packages/blob/master/pkgs/applications/display-managers/lightdm-webkit2-greeter/default.nix) if you want to use it, but I don't think this will ever make it into nixpkgs unless someone decides to maintain a fork.
-
-```nix
-{ config, pkgs, ... }:
-
-let
-  nur = import (fetchTarball "https://github.com/nix-community/NUR/archive/master.tar.gz") {};
-in {
-  imports = [
-    nur.repos.metadark.modules.lightdm-webkit2-greeter
-  ];
-
-  services.xserver.displayManager.lightdm = {
-    enable = true;
-    greeters.webkit2 = {
-      enable = true;
-      webkitTheme = fetchTarball {
-        url = "https://github.com/Litarvan/lightdm-webkit-theme-litarvan/releases/download/v3.0.0/lightdm-webkit-theme-litarvan-3.0.0.tar.gz";
-        sha256 = "0q0r040vxg1nl51wb3z3r0pl7ymhyhp1lbn2ggg7v3pa563m4rrv";
-      };
-    };
-  };
-}
-```
+closing since #84178 merged nearly the same
