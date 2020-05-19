@@ -1,62 +1,35 @@
-From: "Ruud van Asseldonk" <dev@veniogames.com>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] acme-client: use source tarball to avoid autoreconf
-Date: Tue, 19 May 2020 21:12:56 +0000
-Message-ID: <88201.patch.bdd706ccb243@nixpkgs.nixlore.dev>
-In-Reply-To: <88201@nixpkgs.nixlore.dev>
-References: <88201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] expose gcov, gcc-ar, gcc-ranlib and others gcc tools in gcc-wrapper (fixes #86272)
+Date: Tue, 19 May 2020 21:14:25 +0000
+Message-ID: <88202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88201/commits/bdd706ccb24375ac1acf8a168f8a9a57b0fc258e
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88202
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was suggested by the upstream maintainer [1], and it is a nice
-simplification. Also change the url to sr.ht as the project has moved
-there.
+###### Motivation for this change
 
-[1]: https://github.com/NixOS/nixpkgs/pull/88201#issuecomment-633260151
+This commit fixes #86272. For full description, see the original bug report. It can be summarized as: previously NixOS didn't provide any gcc tools (like gcov, gcc-ar, gcc-ranlib and others).
+
+###### Things done
+
+I have tested this changes locally on a slightly outdated version (19.09) and now I cherry-picked them on top of master (there was a conflict). I haven't rebuilt master because compilation on my laptop takes days.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/acme-client/default.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/tools/networking/acme-client/default.nix b/pkgs/tools/networking/acme-client/default.nix
-index 02af803db724..00f8778cafd5 100644
---- a/pkgs/tools/networking/acme-client/default.nix
-+++ b/pkgs/tools/networking/acme-client/default.nix
-@@ -1,7 +1,5 @@
- { stdenv
--, fetchFromGitHub
--, autoreconfHook
--, bison
-+, fetchurl
- , apple_sdk ? null
- , libbsd
- , libressl
-@@ -14,20 +12,18 @@ stdenv.mkDerivation rec {
-   pname = "acme-client";
-   version = "1.0.1";
- 
--  src = fetchFromGitHub {
--    owner = "graywolf";
--    repo = "acme-client-portable";
--    rev = "v${version}";
--    sha256 = "0ds7lxn08yiq7hap1xh014smjhd4gf9lv9ypfrf1ahqna3s2w7k8";
-+  src = fetchurl {
-+    url = "https://data.wolfsden.cz/sources/acme-client-${version}.tar.xz";
-+    sha256 = "0gmdvmyw8a61w08hrxllypf7rpnqg0fxipbk3zmvsxj7m5i6iysj";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook bison pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ libbsd libressl ] ++ optional stdenv.isDarwin apple_sdk.sdk;
- 
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
- 
-   meta = {
--    homepage = "https://github.com/graywolf/acme-client-portable";
-+    homepage = "https://sr.ht/~graywolf/acme-client-portable/";
-     description = "Secure ACME/Let's Encrypt client";
-     platforms = platforms.unix;
-     license = licenses.isc;
+GitHub: https://github.com/NixOS/nixpkgs/pull/88202
+base-commit: 61335d51ace64fa75daa14c58768945af255d997
