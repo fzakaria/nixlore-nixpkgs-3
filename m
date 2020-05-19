@@ -1,39 +1,35 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Some systemd fixes revolving dbus and socket activation of systemd services
-Date: Tue, 19 May 2020 09:35:26 +0000
-Message-ID: <88158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/resolved: Include dbus alias of resolved unit
+Date: Tue, 19 May 2020 09:35:27 +0000
+Message-ID: <88158.patch.0e18e5db994f@nixpkgs.nixlore.dev>
+In-Reply-To: <88158@nixpkgs.nixlore.dev>
+References: <88158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88158/commits/0e18e5db994f416580e8c6fbe3351a721ee5ec35
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This will make dbus socket activation for it work
 
-Resolved wasnt being activated by dbus; which caused DNS errors to occur shortly after or during `nixos-rebuild switch`'ing  . I took the time to fix the activation for all upstream systemd services.
-
-Also fixed socket activation for `systemd-networkd`. so that it can be activated by netlink messages.
-
-Second try of https://github.com/NixOS/nixpkgs/pull/87263
-
-Fixes https://github.com/NixOS/nixpkgs/issues/85855
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+When `systemd-resolved` is restarted; this would lead to unavailability
+of DNS lookups.  You're supposed to use DBUS socket activation to buffer
+resolved requests; such that restarts happen without downtime
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88158
-base-commit: 82a0240bb06e4f795ff450805787c3b9a11a368e
+ nixos/modules/system/boot/resolved.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+index b7aaef575ac1..b024f9cf5ee9 100644
+--- a/nixos/modules/system/boot/resolved.nix
++++ b/nixos/modules/system/boot/resolved.nix
+@@ -148,6 +148,7 @@ in
+ 
+     systemd.services.systemd-resolved = {
+       wantedBy = [ "multi-user.target" ];
++      aliases = [ "dbus-org.freedesktop.resolve1.service" ];
+       restartTriggers = [ config.environment.etc."systemd/resolved.conf".source ];
+     };
+ 
