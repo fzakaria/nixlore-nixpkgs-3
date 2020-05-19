@@ -1,13 +1,13 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda cubical
-Date: Tue, 19 May 2020 10:13:21 +0000
-Message-ID: <76994.rc427188565@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2020 12:37:32 +0000
+Message-ID: <76994.rc427267794@nixpkgs.nixlore.dev>
 In-Reply-To: <76994.rc427185698@nixpkgs.nixlore.dev>
 References: <76994@nixpkgs.nixlore.dev> <76994.rc427185698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76994#discussion_r427188565
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76994#discussion_r427267794
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  LC_ALL = "en_US.UTF-8";
 
-Maybe though we haven't run into this problem before. Also this only seems to arise on the haskell building of Everything files and I don't think it is to do with `agda` I'm not sure it is correct to add it to the builder
+Aah, okay, that explains a bit what's going on. I see stdlib's equivalent Haskell file makes sure everything is done in UTF-8, which is probably the right thing to do upstream.
