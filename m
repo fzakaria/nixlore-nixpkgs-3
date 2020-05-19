@@ -1,15 +1,15 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeflate: 1.5 -> 1.6
-Date: Tue, 19 May 2020 22:23:49 +0000
-Message-ID: <88163.c631115613@nixpkgs.nixlore.dev>
-In-Reply-To: <88163@nixpkgs.nixlore.dev>
-References: <88163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifiStable: 5.12.66 -> 5.12.72
+Date: Tue, 19 May 2020 22:29:05 +0000
+Message-ID: <88188.c631118001@nixpkgs.nixlore.dev>
+In-Reply-To: <88188@nixpkgs.nixlore.dev>
+References: <88188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88163#issuecomment-631115613
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88188#issuecomment-631118001
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in 3389db60a14c9be92f3ccffd19acd1acfd8a18b4.
+Thanks, but it's a duplicate of https://github.com/NixOS/nixpkgs/pull/87841.
