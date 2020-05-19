@@ -1,15 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "steve-chavez" <steve-chavez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: haskell: Make linkWithGold use gold also for compiling Setup.hs
-Date: Tue, 05 May 2020 11:39:43 +0000
-Message-ID: <46482.c624003803@nixpkgs.nixlore.dev>
-In-Reply-To: <46482@nixpkgs.nixlore.dev>
-References: <46482@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.callCabal2nix has no way to specify cabal2nix flags
+Date: Tue, 19 May 2020 17:11:59 +0000
+Message-ID: <46477.c630957621@nixpkgs.nixlore.dev>
+In-Reply-To: <46477@nixpkgs.nixlore.dev>
+References: <46477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46482#issuecomment-624003803
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46477#issuecomment-630957621
+X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, yeah, sorry I should have linked that.
+Just find out the way to do this:
+
+```
+pkgs.haskell.lib.enableCabalFlag (pkgs.haskellPackages.callCabal2nix name src {}) "myflag";
+```
