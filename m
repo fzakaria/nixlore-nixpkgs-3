@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] processing: 3.5.3 -> 3.5.4 | fix / refactor
-Date: Wed, 20 May 2020 00:31:01 +0000
-Message-ID: <88034.c631163340@nixpkgs.nixlore.dev>
-In-Reply-To: <88034@nixpkgs.nixlore.dev>
-References: <88034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow: passthru deps from bazel build
+Date: Wed, 20 May 2020 02:31:35 +0000
+Message-ID: <87899.merged.1589941895@nixpkgs.nixlore.dev>
+In-Reply-To: <87899@nixpkgs.nixlore.dev>
+References: <87899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88034#issuecomment-631163340
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87899
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, got those bugs fixed.
+Merged into master as 69232bc088d517abd1a7d49b7dbbafc04b783c6a.
