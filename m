@@ -1,109 +1,42 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 81.0.4044.138 -> 83.0.4103.61
-Date: Wed, 20 May 2020 10:08:01 +0000
-Message-ID: <88364.patch.2de75cabe74a@nixpkgs.nixlore.dev>
-In-Reply-To: <88364@nixpkgs.nixlore.dev>
-References: <88364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expose gcov, gcc-ar, gcc-ranlib and others gcc tools in gcc-wrapper (fixes #86272)
+Date: Wed, 20 May 2020 10:08:24 +0000
+Message-ID: <88202.c631379497@nixpkgs.nixlore.dev>
+In-Reply-To: <88202@nixpkgs.nixlore.dev>
+References: <88202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88364/commits/2de75cabe74a6155ce84b4b038492b56be388a78
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88202#issuecomment-631379497
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2020/05/stable-channel-update-for-desktop_19.html
+Thank you. I didn't know that there was a similar issue in binutils and it was already solved. I like the solution with priorities more than symlinking, because it doesn't require enumerating all the programs. In theory it may work properly even if new commands are added/removed.
 
-This update includes 38 security fixes.
+Looks like what is needed is:
+1. Whenever gcc wrapper is installed, install also unwrapped gcc. After quick searching I see this can be done by using nix-support/propagated-user-env-packages.
+2. Somehow assign priorities (meta.priority) so wrapped gcc has higher priority then unwrapped.
 
-CVEs:
-CVE-2020-6465 CVE-2020-6466 CVE-2020-6467 CVE-2020-6468 CVE-2020-6469
-CVE-2020-6470 CVE-2020-6471 CVE-2020-6472 CVE-2020-6473 CVE-2020-6474
-CVE-2020-6475 CVE-2020-6476 CVE-2020-6477 CVE-2020-6478 CVE-2020-6479
-CVE-2020-6480 CVE-2020-6481 CVE-2020-6482 CVE-2020-6483 CVE-2020-6484
-CVE-2020-6485 CVE-2020-6486 CVE-2020-6487 CVE-2020-6488 CVE-2020-6489
-CVE-2020-6490 CVE-2020-6491
+I'm afraid I don't quite understand how these priorities work for bintuils. In pkgs/development/tools/misc/binutils/default.nix I see this line:
+```
+    /* Give binutils a lower priority than gcc-wrapper to prevent a
+       collision due to the ld/as wrappers/symlinks in the latter. */
+    priority = 10;
+```
 
-(cherry picked from commit cdd95a9625a16827717d8a762eb080334b5ce78a)
----
- .../networking/browsers/chromium/common.nix    |  7 ++-----
- .../networking/browsers/chromium/default.nix   |  6 +-----
- .../browsers/chromium/upstream-info.nix        | 18 +++++++++---------
- 3 files changed, 12 insertions(+), 19 deletions(-)
+Ok, 10 is priority for unwrapped binutils. But then in pkgs/build-support/bintools-wrapper/default.nix (as I understand wrapper for bintuils) we have this:
+```
+  meta =
+    let bintools_ = if bintools != null then bintools else {}; in
+    (if bintools_ ? meta then removeAttrs bintools.meta ["priority"] else {}) //
+    { description =
+        stdenv.lib.attrByPath ["meta" "description"] "System binary utilities" bintools_
+        + " (wrapper script)";
+      priority = 10;
+  } // optionalAttrs useMacosReexportHack {
+    platforms = stdenv.lib.platforms.darwin;
+  };
+```
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 585a5f49df37..9f7583b1ef5c 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -149,13 +149,10 @@ let
-       #
-       # ++ optionals (channel == "dev") [ ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" ) ]
-       # ++ optional (versionRange "68" "72") ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" )
--    ] ++ optionals (useVaapi) ([
-+    ] ++ optionals (useVaapi) [
-       # source: https://aur.archlinux.org/cgit/aur.git/tree/vaapi-fix.patch?h=chromium-vaapi
-       ./patches/vaapi-fix.patch
--    ] ++ optionals (versionRange "81" "82") [
--      (githubPatch "5b2ff215473e0526b5b24aeff4ad90d369b21c75" "0n00vh8wfpn2ay5fqsxcsx0zadnv7mihm72bcvnrfzh75nzbg902")
--      (githubPatch "98e343ab369e4262511b5fce547728e3e5eefba8" "00wwp653jk0k0yvix00vr7ymgck9dj7fxjwx4nc67ynn84dh6064")
--    ]);
-+    ];
- 
-     postPatch = ''
-       # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index c66acac12c38..9e505f472f09 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -20,9 +20,7 @@
- }:
- 
- let
--  llvmPackages = if channel != "stable"
--    then llvmPackages_10
--    else llvmPackages_9;
-+  llvmPackages = llvmPackages_10;
-   stdenv = llvmPackages.stdenv;
- 
-   callPackage = newScope chromium;
-@@ -34,8 +32,6 @@ let
- 
-     mkChromiumDerivation = callPackage ./common.nix ({
-       inherit gnome gnomeSupport gnomeKeyringSupport proprietaryCodecs cupsSupport pulseSupport useVaapi useOzone;
--      gnChromium = gn;
--    } // lib.optionalAttrs (channel != "stable") {
-       # TODO: Remove after we can update gn for the stable channel (backward incompatible changes):
-       gnChromium = gn.overrideAttrs (oldAttrs: {
-         version = "2020-03-23";
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index defb58822a03..13b501d26990 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -1,18 +1,18 @@
- # This file is autogenerated from update.sh in the same directory.
- {
-   beta = {
--    sha256 = "0z9p4v5mkinf7hbdagh4bz6ymqjxg3df3wjpvm201ilzzngmjqz1";
--    sha256bin64 = "1srvlirhnynh0q2a17p8z13p7r54z0cchh1d1h07hqljnwmsf8qj";
--    version = "83.0.4103.34";
-+    sha256 = "1g052h8g458qx04wbkz93j7hciw12b2b3w93x2849ag69q6g4qa9";
-+    sha256bin64 = "0lkjl09vnj2bd1jry3awbg4z34vjnzd88p73a6x7pyrfq079l6vb";
-+    version = "83.0.4103.61";
-   };
-   dev = {
--    sha256 = "178fc112bsbrgj2hss78y8rhnz8hl85fr33gawk9fz88zk5qz7xd";
--    sha256bin64 = "06qra245l2bbgxc3k04aabkgq1qnzybnrjhrjb25vriv31ji36b1";
--    version = "84.0.4128.3";
-+    sha256 = "0f7m57acv79yzq3yg2xkchqqwisdgjv8h5xngp2i2v2md9jkfkbq";
-+    sha256bin64 = "0b0w0nwa64gf99d617idjjgrjym3qc6p9h41kn5r9j2x46lxzply";
-+    version = "84.0.4143.2";
-   };
-   stable = {
--    sha256 = "19kpzmqmld0m0nflx13w9flxfal19msnxhzl3lip1jqih65z4y7l";
--    sha256bin64 = "0sl4wv7npc3rhi7jgn679hi7j5ykzwpx5dahy78h87yfg4fx84wx";
--    version = "81.0.4044.138";
-+    sha256 = "1g052h8g458qx04wbkz93j7hciw12b2b3w93x2849ag69q6g4qa9";
-+    sha256bin64 = "1wji1ak6gi2a7lynxwvgpqsaz7zma9h2b9qbb5x3gzbv2dj37fmd";
-+    version = "83.0.4103.61";
-   };
- }
+So the priority is set to 10 too. I think I don't quite understand how wrapped bintutils get higher priority than unwrapped.
