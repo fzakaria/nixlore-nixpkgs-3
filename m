@@ -1,18 +1,16 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/{firewall,nat}: Standardize around an iptables-restore / nftables solution
-Date: Mon, 19 Aug 2019 15:59:54 +0000
-Message-ID: <4155.c522641896@nixpkgs.nixlore.dev>
-In-Reply-To: <4155@nixpkgs.nixlore.dev>
-References: <4155@nixpkgs.nixlore.dev>
+Subject: Re: Perl5: it is not possible to access the gdbm library
+Date: Wed, 20 May 2020 03:10:51 +0000
+Message-ID: <4311.c631208667@nixpkgs.nixlore.dev>
+In-Reply-To: <4311@nixpkgs.nixlore.dev>
+References: <4311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4155#issuecomment-522641896
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4311#issuecomment-631208667
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some should combine these comments into an RFC so we can collaborate there
-and close this issue. I have my plate full right now, any volunteers?
-
->
+cc @edolstra @jagajaga
+Any clues on this?
