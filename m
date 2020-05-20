@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] chromium: Mark as insecure
-Date: Wed, 20 May 2020 10:34:52 +0000
-Message-ID: <88368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: Mark as insecure
+Date: Wed, 20 May 2020 10:34:53 +0000
+Message-ID: <88368.patch.69e4ae56c4b0@nixpkgs.nixlore.dev>
+In-Reply-To: <88368@nixpkgs.nixlore.dev>
+References: <88368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88368/commits/69e4ae56c4b0fc2fb6ae4354dec5b764a3cd01f5
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,23 +22,61 @@ contain recent versions (i.e. users should either update to the current
 stable release or install Chromium from a different channel).
 
 nixos-unstable PR for M83: #88206
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88368
-base-commit: 31dcaa5eb67cf1e10ec5f8403930e1a7246bb5ba
+ nixos/release-combined.nix                             |  1 -
+ .../networking/browsers/chromium/browser.nix           | 10 ++++++++++
+ .../networking/browsers/google-chrome/default.nix      | 10 ++++++++++
+ 3 files changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 00f695949273..617a0d0ca2cb 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -65,7 +65,6 @@ in rec {
+         (all "nixos.tests.containers-imperative")
+         (all "nixos.tests.containers-ipv4")
+         (all "nixos.tests.containers-ipv6")
+-        "nixos.tests.chromium.x86_64-linux"
+         (all "nixos.tests.firefox")
+         (all "nixos.tests.firewall")
+         (all "nixos.tests.fontconfig-default-fonts")
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index cc3962db87b0..4abb56ba2a7d 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -86,5 +86,15 @@ mkChromiumDerivation (base: rec {
+     # backported to 19.09. Therefore we'll only maintain M81 for NixOS 19.09
+     # which will give us approx. one month of security updates / time for users
+     # to transition to 20.03 (as per our policy).
++    knownVulnerabilities = [
++      # Since the release of M83 the previous version isn't secure anymore.
++      # nixos-unstable update: https://github.com/NixOS/nixpkgs/pull/88206
++      ''
++        This version of Chromium is no longer being updated. Consider switching
++        to the new stable NixOS channel or installing Chromium from a different
++        channel. A list of the missing security fixes can be found here:
++        https://chromereleases.googleblog.com/2020/05/stable-channel-update-for-desktop_19.html
++      ''
++    ];
+   };
+ })
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index 53255ec51835..f57071c1467b 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -137,5 +137,15 @@ in stdenv.mkDerivation {
+     license = licenses.unfree;
+     maintainers = [ maintainers.msteen ];
+     platforms = [ "x86_64-linux" ];
++    knownVulnerabilities = [
++      # Since the release of M83 the previous version isn't secure anymore.
++      # nixos-unstable update: https://github.com/NixOS/nixpkgs/pull/88206
++      ''
++        This version of Google Chrome is no longer being updated. Consider switching
++        to the new stable NixOS channel or installing Google Chrome from a different
++        channel. A list of the missing security fixes can be found here:
++        https://chromereleases.googleblog.com/2020/05/stable-channel-update-for-desktop_19.html
++      ''
++    ];
+   };
+ }
