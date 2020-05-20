@@ -1,55 +1,37 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linux-steam-integration is broken
-Date: Wed, 20 May 2020 21:44:07 +0000
-Message-ID: <88460@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_home-assistant:_0.109.6_=E2=86=92_0.110.1?=
+Date: Wed, 20 May 2020 22:01:44 +0000
+Message-ID: <88461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88460
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88461
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`linux-steam-integration` does not build.
+###### Motivation for this change
 
-**To Reproduce**
-in the local clone of `nixpkgs`, run
-`$ nix-build -A linux-steam-integration`. 
-Last lines of output:
-```
-Project name: linux-steam-integration
-Project version: 0.7.3
-Using 'CC_FOR_BUILD' from environment with value: 'gcc'
-Using 'AR_FOR_BUILD' from environment with value: 'ar'
-Using 'CC' from environment with value: 'gcc -m32'
+New upstream release.
 
-meson.build:1:0: ERROR: Compiler gcc -m32 can not compile programs.
-```
+https://www.home-assistant.io/blog/2020/05/20/release-110/
 
-**Expected behavior**
-It should build :)
+###### Things done
 
-**Notify maintainers**
-@etu
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.10, NixOS, 20.03.1926.f45ccd9d20b (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(nora): `"home-manager-20.03"`
- - channels(root): `"nixos-20.03.1926.f45ccd9d20b, nixos-hardware, nixos-unstable-20.09pre225264.683c68232e9"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: linux-steam-integration
-# a list of nixos modules affected by the problem
-module:
-```
+@Mic92
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/88460
+GitHub: https://github.com/NixOS/nixpkgs/pull/88461
+base-commit: 45dad06bed962b40e9af3227be0083f89ffded75
