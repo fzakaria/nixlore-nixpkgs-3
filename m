@@ -1,15 +1,17 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequeler: 0.7.9 -> 0.7.91
-Date: Wed, 20 May 2020 14:09:18 +0000
-Message-ID: <88223.merged.1589983758@nixpkgs.nixlore.dev>
-In-Reply-To: <88223@nixpkgs.nixlore.dev>
-References: <88223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .editorconfig: various
+Date: Wed, 20 May 2020 14:15:38 +0000
+Message-ID: <88431.c631501015@nixpkgs.nixlore.dev>
+In-Reply-To: <88431@nixpkgs.nixlore.dev>
+References: <88431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88223
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88431#issuecomment-631501015
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8cb929b1c0ef2002ec91fffdb7dbf3189060cbb.
+> I personally just use https://github.com/Mic92/nix-update/ ...
+
+I've been using as well. What do you think about adding it here? I send a PR it if you agree?
