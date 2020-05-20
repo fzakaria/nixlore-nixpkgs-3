@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] chromium: 81.0.4044.138 -> 83.0.4103.61 (backport)
-Date: Wed, 20 May 2020 10:08:00 +0000
-Message-ID: <88364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: 81.0.4044.138 -> 83.0.4103.61
+Date: Wed, 20 May 2020 10:08:01 +0000
+Message-ID: <88364.patch.2de75cabe74a@nixpkgs.nixlore.dev>
+In-Reply-To: <88364@nixpkgs.nixlore.dev>
+References: <88364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88364/commits/2de75cabe74a6155ce84b4b038492b56be388a78
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,32 +25,85 @@ CVE-2020-6485 CVE-2020-6486 CVE-2020-6487 CVE-2020-6488 CVE-2020-6489
 CVE-2020-6490 CVE-2020-6491
 
 (cherry picked from commit cdd95a9625a16827717d8a762eb080334b5ce78a)
-
-###### Motivation for this change
-
-Backport #88206.
-
-##### Testing status
-
-| platform | attribute | status | tester |
-| --- | --- | --- | --- |
-| x86_64 | chromium | :heavy_check_mark: | @Frostman  |
-| x86_64 | nixosTests.chromium | :heavy_check_mark: | @Frostman |
-| x86_64 | google-chrome | :white_check_mark: | @primeos |
-| aarch64 | chromium | - | - |
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88364
-base-commit: 7063fb7f645c653d614efa42df4a6bd3a2a4a8dc
+ .../networking/browsers/chromium/common.nix    |  7 ++-----
+ .../networking/browsers/chromium/default.nix   |  6 +-----
+ .../browsers/chromium/upstream-info.nix        | 18 +++++++++---------
+ 3 files changed, 12 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 585a5f49df37..9f7583b1ef5c 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -149,13 +149,10 @@ let
+       #
+       # ++ optionals (channel == "dev") [ ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" ) ]
+       # ++ optional (versionRange "68" "72") ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" )
+-    ] ++ optionals (useVaapi) ([
++    ] ++ optionals (useVaapi) [
+       # source: https://aur.archlinux.org/cgit/aur.git/tree/vaapi-fix.patch?h=chromium-vaapi
+       ./patches/vaapi-fix.patch
+-    ] ++ optionals (versionRange "81" "82") [
+-      (githubPatch "5b2ff215473e0526b5b24aeff4ad90d369b21c75" "0n00vh8wfpn2ay5fqsxcsx0zadnv7mihm72bcvnrfzh75nzbg902")
+-      (githubPatch "98e343ab369e4262511b5fce547728e3e5eefba8" "00wwp653jk0k0yvix00vr7ymgck9dj7fxjwx4nc67ynn84dh6064")
+-    ]);
++    ];
+ 
+     postPatch = ''
+       # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index c66acac12c38..9e505f472f09 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -20,9 +20,7 @@
+ }:
+ 
+ let
+-  llvmPackages = if channel != "stable"
+-    then llvmPackages_10
+-    else llvmPackages_9;
++  llvmPackages = llvmPackages_10;
+   stdenv = llvmPackages.stdenv;
+ 
+   callPackage = newScope chromium;
+@@ -34,8 +32,6 @@ let
+ 
+     mkChromiumDerivation = callPackage ./common.nix ({
+       inherit gnome gnomeSupport gnomeKeyringSupport proprietaryCodecs cupsSupport pulseSupport useVaapi useOzone;
+-      gnChromium = gn;
+-    } // lib.optionalAttrs (channel != "stable") {
+       # TODO: Remove after we can update gn for the stable channel (backward incompatible changes):
+       gnChromium = gn.overrideAttrs (oldAttrs: {
+         version = "2020-03-23";
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index defb58822a03..13b501d26990 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,18 +1,18 @@
+ # This file is autogenerated from update.sh in the same directory.
+ {
+   beta = {
+-    sha256 = "0z9p4v5mkinf7hbdagh4bz6ymqjxg3df3wjpvm201ilzzngmjqz1";
+-    sha256bin64 = "1srvlirhnynh0q2a17p8z13p7r54z0cchh1d1h07hqljnwmsf8qj";
+-    version = "83.0.4103.34";
++    sha256 = "1g052h8g458qx04wbkz93j7hciw12b2b3w93x2849ag69q6g4qa9";
++    sha256bin64 = "0lkjl09vnj2bd1jry3awbg4z34vjnzd88p73a6x7pyrfq079l6vb";
++    version = "83.0.4103.61";
+   };
+   dev = {
+-    sha256 = "178fc112bsbrgj2hss78y8rhnz8hl85fr33gawk9fz88zk5qz7xd";
+-    sha256bin64 = "06qra245l2bbgxc3k04aabkgq1qnzybnrjhrjb25vriv31ji36b1";
+-    version = "84.0.4128.3";
++    sha256 = "0f7m57acv79yzq3yg2xkchqqwisdgjv8h5xngp2i2v2md9jkfkbq";
++    sha256bin64 = "0b0w0nwa64gf99d617idjjgrjym3qc6p9h41kn5r9j2x46lxzply";
++    version = "84.0.4143.2";
+   };
+   stable = {
+-    sha256 = "19kpzmqmld0m0nflx13w9flxfal19msnxhzl3lip1jqih65z4y7l";
+-    sha256bin64 = "0sl4wv7npc3rhi7jgn679hi7j5ykzwpx5dahy78h87yfg4fx84wx";
+-    version = "81.0.4044.138";
++    sha256 = "1g052h8g458qx04wbkz93j7hciw12b2b3w93x2849ag69q6g4qa9";
++    sha256bin64 = "1wji1ak6gi2a7lynxwvgpqsaz7zma9h2b9qbb5x3gzbv2dj37fmd";
++    version = "83.0.4103.61";
+   };
+ }
