@@ -1,16 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Loading zsh-prezto directly from the nix store detrimentally impacts shell initialisation speed
-Date: Wed, 20 May 2020 00:11:04 +0000
-Message-ID: <88217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 81.0.4044.138 -> 83.0.4103.61
+Date: Wed, 20 May 2020 00:12:40 +0000
+Message-ID: <88206.c631157794@nixpkgs.nixlore.dev>
+In-Reply-To: <88206@nixpkgs.nixlore.dev>
+References: <88206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88217
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88206#issuecomment-631157794
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-posting from https://github.com/sorin-ionescu/prezto/issues/1837 for visibility.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/88217
+Built and tested `nixosTests.chromium` and `chromium` on `x86_64-linux`.
