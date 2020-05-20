@@ -1,49 +1,54 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] editorconfig.yml: switch to binary
-Date: Wed, 20 May 2020 15:10:04 +0000
-Message-ID: <88438.patch.2f0c2d4c4533@nixpkgs.nixlore.dev>
-In-Reply-To: <88438@nixpkgs.nixlore.dev>
-References: <88438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libaom: 1.0.0-errata1 -> 2.0.0
+Date: Wed, 20 May 2020 15:16:40 +0000
+Message-ID: <88439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88438/commits/2f0c2d4c4533c17302df0e77e65538500ad5384a
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88439
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/editorconfig.yml | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+###### Testing
 
-diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-index ae21ac43c03e..59bf0fe806ec 100644
---- a/.github/workflows/editorconfig.yml
-+++ b/.github/workflows/editorconfig.yml
-@@ -1,4 +1,4 @@
--name: editorconfig
-+name: actions
- 
- on:
-   pull_request:
-@@ -9,12 +9,14 @@ jobs:
-   editorconfig:
-     runs-on: ubuntu-latest
-     steps:
--    - uses: actions/checkout@master
-+    - uses: actions/checkout@v2
-     - uses: technote-space/get-diff-action@v1.2.8
--    - name: fetch image
--      run: docker pull mstruebing/editorconfig-checker
-     - name: editorconfig check
-+      env:
-+        VERSION: "2.0.4"
-+        OS: "linux"
-+        ARCH: "amd64"
-       run: |
--        docker run --volume="$PWD":/check mstruebing/editorconfig-checker ec \
--          -disable-indentation \
--          ${{ env.GIT_DIFF }}
-+        curl -O -L -C - https://github.com/editorconfig-checker/editorconfig-checker/releases/download/$VERSION/ec-$OS-$ARCH.tar.gz && \
-+        tar xzf ec-$OS-$ARCH.tar.gz && \
-+        ./bin/ec-$OS-$ARCH -disable-indentation ${{ env.GIT_DIFF }}
+Tested using `ffmpeg-full` as well as `aomenc` and `aomdec` directly, LGTM.
+
+###### Motivation for this change
+
+There's finally a new release :)
+
+> 2020-05-07 v2.0.0 "Applejack"
+>   First official release of libaom.
+>   This release includes new real-time mode and SVC support.
+>
+>   - Upgrading:
+>     AOM_SET_POSTPROC, AOM_CODEC_CAP_POSTPROC and AOM_CODEC_USE_POSTPROC are
+>     removed.
+>
+>     AOM_SET_DBG_* is removed.
+>
+>     Multi-resolution encoding is removed.
+>
+>     put_frame and put_slice callbacks are removed.
+>
+>   - Enhancements:
+>     Full-sweep document update for codec controls.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88439
+base-commit: 8a77c900ddf7477e5e2ffbdb41008f37f4ef0188
