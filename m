@@ -1,33 +1,39 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renderdoc: 1.7 -> 1.8
-Date: Wed, 20 May 2020 21:19:33 +0000
-Message-ID: <88457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renderdoc: 1.7 -> 1.8
+Date: Wed, 20 May 2020 21:19:34 +0000
+Message-ID: <88457.patch.d1788d1ee17b@nixpkgs.nixlore.dev>
+In-Reply-To: <88457@nixpkgs.nixlore.dev>
+References: <88457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88457/commits/d1788d1ee17b0f10bfdfa3d03a69b01f3afb2e85
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88457
-base-commit: 3e66d4e12e17e0619e618dc12bce21130a436299
+ pkgs/applications/graphics/renderdoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/renderdoc/default.nix b/pkgs/applications/graphics/renderdoc/default.nix
+index bf0b92b6f6d4..2683206c8e4c 100644
+--- a/pkgs/applications/graphics/renderdoc/default.nix
++++ b/pkgs/applications/graphics/renderdoc/default.nix
+@@ -13,14 +13,14 @@ let
+   pythonPackages = python3Packages;
+ in
+ mkDerivation rec {
+-  version = "1.7";
++  version = "1.8";
+   pname = "renderdoc";
+ 
+   src = fetchFromGitHub {
+     owner = "baldurk";
+     repo = "renderdoc";
+     rev = "v${version}";
+-    sha256 = "0r0y0lx48hkyf39pgippsc9q8hdcf57bdva6gx7f35vlhicx5hlz";
++    sha256 = "177j893abplj8wd8j4ava58m1mr7qq8fsffsq0w4hf5xgl5w8fq8";
+   };
+ 
+   buildInputs = [
