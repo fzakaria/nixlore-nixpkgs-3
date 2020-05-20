@@ -1,41 +1,46 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "Jean-Philippe Braun" <eon@patapon.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pre-commit: use buildPythonPackage
-Date: Wed, 20 May 2020 10:31:21 +0000
-Message-ID: <88367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pre-commit: use buildPythonPackage
+Date: Wed, 20 May 2020 10:31:22 +0000
+Message-ID: <88367.patch.15da907633f9@nixpkgs.nixlore.dev>
+In-Reply-To: <88367@nixpkgs.nixlore.dev>
+References: <88367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88367/commits/15da907633f98cd2829481fdac424e308dd30577
 X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Allows to build a python env with pre_commit module:
-```
-python3.withPackages(p: [p.pre-commit])
-```
+
+  python3.withPackages(p: [p.pre-commit])
+
 pre-commit is already converted to an application in `git-and-tools/default.nix`:
-```
-pre-commit = pkgs.python3Packages.toPythonApplication pkgs.python3Packages.pre-commit;
-```
+
+  pre-commit = pkgs.python3Packages.toPythonApplication pkgs.python3Packages.pre-commit;
+
 So that it can still be installed as a standalone application.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88367
-base-commit: 8c9fe503e48d9734d6eaf72296f924d6df8379de
+ pkgs/development/python-modules/pre-commit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pre-commit/default.nix b/pkgs/development/python-modules/pre-commit/default.nix
+index 27673b151116..6d0a7d301ede 100644
+--- a/pkgs/development/python-modules/pre-commit/default.nix
++++ b/pkgs/development/python-modules/pre-commit/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchPypi, buildPythonApplication, pythonOlder
++{ lib, fetchPypi, buildPythonPackage, pythonOlder
+ , aspy-yaml
+ , cached-property
+ , cfgv
+@@ -13,7 +13,7 @@
+ , virtualenv
+ }:
+ 
+-buildPythonApplication rec {
++buildPythonPackage rec {
+   pname = "pre-commit";
+   version = "1.21.0";
+ 
