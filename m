@@ -1,15 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add `enableSound` parameter to `dwarf-fortress` derivation
-Date: Tue, 19 May 2020 21:58:20 +0000
-Message-ID: <87915.c631105707@nixpkgs.nixlore.dev>
-In-Reply-To: <87915@nixpkgs.nixlore.dev>
-References: <87915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] htmlbeautifier: init at 1.3.1
+Date: Wed, 20 May 2020 00:21:58 +0000
+Message-ID: <87928.c631160764@nixpkgs.nixlore.dev>
+In-Reply-To: <87928@nixpkgs.nixlore.dev>
+References: <87928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87915#issuecomment-631105707
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87928#issuecomment-631160764
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need someone with write access to merge it. To be honest, I'm not sure how to attract their attention from this side... let's give it a day and see what happens.
+Sorry, I can't be of help... I'm not a `ruby` guy :disappointed:
