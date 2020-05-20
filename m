@@ -1,48 +1,44 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy: Remove bootstrap python from closure
-Date: Wed, 20 May 2020 23:09:04 +0000
-Message-ID: <88454.c631784490@nixpkgs.nixlore.dev>
-In-Reply-To: <88454@nixpkgs.nixlore.dev>
-References: <88454@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/8]_ocamlPackages.mirage-crypto_0.6.2_=E2=86=92_0.7.0_a?= =?utf-8?q?nd_updated/new_dependencies?=
+Date: Wed, 20 May 2020 23:13:27 +0000
+Message-ID: <88467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88454#issuecomment-631784490
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88467
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, [the dependencies](https://gist.github.com/emilazy/0d6c335597bdf6fb248aea524bc676b3) are from shebang lines in various stdlib files that can be executed directly (the ROT-13 module functions stand-alone, the CGI module outputs test data when ran as a script, etc.). There are a lot of these that reference `#!/usr/bin/env python3` currently that aren't getting patched out, too. An alternate approach would be patching them correctly; something like:
+###### Motivation for this change
 
-```diff
-diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
-index 888c79b16dc..09a5fd60843 100644
---- a/pkgs/development/interpreters/python/pypy/default.nix
-+++ b/pkgs/development/interpreters/python/pypy/default.nix
-@@ -53,9 +53,6 @@ in with passthru; stdenv.mkDerivation rec {
- 
-   hardeningDisable = optional stdenv.isi686 "pic";
- 
--  # Remove bootstrap python from closure
--  dontPatchShebangs = true;
--
-   C_INCLUDE_PATH = makeSearchPathOutput "dev" "include" buildInputs;
-   LIBRARY_PATH = makeLibraryPath buildInputs;
-   LD_LIBRARY_PATH = makeLibraryPath (filter (x : x.outPath != stdenv.cc.libc.outPath or "") buildInputs);
-@@ -150,6 +147,13 @@ in with passthru; stdenv.mkDerivation rec {
-     cp ${../sitecustomize.py} $out/lib/${libPrefix}/${sitePackages}/sitecustomize.py
-   '';
- 
-+  preFixup = ''
-+    # Fix shebangs in standard library files to avoid bringing the
-+    # bootstrap Python into the package closure.
-+    find $out/lib/${libPrefix} -name '*.py' \
-+      -exec sed -i "1 s|^#!.*/python[23]\?$|#!$out/bin/${executable}|" {} ';'
-+  '';
-+
-   inherit passthru;
-   enableParallelBuilding = true;  # almost no parallelization without STM
- 
- ```
+New mirage-crypto release.
 
-(Untested since I don't feel like staring at a Mandelbrot set for several hours right now...)
+###### Things done
+
+* Removed `cpuAcceleration` argument of `mirage-crypto` (now acceleration support is checked at runtime and the compile time switch has been removed as it is obsolete now)
+* Packaged new dependency `mirage-unix` and the new packages it requires:
+  * `io-page-unix` (also updated `io-page`)
+  * `mirage-runtime` (added in mirage-subfolder in case we want to package the other packages of that repository)
+  * `functoria-runtime` (also updated `functoria`)
+* Updated `eqaf`, since build fails with 0.6 (0.7 also introduces tests which require `crowbar`, I'll work on packaging `crowbar` in the near future)
+
+Sorry for the big PR, unfortunately more or less required due to the big changes in the release.
+
+cc @vbgl
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88467
+base-commit: 9dfcff3a1c98bf4b0b3366fe1e02893e01d48da5
