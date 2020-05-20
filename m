@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] editorconfig.yml: switch to binary
-Date: Wed, 20 May 2020 15:22:20 +0000
-Message-ID: <88438.merged.1589988140@nixpkgs.nixlore.dev>
-In-Reply-To: <88438@nixpkgs.nixlore.dev>
-References: <88438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_10: 10.0.0 -> 10.0.1
+Date: Wed, 20 May 2020 15:26:16 +0000
+Message-ID: <88248.rc428103141@nixpkgs.nixlore.dev>
+In-Reply-To: <88248.rc427911146@nixpkgs.nixlore.dev>
+References: <88248@nixpkgs.nixlore.dev> <88248.rc427911146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88438
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88248#discussion_r428103141
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba0a9d43211338b9d12aeaced72b00e37423502e.
+> diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
+> @@ -5,13 +5,25 @@
+> [...]
+> -  version = release_version; # differentiating these (variables) is important for rc's
+> +  release_version = "10.0.1";
+> +  candidate = "rc1";
+> +  version = "${release_version}-${candidate}"; # differentiating these (variables) is important for RCs
+>    targetConfig = stdenv.targetPlatform.config;
+>  
+> -  fetch = name: sha256: fetchurl {
+> -    url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-${release_version}/${name}-${version}.src.tar.xz";
+
+This is now moot, as the split tarballs are back...
