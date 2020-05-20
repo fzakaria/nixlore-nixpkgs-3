@@ -1,15 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: libspiro-0.5.20150702: 1 advisory
-Date: Wed, 20 May 2020 10:01:17 +0000
-Message-ID: <88347.c631375673@nixpkgs.nixlore.dev>
-In-Reply-To: <88347@nixpkgs.nixlore.dev>
-References: <88347@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 84: libssh-0.8.8: 1 advisory
+Date: Wed, 20 May 2020 10:01:19 +0000
+Message-ID: <88348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88347#issuecomment-631375673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88348
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #77262
+[search](https://search.nix.gsc.io/?q=libssh&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libssh+in%3Apath&type=Code)
+
+* [ ] [CVE-2020-1730](https://nvd.nist.gov/vuln/detail/CVE-2020-1730) CVSSv3=7.5 (nixos-19.09)
+
+Scanned versions: nixos-19.09: 31dcaa5eb67. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88348
