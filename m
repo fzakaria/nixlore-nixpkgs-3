@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pico-8: init at 0.1.12c
-Date: Tue, 19 May 2020 15:22:02 +0000
-Message-ID: <84999.c630893700@nixpkgs.nixlore.dev>
-In-Reply-To: <84999@nixpkgs.nixlore.dev>
-References: <84999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texmacs: 1.99.11 -> 1.99.13
+Date: Wed, 20 May 2020 09:01:31 +0000
+Message-ID: <84816.c631342771@nixpkgs.nixlore.dev>
+In-Reply-To: <84816@nixpkgs.nixlore.dev>
+References: <84816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84999#issuecomment-630893700
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84816#issuecomment-631342771
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and bumped version.
+@roconnor This is a pretty straight forward update. Can I do anything to move this along?
