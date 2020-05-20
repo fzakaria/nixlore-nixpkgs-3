@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gobject-introspection: clean-ups & build docs
-Date: Wed, 20 May 2020 16:17:49 +0000
-Message-ID: <87904.rc428139913@nixpkgs.nixlore.dev>
-In-Reply-To: <87904.rc426461405@nixpkgs.nixlore.dev>
-References: <87904@nixpkgs.nixlore.dev> <87904.rc426461405@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F11:_8.11.1_=E2=86=92_8.11.2?=
+Date: Wed, 20 May 2020 17:21:44 +0000
+Message-ID: <87877.merged.1589995304@nixpkgs.nixlore.dev>
+In-Reply-To: <87877@nixpkgs.nixlore.dev>
+References: <87877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87904#discussion_r428139913
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87877
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-> @@ -59,19 +59,22 @@ stdenv.mkDerivation rec {
-> [...]
-> +    python3
-> +    setupHook # move .gir files
->    ];
->  
->    buildInputs = [
-> -    flex
-> -    bison
->      python3
-
-Build scripts need build python and some gobject utils are written in python so they need host python.
+Merged into master as 48f0d8b3c8678185420231e8cda1139794325dee.
