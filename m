@@ -1,19 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/nsswitch cleanup nss modules
-Date: Wed, 20 May 2020 12:50:09 +0000
-Message-ID: <87016.c631453065@nixpkgs.nixlore.dev>
-In-Reply-To: <87016@nixpkgs.nixlore.dev>
-References: <87016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archivemount: 0.8.12 -> 0.9.1
+Date: Wed, 20 May 2020 16:44:20 +0000
+Message-ID: <86790.r415525940@nixpkgs.nixlore.dev>
+In-Reply-To: <86790@nixpkgs.nixlore.dev>
+References: <86790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016#issuecomment-631453065
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86790#pullrequestreview-415525940
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have disabled nscd because I do not want to erase the boundary between Linux network namespaces when it comes to DNS — otherwise the requests from nscd-aware applications originate from the nscd namespace rather than the application namespace. (Here are the relevant bits of my config: https://github.com/NixOS/nixpkgs/issues/52411#issuecomment-450634952.) I know that this disables some systemd-based name resolution and I'm OK with that since I never encounter such names.
+Approved.
 
-I'd suggest this edit:
+LGTM, builds and successfully mounted a random `.tar.gz` I had lying around :)
 
-> NSS modules from system.nssModules (/nix/store/…) will not be loaded unless nscd is enabled. Disabling nscd breaks systemd dynamic user lookup and container hostname resolution. To enable nscd, do not set services.nscd.enable = false; to proceed without nscd, set system.nssModules = lib.mkForce [ ].
+Reviewed-by: puzzlewolf <puzzlewolf@users.noreply.github.com>
