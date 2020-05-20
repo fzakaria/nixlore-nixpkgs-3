@@ -1,36 +1,50 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] earlyoom: patch absolute dbus path and make nixos module up to date
-Date: Wed, 20 May 2020 16:43:15 +0000
-Message-ID: <88443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] earlyoom: patch absolute path of dbus-send
+Date: Wed, 20 May 2020 16:43:16 +0000
+Message-ID: <88443.patch.fa5b032c4fba@nixpkgs.nixlore.dev>
+In-Reply-To: <88443@nixpkgs.nixlore.dev>
+References: <88443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88443/commits/fa5b032c4fbaf9c6d31cae0b6c252786f35ce126
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`earlyoom` v1.6 replaces old notification logic with `dbus-send` / `systembus-notify`. (See [Changelog](https://github.com/rfjakob/earlyoom/tree/v1.6#changelog).)
-But dbus path is not patched and options of nixos/earlyoom is not up to date.
-
-Related: #88441
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - Not changed.
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88443
-base-commit: f1d9510c991daad405ce17f5a4ca38b2db5146a9
+ pkgs/os-specific/linux/earlyoom/default.nix         |  2 ++
+ pkgs/os-specific/linux/earlyoom/fix-dbus-path.patch | 11 +++++++++++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/earlyoom/fix-dbus-path.patch
+
+diff --git a/pkgs/os-specific/linux/earlyoom/default.nix b/pkgs/os-specific/linux/earlyoom/default.nix
+index 2e0f5ef78330..8233c065c2b4 100644
+--- a/pkgs/os-specific/linux/earlyoom/default.nix
++++ b/pkgs/os-specific/linux/earlyoom/default.nix
+@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = stdenv.lib.optionals withManpage [ pandoc installShellFiles ];
+ 
++  patches = [ ./fix-dbus-path.patch ];
++
+   makeFlags = [ "VERSION=${version}" ];
+ 
+   installPhase = ''
+diff --git a/pkgs/os-specific/linux/earlyoom/fix-dbus-path.patch b/pkgs/os-specific/linux/earlyoom/fix-dbus-path.patch
+new file mode 100644
+index 000000000000..e1c10cf82f96
+--- /dev/null
++++ b/pkgs/os-specific/linux/earlyoom/fix-dbus-path.patch
+@@ -0,0 +1,11 @@
++--- a/kill.c
+++++ b/kill.c
++@@ -55,7 +55,7 @@ static void notify(const char* summary, const char* body)
++     }
++     // Complete command line looks like this:
++     // dbus-send --system / net.nuetzlich.SystemNotifications.Notify 'string:summary text' 'string:and body text'
++-    execl("/usr/bin/dbus-send", "dbus-send", "--system", "/", "net.nuetzlich.SystemNotifications.Notify",
+++    execlp("dbus-send", "dbus-send", "--system", "/", "net.nuetzlich.SystemNotifications.Notify",
++         summary2, body2, NULL);
++     warn("notify: exec failed: %s\n", strerror(errno));
++     exit(1);
