@@ -1,40 +1,75 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] WIP: gobject-introspection: Support cross
-Date: Wed, 20 May 2020 00:57:49 +0000
-Message-ID: <88222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] prelink: Switch to version with extra cross features
+Date: Wed, 20 May 2020 00:57:50 +0000
+Message-ID: <88222.patch.cc99eefd67ec@nixpkgs.nixlore.dev>
+In-Reply-To: <88222@nixpkgs.nixlore.dev>
+References: <88222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88222/commits/cc99eefd67ecda218742c1c5bfb47dc72927965c
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The idea is to build the python tools separate from the C bits, and the python tools are run natively (including C extension module, in particular), but the C bits are either the installed library, or tools that must be run with an emulator (during cross compilation) and in both cases are non-native.
-
-I need to still need to wrap the two together for downstream consumption, and I am also debating exactly how I'd like to do that.
-
-CC @jtojnar @samueldr
-
-Upstream issue: https://gitlab.gnome.org/GNOME/gobject-introspection/-/issues/337
-Upstream PR: https://gitlab.gnome.org/GNOME/gobject-introspection/-/merge_requests/224
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is from the Yocto Project, and contains maintainence to the
+original work + newer cross features. (There separate brances for each
+to distinguish.)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88222
-base-commit: 13231517a293eb0b835d1e12dffceeffdb1d472d
+ .../tools/misc/prelink/default.nix            | 38 +++++++++++++------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/prelink/default.nix b/pkgs/development/tools/misc/prelink/default.nix
+index 5d7ca75de322..c6c636cfba78 100644
+--- a/pkgs/development/tools/misc/prelink/default.nix
++++ b/pkgs/development/tools/misc/prelink/default.nix
+@@ -1,23 +1,37 @@
+-{ stdenv, fetchurl, libelf }:
++{ stdenv, fetchgit, autoreconfHook
++, libelf, libiberty
++}:
+ 
+-let
+-  version = "20130503";
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "prelink";
+-  inherit version;
++  version = "2019-6-24-" + stdenv.lib.substring 0 7 src.rev;
++
++  src = fetchgit {
++    url = "https://git.yoctoproject.org/git/prelink-cross";
++    branchName = "cross_prelink";
++    rev = "f9975537dbfd9ade0fc813bd5cf5fcbe41753a37";
++    sha256 = "15x1p6x9wndbjqaajhmg5nd4rcg805blixwm0l0jaiqbi9kfiprv";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
+ 
+   buildInputs = [
+-    libelf stdenv.cc.libc (stdenv.lib.getOutput "static" stdenv.cc.libc)
++    stdenv.cc.libc (stdenv.lib.getOutput "static" stdenv.cc.libc)
++    libelf libiberty
+   ];
+ 
+-  src = fetchurl {
+-    url = "https://people.redhat.com/jakub/prelink/prelink-${version}.tar.bz2";
+-    sha256 = "1w20f6ilqrz8ca51qhrn1n13h7q1r34k09g33d6l2vwvbrhcffb3";
+-  };
++  # There are some failures to investigate
++  doCheck = false;
++
++  preCheck = ''
++    patchShebangs --build testsuite
++  '';
+ 
+   meta = {
+-    homepage = "https://people.redhat.com/jakub/prelink/";
++    homepage = "https://wiki.yoctoproject.org/wiki/Cross-Prelink";
++    #homepage = "https://people.redhat.com/jakub/prelink/";
+     license = "GPL";
+     description = "ELF prelinking utility to speed up dynamic linking";
+     platforms = stdenv.lib.platforms.linux;
