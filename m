@@ -1,43 +1,36 @@
-From: "Jason Miller" <aidenn0@geocities.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnucash: Add libdbiDrivers env var to wrapper
-Date: Wed, 20 May 2020 16:42:08 +0000
-Message-ID: <88442.patch.93d4bf540653@nixpkgs.nixlore.dev>
-In-Reply-To: <88442@nixpkgs.nixlore.dev>
-References: <88442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] earlyoom: patch absolute dbus path and make nixos module up to date
+Date: Wed, 20 May 2020 16:43:15 +0000
+Message-ID: <88443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88442/commits/93d4bf5406535c396d1c8adb9ea4176babb80a63
-X-GitHub-Login: jasom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88443
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GNU Cash package clearly *wants* to be able to use the libdbi
-backends, since it pulls them in as dependencies.  However, you can only
-open xml formatted GNU cash files.
+###### Motivation for this change
+`earlyoom` v1.6 replaces old notification logic with `dbus-send` / `systembus-notify`. (See [Changelog](https://github.com/rfjakob/earlyoom/tree/v1.6#changelog).)
+But dbus path is not patched and options of nixos/earlyoom is not up to date.
 
-The CMake scripts hard-code the DVD path to be basically
-<PATH_OF_LIBDBI>/dbd.  However GNU Cash does check the environment
-variable GNC_DBD_DIR, so I set that environment variable in the wrapper
-script.
+Related: #88441
 
-With this change, you should be able to e.g. "Save As" in the sqlite
-format.
+###### Things done
 
-Fixes issue #57445
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - Not changed.
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/office/gnucash/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
-index a8630381ebf2..641d400886f9 100644
---- a/pkgs/applications/office/gnucash/default.nix
-+++ b/pkgs/applications/office/gnucash/default.nix
-@@ -65,6 +65,7 @@ stdenv.mkDerivation rec {
-       --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/${pname}-${version}" \
-       --prefix XDG_DATA_DIRS : "${hicolor-icon-theme}/share" \
-       --prefix PERL5LIB ":" "$PERL5LIB" \
-+      --set GNC_DBD_DIR ${libdbiDrivers}/lib/dbd \
-       --prefix GIO_EXTRA_MODULES : "${stdenv.lib.getLib dconf}/lib/gio/modules"
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/88443
+base-commit: f1d9510c991daad405ce17f5a4ca38b2db5146a9
