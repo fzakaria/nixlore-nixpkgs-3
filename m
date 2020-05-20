@@ -1,72 +1,60 @@
 From: "puzzlewolf" <mail@nora.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ignition-math: remove
-Date: Wed, 20 May 2020 22:40:03 +0000
-Message-ID: <88466.patch.f9622e301153@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] maintainers: remove pxc
+Date: Wed, 20 May 2020 22:40:04 +0000
+Message-ID: <88466.patch.3b26ba8b91ec@nixpkgs.nixlore.dev>
 In-Reply-To: <88466@nixpkgs.nixlore.dev>
 References: <88466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88466/commits/f9622e301153225461789af876d8c9658ca26ee1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88466/commits/3b26ba8b91ecbd65ab3eb7c528aea81d243c7c64
 X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/ignition-math/default.nix       | 27 -------------------
- pkgs/top-level/all-packages.nix               |  8 ------
- 2 files changed, 35 deletions(-)
- delete mode 100644 pkgs/development/libraries/ignition-math/default.nix
+ maintainers/maintainer-list.nix                               | 4 ----
+ pkgs/applications/science/robotics/qgroundcontrol/default.nix | 2 +-
+ pkgs/tools/filesystems/genromfs/default.nix                   | 2 +-
+ 3 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/ignition-math/default.nix b/pkgs/development/libraries/ignition-math/default.nix
-deleted file mode 100644
-index df4c3230b961..000000000000
---- a/pkgs/development/libraries/ignition-math/default.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{ stdenv, fetchurl, cmake }:
--
--let
--  version = "2.6.0";
--in
--stdenv.mkDerivation {
--  pname = "ign-math2";
--  inherit version;
--
--  src = fetchurl {
--    url = "http://gazebosim.org/distributions/ign-math/releases/ignition-math2-${version}.tar.bz2";
--    sha256 = "1d4naq0zp704c7ckj2wwmhplxmwkvcs1jib8bklnnd09lhg9j92j";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7163f1a9f2c2..1f6d28c2190e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6302,10 +6302,6 @@
+     githubId = 23097564;
+     name = "Nora Widdecke";
+   };
+-  pxc = {
+-    email = "patrick.callahan@latitudeengineering.com";
+-    name = "Patrick Callahan";
 -  };
--
--  buildInputs = [ cmake ];
--  preConfigure = ''
--    cmakeFlags="$cmakeFlags -DCMAKE_INSTALL_INCLUDEDIR=include -DCMAKE_INSTALL_LIBDIR=lib"
--  '';
--
--  meta = with stdenv.lib; {
--    homepage = "https://ignitionrobotics.org/libraries/math";
--    description = "Math library by Ingition Robotics, created for the Gazebo project";
--    license = licenses.asl20;
+   pyrolagus = {
+     email = "pyrolagus@gmail.com";
+     github = "PyroLagus";
+diff --git a/pkgs/applications/science/robotics/qgroundcontrol/default.nix b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
+index c17ffb001182..1f9d43b33521 100644
+--- a/pkgs/applications/science/robotics/qgroundcontrol/default.nix
++++ b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
+@@ -70,6 +70,6 @@ mkDerivation rec {
+     homepage = "http://qgroundcontrol.org/";
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
 -    maintainers = with maintainers; [ pxc ];
--    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3b446bd6a7f6..09d70b543d29 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4259,14 +4259,6 @@ in
-       irods
-       irods-icommands;
- 
--  ignition = recurseIntoAttrs {
--
--    math = callPackage ../development/libraries/ignition-math { };
--
--    math2 = ignition.math;
--  };
--
--
-   ihaskell = callPackage ../development/tools/haskell/ihaskell/wrapper.nix {
-     inherit (haskellPackages) ghcWithPackages;
- 
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/tools/filesystems/genromfs/default.nix b/pkgs/tools/filesystems/genromfs/default.nix
+index d9d97a424bdd..4adf124d529f 100644
+--- a/pkgs/tools/filesystems/genromfs/default.nix
++++ b/pkgs/tools/filesystems/genromfs/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     homepage = "http://romfs.sourceforge.net/";
+     description = "Tool for creating romfs file system images";
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ pxc ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.all;
+   };
+ }
