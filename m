@@ -1,33 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nauty: 26r12 -> 27r1
-Date: Wed, 20 May 2020 13:00:15 +0000
-Message-ID: <88428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nauty: add meta.changelog
+Date: Wed, 20 May 2020 13:00:16 +0000
+Message-ID: <88428.patch.a276c4485c28@nixpkgs.nixlore.dev>
+In-Reply-To: <88428@nixpkgs.nixlore.dev>
+References: <88428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88428/commits/a276c4485c282a8978e7b6da708b619d45719ca5
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump. Changes: http://pallini.di.uniroma1.it/changes24-27.txt.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88428
-base-commit: fa65afd3ee6fffc909793c939273b629e85984b5
+ pkgs/applications/science/math/nauty/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/science/math/nauty/default.nix b/pkgs/applications/science/math/nauty/default.nix
+index 64cc4a9aa003..dd40430d6ef8 100644
+--- a/pkgs/applications/science/math/nauty/default.nix
++++ b/pkgs/applications/science/math/nauty/default.nix
+@@ -37,6 +37,10 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ raskin timokau ];
+     platforms = platforms.unix;
++    # I'm not sure if the filename will remain the same for future changelog or
++    # if it will track changes to minor releases. Lets see. Better than nothing
++    # in any case.
++    changelog = "http://pallini.di.uniroma1.it/changes24-27.txt";
+     homepage = "http://pallini.di.uniroma1.it/";
+   };
+ }
