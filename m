@@ -1,39 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mostafahussein" <mostafahussein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: fix build
-Date: Wed, 20 May 2020 08:59:24 +0000
-Message-ID: <88111.c631341549@nixpkgs.nixlore.dev>
-In-Reply-To: <88111@nixpkgs.nixlore.dev>
-References: <88111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 81.0.4044.138 -> 83.0.4103.61
+Date: Wed, 20 May 2020 09:01:11 +0000
+Message-ID: <88206.c631342567@nixpkgs.nixlore.dev>
+In-Reply-To: <88206@nixpkgs.nixlore.dev>
+References: <88206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88111#issuecomment-631341549
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88206#issuecomment-631342567
+X-GitHub-Login: mostafahussein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisection leads me to
-```commit c71ab32a678a98ce1ec069956bc55d6ea606f55c
-Author: John Ericson <John.Ericson@Obsidian.Systems>
-Date:   Mon Apr 27 22:39:58 2020 -0400
-
-    pkg-config-wrapper: Init
-    
-    This fixes longstanding build issues
-
- pkgs/build-support/pkg-config-wrapper/add-flags.sh |  12 +++
- pkgs/build-support/pkg-config-wrapper/default.nix  | 117 +++++++++++++++++++++
- .../pkg-config-wrapper/pkg-config-wrapper.sh       |  21 ++++
- .../build-support/pkg-config-wrapper/setup-hook.sh |  29 +++++
- .../python-modules/pkgconfig/default.nix           |   2 +-
- pkgs/development/tools/misc/pkg-config/default.nix |   2 -
- .../tools/misc/pkg-config/setup-hook.sh            |   6 --
- pkgs/test/cross/default.nix                        |  14 +++
- pkgs/top-level/all-packages.nix                    |  17 ++-
- 9 files changed, 208 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/build-support/pkg-config-wrapper/add-flags.sh
- create mode 100644 pkgs/build-support/pkg-config-wrapper/default.nix
- create mode 100644 pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh
- create mode 100644 pkgs/build-support/pkg-config-wrapper/setup-hook.sh
- delete mode 100644 pkgs/development/tools/misc/pkg-config/setup-hook.sh
+It takes a lot of time in these steps:
 ```
+ninja: Entering directory `out/Release'
+[1406/1406] LINK ./mksnapshot_without_compiler.stampdtp.stamp.stamporm_v8.oKKable.o
+ninja: Entering directory `out/Release'
+[3/3] LINK ./chrome_sandboxome_sandbox/sandbox.o_linux.o
+ninja: Entering directory `out/Release'
+```
+it took 2 hours until now and I am still waiting
+Also, the process itself needs a lot of disk space until now it took more than 4GB which is not normal for installing an application. Is there a better way to follow in order to install the latest version of chromium?
+
+I am using the latest version of the OS itself with the latest kernel
