@@ -1,20 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 84: openconnect-8.05: 1 advisory
-Date: Wed, 20 May 2020 10:01:31 +0000
-Message-ID: <88356@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 84: opencv-4.1.2: 1 advisory
+Date: Wed, 20 May 2020 10:01:33 +0000
+Message-ID: <88357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88357
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=openconnect&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=openconnect+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=opencv&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=opencv+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-12105](https://nvd.nist.gov/vuln/detail/CVE-2020-12105) CVSSv3=5.9 (nixos-19.09, nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-5064](https://nvd.nist.gov/vuln/detail/CVE-2019-5064) CVSSv3=8.8 (nixos-20.03)
 
-Scanned versions: nixos-19.09: 31dcaa5eb67; nixos-20.03: 82b5f87fcc7; nixos-unstable: 0f5ce2fac0c. May contain false positives.
+Scanned versions: nixos-20.03: 82b5f87fcc7. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/88356
+GitHub: https://github.com/NixOS/nixpkgs/issues/88357
