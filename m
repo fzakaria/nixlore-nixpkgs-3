@@ -1,23 +1,32 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minecraft-server: add fifo controll and stop warning
-Date: Wed, 20 May 2020 21:33:59 +0000
-Message-ID: <88432.rc428320381@nixpkgs.nixlore.dev>
-In-Reply-To: <88432.patch.220c91cefc2f@nixpkgs.nixlore.dev>
-References: <88432@nixpkgs.nixlore.dev> <88432.patch.220c91cefc2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] babashka: 0.0.94 -> 0.0.97
+Date: Wed, 20 May 2020 21:36:04 +0000
+Message-ID: <88459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88432#discussion_r428320381
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88459
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
-> @@ -180,6 +206,9 @@ in {
->          Restart = "always";
->          User = "minecraft";
->          WorkingDirectory = cfg.dataDir;
-> +      } // optionalAttrs (cfg.fifo != null) {
-> +        StandardInput = "socket";
+###### Motivation for this change
+Version bump
 
-From what I know about systemd sockets, this will only work when the service has been activated by the socket itself? I believe with this setting, doing `systemctl restart minecraft-server` should fail, since it wasn't activated by the socket.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88459
+base-commit: 3e66d4e12e17e0619e618dc12bce21130a436299
