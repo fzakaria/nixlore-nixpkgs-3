@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez-alsa: fix installation of D-Bus policy and alsa config
-Date: Tue, 19 May 2020 11:48:07 +0000
-Message-ID: <85991.merged.1589888887@nixpkgs.nixlore.dev>
-In-Reply-To: <85991@nixpkgs.nixlore.dev>
-References: <85991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireguard: test against multiple kernel versions
+Date: Wed, 20 May 2020 10:05:53 +0000
+Message-ID: <86055.c631378221@nixpkgs.nixlore.dev>
+In-Reply-To: <86055@nixpkgs.nixlore.dev>
+References: <86055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85991
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86055#issuecomment-631378221
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b2dc0f07e1ede3be7deb273465149f4373bbbec.
+@Mic92 can we merge this?
