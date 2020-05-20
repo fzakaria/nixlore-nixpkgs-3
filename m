@@ -1,60 +1,49 @@
-From: "photonsphere-org" <photonsphere-org@users.noreply.github.com>
+From: "pstch" <pstch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KMyMoney crashes with coredump at start
-Date: Wed, 20 May 2020 13:50:44 +0000
-Message-ID: <88433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/haproxy: add reloading support, use upstream service hardening
+Date: Wed, 20 May 2020 13:51:01 +0000
+Message-ID: <88434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88433
-X-GitHub-Login: photonsphere-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88434
+X-GitHub-Login: pstch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The program core dumps when started. Always.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Open a terminal window;
-2. $ kmymoney
-Illegal instruction (core dumped)
+The current systemd service for haproxy doesn't support reloading. Reloading is useful for haproxy as it allows changing the configuration or updating the SSL certificates without losing the reverse proxy state (open connections, backend status, etc), and without missing requests during the restart time. Additionally, upstream recommends several configuration changes to the systemd service, mostly related to hardening, that are not used in the current systemd service.
 
-**Expected behavior**
-Program starts and displays its GUI.
+###### Things done
 
-**Screenshots**
-It simply prints the message 'Illegal instruction (core dumped)' in the terminal window.
+ - Update the systemd service using the [example provided by upstream](https://github.com/haproxy/haproxy/blob/master/contrib/systemd/haproxy.service.in)
+   + Enable `reloadIfChanged` by default
+   + Store PID file in `/run/haproxy/haproxy.pid`
+   + Add `ExecReload` commands for seamless reloading
+   + Consider `143` as a success exit code
+   + Change `Restart` to `always`
+   + Add hardening options (`NoNewPrivileges`,`Protect*` and `SystemCallFilter`)
+ - Add new tests for the reload feature
+   + Check that `systemctl reload haproxy` succeeds
+   + Check that no HTTP requests are lost during reloading
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-Tried uninstall and reinstall. And a reboot. The program did work before.
+###### Possible improvements/changes
 
-System log:
-
-mei 20 15:41:24 sapientia kernel: traps: .kmymoney-wrapp[5083] trap invalid opcode ip:7f0d99f59ff2 sp:7ffef94b45e8 error:0 in libmpir.so.23.0.3[7f0d99f08000+58000]
-mei 20 15:41:24 sapientia systemd[1]: Created slice system-systemd\x2dcoredump.slice.
-mei 20 15:41:24 sapientia systemd[1]: Started Process Core Dump (PID 5085/UID 0).
-mei 20 15:41:25 sapientia systemd-coredump[5086]: Process 5083 (.kmymoney-wrapp) of user 1000 dumped core.
-mei 20 15:41:25 sapientia systemd[1]: systemd-coredump@0-5085-0.service: Succeeded.
-
-**Notify maintainers**
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.41, NixOS, 20.03.1917.82b5f87fcc7 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.03.1917.82b5f87fcc7"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+ - Changing back `Restart` to `on-failure`, to preserve existing semantics
+ - Not enabling `reloadIfChanged` by default, to preserve existing semantics
+ - The reload test may be a bit fragile currently, I can try to improve it if needed.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/88433
+GitHub: https://github.com/NixOS/nixpkgs/pull/88434
+base-commit: 4cd605f3ca0dffe481e9aad8984d8cd2f62456d1
