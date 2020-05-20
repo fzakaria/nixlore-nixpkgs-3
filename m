@@ -1,27 +1,28 @@
-From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_10: 10.0.0 -> 10.0.1
-Date: Wed, 20 May 2020 10:42:58 +0000
-Message-ID: <88248.rc427912666@nixpkgs.nixlore.dev>
-In-Reply-To: <88248.rc427911146@nixpkgs.nixlore.dev>
-References: <88248@nixpkgs.nixlore.dev> <88248.rc427911146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] chromium: Mark as insecure
+Date: Wed, 20 May 2020 10:48:58 +0000
+Message-ID: <88368.rc427915660@nixpkgs.nixlore.dev>
+In-Reply-To: <88368.patch.69e4ae56c4b0@nixpkgs.nixlore.dev>
+References: <88368@nixpkgs.nixlore.dev> <88368.patch.69e4ae56c4b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88248#discussion_r427912666
-X-GitHub-Login: DieGoldeneEnte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88368#discussion_r427915660
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
-> @@ -5,13 +5,25 @@
-> [...]
-> -  version = release_version; # differentiating these (variables) is important for rc's
-> +  release_version = "10.0.1";
-> +  candidate = "rc1";
-> +  version = "${release_version}-${candidate}"; # differentiating these (variables) is important for RCs
->    targetConfig = stdenv.targetPlatform.config;
->  
-> -  fetch = name: sha256: fetchurl {
-> -    url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-${release_version}/${name}-${version}.src.tar.xz";
+> diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+> @@ -86,5 +86,17 @@ mkChromiumDerivation (base: rec {
+>      # backported to 19.09. Therefore we'll only maintain M81 for NixOS 19.09
+>      # which will give us approx. one month of security updates / time for users
+>      # to transition to 20.03 (as per our policy).
+> +    knownVulnerabilities = [
+> +      # Since the release of M83 the previous version isn't secure anymore:
+> +      # - https://chromereleases.googleblog.com/2020/05/stable-channel-update-for-desktop_19.html
+> +      # - https://github.com/NixOS/nixpkgs/pull/88206
+> +      "CVE-2020-6465" "CVE-2020-6466" "CVE-2020-6467" "CVE-2020-6468"
 
-My wild guess would be, because originally the code was distributed over multiple repositories.
+I like this!
+
+I then past, when deprecating a browser, we tried to add a line that stated that is it no longer being updated instead of just listening the CVEs. I this case I'd probably propose collapsing the issues to a single string and adding a comment stating "This version of chorimium is no longer being updated. Consider switching to the new stable NixOS channel." (or similar).
