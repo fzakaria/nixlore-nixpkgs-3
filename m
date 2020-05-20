@@ -1,25 +1,38 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/scripted-networking: use udev to configure link MACAddress and MTUBytes
-Date: Wed, 20 May 2020 13:50:38 +0000
-Message-ID: <88032.rc428027499@nixpkgs.nixlore.dev>
-In-Reply-To: <88032.rc427056442@nixpkgs.nixlore.dev>
-References: <88032@nixpkgs.nixlore.dev> <88032.rc427056442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GitHub Actions: check editorconfig in PRs
+Date: Wed, 20 May 2020 14:01:41 +0000
+Message-ID: <87853.rc428036664@nixpkgs.nixlore.dev>
+In-Reply-To: <87853.patch.a42190fc0785@nixpkgs.nixlore.dev>
+References: <87853@nixpkgs.nixlore.dev> <87853.patch.a42190fc0785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88032#discussion_r428027499
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87853#discussion_r428036664
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-> @@ -54,7 +54,16 @@ let
->      };
->  
->    normalConfig = {
-> -
-> +    systemd.network.links = let
-> +      createNetworkLink = i: nameValuePair "40-${i.name}" {
-> +        matchConfig.OriginalName = i.name;
+> diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
+> @@ -0,0 +1,20 @@
+> [...]
+> +    steps:
+> +    - uses: actions/checkout@master
+> +    - uses: technote-space/get-diff-action@v1.2.8
+> +    - name: fetch image
+> +      run: docker pull mstruebing/editorconfig-checker
+> +    - name: editorconfig check
+> +      run: |
+> +        docker run --volume="$PWD":/check mstruebing/editorconfig-checker ec \
 
-Yes, I like the release notes suggestion, though it should presumably refer to the nixos options and not systemd.link directly.
+By the way, is this one faster?
+
+```
+VERSION="2.0.4"
+OS="linux"
+ARCH="amd64"
+curl -O -L -C - https://github.com/editorconfig-checker/editorconfig-checker/releases/download/$VERSION/ec-$OS-$ARCH.tar.gz && \
+tar xzf ec-$OS-$ARCH.tar.gz && \
+./bin/ec-$OS-$ARCH -disable-indentation ${{ env.GIT_DIFF }}
+```
+
+I have not checked what the container actually adds as a benefit.
