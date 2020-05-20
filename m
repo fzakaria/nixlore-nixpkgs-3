@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_10: 10.0.0 -> 10.0.1
-Date: Wed, 20 May 2020 10:39:48 +0000
-Message-ID: <88248.rc427911146@nixpkgs.nixlore.dev>
-In-Reply-To: <88248.patch.e51d3a039929@nixpkgs.nixlore.dev>
-References: <88248@nixpkgs.nixlore.dev> <88248.patch.e51d3a039929@nixpkgs.nixlore.dev>
+Date: Wed, 20 May 2020 10:42:58 +0000
+Message-ID: <88248.rc427912666@nixpkgs.nixlore.dev>
+In-Reply-To: <88248.rc427911146@nixpkgs.nixlore.dev>
+References: <88248@nixpkgs.nixlore.dev> <88248.rc427911146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88248#discussion_r427911146
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88248#discussion_r427912666
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  fetch = name: sha256: fetchurl {
 > -    url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-${release_version}/${name}-${version}.src.tar.xz";
 
-Might be interesting to know why the release tarballs were used in the first place.
+My wild guess would be, because originally the code was distributed over multiple repositories.
