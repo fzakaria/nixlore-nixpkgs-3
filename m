@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imag: init at 0.10.0
-Date: Tue, 19 May 2020 03:23:42 +0000
-Message-ID: <77362.c630555703@nixpkgs.nixlore.dev>
-In-Reply-To: <77362@nixpkgs.nixlore.dev>
-References: <77362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] taskell: 1.7.3 -> 1.9.3
+Date: Wed, 20 May 2020 08:36:57 +0000
+Message-ID: <77315.c631328553@nixpkgs.nixlore.dev>
+In-Reply-To: <77315@nixpkgs.nixlore.dev>
+References: <77315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77362#issuecomment-630555703
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77315#issuecomment-631328553
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CI fails with a sha256 error.
+Please merge this.
