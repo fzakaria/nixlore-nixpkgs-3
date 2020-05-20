@@ -1,33 +1,32 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "pjhenning" <pjhenning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pypy: Remove bootstrap python from closure
-Date: Wed, 20 May 2020 20:23:07 +0000
-Message-ID: <88454.patch.203f382a4a20@nixpkgs.nixlore.dev>
-In-Reply-To: <88454@nixpkgs.nixlore.dev>
-References: <88454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] infra-arcana: init at rev e50a5ff4
+Date: Wed, 20 May 2020 20:36:32 +0000
+Message-ID: <88455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88454/commits/203f382a4a2093939aaf3d1f05a5e2292ce3be93
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88455
+X-GitHub-Login: pjhenning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/pypy/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+Adding a package for the rougelike game Infra Arcana :)
 
-diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
-index e782eb2fdeea..e5828fdd3740 100644
---- a/pkgs/development/interpreters/python/pypy/default.nix
-+++ b/pkgs/development/interpreters/python/pypy/default.nix
-@@ -53,6 +53,10 @@ in with passthru; stdenv.mkDerivation rec {
- 
-   hardeningDisable = optional stdenv.isi686 "pic";
- 
-+  # Remove bootstrap python from closure
-+  dontPatchShebangs = true;
-+  disallowedReferences = [ python ];
-+
-   C_INCLUDE_PATH = makeSearchPathOutput "dev" "include" buildInputs;
-   LIBRARY_PATH = makeLibraryPath buildInputs;
-   LD_LIBRARY_PATH = makeLibraryPath (filter (x : x.outPath != stdenv.cc.libc.outPath or "") buildInputs);
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md). **CAVEAT**: I was not sure whether to add myself as a maintainer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88455
+base-commit: 3e66d4e12e17e0619e618dc12bce21130a436299
