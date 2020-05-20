@@ -1,44 +1,49 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/8]_ocamlPackages.mirage-crypto_0.6.2_=E2=86=92_0.7.0_a?= =?utf-8?q?nd_updated/new_dependencies?=
-Date: Wed, 20 May 2020 23:13:27 +0000
-Message-ID: <88467@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/8]_ocamlPackages.io-page:_2.0.1_=E2=86=92_2.3.0?=
+Date: Wed, 20 May 2020 23:13:28 +0000
+Message-ID: <88467.patch.05daaee910fc@nixpkgs.nixlore.dev>
+In-Reply-To: <88467@nixpkgs.nixlore.dev>
+References: <88467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88467/commits/05daaee910fc40e7b974c1a5ee2352006cde7f6e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New mirage-crypto release.
-
-###### Things done
-
-* Removed `cpuAcceleration` argument of `mirage-crypto` (now acceleration support is checked at runtime and the compile time switch has been removed as it is obsolete now)
-* Packaged new dependency `mirage-unix` and the new packages it requires:
-  * `io-page-unix` (also updated `io-page`)
-  * `mirage-runtime` (added in mirage-subfolder in case we want to package the other packages of that repository)
-  * `functoria-runtime` (also updated `functoria`)
-* Updated `eqaf`, since build fails with 0.6 (0.7 also introduces tests which require `crowbar`, I'll work on packaging `crowbar` in the near future)
-
-Sorry for the big PR, unfortunately more or less required due to the big changes in the release.
-
-cc @vbgl
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88467
-base-commit: 9dfcff3a1c98bf4b0b3366fe1e02893e01d48da5
+ .../ocaml-modules/io-page/default.nix           | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/io-page/default.nix b/pkgs/development/ocaml-modules/io-page/default.nix
+index d9e4c8cdf814..06bd01fefac0 100644
+--- a/pkgs/development/ocaml-modules/io-page/default.nix
++++ b/pkgs/development/ocaml-modules/io-page/default.nix
+@@ -1,16 +1,19 @@
+-{ stdenv, fetchzip, buildDunePackage, configurator, cstruct }:
++{ stdenv, fetchurl, buildDunePackage, configurator, cstruct, bigarray-compat, ounit }:
+ 
+ buildDunePackage rec {
+   pname = "io-page";
+-  version = "2.0.1";
++  version = "2.3.0";
+ 
+-  src = fetchzip {
+-    url = "https://github.com/mirage/${pname}/archive/${version}.tar.gz";
+-    sha256 = "1rw04dwrlx5hah5dkjf7d63iff82j9cifr8ifjis5pdwhgwcff8i";
++  minimumOCamlVersion = "4.02.3";
++
++  src = fetchurl {
++    url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
++    sha256 = "1hx27pwf419hrhwaw9cphbnl8akz8yy73hqj49l15g2k7shah1cn";
+   };
+ 
+-  buildInputs = [ configurator ];
+-  propagatedBuildInputs = [ cstruct ];
++  propagatedBuildInputs = [ cstruct bigarray-compat ];
++  checkInputs = [ ounit ];
++  doCheck = true;
+ 
+   meta = {
+     homepage = "https://github.com/mirage/io-page";
