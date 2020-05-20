@@ -1,38 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vapoursynth-mvtools: 22 -> 23
-Date: Wed, 20 May 2020 03:02:29 +0000
-Message-ID: <88238.patch.06e690992533@nixpkgs.nixlore.dev>
-In-Reply-To: <88238@nixpkgs.nixlore.dev>
-References: <88238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] etcd: 3.3.20 -> 3.3.21, etcd_3_4: init at 3.4.8
+Date: Wed, 20 May 2020 03:18:05 +0000
+Message-ID: <88225.c631210514@nixpkgs.nixlore.dev>
+In-Reply-To: <88225@nixpkgs.nixlore.dev>
+References: <88225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88238/commits/06e690992533f237ce6bd90b69d00748be6f6dea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88225#issuecomment-631210514
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vapoursynth-mvtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Why do we need two versions is 3.3 incompatible with 3.4?
 
-diff --git a/pkgs/development/libraries/vapoursynth-mvtools/default.nix b/pkgs/development/libraries/vapoursynth-mvtools/default.nix
-index 5fa35751e24f..1030aefc1a54 100644
---- a/pkgs/development/libraries/vapoursynth-mvtools/default.nix
-+++ b/pkgs/development/libraries/vapoursynth-mvtools/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vapoursynth-mvtools";
--  version = "22";
-+  version = "23";
- 
-   src = fetchFromGitHub {
-     owner  = "dubhater";
-     repo   = "vapoursynth-mvtools";
-     rev    = "v${version}";
--    sha256 = "11al56liaahkr3819iynq83k8n42wvijfv2ja5fsjdl6j4zfzpbr";
-+    sha256 = "0lngkvxnzn82rz558nvl96rvclrck07ja1pny7wcfixp9b68ppkn";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+For `3.4` the API defaults to v3 and has changes to how it handles crypto.
+
+The modules and tests would seem to need (non-trivial?) changes to support `3.4`.
+
+I'd like to make `3.4` available for other platforms (and NixOS) for now until we can migrate from `3.3` to `3.4`.
