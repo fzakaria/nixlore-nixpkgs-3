@@ -1,27 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ArchiSteamFarm: init at 4.2.0.6
-Date: Wed, 20 May 2020 16:48:46 +0000
-Message-ID: <86219.rc428161310@nixpkgs.nixlore.dev>
-In-Reply-To: <86219.rc427509864@nixpkgs.nixlore.dev>
-References: <86219@nixpkgs.nixlore.dev> <86219.rc427509864@nixpkgs.nixlore.dev>
+Date: Wed, 20 May 2020 16:49:02 +0000
+Message-ID: <86219.merged.1589993342@nixpkgs.nixlore.dev>
+In-Reply-To: <86219@nixpkgs.nixlore.dev>
+References: <86219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86219#discussion_r428161310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86219
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/asf/default.nix b/pkgs/applications/misc/asf/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    };
-> +    aarch64-linux = fetchurl {
-> +      url = "https://github.com/JustArchiNET/ArchiSteamFarm/releases/download/${version}/ASF-linux-arm64.zip";
-> +      sha256 = "0hg2g4i8sj3fxqfy4imz1iarby1d9f8dh59j266lbbdf2vfz2cml";
-> +    };
-> +  }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-> +
-> +  nativeBuildInputs = [ unzip makeWrapper autoPatchelfHook ];
-
-@gnidorah I agree, it makes sense to stick with binaries for now.
+Merged into master as a21cda2c30eeba08537b3bff4487fbdc1c882d82.
