@@ -1,33 +1,41 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-notes: document buildGoModule changes better.
-Date: Wed, 20 May 2020 08:16:57 +0000
-Message-ID: <88258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-notes: document buildGoModule changes better.
+Date: Wed, 20 May 2020 08:16:58 +0000
+Message-ID: <88258.patch.834ef12d4f58@nixpkgs.nixlore.dev>
+In-Reply-To: <88258@nixpkgs.nixlore.dev>
+References: <88258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88258/commits/834ef12d4f5877aa16d14f7ec4629eeb9cad41f3
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/86376#issuecomment-631183747
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88258
-base-commit: 8c9fe503e48d9734d6eaf72296f924d6df8379de
+ nixos/doc/manual/release-notes/rl-2009.xml | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index d12a55b82fd3..8701b395576b 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -128,8 +128,16 @@ services.mysql.initialScript = pkgs.writeText "mariadb-init.sql" ''
+   <itemizedlist>
+    <listitem>
+     <para>
+-     The go-modules builder now uses vendorSha256 instead of modSha256 to pin
+-     fetched version data. This is currently a warning, but will be removed in the next release.
++     <literal>buildGoModule</literal> now internally creates a vendor directory
++     in the source tree for downloaded modules instead of using go's <link
++     xlink:href="https://golang.org/cmd/go/#hdr-Module_proxy_protocol">module
++     proxy protocol</link>. This storage format is simpler and therefore less
++     likekly to break with future versions of go. As a result
++     <literal>buildGoModule</literal> switched from
++     <literal>modSha256</literal> to the <literal>vendorSha256</literal>
++     attribute to pin fetched version data. <literal>buildGoModule</literal>
++     still accepts <literal>modSha256</literal> with a warning, but support will
++     be removed in the next release.
+     </para>
+    </listitem>
+    <listitem>
