@@ -1,26 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_home-assistant:_0.109.6_=E2=86=92_0.110.1?=
-Date: Wed, 20 May 2020 22:02:03 +0000
-Message-ID: <88461.c631751224@nixpkgs.nixlore.dev>
-In-Reply-To: <88461@nixpkgs.nixlore.dev>
-References: <88461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minecraft-server: add fifo controll and stop warning
+Date: Wed, 20 May 2020 22:03:05 +0000
+Message-ID: <88432.rc428333644@nixpkgs.nixlore.dev>
+In-Reply-To: <88432.rc428320381@nixpkgs.nixlore.dev>
+References: <88432@nixpkgs.nixlore.dev> <88432.rc428320381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88461#issuecomment-631751224
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88432#discussion_r428333644
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests are currently failing
+> diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
+> @@ -180,6 +206,9 @@ in {
+>          Restart = "always";
+>          User = "minecraft";
+>          WorkingDirectory = cfg.dataDir;
+> +      } // optionalAttrs (cfg.fifo != null) {
+> +        StandardInput = "socket";
 
-```
-hass: must succeed: curl --fail -H 'x-ha-access: some_secret' http://localhost:8123/api/
-hass # [    9.852476] hass[750]: 2020-05-20 22:00:42 WARNING (MainThread) [homeassistant.components.http.ban] Login attempt or request with invalid authentication from 127.0.0.1
-hass # curl: (22) The requested URL returned error: 401 Unauthorized
-hass: output:
-Test "Check that Home Assistant's web interface and API can be reached" failed with error: "command `curl --fail -H 'x-ha-access: some_secret' http://localhost:8123/api/` failed (exit code 22)"
-error: command `curl --fail -H 'x-ha-access: some_secret' http://localhost:8123/api/` failed (exit code 22)
-```
+This is only true (as far as I know) for services with `@` at the end of the name. I tested it, and I can restart the server with `systemctl restart minecraft-server`.
 
-I've updated the request to `/states` to `/lovelace` since the states UI was dropped recently.
+The socket unit is just there to create the FIFO device.
