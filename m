@@ -1,15 +1,23 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: gcc-9.3.0: 1 advisory
-Date: Wed, 20 May 2020 09:47:35 +0000
-Message-ID: <88300.c631368383@nixpkgs.nixlore.dev>
-In-Reply-To: <88300@nixpkgs.nixlore.dev>
-References: <88300@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 84: git-2.23.3: 4 advisories
+Date: Wed, 20 May 2020 09:47:36 +0000
+Message-ID: <88301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88300#issuecomment-631368383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88301
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #88298
+[search](https://search.nix.gsc.io/?q=git&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=git+in%3Apath&type=Code)
+
+* [ ] [CVE-2018-1000182](https://nvd.nist.gov/vuln/detail/CVE-2018-1000182) CVSSv3=6.4 (nixos-19.09)
+* [ ] [CVE-2020-2136](https://nvd.nist.gov/vuln/detail/CVE-2020-2136) CVSSv3=5.4 (nixos-19.09)
+* [ ] [CVE-2018-1000110](https://nvd.nist.gov/vuln/detail/CVE-2018-1000110) CVSSv3=5.3 (nixos-19.09)
+* [ ] [CVE-2019-1003010](https://nvd.nist.gov/vuln/detail/CVE-2019-1003010) CVSSv3=4.3 (nixos-19.09)
+
+Scanned versions: nixos-19.09: 31dcaa5eb67. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88301
