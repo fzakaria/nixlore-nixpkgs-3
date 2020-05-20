@@ -1,17 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] handbrake: allow building from checkout
-Date: Wed, 20 May 2020 04:15:00 +0000
-Message-ID: <88127.r414980181@nixpkgs.nixlore.dev>
-In-Reply-To: <88127@nixpkgs.nixlore.dev>
-References: <88127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: 0.220 -> 0.221
+Date: Wed, 20 May 2020 04:37:32 +0000
+Message-ID: <88146.c631231137@nixpkgs.nixlore.dev>
+In-Reply-To: <88146@nixpkgs.nixlore.dev>
+References: <88146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88127#pullrequestreview-414980181
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88146#issuecomment-631231137
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Anton-Latukha <Anton-Latukha@users.noreply.github.com>
+@veprbl Thank you!
