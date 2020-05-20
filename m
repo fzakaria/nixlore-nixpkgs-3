@@ -1,15 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: bolt-0.8: 6 advisories
-Date: Wed, 20 May 2020 09:39:31 +0000
-Message-ID: <88273.c631364182@nixpkgs.nixlore.dev>
-In-Reply-To: <88273@nixpkgs.nixlore.dev>
-References: <88273@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 84: bubblewrap-0.3.3: 1 advisory
+Date: Wed, 20 May 2020 09:39:32 +0000
+Message-ID: <88274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88273#issuecomment-631364182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88274
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #73619
+[search](https://search.nix.gsc.io/?q=bubblewrap&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=bubblewrap+in%3Apath&type=Code)
+
+* [ ] [CVE-2020-5291](https://nvd.nist.gov/vuln/detail/CVE-2020-5291) CVSSv3=7.8 (nixos-19.09)
+
+Scanned versions: nixos-19.09: 31dcaa5eb67. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88274
