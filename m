@@ -1,15 +1,15 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tasks/network-interfaces.nix:_Enable_ip=5Fforwa?= =?utf-8?q?rding_for_ipv4_and_p=E2=80=A6?=
-Date: Sat, 16 May 2020 04:34:53 +0000
-Message-ID: <62671.c629586984@nixpkgs.nixlore.dev>
-In-Reply-To: <62671@nixpkgs.nixlore.dev>
-References: <62671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] matrix-appservice-irc: init at 0.12.0
+Date: Wed, 20 May 2020 11:57:34 +0000
+Message-ID: <62864.c631428366@nixpkgs.nixlore.dev>
+In-Reply-To: <62864@nixpkgs.nixlore.dev>
+References: <62864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62671#issuecomment-629586984
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62864#issuecomment-631428366
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+It sounds like there's a few versions of the IRC app service. Can someone raise a PR so we can get it into nixpkgs?
