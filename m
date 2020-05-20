@@ -1,34 +1,37 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] toxiproxy: 2.1.3 -> 2.1.4
-Date: Wed, 20 May 2020 05:15:14 +0000
-Message-ID: <88246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] toxiproxy: 2.1.3 -> 2.1.4
+Date: Wed, 20 May 2020 05:15:15 +0000
+Message-ID: <88246.patch.48a7f3bc1dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <88246@nixpkgs.nixlore.dev>
+References: <88246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88246/commits/48a7f3bc1dbc304cb5ef1335ffa57ce74cfa1ee9
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/nix/store/f6qm6sxcp1g4y8jjyla8b58bnmn1x3bb-toxiproxy-2.1.3	  47.8M
-/nix/store/5zjrds43aas048v6mm610jscpspj0kza-toxiproxy-2.1.4	  47.8M
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88246
-base-commit: 0fc9fc05bc53d19fc10cb1dc8674b68f7fe0de75
+ pkgs/development/tools/toxiproxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/toxiproxy/default.nix b/pkgs/development/tools/toxiproxy/default.nix
+index cdf3ed5b71a2..3587454b84b2 100644
+--- a/pkgs/development/tools/toxiproxy/default.nix
++++ b/pkgs/development/tools/toxiproxy/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildGoPackage rec {
+   pname = "toxiproxy";
+-  version = "2.1.3";
++  version = "2.1.4";
+   src = fetchFromGitHub {
+     owner = "Shopify";
+     repo = "toxiproxy";
+     rev = "v${version}";
+-    sha256 = "1a7yry846iwi9cs9xam2vjbw73fjy45agjrwk214k0n1ziaawz2f";
++    sha256 = "07yhsvscdv1qjfc2fyyh9qsrrdwrrw04wadk5gaq4qddcway7vig";
+   };
+ 
+   goPackagePath = "github.com/Shopify/toxiproxy";
