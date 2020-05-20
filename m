@@ -1,22 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 84: openssl-1.1.1g: 3 advisories
-Date: Wed, 20 May 2020 10:01:40 +0000
-Message-ID: <88362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppcheck: 1.90 -> 2.0
+Date: Wed, 20 May 2020 10:04:00 +0000
+Message-ID: <88265.merged.1589969040@nixpkgs.nixlore.dev>
+In-Reply-To: <88265@nixpkgs.nixlore.dev>
+References: <88265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88362
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88265
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=openssl&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=openssl+in%3Apath&type=Code)
-
-* [ ] [CVE-2018-16395](https://nvd.nist.gov/vuln/detail/CVE-2018-16395) CVSSv3=9.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2016-7798](https://nvd.nist.gov/vuln/detail/CVE-2016-7798) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2019-0190](https://nvd.nist.gov/vuln/detail/CVE-2019-0190) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-
-Scanned versions: nixos-20.03: 82b5f87fcc7; nixos-unstable: 0f5ce2fac0c. May contain false positives.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/88362
+Merged into master as 8c9fe503e48d9734d6eaf72296f924d6df8379de.
