@@ -1,15 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: libconfuse-3.2.2: 1 advisory
-Date: Wed, 20 May 2020 10:01:02 +0000
-Message-ID: <88338.c631375514@nixpkgs.nixlore.dev>
-In-Reply-To: <88338@nixpkgs.nixlore.dev>
-References: <88338@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 84: libcroco-0.6.13: 1 advisory
+Date: Wed, 20 May 2020 10:01:03 +0000
+Message-ID: <88339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88338#issuecomment-631375514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88339
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #57151
+[search](https://search.nix.gsc.io/?q=libcroco&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libcroco+in%3Apath&type=Code)
+
+* [ ] [CVE-2020-12825](https://nvd.nist.gov/vuln/detail/CVE-2020-12825) CVSSv3=7.1 (nixos-19.09, nixos-20.03)
+
+Scanned versions: nixos-19.09: 31dcaa5eb67; nixos-20.03: 82b5f87fcc7. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88339
