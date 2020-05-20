@@ -1,20 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 84: bind-9.14.11: 1 advisory
-Date: Wed, 20 May 2020 09:39:25 +0000
-Message-ID: <88270@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 84: binutils-2.31.1: 11 advisories
+Date: Wed, 20 May 2020 09:39:26 +0000
+Message-ID: <88271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88271
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=bind&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=bind+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=binutils&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=binutils+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-6470](https://nvd.nist.gov/vuln/detail/CVE-2019-6470) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-1000876](https://nvd.nist.gov/vuln/detail/CVE-2018-1000876) CVSSv3=7.8 (nixos-20.03)
+* [ ] [CVE-2018-20657](https://nvd.nist.gov/vuln/detail/CVE-2018-20657) CVSSv3=7.5 (nixos-20.03)
+* [ ] [CVE-2018-20712](https://nvd.nist.gov/vuln/detail/CVE-2018-20712) CVSSv3=6.5 (nixos-20.03)
+* [ ] [CVE-2018-17358](https://nvd.nist.gov/vuln/detail/CVE-2018-17358) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2018-17359](https://nvd.nist.gov/vuln/detail/CVE-2018-17359) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2018-17360](https://nvd.nist.gov/vuln/detail/CVE-2018-17360) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2018-20623](https://nvd.nist.gov/vuln/detail/CVE-2018-20623) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2018-20651](https://nvd.nist.gov/vuln/detail/CVE-2018-20651) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2018-20671](https://nvd.nist.gov/vuln/detail/CVE-2018-20671) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2018-20673](https://nvd.nist.gov/vuln/detail/CVE-2018-20673) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2019-1010204](https://nvd.nist.gov/vuln/detail/CVE-2019-1010204) CVSSv3=5.5 (nixos-20.03)
 
-Scanned versions: nixos-20.03: 82b5f87fcc7; nixos-unstable: 0f5ce2fac0c. May contain false positives.
+Scanned versions: nixos-20.03: 82b5f87fcc7. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/88270
+GitHub: https://github.com/NixOS/nixpkgs/issues/88271
