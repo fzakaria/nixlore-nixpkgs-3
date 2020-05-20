@@ -1,30 +1,35 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] editorconfig.yml: suppress curl output
-Date: Wed, 20 May 2020 22:18:27 +0000
-Message-ID: <88464.patch.05f926960243@nixpkgs.nixlore.dev>
-In-Reply-To: <88464@nixpkgs.nixlore.dev>
-References: <88464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-update: init at 0.1
+Date: Wed, 20 May 2020 22:18:45 +0000
+Message-ID: <88465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88464/commits/05f926960243fc6cf781b41233ce6847c35922f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88465
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/editorconfig.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-index 59bf0fe806ec..9e8a1bd97db9 100644
---- a/.github/workflows/editorconfig.yml
-+++ b/.github/workflows/editorconfig.yml
-@@ -17,6 +17,6 @@ jobs:
-         OS: "linux"
-         ARCH: "amd64"
-       run: |
--        curl -O -L -C - https://github.com/editorconfig-checker/editorconfig-checker/releases/download/$VERSION/ec-$OS-$ARCH.tar.gz && \
-+        curl -sSf -O -L -C - https://github.com/editorconfig-checker/editorconfig-checker/releases/download/$VERSION/ec-$OS-$ARCH.tar.gz && \
-         tar xzf ec-$OS-$ARCH.tar.gz && \
-         ./bin/ec-$OS-$ARCH -disable-indentation ${{ env.GIT_DIFF }}
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @Mic92
+
+Thanks for tagging a release!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88465
+base-commit: 8c764de45f4b4c545029df01f50dd73577c58ae3
