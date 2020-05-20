@@ -1,27 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] earlyoom: patch absolute dbus path and make nixos module up to date
-Date: Wed, 20 May 2020 18:32:56 +0000
-Message-ID: <88443.rc428223938@nixpkgs.nixlore.dev>
-In-Reply-To: <88443.patch.5742bdeb6aca@nixpkgs.nixlore.dev>
-References: <88443@nixpkgs.nixlore.dev> <88443.patch.5742bdeb6aca@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fbmenugen: init at 2020-05-20
+Date: Wed, 20 May 2020 18:38:31 +0000
+Message-ID: <88446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88443#discussion_r428223938
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88446
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
-> @@ -67,9 +67,19 @@ in
-> [...]
-> +
-> +      enableNotifications = mkOption {
-> +        type = types.bool;
-> +        default = false;
-> +        description = ''
-> +          Send notifications about killed processes via the system d-bus.
-> +          To actually see the notifications in your GUI session, you need to have
-> +          <literal>systembus-notify</literal> running as your user.
+###### Motivation for this change
 
-Maybe we should package this? Opened https://github.com/rfjakob/systembus-notify/issues/3 for a user service
+Add [fbmenugen](https://trizenx.blogspot.com/2012/02/fbmenugen.html), a Fluxbox menu generator (with support for icons).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88446
+base-commit: 6357408f752ec1e094ad87ccce3acd161bbe69c7
