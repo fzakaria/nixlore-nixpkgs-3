@@ -1,32 +1,36 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffsend: don't require openssl on darwin
-Date: Wed, 20 May 2020 23:29:07 +0000
-Message-ID: <88468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffsend: don't require openssl on darwin
+Date: Wed, 20 May 2020 23:29:08 +0000
+Message-ID: <88468.patch.291524258399@nixpkgs.nixlore.dev>
+In-Reply-To: <88468@nixpkgs.nixlore.dev>
+References: <88468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88468/commits/291524258399466a93c82ed6b726933ecb6bb9d1
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ffsend no longer requires `openssl` on macOS so we should stop declaring this dependency.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The current version of ffsend no longer requires `openssl` on macOS.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88468
-base-commit: 4a302d1b9aab8c767bdae26a1d5bcc5dbdcb796a
+ pkgs/tools/misc/ffsend/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/ffsend/default.nix b/pkgs/tools/misc/ffsend/default.nix
+index de67de4fa798..264afc68b67f 100644
+--- a/pkgs/tools/misc/ffsend/default.nix
++++ b/pkgs/tools/misc/ffsend/default.nix
+@@ -28,9 +28,9 @@ buildRustPackage rec {
+   cargoSha256 = "0svmbay9waaq9fpc8lg1nys6l35xsjvkri5v1frlgxida5dzghpq";
+ 
+   nativeBuildInputs = [ cmake pkgconfig installShellFiles ];
+-  buildInputs = [ openssl ]
+-  ++ stdenv.lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ CoreFoundation CoreServices Security AppKit ])
+-  ;
++  buildInputs =
++    if stdenv.isDarwin then (with darwin.apple_sdk.frameworks; [ CoreFoundation CoreServices Security AppKit ])
++    else [ openssl ];
+ 
+   preBuild = stdenv.lib.optionalString (x11Support && usesX11) (
+     if preferXsel && xsel != null then ''
