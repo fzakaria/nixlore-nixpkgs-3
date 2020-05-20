@@ -1,27 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciao: init at 1.19.0
-Date: Wed, 20 May 2020 16:48:43 +0000
-Message-ID: <85986.rc428161281@nixpkgs.nixlore.dev>
-In-Reply-To: <85986.rc428143458@nixpkgs.nixlore.dev>
-References: <85986@nixpkgs.nixlore.dev> <85986.rc428143458@nixpkgs.nixlore.dev>
+Subject: Re: git man page references files that do not exist
+Date: Wed, 20 May 2020 22:01:18 +0000
+Message-ID: <86022.c631750917@nixpkgs.nixlore.dev>
+In-Reply-To: <86022@nixpkgs.nixlore.dev>
+References: <86022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85986#discussion_r428161281
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86022#issuecomment-631750917
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ciao/default.nix b/pkgs/development/compilers/ciao/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ciao-lang";
-> +    repo = "ciao";
-> +    rev = "v${version}";
-> +    sha256 = "03qzcb4ivgkiwdpw7a94dn74xqyxjwz5ilrr53rcblsh5ng299jp";
-> +  };
-> +
-> +  buildInputs = [ ];
-
-In the future there may be `readline` dependency. So I'd like to leave it as is.
+I guess we can close this issue now since #86848 is merged. It isn't a perfect solution but it should be good enough.
