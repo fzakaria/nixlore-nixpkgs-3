@@ -1,15 +1,15 @@
-From: "au-phiware" <au-phiware@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnucash: No suitable backend for sqlite save files
-Date: Tue, 12 May 2020 21:35:02 +0000
-Message-ID: <57445.c627610970@nixpkgs.nixlore.dev>
-In-Reply-To: <57445@nixpkgs.nixlore.dev>
-References: <57445@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 63: jquery-ui-1.11.4: 1 advisory
+Date: Wed, 20 May 2020 09:51:54 +0000
+Message-ID: <57149.c631370757@nixpkgs.nixlore.dev>
+In-Reply-To: <57149@nixpkgs.nixlore.dev>
+References: <57149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57445#issuecomment-627610970
-X-GitHub-Login: au-phiware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57149#issuecomment-631370757
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've ended up installing gnucash via flatpak.  I would love to know how to do it with nix but I just can't get my head around cmake at the moment 😕
+I think we can safely ignore this CVE.
