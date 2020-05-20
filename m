@@ -1,15 +1,15 @@
-From: "mostafahussein" <mostafahussein@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] chromium: 81.0.4044.138 -> 83.0.4103.61 (backport)
-Date: Wed, 20 May 2020 23:04:58 +0000
-Message-ID: <88364.c631783145@nixpkgs.nixlore.dev>
-In-Reply-To: <88364@nixpkgs.nixlore.dev>
-References: <88364@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: zip-3.0: 1 advisory
+Date: Wed, 20 May 2020 23:05:30 +0000
+Message-ID: <88417.c631783296@nixpkgs.nixlore.dev>
+In-Reply-To: <88417@nixpkgs.nixlore.dev>
+References: <88417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88364#issuecomment-631783145
-X-GitHub-Login: mostafahussein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88417#issuecomment-631783296
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How to get this update on 20.03? I am using 20.03 channel. Is there anything should I do to get the update? I tried the "rebuild switch" command but got nothing.
+And see also: #70134 :) I guess the whitelisting didn't stick?
