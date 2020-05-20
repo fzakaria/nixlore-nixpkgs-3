@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Theme is broken on several tabs of systemsettings5
-Date: Thu, 14 May 2020 23:12:32 +0000
-Message-ID: <79713.c628933740@nixpkgs.nixlore.dev>
-In-Reply-To: <79713@nixpkgs.nixlore.dev>
-References: <79713@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 83: bind-9.14.10: 1 advisory
+Date: Wed, 20 May 2020 09:58:42 +0000
+Message-ID: <79720.c631374202@nixpkgs.nixlore.dev>
+In-Reply-To: <79720@nixpkgs.nixlore.dev>
+References: <79720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79713#issuecomment-628933740
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79720#issuecomment-631374202
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->   Are you sure it's #80521? Looks completely unrelated to me.
-
-https://github.com/NixOS/nixpkgs/pull/80521 is indeed the right one.
+blacklisted
