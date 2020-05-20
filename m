@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GitHub Actions: check editorconfig in PRs
-Date: Wed, 20 May 2020 09:56:18 +0000
-Message-ID: <87853.c631372994@nixpkgs.nixlore.dev>
-In-Reply-To: <87853@nixpkgs.nixlore.dev>
-References: <87853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustCrate: Replace hyphen with underscore in env variables
+Date: Wed, 20 May 2020 09:56:45 +0000
+Message-ID: <88054.c631373239@nixpkgs.nixlore.dev>
+In-Reply-To: <88054@nixpkgs.nixlore.dev>
+References: <88054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87853#issuecomment-631372994
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88054#issuecomment-631373239
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`-disable-indent-size` is an option in the newest version of `editorconfig-checker` but that adds another ~1500 errors which might be a bit much for a test.
+@ofborg build buildRustCrateTests
