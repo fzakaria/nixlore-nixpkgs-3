@@ -1,17 +1,20 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anydesk: 5.5.5 -> 5.5.6
-Date: Wed, 20 May 2020 09:38:17 +0000
-Message-ID: <88257.r415161912@nixpkgs.nixlore.dev>
-In-Reply-To: <88257@nixpkgs.nixlore.dev>
-References: <88257@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 84: ant-1.10.2: 1 advisory
+Date: Wed, 20 May 2020 09:39:22 +0000
+Message-ID: <88268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88257#pullrequestreview-415161912
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88268
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[search](https://search.nix.gsc.io/?q=ant&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=ant+in%3Apath&type=Code)
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+* [ ] [CVE-2020-1945](https://nvd.nist.gov/vuln/detail/CVE-2020-1945) CVSSv3=9.1 (nixos-20.03, nixos-unstable)
+
+Scanned versions: nixos-20.03: 82b5f87fcc7; nixos-unstable: 0f5ce2fac0c. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88268
