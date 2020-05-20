@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_ocamlPackages.mirage-crypto_0.6.2_=E2=86=92_0.7?= =?utf-8?q?.0_and_updated/new_dependencies?=
-Date: Wed, 20 May 2020 23:13:54 +0000
-Message-ID: <88467.c631786031@nixpkgs.nixlore.dev>
-In-Reply-To: <88467@nixpkgs.nixlore.dev>
-References: <88467@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: subversion-1.12.2: 3 advisories
+Date: Wed, 20 May 2020 23:17:47 +0000
+Message-ID: <88405.c631787312@nixpkgs.nixlore.dev>
+In-Reply-To: <88405@nixpkgs.nixlore.dev>
+References: <88405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88467#issuecomment-631786031
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88405#issuecomment-631787312
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build jackline ocamlPackages.irmin-unix
+Wrong identification, the CVE are about the `subversion` plugin for Jenkins. See #73684
