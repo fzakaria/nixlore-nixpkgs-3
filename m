@@ -1,36 +1,35 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hardware.printers.ensurePrinters.model example have 2 typos
-Date: Wed, 20 May 2020 03:51:49 +0000
-Message-ID: <88243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] handbrake: allow building from checkout
+Date: Wed, 20 May 2020 03:56:25 +0000
+Message-ID: <88127.rc427727151@nixpkgs.nixlore.dev>
+In-Reply-To: <88127.rc427335837@nixpkgs.nixlore.dev>
+References: <88127@nixpkgs.nixlore.dev> <88127.rc427335837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88243
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88127#discussion_r427727151
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+> @@ -30,35 +30,62 @@
+> [...]
+> -    sha256 = "0w7jxjrccvxp7g15dv0spildg5apmqp4gwbcqmg58va2gylynvzc";
+> +  src = fetchFromGitHub {
+> +    owner = "HandBrake";
+> +    repo = "HandBrake";
+> +    rev = version;
+> +    sha256 = "04z3hcy7m5yvma849rlrsx2wdqmkilkl1qds9yrzr2ydpw697f85";
+> +    extraPostFetch = ''
+> +      echo "DATE=$(date +"%F %T %z" -r $out/NEWS.markdown)" > $out/version.txt
 
-- `version` -> `versions`
-- Instead of version of `pkg.cups` it needs version of `pkgs.gutenprint`
+> Wait are we sure this is reproducible?
 
-**Notify maintainers**
-@florianjacob @volth 
+Yep.
 
-**Metadata**
+> It will be only if the "modtime" of the file stays the same?
 
-```yaml
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.41, NixOS, 20.03.1917.82b5f87fcc7 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.03.1917.82b5f87fcc7"`
- - channels(mpiechotka): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+And it will at least until a new version is installed in which case we want it to change.
 
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/88243
+Running `repo-info.sh` doesn't work as we don't have a full git checkout - this is the whole reason for generating version.txt manually.
