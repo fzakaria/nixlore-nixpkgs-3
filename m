@@ -1,23 +1,23 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 84: python-2.7.18-env: 4 advisories
-Date: Wed, 20 May 2020 11:12:25 +0000
-Message-ID: <88385@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 84: qemu-4.0.1: 4 advisories
+Date: Wed, 20 May 2020 11:12:26 +0000
+Message-ID: <88386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88386
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=python&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=python+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
 
-* [ ] [CVE-2017-17522](https://nvd.nist.gov/vuln/detail/CVE-2017-17522) CVSSv3=8.8 (nixos-20.03)
-* [ ] [CVE-2019-9674](https://nvd.nist.gov/vuln/detail/CVE-2019-9674) CVSSv3=7.5 (nixos-20.03)
-* [ ] [CVE-2017-18207](https://nvd.nist.gov/vuln/detail/CVE-2017-18207) CVSSv3=6.5 (nixos-20.03)
-* [ ] [CVE-2015-5652](https://nvd.nist.gov/vuln/detail/CVE-2015-5652) (nixos-20.03)
+* [ ] [CVE-2020-1711](https://nvd.nist.gov/vuln/detail/CVE-2020-1711) CVSSv3=9.9 (nixos-19.09)
+* [ ] [CVE-2018-12617](https://nvd.nist.gov/vuln/detail/CVE-2018-12617) CVSSv3=7.5 (nixos-19.09)
+* [ ] [CVE-2018-19665](https://nvd.nist.gov/vuln/detail/CVE-2018-19665) CVSSv3=5.7 (nixos-19.09)
+* [ ] [CVE-2020-11869](https://nvd.nist.gov/vuln/detail/CVE-2020-11869) CVSSv3=3.3 (nixos-19.09)
 
-Scanned versions: nixos-20.03: 82b5f87fcc7. May contain false positives.
+Scanned versions: nixos-19.09: 31dcaa5eb67. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/88385
+GitHub: https://github.com/NixOS/nixpkgs/issues/88386
