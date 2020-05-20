@@ -1,17 +1,25 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/virtualbox-guest: support VMSVGA graphics adapter
-Date: Tue, 19 May 2020 23:04:31 +0000
-Message-ID: <86473.r414882718@nixpkgs.nixlore.dev>
-In-Reply-To: <86473@nixpkgs.nixlore.dev>
-References: <86473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Modify buildGoModules to use -mod=vendor instead of the go package cache.
+Date: Wed, 20 May 2020 01:44:53 +0000
+Message-ID: <86376.c631183747@nixpkgs.nixlore.dev>
+In-Reply-To: <86376@nixpkgs.nixlore.dev>
+References: <86376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86473#pullrequestreview-414882718
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376#issuecomment-631183747
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Can anybody explain to me what this change does? The added docs say
 
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+> The go-modules builder now uses vendorSha256 instead of modSha256
+
+but I don't understand what the effective difference. When reading the changelog, it just looks like "we renamed something but don't say why". Same with
+
+> A number of users sound concerned about ensuring we have readable source
+
+That somehow suggests that `modSha256` did _not_ have "readable source", but I don't understand what that even means.
+
+Maybe an example of the shortcomings of `modSha256` would be useful?
