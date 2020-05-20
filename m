@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ArchiSteamFarm: init at 4.2.0.6
-Date: Wed, 20 May 2020 06:30:58 +0000
-Message-ID: <86219.rc427770248@nixpkgs.nixlore.dev>
+Date: Wed, 20 May 2020 16:48:46 +0000
+Message-ID: <86219.rc428161310@nixpkgs.nixlore.dev>
 In-Reply-To: <86219.rc427509864@nixpkgs.nixlore.dev>
 References: <86219@nixpkgs.nixlore.dev> <86219.rc427509864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86219#discussion_r427770248
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86219#discussion_r428161310
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ unzip makeWrapper autoPatchelfHook ];
 
-@veprbl For the ease of maintenance I would prefer to go all binary until there is a decent dotnet packaging infrastructure. There was already a story where we went from sources to binary for electron/npm software exactly because of the lack of a proper infrastructure, it just started to give troubles: https://github.com/NixOS/nixpkgs/pull/76618
+@gnidorah I agree, it makes sense to stick with binaries for now.
