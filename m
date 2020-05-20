@@ -1,15 +1,16 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] canta-theme: 2020-01-31 -> 2020-05-17
-Date: Wed, 20 May 2020 18:51:22 +0000
-Message-ID: <88020.merged.1590000682@nixpkgs.nixlore.dev>
-In-Reply-To: <88020@nixpkgs.nixlore.dev>
-References: <88020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backport to 19.09: python: pytz: 2019.1 -> 2019.3
+Date: Wed, 20 May 2020 21:18:06 +0000
+Message-ID: <87767.c631732127@nixpkgs.nixlore.dev>
+In-Reply-To: <87767@nixpkgs.nixlore.dev>
+References: <87767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88020
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87767#issuecomment-631732127
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 307931388c922cb91400e3a0bbb0a424c0bc65c9.
+oof yea :(
+i'm able to override.
