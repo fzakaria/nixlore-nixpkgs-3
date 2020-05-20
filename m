@@ -1,33 +1,36 @@
-From: "piperswe" <piperswe@users.noreply.github.com>
+From: "Piper McCorkle" <piperswe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] minecraft: 2.1.13509 -> 2.1.14947
-Date: Wed, 20 May 2020 00:22:53 +0000
-Message-ID: <88218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] minecraft: 2.1.13509 -> 2.1.14403
+Date: Wed, 20 May 2020 00:22:54 +0000
+Message-ID: <88218.patch.6806b649c429@nixpkgs.nixlore.dev>
+In-Reply-To: <88218@nixpkgs.nixlore.dev>
+References: <88218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88218/commits/6806b649c42916c34129575b567e2e8a18e68858
 X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Minecraft launcher
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88218
-base-commit: 69ea180bc9fed4e391f7d31d3fc135991d066c4e
+ pkgs/games/minecraft/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
+index b29d672d0e7e..6347f7ca74d4 100644
+--- a/pkgs/games/minecraft/default.nix
++++ b/pkgs/games/minecraft/default.nix
+@@ -86,11 +86,11 @@ in
+  stdenv.mkDerivation rec {
+   pname = "minecraft-launcher";
+ 
+-  version = "2.1.13509";
++  version = "2.1.14403";
+ 
+   src = fetchurl {
+     url = "https://launcher.mojang.com/download/linux/x86_64/minecraft-launcher_${version}.tar.gz";
+-    sha256 = "1f7b4gr2cnnf6wgxdz38215v31664q2pw00yibb3cjp8a9irvs47";
++    sha256 = "086c8rqica0wrin7kj8mj6vqxyyx1gzq31a0hz4lhg0k4fs8z21g";
+   };
+ 
+   icon = fetchurl {
