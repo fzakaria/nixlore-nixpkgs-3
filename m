@@ -1,27 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_ocamlPackages.mirage-crypto_0.6.2_=E2=86=92_0.7?= =?utf-8?q?.0_and_updated/new_dependencies?=
-Date: Thu, 21 May 2020 09:40:26 +0000
-Message-ID: <88467.rc428550604@nixpkgs.nixlore.dev>
-In-Reply-To: <88467.rc428447036@nixpkgs.nixlore.dev>
-References: <88467@nixpkgs.nixlore.dev> <88467.rc428447036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pt2-clone: 1.12 -> 1.16
+Date: Thu, 21 May 2020 09:49:00 +0000
+Message-ID: <88214.r416016749@nixpkgs.nixlore.dev>
+In-Reply-To: <88214@nixpkgs.nixlore.dev>
+References: <88214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88467#discussion_r428550604
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88214#pullrequestreview-416016749
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/io-page/unix.nix b/pkgs/development/ocaml-modules/io-page/unix.nix
-> @@ -0,0 +1,17 @@
-> [...]
-> +  inherit (io-page) version src minimumOCamlVersion;
-> +
-> +  propagatedBuildInputs = [ cstruct io-page ];
-> +  checkInputs = [ ounit ];
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    inherit (io-page.meta) homepage;
+Approved.
 
-fixed!
+The patch looks fine, the program works
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
