@@ -1,33 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] pkg-config, pkgconf: Misc fixes
-Date: Thu, 21 May 2020 13:18:56 +0000
-Message-ID: <88518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pkg-config: Document new location of bug
+Date: Thu, 21 May 2020 13:18:57 +0000
+Message-ID: <88518.patch.26f635d39aa6@nixpkgs.nixlore.dev>
+In-Reply-To: <88518@nixpkgs.nixlore.dev>
+References: <88518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88518/commits/26f635d39aa69b740c938349f8034b281a6663ca
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See each commit for details. Most importantly this fixes builds using pkg-config-provided macros, like `libarchive`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88518
-base-commit: d87dec9f7712cd84266281d482462df809a22178
+ pkgs/development/tools/misc/pkg-config/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/pkg-config/default.nix b/pkgs/development/tools/misc/pkg-config/default.nix
+index d5e766283ce6..ceca1cf590c0 100644
+--- a/pkgs/development/tools/misc/pkg-config/default.nix
++++ b/pkgs/development/tools/misc/pkg-config/default.nix
+@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   # Process Requires.private properly, see
+-  # http://bugs.freedesktop.org/show_bug.cgi?id=4738.
++  # http://bugs.freedesktop.org/show_bug.cgi?id=4738, migrated to
++  # https://gitlab.freedesktop.org/pkg-config/pkg-config/issues/28
+   patches = optional (!vanilla) ./requires-private.patch
+     ++ optional stdenv.isCygwin ./2.36.3-not-win32.patch;
+ 
