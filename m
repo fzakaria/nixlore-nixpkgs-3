@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/scripted-networking: use udev to configure link MACAddress and MTUBytes
-Date: Thu, 21 May 2020 18:26:51 +0000
-Message-ID: <88032.c632268224@nixpkgs.nixlore.dev>
-In-Reply-To: <88032@nixpkgs.nixlore.dev>
-References: <88032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zram: make zstd the default
+Date: Thu, 21 May 2020 18:30:03 +0000
+Message-ID: <87917.merged.1590085803@nixpkgs.nixlore.dev>
+In-Reply-To: <87917@nixpkgs.nixlore.dev>
+References: <87917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88032#issuecomment-632268224
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87917
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the release notes as requested and changed the `concatMap` to `map` as well, PTAL.
+Merged into master as f4852591c1e2050ff3b12861f3950e36e15380be.
