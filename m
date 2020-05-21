@@ -1,33 +1,90 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio: show the actual version instead of 0.0.1
-Date: Thu, 21 May 2020 12:53:19 +0000
-Message-ID: <88516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio: show the actual version instead of 0.0.1
+Date: Thu, 21 May 2020 12:53:20 +0000
+Message-ID: <88516.patch.23e40675eb2c@nixpkgs.nixlore.dev>
+In-Reply-To: <88516@nixpkgs.nixlore.dev>
+References: <88516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88516/commits/23e40675eb2c45e53c124ce04121d1340c4cbfe8
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The application otherwise just shows v0.0.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88516
-base-commit: 28357868f82385003ff7a1fe844779e627ab891b
+ .../applications/video/obs-studio/default.nix | 50 +++++++++++--------
+ 1 file changed, 28 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index 45ebf0beb448..8a2cd1728227 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -36,6 +36,7 @@
+ 
+ let
+   inherit (stdenv.lib) optional optionals;
++
+ in mkDerivation rec {
+   pname = "obs-studio";
+   version = "25.0.8";
+@@ -49,32 +50,37 @@ in mkDerivation rec {
+ 
+   nativeBuildInputs = [ addOpenGLRunpath cmake pkgconfig ];
+ 
+-  buildInputs = [ curl
+-                  fdk_aac
+-                  ffmpeg
+-                  jansson
+-                  libjack2
+-                  libv4l
+-                  libxkbcommon
+-                  libpthreadstubs
+-                  libXdmcp
+-                  qtbase
+-                  qtx11extras
+-                  qtsvg
+-                  speex
+-                  x264
+-                  vlc
+-                  makeWrapper
+-                  mbedtls
+-                ]
+-                ++ optionals scriptingSupport [ luajit swig python3 ]
+-                ++ optional alsaSupport alsaLib
+-                ++ optional pulseaudioSupport libpulseaudio;
++  buildInputs = [
++    curl
++    fdk_aac
++    ffmpeg
++    jansson
++    libjack2
++    libv4l
++    libxkbcommon
++    libpthreadstubs
++    libXdmcp
++    qtbase
++    qtx11extras
++    qtsvg
++    speex
++    x264
++    vlc
++    makeWrapper
++    mbedtls
++  ]
++  ++ optionals scriptingSupport [ luajit swig python3 ]
++  ++ optional alsaSupport alsaLib
++  ++ optional pulseaudioSupport libpulseaudio;
+ 
+   # obs attempts to dlopen libobs-opengl, it fails unless we make sure
+   # DL_OPENGL is an explicit path. Not sure if there's a better way
+   # to handle this.
+-  cmakeFlags = [ "-DCMAKE_CXX_FLAGS=-DDL_OPENGL=\\\"$(out)/lib/libobs-opengl.so\\\"" ];
++  cmakeFlags = [
++    "-DCMAKE_CXX_FLAGS=-DDL_OPENGL=\\\"$(out)/lib/libobs-opengl.so\\\""
++    "-DOBS_VERSION_OVERRIDE=${version}"
++    "-Wno-dev" # kill dev warnings that are useless for packaging
++  ];
+ 
+   postInstall = ''
+       wrapProgram $out/bin/obs \
