@@ -1,15 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zram: make zstd the default
-Date: Thu, 21 May 2020 18:30:03 +0000
-Message-ID: <87917.merged.1590085803@nixpkgs.nixlore.dev>
-In-Reply-To: <87917@nixpkgs.nixlore.dev>
-References: <87917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aflplusplus: 2.64c -> 2.65c
+Date: Thu, 21 May 2020 18:32:13 +0000
+Message-ID: <88019.c632270913@nixpkgs.nixlore.dev>
+In-Reply-To: <88019@nixpkgs.nixlore.dev>
+References: <88019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87917
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88019#issuecomment-632270913
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4852591c1e2050ff3b12861f3950e36e15380be.
+See the commit comment
+
+> i don't think running the unit tests really adds anything given that we have proper integration tests working, and it just introduces another build dependency and possibility for spurious breakage.
