@@ -1,17 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-steam-integration is broken
-Date: Thu, 21 May 2020 19:57:57 +0000
-Message-ID: <88460.c632312041@nixpkgs.nixlore.dev>
-In-Reply-To: <88460@nixpkgs.nixlore.dev>
-References: <88460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkg-config, pkgconf: Misc fixes
+Date: Thu, 21 May 2020 20:05:35 +0000
+Message-ID: <88518.c632315433@nixpkgs.nixlore.dev>
+In-Reply-To: <88518@nixpkgs.nixlore.dev>
+References: <88518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88460#issuecomment-632312041
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88518#issuecomment-632315433
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not actually using it. The issue came up during review of another package, where it turned up as a dependency and didn't build :)
-
-As it's not going to be fixed upstream and currently unusable anyway, I think removing the package would be the right thing to do.
+OK not sure why that one ofborg job is stalled, I built everything locally.
