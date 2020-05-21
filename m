@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enlightenment.enlightenment: 0.23.1 -> 0.24.0
-Date: Thu, 21 May 2020 07:17:41 +0000
-Message-ID: <88487.patch.ea9cdc59d99e@nixpkgs.nixlore.dev>
-In-Reply-To: <88487@nixpkgs.nixlore.dev>
-References: <88487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/workflows: build NixOS/Nixpkgs manuals
+Date: Thu, 21 May 2020 07:19:33 +0000
+Message-ID: <88488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88487/commits/ea9cdc59d99eeb65ec374efcbe6e3985f1d6b5cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88488
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/enlightenment/enlightenment.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Continued from https://github.com/NixOS/nixpkgs/pull/87853
 
-diff --git a/pkgs/desktops/enlightenment/enlightenment.nix b/pkgs/desktops/enlightenment/enlightenment.nix
-index 8ba0dffc8a4d..8dc8b8d37b39 100644
---- a/pkgs/desktops/enlightenment/enlightenment.nix
-+++ b/pkgs/desktops/enlightenment/enlightenment.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "enlightenment";
--  version = "0.23.1";
-+  version = "0.24.0";
- 
-   src = fetchurl {
-     url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0d1cyl07w9pvi2pf029kablazks2q9aislzl46b6fq5m1465jc75";
-+    sha256 = "01053hxdmyjfb6gmz1pqmw0llrgc4356np515h5vsqcn59mhvfz7";
-   };
- 
-   nativeBuildInputs = [
+cc @grahamc @Mic92 
+
+Using `ofborg` is probably better but this might be useful for now?
+
+This action will only start if something in `/doc` or `/nixos/doc` is modified so most contributors shouldn't see it.
+
+Each job will skip the cachix action/building the manual unless its paths have changed. 
+
+They could be split further into one action per path if we really wanted to save a couple of seconds.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88488
+base-commit: c25f55e38b2a989e1dd2a698210ea252290a1645
