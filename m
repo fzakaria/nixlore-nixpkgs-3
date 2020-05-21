@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gensio: 1.3.3 -> 2.0.5
-Date: Thu, 21 May 2020 09:35:17 +0000
-Message-ID: <88499.patch.1039faacfb9c@nixpkgs.nixlore.dev>
-In-Reply-To: <88499@nixpkgs.nixlore.dev>
-References: <88499@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_ocamlPackages.mirage-crypto_0.6.2_=E2=86=92_0.7?= =?utf-8?q?.0_and_updated/new_dependencies?=
+Date: Thu, 21 May 2020 09:40:26 +0000
+Message-ID: <88467.rc428550604@nixpkgs.nixlore.dev>
+In-Reply-To: <88467.rc428447036@nixpkgs.nixlore.dev>
+References: <88467@nixpkgs.nixlore.dev> <88467.rc428447036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88499/commits/1039faacfb9cbb005153dff573ad9ce2e817a418
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88467#discussion_r428550604
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gensio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/io-page/unix.nix b/pkgs/development/ocaml-modules/io-page/unix.nix
+> @@ -0,0 +1,17 @@
+> [...]
+> +  inherit (io-page) version src minimumOCamlVersion;
+> +
+> +  propagatedBuildInputs = [ cstruct io-page ];
+> +  checkInputs = [ ounit ];
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
+> +    inherit (io-page.meta) homepage;
 
-diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
-index 20e2f6905ce8..684bad14dda5 100644
---- a/pkgs/development/libraries/gensio/default.nix
-+++ b/pkgs/development/libraries/gensio/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gensio";
--  version = "1.3.3";
-+  version = "2.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "cminyard";
-     repo = "${pname}";
-     rev = "v${version}";
--    sha256 = "04yrm3kg8m77kh6z0b9yw4h43fm0d54wnyrd8lp5ddn487kawm5g";
-+    sha256 = "1j6c6vmnip24pxafk29y312vif1xlryymv7aaxgqp9ca3s91nlrf";
-   };
- 
-   configureFlags = [
+fixed!
