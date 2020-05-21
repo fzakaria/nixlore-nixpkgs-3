@@ -1,32 +1,40 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "Riley Inman" <rileyminman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iosevka, iosevka-bin: 2.3.3 -> 3.2.2
-Date: Thu, 21 May 2020 18:40:39 +0000
-Message-ID: <88533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iosevka-bin: 2.3.3 -> 3.2.2
+Date: Thu, 21 May 2020 18:40:40 +0000
+Message-ID: <88533.patch.f9a94f989d4b@nixpkgs.nixlore.dev>
+In-Reply-To: <88533@nixpkgs.nixlore.dev>
+References: <88533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88533/commits/f9a94f989d4b8a62de6df92f2f2c399955883e29
 X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Iosevka has a new stable release! The build process has remained the same, but several options (such as Iosevka Term being renamed to Iosevka Fixed, as well as individual character style names) have been changed. This may break some custom builds, so I'm not sure if there should be a warning or if we should leave it up to users to update their build options.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88533
-base-commit: 50da2471c21b317cafc64de2753afeb6ee4bb2fe
+ pkgs/data/fonts/iosevka/bin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
+index b801451c7be3..dd06ba2044c3 100644
+--- a/pkgs/data/fonts/iosevka/bin.nix
++++ b/pkgs/data/fonts/iosevka/bin.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchzip }:
+ 
+ let
+-  version = "2.3.3";
++  version = "3.2.2";
+ in fetchzip {
+   name = "iosevka-bin-${version}";
+ 
+@@ -12,7 +12,7 @@ in fetchzip {
+     unzip -j $downloadedFile \*.ttc -d $out/share/fonts/iosevka
+   '';
+ 
+-  sha256 = "1dfm1888rii5kfmkxp5hnx8ycji57cbs5gazpgkxg1mnmn7i35wl";
++  sha256 = "11966fvqamlg88vlgs47fl3ambi48h0mjj4a758i5y8myb2hk6bd";
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://be5invis.github.io/Iosevka/";
