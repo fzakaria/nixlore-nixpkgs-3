@@ -1,34 +1,31 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doas: let wheel keepEnv by default
-Date: Thu, 21 May 2020 21:42:48 +0000
-Message-ID: <88546.c632361782@nixpkgs.nixlore.dev>
-In-Reply-To: <88546@nixpkgs.nixlore.dev>
-References: <88546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openafs_1_8: include 5.6 fixes
+Date: Thu, 21 May 2020 21:48:24 +0000
+Message-ID: <88552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88546#issuecomment-632361782
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88552
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this propagates the env by default, which is consistent with `sudo`'s default behavior on NixOS. This can be overridden by supplying any rule that either doesn't specify `keepEnv`, or explicitly sets it to false (the default).
+###### Motivation for this change
 
-Without `keepenv` for `doas`, and with `SETENV: ALL` for `sudo`:
-```
-[vin@scadrial:~]$ doas nixos-rebuild dry-build
-building the system configuration...
-error: file 'nixpkgs/nixos' was not found in the Nix search path (add it using $NIX_PATH or -I)
-# failure :(
+###### Things done
 
-[vin@scadrial:~]$ sudo nixos-rebuild dry-build
-building the system configuration...
-# success!
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-With `keepenv` for `doas`:
-```
-[vin@scadrial:~]$ doas nixos-rebuild dry-build
-building the system configuration...
-# success!
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88552
+base-commit: 6a205d6cb4665040c8c533a9fcd940fb18648063
