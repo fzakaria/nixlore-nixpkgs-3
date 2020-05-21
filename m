@@ -1,16 +1,15 @@
-From: "Luz" <Luz@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: `steamlink`
-Date: Tue, 19 May 2020 20:23:38 +0000
-Message-ID: <77026.c631061831@nixpkgs.nixlore.dev>
-In-Reply-To: <77026@nixpkgs.nixlore.dev>
-References: <77026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] termius: init at 5.10.1
+Date: Thu, 21 May 2020 00:49:11 +0000
+Message-ID: <76891.merged.1590022151@nixpkgs.nixlore.dev>
+In-Reply-To: <76891@nixpkgs.nixlore.dev>
+References: <76891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77026#issuecomment-631061831
-X-GitHub-Login: Luz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76891
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not got any output on the LD_DEBUG=all prefix, when i executed the binaries, (but it indeed worked on the "ls" command i used later though).
-I agree, your suggestion about building stdcxx(6?) would be much cleaner.
+Merged into master as 304219b4c240d19835e8fe0b54b54ec39bf92b9a.
