@@ -1,22 +1,17 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Bazarr
-Date: Thu, 21 May 2020 08:56:05 +0000
-Message-ID: <87495.c631970488@nixpkgs.nixlore.dev>
+Date: Thu, 21 May 2020 09:00:26 +0000
+Message-ID: <87495.r415987984@nixpkgs.nixlore.dev>
 In-Reply-To: <87495@nixpkgs.nixlore.dev>
 References: <87495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87495#issuecomment-631970488
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87495#pullrequestreview-415987984
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor thanks for the review!
+Approved.
 
-I made the following changes:
-
-- rebased on master
-- addressed review comments
-- added `passthru.tests`
-- added checks to only create `bazarr` user / group if required
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
