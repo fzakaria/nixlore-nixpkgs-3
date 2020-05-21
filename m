@@ -1,17 +1,27 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: 1.21.0 -> 2.4.0
-Date: Thu, 21 May 2020 15:07:52 +0000
-Message-ID: <88456.c632138803@nixpkgs.nixlore.dev>
-In-Reply-To: <88456@nixpkgs.nixlore.dev>
-References: <88456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkg-config, pkgconf: Misc fixes
+Date: Thu, 21 May 2020 15:16:34 +0000
+Message-ID: <88518.rc428720307@nixpkgs.nixlore.dev>
+In-Reply-To: <88518.rc428704013@nixpkgs.nixlore.dev>
+References: <88518@nixpkgs.nixlore.dev> <88518.rc428704013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88456#issuecomment-632138803
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88518#discussion_r428720307
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or make it use stdlib venv instead?
+> diff --git a/pkgs/build-support/pkg-config-wrapper/default.nix b/pkgs/build-support/pkg-config-wrapper/default.nix
+> @@ -87,13 +96,15 @@ stdenv.mkDerivation {
+> [...]
+>      ''
+>  
+> -    + optionalString propagateDoc ''
+> +    + optionalString propagateDoc (''
+>        ##
+> -      ## Man page and info support
+> +      ## Man page and doc support
+>        ##
 
-Well, check that comment from pre-commit author https://github.com/pre-commit/pre-commit/issues/1114#issuecomment-519981024, basically pre-commit can be configured to use venv but not having virtualenv is considered: *outside the supported setup*, thus I made it use virtualenv to match setups outside nix.
+Indeed! And at some point somebody should do the same for `cc-wrapper` and `bintools-wrapper`---I put the `##` in those before I learned to regret it.
