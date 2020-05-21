@@ -1,19 +1,74 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doas: let wheel keepEnv by default
-Date: Thu, 21 May 2020 21:59:26 +0000
-Message-ID: <88546.c632368048@nixpkgs.nixlore.dev>
-In-Reply-To: <88546@nixpkgs.nixlore.dev>
-References: <88546@nixpkgs.nixlore.dev>
+Subject: gcc7 cannot be (cross-)built
+Date: Thu, 21 May 2020 21:59:51 +0000
+Message-ID: <88554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88546#issuecomment-632368048
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88554
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so be it. My understanding, still, is that `sudo -E` or adding `env_keep` directives to `/etc/sudoers` was necessary to propagate any environment variables through `sudo`.
+**Describe the bug**
 
-That seems in contrast to what this PR will do, which will cause `doas` to propagate the environment by default.
+gcc7 build fails.
 
-However, maybe this is a non-issue. Is it typical for `doas` to `keepEnv` by default on other distros? Is it more important that we follow expectations for `doas`? Otherwise, I am naively assuming there is a reason that `sudo` acts this way by default and we might want to consider that.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix build -L -f '<nixpkgs>' pkgsCross.aarch64-multiplatform.gcc7`
+
+**Expected behavior**
+
+Build should succeed
+
+**Additional context**
+
+The actual build failure is this:
+```
+gcc-debug> In file included from ../../../gcc-7.5.0/libgomp/icv-device.c:29:
+gcc-debug> ../../../gcc-7.5.0/libgomp/libgomp.h:1092:24: error: 'gomp_ialias_omp_set_default_device' specifies less restrictive attribute than its target 'omp_set_default_device': 'nothrow' [-Werror=missing-attributes]
+gcc-debug> 1092 |   extern __typeof (fn) gomp_ialias_##fn \
+gcc-debug> |                        ^~~~~~~~~~~~
+gcc-debug> ../../../gcc-7.5.0/libgomp/icv-device.c:72:1: note: in expansion of macro 'ialias'
+gcc-debug> 72 | ialias (omp_set_default_device)
+gcc-debug> | ^~~~~~
+gcc-debug> ../../../gcc-7.5.0/libgomp/icv-device.c:32:1: note: 'gomp_ialias_omp_set_default_device' target declared here
+gcc-debug> 32 | omp_set_default_device (int device_num)
+gcc-debug> | ^~~~~~~~~~~~~~~~~~~~~~
+gcc-debug> In file included from ../../../gcc-7.5.0/libgomp/icv-device.c:29:
+gcc-debug> ../../../gcc-7.5.0/libgomp/libgomp.h:1092:24: error: 'gomp_ialias_omp_is_initial_device' specifies less restrictive attribute than its target 'omp_is_initial_device': 'nothrow' [-Werror=missing-attributes]
+gcc-debug> 1092 |   extern __typeof (fn) gomp_ialias_##fn \
+gcc-debug> |                        ^~~~~~~~~~~~
+gcc-debug> ../../../gcc-7.5.0/libgomp/icv-device.c:77:1: note: in expansion of macro 'ialias'
+gcc-debug> 77 | ialias (omp_is_initial_device)
+gcc-debug> | ^~~~~~
+```
+I think it is possible that it is happening because stdenv uses a newer gcc and is barfing on this.
+
+**Notify maintainers**
+```
+nix-repl> pkgsCross.aarch64-multiplatform.gcc7.meta.maintainers
+[ ]
+```
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.13, NixOS, 20.09pre225898.7319061eef4 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.09pre225898.7319061eef4"`
+ - channels(nagisa): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88554
