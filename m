@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: add crowbar, enable crowbar tests
-Date: Thu, 21 May 2020 19:52:59 +0000
-Message-ID: <88475.rc428878124@nixpkgs.nixlore.dev>
-In-Reply-To: <88475@nixpkgs.nixlore.dev>
-References: <88475@nixpkgs.nixlore.dev>
+Subject: Re: linux-steam-integration is broken
+Date: Thu, 21 May 2020 19:57:57 +0000
+Message-ID: <88460.c632312041@nixpkgs.nixlore.dev>
+In-Reply-To: <88460@nixpkgs.nixlore.dev>
+References: <88460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88475#discussion_r428878124
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88460#issuecomment-632312041
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/crowbar/default.nix b/pkgs/development/ocaml-modules/crowbar/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    rev    = "v${version}";
-> +    sha256 = "0wjfc9irvirfkic32ivvj6qb7r838w08b0d3vmngigbjpjyc9b14";
-> +  };
-> +
-> +  minimumOCamlVersion = "4.08";
-> +
-> +  propagatedBuildInputs = [ ocplib-endian cmdliner afl-persistent ];
-> +  checkInputs = [ calendar xmldiff fpath pprint uutf uunf uucp ];
+I'm not actually using it. The issue came up during review of another package, where it turned up as a dependency and didn't build :)
 
-I believe that `xmldiff` is not maintained. I seems better to just disable one test (e.g., `rm -rf examples/xmldiff/`) instead of packaging an old version of `xmlm` etc.
+As it's not going to be fixed upstream and currently unusable anyway, I think removing the package would be the right thing to do.
