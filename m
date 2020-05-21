@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fdtools: init at 2020.05.04
-Date: Thu, 21 May 2020 22:45:05 +0000
-Message-ID: <88014.merged.1590101105@nixpkgs.nixlore.dev>
-In-Reply-To: <88014@nixpkgs.nixlore.dev>
-References: <88014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: 9.5.21 -> 9.5.22, 9.6.17 -> 9.6.18, 10.12 -> 10.13, 11.7 -> 11.8, 12.2 -> 12.3
+Date: Thu, 21 May 2020 23:27:55 +0000
+Message-ID: <87954.c632396194@nixpkgs.nixlore.dev>
+In-Reply-To: <87954@nixpkgs.nixlore.dev>
+References: <87954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88014
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87954#issuecomment-632396194
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78d33a4c2f35ff4c219f612139a491b63bebe3df.
+@GrahamcOfBorg eval
+@GrahamcOfBorg test postgresql
