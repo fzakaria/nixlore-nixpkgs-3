@@ -1,85 +1,59 @@
 From: "Scott Hamilton" <sgn.hamilton@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] day-night-plasma-wallpapers.service: Init
-Date: Thu, 21 May 2020 20:34:12 +0000
-Message-ID: <88542.patch.d10b125f6c6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] day-night-plasma-wallpapers: Init
+Date: Thu, 21 May 2020 20:34:13 +0000
+Message-ID: <88542.patch.537810e12293@nixpkgs.nixlore.dev>
 In-Reply-To: <88542@nixpkgs.nixlore.dev>
 References: <88542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88542/commits/d10b125f6c6e563c5a415811ad38f7621d8995a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88542/commits/537810e122937f3814b3ede1e3da1d299d66e720
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plasma-5/day-night-plasma-wallpapers.nix  | 60 +++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 nixos/modules/services/desktops/plasma-5/day-night-plasma-wallpapers.nix
+ .../day-night-plasma-wallpapers/default.nix   | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/graphics/day-night-plasma-wallpapers/default.nix
 
-diff --git a/nixos/modules/services/desktops/plasma-5/day-night-plasma-wallpapers.nix b/nixos/modules/services/desktops/plasma-5/day-night-plasma-wallpapers.nix
+diff --git a/pkgs/applications/graphics/day-night-plasma-wallpapers/default.nix b/pkgs/applications/graphics/day-night-plasma-wallpapers/default.nix
 new file mode 100644
-index 000000000000..674809350e5f
+index 000000000000..7af342f8be83
 --- /dev/null
-+++ b/nixos/modules/services/desktops/plasma-5/day-night-plasma-wallpapers.nix
-@@ -0,0 +1,60 @@
-+{ config, lib, pkgs, ... }:
++++ b/pkgs/applications/graphics/day-night-plasma-wallpapers/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, qttools
++, coreutils
++}:
++stdenv.mkDerivation rec {
 +
-+with lib;
++  pname = "day-night-plasma-wallpapers";
++  version = "unstable";
 +
-+let
-+  cfg = config.services.day-night-plasma-wallpapers;
-+in {
-+
-+  options.services.day-night-plasma-wallpapers = {
-+    enable = mkEnableOption "Day-Night Plasma Wallpapers, a software to update your wallpaper according to the day light";
-+
-+    install = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        Whether to install a user service for Day-Night.
-+      '';
-+    };
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.day-night-plasma-wallpapers;
-+      defaultText = "pkgs.day-night-plasma-wallpapers";
-+      description = "Day-night-plasma-wallpapers derivation to use.";
-+    };
-+
-+    path = mkOption {
-+      type = types.listOf types.path;
-+      default = [];
-+      example = literalExample "[ pkgs.bash pkgs.day-night-plasma-wallpapers ]";
-+      description = "List of derivations to put in path.";
-+    };
-+
-+    onCalendar = mkOption {
-+      type = types.str;
-+      default = "=*-*-* 16:00:00"; # Run at 4 pm everyday (16h)
-+      description = "When in the evening do you want your wallpaper to go to bed. Default is at 4 pm. See systemd.time(7) for more information about the format.";
-+    };
++  src = fetchFromGitHub {
++    owner = "SCOTT-HAMILTON";
++    repo = "Day-night-plasma-wallpapers";
++    rev = "59311ffd7f5861a447cec53d17873150628a8815";
++    sha256 = "1km2qp6bx76vfwg3s1wk8phmrrx7cdzqp8h2i99rmw805ky32ch5";
 +  };
 +
-+  config = mkIf (cfg.enable || cfg.install) {
-+    systemd.user.services.day-night-plasma-wallpapers = {
-+      description = "Day-night-plasma-wallpapers: a software to update your wallpaper according to the day light";
-+      serviceConfig = {
-+        Type      = "oneshot";
-+        ExecStart = "${cfg.package}/bin/update-day-night-plasma-wallpapers.sh";
-+      };
-+      path = cfg.path;
-+    };
-+    environment.systemPackages = [ cfg.package ];
-+    systemd.user.timers.day-night-plasma-wallpapers = {
-+      description = "Day-night-plasma-wallpapers timer";
-+      timerConfig = {
-+        Unit = "day-night-plasma-wallpapers.service";
-+        OnCalendar = cfg.onCalendar;
-+        Persistent = "true";
-+      };
-+    };
++  buildInputs = [ qttools ];
++
++  installPhase = ''
++    install -Dm 555 update-day-night-plasma-wallpapers.sh $out/bin/update-day-night-plasma-wallpapers.sh
++    install -D macOS-Mojave-Light/macOS-Mojave-Day-wallpaper.jpg $out/usr/share/wallpapers/macOS-Mojave-Light/macOS-Mojave-Day-wallpaper.jpg
++    install -D macOS-Mojave-Night/macOS-Mojave-Night-wallpaper.jpg $out/usr/share/wallpapers/macOS-Mojave-Night/macOS-Mojave-Night-wallpaper.jpg
++  '';
++
++  meta = {
++    description = "KDE Plasma utility to automatically change to a night wallpaper when the sun is reaching sunset.";
++    license = lib.licenses.mit;
++    homepage = "https://github.com/SCOTT-HAMILTON/Day-night-plasma-wallpapers";
++    maintainers = with lib.maintainers; [ shamilton ];
++    platforms = stdenv.lib.platforms.linux;
 +  };
 +}
