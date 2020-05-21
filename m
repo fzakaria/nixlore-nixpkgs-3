@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt5: qtdeclarative pkg-config missing an include path
-Date: Mon, 11 May 2020 14:53:47 +0000
-Message-ID: <52457.c626754837@nixpkgs.nixlore.dev>
-In-Reply-To: <52457@nixpkgs.nixlore.dev>
-References: <52457@nixpkgs.nixlore.dev>
+Subject: Re: Support network-namespace based wireguard vpn setup [feature request]
+Date: Thu, 21 May 2020 09:30:42 +0000
+Message-ID: <52411.c631985762@nixpkgs.nixlore.dev>
+In-Reply-To: <52411@nixpkgs.nixlore.dev>
+References: <52411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52457#issuecomment-626754837
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52411#issuecomment-631985762
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xbreak Sounds great, thanks!
+FYI: The whole "creating the namespace, and moving the wireguard interface into the namespace" part should be much easier once https://github.com/systemd/systemd/pull/14915 has landed.
