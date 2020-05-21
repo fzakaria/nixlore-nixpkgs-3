@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicad: 5.1.5 -> 5.1.6
-Date: Thu, 21 May 2020 08:49:19 +0000
-Message-ID: <87656.merged.1590050959@nixpkgs.nixlore.dev>
-In-Reply-To: <87656@nixpkgs.nixlore.dev>
-References: <87656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-nio: update
+Date: Thu, 21 May 2020 12:12:01 +0000
+Message-ID: <87610.c632052309@nixpkgs.nixlore.dev>
+In-Reply-To: <87610@nixpkgs.nixlore.dev>
+References: <87610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87656
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87610#issuecomment-632052309
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d79839668459049b1b79fdeea0ff4ec454710c09.
+Updated matrix-nio to 0.12.0.
+Changelog https://github.com/poljar/matrix-nio/blob/master/CHANGELOG.md
+Checked with pantalaimon that I could do interactive verification.
