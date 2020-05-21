@@ -1,27 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/make-ext4-fs: use mkfs.ext4 instead of cptofs
-Date: Thu, 21 May 2020 12:52:27 +0000
-Message-ID: <82718.rc428632130@nixpkgs.nixlore.dev>
-In-Reply-To: <82718.rc428622606@nixpkgs.nixlore.dev>
-References: <82718@nixpkgs.nixlore.dev> <82718.rc428622606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
+Date: Thu, 21 May 2020 14:02:01 +0000
+Message-ID: <82753.rc428670594@nixpkgs.nixlore.dev>
+In-Reply-To: <82753.rc406789937@nixpkgs.nixlore.dev>
+References: <82753@nixpkgs.nixlore.dev> <82753.rc406789937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82718#discussion_r428632130
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r428670594
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
-> @@ -37,32 +37,26 @@ pkgs.stdenv.mkDerivation {
+> diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
+> @@ -0,0 +1,159 @@
 > [...]
-> +      # Create nix/store before copying path
-> +      mkdir -p ./rootImage/nix/store
-> +
-> +      # Also include a manifest of the closures in a format suitable for nix-store --load-db
-> +      cp ${sdClosureInfo}/registration ./rootImage/nix-path-registration
-> +
-> +      echo "preparing store paths for image..."
-> +      cp -a $(cat ${sdClosureInfo}/store-paths) -t ./rootImage/nix/store/
+> +      type = types.attrs;
+> +      default = {
+> +        database = {
+> +          unix_socket = "/var/run/mysqld/mysqld.sock";
+> +          host = "localhost";
+> +          database = "engelsystem";
+> +          username = "engelsystem";
+> +          password = "";
 
-Fixed!
+Rebased it, and it is working on my server
