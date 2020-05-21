@@ -1,37 +1,41 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sentencepiece: 0.1.90 -> 0.1.91
-Date: Thu, 21 May 2020 06:36:28 +0000
-Message-ID: <88484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sentencepiece: 0.1.90 -> 0.1.91
+Date: Thu, 21 May 2020 06:36:29 +0000
+Message-ID: <88484.patch.946b97a89076@nixpkgs.nixlore.dev>
+In-Reply-To: <88484@nixpkgs.nixlore.dev>
+References: <88484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88484/commits/946b97a8907647859f08888136aa560f248ccf7e
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changelog:
 
 https://github.com/google/sentencepiece/releases/tag/v0.1.91
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @pashashocky
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88484
-base-commit: 067ad3cc946a7a8435bec88a653be1db93b442db
+ pkgs/development/libraries/sentencepiece/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/sentencepiece/default.nix b/pkgs/development/libraries/sentencepiece/default.nix
+index f6969dcdb6f0..412268654213 100644
+--- a/pkgs/development/libraries/sentencepiece/default.nix
++++ b/pkgs/development/libraries/sentencepiece/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sentencepiece";
+-  version = "0.1.90";
++  version = "0.1.91";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "10y16qkr2ibn8synmyzgwcbkszyfys1v0dx75p3mayh02yif4dx2";
++    sha256 = "1yg55h240iigjaii0k70mjb4sh3mgg54rp2sz8bx5glnsjwys5s3";
+   };
+ 
+   nativeBuildInputs = [ cmake ] ++ lib.optional withGPerfTools gperftools;
