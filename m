@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hopper: 4.5.25 -> 4.5.27
-Date: Thu, 21 May 2020 20:34:30 +0000
-Message-ID: <88543.patch.226f644abad3@nixpkgs.nixlore.dev>
-In-Reply-To: <88543@nixpkgs.nixlore.dev>
-References: <88543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger2beancount: init at 2.1
+Date: Thu, 21 May 2020 20:46:06 +0000
+Message-ID: <88544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88543/commits/226f644abad31d0483098e2e06dd58b3e6978fb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88544
+X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/hopper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This PR adds a package for [ledger2beancount](https://github.com/zacchiro/ledger2beancount), a "
+Ledger to Beancount text-based converter"
 
-diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-index d854065d601e..8a265d89849d 100644
---- a/pkgs/development/tools/analysis/hopper/default.nix
-+++ b/pkgs/development/tools/analysis/hopper/default.nix
-@@ -12,12 +12,12 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "hopper";
--  version = "4.5.25";
-+  version = "4.5.27";
-   rev = "v${lib.versions.major version}";
- 
-   src = fetchurl {
-     url = "https://d2ap6ypl1xbe4k.cloudfront.net/Hopper-${rev}-${version}-Linux.pkg.tar.xz";
--    sha256 = "1xv4q41kz7a4cqkkdfgwaw2kgi81z62r9l7hmm8qmsnnlbk4xd5j";
-+    sha256 = "1c0lyj20kvb6ljf7zk6hzs70bl5fwnmyiv6w3hhr079bgn4fq4m0";
-   };
- 
-   sourceRoot = ".";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88544
+base-commit: 6928309c5147b4b2579f0a25d78cd81bcaa4e38b
