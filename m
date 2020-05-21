@@ -1,25 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/scripted-networking: use udev to configure link MACAddress and MTUBytes
-Date: Thu, 21 May 2020 08:05:47 +0000
-Message-ID: <88032.rc428506814@nixpkgs.nixlore.dev>
-In-Reply-To: <88032.rc427056442@nixpkgs.nixlore.dev>
-References: <88032@nixpkgs.nixlore.dev> <88032.rc427056442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aflplusplus: 2.64c -> 2.65c
+Date: Thu, 21 May 2020 08:13:38 +0000
+Message-ID: <88019.c631951846@nixpkgs.nixlore.dev>
+In-Reply-To: <88019@nixpkgs.nixlore.dev>
+References: <88019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88032#discussion_r428506814
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88019#issuecomment-631951846
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-> @@ -54,7 +54,16 @@ let
->      };
->  
->    normalConfig = {
-> -
-> +    systemd.network.links = let
-> +      createNetworkLink = i: nameValuePair "40-${i.name}" {
-> +        matchConfig.OriginalName = i.name;
+Seems to be running fine on my side, so this is ok. I think it's good there's now an option to choose the clang compiler :).
 
-I kept mentioning `.link` files, as IMHO it's important to understand the concept, but I updated the last phrase to show a more actionable recommendation/alternative, which does link to the corresponding module option, PTAL.
+Edit: remove the question about cmocka, it was in the commit message and I understand the reasoning :)
