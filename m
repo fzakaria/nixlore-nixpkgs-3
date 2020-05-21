@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.7.92 -> 1.8.95
-Date: Thu, 21 May 2020 03:23:06 +0000
-Message-ID: <87277.merged.1590031386@nixpkgs.nixlore.dev>
-In-Reply-To: <87277@nixpkgs.nixlore.dev>
-References: <87277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy2: service restart on failure
+Date: Thu, 21 May 2020 09:13:56 +0000
+Message-ID: <87145.c631978150@nixpkgs.nixlore.dev>
+In-Reply-To: <87145@nixpkgs.nixlore.dev>
+References: <87145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87277
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87145#issuecomment-631978150
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca90190e2c12e08cb98129cbe3ce25745e3b0eb3.
+I don't know of any convention. I think the Restart= value should be decided on per service. This PR seems like a strict improvement, so I approve it.
