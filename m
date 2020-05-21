@@ -1,17 +1,22 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aflplusplus: 2.64c -> 2.65c
-Date: Thu, 21 May 2020 08:13:38 +0000
-Message-ID: <88019.c631951846@nixpkgs.nixlore.dev>
-In-Reply-To: <88019@nixpkgs.nixlore.dev>
-References: <88019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add regenGoMod option
+Date: Thu, 21 May 2020 08:55:51 +0000
+Message-ID: <87855.rc428530126@nixpkgs.nixlore.dev>
+In-Reply-To: <87855.patch.495e35e0b3f4@nixpkgs.nixlore.dev>
+References: <87855@nixpkgs.nixlore.dev> <87855.patch.495e35e0b3f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88019#issuecomment-631951846
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87855#discussion_r428530126
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be running fine on my side, so this is ok. I think it's good there's now an option to choose the clang compiler :).
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -47,6 +49,7 @@ let
+>    removeExpr = refs: ''remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}'';
+>  
+>    deleteFlag = if deleteVendor then "true" else "false";
+> +  regenFlag = if regenGoMod then "true" else "false";
 
-Edit: remove the question about cmocka, it was in the commit message and I understand the reasoning :)
+You can use `boolToString regenGoMod` instead of writing this manually.
