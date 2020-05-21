@@ -1,22 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add regenGoMod option
-Date: Thu, 21 May 2020 08:55:51 +0000
-Message-ID: <87855.rc428530126@nixpkgs.nixlore.dev>
-In-Reply-To: <87855.patch.495e35e0b3f4@nixpkgs.nixlore.dev>
-References: <87855@nixpkgs.nixlore.dev> <87855.patch.495e35e0b3f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] summon: init at 0.8.2
+Date: Thu, 21 May 2020 09:00:44 +0000
+Message-ID: <87969.r415988176@nixpkgs.nixlore.dev>
+In-Reply-To: <87969@nixpkgs.nixlore.dev>
+References: <87969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87855#discussion_r428530126
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87969#pullrequestreview-415988176
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -47,6 +49,7 @@ let
->    removeExpr = refs: ''remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}'';
->  
->    deleteFlag = if deleteVendor then "true" else "false";
-> +  regenFlag = if regenGoMod then "true" else "false";
+Changes requested.
 
-You can use `boolToString regenGoMod` instead of writing this manually.
+Seems to have a lot of /usr/local/lib that makes this difficult to use on NixOS.
+https://github.com/cyberark/summon/search?q=%2Fusr%2Flocal%2Flib&unscoped_q=%2Fusr%2Flocal%2Flib
