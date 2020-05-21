@@ -1,42 +1,34 @@
-From: "cript0nauta" <cript0nauta@users.noreply.github.com>
+From: =?utf-8?q?Mat=C3=ADas_Lang?= <matiasl@infobytesec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv: wrap LUA_CPATH and LUA_PATH environment variables
-Date: Thu, 21 May 2020 00:48:28 +0000
-Message-ID: <88472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv: fix lua path
+Date: Thu, 21 May 2020 00:48:29 +0000
+Message-ID: <88472.patch.a6dfaad92241@nixpkgs.nixlore.dev>
+In-Reply-To: <88472@nixpkgs.nixlore.dev>
+References: <88472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88472/commits/a6dfaad92241ff299131d49d71c53ca4e6661e12
 X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-mpv scripts were unable to import luasocket modules. Running `mpv /dev/null --script=/tmp/path_to_script.lua` with the following script:
-```lua
--- test whether lua scripts can import luasocket modules
-require("socket")
-require("mime")
-print("import successful")
-```
-failed with a `Lua error: /tmp/script.lua:2: module 'socket' not found:` error message.
-
-###### Things done
-
-Add `LUA_CPATH` `LUA_PATH` environment variables to the wrapped mpv binary.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+mpv uses lua without directly executing the "lua" binary, so prefixing
+$PATH wasn't enough. Without this change, lua scripts were unable to
+import luasocket.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88472
-base-commit: 4a302d1b9aab8c767bdae26a1d5bcc5dbdcb796a
+ pkgs/applications/video/mpv/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 50b67f455581..8bb5d5aca1f4 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -184,6 +184,8 @@ in stdenv.mkDerivation rec {
+ 
+   # Ensure youtube-dl is available in $PATH for mpv
+   wrapperFlags =
++    ''--prefix LUA_CPATH ';' "${luaEnv}/lib/lua/${lua.luaversion}/?.so" \'' +
++    ''--prefix LUA_PATH ';' "${luaEnv}/share/lua/${lua.luaversion}/?.lua" \'' +
+     ''--prefix PATH : "${luaEnv}/bin" \''
+   + optionalString youtubeSupport ''
+       --prefix PATH : "${youtube-dl}/bin" \
