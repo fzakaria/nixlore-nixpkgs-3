@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gobject-introspection: clean-ups & build docs
-Date: Thu, 21 May 2020 21:12:17 +0000
-Message-ID: <87904.c632348654@nixpkgs.nixlore.dev>
-In-Reply-To: <87904@nixpkgs.nixlore.dev>
-References: <87904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fdtools: init at 2020.05.04
+Date: Thu, 21 May 2020 22:45:05 +0000
+Message-ID: <88014.merged.1590101105@nixpkgs.nixlore.dev>
+In-Reply-To: <88014@nixpkgs.nixlore.dev>
+References: <88014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87904#issuecomment-632348654
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88014
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Merged into master as 78d33a4c2f35ff4c219f612139a491b63bebe3df.
