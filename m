@@ -1,37 +1,64 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.stack-data: init at 0.0.7
-Date: Thu, 21 May 2020 09:03:04 +0000
-Message-ID: <88494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.littleutils: init at 0.2.2
+Date: Thu, 21 May 2020 09:03:05 +0000
+Message-ID: <88494.patch.1b4c4521664b@nixpkgs.nixlore.dev>
+In-Reply-To: <88494@nixpkgs.nixlore.dev>
+References: <88494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88494/commits/1b4c4521664b4bc9fbe8d10bc53aea835e4d62f3
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add Python package stack-data and its dependencies.
-
-IPython will soon need this dependency: https://github.com/ipython/ipython/blob/master/setup.py#L194 (permalink https://github.com/ipython/ipython/blob/a483781c6e480b18b6cdc78a9851c23cd528a890/setup.py#L194), so with this PR stack-data would be readily available in nixpkgs when IPython release will depend on stack-data. I needed to add this to nixpkgs already now because I was using master branch of IPython locally. So I thought I'd provide a PR for these upcoming dependencies.
-
-I'll run nixpkgs-review soon.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88494
-base-commit: e3e4fc07119e4468cd9a45593ccc62684e6bf8d9
+ .../python-modules/littleutils/default.nix    | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/littleutils/default.nix
+
+diff --git a/pkgs/development/python-modules/littleutils/default.nix b/pkgs/development/python-modules/littleutils/default.nix
+new file mode 100644
+index 000000000000..ea490f19fe5d
+--- /dev/null
++++ b/pkgs/development/python-modules/littleutils/default.nix
+@@ -0,0 +1,25 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
++}:
++
++buildPythonPackage rec {
++  pname = "littleutils";
++  version = "0.2.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0vwijrylppmk0nbddqvn527r9cg3zw8d6zk6r58hslry42jf7jp6";
++  };
++
++  # This tiny package has no unit tests at all
++  doCheck = false;
++  pythonImportsCheck = [ "littleutils" ];
++
++  meta = with lib; {
++    description = "Small collection of Python utility functions";
++    homepage = "https://github.com/alexmojaki/littleutils";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jluttine ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0b5f211684e2..be4a6f4611d0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3510,6 +3510,8 @@ in {
+ 
+   lirc = disabledIf isPy27 (toPythonModule (pkgs.lirc.override { python3 = python; }));
+ 
++  littleutils = callPackage ../development/python-modules/littleutils { };
++
+   livelossplot = callPackage ../development/python-modules/livelossplot { };
+ 
+   livereload = callPackage ../development/python-modules/livereload { };
