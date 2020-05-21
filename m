@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-cli: 0.8.0 -> 0.9.1
-Date: Thu, 21 May 2020 20:10:56 +0000
-Message-ID: <88541.patch.33647890f23e@nixpkgs.nixlore.dev>
-In-Reply-To: <88541@nixpkgs.nixlore.dev>
-References: <88541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add day night plasma wallpapers
+Date: Thu, 21 May 2020 20:34:11 +0000
+Message-ID: <88542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88541/commits/33647890f23eb89a48e7d633ca8bf41b3aa862a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88542
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/cli.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+In the process of ricing my new kde DE, I wanted a dynamic wallpaper that changes into some night themes when sun wasn't lighting my keyboard anymore.
 
-diff --git a/pkgs/servers/home-assistant/cli.nix b/pkgs/servers/home-assistant/cli.nix
-index 17e5559821ed..6b7758dd5e13 100644
---- a/pkgs/servers/home-assistant/cli.nix
-+++ b/pkgs/servers/home-assistant/cli.nix
-@@ -2,11 +2,11 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "homeassistant-cli";
--  version = "0.8.0";
-+  version = "0.9.1";
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "0qq42b2a0rlrzaxwf3zqks5gzgv0hf4pz4yjjl6ldnizw8fcj40n";
-+    sha256 = "1a31ky2p5w8byf0bjgma6xi328jj690qqksm3dwbi3v8dpqvghgf";
-   };
- 
-   postPatch = ''
+###### Things done
+Started working on the service and the package. Those must be tested but I don't have any idea to how I oould test those without first having them in the repo, help on that part is required.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88542
+base-commit: ba5d3e97542856c4becad79cafb54d1fd3351d79
