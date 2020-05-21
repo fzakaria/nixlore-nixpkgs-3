@@ -1,17 +1,35 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: patch-2.7.6: 1 advisory
-Date: Thu, 21 May 2020 21:06:27 +0000
-Message-ID: <88377.c632345993@nixpkgs.nixlore.dev>
-In-Reply-To: <88377@nixpkgs.nixlore.dev>
-References: <88377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doas: let wheel keepEnv by default
+Date: Thu, 21 May 2020 21:10:21 +0000
+Message-ID: <88546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88377#issuecomment-632345993
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88546
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bugreport: https://savannah.gnu.org/bugs/index.php?56683. FWIW, Suse considers the the severity of this bug ["low"](https://www.suse.com/de-de/security/cve/CVE-2019-20633/).
+Prior to this change, the behavior was inconsistent with the `sudo`
+module; now, `doas` follows in `sudo`'s footsteps by permitting members
+of `wheel` to keep their environment by default.
 
-Our `gnupatch` package doesn't have a maintainer, unsure who to ping :/ @chkno? You have the most recent commit there :)
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88546
+base-commit: a618a3701781181266ab156adf43fd5c916a91de
