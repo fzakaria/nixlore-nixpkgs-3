@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: build NixOS/Nixpkgs manuals
-Date: Thu, 21 May 2020 12:32:58 +0000
-Message-ID: <88488.rc428623274@nixpkgs.nixlore.dev>
-In-Reply-To: <88488.rc428623055@nixpkgs.nixlore.dev>
-References: <88488@nixpkgs.nixlore.dev> <88488.rc428623055@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] minecraft-server: add update script
+Date: Thu, 21 May 2020 12:35:29 +0000
+Message-ID: <88514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88488#discussion_r428623274
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88514
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/manual.yml b/.github/workflows/manual.yml
-> @@ -0,0 +1,40 @@
-> [...]
-> +        id: git_diff
-> +        with:
-> +          PREFIX_FILTER: doc
-> +      - uses: cachix/install-nix-action@v8
-> +        if: steps.git_diff.outputs.diff
-> +      - name: build nixpkgs manual
-> +        if: steps.git_diff.outputs.diff
-> +        run: nix-shell doc/shell.nix --run 'make -C doc'
+###### Motivation for this change
+Automatic updates for the Minecraft server package
 
-cc @grahamc
+###### Things done
+create an update.sh script
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88514
+base-commit: 46fcaf3c8a13f32e2c147fd88f97c4ad2d3b0f27
