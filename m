@@ -1,17 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/nsswitch cleanup nss modules
-Date: Thu, 21 May 2020 09:18:36 +0000
-Message-ID: <87016.c631980524@nixpkgs.nixlore.dev>
-In-Reply-To: <87016@nixpkgs.nixlore.dev>
-References: <87016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nottetris2: init at 2.0
+Date: Thu, 21 May 2020 12:34:33 +0000
+Message-ID: <87028.rc428623962@nixpkgs.nixlore.dev>
+In-Reply-To: <87028.patch.29d026699b33@nixpkgs.nixlore.dev>
+References: <87028@nixpkgs.nixlore.dev> <87028.patch.29d026699b33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87016#issuecomment-631980524
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87028#discussion_r428623962
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej thanks for the pointer! That's an interesting usecase. I wonder if you could just make nscd unavailable from these namespaced units, via [`BindPaths`](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#BindPaths=), or whether there's a way to restrict this to tell nscd-aware applications to not resolve hosts via nscd from that namespace.
+> diff --git a/pkgs/games/nottetris2/default.nix b/pkgs/games/nottetris2/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    owner = "Stabyourself";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "17iabh6rr8jim70n96rbhif4xq02g2kppscm8l339yqx6mhb64hs";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ lua love_0_7 zip ];
 
-I don't remember exactly how the breakages looked (need to check), but "systemd dynamic user lookup and container hostname resolution" are only examples on a basic installation - with disabled nscd, all custom nss modules will break.
+```suggestion
+  nativeBuildInputs = [ zip ];
+  buildInputs = [ love_0_7 makeWrapper ];
+```
+makeWrapper works as a native build input, confusingly, but zip should be native here. Lua is not needed as a direct dependency.
