@@ -1,35 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] tree-wide: use systemctl of running system
-Date: Thu, 21 May 2020 08:45:04 +0000
-Message-ID: <88492@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] nixos/power-management: always run systemctl of the currently running systemd
+Date: Thu, 21 May 2020 08:45:05 +0000
+Message-ID: <88492.patch.783f40bb7032@nixpkgs.nixlore.dev>
+In-Reply-To: <88492@nixpkgs.nixlore.dev>
+References: <88492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88492/commits/783f40bb703220acfe93c9496295958dd1c929fb
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In many different places in nixpkgs, when shelling out to `systemctl`, we referred to it as `${pkgs.systemd}/bin/systemctl` or `${config.systemd.package}/bin/systemctl`.
-
-While this provides a `systemctl` binary, it's not necessarily one that's fully compatible with the one that's currently running. As the systemd of the running configuration is available at `/run/current-system/systemd`, we can refer to `systemctl` via `/run/current-system/systemd/bin/systemctl`.
-
-This should also prevent some service restarts in the case of `systemd.package` being updated.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88492
-base-commit: ac97b19a2ab6901af26cee6878ffa73de68d1fcb
+ nixos/modules/config/power-management.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
+index 64cdf50f1413..cc0ff732ffa5 100644
+--- a/nixos/modules/config/power-management.nix
++++ b/nixos/modules/config/power-management.nix
+@@ -94,7 +94,7 @@ in
+         after = [ "suspend.target" "hibernate.target" "hybrid-sleep.target" ];
+         script =
+           ''
+-            ${config.systemd.package}/bin/systemctl try-restart post-resume.target
++            /run/current-system/systemd/bin/systemctl try-restart post-resume.target
+             ${cfg.resumeCommands}
+             ${cfg.powerUpCommands}
+           '';
