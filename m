@@ -1,17 +1,17 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel 3
-Date: Thu, 21 May 2020 05:29:22 +0000
-Message-ID: <87726.c631889464@nixpkgs.nixlore.dev>
-In-Reply-To: <87726@nixpkgs.nixlore.dev>
-References: <87726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray: test --help in installCheckPhase
+Date: Thu, 21 May 2020 08:38:32 +0000
+Message-ID: <87734.r415974452@nixpkgs.nixlore.dev>
+In-Reply-To: <87734@nixpkgs.nixlore.dev>
+References: <87734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87726#issuecomment-631889464
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87734#pullrequestreview-415974452
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, we could do that. But how likely is it that they except such a change?
+Approved.
 
-The plan would be to apply that patch here until after it is merged in an upstream release, right?
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
