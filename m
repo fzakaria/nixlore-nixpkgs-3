@@ -1,17 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aflplusplus: 2.64c -> 2.65c
-Date: Thu, 21 May 2020 18:32:13 +0000
-Message-ID: <88019.c632270913@nixpkgs.nixlore.dev>
-In-Reply-To: <88019@nixpkgs.nixlore.dev>
-References: <88019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zram: make zstd the default
+Date: Thu, 21 May 2020 18:33:08 +0000
+Message-ID: <87917.c632271378@nixpkgs.nixlore.dev>
+In-Reply-To: <87917@nixpkgs.nixlore.dev>
+References: <87917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88019#issuecomment-632270913
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87917#issuecomment-632271378
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the commit comment
+thanks! Changing default algorithm can make upgrade painful for those on unstable channel and having low RAM, as it requires to unload zram devices to normal swap and recreate them. 
+But I don't see easy way to fix that.
 
-> i don't think running the unit tests really adds anything given that we have proper integration tests working, and it just introduces another build dependency and possibility for spurious breakage.
+So let's consider this "one-time" disturbance, which can be fixed by reboot.
