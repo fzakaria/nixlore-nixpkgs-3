@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.phpfpm.pools.<name>.phpEnv` values are not quoted
-Date: Wed, 20 May 2020 13:10:53 +0000
-Message-ID: <79469.c631463950@nixpkgs.nixlore.dev>
-In-Reply-To: <79469@nixpkgs.nixlore.dev>
-References: <79469@nixpkgs.nixlore.dev>
+Subject: Re: Anbox not working : session-manager, network connectivity
+Date: Thu, 21 May 2020 16:28:02 +0000
+Message-ID: <79258.c632191627@nixpkgs.nixlore.dev>
+In-Reply-To: <79258@nixpkgs.nixlore.dev>
+References: <79258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79469#issuecomment-631463950
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79258#issuecomment-632191627
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse settings should work too, if we add a `rawExpression = expr: { _type = "rawExpr"; value = expr; }` function whose value would the generator print literally.
+> Here's the script which provides network connectivity : https://github.com/anbox/anbox/blob/master/scripts/anbox-bridge.sh
+
+this relies on snap...?
