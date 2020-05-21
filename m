@@ -1,15 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kimat" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: init at 4.2.0.6
-Date: Wed, 20 May 2020 17:24:14 +0000
-Message-ID: <86219.c631614572@nixpkgs.nixlore.dev>
-In-Reply-To: <86219@nixpkgs.nixlore.dev>
-References: <86219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gitAndTools.gitin: init at 0.27.8
+Date: Thu, 21 May 2020 12:06:05 +0000
+Message-ID: <86070.rc428611459@nixpkgs.nixlore.dev>
+In-Reply-To: <86070.rc417488167@nixpkgs.nixlore.dev>
+References: <86070@nixpkgs.nixlore.dev> <86070.rc417488167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86219#issuecomment-631614572
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86070#discussion_r428611459
+X-GitHub-Login: kimat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Thank you!
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11750,6 +11752,16 @@ in
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  libgit2_0_27 = libgit2.overrideAttrs (oldAttrs: rec {
+> +    version = "0.27.8";
+
+I created this issue : https://github.com/isacikgoz/gitin/issues/63
