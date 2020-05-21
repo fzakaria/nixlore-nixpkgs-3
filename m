@@ -1,45 +1,52 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Python virtualenv not working because of sys.prefix mismatch
-Date: Thu, 21 May 2020 10:23:20 +0000
-Message-ID: <66366.c632008173@nixpkgs.nixlore.dev>
+Date: Thu, 21 May 2020 17:51:37 +0000
+Message-ID: <66366.c632251466@nixpkgs.nixlore.dev>
 In-Reply-To: <66366@nixpkgs.nixlore.dev>
 References: <66366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66366#issuecomment-632008173
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66366#issuecomment-632251466
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also hit this bug using `pre-commit`. For python hooks `pre-commit` creates virtualenvs to install them.
+Ok, i noticed this as well while trying to `mkShell` an environment for building `servo`....
 
-This is currently broken when using `pre-commit` from nix:
+There seems to be great confusion about `virtualenv` and `venv`, therefore this SO [What is the difference between venv, pyvenv, pyenv, virtualenv, virtualenvwrapper, pipenv, etc?](https://stackoverflow.com/questions/41573587/what-is-the-difference-between-venv-pyvenv-pyenv-virtualenv-virtualenvwrappe) shall shed some light.
 
+Also, while digging deeper, i  noticed the `virtualenv` pkg in `nixpkgs` is *four* major versions behind upstream.
+
+Updating `virtualenv` with
+```nix
+{ pkgs ? import <nixpkgs> {} }:
+
+let
+  virtualenv = pkgs.python3Packages.virtualenv.overridePythonAttrs (old: rec {
+    pname = "virtualenv";
+    version = "20.0.21";
+
+    src = pkgs.python3Packages.fetchPypi {
+      inherit pname version;
+      sha256 = "1kxnxxwa25ghlkpyrxa8pi49v87b7ps2gyla7d1h6kbz9sfn45m1";
+    };
+
+    propagatedBuildInputs = with pkgs.python3Packages; [
+      appdirs distlib filelock setuptools_scm six contextlib2 importlib-metadata
+      importlib-resources pathlib2
+    ];
+
+    patches = [];
+  });
+
+  python3WithPackages = pkgs.python3.withPackages (python3Pkgs: with python3Pkgs; [
+    virtualenv
+    # other python packages you want
+  ]);
+in
+pkgs.mkShell {
+  nativeBuildInputs = [ python3WithPackages ];
+}
 ```
- nix-env -iA nixpkgs.pre-commit
-installing 'pre-commit-1.21.0'
-[...]
- cat .pre-commit-config.yaml
-repos:
-- repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v3.0.1
-  hooks:
-  - id: trailing-whitespace
- pre-commit run -a
-[INFO] Installing environment for https://github.com/pre-commit/pre-commit-hooks.
-[INFO] Once installed this environment will be reused.
-[INFO] This may take a few minutes...
-An unexpected error has occurred: CalledProcessError: command: ('/nix/store/vs4vj1yzqj1bkcqkf3b6sxm6jfy1gb4j-python3-3.7.7/bin/python3.7', '-mvirtualenv', '/home/eon/.cache/pre-commit/repoacxaqktt/py_env-python3.7', '-p', '/nix/store/vs4vj1yzqj1bkcqkf3b6sxm6jfy1gb4j-python3-3.7.7/bin/python3.7')
-return code: 1
-expected return code: 0
-stdout: (none)
-stderr:
-    /nix/store/vs4vj1yzqj1bkcqkf3b6sxm6jfy1gb4j-python3-3.7.7/bin/python3.7: No module named virtualenv
-
-Check the log at /home/eon/.cache/pre-commit/pre-commit.log
-```
-
-Actually the initial problem is that the `python` used to run `pre-commit` has not access to the `virtualenv` module. But if I use a python w/ virtualenv to run `pre-commit` I'm hitting the issue discussed here.
-
-By patching `pre-commit` to use `-mvenv` instead of `-mvirtualenv` it works fine.
+makes this error `ERROR: It thinks sys.prefix is ...` go away
