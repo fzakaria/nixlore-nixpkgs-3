@@ -1,31 +1,37 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dfhack: 0.47.04-alpha0 -> 0.47.04-r1
-Date: Thu, 21 May 2020 09:25:45 +0000
-Message-ID: <88497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dfhack: 0.47.04-alpha0 -> 0.47.04-r1
+Date: Thu, 21 May 2020 09:25:46 +0000
+Message-ID: <88497.patch.a86f8edbcc95@nixpkgs.nixlore.dev>
+In-Reply-To: <88497@nixpkgs.nixlore.dev>
+References: <88497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88497/commits/a86f8edbcc9591abdbfa278ee120edb8bb52cbc7
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88497
-base-commit: 9dfcff3a1c98bf4b0b3366fe1e02893e01d48da5
+ pkgs/games/dwarf-fortress/dfhack/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
+index bd37f6180b14..1ebf55311645 100644
+--- a/pkgs/games/dwarf-fortress/dfhack/default.nix
++++ b/pkgs/games/dwarf-fortress/dfhack/default.nix
+@@ -53,10 +53,10 @@ let
+       prerelease = true;
+     };
+     "0.47.04" = {
+-      dfHackRelease = "0.47.04-alpha0";
+-      sha256 = "07056k6717mqim9skwjprqplj8jmmli6g4p2c72c8000jwnn2hjy";
+-      xmlRev = "23500e4e9bd1885365d0a2ef1746c321c1dd50aa";
+-      prerelease = true;
++      dfHackRelease = "0.47.04-r1";
++      sha256 = "10awv5nlifqrw42hiiz846f4q5x8xbxzj6l4s8qznhi1dbmdnjqm";
++      xmlRev = "2079b9fb69b8b4db48aa35ec54a96f5cca7cc8ef";
++      prerelease = false;
+     };
+   };
+ 
