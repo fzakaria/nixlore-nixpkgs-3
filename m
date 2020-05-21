@@ -1,21 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualisation: add vmware-image
-Date: Thu, 21 May 2020 15:44:00 +0000
-Message-ID: <88474.c632166672@nixpkgs.nixlore.dev>
-In-Reply-To: <88474@nixpkgs.nixlore.dev>
-References: <88474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "virtualisation: add vmware-image"
+Date: Thu, 21 May 2020 15:48:11 +0000
+Message-ID: <88522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88474#issuecomment-632166672
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88522
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error rebuild system:
-```
-building Nix...
-building the system configuration...
-error: The option `fileSystems./.fsType' has conflicting definitions, in `/home/user/works/src-nix/nixpkgs/nixos/modules/virtualisation/vmware-image.nix' and `/etc/nixos/local/hardware/hdd.nix'.
-(use '--show-trace' to show detailed location information)
-```
+Reverts NixOS/nixpkgs#88474
+
+This should not be active by default
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88522
+base-commit: 45dad06bed962b40e9af3227be0083f89ffded75
