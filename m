@@ -1,65 +1,80 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] pkgconf: Multiple outputs
-Date: Thu, 21 May 2020 13:19:01 +0000
-Message-ID: <88518.patch.23490e3f50bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] pkgconf: Wrap with pkg-config-wrapper
+Date: Thu, 21 May 2020 13:19:02 +0000
+Message-ID: <88518.patch.95080ea90ba7@nixpkgs.nixlore.dev>
 In-Reply-To: <88518@nixpkgs.nixlore.dev>
 References: <88518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88518/commits/23490e3f50bf663971528c2aa2a8b1f496d3d128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88518/commits/95080ea90ba705f2a17e48b7cd824f2d0d2c44a3
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/pkgconf/default.nix            | 29 ++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+ pkgs/build-support/pkg-config-wrapper/default.nix   | 5 +++--
+ pkgs/build-support/pkg-config-wrapper/setup-hook.sh | 2 +-
+ pkgs/top-level/all-packages.nix                     | 6 +++++-
+ 3 files changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/pkgconf/default.nix b/pkgs/development/tools/misc/pkgconf/default.nix
-index 02b7ff5fcd3d..fb8281ff98c4 100644
---- a/pkgs/development/tools/misc/pkgconf/default.nix
-+++ b/pkgs/development/tools/misc/pkgconf/default.nix
-@@ -1,14 +1,41 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, removeReferencesTo }:
+diff --git a/pkgs/build-support/pkg-config-wrapper/default.nix b/pkgs/build-support/pkg-config-wrapper/default.nix
+index 3e5785d23988..f1bc5da5481d 100644
+--- a/pkgs/build-support/pkg-config-wrapper/default.nix
++++ b/pkgs/build-support/pkg-config-wrapper/default.nix
+@@ -4,6 +4,7 @@
+ { stdenvNoCC
+ , buildPackages
+ , pkg-config
++, baseBinName ? "pkg-config"
+ , propagateDoc ? pkg-config != null && pkg-config ? man
+ , extraPackages ? [], extraBuildCommands ? ""
+ }:
+@@ -34,7 +35,7 @@ stdenv.mkDerivation {
  
- stdenv.mkDerivation rec {
-   pname = "pkgconf";
-   version = "1.6.3";
+   shell = getBin stdenvNoCC.shell + stdenvNoCC.shell.shellPath or "";
  
-+  nativeBuildInputs = [ removeReferencesTo ];
-+
-+  outputs = [ "out" "lib" "dev" "man" "doc" ];
-+
-+  enableParallelBuilding = true;
-+
-   src = fetchurl {
-     url = "https://distfiles.dereferenced.org/${pname}/${pname}-${version}.tar.xz";
-     sha256 = "04525vv0y849vvc2pi60g5wd9fjp1wbhra2lniifi82y1ldv7w31";
-   };
+-  inherit targetPrefix suffixSalt;
++  inherit targetPrefix suffixSalt baseBinName;
  
-+  # Debian has outputs like these too:
-+  # https://packages.debian.org/source/buster/pkgconf, so take it this
-+  # reference removing is safe.
-+  postFixup = ''
-+    remove-references-to \
-+      -t "${placeholder "dev"}" \
-+      "${placeholder "lib"}"/lib/* \
-+      "${placeholder "out"}"/bin/*
-+    remove-references-to \
-+      -t "${placeholder "out"}" \
-+      "${placeholder "lib"}"/lib/*
-+  ''
-+  # Move back share/aclocal. Yes, this normally goes in the dev output for good
-+  # reason, but in this case the dev output is for the `libpkgconf` library,
-+  # while the aclocal stuff is for the tool. The tool is already for use during
-+  # development, so there is no reason to have separate "dev-bin" and "dev-lib"
-+  # outputs or someting.
-+  + ''
-+    mv ${placeholder "dev"}/share ${placeholder "out"}
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Package compiler and linker metadata toolkit";
-     homepage = "https://git.dereferenced.org/pkgconf/pkgconf";
+   outputs = [ "out" ] ++ optionals propagateDoc ([ "man" ] ++ optional (pkg-config ? doc) "doc");
+ 
+@@ -63,7 +64,7 @@ stdenv.mkDerivation {
+ 
+       echo $pkg-config > $out/nix-support/orig-pkg-config
+ 
+-      wrap ${targetPrefix}pkg-config ${./pkg-config-wrapper.sh} "${getBin pkg-config}/bin/pkg-config"
++      wrap ${targetPrefix}${baseBinName} ${./pkg-config-wrapper.sh} "${getBin pkg-config}/bin/${baseBinName}"
+     ''
+     # symlink in share for autoconf to find macros
+ 
+diff --git a/pkgs/build-support/pkg-config-wrapper/setup-hook.sh b/pkgs/build-support/pkg-config-wrapper/setup-hook.sh
+index 12b9af5e5837..34f1a999a82e 100644
+--- a/pkgs/build-support/pkg-config-wrapper/setup-hook.sh
++++ b/pkgs/build-support/pkg-config-wrapper/setup-hook.sh
+@@ -23,7 +23,7 @@ getTargetRoleWrapper
+ 
+ addEnvHooks "$targetOffset" pkgConfigWrapper_addPkgConfigPath
+ 
+-export PKG_CONFIG${role_post}=@targetPrefix@pkg-config
++export PKG_CONFIG${role_post}=@targetPrefix@@baseBinName@
+ 
+ # No local scope in sourced file
+ unset -v role_post
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 680177a2610a..228af7e55a53 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10739,7 +10739,11 @@ in
+ 
+   pmccabe = callPackage ../development/tools/misc/pmccabe { };
+ 
+-  pkgconf = callPackage ../development/tools/misc/pkgconf {};
++  pkgconf-unwrapped = callPackage ../development/tools/misc/pkgconf {};
++  pkgconf = callPackage ../build-support/pkg-config-wrapper {
++    pkg-config = pkgconf-unwrapped;
++    baseBinName = "pkgconf";
++  };
+ 
+   pkg-config-unwrapped = callPackage ../development/tools/misc/pkg-config { };
+   pkg-config = callPackage ../build-support/pkg-config-wrapper {
