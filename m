@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-applets: 3.36.2 -> 3.36.3
-Date: Fri, 22 May 2020 21:45:50 +0000
-Message-ID: <88536.merged.1590183950@nixpkgs.nixlore.dev>
-In-Reply-To: <88536@nixpkgs.nixlore.dev>
-References: <88536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] earlyoom: patch absolute dbus path and make nixos module up to date
+Date: Fri, 22 May 2020 21:49:59 +0000
+Message-ID: <88443.rc429465702@nixpkgs.nixlore.dev>
+In-Reply-To: <88443.rc428223938@nixpkgs.nixlore.dev>
+References: <88443@nixpkgs.nixlore.dev> <88443.rc428223938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88536
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88443#discussion_r429465702
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b5087ff16a3bdaccd20f4d029dba46a8fd46b7b.
+> diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
+> @@ -67,9 +67,19 @@ in
+> [...]
+> +
+> +      enableNotifications = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Send notifications about killed processes via the system d-bus.
+> +          To actually see the notifications in your GUI session, you need to have
+> +          <literal>systembus-notify</literal> running as your user.
+
+It sounds like the autostart desktop file is enough
