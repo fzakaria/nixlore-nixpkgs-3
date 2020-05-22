@@ -1,15 +1,17 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] matrix-appservice-irc: init at 0.12.0
-Date: Wed, 20 May 2020 11:57:34 +0000
-Message-ID: <62864.c631428366@nixpkgs.nixlore.dev>
-In-Reply-To: <62864@nixpkgs.nixlore.dev>
-References: <62864@nixpkgs.nixlore.dev>
+Subject: Re: systemd: systemd-journal-gatewayd.socket exists but is invalid when services.journald.enableHttpGateway = false
+Date: Fri, 22 May 2020 07:59:40 +0000
+Message-ID: <62766.c632555460@nixpkgs.nixlore.dev>
+In-Reply-To: <62766@nixpkgs.nixlore.dev>
+References: <62766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62864#issuecomment-631428366
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62766#issuecomment-632555460
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It sounds like there's a few versions of the IRC app service. Can someone raise a PR so we can get it into nixpkgs?
+@arianvp is this still applicable?
+
+I'd personally be more in favour of option 2, and moving journal-gateway-specific stuff into a separate .nix file, similar to how it was handled with https://github.com/NixOS/nixpkgs/pull/87742.
