@@ -1,15 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: jbig2dec-0.17: 1 advisory
-Date: Fri, 22 May 2020 14:38:43 +0000
-Message-ID: <88328.c632726130@nixpkgs.nixlore.dev>
-In-Reply-To: <88328@nixpkgs.nixlore.dev>
-References: <88328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-confluence: 7.3.4 -> 7.4.0
+Date: Fri, 22 May 2020 14:39:19 +0000
+Message-ID: <88247.merged.1590158359@nixpkgs.nixlore.dev>
+In-Reply-To: <88247@nixpkgs.nixlore.dev>
+References: <88247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88328#issuecomment-632726130
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88247
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be fixed by #87815 :)
+Merged into master as 07a0b7a77631f6e061471379ba7d070497e2a2aa.
