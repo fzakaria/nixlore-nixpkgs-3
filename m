@@ -1,30 +1,15 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xpra: fails to attach on KDE Plasma
-Date: Fri, 22 May 2020 07:03:19 +0000
-Message-ID: <88035.c632527975@nixpkgs.nixlore.dev>
-In-Reply-To: <88035@nixpkgs.nixlore.dev>
-References: <88035@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.cairo2:_disable_tests_for_OCaml_?= =?utf-8?q?=E2=89=A5_4.10?=
+Date: Fri, 22 May 2020 07:41:52 +0000
+Message-ID: <87931.merged.1590133312@nixpkgs.nixlore.dev>
+In-Reply-To: <87931@nixpkgs.nixlore.dev>
+References: <87931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88035#issuecomment-632527975
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87931
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I tried that ^ I get
-
-```
-The text leading up to this was:
---------------------------
-|--- xpra/platform/xposix/xdg_helper.py (revision 26441)
-|+++ xpra/platform/xposix/xdg_helper.py (revision 26442)
---------------------------
-File to patch:
-Skip this patch? [y]
-Skipping patch.
-1 out of 1 hunk ignored
-builder for '/nix/store/401r8bbi98lxv3a1d4l647vg3fy0g5da-xpra-4.0.1.drv' failed with exit code 1
-```
-
-I don't remember much about trac SVN url magic haha
+Merged into master as 7b39d85fc777f0a8091281dc83320ef923598ed6.
