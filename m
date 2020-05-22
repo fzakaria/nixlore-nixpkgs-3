@@ -1,17 +1,17 @@
-From: "lloeki" <lloeki@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcec fails to communicate via HDMI-CEC on Raspberry Pi 3B
-Date: Fri, 22 May 2020 12:44:48 +0000
-Message-ID: <88299.c632672394@nixpkgs.nixlore.dev>
-In-Reply-To: <88299@nixpkgs.nixlore.dev>
-References: <88299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] tree-wide: use systemctl of running system
+Date: Fri, 22 May 2020 12:47:18 +0000
+Message-ID: <88492.c632673337@nixpkgs.nixlore.dev>
+In-Reply-To: <88492@nixpkgs.nixlore.dev>
+References: <88492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88299#issuecomment-632672394
-X-GitHub-Login: lloeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88492#issuecomment-632673337
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse I'm still a nix beginner so it would take a bit of time! Nonetheless I wanted to hear the opinion of @tkerber, noted as maintainer.
+Yeah, the check in `nixos/modules/services/hardware/udev.nix` doesn't know about `/run/current-system`. I assume other checks might fail too, if more of these patched udev rules land in `udev.packages`.
 
-@tkerber not yet, that was my plan as soon as I had some time (although I'd have gone through the trouble of a custom build through a nix file since I'm still trying to wrap my head around the nix features such as overlays)
+I taught `udevRules` how to resolve these references in https://github.com/NixOS/nixpkgs/pull/88607, PTAL.
