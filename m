@@ -1,27 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] earlyoom: patch absolute dbus path and make nixos module up to date
-Date: Fri, 22 May 2020 20:33:37 +0000
-Message-ID: <88443.rc429440821@nixpkgs.nixlore.dev>
-In-Reply-To: <88443.rc428223938@nixpkgs.nixlore.dev>
-References: <88443@nixpkgs.nixlore.dev> <88443.rc428223938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastjet: 3.3.3 -> 3.3.4
+Date: Fri, 22 May 2020 20:39:12 +0000
+Message-ID: <88491.merged.1590179952@nixpkgs.nixlore.dev>
+In-Reply-To: <88491@nixpkgs.nixlore.dev>
+References: <88491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88443#discussion_r429440821
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88491
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
-> @@ -67,9 +67,19 @@ in
-> [...]
-> +
-> +      enableNotifications = mkOption {
-> +        type = types.bool;
-> +        default = false;
-> +        description = ''
-> +          Send notifications about killed processes via the system d-bus.
-> +          To actually see the notifications in your GUI session, you need to have
-> +          <literal>systembus-notify</literal> running as your user.
-
-See #88441. But is there any way to setup a systemd user service in system configuration?
+Merged into master as c76564c4bce9551e1bca3965f2aed88bb600b9f7.
