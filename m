@@ -1,27 +1,17 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nottetris2: init at 2.0
-Date: Thu, 21 May 2020 23:11:21 +0000
-Message-ID: <87028.rc428962889@nixpkgs.nixlore.dev>
-In-Reply-To: <87028.rc428625524@nixpkgs.nixlore.dev>
-References: <87028@nixpkgs.nixlore.dev> <87028.rc428625524@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/security/acme: Specify SyslogIdentifier= for systemd services
+Date: Fri, 22 May 2020 08:43:45 +0000
+Message-ID: <86797.c632575540@nixpkgs.nixlore.dev>
+In-Reply-To: <86797@nixpkgs.nixlore.dev>
+References: <86797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87028#discussion_r428962889
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86797#issuecomment-632575540
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/nottetris2/default.nix b/pkgs/games/nottetris2/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    makeWrapper ${love_0_7}/bin/love $out/bin/${pname} --add-flags $out/share/games/lovegames/${pname}.love
-> +    ln -s ${desktopItem}/share/applications/* $out/share/applications/
-> +    chmod +x $out/bin/${pname}
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "It's like Tetris, but it's not";
-> +    platforms = platforms.linux;
+> I think this got fixed with #85428.
 
-Right now `love_0_7.meta.platforms` is `stenv.lib.platforms.linux`, so it would definitely work. It should most probably also work on darwin, should love2d get support for that, but I cannot test that.
+It definitely helps but there are still the `-pre-start`, `-start`, `-post-start`, `-reload`, `-pre-stop` and `-post-stop` suffixes in the `SYSLOG_IDENTIFIER`.
