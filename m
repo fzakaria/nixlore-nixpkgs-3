@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: add crowbar, enable crowbar tests
-Date: Fri, 22 May 2020 17:28:48 +0000
-Message-ID: <88475.c632819455@nixpkgs.nixlore.dev>
-In-Reply-To: <88475@nixpkgs.nixlore.dev>
-References: <88475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow mpv to use youtube-dl provided at runtime
+Date: Fri, 22 May 2020 18:14:56 +0000
+Message-ID: <88136.c632836867@nixpkgs.nixlore.dev>
+In-Reply-To: <88136@nixpkgs.nixlore.dev>
+References: <88136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88475#issuecomment-632819455
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88136#issuecomment-632836867
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it failed on me once in `nixpkgs-review`, but I can't reproduce it anymore, maybe someone else can run the tests as well (eqaf tests take forever unfortunately).
+> Fortunately, you have pointed out a better solution: an external wrapper. I am all in your idea now I am reading it!
+
+If everyone are up for "external" wrappers, then perhaps:  https://github.com/NixOS/nixpkgs/pull/88620 .
