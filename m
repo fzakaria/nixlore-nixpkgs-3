@@ -1,27 +1,21 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/documentation: add option to generate caches
-Date: Fri, 22 May 2020 13:12:37 +0000
-Message-ID: <86489.rc429237407@nixpkgs.nixlore.dev>
-In-Reply-To: <86489.rc422545716@nixpkgs.nixlore.dev>
-References: <86489@nixpkgs.nixlore.dev> <86489.rc422545716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Modify buildGoModules to use -mod=vendor instead of the go package cache.
+Date: Fri, 22 May 2020 15:41:03 +0000
+Message-ID: <86376.c632759937@nixpkgs.nixlore.dev>
+In-Reply-To: <86376@nixpkgs.nixlore.dev>
+References: <86376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86489#discussion_r429237407
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376#issuecomment-632759937
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -187,7 +197,31 @@ in
-> [...]
-> +        ''
-> +          # Manual pages paths for NixOS
-> +          MANPATH_MAP /run/current-system/sw/bin /run/current-system/sw/share/man
-> +          MANPATH_MAP /run/wrappers/bin          /run/current-system/sw/share/man
-> +
-> +          ${optionalString cfg.man.generateCaches ''
-> +          # Generated manual pages cache for NixOS (immutable)
-> +          MANDB_MAP /run/current-system/sw/share/man ${manualCache}
+After seeing this in the wild for a while I'm not sure if that's the way to move forward: while the old approaches certainly had their issues, we now seem to push the task of solving messed-up dependency situations in downstream sources to our package-maintainers.
 
-Aah right, makes sense. Thanks for clearing that up :)
+Previously I was able to work around this by generating some sort of `deps.nix` or by using `buildGoModule` to let `gomod` do the job of fetching the proper sources. Now it seems to me that I have to search e.g. for proper git revisions of dependencies to override those if needed which is IMHO another source of possible packaging bugs.
+
+Also, regenerating huge patches of a `vendor/` directory is at least from my PoV not really a benefit over having to maintain automagically generated Nix-expressions with dependencies.
+
+I may have missed something, but can someone explain why this is even needed? And, am I wrong with this assumption? Or in other words, shouldn't we keep the original behavior for "problematic" packages?
