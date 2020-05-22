@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-not-found: rewrite in Rust
-Date: Fri, 22 May 2020 08:06:02 +0000
-Message-ID: <88517.c632558282@nixpkgs.nixlore.dev>
-In-Reply-To: <88517@nixpkgs.nixlore.dev>
-References: <88517@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: bolt-0.8: 6 advisories
+Date: Fri, 22 May 2020 08:12:49 +0000
+Message-ID: <88273.c632561360@nixpkgs.nixlore.dev>
+In-Reply-To: <88273@nixpkgs.nixlore.dev>
+References: <88273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88517#issuecomment-632558282
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88273#issuecomment-632561360
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened an issue for [nix-index](https://github.com/NixOS/nixpkgs/issues/88590). Please focus on code review of this rewrite only. Replacing it with nix-index is beyond the scope.
+All false positive due to a name collision. They are for the [Bolt CMS](https://github.com/bolt/bolt), but `bolt-0.8` is [bolt](https://gitlab.freedesktop.org/bolt/bolt), a Thunderbolt 3 device manager.
