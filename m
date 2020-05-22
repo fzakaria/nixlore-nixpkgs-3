@@ -1,23 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow mpv to use youtube-dl provided at runtime
-Date: Fri, 22 May 2020 12:13:20 +0000
-Message-ID: <88136.c632661118@nixpkgs.nixlore.dev>
-In-Reply-To: <88136@nixpkgs.nixlore.dev>
-References: <88136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: build NixOS/Nixpkgs manuals
+Date: Fri, 22 May 2020 12:13:55 +0000
+Message-ID: <88488.c632661324@nixpkgs.nixlore.dev>
+In-Reply-To: <88488@nixpkgs.nixlore.dev>
+References: <88488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88136#issuecomment-632661118
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88488#issuecomment-632661324
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The idea is that I think most users expect their installations to have an effect on the usage of an executable by another program. Not to mention recompilation.
+I like it too. I don’t think this is a good idea, because they will fail during mass rebuilds from being too big. We don’t want to train users that red X’s can be ignored.
 
-One of the goals of Nix is determinism. This expectation goes against it and so it is wrong. IMHO having packages take dependencies from the environment is harmful since it strengthens this incorrect expectation.
+On Fri, May 22, 2020, at 4:37 AM, Jörg Thalheim wrote:
+>
 
-Of course, it is not feasible to have fully deterministic dependencies in all cases but here it is rather easy so we should do it.
+> I also like github workflows for these sort of task more since they don't involve writing Rust and are easier to prototype.
 
-> Hence I'd vote for even removing any `$PATH` modifications in the wrapper, but as this will be incompatible with what some users' usage of this derivation, the least we can do is to use `--suffix` and not `--prefix`.
-
-And now when youtube-dl changes API and people will get hard to diagnose mismatches. Using packages from single nixpkgs commit guarantees compatibility (modulo bugs that should have been caught in review); taking things from `PATH`, all bets are off.
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/pull/88488#issuecomment-632572635>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AAASXLFVZ4WSWUWFLFM2KYTRSY2U3ANCNFSM4NGTPPUA>.
