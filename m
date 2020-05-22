@@ -1,17 +1,29 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "kimat" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GitHub Actions: check editorconfig in PRs
-Date: Fri, 22 May 2020 12:17:49 +0000
-Message-ID: <87853.c632662894@nixpkgs.nixlore.dev>
-In-Reply-To: <87853@nixpkgs.nixlore.dev>
-References: <87853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] htmlbeautifier: init at 1.3.1
+Date: Fri, 22 May 2020 12:24:43 +0000
+Message-ID: <87928.rc429215488@nixpkgs.nixlore.dev>
+In-Reply-To: <87928.rc426179853@nixpkgs.nixlore.dev>
+References: <87928@nixpkgs.nixlore.dev> <87928.rc426179853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87853#issuecomment-632662894
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87928#discussion_r429215488
+X-GitHub-Login: kimat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This spawned a bunch of discussion in #nixos-dev yesterday.
+> diff --git a/pkgs/development/web/htmlbeautifier/default.nix b/pkgs/development/web/htmlbeautifier/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  pname = "htmlbeautifier";
+> +  gemfile = ./Gemfile;
+> +  lockfile = ./Gemfile.lock;
+> +  gemset = ./gemset.nix;
+> +  exes = [ "htmlbeautifier" ];
+> +
+> +  # toString prevents the update script from being copied into the nix store
+> +  passthru.updateScript = toString ./update;
 
-The problem here is that now github actions and oforg both have their own unrelated checks which means if one or the other doesn't run everything still looks good (which happened today). I'm not aware of any particular problems with GitHub actions but after giving it some thought I'm not in favour of depending on multiple CI systems for status checks.
+> Do all bundlerApp packages use such an update script?
+
+Most "simple ruby packages" do, since: https://github.com/NixOS/nixpkgs/pull/64822.
