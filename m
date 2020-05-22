@@ -1,27 +1,27 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] earlyoom: patch absolute dbus path and make nixos module up to date
-Date: Fri, 22 May 2020 21:50:12 +0000
-Message-ID: <88443.rc429465751@nixpkgs.nixlore.dev>
-In-Reply-To: <88443.rc428223938@nixpkgs.nixlore.dev>
-References: <88443@nixpkgs.nixlore.dev> <88443.rc428223938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systembus-notify: init at 1.0
+Date: Fri, 22 May 2020 21:52:54 +0000
+Message-ID: <88441.rc429466795@nixpkgs.nixlore.dev>
+In-Reply-To: <88441.patch.360aa799618e@nixpkgs.nixlore.dev>
+References: <88441@nixpkgs.nixlore.dev> <88441.patch.360aa799618e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88443#discussion_r429465751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88441#discussion_r429466795
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
-> @@ -67,9 +67,19 @@ in
+> diff --git a/pkgs/applications/misc/systembus-notify/default.nix b/pkgs/applications/misc/systembus-notify/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
+> +  };
 > +
-> +      enableNotifications = mkOption {
-> +        type = types.bool;
-> +        default = false;
-> +        description = ''
-> +          Send notifications about killed processes via the system d-bus.
-> +          To actually see the notifications in your GUI session, you need to have
-> +          <literal>systembus-notify</literal> running as your user.
+> +  buildInputs = [ systemd ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 systembus-notify -t $out/bin
+> +    install -Dm644 systembus-notify.desktop -t $out/share/applications
 
-(but yes there is, through systemd.user.services I think)
+This should go in `$out/etc/xdg/autostart/`
