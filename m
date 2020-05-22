@@ -1,15 +1,15 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hopper: 4.5.25 -> 4.5.27
-Date: Fri, 22 May 2020 14:37:57 +0000
-Message-ID: <88543.c632725793@nixpkgs.nixlore.dev>
-In-Reply-To: <88543@nixpkgs.nixlore.dev>
-References: <88543@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: jbig2dec-0.17: 1 advisory
+Date: Fri, 22 May 2020 14:38:43 +0000
+Message-ID: <88328.c632726130@nixpkgs.nixlore.dev>
+In-Reply-To: <88328@nixpkgs.nixlore.dev>
+References: <88328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88543#issuecomment-632725793
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88328#issuecomment-632726130
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thx @ryantm
+This will be fixed by #87815 :)
