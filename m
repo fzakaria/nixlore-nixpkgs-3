@@ -1,12 +1,12 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] earlyoom: patch absolute dbus path and make nixos module up to date
-Date: Fri, 22 May 2020 21:49:59 +0000
-Message-ID: <88443.rc429465702@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2020 21:50:12 +0000
+Message-ID: <88443.rc429465751@nixpkgs.nixlore.dev>
 In-Reply-To: <88443.rc428223938@nixpkgs.nixlore.dev>
 References: <88443@nixpkgs.nixlore.dev> <88443.rc428223938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88443#discussion_r429465702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88443#discussion_r429465751
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          To actually see the notifications in your GUI session, you need to have
 > +          <literal>systembus-notify</literal> running as your user.
 
-It sounds like the autostart desktop file is enough
+(but yes there is, through systemd.user.services I think)
