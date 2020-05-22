@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kiloreux" <kiloreux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-steam-integration is broken
-Date: Fri, 22 May 2020 19:26:53 +0000
-Message-ID: <88460.closed.1590175613@nixpkgs.nixlore.dev>
-In-Reply-To: <88460@nixpkgs.nixlore.dev>
-References: <88460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libaom: 1.0.0-errata1 -> 2.0.0
+Date: Fri, 22 May 2020 19:48:22 +0000
+Message-ID: <88439.r417152355@nixpkgs.nixlore.dev>
+In-Reply-To: <88439@nixpkgs.nixlore.dev>
+References: <88439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88460
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88439#pullrequestreview-417152355
+X-GitHub-Login: kiloreux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: kiloreux <kiloreux@users.noreply.github.com>
