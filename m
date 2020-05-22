@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/acme: Fix ordering of certificate requests (#81482)
-Date: Fri, 22 May 2020 10:00:33 +0000
-Message-ID: <85223.c632608504@nixpkgs.nixlore.dev>
-In-Reply-To: <85223@nixpkgs.nixlore.dev>
-References: <85223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnustep.base: 1.26.0 -> 1.27.0
+Date: Fri, 22 May 2020 19:11:39 +0000
+Message-ID: <85404.closed.1590174699@nixpkgs.nixlore.dev>
+In-Reply-To: <85404@nixpkgs.nixlore.dev>
+References: <85404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85223#issuecomment-632608504
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85404
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll rebase this onto master this weekend.
+Closed without merging.
