@@ -1,15 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem with deps in build-bazel-package
-Date: Fri, 22 May 2020 06:29:29 +0000
-Message-ID: <87922.c632513523@nixpkgs.nixlore.dev>
-In-Reply-To: <87922@nixpkgs.nixlore.dev>
-References: <87922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraria-server: 1.3.5.3 -> 1.4.0.3
+Date: Fri, 22 May 2020 06:35:51 +0000
+Message-ID: <87966.merged.1590129351@nixpkgs.nixlore.dev>
+In-Reply-To: <87966@nixpkgs.nixlore.dev>
+References: <87966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87922#issuecomment-632513523
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87966
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uri-canva I would be more inclined to believe that it's a TensorFlow bug, and that it exists because `fetch` without flags is probably not as frequently used as `build` with flags.
+Merged into master as 571212eb839d482992adb05479b86eeb6a9c7b2f.
