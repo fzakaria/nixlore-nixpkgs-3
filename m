@@ -1,19 +1,19 @@
-From: "kimat" <kimat@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] htmlbeautifier: init at 1.3.1
-Date: Fri, 22 May 2020 12:42:37 +0000
-Message-ID: <87928.c632671600@nixpkgs.nixlore.dev>
-In-Reply-To: <87928@nixpkgs.nixlore.dev>
-References: <87928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GitHub Actions: check editorconfig in PRs
+Date: Fri, 22 May 2020 12:56:26 +0000
+Message-ID: <87853.c632676824@nixpkgs.nixlore.dev>
+In-Reply-To: <87853@nixpkgs.nixlore.dev>
+References: <87853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87928#issuecomment-632671600
-X-GitHub-Login: kimat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87853#issuecomment-632676824
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I verified that:
+A related fix is to enable this option in the branch protections: 
 
-- `nixpkgs-review pr 87928` works
-- `[nix-shell:~/.cache/nixpkgs-review/pr-87928]$ htmlbeautifier --help` works
-- the application works using : `[nix-shell:~/.cache/nixpkgs-review/pr-87928]$ htmlbeautifier < a.html > b.html` with sample files from https://github.com/threedaymonk/htmlbeautifier/blob/master/spec/documents_spec.rb
+![image](https://user-images.githubusercontent.com/3248/82669743-7fceaf80-9c2b-11ea-8f83-74d6971aeef5.png)
+
+One of the benefits of doing that is that it lets the user know in advance, before ofborg or GitHub Actions has even executed, which checks are needed to pass before they can merge the PR.
