@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netadata: enable simple sandboxing
-Date: Fri, 22 May 2020 10:34:00 +0000
-Message-ID: <87867.c632622507@nixpkgs.nixlore.dev>
-In-Reply-To: <87867@nixpkgs.nixlore.dev>
-References: <87867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupg22: reproducible build
+Date: Fri, 22 May 2020 11:22:56 +0000
+Message-ID: <87908.c632641544@nixpkgs.nixlore.dev>
+In-Reply-To: <87908@nixpkgs.nixlore.dev>
+References: <87908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87867#issuecomment-632622507
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87908#issuecomment-632641544
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joelhans Is this something upstream would be interested in? If those sandboxing options would be bundled with netdata itself every systemd-based distributions would adopt it.
+@GrahamcOfBorg eval
+(rebased to current tip of staging)
