@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenith: 0.8.2 -> 0.9.0
-Date: Fri, 22 May 2020 17:13:50 +0000
-Message-ID: <88185.c632812765@nixpkgs.nixlore.dev>
-In-Reply-To: <88185@nixpkgs.nixlore.dev>
-References: <88185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: add crowbar, enable crowbar tests
+Date: Fri, 22 May 2020 17:28:48 +0000
+Message-ID: <88475.c632819455@nixpkgs.nixlore.dev>
+In-Reply-To: <88475@nixpkgs.nixlore.dev>
+References: <88475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88185#issuecomment-632812765
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88475#issuecomment-632819455
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar done, this PR is the update and the aarch64 stuff is in #88616.
+I think it failed on me once in `nixpkgs-review`, but I can't reproduce it anymore, maybe someone else can run the tests as well (eqaf tests take forever unfortunately).
