@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-color: 2.12.c.1 -> 2.12.c.2
-Date: Thu, 21 May 2020 16:01:07 +0000
-Message-ID: <85525.closed.1590076867@nixpkgs.nixlore.dev>
-In-Reply-To: <85525@nixpkgs.nixlore.dev>
-References: <85525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: Simplify unit script names
+Date: Fri, 22 May 2020 08:54:08 +0000
+Message-ID: <85428.c632579951@nixpkgs.nixlore.dev>
+In-Reply-To: <85428@nixpkgs.nixlore.dev>
+References: <85428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85525
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85428#issuecomment-632579951
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Will these changes be back-ported to `nixos-20.03-small` and `nixos-20.03` channels?
