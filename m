@@ -1,19 +1,17 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/security/acme: Specify SyslogIdentifier= for systemd services
-Date: Fri, 22 May 2020 09:35:24 +0000
-Message-ID: <86797.c632597753@nixpkgs.nixlore.dev>
-In-Reply-To: <86797@nixpkgs.nixlore.dev>
-References: <86797@nixpkgs.nixlore.dev>
+Subject: Re: NixOS python tests intermittently fail with Fatal Python error
+Date: Fri, 22 May 2020 10:14:23 +0000
+Message-ID: <86889.c632614280@nixpkgs.nixlore.dev>
+In-Reply-To: <86889@nixpkgs.nixlore.dev>
+References: <86889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86797#issuecomment-632597753
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86889#issuecomment-632614280
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could modify [`nixos/modules/system/boot/systemd.nix`](https://github.com/serokell/nixpkgs/blob/master/nixos/modules/system/boot/systemd.nix) to set `systemd.services.<name>.serviceConfig.SyslogIdentifier` without the `-pre-start`, `-start`, `-post-start`, `-reload`, `-pre-stop` and `-post-stop` suffixes.
+@flokli Your patch works well! It fixes a test that was failing consistently in a private code base. Could you make a PR?
 
-However, this is going to be a matter of personal preference.
-
-@kirelagin @lheckemann : what do you think after your work on #85428?
+nitpick: I noticed it's possible to do `logger.getLogger()` to get the root logger. Not sure if that's equal to `logger.getLogger("")` but at least for configuring the handler I think it's best to use `logger.getLogger()`. Maybe I don't know about some python conventions though :)
