@@ -1,15 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: bolt-0.8: 6 advisories
-Date: Fri, 22 May 2020 08:12:49 +0000
-Message-ID: <88273.c632561360@nixpkgs.nixlore.dev>
-In-Reply-To: <88273@nixpkgs.nixlore.dev>
-References: <88273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs_1_8: include 5.6 fixes
+Date: Fri, 22 May 2020 08:17:11 +0000
+Message-ID: <88552.c632563377@nixpkgs.nixlore.dev>
+In-Reply-To: <88552@nixpkgs.nixlore.dev>
+References: <88552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88273#issuecomment-632561360
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88552#issuecomment-632563377
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All false positive due to a name collision. They are for the [Bolt CMS](https://github.com/bolt/bolt), but `bolt-0.8` is [bolt](https://gitlab.freedesktop.org/bolt/bolt), a Thunderbolt 3 device manager.
+@andersk please test. I already had the backported tested.
