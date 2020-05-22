@@ -1,16 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 9.5.21 -> 9.5.22, 9.6.17 -> 9.6.18, 10.12 -> 10.13, 11.7 -> 11.8, 12.2 -> 12.3
-Date: Thu, 21 May 2020 23:27:55 +0000
-Message-ID: <87954.c632396194@nixpkgs.nixlore.dev>
-In-Reply-To: <87954@nixpkgs.nixlore.dev>
-References: <87954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: fix #85694
+Date: Fri, 22 May 2020 01:43:59 +0000
+Message-ID: <87985.rc429001130@nixpkgs.nixlore.dev>
+In-Reply-To: <87985.rc427723115@nixpkgs.nixlore.dev>
+References: <87985@nixpkgs.nixlore.dev> <87985.rc427723115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87954#issuecomment-632396194
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87985#discussion_r429001130
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
-@GrahamcOfBorg test postgresql
+> diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+> @@ -41,6 +41,7 @@ in buildPythonApplication rec {
+>      (substituteAll {
+>        src = ./fix-paths.patch;
+>        inherit (xorg) xkeyboardconfig;
+
+I see, I should check whole patch
