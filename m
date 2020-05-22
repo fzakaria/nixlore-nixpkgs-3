@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hopper: 4.5.25 -> 4.5.27
-Date: Fri, 22 May 2020 14:27:35 +0000
-Message-ID: <88543.merged.1590157655@nixpkgs.nixlore.dev>
-In-Reply-To: <88543@nixpkgs.nixlore.dev>
-References: <88543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 0.8.2 -> 0.8.2.1
+Date: Fri, 22 May 2020 14:33:05 +0000
+Message-ID: <88118.merged.1590157985@nixpkgs.nixlore.dev>
+In-Reply-To: <88118@nixpkgs.nixlore.dev>
+References: <88118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88118
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 086be4a7b83ff073504e05c93c24cbb9e23cab2e.
+Merged into master as f727924abd9ed64185c9fb9acbd3a5a90e98caa9.
