@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: gobject-introspection: Support cross
-Date: Fri, 22 May 2020 09:03:38 +0000
-Message-ID: <88222.rc429129935@nixpkgs.nixlore.dev>
-In-Reply-To: <88222.patch.278bf51b70cc@nixpkgs.nixlore.dev>
-References: <88222@nixpkgs.nixlore.dev> <88222.patch.278bf51b70cc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppxfind:_1.3_=E2=86=92_1.4;_ocaml?= =?utf-8?q?Packages.ocaml-migrate-parsetree:_1.5.0_=E2=86=92_1.7.3?=
+Date: Fri, 22 May 2020 09:08:56 +0000
+Message-ID: <88087.merged.1590138536@nixpkgs.nixlore.dev>
+In-Reply-To: <88087@nixpkgs.nixlore.dev>
+References: <88087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88222#discussion_r429129935
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88087
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11947,11 +11947,22 @@ in
-> [...]
->  
-> -  gobject-introspection = callPackage ../development/libraries/gobject-introspection {
-> +  gobject-introspection-full-classic = callPackage ../development/libraries/gobject-introspection {
->      nixStoreDir = config.nix.storeDir or builtins.storeDir;
->      inherit (darwin) cctools;
->    };
->  
-> +  gobject-introspection-py-tools = gobject-introspection-full-classic.override {
-
-Can you explain the when to use what? It's not clear from the commit message.
+Merged into master as 8cbf8116e7b9bf74b32a8f7bba39f83d1047dcad.
