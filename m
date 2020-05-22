@@ -1,15 +1,15 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcec fails to communicate via HDMI-CEC on Raspberry Pi 3B
-Date: Fri, 22 May 2020 12:54:23 +0000
-Message-ID: <88299.closed.1590152063@nixpkgs.nixlore.dev>
-In-Reply-To: <88299@nixpkgs.nixlore.dev>
-References: <88299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Staging 20.03
+Date: Fri, 22 May 2020 12:55:05 +0000
+Message-ID: <88077.merged.1590152105@nixpkgs.nixlore.dev>
+In-Reply-To: <88077@nixpkgs.nixlore.dev>
+References: <88077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88299
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88077
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into release-20.03 as 6a5e279ab7d7cdce499fa7e1dcedb85fbd974e91.
