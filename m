@@ -1,37 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "tkerber" <tkerber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow mpv to use youtube-dl provided at runtime
-Date: Fri, 22 May 2020 12:50:43 +0000
-Message-ID: <88136.c632674653@nixpkgs.nixlore.dev>
-In-Reply-To: <88136@nixpkgs.nixlore.dev>
-References: <88136@nixpkgs.nixlore.dev>
+Subject: Re: libcec fails to communicate via HDMI-CEC on Raspberry Pi 3B
+Date: Fri, 22 May 2020 12:54:23 +0000
+Message-ID: <88299.c632676081@nixpkgs.nixlore.dev>
+In-Reply-To: <88299@nixpkgs.nixlore.dev>
+References: <88299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88136#issuecomment-632674653
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88299#issuecomment-632676081
+X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One of the goals of Nix is determinism.
+That's understandable. If you want to try it out from the shell, try the following on your RPi
 
-I'm up for determinism. But, due to the nature of the way wrappers are currently created in Nixpkgs, overriding a wrapper unfortunately requires rebuilding the whole package. With something like https://github.com/NixOS/nixpkgs/pull/85103, users will be able to easily override wrappers as the wrappers themselves will be a separate derivation that doesn't build anything.
-
-There is a hacky option which I'm thinking of and I'm using this approach for other packages in my personal overlays, with which a user could override the wrapper of mpv without building, (not tested):
-
-```nix
-self: super:
-
-{
-  mpv-with-scripts = (super.mpv-with-scripts.override {
-    scripts = [ ];
-  }).overrideAttrs(oldAttrs: {
-    postBuild = oldAttrs.postBuild + ''
-      cp -L $out/bin/.mpv-wrapped_ $out/bin/.mpv-wrapped_.tmp
-      sed 's,${self.youtube-dl},/path/to/my/updated/youtube-dl,g' $out/bin/.mpv-wrapped_.tmp
-      mv -f $out/bin/.mpv-wrapped_.tmp $out/bin/.mpv-wrapped_
-    '';
-  });
-}
+```
+$ nix-shell -p 'libcec.override { inherit libraspberrypi; }'
 ```
 
-But that's super ugly.
+I'm not completely confident, but I suspect that you could make this work with `nix-env` too -- I do not use this tool myself.
+
+As this is the intended usage, I'm going to close this issue -- there are a number of packages with this kind of override-enabled flag, and they could probably be signposted better, but that's a different discussion.
