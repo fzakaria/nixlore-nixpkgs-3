@@ -1,17 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] tree-wide: use systemctl of running system
-Date: Fri, 22 May 2020 12:47:18 +0000
-Message-ID: <88492.c632673337@nixpkgs.nixlore.dev>
-In-Reply-To: <88492@nixpkgs.nixlore.dev>
-References: <88492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow mpv to use youtube-dl provided at runtime
+Date: Fri, 22 May 2020 12:50:43 +0000
+Message-ID: <88136.c632674653@nixpkgs.nixlore.dev>
+In-Reply-To: <88136@nixpkgs.nixlore.dev>
+References: <88136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88492#issuecomment-632673337
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88136#issuecomment-632674653
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the check in `nixos/modules/services/hardware/udev.nix` doesn't know about `/run/current-system`. I assume other checks might fail too, if more of these patched udev rules land in `udev.packages`.
+> One of the goals of Nix is determinism.
 
-I taught `udevRules` how to resolve these references in https://github.com/NixOS/nixpkgs/pull/88607, PTAL.
+I'm up for determinism. But, due to the nature of the way wrappers are currently created in Nixpkgs, overriding a wrapper unfortunately requires rebuilding the whole package. With something like https://github.com/NixOS/nixpkgs/pull/85103, users will be able to easily override wrappers as the wrappers themselves will be a separate derivation that doesn't build anything.
+
+There is a hacky option which I'm thinking of and I'm using this approach for other packages in my personal overlays, with which a user could override the wrapper of mpv without building, (not tested):
+
+```nix
+self: super:
+
+{
+  mpv-with-scripts = (super.mpv-with-scripts.override {
+    scripts = [ ];
+  }).overrideAttrs(oldAttrs: {
+    postBuild = oldAttrs.postBuild + ''
+      cp -L $out/bin/.mpv-wrapped_ $out/bin/.mpv-wrapped_.tmp
+      sed 's,${self.youtube-dl},/path/to/my/updated/youtube-dl,g' $out/bin/.mpv-wrapped_.tmp
+      mv -f $out/bin/.mpv-wrapped_.tmp $out/bin/.mpv-wrapped_
+    '';
+  });
+}
+```
+
+But that's super ugly.
