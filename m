@@ -1,15 +1,28 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Stabyourself" <Stabyourself@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/security/acme: Specify SyslogIdentifier= for systemd services
-Date: Fri, 22 May 2020 13:17:32 +0000
-Message-ID: <86797.c632685813@nixpkgs.nixlore.dev>
-In-Reply-To: <86797@nixpkgs.nixlore.dev>
-References: <86797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nottetris2: init at 2.0
+Date: Fri, 22 May 2020 14:32:52 +0000
+Message-ID: <87028.rc429283058@nixpkgs.nixlore.dev>
+In-Reply-To: <87028.rc429201266@nixpkgs.nixlore.dev>
+References: <87028@nixpkgs.nixlore.dev> <87028.rc429201266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86797#issuecomment-632685813
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87028#discussion_r429283058
+X-GitHub-Login: Stabyourself
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO removing the hash is good enough and the suffixes would be good to keep to make it clear which part of a unit is producing the output.
+> diff --git a/pkgs/games/nottetris2/default.nix b/pkgs/games/nottetris2/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +in
+> +
+> +stdenv.mkDerivation {
+> +  inherit pname version;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Stabyourself";
+> +    repo = pname;
+
+Hi, yeah I'm the dev of the games. Back then I didn't really know/care much about open source standards, so everything's a bit home-baked, sorry about that.
+I changed all the "Source" links on the website to go to github instead.
