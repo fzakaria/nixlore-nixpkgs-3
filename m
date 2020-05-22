@@ -1,21 +1,17 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xpra: fix #85694
-Date: Fri, 22 May 2020 01:43:59 +0000
-Message-ID: <87985.rc429001130@nixpkgs.nixlore.dev>
-In-Reply-To: <87985.rc427723115@nixpkgs.nixlore.dev>
-References: <87985@nixpkgs.nixlore.dev> <87985.rc427723115@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2020 01:45:16 +0000
+Message-ID: <87985.r416597806@nixpkgs.nixlore.dev>
+In-Reply-To: <87985@nixpkgs.nixlore.dev>
+References: <87985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87985#discussion_r429001130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87985#pullrequestreview-416597806
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
-> @@ -41,6 +41,7 @@ in buildPythonApplication rec {
->      (substituteAll {
->        src = ./fix-paths.patch;
->        inherit (xorg) xkeyboardconfig;
+Approved.
 
-I see, I should check whole patch
+Reviewed-by: offlinehacker <offlinehacker@users.noreply.github.com>
