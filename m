@@ -1,15 +1,15 @@
-From: "pstch" <pstch@users.noreply.github.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/haproxy: add reloading support, use upstream service hardening
-Date: Sat, 23 May 2020 18:10:49 +0000
-Message-ID: <88434.c633108772@nixpkgs.nixlore.dev>
-In-Reply-To: <88434@nixpkgs.nixlore.dev>
-References: <88434@nixpkgs.nixlore.dev>
+Subject: Re: cycle detected in Darwin->Linux cross GCC
+Date: Sat, 23 May 2020 18:19:41 +0000
+Message-ID: <88213.c633110488@nixpkgs.nixlore.dev>
+In-Reply-To: <88213@nixpkgs.nixlore.dev>
+References: <88213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88434#issuecomment-633108772
-X-GitHub-Login: pstch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88213#issuecomment-633110488
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the PR to add an indirection for the configuration file, so that it's picked up when the master process reloads.
+That revert didn't help. I'm working on bisecting now—should be done in a few hours.
