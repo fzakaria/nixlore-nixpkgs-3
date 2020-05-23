@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rambox-pro: fix missing icons, autostart and clean up dir layout
-Date: Wed, 20 May 2020 08:29:21 +0000
-Message-ID: <75269.merged.1589963361@nixpkgs.nixlore.dev>
-In-Reply-To: <75269@nixpkgs.nixlore.dev>
-References: <75269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pygrok: init at 1.0.0
+Date: Sat, 23 May 2020 08:05:26 +0000
+Message-ID: <75105.r417260236@nixpkgs.nixlore.dev>
+In-Reply-To: <75105@nixpkgs.nixlore.dev>
+References: <75105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75269
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75105#pullrequestreview-417260236
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7182b94bd65bf68453bfce2f76e38a7088a127e7.
+Approved.
+
+Builds fine for me with `nixpkgs-review`.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
