@@ -1,21 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libaom: 1.0.0-errata1 -> 2.0.0
-Date: Sat, 23 May 2020 21:48:21 +0000
-Message-ID: <88439.c633144810@nixpkgs.nixlore.dev>
-In-Reply-To: <88439@nixpkgs.nixlore.dev>
-References: <88439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow mpv to use youtube-dl provided at runtime
+Date: Sat, 23 May 2020 22:16:09 +0000
+Message-ID: <88136.c633147571@nixpkgs.nixlore.dev>
+In-Reply-To: <88136@nixpkgs.nixlore.dev>
+References: <88136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88439#issuecomment-633144810
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88136#issuecomment-633147571
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej Thanks
-
-> aa44ca3 should prevent future libaom updates from triggering a mass rebuild.
-
-Nice, that explains it :) I was surprised that this caused so many rebuilds as IIRC mainly ffmpeg-full depends on it, but I forgot to have a closer look.
-
-Edit: Oh and btw would you mind trying to upstream your patch/fix?
+@doronbehar , do you think we can close this PR and approve the other one, then?
