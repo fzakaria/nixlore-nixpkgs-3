@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visualvm: 1.4.4 -> 2.0
-Date: Fri, 22 May 2020 16:40:15 +0000
-Message-ID: <80538.closed.1590165615@nixpkgs.nixlore.dev>
-In-Reply-To: <80538@nixpkgs.nixlore.dev>
-References: <80538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: add update script
+Date: Sat, 23 May 2020 09:41:24 +0000
+Message-ID: <80450.c633015796@nixpkgs.nixlore.dev>
+In-Reply-To: <80450@nixpkgs.nixlore.dev>
+References: <80450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80538
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80450#issuecomment-633015796
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm closing as OP seems not intent to respond to comments.
