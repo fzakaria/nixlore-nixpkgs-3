@@ -1,17 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Freeform modules
-Date: Fri, 22 May 2020 12:39:05 +0000
-Message-ID: <82743.c632670301@nixpkgs.nixlore.dev>
-In-Reply-To: <82743@nixpkgs.nixlore.dev>
-References: <82743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake-manpages: init
+Date: Sat, 23 May 2020 09:14:04 +0000
+Message-ID: <82720.rc429529922@nixpkgs.nixlore.dev>
+In-Reply-To: <82720.patch.39f87ef79b0f@nixpkgs.nixlore.dev>
+References: <82720@nixpkgs.nixlore.dev> <82720.patch.39f87ef79b0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82743#issuecomment-632670301
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82720#discussion_r429529922
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The docs read like you're describing a change, like you would in an rfc or a commit message
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9971,6 +9971,9 @@ in
+>    cmake_2_8 = callPackage ../development/tools/build-managers/cmake/2.8.nix { };
+>  
+>    cmake = libsForQt5.callPackage ../development/tools/build-managers/cmake { };
+> +  cmake-manpages = cmake.override {
+> +    enableManpages = true; inherit (python3Packages) sphinx;
 
-Yeah that's what I noticed too, will definitely try to improve on that
+Personally, I don't think there should be another "build" of cmake for this. Why not enable it unconditionally? The outputs being split (should) enable users to exclude this output from being installed.
