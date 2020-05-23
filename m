@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-status: 1.6.4 -> 1.7.0
-Date: Sat, 23 May 2020 05:48:05 +0000
-Message-ID: <88181.merged.1590212885@nixpkgs.nixlore.dev>
-In-Reply-To: <88181@nixpkgs.nixlore.dev>
-References: <88181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs_1_8: include 5.6 fixes
+Date: Sat, 23 May 2020 07:19:40 +0000
+Message-ID: <88552.merged.1590218380@nixpkgs.nixlore.dev>
+In-Reply-To: <88552@nixpkgs.nixlore.dev>
+References: <88552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88181
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88552
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ee664e545f09f73993902a0124cf5d4e93bff26.
+Merged into master as b2b31b6cf0d0b0467bbd8e291be58d026a5266d1.
