@@ -1,19 +1,16 @@
-From: "caaaaaa" <caaaaaa@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to start: `glXChooseVisual failed`
-Date: Sat, 23 May 2020 14:26:59 +0000
-Message-ID: <88092.c633064343@nixpkgs.nixlore.dev>
-In-Reply-To: <88092@nixpkgs.nixlore.dev>
-References: <88092@nixpkgs.nixlore.dev>
+Subject: Re: oh-my-zsh prompt error
+Date: Sat, 23 May 2020 14:43:57 +0000
+Message-ID: <88088.c633067918@nixpkgs.nixlore.dev>
+In-Reply-To: <88088@nixpkgs.nixlore.dev>
+References: <88088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88092#issuecomment-633064343
-X-GitHub-Login: caaaaaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88088#issuecomment-633067918
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the same Message on Nixos since update to 20.03 (unstable is the same). 
-
-It might have to do with the Nvidia card, i have a GeForce GT 560M with noveau drivers (i.e. nothing special set in configuration.nix). It does work with proprietary Nvidia drivers, but they bring a whole lot of other problems. 
-
-@samuela what graphics card do you have?
+Do you have any plugins in your `~/.zshrc`?
+I have tried various things but nothing reproduces the issue for me... :(
