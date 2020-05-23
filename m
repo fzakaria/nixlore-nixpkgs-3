@@ -1,15 +1,19 @@
-From: "Sorixelle" <Sorixelle@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Deno: init at 1.0.0
-Date: Sat, 23 May 2020 09:59:11 +0000
-Message-ID: <87653.c633018108@nixpkgs.nixlore.dev>
-In-Reply-To: <87653@nixpkgs.nixlore.dev>
-References: <87653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] welle-io: fix, add qtgraphicaleffects to inputs
+Date: Sat, 23 May 2020 10:29:09 +0000
+Message-ID: <87732.r417268369@nixpkgs.nixlore.dev>
+In-Reply-To: <87732@nixpkgs.nixlore.dev>
+References: <87732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87653#issuecomment-633018108
-X-GitHub-Login: Sorixelle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87732#pullrequestreview-417268369
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a heads up - there's a `1.0.2` now :P Also, re the `.d.ts` - it's accessible just by running `deno types`, so there's no need to worry about packaging that.
+Approved.
+
+Builds fine with `nixpkgs-review` and GUI seems functional.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
