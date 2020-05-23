@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenith: 0.8.2 -> 0.9.0
-Date: Fri, 22 May 2020 23:54:55 +0000
-Message-ID: <88185.merged.1590191695@nixpkgs.nixlore.dev>
-In-Reply-To: <88185@nixpkgs.nixlore.dev>
-References: <88185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libaom: 1.0.0-errata1 -> 2.0.0
+Date: Sat, 23 May 2020 00:02:21 +0000
+Message-ID: <88439.c632948523@nixpkgs.nixlore.dev>
+In-Reply-To: <88439@nixpkgs.nixlore.dev>
+References: <88439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88185
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88439#issuecomment-632948523
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44d9c9f001585c9ee5dbac2147e6e0c63e14b6c9.
+@GrahamcOfBorg build ffmpeg_4
