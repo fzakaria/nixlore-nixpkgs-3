@@ -1,17 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] binutils: 2.31.1 -> 2.34
-Date: Sat, 23 May 2020 08:33:41 +0000
-Message-ID: <86954.c633007444@nixpkgs.nixlore.dev>
-In-Reply-To: <86954@nixpkgs.nixlore.dev>
-References: <86954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxcrypt: init at 4.4.16
+Date: Sat, 23 May 2020 10:37:15 +0000
+Message-ID: <86851.rc429534868@nixpkgs.nixlore.dev>
+In-Reply-To: <86851.patch.9195b94d628f@nixpkgs.nixlore.dev>
+References: <86851@nixpkgs.nixlore.dev> <86851.patch.9195b94d628f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86954#issuecomment-633007444
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86851#discussion_r429534868
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, CVEs are reported for 2.31.1: https://github.com/NixOS/nixpkgs/issues/63061  so I wonder if there's a version in-between that fixes them but doesn't break python yet.
+> diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +
+> +  preConfigure = ''
+> +    patchShebangs autogen.sh
+> +    ./autogen.sh
+> +  '';
+> +
+> +  configureFlags = stdenv.lib.optional stdenv.hostPlatform.isx86 "--enable-fat=yes";
 
-EDIT: well, we haven't dealt with these in over a year, so perhaps we can just delay a couple weeks longer :smiling_imp:
+Personal taste of mine:
+
+```suggestion
+  configureFlags = [
+  ]
+    ++ stdenv.lib.optionals stdenv.hostPlatform.isx86 [ "--enable-fat=yes" ]
+  ;
+```
+
+This makes future diffs cleaner.
