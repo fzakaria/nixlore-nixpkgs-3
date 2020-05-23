@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [systemd] drop "Start getty on lxc" / 8967446c29e0fa1a8a641989b59e1c8f61b392e7
-Date: Sun, 17 May 2020 22:21:27 +0000
-Message-ID: <62252.closed.1589754087@nixpkgs.nixlore.dev>
-In-Reply-To: <62252@nixpkgs.nixlore.dev>
-References: <62252@nixpkgs.nixlore.dev>
+Subject: Re: networking.interfaces.<name?>.proxyARP doesn't enable IPv4 forwarding
+Date: Sat, 23 May 2020 14:55:34 +0000
+Message-ID: <62339.c633070137@nixpkgs.nixlore.dev>
+In-Reply-To: <62339@nixpkgs.nixlore.dev>
+References: <62339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62339#issuecomment-633070137
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I assume `net.ipv4.conf.all_forwarding` was a typo, and should have been renamed to `net.ipv4.conf.all.forwarding` in b250ac929075d4ea2b186046bf28e5519ca9faae.
