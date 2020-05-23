@@ -1,27 +1,29 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .editorconfig: various
-Date: Sat, 23 May 2020 07:27:40 +0000
-Message-ID: <88431.rc429522944@nixpkgs.nixlore.dev>
-In-Reply-To: <88431.patch.54f4bb44427d@nixpkgs.nixlore.dev>
-References: <88431@nixpkgs.nixlore.dev> <88431.patch.54f4bb44427d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_10: 10.0.0 -> 10.0.1
+Date: Sat, 23 May 2020 08:36:10 +0000
+Message-ID: <88248.c633007696@nixpkgs.nixlore.dev>
+In-Reply-To: <88248@nixpkgs.nixlore.dev>
+References: <88248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88431#discussion_r429522944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88248#issuecomment-633007696
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.editorconfig b/.editorconfig
-> @@ -1,36 +1,59 @@
-> [...]
-> +trim_trailing_whitespace = unset
-> +
-> +# Disable for auto-generated node-packages files
-> +[pkgs/development/node-packages/node-packages-v*.nix]
-> +insert_final_newline = unset
-> +
-> +# Disable for auto-generated perl-packages file
-> +[pkgs/top-level/perl-packages.nix]
+> This is the result I get with `nixpkgs-review pr 88248` I only have 3 fails:
+> 
+> ```
+> 4 packages failed to build:
+> google-cloud-cpp python37Packages.tiledb python38Packages.tiledb scry
+> 
+> 25 packages built:
+> ameba bat-extras.prettybat chromium clang-tools clang_10 crystal crystal2nix crystal_0_31 crystal_0_32 crystal_0_33 embree2 gitAndTools.thicket icr ispc lld_10 lldb_10 llvm_10 lucky-cli luxcorerender mint oq shards tiledb tinygo zig
+> ```
+> 
+> on a x86_64 system.
+> The `tiledb`-fails are because of tests, previously these had nothing to do wit the compiler.
+> `google-cloud-cpp` fails on master also (with clang 10.0.0). and seems to be unrelated to llvm.
 
-Some of the stuff might be automatic. Some of it is manual. But there might be a lot of errors still though given its size.
+In doubt I would trust this result more. I don't have a nix-daemon running on this machine, so there might be subtle bugs.
