@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nginx: change log and cache directories
-Date: Sat, 23 May 2020 14:21:27 +0000
-Message-ID: <85862.rc429550209@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2020 15:45:04 +0000
+Message-ID: <85862.rc429556655@nixpkgs.nixlore.dev>
 In-Reply-To: <85862.rc429548871@nixpkgs.nixlore.dev>
 References: <85862@nixpkgs.nixlore.dev> <85862.rc429548871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#discussion_r429550209
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#discussion_r429556655
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,10 +20,8 @@ Content-Transfer-Encoding: 8bit
 > -            mkdir -p /run/nginx /var/spool/nginx/logs
 > +            mkdir -p /run/nginx /var/log/nginx /var/cache/nginx
 
-That `service-runner` module seems to be a "startup script generator", by parsing unit attributes.
+So the confusion here is that this is not a test for nginx but a test for the `service-runner` script.
 
-It was [added in 2013](https://github.com/nixos/nixpkgs/commit/2b0aea17934fda4aca24d4b6b99f0b9c24486ff7#diff-150236180cfb973955f1372554008dd5), and hasn't really seen a lot of changes to get on par with systemd.
+`service-runner` is a mostly convenience for testing, but you could use it experimentally for other purposes. I don't use it for anything critical. I wrote this test to avoid bitrot in `service-runner`. I picked nginx because it stresses the argument handling in `service-runner`.
 
-I'm not sure who is using the service-runner thing today (@roberth maybe?), but I expect to not really work with many of the modules we use, and the systemd features we make use of.
-
-Creating the directories was mostly added as a hack to not break the test, and I'd say adding support for all of systemd's features into a startup script generator was out of scope for this PR.
+As flokli said, this changed line is a perfectly acceptable solution.
