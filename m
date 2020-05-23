@@ -1,68 +1,20 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "dudebout" <dudebout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osinfo-db-tools: 1.6.0 -> 1.7.0, osinfo-db: 20200214 -> 20200515, libosinfo: fix test
-Date: Sat, 23 May 2020 12:13:18 +0000
-Message-ID: <83534.c633040362@nixpkgs.nixlore.dev>
-In-Reply-To: <83534@nixpkgs.nixlore.dev>
-References: <83534@nixpkgs.nixlore.dev>
+Subject: Re: NixOS installer leaves dangling gcroot pointers
+Date: Sat, 23 May 2020 13:56:57 +0000
+Message-ID: <83207.c633058829@nixpkgs.nixlore.dev>
+In-Reply-To: <83207@nixpkgs.nixlore.dev>
+References: <83207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83534#issuecomment-633040362
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83207#issuecomment-633058829
+X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated osinfo-db to 20200515, first release containing records for NixOS.
+From the facts that:
+* despite the dangling symlink garbage collection works correctly
+* [profiles are handled explicitly in the code](https://github.com/NixOS/nix/blob/master/src/libstore/gc.cc#L320)
+I think that symlink should simply be removed, not repointed.
 
-----
-
-Result of `nixpkgs-review pr 83534` [1](https://github.com/Mic92/nixpkgs-review)
-
-  24 packages built:
-- deja-dup
-
-- dropbox-cli
-
-- empathy
-
-- gnome-photos
-
-- gnome3.cheese
-
-- gnome3.file-roller
-
-- gnome3.gnome-books
-
-- gnome3.gnome-boxes
-
-- gnome3.gnome-contacts
-
-- gnome3.gnome-control-center
-
-- gnome3.gnome-documents
-
-- gnome3.gnome-terminal
-
-- gnome3.gnome-tweak-tool
-
-- gnome3.gnome-user-share
-
-- gnome3.nautilus
-
-- gnome3.nautilus-python
-
-- gnome3.totem
-
-- gnome3.tracker-miners
-
-- gnomeExtensions.gsconnect
-
-- libosinfo
-
-- osinfo-db
-
-- osinfo-db-tools
-
-- pantheon.extra-elementary-contracts
-
-- virtmanager (virt-manager)
+On a related note, there used to be a non-dangling symlink (/nix/var/nix/gcroots/profiles -> /nix/var/nix/profiles) installed by the nix installer as well. I am not sure if it is still being installed, but it is not needed either.
