@@ -1,17 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] init meshio at 4.0.12 and init pygmsh at 6.1.1
-Date: Sat, 23 May 2020 19:31:14 +0000
-Message-ID: <86518.c633123630@nixpkgs.nixlore.dev>
-In-Reply-To: <86518@nixpkgs.nixlore.dev>
-References: <86518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ventoy: init at 1.0.07
+Date: Sat, 23 May 2020 23:02:31 +0000
+Message-ID: <86382.c633151473@nixpkgs.nixlore.dev>
+In-Reply-To: <86382@nixpkgs.nixlore.dev>
+References: <86382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86518#issuecomment-633123630
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86382#issuecomment-633151473
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Aha, I think I understand the problem. I assume this derivation is actually correct then?
+@filalex77 @symphorien The building from source instructions have been provided by upstream here: https://github.com/ventoy/Ventoy/blob/master/DOC/BuildVentoyFromSource.txt.
 
-Yes I think so too, just fix the merge conflicts, I'll verify everything builds and you'll get an approval from me.
+It will be difficult to do so as there are a lot of specific parts necessary for the compilation. And there are many hardcoded paths in the various install scripts. I ran `grep -R "/bin" *` in the source folder and this is what I got: https://pastebin.com/02Erknwt.
+
+I am not too familiar with nixpkgs convention on binary packages, but I think it would be much more efficient to use the binary release provided by ventoy. If source code is really preferred, it would take a while to work through all the needed substitutions in the install scripts and other problems that might be encountered.
