@@ -1,15 +1,15 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zbar: 0.23 -> 0.23.1
-Date: Sat, 23 May 2020 02:47:53 +0000
-Message-ID: <88527.c632974266@nixpkgs.nixlore.dev>
-In-Reply-To: <88527@nixpkgs.nixlore.dev>
-References: <88527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goffice: 0.10.46 -> 0.10.47
+Date: Sat, 23 May 2020 03:04:25 +0000
+Message-ID: <88529.c632975993@nixpkgs.nixlore.dev>
+In-Reply-To: <88529@nixpkgs.nixlore.dev>
+References: <88529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88527#issuecomment-632974266
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88529#issuecomment-632975993
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a working webcam on this laptop (no driver, Intel AVStream 2500) but `zbarcam-{qt,gtk}` at least launch without errors, it's `zbarimg` that I needed to get updated
+Changelog at https://gitlab.gnome.org/GNOME/goffice/-/blob/3c5c021179debed46d05665f447ee1330ea655f4/NEWS looks good and the bot has tested all dependees.
