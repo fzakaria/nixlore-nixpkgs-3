@@ -1,15 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unmark broken package: dhall-lsp-server
-Date: Sat, 23 May 2020 00:48:57 +0000
-Message-ID: <88426.merged.1590194937@nixpkgs.nixlore.dev>
-In-Reply-To: <88426@nixpkgs.nixlore.dev>
-References: <88426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetds: 1.1.33 -> 1.1.39
+Date: Sat, 23 May 2020 01:53:22 +0000
+Message-ID: <88512.r417240718@nixpkgs.nixlore.dev>
+In-Reply-To: <88512@nixpkgs.nixlore.dev>
+References: <88512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88426
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88512#pullrequestreview-417240718
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as e4a0aefd4114d4f7bdee20822c7d2e3c5c624214.
+Approved.
+
+Reviewed diff between source tarballs, nixpkgs-review passes on x86_64-linux
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
