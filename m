@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "wishfort36" <wishfort36@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mariadb: 10.4.12 -> 10.4.13
-Date: Sat, 23 May 2020 13:44:51 +0000
-Message-ID: <87878.c633056654@nixpkgs.nixlore.dev>
-In-Reply-To: <87878@nixpkgs.nixlore.dev>
-References: <87878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tamzen: init at 1.11.4
+Date: Sat, 23 May 2020 16:25:08 +0000
+Message-ID: <87842.c633087785@nixpkgs.nixlore.dev>
+In-Reply-To: <87842@nixpkgs.nixlore.dev>
+References: <87842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87878#issuecomment-633056654
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87842#issuecomment-633087785
+X-GitHub-Login: wishfort36
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added test mysql57 and mysql80 with unix auth.
+Done.
