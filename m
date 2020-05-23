@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: init at 4.4.16
-Date: Sat, 23 May 2020 10:38:31 +0000
-Message-ID: <86851.r417268814@nixpkgs.nixlore.dev>
-In-Reply-To: <86851@nixpkgs.nixlore.dev>
-References: <86851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfire: init at 0.4.0
+Date: Sat, 23 May 2020 12:49:19 +0000
+Message-ID: <86569.c633046869@nixpkgs.nixlore.dev>
+In-Reply-To: <86569@nixpkgs.nixlore.dev>
+References: <86569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86851#pullrequestreview-417268814
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86569#issuecomment-633046869
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+closing in favor of #86606.
