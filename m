@@ -1,21 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-not-found: rewrite in Rust
-Date: Sat, 23 May 2020 11:26:59 +0000
-Message-ID: <88517.r417265829@nixpkgs.nixlore.dev>
-In-Reply-To: <88517@nixpkgs.nixlore.dev>
-References: <88517@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_microcodeIntel:_20200508_=E2=86=92_20200520?=
+Date: Sat, 23 May 2020 11:48:26 +0000
+Message-ID: <88477.merged.1590234506@nixpkgs.nixlore.dev>
+In-Reply-To: <88477@nixpkgs.nixlore.dev>
+References: <88477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88517#pullrequestreview-417265829
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88477
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Here's a review for the Rust code :)
-
-I don't read perl, so I didn't compare the two implementations, but it looks like the Rust code is doing the right thing :+1: 
-
-Most remarks are stylistic changes, with the exception of the inline use of `exit`, where I'm not sure if it's actually bad :)
+Merged into master as db90666f95236e410b8060735c87b717fc4288a0.
