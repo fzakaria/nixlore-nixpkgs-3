@@ -1,18 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireguard: allow setting a readable name for peers
-Date: Mon, 18 May 2020 07:57:00 +0000
-Message-ID: <71737.c630011790@nixpkgs.nixlore.dev>
-In-Reply-To: <71737@nixpkgs.nixlore.dev>
-References: <71737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.missingno: init at 0.4.2
+Date: Sat, 23 May 2020 08:16:26 +0000
+Message-ID: <71717.r417260799@nixpkgs.nixlore.dev>
+In-Reply-To: <71717@nixpkgs.nixlore.dev>
+References: <71717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71737#issuecomment-630011790
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71717#pullrequestreview-417260799
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't make it more sense to prefix the peer-specific unit name with the interface name, but keep the hash behind that?
-Getting real human-readable peer names in here might be complicated, and probably a easier fix without any need for the user to supply more config would be telling what wireguard interface it belongs to.
+Approved.
 
-Also, prefixing the peer-specific units with the wireguard interface name solves the unit file name clash, if we still add a `name` option for each peer.
+Passes nixpkgs-review build and diff LGTM.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
