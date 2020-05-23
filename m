@@ -1,13 +1,13 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lumina.lumina: 1.5.0 -> 1.6.0
-Date: Sat, 23 May 2020 11:34:02 +0000
-Message-ID: <79567.closed.1590233642@nixpkgs.nixlore.dev>
-In-Reply-To: <79567@nixpkgs.nixlore.dev>
-References: <79567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 19.12.15 -> 20.2.2
+Date: Sat, 23 May 2020 21:06:28 +0000
+Message-ID: <79658.closed.1590267988@nixpkgs.nixlore.dev>
+In-Reply-To: <79658@nixpkgs.nixlore.dev>
+References: <79658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79567
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79658
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
