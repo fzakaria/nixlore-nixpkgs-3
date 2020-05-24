@@ -1,28 +1,34 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/chromium: add example and update description
-Date: Sun, 24 May 2020 19:43:10 +0000
-Message-ID: <88744.rc429668547@nixpkgs.nixlore.dev>
-In-Reply-To: <88744.rc429666918@nixpkgs.nixlore.dev>
-References: <88744@nixpkgs.nixlore.dev> <88744.rc429666918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchgitlab: escape rev to support "+" in it
+Date: Sun, 24 May 2020 19:48:39 +0000
+Message-ID: <88810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88744#discussion_r429668547
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88810
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/chromium.nix b/nixos/modules/programs/chromium.nix
-> @@ -69,11 +69,22 @@ in
->        extraOpts = mkOption {
->          type = types.attrs;
->          description = ''
-> -          Extra chromium policy options, see
-> -          <link xlink:href="https://www.chromium.org/administrators/policy-list-3">https://www.chromium.org/administrators/policy-list-3</link>
-> -          for a list of avalible options
-> +          Extra chromium policy options, see available options at
-> +          <link xlink:href="https://cloud.google.com/docs/chrome-enterprise/policies/">https://cloud.google.com/docs/chrome-enterprise/policies/</link>.
+Use a URL to download from GitLab that works with both commit ids and
+tags.
 
-good idea! check the latest version
+###### Motivation for this change
 
-i also added a comment about the policies that would have saved me an hour of debugging
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88810
+base-commit: fe58ddb043854f75c8a270056595358a69a15533
