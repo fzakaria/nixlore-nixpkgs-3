@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cycle detected in Darwin->Linux cross GCC
-Date: Sun, 24 May 2020 21:20:42 +0000
-Message-ID: <88213.c633302422@nixpkgs.nixlore.dev>
-In-Reply-To: <88213@nixpkgs.nixlore.dev>
-References: <88213@nixpkgs.nixlore.dev>
+Subject: Re: Package displaycal broken in 20.03
+Date: Sun, 24 May 2020 21:30:43 +0000
+Message-ID: <88226.c633303909@nixpkgs.nixlore.dev>
+In-Reply-To: <88226@nixpkgs.nixlore.dev>
+References: <88226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88213#issuecomment-633302422
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88226#issuecomment-633303909
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't looked too closely into this, but I think you might have to revert d9feea5 but also change the paths slightly to account for the changed lib location in e1831eb. I'd also make sure to add a comment explaining what platforms require the RPATH patching.
+@calbrecht you are correct. Now DisplayCal builds, launches, and finds my calibraiton devices. I'll have to test this on my full NixOS install, instead of my Ubuntu machine with nixpkg. Thank you for your help!
