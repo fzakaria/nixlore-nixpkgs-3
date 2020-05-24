@@ -1,16 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: distcc
-Date: Sat, 23 May 2020 19:57:41 +0000
-Message-ID: <42604.c633128167@nixpkgs.nixlore.dev>
-In-Reply-To: <42604@nixpkgs.nixlore.dev>
-References: <42604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xsession: check for env vars
+Date: Sun, 24 May 2020 09:07:11 +0000
+Message-ID: <42677.c633201680@nixpkgs.nixlore.dev>
+In-Reply-To: <42677@nixpkgs.nixlore.dev>
+References: <42677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42604#issuecomment-633128167
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42677#issuecomment-633201680
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you elaborate a bit more? Are you thinking of running a `distccd`? Or do you want to enable distcc as a client by default? In the first case you can easily define a systemd-service in nix, but across untrusted networks, you should run `distcc` over ssh (which does not need a permanently running daemon).
-For a client, you can easily set up `distcc` in a shell.nix. Also have a look at `distccStdenv` and `distccWrapper`.
+While trying to declutter my `$HOME` I ran into this issue. It would be nice to have this rebased and merged at some point.
