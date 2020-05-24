@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.35.0 -> 1.35.1
-Date: Sun, 24 May 2020 13:22:00 +0000
-Message-ID: <88198.merged.1590326520@nixpkgs.nixlore.dev>
-In-Reply-To: <88198@nixpkgs.nixlore.dev>
-References: <88198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] earlyoom: patch absolute dbus path and make nixos module up to date
+Date: Sun, 24 May 2020 15:45:06 +0000
+Message-ID: <88443.rc429649372@nixpkgs.nixlore.dev>
+In-Reply-To: <88443.rc428223938@nixpkgs.nixlore.dev>
+References: <88443@nixpkgs.nixlore.dev> <88443.rc428223938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88198
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88443#discussion_r429649372
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2be0555d6d5a8724c4a5987bbe6669d2e64d3826.
+> diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
+> @@ -67,9 +67,19 @@ in
+> [...]
+> +
+> +      enableNotifications = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Send notifications about killed processes via the system d-bus.
+> +          To actually see the notifications in your GUI session, you need to have
+> +          <literal>systembus-notify</literal> running as your user.
+
+Yeah - let’s do that and merge systembus-notify first
