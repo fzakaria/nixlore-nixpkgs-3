@@ -1,38 +1,31 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] configuration-hackage2nix: Add maralorn as a maintainer for a number of haskellPackages
-Date: Sun, 24 May 2020 23:41:56 +0000
-Message-ID: <88834.patch.bb2babcb86a8@nixpkgs.nixlore.dev>
-In-Reply-To: <88834@nixpkgs.nixlore.dev>
-References: <88834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix: 3.4.10 -> 3.4.12
+Date: Sun, 24 May 2020 23:46:26 +0000
+Message-ID: <88835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88834/commits/bb2babcb86a848c5978ded1e84ab9e686b30b581
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88835
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix.yaml       | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 7ce6eff9acc3..0aafb41ebbf5 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2495,6 +2495,15 @@ package-maintainers:
-     - icepeak
-   terlar:
-     - nix-diff
-+  maralorn:
-+    - ghcide
-+    - cabal-fmt
-+    - neuron
-+    - shh
-+    - brittany
-+    - hlint
-+    - releaser
-+    - taskwarrior
- 
- unsupported-platforms:
-   alsa-mixer:                                   [ x86_64-darwin ]
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88835
+base-commit: 4c1bab5057835cb547250238db44433135c5fdc6
