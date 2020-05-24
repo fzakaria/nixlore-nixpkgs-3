@@ -1,29 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cde: add extraPackages option
-Date: Sun, 24 May 2020 12:29:34 +0000
-Message-ID: <87934.rc429631511@nixpkgs.nixlore.dev>
-In-Reply-To: <87934.patch.3f20aa94686d@nixpkgs.nixlore.dev>
-References: <87934@nixpkgs.nixlore.dev> <87934.patch.3f20aa94686d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tamzen: init at 1.11.4
+Date: Sun, 24 May 2020 12:53:00 +0000
+Message-ID: <87842.r417356062@nixpkgs.nixlore.dev>
+In-Reply-To: <87842@nixpkgs.nixlore.dev>
+References: <87842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87934#discussion_r429631511
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87842#pullrequestreview-417356062
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/cde.nix b/nixos/modules/services/x11/desktop-managers/cde.nix
-> @@ -8,9 +8,26 @@ let
-> [...]
-> +
-> +    extraPackages = mkOption {
-> +      type = with types; listOf package;
-> +      default = with pkgs; with xorg; [
-> +        xclock bitmap xlsfonts xfd xrefresh xload xwininfo xdpyinfo xwd xwud
-> +      ];
-> +      example = literalExample ''
-> +        with pkgs; with xorg; [
+Approved.
 
-```suggestion
-        with pkgs.xorg; [
-```
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
