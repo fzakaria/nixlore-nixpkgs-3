@@ -1,39 +1,113 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] nixos/acme: change default keyType to ec256
-Date: Sun, 24 May 2020 22:56:02 +0000
-Message-ID: <88829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/acme: change default keyType to ec256
+Date: Sun, 24 May 2020 22:56:03 +0000
+Message-ID: <88829.patch.8cc8fa19d954@nixpkgs.nixlore.dev>
+In-Reply-To: <88829@nixpkgs.nixlore.dev>
+References: <88829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88829/commits/8cc8fa19d954b46a250e701dc205c3e945605946
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Previously, the NixOS ACME module defaulted to using P-384 for
+TLS certificates. I believe that this is a mistake, and that we
+should use P-256 instead, despite it being theoretically
+cryptographically weaker.
 
-Backport of #83121, as discussed in https://github.com/NixOS/nixpkgs/pull/83121#issuecomment-630260135:
+The security margin of a 256-bit elliptic curve cipher is substantial;
+beyond a certain level, more bits in the key serve more to slow things
+down than add meaningful protection. It's much more likely that ECDSA
+will be broken entirely, or some fatal flaw will be found in the NIST
+curves that makes them all insecure, than that the security margin
+will be reduced enough to put P-256 at risk but not P-384. It's also
+inconsistent to target a curve with a 192-bit security margin when our
+recommended nginx TLS configuration allows 128-bit AES. [This Stack
+Exchange answer][pornin] by cryptographer Thomas Pornin conveys the
+general attitude among experts:
 
-> @NixOS/acme Should this be backported to 20.03? Switching from P-384 to P-256 is extremely unlikely to break anything, and most people are going to regenerate their account and certificate keys on upgrade to 20.03 due to the switch to lego. That feels like a good opportunity to pick the right key type up-front, and otherwise it may be an indefinitely long time before keys are recycled and they benefit from this change.
->
-> Asking now because the key type is mentioned in the release notes in #87911.
+> Use P-256 to minimize trouble. If you feel that your manhood is
+> threatened by using a 256-bit curve where a 384-bit curve is
+> available, then use P-384: it will increases your computational and
+> network costs (a factor of about 3 for CPU, a few extra dozen bytes
+> on the network) but this is likely to be negligible in practice (in a
+> SSL-powered Web server, the heavy cost is in "Web", not "SSL").
 
-Nobody replied, and I think it'd be better to backport this than not, so here's a PR. Note that this change only applies to newly-created keys (but everyone upgrading to 20.03 is creating new keys due to the switch from simp_le to lego).
+[pornin]: https://security.stackexchange.com/a/78624
 
-###### Things done
+While the NIST curves have many flaws (see [SafeCurves][safecurves]),
+P-256 and P-384 are no different in this respect; SafeCurves gives
+them the same rating. The only NIST curve Bernstein [thinks better of,
+P-521][bernstein] (see "Other standard primes"), isn't usable for Web
+PKI (it's [not supported by BoringSSL by default][boringssl] and hence
+[doesn't work in Chromium/Chrome][chromium], and Let's Encrypt [don't
+support it either][letsencrypt]).
 
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+[safecurves]: https://safecurves.cr.yp.to/
+[bernstein]: https://blog.cr.yp.to/20140323-ecdsa.html
+[boringssl]: https://boringssl.googlesource.com/boringssl/+/e9fc3e547e557492316932b62881c3386973ceb2
+[chromium]: https://bugs.chromium.org/p/chromium/issues/detail?id=478225
+[letsencrypt]: https://letsencrypt.org/docs/integration-guide/#supported-key-algorithms
 
+So there's no real benefit to using P-384; what's the cost? In the
+Stack Exchange answer I linked, Pornin estimates a factor of 3×
+CPU usage, which wouldn't be so bad; unfortunately, this is wildly
+optimistic in practice, as P-256 is much more common and therefore
+much better optimized. [This GitHub comment][openssl] measures the
+performance differential for raw Diffie-Hellman operations with OpenSSL
+1.1.1 at a whopping 14× (even P-521 fares better!); [Caddy disables
+P-384 by default][caddy] due to Go's [lack of accelerated assembly
+implementations][crypto/elliptic] for it, and the difference there seems
+even more extreme: [this golang-nuts post][golang-nuts] measures the key
+generation performance differential at 275×. It's unlikely to be the
+bottleneck for anyone, but I still feel kind of bad for anyone having
+lego generate hundreds of certificates and sign challenges with them
+with performance like that...
+
+[openssl]: https://github.com/mozilla/server-side-tls/issues/190#issuecomment-421831599
+[caddy]: https://github.com/caddyserver/caddy/blob/2cab475ba516fa725d012f53ca417c3e039607de/modules/caddytls/values.go#L113-L124
+[crypto/elliptic]: https://github.com/golang/go/tree/2910c5b4a01a573ebc97744890a07c1a3122c67a/src/crypto/elliptic
+[golang-nuts]: https://groups.google.com/forum/#!topic/golang-nuts/nlnJkBMMyzk
+
+In conclusion, there's no real reason to use P-384 in general: if you
+don't care about Web PKI compatibility and want to use a nicer curve,
+then Ed25519 or P-521 are better options; if you're a NIST-fearing
+paranoiac, you should use good old RSA; but if you're a normal person
+running a web server, then you're best served by just using P-256. Right
+now, NixOS makes an arbitrary decision between two equally-mediocre
+curves that just so happens to slow down ECDH key agreement for every
+TLS connection by over an order of magnitude; this commit fixes that.
+
+Unfortunately, it seems like existing P-384 certificates won't get
+migrated automatically on renewal without manual intervention, but
+that's a more general problem with the existing ACME module (see #81634;
+I know @yegortimoshenko is working on this). To migrate your
+certificates manually, run:
+
+    $ sudo find /var/lib/acme/.lego/certificates -type f -delete
+    $ sudo find /var/lib/acme -name '*.pem' -delete
+    $ sudo systemctl restart 'acme-*.service' nginx.service
+
+(No warranty. If it breaks, you get to keep both pieces. But it worked
+for me.)
+
+(cherry picked from commit 62e34d1c87ee8436bfa8ceaeac07ea3855fabd43)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88829
-base-commit: 81b7dad9c5f742886a4ac9cbc64a3800177866cf
+ nixos/modules/security/acme.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index 076224ecb13f..992c185a5500 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -99,7 +99,7 @@ let
+ 
+       keyType = mkOption {
+         type = types.str;
+-        default = "ec384";
++        default = "ec256";
+         description = ''
+           Key type to use for private keys.
+           For an up to date list of supported values check the --key-type option
