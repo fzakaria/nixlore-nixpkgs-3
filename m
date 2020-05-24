@@ -1,10 +1,12 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoxide: 0.4.0 -> 0.4.1
-Date: Sun, 24 May 2020 22:27:00 +0000
-Message-ID: <88826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoxide: 0.4.0 -> 0.4.1
+Date: Sun, 24 May 2020 22:27:01 +0000
+Message-ID: <88826.patch.20a8580e09fb@nixpkgs.nixlore.dev>
+In-Reply-To: <88826@nixpkgs.nixlore.dev>
+References: <88826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88826/commits/20a8580e09fbb695fc581130e63aaddb91898b56
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +19,35 @@ have ever run any version between 0.3.0 and 0.4.0 (inclusive), your
 database has already been upgraded. If you haven't, you will need to run
 one of those versions before updating, or your database will not be
 found or in the correct format.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88826
-base-commit: a1d501b87e4028369b0e2b5f37634dc86d1a0db0
+ pkgs/tools/misc/zoxide/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
+index d2abd143ce45..ab8633c49904 100644
+--- a/pkgs/tools/misc/zoxide/default.nix
++++ b/pkgs/tools/misc/zoxide/default.nix
+@@ -6,20 +6,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "zoxide";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ajeetdsouza";
+     repo = "zoxide";
+     rev = "v${version}";
+-    sha256 = "1qkvmjrkcivfzbm6swl5lgvpqz9av9jxcn9i8ms3wz4vfsibmlxv";
++    sha256 = "1zfk9y5f12h2d5zwf2z8c95xwhbhc6ayv971875fbxgz1nd8vqb6";
+   };
+ 
+   buildInputs = [
+     fzf
+   ];
+ 
+-  cargoSha256 = "1w921f7b6kzc1mjzff1bcs3mg4cp9h48698w2zlv5jzjs7nwgb8n";
++  cargoSha256 = "0z0p3cxxazw19bmk3zw7z2q93p00ywsa2cz1jhy78mn5pq1v95rd";
+ 
+   meta = with lib; {
+     description = "A fast cd command that learns your habits";
