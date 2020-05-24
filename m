@@ -1,42 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just: 0.5.10 -> 0.5.11
-Date: Sun, 24 May 2020 22:03:57 +0000
-Message-ID: <88820.patch.de9242b786d5@nixpkgs.nixlore.dev>
-In-Reply-To: <88820@nixpkgs.nixlore.dev>
-References: <88820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sm64ex: init at unstable-2020-06-19
+Date: Sun, 24 May 2020 22:07:10 +0000
+Message-ID: <88821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88820/commits/de9242b786d5531f28e2b5d7a752780981d5e754
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88821
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/just/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Adds [sm64pc](https://github.com/sm64pc/sm64ex), a PC port of Super Mario 64 based off of decompilation.
 
-diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-index 8ba536e3b5f5..5fa2b12e9c39 100644
---- a/pkgs/development/tools/just/default.nix
-+++ b/pkgs/development/tools/just/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "just";
--  version = "0.5.10";
-+  version = "0.5.11";
- 
-   src = fetchFromGitHub {
-     owner = "casey";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0s8np28glzn3kmh59dwk86yc9fb2lm9fq2325kzmy7rkb5jsdcl1";
-+    sha256 = "0li5lspxfrim8gymqzzd5djjfbfi7jh1m234qlzy5vkx2q9qg0xv";
-   };
- 
--  cargoSha256 = "05mrzav3aydvwac9jjckdmlxvxnlcncmkfsdb9z7zvxia4k89w1l";
-+  cargoSha256 = "1sp8xrh3gmgmphh1bv050p1ybjybk9x8kswyxz2rd93q3zb5hpzz";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+The assets and such (the port itself extracts these) are copyrighted by Nintendo. Hence the need for the user to supply it themselves.
+
+Note that i added an empty list of `makeFlags`, this is so you can easily add them as an end user for subjective patches. You can find two of them in the projects readme. For example, one of them includes a (subjectively) better camera, which the end user can now easily enable using overwrites.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88821
+base-commit: 2a740344cc1e9715ea2b8dc5e27ddfac96802d08
