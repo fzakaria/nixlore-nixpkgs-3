@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comedilib: init at 0.11.0
-Date: Sun, 24 May 2020 11:37:53 +0000
-Message-ID: <84243.c633217985@nixpkgs.nixlore.dev>
-In-Reply-To: <84243@nixpkgs.nixlore.dev>
-References: <84243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-{,headless}-experimental: 17.79 -> 18.26
+Date: Sun, 24 May 2020 17:41:51 +0000
+Message-ID: <84523.r417377570@nixpkgs.nixlore.dev>
+In-Reply-To: <84523@nixpkgs.nixlore.dev>
+References: <84523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84243#issuecomment-633217985
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84523#pullrequestreview-417377570
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR!
+Changes requested.
+
+FYI latest version is now 0.18.26
