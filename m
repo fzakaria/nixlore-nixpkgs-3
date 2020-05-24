@@ -1,37 +1,62 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pim6sd: init at unstable-2019-05-31
-Date: Sun, 24 May 2020 22:11:22 +0000
-Message-ID: <88822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pim6sd: init at unstable-2019-05-31
+Date: Sun, 24 May 2020 22:11:23 +0000
+Message-ID: <88822.patch.f55568dc3534@nixpkgs.nixlore.dev>
+In-Reply-To: <88822@nixpkgs.nixlore.dev>
+References: <88822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88822/commits/f55568dc35343cd45afa38fdb34275fcfc4b012c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> PIM for IPv6 sparse mode daemon
-
-PIM stands for protocol independent multicast and allows for IPv6 multicast routing in sparse mode.
-
-https://github.com/troglobit/pim6sd
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88822
-base-commit: a1d501b87e4028369b0e2b5f37634dc86d1a0db0
+ pkgs/servers/pim6sd/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/servers/pim6sd/default.nix
+
+diff --git a/pkgs/servers/pim6sd/default.nix b/pkgs/servers/pim6sd/default.nix
+new file mode 100644
+index 000000000000..6752a8089af3
+--- /dev/null
++++ b/pkgs/servers/pim6sd/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub, lib, autoreconfHook, yacc, flex }:
++
++stdenv.mkDerivation rec {
++  pname = "pim6sd";
++  version = "unstable-2019-05-31";
++
++  src = fetchFromGitHub {
++    owner = "troglobit";
++    repo = "pim6sd";
++    rev = "fa3909529981dd705ba9ead0517222c30c581a4e";
++    sha256 = "0x7dyark2mp9xqz9cnmmgaf0z143vxn2835clllpji4ylg77zdjw";
++  };
++
++  nativeBuildInputs = [ autoreconfHook yacc flex ];
++
++  meta = with lib; {
++    description = "PIM for IPv6 sparse mode daemon";
++    homepage = "https://github.com/troglobit/pim6sd";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ hexa ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5ed66b372678..dac207212394 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5955,6 +5955,8 @@ in
+ 
+   phodav = callPackage ../tools/networking/phodav { };
+ 
++  pim6sd = callPackage ../servers/pim6sd { };
++
+   pinentry = libsForQt5.callPackage ../tools/security/pinentry {
+     libcap = if stdenv.isDarwin then null else libcap;
+   };
