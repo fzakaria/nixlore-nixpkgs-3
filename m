@@ -1,27 +1,27 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciao: init at 1.19.0
-Date: Sat, 23 May 2020 21:03:40 +0000
-Message-ID: <85986.rc429578192@nixpkgs.nixlore.dev>
-In-Reply-To: <85986.rc428143458@nixpkgs.nixlore.dev>
-References: <85986@nixpkgs.nixlore.dev> <85986.rc428143458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-shell: init at 0.1.1
+Date: Sun, 24 May 2020 07:03:55 +0000
+Message-ID: <85673.rc429606415@nixpkgs.nixlore.dev>
+In-Reply-To: <85673.rc429536633@nixpkgs.nixlore.dev>
+References: <85673@nixpkgs.nixlore.dev> <85673.rc429536633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85986#discussion_r429578192
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85673#discussion_r429606415
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ciao/default.nix b/pkgs/development/compilers/ciao/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/tools/virtualization/nixos-shell/default.nix b/pkgs/tools/virtualization/nixos-shell/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ciao-lang";
-> +    repo = "ciao";
-> +    rev = "v${version}";
-> +    sha256 = "03qzcb4ivgkiwdpw7a94dn74xqyxjwz5ilrr53rcblsh5ng299jp";
+> +    sha256 = "1qk5a01vh6wbbkib8xr57w1j4l3n6xdjd46nsw9bsa444fzlc0wr";
 > +  };
 > +
-> +  buildInputs = [ ];
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/nixos-shell \
+> +      --prefix PATH : ${stdenv.lib.makeBinPath [ nix ]}
 
-If you'd like to leave info for future packaging, a comment would be the appropriate way. That doesn't really feel warranted, though. I'd prefer consistency with other packages.
+No the infinite recursion error is actually in NixOS itself. I only get it with a specific NIX_PATH. I don't think it is specific to this program since I am also getting it in other evaluations. I tracked it down to `revisionWithDefault` in `lib/trivial.nix`.
