@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: enable soxr (resampler) support
-Date: Sun, 24 May 2020 14:33:08 +0000
-Message-ID: <87889.merged.1590330788@nixpkgs.nixlore.dev>
-In-Reply-To: <87889@nixpkgs.nixlore.dev>
-References: <87889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] accountsservice: add patch for upstream issue #55
+Date: Sun, 24 May 2020 15:16:51 +0000
+Message-ID: <87943.c633246212@nixpkgs.nixlore.dev>
+In-Reply-To: <87943@nixpkgs.nixlore.dev>
+References: <87943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87889
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87943#issuecomment-633246212
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4a5a9d2b40a8477d498afe76f6e92a12c0e40afd.
+There's been no response from upstream in a week re: new release. As I would like very much to see the issue fixed I will stick to applying the patch in nixpkgs for now and mark this PR as ready for review. @jtojnar @worldofpeace could you perhaps take a look or recommend someone who might be able to review?
