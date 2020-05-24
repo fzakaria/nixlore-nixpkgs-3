@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katago: 1.3.5 -> 1.4.2
-Date: Sun, 24 May 2020 15:10:34 +0000
-Message-ID: <87676.merged.1590333034@nixpkgs.nixlore.dev>
-In-Reply-To: <87676@nixpkgs.nixlore.dev>
-References: <87676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bazel 3
+Date: Sun, 24 May 2020 23:23:52 +0000
+Message-ID: <87726.c633315467@nixpkgs.nixlore.dev>
+In-Reply-To: <87726@nixpkgs.nixlore.dev>
+References: <87726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87676
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87726#issuecomment-633315467
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 919b0554e0bbe0a856f0d2f76d8eb27ea17ab622.
+Do we have any reverse dependencies in nixpkgs which depend on bazel 2? If not, I’d prefer we remove the bazel 2 files.
