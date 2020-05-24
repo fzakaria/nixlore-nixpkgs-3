@@ -1,18 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-neb: Init at unstable-2020-04-09
-Date: Sun, 24 May 2020 19:49:30 +0000
-Message-ID: <87854.c633286353@nixpkgs.nixlore.dev>
-In-Reply-To: <87854@nixpkgs.nixlore.dev>
-References: <87854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reaper: update to 6.10, fix libjack2 missing dependency
+Date: Sun, 24 May 2020 21:15:15 +0000
+Message-ID: <88049.r417392639@nixpkgs.nixlore.dev>
+In-Reply-To: <88049@nixpkgs.nixlore.dev>
+References: <88049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87854#issuecomment-633286353
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88049#pullrequestreview-417392639
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 87854` [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-- go-neb
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
