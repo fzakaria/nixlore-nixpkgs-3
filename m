@@ -1,27 +1,27 @@
-From: "pstch" <pstch@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/haproxy: add reloading support, use upstream service hardening
-Date: Sun, 24 May 2020 15:59:46 +0000
-Message-ID: <88434.rc429650718@nixpkgs.nixlore.dev>
-In-Reply-To: <88434.rc429159608@nixpkgs.nixlore.dev>
-References: <88434@nixpkgs.nixlore.dev> <88434.rc429159608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: rewrite in Rust
+Date: Sun, 24 May 2020 16:17:49 +0000
+Message-ID: <88517.rc429652220@nixpkgs.nixlore.dev>
+In-Reply-To: <88517.rc429535579@nixpkgs.nixlore.dev>
+References: <88517@nixpkgs.nixlore.dev> <88517.rc429535579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88434#discussion_r429650718
-X-GitHub-Login: pstch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88517#discussion_r429652220
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/haproxy.nix b/nixos/tests/haproxy.nix
-> @@ -43,5 +47,13 @@ import ./make-test-python.nix ({ pkgs, ...}: {
+> diff --git a/nixos/modules/programs/command-not-found/default.nix b/nixos/modules/programs/command-not-found/default.nix
+> @@ -0,0 +1,19 @@
 > [...]
->      )
-> +
-> +    with subtest("reload"):
-> +        machine.succeed("systemctl reload haproxy")
-> +
-> +    with subtest("seamless reload"):
-> +        machine.systemctl("start haproxy-reloader")
-> +        machine.succeed("echo http://localhost:80/index.txt | http-getter -i1 -n8 -l1")
+> +rustPlatform.buildRustPackage {
+> +  name = "command-not-found";
+> +  src = ./rust;
+> +  postConfigure = ''
+> +    substituteInPlace src/config.rs \
+> +      --replace '@DB_PATH@' '${dbPath}' \
+> +      --replace '@NIX_SYSTEM@' '${stdenv.system}' \
+> +  '';
 
-Right, I will change the test to ensure that it's still replying afterwards.
+Fixed.
