@@ -1,19 +1,17 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Sun, 24 May 2020 17:34:49 +0000
-Message-ID: <79370.c633264694@nixpkgs.nixlore.dev>
-In-Reply-To: <79370@nixpkgs.nixlore.dev>
-References: <79370@nixpkgs.nixlore.dev>
+Subject: Re: Document why there is no JRE or a jre_headless for java derivations after 8
+Date: Sun, 24 May 2020 21:51:19 +0000
+Message-ID: <79490.c633306055@nixpkgs.nixlore.dev>
+In-Reply-To: <79490@nixpkgs.nixlore.dev>
+References: <79490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-633264694
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79490#issuecomment-633306055
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested the new updates, ~still all good~.
+Sorry for the delay.
 
-> If you're looking for mainline compatible overlays similar to rasberrypi-fw take a look at https://github.com/afaerber/dt-overlays
-
-Good tip! I've been looking for exactly that.
+@edwtjo It might be sufficient. But the problem is what @doronbehar describes it seems that end user software is currently relying on a development kit not on a runtime environment.
