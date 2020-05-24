@@ -1,23 +1,24 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] acme-client: 0.2.5 -> 1.0.1
-Date: Sun, 24 May 2020 21:38:26 +0000
-Message-ID: <88201.c633304762@nixpkgs.nixlore.dev>
-In-Reply-To: <88201@nixpkgs.nixlore.dev>
-References: <88201@nixpkgs.nixlore.dev>
+Subject: Re: cycle detected in Darwin->Linux cross GCC
+Date: Sun, 24 May 2020 21:59:13 +0000
+Message-ID: <88213.c633306842@nixpkgs.nixlore.dev>
+In-Reply-To: <88213@nixpkgs.nixlore.dev>
+References: <88213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88201#issuecomment-633304762
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88213#issuecomment-633306842
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1.0.1 is out and includes your patch.
+Here's `libasan.so.5.0.0`'s RPATH:
 
-Thanks for the quick release! I updated this pull request.
+```
+/nix/store/9m3clinl5kksvx5vl0y1hsqhjf6wga4v-glibc-2.30-x86_64-unknown-linux-gnu/lib
+/nix/store/gfdvnjl2phb0dl2nqrfm33wxcxb2qkrr-x86_64-unknown-linux-gnu-stage-final-gcc-debug-9.2.0/x86_64-unknown-linux-gnu/lib/../lib64
+/nix/store/gfdvnjl2phb0dl2nqrfm33wxcxb2qkrr-x86_64-unknown-linux-gnu-stage-final-gcc-debug-9.2.0/x86_64-unknown-linux-gnu/lib
+/nix/store/c5jcqksk0gybrxr759bxpsrd1xy8vh7x-swift-corefoundation/Library/Frameworks
+```
 
-> I would also suggest using tar balls from https://data.wolfsden.cz/sources/, it will allow you to skip the autoreconf step in your build process.
-
-I did not know about these sources, thanks for the suggestion. That is a nice simplification of the package, I added that to this PR.
-
-@pmahoney, could you please take a look?
+Other than glibc, I don't think any of those need to be there: `x86_64-unknown-linux-gnu-stage-final-gcc-debug-9.2.0/x86_64-unknown-linux-gnu/lib` (and lib64, which is just a symlink to lib) only contain static libraries, and CoreFoundation is a complete WTF.
