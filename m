@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqalculate: 3.8.0 -> 3.9.0
-Date: Sat, 23 May 2020 17:16:34 +0000
-Message-ID: <85216.r417293996@nixpkgs.nixlore.dev>
-In-Reply-To: <85216@nixpkgs.nixlore.dev>
-References: <85216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtstyleplugin-kvantum-qt4: 0.11.2 -> 0.15.2
+Date: Sun, 24 May 2020 11:41:20 +0000
+Message-ID: <85280.merged.1590320480@nixpkgs.nixlore.dev>
+In-Reply-To: <85280@nixpkgs.nixlore.dev>
+References: <85280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85216#pullrequestreview-417293996
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85280
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Don't know why, but now when rebased on latest master, nasc builds and runs fine for me.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Merged into master as 006717b79f6e37fc8931117834f0aa342c3c67bb.
