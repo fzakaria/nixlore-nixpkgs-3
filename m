@@ -1,61 +1,51 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "Julow" <Julow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prosody: 0.11.3 -> 0.11.5
-Date: Sun, 24 May 2020 18:18:46 +0000
-Message-ID: <88798.patch.178be92955de@nixpkgs.nixlore.dev>
-In-Reply-To: <88798@nixpkgs.nixlore.dev>
-References: <88798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Declare several versions of OCamlformat
+Date: Sun, 24 May 2020 18:19:24 +0000
+Message-ID: <88799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88798/commits/178be92955dea69b5234ce5f8eba80fe7624e280
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88799
+X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://prosody.im/doc/release/0.11.4
-- https://prosody.im/doc/release/0.11.5
+###### Motivation for this change
 
-(cherry picked from commit ce2a2afac79052b2d0286ff32996fe2097f0d8bf)
+OCamlformat is still a bit unstable and it's common to work on several
+projects that each use a different version.
+
+###### Things done
+
+An attribute is added for each version, `ocamlformat` is set to the lastest
+version (as before). I didn't add older than 0.11.0 because they were never
+added to nixpkgs, except for 0.8 which is too old.
+
+The second commit is unrelated and adds a missing dependency on base. I think this may help
+debugging build failures when upgrading dependencies in the future.
+
+The script I used to check that they all build:
+```sh
+exec 2>/dev/null
+nix-shell -I nixpkgs=./. -p ocamlformat_0_11_0 --run 'ocamlformat --version'
+nix-shell -I nixpkgs=./. -p ocamlformat_0_12 --run 'ocamlformat --version'
+nix-shell -I nixpkgs=./. -p ocamlformat_0_13_0 --run 'ocamlformat --version'
+nix-shell -I nixpkgs=./. -p ocamlformat_0_14_0 --run 'ocamlformat --version'
+nix-shell -I nixpkgs=./. -p ocamlformat_0_14_1 --run 'ocamlformat --version'
+nix-shell -I nixpkgs=./. -p ocamlformat_0_14_2 --run 'ocamlformat --version'
+```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/xmpp/prosody/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
-index 8becdcd6a45b..0d552e9e1121 100644
---- a/pkgs/servers/xmpp/prosody/default.nix
-+++ b/pkgs/servers/xmpp/prosody/default.nix
-@@ -14,12 +14,12 @@ with stdenv.lib;
- 
- 
- stdenv.mkDerivation rec {
--  version = "0.11.3"; # also update communityModules
-+  version = "0.11.5"; # also update communityModules
-   pname = "prosody";
- 
-   src = fetchurl {
-     url = "https://prosody.im/downloads/source/${pname}-${version}.tar.gz";
--    sha256 = "11xz4milv2962qf75vrdwsvd8sy2332nf69202rmvz5989pvvnng";
-+    sha256 = "12s0hn6hvjbi61cdw3165l6iw0878971dmlvfg663byjsmjvvy2m";
-   };
- 
-   # A note to all those merging automated updates: Please also update this
-@@ -27,8 +27,8 @@ stdenv.mkDerivation rec {
-   # version.
-   communityModules = fetchhg {
-     url = "https://hg.prosody.im/prosody-modules";
--    rev = "b54e98d5c4a1";
--    sha256 = "0bzn92j48krb2zhp9gn5bbn5sg0qv15j5lpxfszwqdln3lpmrvzg";
-+    rev = "acd231e2b46f";
-+    sha256 = "1b33lsxrrrvarknqz9xs7j7f19bzxxymmfdhch7k70x3yyiwmfsy";
-   };
- 
-   buildInputs = [
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Open-source XMPP application server written in Lua";
-     license = licenses.mit;
--    homepage = https://prosody.im;
-+    homepage = "https://prosody.im";
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ fpletz globin ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/88799
+base-commit: 5096b51667dfa837d7253a3a5b7ac2b8ce8551a3
