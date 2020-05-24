@@ -1,15 +1,15 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages.rtl8821ce can't be compiled
-Date: Sun, 24 May 2020 19:40:30 +0000
-Message-ID: <88068.c633284808@nixpkgs.nixlore.dev>
-In-Reply-To: <88068@nixpkgs.nixlore.dev>
-References: <88068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdupes: 1.14.0 -> 1.15.0
+Date: Sun, 24 May 2020 20:30:35 +0000
+Message-ID: <88152.r417388872@nixpkgs.nixlore.dev>
+In-Reply-To: <88152@nixpkgs.nixlore.dev>
+References: <88152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88068#issuecomment-633284808
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88152#pullrequestreview-417388872
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/88809 fixes this for me and WiFi works perfectly.
+LGTM.
