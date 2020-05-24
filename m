@@ -1,42 +1,61 @@
-From: "fiksn" <fiksn@users.noreply.github.com>
+From: "Gregor Pogacnik" <1640719+fiksn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] SleepyHead: use qt5.makeDerivation and fix for Darwin
-Date: Sun, 24 May 2020 19:08:58 +0000
-Message-ID: <88806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] SleepyHead: use qt5.makeDerivation and fix for Darwin
+Date: Sun, 24 May 2020 19:08:59 +0000
+Message-ID: <88806.patch.5e6c3a596489@nixpkgs.nixlore.dev>
+In-Reply-To: <88806@nixpkgs.nixlore.dev>
+References: <88806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88806/commits/5e6c3a596489d34ff4262e7bb2d8fa8b7e8743eb
 X-GitHub-Login: fiksn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I wasn't able to install sleepyhead on my machines.
-
-On NixOS I got:
-`qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""`
-
-On Darwin I got:
-`qt.qpa.plugin: Could not find the Qt platform plugin "cocoa" in ""`
-
-Additionally package was marked as broken.
-
-Read https://hydra.nixos.org/build/96804884/download/1/nixpkgs/manual.html#sec-language-qt and tinkered with the thing until it worked 😃
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88806
-base-commit: 56e28bf695e8b6d7f5a84fcfb93a8010f4e0a2e3
+ pkgs/applications/misc/sleepyhead/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/sleepyhead/default.nix b/pkgs/applications/misc/sleepyhead/default.nix
+index 0753045cc4be..0dae5e38b2f2 100644
+--- a/pkgs/applications/misc/sleepyhead/default.nix
++++ b/pkgs/applications/misc/sleepyhead/default.nix
+@@ -3,7 +3,7 @@
+ let
+   name = "sleepyhead-${version}";
+   version = "1.0.0-beta-git";
+-in stdenv.mkDerivation {
++in qt5.mkDerivation {
+   inherit name;
+ 
+   src = fetchgit {
+@@ -22,12 +22,19 @@ in stdenv.mkDerivation {
+   patchPhase = ''
+     patchShebangs configure
+   '';
+-
+-  installPhase = ''
++  
++  installPhase = if stdenv.isDarwin then ''
++    mkdir -p $out/Applications
++    cp -r sleepyhead/SleepyHead.app $out/Applications
++  '' else ''
+     mkdir -p $out/bin
+     cp sleepyhead/SleepyHead $out/bin
+   '';
+ 
++  postFixup = stdenv.lib.optionalString stdenv.isDarwin ''
++    wrapQtApp "$out/Applications/SleepyHead.app/Contents/MacOS/SleepyHead"
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = "https://sleepyhead.jedimark.net/";
+     description = "Review and explore data produced by CPAP and related machines";
+@@ -37,7 +44,6 @@ in stdenv.mkDerivation {
+     license = licenses.gpl3;
+     platforms = platforms.all;
+     maintainers = [ maintainers.krav ];
+-    broken = true;
+   };
+ 
+ }
