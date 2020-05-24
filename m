@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] luaPackages.luv: cleanup build
-Date: Sun, 24 May 2020 08:38:16 +0000
-Message-ID: <80528.c633198572@nixpkgs.nixlore.dev>
-In-Reply-To: <80528@nixpkgs.nixlore.dev>
-References: <80528@nixpkgs.nixlore.dev>
+Subject: Re: Outdated package: reaper-5.981
+Date: Sun, 24 May 2020 21:15:41 +0000
+Message-ID: <80486.closed.1590354941@nixpkgs.nixlore.dev>
+In-Reply-To: <80486@nixpkgs.nixlore.dev>
+References: <80486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80528#issuecomment-633198572
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80486
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That has been fixed quite some time ago by the reverts.
+Closed.
