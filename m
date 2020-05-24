@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SleepyHead: use qt5.makeDerivation and fix for Darwin
-Date: Sun, 24 May 2020 23:35:41 +0000
-Message-ID: <88806.merged.1590363341@nixpkgs.nixlore.dev>
-In-Reply-To: <88806@nixpkgs.nixlore.dev>
-References: <88806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matcha-gtk-theme: 2020-05-09 -> 2020-05-24
+Date: Sun, 24 May 2020 23:36:58 +0000
+Message-ID: <88833.c633316901@nixpkgs.nixlore.dev>
+In-Reply-To: <88833@nixpkgs.nixlore.dev>
+References: <88833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88806
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88833#issuecomment-633316901
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c1bab5057835cb547250238db44433135c5fdc6.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/88808.
