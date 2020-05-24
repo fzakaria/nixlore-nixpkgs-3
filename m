@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matcha-gtk-theme: 2020-05-09 -> 2020-05-24
-Date: Sun, 24 May 2020 21:35:39 +0000
-Message-ID: <88808.merged.1590356139@nixpkgs.nixlore.dev>
-In-Reply-To: <88808@nixpkgs.nixlore.dev>
-References: <88808@nixpkgs.nixlore.dev>
+Subject: Re: postfix: Server certificate is used as client certificate too
+Date: Sun, 24 May 2020 21:35:56 +0000
+Message-ID: <88817.c633304499@nixpkgs.nixlore.dev>
+In-Reply-To: <88817@nixpkgs.nixlore.dev>
+References: <88817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88808
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88817#issuecomment-633304499
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 334cf8c6af03f39bd9a2d4c3d0b54374843786b5.
+cc: @rickynils @globin
