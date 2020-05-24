@@ -1,44 +1,27 @@
-From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prosody: add passthru tests
-Date: Sun, 24 May 2020 19:11:10 +0000
-Message-ID: <88807.patch.ac9a44eff9d4@nixpkgs.nixlore.dev>
-In-Reply-To: <88807@nixpkgs.nixlore.dev>
-References: <88807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Sun, 24 May 2020 19:13:43 +0000
+Message-ID: <88767.rc429666215@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.rc429633084@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.rc429633084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88807/commits/ac9a44eff9d4ad9e1955425bb4de568bb4afdb5d
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429666215
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/xmpp/prosody/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    libxkbcommon
+> +  ];
+> +
+> +  cargoSha256 = "1fkhj4i2l2hdk9wvld6ryvnm1mxfwx3s555r7n42pg9f5namn1sr";
+> +
+> +  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+> +
+> +  configurePhase = "meson . _build/";
 
-diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
-index 702da004b420..05e276f0b989 100644
---- a/pkgs/servers/xmpp/prosody/default.nix
-+++ b/pkgs/servers/xmpp/prosody/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, lib, libidn, openssl, makeWrapper, fetchhg
- , lua5, luasocket, luasec, luaexpat, luafilesystem, luabitop
-+, nixosTests
- , withLibevent ? true, luaevent ? null
- , withDBI ? true, luadbi ? null
- # use withExtraLibs to add additional dependencies of community modules
-@@ -71,7 +72,13 @@ stdenv.mkDerivation rec {
-         --prefix LUA_CPATH ';' "$LUA_CPATH"
-     '';
- 
--  passthru.communityModules = withCommunityModules;
-+  passthru = {
-+    communityModules = withCommunityModules;
-+    tests = {
-+      main = nixosTests.prosody;
-+      mysql = nixosTests.prosodyMysql;
-+    };
-+  };
- 
-   meta = {
-     description = "Open-source XMPP application server written in Lua";
+Does this differ from the previous state?
