@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codespell: 1.16.0 -> 1.17.1
-Date: Sun, 24 May 2020 18:42:15 +0000
-Message-ID: <88803.patch.d2d7ad0718e9@nixpkgs.nixlore.dev>
-In-Reply-To: <88803@nixpkgs.nixlore.dev>
-References: <88803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cockroachdb: fix license
+Date: Sun, 24 May 2020 18:49:42 +0000
+Message-ID: <88804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88803/commits/d2d7ad0718e93b84a5f787049830dc95ac3a7828
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88804
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/codespell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://www.cockroachlabs.com/docs/releases/v20.1.0.html
 
-diff --git a/pkgs/development/python-modules/codespell/default.nix b/pkgs/development/python-modules/codespell/default.nix
-index dc531c77fb5d..70c634737635 100644
---- a/pkgs/development/python-modules/codespell/default.nix
-+++ b/pkgs/development/python-modules/codespell/default.nix
-@@ -1,11 +1,11 @@
- { lib, buildPythonApplication, fetchPypi, pytest, chardet }:
- buildPythonApplication rec {
-   pname = "codespell";
--  version = "1.16.0";
-+  version = "1.17.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1s9dl07ib77gq0iq26mrdpl1c46nkfm7nlhqwxpx5vvs6a1pqfxz";
-+    sha256 = "08ydpw8pim7rhg1x2n711hxf2y6553nx0c0aqhfi3p4wdgcfr8i5";
-   };
- 
-   checkInputs = [ pytest chardet ];
+Note: also changes the license to BSL as per https://www.cockroachlabs.com/docs/v20.1/licensing-faqs.html
+
+P.S.: I couldn't manage to run the tests on my machine, as qemu kept timing out starting the CRDB server. I did, however, try out the binary and start a server locally with `./result/bin/cockroach start --insecure` and things appear to be functioning normally.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88804
+base-commit: 25afd6a3ec121b60e775c30db9d6b46f2bb01c8d
