@@ -1,27 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "graywolf" <graywolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-not-found: rewrite in Rust
-Date: Sun, 24 May 2020 16:26:36 +0000
-Message-ID: <88517.rc429652979@nixpkgs.nixlore.dev>
-In-Reply-To: <88517.patch.edaece2d26be@nixpkgs.nixlore.dev>
-References: <88517@nixpkgs.nixlore.dev> <88517.patch.edaece2d26be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] acme-client: 0.2.5 -> 1.0.1
+Date: Sun, 24 May 2020 16:58:45 +0000
+Message-ID: <88201.c633260151@nixpkgs.nixlore.dev>
+In-Reply-To: <88201@nixpkgs.nixlore.dev>
+References: <88201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88517#discussion_r429652979
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88201#issuecomment-633260151
+X-GitHub-Login: graywolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/command-not-found/rust/src/main.rs b/nixos/modules/programs/command-not-found/rust/src/main.rs
-> @@ -0,0 +1,52 @@
-> [...]
-> +    let packages = match query_packages(&system, program) {
-> +        Ok(packages) => packages,
-> +        Err(err) => {
-> +            eprintln!("Failed to query package database: {}", err);
-> +            return 1;
-> +        }
-> +    };
-> +    if !packages.is_empty() {
-
-I'd prefer `packages.is_empty()` and flip around the code blocks inside, because the `!` is so easily overlooked.
+1.0.1 is out and includes your patch. I would also suggest using tar balls from https://data.wolfsden.cz/sources/, it will allow you to skip the `autoreconf` step in your build process.
