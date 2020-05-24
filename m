@@ -1,29 +1,49 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "aindlq" <aindlq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Request ZFS/LUKS passwords via Plymouth
-Date: Sun, 24 May 2020 19:03:49 +0000
-Message-ID: <88789.rc429665514@nixpkgs.nixlore.dev>
-In-Reply-To: <88789.patch.c7efbe10a64e@nixpkgs.nixlore.dev>
-References: <88789@nixpkgs.nixlore.dev> <88789.patch.c7efbe10a64e@nixpkgs.nixlore.dev>
+Subject: copy to clipboard is broken in mupdf-gl
+Date: Sun, 24 May 2020 19:04:32 +0000
+Message-ID: <88805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88789#discussion_r429665514
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88805
+X-GitHub-Login: aindlq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-> @@ -116,19 +111,40 @@ source @earlyMountScript@
-> [...]
-> +# askPassword <prompt>
-> +askPassword() {
-> +    # Ensure that we don't reset the echo flag.
-> +    curStatus=`stty -g`
-> +    stty -echo
-> +
-> +    printf "%s" "$1" >&2
-> +    IFS= read password
+**Describe the bug**
+Clipboard is broken in mupdf-gl because it should be used with its own fork of `freeglut` (http://git.ghostscript.com/?p=thirdparty-freeglut.git;a=summary).
 
-Also, ShellCheck complains that "read without -r will mangle backslashes" [1] -- maybe this should be changed so users with backslashes in their passwords don't get bitten?
+**To Reproduce**
+Open any pdf file with `mupdf-gl` and try to copy anything to the clipboard with right mouse button selection.
 
-[1] https://www.shellcheck.net/wiki/SC2162
+**Expected behavior**
+Text that is selected when right mouse button is pressed should be copied into the clipboard.
+
+**Additional context**
+see https://bugs.ghostscript.com/show_bug.cgi?id=699079#c1
+> However, since you mention not being able to copy the selection at all, you should be aware that you MUST build with OUR copy of FreeGLUT. The standard system FreeGLUT does NOT have copy & paste support. We have added clipboard support to our fork of FreeGLUT. I have tried to get our additions adopted upstream, but the maintainers are slow to respond, so please use our version of freeglut when building mupdf.
+
+**Notify maintainers**
+@vrthra @fpletz
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.42, NixOS, 20.03.1950.48723f48ab9 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.03.1950.48723f48ab9, unstable-20.03pre212208.8130f3c1c2b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: mupdf
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88805
