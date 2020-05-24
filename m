@@ -1,27 +1,35 @@
-From: "fiksn" <fiksn@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SleepyHead: use qt5.makeDerivation and fix for Darwin
-Date: Sun, 24 May 2020 19:10:38 +0000
-Message-ID: <88806.c633279784@nixpkgs.nixlore.dev>
-In-Reply-To: <88806@nixpkgs.nixlore.dev>
-References: <88806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prosody: add passthru tests
+Date: Sun, 24 May 2020 19:11:09 +0000
+Message-ID: <88807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88806#issuecomment-633279784
-X-GitHub-Login: fiksn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88807
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference I also tried with libsForQt5.callPackage and then wrapQtAppsHook as an input parameter (so it would work also in the sandbox case).
+###### Motivation for this change
 
-However I get:
+We point to the two prosody NixOS VM tests with `passthru.tests` to make ofborg automatically run them.
 
-```
-dyld: Library not loaded: /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
-  Referenced from: /nix/store/xkxq0dd7kfagz04gwbmvgjjbvf33bl4s-qtbase-5.12.7-dev/bin/qmake
-  Reason: no suitable image found.  Did find:
-        /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation: file system sandbox blocked stat()
-        /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation: file system sandbox blocked stat()
-./configure: line 26: 17806 Abort trap: 6           ${QMAKE} "${DIR}"
-```
-if anyone can shed some light I am more than happy to do it the "proper way".
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC @flokli @andir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88807
+base-commit: 659e4e7d965f156254dd1900de9b196fce4fda9a
