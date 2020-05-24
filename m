@@ -1,34 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchgitlab: escape rev to support "+" in it
-Date: Sun, 24 May 2020 19:48:39 +0000
-Message-ID: <88810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchgitlab: escape rev to support "+" in it
+Date: Sun, 24 May 2020 19:48:40 +0000
+Message-ID: <88810.patch.9b7a4694a0d9@nixpkgs.nixlore.dev>
+In-Reply-To: <88810@nixpkgs.nixlore.dev>
+References: <88810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88810/commits/9b7a4694a0d9ca9717a5bbdb2a1e9b3af1f7fd1f
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use a URL to download from GitLab that works with both commit ids and
-tags.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88810
-base-commit: fe58ddb043854f75c8a270056595358a69a15533
+ pkgs/build-support/fetchgitlab/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
+index 6c4d52a05337..f1850fbaa1ea 100644
+--- a/pkgs/build-support/fetchgitlab/default.nix
++++ b/pkgs/build-support/fetchgitlab/default.nix
+@@ -12,10 +12,11 @@ let
+     ((optional (group != null) group) ++ [ owner repo ]);
+ 
+   escapedSlug = replaceStrings ["." "/"] ["%2E" "%2F"] slug;
++  escapedRev = replaceStrings ["+"] ["%2B"] rev;
+ in
+ 
+ fetchzip ({
+   inherit name;
+-  url = "https://${domain}/api/v4/projects/${escapedSlug}/repository/archive.tar.gz?sha=${rev}";
++  url = "https://${domain}/api/v4/projects/${escapedSlug}/repository/archive.tar.gz?sha=${escapedRev}";
+   meta.homepage = "https://${domain}/${slug}/";
+ } // removeAttrs args [ "domain" "owner" "group" "repo" "rev" ]) // { inherit rev; }
