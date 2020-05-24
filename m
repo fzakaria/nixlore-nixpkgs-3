@@ -1,19 +1,23 @@
-From: "aycanirican" <aycanirican@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guid: fix compilation of Setup.hs and disable tests
-Date: Sun, 24 May 2020 23:39:38 +0000
-Message-ID: <88754.c633317173@nixpkgs.nixlore.dev>
-In-Reply-To: <88754@nixpkgs.nixlore.dev>
-References: <88754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [haskell-updates] Add maralorn as maintainer for same haskell packages
+Date: Sun, 24 May 2020 23:41:54 +0000
+Message-ID: <88834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88754#issuecomment-633317173
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88834
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout Ouch it's a disaster, I think I mistyped my search term, thank you for spotting it. And it feels awesome to see how nixpkgs quality still the best by means of code review and quality. I can catch up how things evolved with your guidance.
+###### Motivation for this change
 
-I think it's unnecessary to fix this package for now but for the sake of completeness I did all the tasks that you mentioned.
+I found this file to enter me as a maintainer. I just thought maybe it makes sense to enter myself into it. These are packages I care about in the sense that I actually watch the hydra status from my personal prometheus and intend to keep them working in the foreseeable future. For some of them (hlint, brittany) I haven‘t contributed anything yet, because they are just working.
+Some of these libraries are very niche, others aren‘t. Not sure if it makes sense to have a maintainer for all of them.
+I have no clue what the best practices here are. But I wanna help. Glad for feedback.
 
-Thank you.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88834
+base-commit: e8070cf31e2d6db9057912f32ad6557e3ed41c77
