@@ -1,39 +1,71 @@
 From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add veehaitch
-Date: Mon, 25 May 2020 12:36:24 +0000
-Message-ID: <88871.patch.a39e49672fc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.hiyapyco: init at 0.4.16
+Date: Mon, 25 May 2020 12:36:25 +0000
+Message-ID: <88871.patch.9d4772b67211@nixpkgs.nixlore.dev>
 In-Reply-To: <88871@nixpkgs.nixlore.dev>
 References: <88871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88871/commits/a39e49672fc5745e13eb59c3af323c45fa66c151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88871/commits/9d4772b672118775e8dd017eedde1795ae4ad806
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/hiyapyco/default.nix       | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hiyapyco/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2c8b39bd0d65..41b09c0c6b94 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8171,6 +8171,16 @@
-     githubId = 6508;
-     name = "Vincent Demeester";
-   };
-+  veehaitch = {
-+    name = "Vincent Haupert";
-+    email = "mail@vincent-haupert.de";
-+    github = "veehaitch";
-+    githubId = 15069839;
-+    keys = [{
-+      longkeyid = "rsa4096/0x874BD6F916FAA742";
-+      fingerprint = "4D23 ECDF 880D CADF 5ECA  4458 874B D6F9 16FA A742";
-+    }];
+diff --git a/pkgs/development/python-modules/hiyapyco/default.nix b/pkgs/development/python-modules/hiyapyco/default.nix
+new file mode 100644
+index 000000000000..f443c58723e8
+--- /dev/null
++++ b/pkgs/development/python-modules/hiyapyco/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pyyaml
++, jinja2
++}:
++
++buildPythonPackage rec {
++  pname = "HiYaPyCo";
++  version = "0.4.16";
++
++  src = fetchFromGitHub {
++    owner = "zerwes";
++    repo = pname;
++    rev = "release-${version}";
++    sha256 = "1ams9dp05yhgbg6255wrjgchl2mqg0s34d8b8prvql9lsh59s1fj";
 +  };
-   velovix = {
-     email = "xaviosx@gmail.com";
-     github = "velovix";
++
++  propagatedBuildInputs = [ pyyaml jinja2 ];
++
++  checkPhase = ''
++    set -e
++    find test -name 'test_*.py' -exec python {} \;
++  '';
++
++  meta = with lib; {
++    description = "A simple python lib allowing hierarchical overlay of config files in YAML syntax, offering different merge methods and variable interpolation based on jinja2.";
++    homepage = "https://github.com/zerwes/hiyapyco";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ veehaitch ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3bccf088937d..247ed20fd912 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -813,6 +813,8 @@ in {
+ 
+   hdmedians = callPackage ../development/python-modules/hdmedians { };
+ 
++  hiyapyco = callPackage ../development/python-modules/hiyapyco { };
++
+   hocr-tools = callPackage ../development/python-modules/hocr-tools { };
+ 
+   holidays = callPackage ../development/python-modules/holidays { };
