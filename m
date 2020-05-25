@@ -1,31 +1,31 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] all-cabal-hashes: update to Hackage at 2020-05-28T23:38:21Z
-Date: Mon, 25 May 2020 20:04:04 +0000
-Message-ID: <88894.patch.e35f94c80c83@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] git-annex: don't update to version 8.20200522 yet to avoid test suite failures
+Date: Mon, 25 May 2020 20:04:05 +0000
+Message-ID: <88894.patch.a079858747ea@nixpkgs.nixlore.dev>
 In-Reply-To: <88894@nixpkgs.nixlore.dev>
 References: <88894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88894/commits/e35f94c80c835a3a5241a4f5d5797e648c11f3bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88894/commits/a079858747ea99d724bb24b256b0f332c53ccfe7
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/hackage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index 932e400946e4..73429770b295 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl }:
- 
- fetchurl {
--  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/6515ef12bbcf8fbac87e12b4cb30b7eefa9ce9ce.tar.gz";
--  sha256 = "0plf0kk0wj1lbmks09afyqrl70z0miwxzfk3zh7y2qiw3g5l1v0x";
-+  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/e8df5568f80e6230e29c2381e842db35fe11cd71.tar.gz";
-+  sha256 = "1fz4iax88pmlqpb4zp3l6mb6bmkzzha0q6mm3xasabh5yl83dbhy";
- }
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index a57c9eaa516f..1fb0ce64cee8 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -67,6 +67,8 @@ core-packages:
+ # comment saying "# LTS Haskell x.y". Any changes after that commend will be
+ # lost the next time `update-stackage.sh` runs.
+ default-package-overrides:
++  # Newer versions have test suite failures.
++  - git-annex < 8.20200522
+   # This was only intended for ghc-7.0.4, and has very old deps, one hidden behind a flag
+   - MissingH ==1.4.2.0
+   # gi-gdkx11-4.x requires gtk-4.x, which is still under development and
