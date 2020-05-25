@@ -1,45 +1,67 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.ms-vscode.cpptools: 0.27.1 -> 0.29.0
-Date: Mon, 25 May 2020 01:11:28 +0000
-Message-ID: <88843.patch.0e961292c8c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.ms-python.python: 2020.3.71659 -> 2020.7.96456
+Date: Mon, 25 May 2020 01:11:29 +0000
+Message-ID: <88843.patch.d4f8809a3f42@nixpkgs.nixlore.dev>
 In-Reply-To: <88843@nixpkgs.nixlore.dev>
 References: <88843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88843/commits/0e961292c8c960ae18fe3c72efd95c1bd270841f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88843/commits/d4f8809a3f42ec4e3e94bff243c218e521706082
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/cpptools/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ pkgs/misc/vscode-extensions/python/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/cpptools/default.nix b/pkgs/misc/vscode-extensions/cpptools/default.nix
-index 84919e07c5e2..8c46b242ef45 100644
---- a/pkgs/misc/vscode-extensions/cpptools/default.nix
-+++ b/pkgs/misc/vscode-extensions/cpptools/default.nix
-@@ -50,19 +50,15 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
+diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
+index 8f5a92e47222..7dea67945219 100644
+--- a/pkgs/misc/vscode-extensions/python/default.nix
++++ b/pkgs/misc/vscode-extensions/python/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, vscode-utils, extractNuGet
+ , icu, curl, openssl, lttng-ust, autoPatchelfHook
+-, python3
++, python3, musl
+ , pythonUseFixed ? false       # When `true`, the python default setting will be fixed to specified.
+                                # Use version from `PATH` for default setting otherwise.
+                                # Defaults to `false` as we expect it to be project specific most of the time.
+@@ -37,12 +37,17 @@ let
+       sha256 = languageServerSha256;
+     };
+   };
+-in vscode-utils.buildVscodeMarketplaceExtension {
++in vscode-utils.buildVscodeMarketplaceExtension rec {
    mktplcRef = {
-     name = "cpptools";
-     publisher = "ms-vscode";
--    version = "0.27.1";
-+    version = "0.29.0";
-   };
- 
-   vsix = fetchurl {
+     name = "python";
+     publisher = "ms-python";
+-    version = "2020.3.71659";
+-    sha256 = "1smhnhkfchmljz8aj1br70023ysgd2hj6pm1ncn1jxphf89qi1ja";
++    version = "2020.7.96456";
++  };
++
++  vsix = fetchurl {
 +    name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
-     url = "https://github.com/microsoft/vscode-cpptools/releases/download/${mktplcRef.version}/cpptools-linux.vsix";
--    sha256 = "1if43zis2cy32c6y1zsh0ih0y2kpdag0flkb795b3m5iwm38rjsq";
-+    sha256 = "0qw21wd6hfqrmvyvr2ggydcfsk1hralj5x3s8hhwqyspb7szggxi";
++    url = "https://github.com/microsoft/vscode-python/releases/download/${mktplcRef.version}/ms-python-release.vsix";
++    sha256 = "0bk2wnbjcraxilzxszl00r799xf3apkfyzpy88xxv87j7787dsm8";
    };
  
--  unpackPhase = ''
--    unzip $src
--    cd extension
--  '';
--
    buildInputs = [
-     jq
+@@ -50,6 +55,7 @@ in vscode-utils.buildVscodeMarketplaceExtension {
+     curl
+     openssl
+     lttng-ust
++    musl
    ];
+ 
+   nativeBuildInputs = [
+@@ -81,6 +87,7 @@ in vscode-utils.buildVscodeMarketplaceExtension {
+ 
+   meta = with lib; {
+     license = licenses.mit;
++    platforms = [ "x86_64-linux" ];
+     maintainers = [ maintainers.jraygauthier ];
+   };
+ }
