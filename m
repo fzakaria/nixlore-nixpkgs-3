@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport [19.09]: ntfs3g: enable extras (#51514)
-Date: Sat, 23 May 2020 22:01:41 +0000
-Message-ID: <75154.closed.1590271301@nixpkgs.nixlore.dev>
-In-Reply-To: <75154@nixpkgs.nixlore.dev>
-References: <75154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fprintd, libfprint : update to 1.90.1
+Date: Mon, 25 May 2020 09:57:37 +0000
+Message-ID: <75435.c633489786@nixpkgs.nixlore.dev>
+In-Reply-To: <75435@nixpkgs.nixlore.dev>
+References: <75435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75154
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75435#issuecomment-633489786
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is anything still preventing this PR from being merged ? :)
