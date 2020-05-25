@@ -1,19 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Support user-data in minimal ISO image (Was: Add cloud-init service to minimal ISO)
-Date: Sun, 24 May 2020 16:47:49 +0000
-Message-ID: <39076.c633258708@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2020 16:12:55 +0000
+Message-ID: <39076.c633638671@nixpkgs.nixlore.dev>
 In-Reply-To: <39076@nixpkgs.nixlore.dev>
 References: <39076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-633258708
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-633638671
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other distros also recognized the cloud-init package and its dependencies is way too much bloat. There is [flamingo](https://github.com/tmrts/flamingo), meant to be a lightweight replacement for cloud-init in Atomic Host, but is somewhat abandoned.
+> Some distros seem to be moving to [coreos/ignition](https://github.com/coreos/ignition), which is also a (small) Go binary, but I'm not sure if this can be a replacement, and how well it'd integrate with NixOS.
 
-There's also [clearlinux/micro-config](https://github.com/clearlinux/micro-config-drive), and https://github.com/coreos/coreos-cloudinit.
+Ignition does not look too bad after grepping through the code. They only reference to `/usr/` is `/usr/lib/ignition` and but can be overwritten exporting `SYSTEM_CONFIG_DIR`. All executables are looked up through PATH rather than absolute paths...
 
-Some distros seem to be moving to https://github.com/coreos/ignition, which is also a (small) Go binary, but I'm not sure if this can be a replacement, and how well it'd integrate with NixOS.
+I think the main issue is that it requires systemd in initrd, which is not what we do right now.
