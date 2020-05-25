@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {caddy2,h2o}: use hash of path as ETag in Nix store
-Date: Mon, 25 May 2020 04:45:38 +0000
-Message-ID: <83111.c633373589@nixpkgs.nixlore.dev>
-In-Reply-To: <83111@nixpkgs.nixlore.dev>
-References: <83111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] acme-dns: init at 0.8
+Date: Mon, 25 May 2020 09:14:11 +0000
+Message-ID: <83474.rc429826416@nixpkgs.nixlore.dev>
+In-Reply-To: <83474.rc411501882@nixpkgs.nixlore.dev>
+References: <83474@nixpkgs.nixlore.dev> <83474.rc411501882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83111#issuecomment-633373589
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83474#discussion_r429826416
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, for some reason my reply to https://github.com/NixOS/nixpkgs/pull/83111#discussion_r429723274 isn't showing up here, so I'll post it inline:
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -364,8 +387,63 @@ in
+> [...]
+> +                    if ! dig +short CNAME "$src" | grep -qF "$target"; then
+> +                      echo "Required CNAME record for $src not found."
+> +                      echo "Please add the following DNS record:"
+> +                      echo "  $src CNAME $target."
+> +                      echo "and then run:"
+> +                      echo '  systemctl restart acme-${cert}.service'
+> +                      exit 1
+> +                    fi
 
-> `h2o_filecache_in_nix_store`, defined below, calls this function with `outbuf = NULL` to check whether a cache entry is in the Nix store. It's possible this could be factored better, but all the ways I could think of doing it were more invasive, and especially we want to benefit from the caching of the E-Tag in `lib/handler/file.c:do_send_file` rather than checking multiple times.
+Please add comments to these issues into the comment at the beginning of the block.
