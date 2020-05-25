@@ -1,38 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex-mpv-shim: 1.7.16 -> 1.8.0
-Date: Mon, 25 May 2020 01:40:15 +0000
-Message-ID: <88847.patch.b644528a05c0@nixpkgs.nixlore.dev>
-In-Reply-To: <88847@nixpkgs.nixlore.dev>
-References: <88847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazarus: fix linking by the IDE;
+Date: Mon, 25 May 2020 01:40:58 +0000
+Message-ID: <88839.c633336777@nixpkgs.nixlore.dev>
+In-Reply-To: <88839@nixpkgs.nixlore.dev>
+References: <88839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88847/commits/b644528a05c033936348f158fcbb82d07b9be6f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88839#issuecomment-633336777
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/plex-mpv-shim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks!
+The replacement of all rpaths seems a bit shotgun, but I'm not sure how it's *supposed* to work, so at the least it will fix the immediately apparent issue.
 
-diff --git a/pkgs/applications/video/plex-mpv-shim/default.nix b/pkgs/applications/video/plex-mpv-shim/default.nix
-index 268905e3a4c0..993bdd67b0d0 100644
---- a/pkgs/applications/video/plex-mpv-shim/default.nix
-+++ b/pkgs/applications/video/plex-mpv-shim/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonApplication rec {
-   pname = "plex-mpv-shim";
--  version = "1.7.16";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "iwalton3";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1pnbdxaqnliwqfvv08gi7gdcvflg5vcbgk4g0fw75prgw54vnd9a";
-+    sha256 = "0fi0glnl7nr6754r9jk7d7dsnjbdm7civvhcj2l009yxiv2rxzj3";
-   };
- 
-   propagatedBuildInputs = [ mpv requests python-mpv-jsonipc ];
+More specifically, would it not be better to only filter the nonexistent `/lib` and `/lib64` (I think it was?) of the `startlazarus` derivation? - at least, on a the specific level, that's what it was complaining about.
+
+I don't know if other `rpaths` will ever be necessary?
+Or in that case should one just pass `NIX_LDFLAGS` in the external environment, as per the usual extension mechanism of makeWrapper? (it makes a provision for appending to the env var it sets, if I read the source correctly.)
