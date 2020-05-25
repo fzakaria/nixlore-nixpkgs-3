@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skorch: init at 0.8.0
-Date: Fri, 22 May 2020 19:49:09 +0000
-Message-ID: <76997.c632886456@nixpkgs.nixlore.dev>
-In-Reply-To: <76997@nixpkgs.nixlore.dev>
-References: <76997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] idris2: init at 0.0.0 (bf5b229)
+Date: Mon, 25 May 2020 16:04:28 +0000
+Message-ID: <76971.c633635778@nixpkgs.nixlore.dev>
+In-Reply-To: <76971@nixpkgs.nixlore.dev>
+References: <76971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76997#issuecomment-632886456
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76971#issuecomment-633635778
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/165
+Is there anything in this PR that we don't have in https://github.com/NixOS/nixpkgs/pull/88645 ?
