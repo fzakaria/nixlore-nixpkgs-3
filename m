@@ -1,17 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cri-o, buildah: add wrappers
-Date: Mon, 25 May 2020 00:35:05 +0000
-Message-ID: <86637.c633324512@nixpkgs.nixlore.dev>
-In-Reply-To: <86637@nixpkgs.nixlore.dev>
-References: <86637@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2020 01:15:07 +0000
+Message-ID: <86637.rc429697061@nixpkgs.nixlore.dev>
+In-Reply-To: <86637.patch.1742309dc088@nixpkgs.nixlore.dev>
+References: <86637@nixpkgs.nixlore.dev> <86637.patch.1742309dc088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86637#issuecomment-633324512
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86637#discussion_r429697061
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I merged #86290 so this should be good to go?
+> diff --git a/pkgs/development/tools/buildah/wrapper.nix b/pkgs/development/tools/buildah/wrapper.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +} ''
+> +  ln -s ${buildah.man} $man
+> +
+> +  mkdir -p $out/bin
+> +  ln -s ${buildah-unwrapped}/share $out/share
+> +  makeWrapper ${buildah-unwrapped}/bin/buildah $out/bin/buildah \
+> +    --prefix PATH : ${binPath}
 
-Yes, thanks @Profpatsch
+iirc you don’t need a separate derivation to wrap the executable, you can just run `makeWrapper` in the `postInstall` phase of the original derivation.
