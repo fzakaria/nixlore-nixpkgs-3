@@ -1,38 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] miniflux: 2.0.19 -> 2.0.21
-Date: Mon, 25 May 2020 20:57:48 +0000
-Message-ID: <88897.patch.78e5bcf9ae8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] miniflux: install manpage
+Date: Mon, 25 May 2020 20:57:49 +0000
+Message-ID: <88897.patch.fed98249ba6e@nixpkgs.nixlore.dev>
 In-Reply-To: <88897@nixpkgs.nixlore.dev>
 References: <88897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88897/commits/78e5bcf9ae8e83a84b7876c7d5d085c3cf230134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88897/commits/fed98249ba6e7c818155b42591fed3205d36ff6c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/miniflux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/miniflux/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
-index 43c412509701..5f41527c59f1 100644
+index 5f41527c59f1..8420f53aba3c 100644
 --- a/pkgs/servers/miniflux/default.nix
 +++ b/pkgs/servers/miniflux/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,4 +1,4 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoPackage, fetchFromGitHub, installShellFiles }:
  
  buildGoPackage rec {
    pname = "miniflux";
--  version = "2.0.19";
-+  version = "2.0.21";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "121qy1af1qbc09c3yfwhpk6r3hwmh3jg6gjx8ygfv3hfrss9yfll";
-+    sha256 = "0yhzmfs35jfc7vq26r9c14v4lnv8sxj3pv23r2cx2rfx47b1zmk7";
-   };
+@@ -13,14 +13,17 @@ buildGoPackage rec {
  
    goPackagePath = "miniflux.app";
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   doCheck = true;
+ 
+   buildFlagsArray = ''
+-    -ldflags=-X miniflux.app/version.Version=${version}
++    -ldflags=-s -w -X miniflux.app/version.Version=${version}
+   '';
+ 
+   postInstall = ''
+     mv $out/bin/miniflux.app $out/bin/miniflux
++    installManPage go/src/${goPackagePath}/miniflux.1
+   '';
+ 
+   meta = with stdenv.lib; {
