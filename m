@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom: 7.5 -> 8
-Date: Mon, 25 May 2020 08:33:52 +0000
-Message-ID: <86456.merged.1590395632@nixpkgs.nixlore.dev>
-In-Reply-To: <86456@nixpkgs.nixlore.dev>
-References: <86456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/steam: init
+Date: Mon, 25 May 2020 10:25:45 +0000
+Message-ID: <86480.rc429860188@nixpkgs.nixlore.dev>
+In-Reply-To: <86480.rc429749673@nixpkgs.nixlore.dev>
+References: <86480@nixpkgs.nixlore.dev> <86480.rc429749673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86456
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480#discussion_r429860188
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c969647e50e85b4025dfb71edf9ce27732c070c3.
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +      enable = true;
+> +      driSupport32Bit = true;
+> +    };
+> +
+> +    # optionally enable 32bit pulseaudio support if pulseaudio is enabled
+> +    hardware.pulseaudio.support32Bit = config.hardware.pulseaudio.enable;
+> +
+> +    hardware.steam-hardware.enable = true;
+
+My opinion is one of "just works" matters, additionally the changes are indeed lightweight, so I don't see any problem.
