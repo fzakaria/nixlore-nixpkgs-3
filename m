@@ -1,33 +1,36 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heroku: 7.39.2 -> 7.41.1
-Date: Mon, 25 May 2020 18:42:14 +0000
-Message-ID: <88888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heroku: 7.39.2 -> 7.41.1
+Date: Mon, 25 May 2020 18:42:15 +0000
+Message-ID: <88888.patch.627df934ae75@nixpkgs.nixlore.dev>
+In-Reply-To: <88888@nixpkgs.nixlore.dev>
+References: <88888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88888/commits/627df934ae75c4d88888c61859a000d94c1c32ce
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88888
-base-commit: cedace7fc1a97d6fffaf20be3d004cd00e82f45e
+ pkgs/development/tools/heroku/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/heroku/default.nix b/pkgs/development/tools/heroku/default.nix
+index a78a74a3d0c2..23e0f5684574 100644
+--- a/pkgs/development/tools/heroku/default.nix
++++ b/pkgs/development/tools/heroku/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "heroku";
+-  version = "7.39.2";
++  version = "7.41.1";
+ 
+   src = fetchurl {
+     url = "https://cli-assets.heroku.com/heroku-v${version}/heroku-v${version}.tar.xz";
+-    sha256 = "13bbqxklpwmh84a1dc6inphqg1nm2l0b7vqs3x9lrjm4bg7c8kjr";
++    sha256 = "12ilk0rkpwx8n9b7dird2jfmwnkqndlwjf5wgdcbl014mkl1411b";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
