@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pstch" <pstch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_68: 68.4.2 -> 68.7.0
-Date: Mon, 25 May 2020 13:22:43 +0000
-Message-ID: <84994.merged.1590412963@nixpkgs.nixlore.dev>
-In-Reply-To: <84994@nixpkgs.nixlore.dev>
-References: <84994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.{pyshark,pylxd,nsenter}: init
+Date: Mon, 25 May 2020 23:05:00 +0000
+Message-ID: <84793.c633737950@nixpkgs.nixlore.dev>
+In-Reply-To: <84793@nixpkgs.nixlore.dev>
+References: <84793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84994
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84793#issuecomment-633737950
+X-GitHub-Login: pstch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8ac6112b506ee33584dcfc8f7a4c4491f5d41b3.
+I have tested the `pylxd` package successfully (actually was ready to going this exact same derivation before realising this PR already existed...). You can add me as maintainer for it if you want.
