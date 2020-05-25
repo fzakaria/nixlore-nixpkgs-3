@@ -1,19 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTux: 0.6.1.1 -> 0.6.2
-Date: Mon, 25 May 2020 06:20:10 +0000
-Message-ID: <88774.r417478768@nixpkgs.nixlore.dev>
-In-Reply-To: <88774@nixpkgs.nixlore.dev>
-References: <88774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhubctl: 2.1.0 -> 2.2.0
+Date: Mon, 25 May 2020 07:01:40 +0000
+Message-ID: <88857.r417496156@nixpkgs.nixlore.dev>
+In-Reply-To: <88857@nixpkgs.nixlore.dev>
+References: <88857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88774#pullrequestreview-417478768
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88857#pullrequestreview-417496156
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Built and tested.
-
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
