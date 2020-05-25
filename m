@@ -1,13 +1,13 @@
-From: "mir06" <mir06@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] liberfa: init at 1.7.0
-Date: Mon, 25 May 2020 12:36:41 +0000
-Message-ID: <79842.rc429912426@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2020 13:48:16 +0000
+Message-ID: <79842.rc429944519@nixpkgs.nixlore.dev>
 In-Reply-To: <79842.rc400994893@nixpkgs.nixlore.dev>
 References: <79842@nixpkgs.nixlore.dev> <79842.rc400994893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79842#discussion_r429912426
-X-GitHub-Login: mir06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79842#discussion_r429944519
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/liberfa/erfa";
 > +    license = "https://github.com/liberfa/erfa/blob/master/LICENSE";
 
-Well, then it shall be `free` as far as I can judge ERFA's license, right?
+@timokau that license doesn't seem "standard", or like one of those available in https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix . The manual says:
+
+> [..] or in-place license description of the same format if the license is unlikely to be useful in another expression. 
+
+Though I don't see a way to specify a "description" of _this_ license - it starts with a `Copyright (C) 2013-2014, NumFOCUS Foundation.` but after reading more it feels like it's a Free software...
+
+I did a `git grep 'license =' | grep LICENSE` and there are some derivations that use a straight link to upstream's license, and some use `license.free` along with a comment to upstream's license file. Personally I like the approach of a straight link as it's parseble by Nix.
