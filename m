@@ -1,35 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enlightenment.efl: 1.24.1 -> 1.24.2
-Date: Mon, 25 May 2020 19:46:05 +0000
-Message-ID: <88891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enlightenment.efl: 1.24.1 -> 1.24.2
+Date: Mon, 25 May 2020 19:46:06 +0000
+Message-ID: <88891.patch.20f453d20f58@nixpkgs.nixlore.dev>
+In-Reply-To: <88891@nixpkgs.nixlore.dev>
+References: <88891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88891/commits/20f453d20f581fd72fc655a590c04488f3ae52b8
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.24.2](https://www.enlightenment.org/news/efl-1.24.2)
-
-Tested on a VM with enlightenment.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88891
-base-commit: 3273a97f4a6483b61a51bf42e196ec492e221fa6
+ pkgs/desktops/enlightenment/efl.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/efl.nix b/pkgs/desktops/enlightenment/efl.nix
+index 78f8f3966ed5..449c16e13baf 100644
+--- a/pkgs/desktops/enlightenment/efl.nix
++++ b/pkgs/desktops/enlightenment/efl.nix
+@@ -53,11 +53,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "efl";
+-  version = "1.24.1";
++  version = "1.24.2";
+ 
+   src = fetchurl {
+     url = "http://download.enlightenment.org/rel/libs/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "1xsbz5kl74cgzyzwmjy3p50m0iigvi53lklkp92v49k4j99zpak7";
++    sha256 = "0w3srvigg4kfi7xq76c7y4hnq5yr2gxrrsvlyj1g2wc1igz1vyg1";
+   };
+ 
+   nativeBuildInputs = [
