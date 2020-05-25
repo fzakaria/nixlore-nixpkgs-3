@@ -1,45 +1,32 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazarus: fix linking by the IDE; using the results of an investigation by @deliciouslytyped
-Date: Mon, 25 May 2020 00:16:55 +0000
-Message-ID: <88839.patch.d201270d0f2e@nixpkgs.nixlore.dev>
-In-Reply-To: <88839@nixpkgs.nixlore.dev>
-References: <88839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-graphql: init at 2020-03-30
+Date: Mon, 25 May 2020 00:21:43 +0000
+Message-ID: <88840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88839/commits/d201270d0f2eb42181560949704d620d3679c1fa
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88840
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/fpc/lazarus.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Motivation for this change
+I wanted GraphQL highlighting.
 
-diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
-index 5947b572cec0..701dcae2fcfe 100644
---- a/pkgs/development/compilers/fpc/lazarus.nix
-+++ b/pkgs/development/compilers/fpc/lazarus.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchurl, makeWrapper
- , fpc, gtk2, glib, pango, atk, gdk-pixbuf
- , libXi, xorgproto, libX11, libXext
-+, gdb, gnumake, binutils
- }:
- stdenv.mkDerivation rec {
-   pname = "lazarus";
-@@ -34,8 +35,12 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall = ''
--    wrapProgram $out/bin/startlazarus --prefix NIX_LDFLAGS ' ' "'$NIX_LDFLAGS'" \
--      --prefix LCL_PLATFORM ' ' "'$LCL_PLATFORM'"
-+    wrapProgram $out/bin/startlazarus --prefix NIX_LDFLAGS ' ' \
-+      "$(echo "$NIX_LDFLAGS" | sed -re 's/-rpath [^ ]+//g')" \
-+      --prefix NIX_${binutils.infixSalt}_LDFLAGS ' ' \
-+      "$(echo "$NIX_LDFLAGS" | sed -re 's/-rpath [^ ]+//g')" \
-+      --prefix LCL_PLATFORM ' ' "$LCL_PLATFORM" \
-+      --prefix PATH ':' "${fpc}/bin:${gdb}/bin:${gnumake}/bin:${binutils}/bin"
-   '';
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88840
+base-commit: 4c1bab5057835cb547250238db44433135c5fdc6
