@@ -1,27 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "parthy" <parthy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.curly: init at 2019-11-14
-Date: Mon, 25 May 2020 05:13:40 +0000
-Message-ID: <88463.rc429734015@nixpkgs.nixlore.dev>
-In-Reply-To: <88463.patch.9fd04e7abe98@nixpkgs.nixlore.dev>
-References: <88463@nixpkgs.nixlore.dev> <88463.patch.9fd04e7abe98@nixpkgs.nixlore.dev>
+Subject: Re: cycle detected in Darwin->Linux cross GCC
+Date: Mon, 25 May 2020 07:10:09 +0000
+Message-ID: <88213.c633416528@nixpkgs.nixlore.dev>
+In-Reply-To: <88213@nixpkgs.nixlore.dev>
+References: <88213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88463#discussion_r429734015
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88213#issuecomment-633416528
+X-GitHub-Login: parthy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/curly/default.nix b/pkgs/development/ocaml-modules/curly/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    repo   = pname;
-> +    rev    = "33a538c89ef8279d4591454a7f699a4183dde5d0";
-> +    sha256 = "10pxbvf5xrsajaxrccxh2lqhgp3yaf61z9w03rvb2mq44nc2dggz";
-> +  };
-> +
-> +  propagatedBuildInputs = [ result ];
-> +  checkInputs = [ alcotest cohttp-lwt-unix ];
-> +  doCheck = true;
+Interesting that you mention CoreFoundation. I had a problem cross-compiling something because  of this error:
 
-You should disable tests for OCaml < 4.05, otherwise the `minimumOCamlVersion` attribute has a strange value.
+```
+x86_64-elf-gcc: error: unrecognized command line option '-iframework'
+```
+
+Using nix-shell I was able to find that the flag `-iframework /nix/store/zpf03j84cdp2vki1irc1zny03zf2x7lh-swift-corefoundation/Library/Frameworks` ended up in the variable `NIX_CFLAGS_COMPILE_FOR_TARGET`. Overriding `stdenv` with `pkgs.darwin.stdenvNoCF` did the trick, but I suspect something fishy is going on if those flags that are only valid for the host are ending up in the target flags.
+
+I'm not sure if that's related, if not, I would pursue this issue separately. But I thought I'd mention it here in case it is related.
