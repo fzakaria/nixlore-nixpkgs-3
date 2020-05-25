@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_tasks/network-interfaces.nix:_Enable_ip=5Fforwa?= =?utf-8?q?rding_for_ipv4_and_p=E2=80=A6?=
-Date: Mon, 25 May 2020 09:24:52 +0000
-Message-ID: <62671.rc429831999@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2020 13:34:56 +0000
+Message-ID: <62671.rc429938043@nixpkgs.nixlore.dev>
 In-Reply-To: <62671.rc429631744@nixpkgs.nixlore.dev>
 References: <62671@nixpkgs.nixlore.dev> <62671.rc429631744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62671#discussion_r429831999
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62671#discussion_r429938043
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        (i: [(nameValuePair "net.ipv4.conf.${replaceChars ["."] ["/"] i.name}.proxy_arp" true)
 > +             (nameValuePair "net.ipv6.conf.${replaceChars ["."] ["/"] i.name}.proxy_ndp" true)]))
 
-Can you push a new commit changing this?
+Changed this.
