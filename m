@@ -1,41 +1,31 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/23] haskell-postgresql-syntax: drop obsolete overrides
-Date: Mon, 25 May 2020 00:27:13 +0000
-Message-ID: <88841.patch.13b0452c8a69@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/23] all-cabal-hashes: update to Hackage at 2020-06-12T00:09:36Z
+Date: Mon, 25 May 2020 00:27:14 +0000
+Message-ID: <88841.patch.e618b2235687@nixpkgs.nixlore.dev>
 In-Reply-To: <88841@nixpkgs.nixlore.dev>
 References: <88841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88841/commits/13b0452c8a69110cbe37195568594ba39585e738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88841/commits/e618b22356875a5798a80490b9bdc290d8cdb9e2
 X-GitHub-Login: Aver1y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-nix.nix            | 12 ------------
- 1 file changed, 12 deletions(-)
+ pkgs/data/misc/hackage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index ec14c565b74e..1a00a8d809a4 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -755,18 +755,6 @@ self: super: builtins.intersectAttrs super {
-     '';
-   });
+diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+index 73429770b295..7d66d31690cb 100644
+--- a/pkgs/data/misc/hackage/default.nix
++++ b/pkgs/data/misc/hackage/default.nix
+@@ -1,6 +1,6 @@
+ { fetchurl }:
  
--  postgresql-syntax = super.postgresql-syntax.override {
--    rerebase = self.rerebase_1_6_1;
--  };
--
--  rerebase_1_6_1 = super.rerebase_1_6_1.override {
--    rebase = self.rebase_1_6_1;
--  };
--
--  rebase_1_6_1 = super.rebase_1_6_1.override {
--    selective = super.selective_0_4_1;
--  };
--
-   # Fix compilation of Setup.hs by removing the module declaration.
-   # See: https://github.com/tippenein/guid/issues/1
-   guid = overrideCabal (super.guid) (drv: {
+ fetchurl {
+-  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/e8df5568f80e6230e29c2381e842db35fe11cd71.tar.gz";
+-  sha256 = "1fz4iax88pmlqpb4zp3l6mb6bmkzzha0q6mm3xasabh5yl83dbhy";
++  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/73b209cba2ed84fa95c0fdde9616b4c5f983855f.tar.gz";
++  sha256 = "0sm3kqd3blvk18frjfx1nkrbfpds780qv63rkcl5fp5f1z02lhv3";
+ }
