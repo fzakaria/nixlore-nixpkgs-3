@@ -1,34 +1,33 @@
-From: "masipcat" <masipcat@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Mon, 25 May 2020 22:20:54 +0000
-Message-ID: <88767.rc430087014@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.rc429636138@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.rc429636138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin.udisks2-qt5: 5.0.0 -> 5.0.3
+Date: Mon, 25 May 2020 22:28:19 +0000
+Message-ID: <88902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r430087014
-X-GitHub-Login: masipcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88902
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
-> @@ -0,0 +1,150 @@
-> [...]
-> +    domain = "gitlab.gnome.org";
-> +    owner = "GNOME";
-> +    repo = "libgnome-volume-control";
-> +    rev = "ae1a34aafce7026b8c0f65a43c9192d756fe1057";
-> +    sha256 = "0a4qh5pgyjki904qf7qmvqz2ksxb0p8xhgl2aixfbhixn0pw6saw";
-> +  };
-> +
-> +  # The upstream desktop file in phosh repo points to a stub executable
+###### Motivation for this change
 
-After patching `$out/usr/local/share/applications/sm.puri.Squeekboard.desktop` to point to the absolute path of squeekboard,, it seems that Phosh doesn't find the keyboard. I don't know if the cause is that squeekboard.desktop doesn't have:
+Update to version [5.0.3](https://github.com/linuxdeepin/udisks2-qt5/tags)
 
-```
- X-GNOME-Autostart-Phase=Panel
- X-GNOME-Provides=inputmethod
- X-GNOME-Autostart-Notify=true
- X-GNOME-AutoRestart=true
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88902
+base-commit: 921a4ec9c173ca18e824eb97774c2d6dc3e0a2e4
