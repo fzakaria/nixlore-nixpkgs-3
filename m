@@ -1,52 +1,66 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] openconnect: 8.05 -> 8.10
-Date: Mon, 25 May 2020 16:18:58 +0000
-Message-ID: <88881.patch.d76e1e352cef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ergo: init at 3.2.4
+Date: Mon, 25 May 2020 16:18:59 +0000
+Message-ID: <88881.patch.e04964d52822@nixpkgs.nixlore.dev>
 In-Reply-To: <88881@nixpkgs.nixlore.dev>
 References: <88881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88881/commits/d76e1e352cef1ad7337f9f4b15d5ea4665ab7a32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88881/commits/e04964d52822e2472cab3be61aa91f2be5befa24
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also update vpnc script.
-
-Fixes:
-- https://nvd.nist.gov/vuln/detail/CVE-2019-16239
-- https://nvd.nist.gov/vuln/detail/CVE-2020-12105
-- https://nvd.nist.gov/vuln/detail/CVE-2020-12823
 ---
- pkgs/tools/networking/openconnect/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../applications/blockchains/ergo/default.nix | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/ergo/default.nix
 
-diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
-index 101346d31b1e..11f9fdc0fd8c 100644
---- a/pkgs/tools/networking/openconnect/default.nix
-+++ b/pkgs/tools/networking/openconnect/default.nix
-@@ -4,19 +4,19 @@ assert (openssl != null) == (gnutls == null);
+diff --git a/pkgs/applications/blockchains/ergo/default.nix b/pkgs/applications/blockchains/ergo/default.nix
+new file mode 100644
+index 000000000000..4a5d51613266
+--- /dev/null
++++ b/pkgs/applications/blockchains/ergo/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchurl, makeWrapper, jre }:
++
++stdenv.mkDerivation rec {
++  pname = "ergo";
++  version = "3.2.4";
++
++  src = fetchurl {
++    url = "https://github.com/ergoplatform/ergo/releases/download/v${version}/ergo-${version}.jar";
++    sha256 = "1xk52b5davd7mz2l35d8vhgff5l8kw6ba0gbnwzkxc8nxmvvsp8b";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontUnpack = true;
++
++  installPhase = ''
++    makeWrapper ${jre}/bin/java $out/bin/ergo --add-flags "-jar $src"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Open protocol that implements modern scientific ideas in the blockchain area";
++    homepage    = "https://ergoplatform.org/en/";
++    license     = licenses.cc0;
++    platforms   = platforms.all;
++    maintainers = with maintainers; [ mmahut ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1da0e2df115b..bcaa5c14f1fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23206,6 +23206,8 @@ in
+   dogecoin  = callPackage ../applications/blockchains/dogecoin.nix { boost = boost165; withGui = true; };
+   dogecoind = callPackage ../applications/blockchains/dogecoin.nix { boost = boost165; withGui = false; };
  
- let vpnc = fetchgit {
-   url = "git://git.infradead.org/users/dwmw2/vpnc-scripts.git";
--  rev = "c84fb8e5a523a647a01a1229a9104db934e19f00";
--  sha256 = "01xdclx0y3x66mpbdr77n4ilapwzjz475h32q88ml9gnq6phjxrs";
-+  rev = "c0122e891f7e033f35f047dad963702199d5cb9e";
-+  sha256 = "11b1ls012mb704jphqxjmqrfbbhkdjb64j2q4k8wb5jmja8jnd14";
- };
++  ergo = callPackage ../applications/blockchains/ergo { };
++
+   exodus = callPackage ../applications/blockchains/exodus { };
  
- in stdenv.mkDerivation rec {
-   pname = "openconnect";
--  version = "8.05";
-+  version = "8.10";
- 
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.infradead.org/pub/openconnect/${pname}-${version}.tar.gz"
-     ];
--    sha256 = "14i9q727c2zc9xhzp1a9hz3gzb5lwgsslbhircm84dnbs192jp1k";
-+    sha256 = "1cdsx4nsrwawbsisfkldfc9i4qn60g03vxb13nzppr2br9p4rrih";
-   };
- 
-   outputs = [ "out" "dev" ];
+   freicoin = callPackage ../applications/blockchains/freicoin.nix { boost = boost155; };
