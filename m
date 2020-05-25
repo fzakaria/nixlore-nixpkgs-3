@@ -1,20 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Patch systemd-nspawn to check /etc/localtime against /etc/zoneinfo instead of /usr/share/zoneinfo
-Date: Mon, 25 May 2020 16:40:36 +0000
-Message-ID: <88852.c633647290@nixpkgs.nixlore.dev>
-In-Reply-To: <88852@nixpkgs.nixlore.dev>
-References: <88852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Declare several versions of OCamlformat
+Date: Mon, 25 May 2020 16:44:18 +0000
+Message-ID: <88799.rc430015305@nixpkgs.nixlore.dev>
+In-Reply-To: <88799.patch.bd1212313a2f@nixpkgs.nixlore.dev>
+References: <88799@nixpkgs.nixlore.dev> <88799.patch.bd1212313a2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88852#issuecomment-633647290
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88799#discussion_r430015305
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ ls -l /etc/localtime
-lrwxrwxrwx 1 root root 27 May 25 17:02 /etc/localtime -> /etc/zoneinfo/Europe/Berlin
-```
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9078,7 +9078,13 @@ in
+>  
+>    ocaml-crunch = ocamlPackages.crunch.bin;
+>  
+> -  ocamlformat = callPackage ../development/tools/ocaml/ocamlformat { };
+> +  ocamlformat_0_11_0 = callPackage ../development/tools/ocaml/ocamlformat/0.11.0.nix { };
 
-Can you check with unstable?
+Do we really need all these versions though and when do get old versions removed again?
