@@ -1,19 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyp: init at 1.0.0
-Date: Mon, 25 May 2020 20:15:16 +0000
-Message-ID: <87605.r417864311@nixpkgs.nixlore.dev>
-In-Reply-To: <87605@nixpkgs.nixlore.dev>
-References: <87605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bazel 3
+Date: Mon, 25 May 2020 20:27:28 +0000
+Message-ID: <87726.c633707304@nixpkgs.nixlore.dev>
+In-Reply-To: <87726@nixpkgs.nixlore.dev>
+References: <87726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87605#pullrequestreview-417864311
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87726#issuecomment-633707304
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-It's working a expected.
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Please consider changing the fetch phase of `build-bazel-package` for this release as described [in this issue](https://github.com/NixOS/nixpkgs/issues/87922#issuecomment-632474302).
