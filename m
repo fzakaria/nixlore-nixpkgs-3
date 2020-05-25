@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-not-found: rewrite in Rust
-Date: Mon, 25 May 2020 12:32:39 +0000
-Message-ID: <88517.r417673367@nixpkgs.nixlore.dev>
-In-Reply-To: <88517@nixpkgs.nixlore.dev>
-References: <88517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.curly: init at 2019-11-14
+Date: Mon, 25 May 2020 13:09:03 +0000
+Message-ID: <88463.rc429926081@nixpkgs.nixlore.dev>
+In-Reply-To: <88463.rc429734015@nixpkgs.nixlore.dev>
+References: <88463@nixpkgs.nixlore.dev> <88463.rc429734015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88517#pullrequestreview-417673367
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88463#discussion_r429926081
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also seems to remove `NIX_AUTO_INSTALL` and `NIX_AUTO_RUN` support, which I do not see mentioned.
+> diff --git a/pkgs/development/ocaml-modules/curly/default.nix b/pkgs/development/ocaml-modules/curly/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo   = pname;
+> +    rev    = "33a538c89ef8279d4591454a7f699a4183dde5d0";
+> +    sha256 = "10pxbvf5xrsajaxrccxh2lqhgp3yaf61z9w03rvb2mq44nc2dggz";
+> +  };
+> +
+> +  propagatedBuildInputs = [ result ];
+> +  checkInputs = [ alcotest cohttp-lwt-unix ];
+> +  doCheck = true;
+
+good suggestion, thanks, fixed
