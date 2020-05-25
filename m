@@ -1,17 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No input devices available
-Date: Mon, 25 May 2020 13:32:30 +0000
-Message-ID: <80960.c633574642@nixpkgs.nixlore.dev>
-In-Reply-To: <80960@nixpkgs.nixlore.dev>
-References: <80960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azuredatastudio: init at 1.17.1
+Date: Mon, 25 May 2020 14:15:24 +0000
+Message-ID: <80610.c633592862@nixpkgs.nixlore.dev>
+In-Reply-To: <80610@nixpkgs.nixlore.dev>
+References: <80610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80960#issuecomment-633574642
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80610#issuecomment-633592862
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some more research and it's a very complex issue with many configurations. It looks like the 5.6.13 kernel that is currently latest should work with DMIC for most people, except those on Kaby Lake (8th gen Intel CPU).
-
-@aanderse I think your system will have working audio out by switching your channel to unstable so you get the latest kernel.
+Looks good to me. Thanks @xavierzwirtz for the contribution and @doronbehar for the review :)
