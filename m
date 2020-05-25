@@ -1,13 +1,13 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/steam: init
-Date: Mon, 25 May 2020 10:25:45 +0000
-Message-ID: <86480.rc429860188@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2020 10:31:43 +0000
+Message-ID: <86480.rc429862569@nixpkgs.nixlore.dev>
 In-Reply-To: <86480.rc429749673@nixpkgs.nixlore.dev>
 References: <86480@nixpkgs.nixlore.dev> <86480.rc429749673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480#discussion_r429860188
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480#discussion_r429862569
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    hardware.steam-hardware.enable = true;
 
-My opinion is one of "just works" matters, additionally the changes are indeed lightweight, so I don't see any problem.
+I think not enabling `steam-hardware` could be fine, but it would make sense to document that enabling `steam` doesn't enable `steam-hardware`.
