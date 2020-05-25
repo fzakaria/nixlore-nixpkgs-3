@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-{,headless}-experimental: 17.79 -> 18.26
-Date: Mon, 25 May 2020 10:03:03 +0000
-Message-ID: <84523.c633492246@nixpkgs.nixlore.dev>
-In-Reply-To: <84523@nixpkgs.nixlore.dev>
-References: <84523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: add statements option to replace the ensureDatabases and ensureUsers options
+Date: Mon, 25 May 2020 12:43:37 +0000
+Message-ID: <84146.c633554025@nixpkgs.nixlore.dev>
+In-Reply-To: <84146@nixpkgs.nixlore.dev>
+References: <84146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84523#issuecomment-633492246
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84146#issuecomment-633554025
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks ;)
+:+1: for getting rid of `ensureDatabases` and friends. I have also had to do custom scripts for most things anyway.
