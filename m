@@ -1,15 +1,21 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP]beakerbrowser:init at 0.8.8
-Date: Sun, 24 May 2020 10:48:24 +0000
-Message-ID: <66571.closed.1590317304@nixpkgs.nixlore.dev>
-In-Reply-To: <66571@nixpkgs.nixlore.dev>
-References: <66571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: build with cryptsetup support, add cryptsetup generators
+Date: Mon, 25 May 2020 02:24:29 +0000
+Message-ID: <66856.c633344857@nixpkgs.nixlore.dev>
+In-Reply-To: <66856@nixpkgs.nixlore.dev>
+References: <66856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66571
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66856#issuecomment-633344857
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I rebased it, will push after some testing and so on.
+
+> Can you also extend the installer tests with something making use of the lvm generators, probing for `lvm2-activation-*.service` units actually generated, and executed successfully?
+
+I'll see what I can do.
+
+Sidenote: I just found out that the upstream lvm2 repository actually contains [a nix file](https://github.com/lvmteam/lvm2/blob/master/nix/default.nix) for running tests. That hasn't been touched in years, though.
