@@ -1,19 +1,41 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Aver1y" <Aver1y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64ex: init at unstable-2020-06-19
-Date: Mon, 25 May 2020 00:23:24 +0000
-Message-ID: <88821.c633322702@nixpkgs.nixlore.dev>
-In-Reply-To: <88821@nixpkgs.nixlore.dev>
-References: <88821@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] haskell: Fix developPackage ignoring extend
+Date: Mon, 25 May 2020 00:26:56 +0000
+Message-ID: <88841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88821#issuecomment-633322702
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88841
+X-GitHub-Login: Aver1y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've licensed this as public domain, as the decompilation itself is that.
+###### Motivation for this change
 
-There's no explicit license statement or copyright waiver in the repository that I can see, and as the [reverse-engineered source code](https://github.com/n64decomp/sm64) it's based on is [modified decompiler output](https://arstechnica.com/gaming/2020/05/beyond-emulation-the-massive-effort-to-reverse-engineer-n64-source-code/) that compiles to an executable bit-identical to the original, it seems almost certain to me that it's legally a derivative work of the original game. As cool as this project is, I think the package must at least be marked as unfree; it would be a massive liability for Hydra to distribute binaries of it.
+Previously `developPackage` would ignore `extend`, because `extensible-self`
+would still refer to the unextended package set even after an `extend`,
+i.e.:
+```
+(haskellPackages.extend f).developPackage = haskellPackages.developPackage
+```
+This fixes this by using `extends` on `self.__unfix__` instead of using
+`extensible-self`. Since `extensible-self` wasn't otherwise used it was
+removed.
 
-*Edit:* Ah, I guess Hydra couldn't build this anyway since this relies on a copy of the original ROM. I'm not sure it's ideal to have a package depend on an absent fixed-output derivation like this, though I don't have better options off the top of my head (an argument to the package feels like the cleanest thing, but that won't work with `callPackage`). It seems like the `extract_assets.py` script supports multiple versions of the ROM, whereas fixing the hash in the package means you can only use one specific release.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88841
+base-commit: 27b4d7a8956e5044624a1f53b4c1ea0efc42b646
