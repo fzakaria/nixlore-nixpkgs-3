@@ -1,24 +1,23 @@
-From: "neonphog" <neonphog@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: cargo-sort-ck - rust tool
-Date: Mon, 25 May 2020 22:48:06 +0000
-Message-ID: <88904@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Navidrome
+Date: Mon, 25 May 2020 22:53:25 +0000
+Message-ID: <88903.c633736220@nixpkgs.nixlore.dev>
+In-Reply-To: <88903@nixpkgs.nixlore.dev>
+References: <88903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88904
-X-GitHub-Login: neonphog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88903#issuecomment-633736220
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A tool to check that your Cargo.toml dependencies are sorted alphabetically.
+I created a fork of `nixpkgs` with a branch called `navidrome` that has this application: https://github.com/andrea96/nixpkgs/tree/navidrome
 
-**Metadata**
+I also added myself to the mantainers.
 
-* homepage URL: https://github.com/DevinR528/cargo-sort-ck
-* source URL: https://github.com/DevinR528/cargo-sort-ck
-* license: MIT/Apache-2.0
-* platforms: unix, linux, darwin, windows
+Now I have ~two~ one question~s~:
+- ~How can I correctly create a pull request?~
+- My derivation doesn't compile the project but download the statically compiled binary (for x86_64). I tried to create a derivation which compile the program but I'm a noob...
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/88904
+PS: I also tried creating a service with systemctl and it works easily, if this package request will be satisfied I'll add the service too.
