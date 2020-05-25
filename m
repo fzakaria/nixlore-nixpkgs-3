@@ -1,61 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] monolith: enable on darwin
-Date: Mon, 25 May 2020 00:10:28 +0000
-Message-ID: <88838.patch.3a3cbfd12b09@nixpkgs.nixlore.dev>
-In-Reply-To: <88838@nixpkgs.nixlore.dev>
-References: <88838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lazarus: fix linking by the IDE;
+Date: Mon, 25 May 2020 00:16:54 +0000
+Message-ID: <88839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88838/commits/3a3cbfd12b0998a6a31e6a8cd13fa13cf5e4fe7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88839
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/monolith/default.nix | 8 +++++---
- pkgs/top-level/all-packages.nix        | 4 +++-
- 2 files changed, 8 insertions(+), 4 deletions(-)
+using the results of an investigation by @deliciouslytyped
 
-diff --git a/pkgs/tools/backup/monolith/default.nix b/pkgs/tools/backup/monolith/default.nix
-index b87f900ad987..261267b809a1 100644
---- a/pkgs/tools/backup/monolith/default.nix
-+++ b/pkgs/tools/backup/monolith/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , pkg-config
- , openssl
-+, Security
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -18,10 +19,11 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "1plx9p265jcc6wg3bhcdk1f77md8ann08kkv3g2706d82kxy2c1i";
- 
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ openssl ];
-+  nativeBuildInputs = stdenv.lib.optionals stdenv.isLinux [ pkg-config ];
-+  buildInputs = stdenv.lib.optionals stdenv.isLinux [ openssl ]
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ Security ];
- 
--  checkPhase = "cargo test -- --skip tests::cli";
-+  checkFlagsArray = [ "--skip=tests::cli" ];
- 
-   meta = with stdenv.lib; {
-     description = "Bundle any web page into a single HTML file";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7bd1772db838..b40c68c67c6e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5264,7 +5264,9 @@ in
- 
-   monit = callPackage ../tools/system/monit { };
- 
--  monolith = callPackage ../tools/backup/monolith { };
-+  monolith = callPackage ../tools/backup/monolith {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   moreutils = callPackage ../tools/misc/moreutils {
-     docbook-xsl = docbook_xsl;
+will self-merge at some point
+
+###### Motivation for this change
+
+#48871 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- (N/A) Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88839
+base-commit: 4c1bab5057835cb547250238db44433135c5fdc6
