@@ -1,19 +1,19 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "Limvot" <Limvot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nixos android sdk license
-Date: Mon, 25 May 2020 19:59:26 +0000
-Message-ID: <23910.c633700576@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2020 21:23:53 +0000
+Message-ID: <23910.c633720185@nixpkgs.nixlore.dev>
 In-Reply-To: <23910@nixpkgs.nixlore.dev>
 References: <23910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23910#issuecomment-633700576
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23910#issuecomment-633720185
+X-GitHub-Login: Limvot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So what I gather from the issues and doing some testing is that the nixos packaged android sdks cannot actually be used for building android apps, because of those missing license files. Is that right? Am I missing something here?
+@Valodim - I'm not sure exactly how it is supposed to work, but for some reason the licenses are successfully accepted for me if I do `config.android_sdk.accept_license = true;` and use `androidenv.buildApp`. Now it doesn't work if I merely depend on the sdk, I actually have to use the androidenv.buildApp. I don't use ant to build my app, so I can't actually build my app this way, but by making the androidenv.buildApp package and then invoking nix-shell, I end up in a shell where the licenses are accepted and the tools work.
 
-It *seems* like that explanation makes no sense. But there are several people scrambling to figure this out with various workarounds, and I haven't seen anyone say "no, it's working as intended, here's how you do it."
+In order to get some of the newer platform version 29 / JetPack stuff to work with the new aapt2, I've additionally had to build a FHSUserEnv so the new aapt2 downloaded through google's maven can run unpatched. This might be a bit of overkill for you (and I'm sure this could be made way better) but here's the default.nix that I'm using to build my current app (and note that I just use with nix-shell and call gradlew manually)
 
-Could someone please shed some light on this? @svanderburg?
+https://github.com/Limvot/slate/blob/ebc51922db33ee79c5848fb56ecbebd0ac76400e/default.nix
