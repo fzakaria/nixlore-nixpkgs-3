@@ -1,38 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tviti" <tviti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkp224o: 1.4.0 -> 1.5.0
-Date: Sun, 24 May 2020 23:56:48 +0000
-Message-ID: <88836.patch.39aaed823fb1@nixpkgs.nixlore.dev>
-In-Reply-To: <88836@nixpkgs.nixlore.dev>
-References: <88836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gmt: init at 6.1.0
+Date: Mon, 25 May 2020 00:09:54 +0000
+Message-ID: <88837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88836/commits/39aaed823fb18cda835bdd9e26891dfae77790d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88837
+X-GitHub-Login: tviti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/mkp224o/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/mkp224o/default.nix b/pkgs/tools/security/mkp224o/default.nix
-index 5640debf124a..dc17cc602764 100644
---- a/pkgs/tools/security/mkp224o/default.nix
-+++ b/pkgs/tools/security/mkp224o/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mkp224o";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "cathugger";
-     repo = "mkp224o";
-     rev = "v${version}";
--    sha256 = "0b7xs4gnyfhdkwl8wkb6mazas88ybnlbxck59p4n2mnlndvd8kb7";
-+    sha256 = "0b2cn96wg4l8jkkqqp8l2295xlmm2jc8nrw6rdqb5g0zkpfmrxbb";
-   };
- 
-   buildCommand =
+Adds v6.0.0 of the Generic Mapping Tools (GMT) and support coastline/basemap datasets.
+
+Build is restricted to LGPL licensed code (although GPL and non-free are also possible).
+
+Users interested in movie making functionality will need to also install FFmpeg (for webm and mp4 support) and/or graphicsmagick (for gif support).
+
+ghostscript is included as a runtime dep, since I suspect most users would want this functionality out-of-the-box (w/o ghostscript, postscript is the only available output format). Not sure if it is preferable to make a wrapper v.s. using `propagatedBuildInputs`?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88837
+base-commit: ddfa22167019726c015a5638e815d028031162e8
