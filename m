@@ -1,29 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cri-o, buildah: add wrappers
-Date: Mon, 25 May 2020 01:36:40 +0000
-Message-ID: <86637.rc429700041@nixpkgs.nixlore.dev>
-In-Reply-To: <86637.rc429697061@nixpkgs.nixlore.dev>
-References: <86637@nixpkgs.nixlore.dev> <86637.rc429697061@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2020 07:01:30 +0000
+Message-ID: <86637.rc429763332@nixpkgs.nixlore.dev>
+In-Reply-To: <86637.patch.102110e81780@nixpkgs.nixlore.dev>
+References: <86637@nixpkgs.nixlore.dev> <86637.patch.102110e81780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86637#discussion_r429700041
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86637#discussion_r429763332
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/buildah/wrapper.nix b/pkgs/development/tools/buildah/wrapper.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/applications/virtualization/cri-o/wrapper.nix b/pkgs/applications/virtualization/cri-o/wrapper.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +
-> +} ''
-> +  ln -s ${buildah.man} $man
-> +
-> +  mkdir -p $out/bin
-> +  ln -s ${buildah-unwrapped}/share $out/share
-> +  makeWrapper ${buildah-unwrapped}/bin/buildah $out/bin/buildah \
-> +    --prefix PATH : ${binPath}
+> +, cri-o
+> +, runc # Default container runtime
+> +, crun # Container runtime (default with cgroups v2 for podman/buildah)
+> +, conmon # Container runtime monitor
+> +, utillinux # nsenter
+> +, cni-plugins # not added to path
+> +, iptables
+> +}:
 
-This and the top-level `-unwrapped` are duplicated from `podman`.
-
-For now I'd like to keep them as duplicates so they are easier to merge into one wrapper. I'm looking at doing that after adding some tests.
+We still need `socat`for port forwarding purposes.
