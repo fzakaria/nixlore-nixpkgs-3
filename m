@@ -1,38 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] miniflux: 2.0.19 -> 2.0.21
-Date: Mon, 25 May 2020 20:57:47 +0000
-Message-ID: <88897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] miniflux: 2.0.19 -> 2.0.21
+Date: Mon, 25 May 2020 20:57:48 +0000
+Message-ID: <88897.patch.78e5bcf9ae8e@nixpkgs.nixlore.dev>
+In-Reply-To: <88897@nixpkgs.nixlore.dev>
+References: <88897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88897/commits/78e5bcf9ae8e83a84b7876c7d5d085c3cf230134
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream releases.
-
-https://github.com/miniflux/miniflux/releases/tag/2.0.20
-https://github.com/miniflux/miniflux/releases/tag/2.0.21
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @rvolosatovs @benpye
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88897
-base-commit: 921a4ec9c173ca18e824eb97774c2d6dc3e0a2e4
+ pkgs/servers/miniflux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
+index 43c412509701..5f41527c59f1 100644
+--- a/pkgs/servers/miniflux/default.nix
++++ b/pkgs/servers/miniflux/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "miniflux";
+-  version = "2.0.19";
++  version = "2.0.21";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "121qy1af1qbc09c3yfwhpk6r3hwmh3jg6gjx8ygfv3hfrss9yfll";
++    sha256 = "0yhzmfs35jfc7vq26r9c14v4lnv8sxj3pv23r2cx2rfx47b1zmk7";
+   };
+ 
+   goPackagePath = "miniflux.app";
