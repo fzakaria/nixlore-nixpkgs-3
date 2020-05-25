@@ -1,31 +1,52 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] all-cabal-hashes: update to Hackage at 2020-06-12T00:09:36Z
-Date: Mon, 25 May 2020 00:27:14 +0000
-Message-ID: <88841.patch.e618b2235687@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] haskellPackages.c2hsc: apply patchto find gcc
+Date: Mon, 25 May 2020 00:27:15 +0000
+Message-ID: <88841.patch.b56d456aac8b@nixpkgs.nixlore.dev>
 In-Reply-To: <88841@nixpkgs.nixlore.dev>
 References: <88841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88841/commits/e618b22356875a5798a80490b9bdc290d8cdb9e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88841/commits/b56d456aac8b881de31b4c3881ee9aadaeb32b05
 X-GitHub-Login: Aver1y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/hackage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+...used in tests.
 
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index 73429770b295..7d66d31690cb 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl }:
+Fix is upstream but there has been no sign of release for the past 6
+months, fixes https://github.com/NixOS/nixpkgs/issues/63764.
+---
+ pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
+ .../haskell-modules/configuration-hackage2nix.yaml          | 1 -
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d23d504d110f..84f33911f31e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -26,6 +26,12 @@ self: super: {
+   # successfully with recent versions of the compiler).
+   bin-package-db = null;
  
- fetchurl {
--  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/e8df5568f80e6230e29c2381e842db35fe11cd71.tar.gz";
--  sha256 = "1fz4iax88pmlqpb4zp3l6mb6bmkzzha0q6mm3xasabh5yl83dbhy";
-+  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/73b209cba2ed84fa95c0fdde9616b4c5f983855f.tar.gz";
-+  sha256 = "0sm3kqd3blvk18frjfx1nkrbfpds780qv63rkcl5fp5f1z02lhv3";
- }
++  # waiting for release: https://github.com/jwiegley/c2hsc/issues/41
++  c2hsc = appendPatch super.c2hsc (pkgs.fetchpatch {
++    url = "https://github.com/jwiegley/c2hsc/commit/490ecab202e0de7fc995eedf744ad3cb408b53cc.patch";
++    sha256 = "1c7knpvxr7p8c159jkyk6w29653z5yzgjjqj11130bbb8mk9qhq7";
++  });
++
+   # Some Hackage packages reference this attribute, which exists only in the
+   # GHCJS package set. We provide a dummy version here to fix potential
+   # evaluation errors.
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 72981a01b51d..4de5a7db2518 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -3562,7 +3562,6 @@ broken-packages:
+   - c0parser
+   - c10k
+   - c2ats
+-  - c2hsc
+   - cabal-audit
+   - cabal-bounds
+   - cabal-bundle-clib
