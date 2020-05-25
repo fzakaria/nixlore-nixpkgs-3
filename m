@@ -1,27 +1,27 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_tasks/network-interfaces.nix:_Enable_ip=5Fforwa?= =?utf-8?q?rding_for_ipv4_and_p=E2=80=A6?=
-Date: Mon, 25 May 2020 13:34:56 +0000
-Message-ID: <62671.rc429938043@nixpkgs.nixlore.dev>
-In-Reply-To: <62671.rc429631744@nixpkgs.nixlore.dev>
-References: <62671@nixpkgs.nixlore.dev> <62671.rc429631744@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2020 18:57:36 +0000
+Message-ID: <62671.rc430048221@nixpkgs.nixlore.dev>
+In-Reply-To: <62671.patch.5d3a72f68394@nixpkgs.nixlore.dev>
+References: <62671@nixpkgs.nixlore.dev> <62671.patch.5d3a72f68394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62671#discussion_r429938043
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62671#discussion_r430048221
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -1055,11 +1055,13 @@ in
-> [...]
+> @@ -1055,11 +1055,12 @@ in
+>        optionalString hasBonds "options bonding max_bonds=0";
+>  
+>      boot.kernel.sysctl = {
 > +      "net.ipv4.conf.all.forwarding" = mkDefault (any (i: i.proxyARP) interfaces);
 >        "net.ipv6.conf.all.disable_ipv6" = mkDefault (!cfg.enableIPv6);
 >        "net.ipv6.conf.default.disable_ipv6" = mkDefault (!cfg.enableIPv6);
 >        "net.ipv6.conf.all.forwarding" = mkDefault (any (i: i.proxyARP) interfaces);
->      } // listToAttrs (flip concatMap (filter (i: i.proxyARP) interfaces)
-> -        (i: forEach [ "4" "6" ] (v: nameValuePair "net.ipv${v}.conf.${replaceChars ["."] ["/"] i.name}.proxy_arp" true)))
-> +        (i: [(nameValuePair "net.ipv4.conf.${replaceChars ["."] ["/"] i.name}.proxy_arp" true)
-> +             (nameValuePair "net.ipv6.conf.${replaceChars ["."] ["/"] i.name}.proxy_ndp" true)]))
 
-Changed this.
+Sorry, I missed this line. With all the NDP stuff gone, we also shouldn't enable ipv6 forwarding on `proxyARP` anymore.
+
+This however now should get a release note entry now.
