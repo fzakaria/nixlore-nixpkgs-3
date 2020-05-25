@@ -1,40 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnustep.make: 2.7.0 -> 2.8.0
-Date: Mon, 25 May 2020 19:47:43 +0000
-Message-ID: <88892.patch.9b10430ee414@nixpkgs.nixlore.dev>
-In-Reply-To: <88892@nixpkgs.nixlore.dev>
-References: <88892@nixpkgs.nixlore.dev>
+Subject: keepassxc: Segmentation fault
+Date: Mon, 25 May 2020 19:51:03 +0000
+Message-ID: <88893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88892/commits/9b10430ee414eda1a95cd7633b2d68a57fe7e0bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88893
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnustep/make/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+program crash when clicking button
 
-diff --git a/pkgs/desktops/gnustep/make/default.nix b/pkgs/desktops/gnustep/make/default.nix
-index 9b8692f0da5f..9b803be02512 100644
---- a/pkgs/desktops/gnustep/make/default.nix
-+++ b/pkgs/desktops/gnustep/make/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, clang, which, libobjc }:
- 
- let
--  version = "2.7.0";
-+  version = "2.8.0";
- in
- 
- stdenv.mkDerivation {
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "ftp://ftp.gnustep.org/pub/gnustep/core/gnustep-make-${version}.tar.gz";
--    sha256 = "1khiygfkz0zhh9b5nybn40g0xnnjxchk24n49hff1bwanszir84h";
-+    sha256 = "0pfaylrr3xgn5026anmja4rv4l7nzzaqsrkxycyi0p4lvm12kklz";
-   };
- 
-   configureFlags = [
+https://gist.github.com/davidak/399bf0129ecaa1d6da422bbb3be2f17b
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. open a database in keepassxc
+2. click settings, secret service integration
+3. enable freedesktop integration
+1. click edit database settings
+
+**Expected behavior**
+dialog open or something, no crash
+
+**Screenshots**
+![Screenshot from 2020-05-25 21 45 54](https://user-images.githubusercontent.com/91113/82839949-4f0fa400-9ed1-11ea-8e5a-9395149abc92.png)
+
+**Notify maintainers**
+@jonafato @turion
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.13, NixOS, 20.03.1950.48723f48ab9 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"home-manager-20.03, nixos-20.03.1950.48723f48ab9, nixos-hardware, nixos-unstable-20.09pre226148.0f5ce2fac0c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: keepassxc
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88893
