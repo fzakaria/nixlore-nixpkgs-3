@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gdk-pixbuf: move xlib into separate package
-Date: Mon, 25 May 2020 11:35:41 +0000
-Message-ID: <88086.c633528495@nixpkgs.nixlore.dev>
-In-Reply-To: <88086@nixpkgs.nixlore.dev>
-References: <88086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: rewrite in Rust
+Date: Mon, 25 May 2020 11:45:46 +0000
+Message-ID: <88517.c633532301@nixpkgs.nixlore.dev>
+In-Reply-To: <88517@nixpkgs.nixlore.dev>
+References: <88517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88086#issuecomment-633528495
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88517#issuecomment-633532301
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+@edolstra Well, if you put it like that :D Sorry, don't know what i was thinking.
