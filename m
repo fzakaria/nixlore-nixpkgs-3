@@ -1,32 +1,16 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "garrett-hopper" <garrett-hopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vsftpd: listen on both address families
-Date: Mon, 25 May 2020 18:16:58 +0000
-Message-ID: <88887.patch.c18fae4a3521@nixpkgs.nixlore.dev>
-In-Reply-To: <88887@nixpkgs.nixlore.dev>
-References: <88887@nixpkgs.nixlore.dev>
+Subject: Re: Patch systemd-nspawn to check /etc/localtime against /etc/zoneinfo instead of /usr/share/zoneinfo
+Date: Mon, 25 May 2020 18:25:46 +0000
+Message-ID: <88852.c633677186@nixpkgs.nixlore.dev>
+In-Reply-To: <88852@nixpkgs.nixlore.dev>
+References: <88852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88887/commits/c18fae4a3521cde806e925f34427e0234af71faf
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88852#issuecomment-633677186
+X-GitHub-Login: garrett-hopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/vsftpd.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/vsftpd.nix b/nixos/modules/services/networking/vsftpd.nix
-index b3e201844236..c57994533c17 100644
---- a/nixos/modules/services/networking/vsftpd.nix
-+++ b/nixos/modules/services/networking/vsftpd.nix
-@@ -116,7 +116,8 @@ let
-         userlist_file=${cfg.userlistFile}
-       ''}
-       background=YES
--      listen=YES
-+      listen=NO
-+      listen_ipv6=YES
-       nopriv_user=vsftpd
-       secure_chroot_dir=/var/empty
-       ${optionalString (cfg.localRoot != null) ''
+Huh, apparently something between `systemd 243` and `systemd 245` fixed it. :man_shrugging:
+It still seems like hard-coded paths that are uniquely different in NixOS should perhaps be patched, but this solved my issue.
