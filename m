@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.go-lib: 5.0.0 -> 5.4.5
-Date: Mon, 25 May 2020 23:38:37 +0000
-Message-ID: <88907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.go-lib: 5.0.0 -> 5.4.5
+Date: Mon, 25 May 2020 23:38:38 +0000
+Message-ID: <88907.patch.50e8c57a997b@nixpkgs.nixlore.dev>
+In-Reply-To: <88907@nixpkgs.nixlore.dev>
+References: <88907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88907/commits/50e8c57a997bb8b06d1cd8deccd040e7b6eb9b5c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [5.4.5](https://github.com/linuxdeepin/go-lib/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88907
-base-commit: 921a4ec9c173ca18e824eb97774c2d6dc3e0a2e4
+ pkgs/desktops/deepin/go-lib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/deepin/go-lib/default.nix b/pkgs/desktops/deepin/go-lib/default.nix
+index d45351fd6dcb..7129d912e30d 100644
+--- a/pkgs/desktops/deepin/go-lib/default.nix
++++ b/pkgs/desktops/deepin/go-lib/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "go-lib";
+-  version = "5.0.0";
++  version = "5.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    sha256 = "0j1ik5hfrysqgync8cyv815cwyjn67k8n69x6llxdp39jli1k8q0";
++    sha256 = "021sq7nzvfwsa5ccsb3vdjk53m7cf693xm4wkdkrkf8pja6vz94q";
+   };
+ 
+   buildInputs = [
