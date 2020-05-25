@@ -1,37 +1,34 @@
-From: "Tom Hall" <tahall256@protonmail.ch>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dtc: 1.5.1 -> 1.6.0
-Date: Mon, 25 May 2020 14:47:15 +0000
-Message-ID: <88876.patch.511822c158f3@nixpkgs.nixlore.dev>
-In-Reply-To: <88876@nixpkgs.nixlore.dev>
-References: <88876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdb: 9.1 -> 9.2
+Date: Mon, 25 May 2020 14:47:59 +0000
+Message-ID: <88877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88876/commits/511822c158f3014a8e3e82134608b6c3aa199ac0
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88877
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dtc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
-index a444dea44303..b7fcbe1c611d 100644
---- a/pkgs/development/compilers/dtc/default.nix
-+++ b/pkgs/development/compilers/dtc/default.nix
-@@ -4,12 +4,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dtc";
--  version = "1.5.1";
-+  version = "1.6.0";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/utils/dtc/dtc.git";
-     rev = "refs/tags/v${version}";
--    sha256 = "1jhhfrg22h53lvm2lqhd66pyk20pil08ry03wcwyx1c3ln27k73z";
-+    sha256 = "0li992wwd7kgy71bikanqky49y4hq3p3vx35p2hvyxy1k0wfy7i8";
-   };
- 
-   nativeBuildInputs = [ flex bison pkgconfig which ] ++ lib.optionals pythonSupport [ python swig ];
+###### Motivation for this change
+
+See https://lists.gnu.org/archive/html/info-gnu/2020-05/msg00008.html
+for release information
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88877
+base-commit: 48647c79a18964f4ecbd68a9ed56411380012453
