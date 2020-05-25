@@ -1,24 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] haskell: Fix developPackage ignoring extend
-Date: Mon, 25 May 2020 01:01:39 +0000
-Message-ID: <88841.c633329056@nixpkgs.nixlore.dev>
-In-Reply-To: <88841@nixpkgs.nixlore.dev>
-References: <88841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions/update-8
+Date: Mon, 25 May 2020 01:11:27 +0000
+Message-ID: <88843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88841#issuecomment-633329056
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88843
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aver1y Thanks for trying to fix this up.
+###### Motivation for this change
 
-Two things:
+###### Things done
 
-- Do you have a short reproducible example of how `developPackage` fails without this change? (And how it is fixed with this change?)
-- Could you send this PR to the `haskell-updates` branch (instead of `master`).
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
--------------------
-
-cc @peti, @Ericson2314, and @matthewbauer to get some more eyeballs on this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88843
+base-commit: 2032df16fc494492518551e1c2286ca8c6273e9b
