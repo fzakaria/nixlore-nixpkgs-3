@@ -1,29 +1,24 @@
-From: "masipcat" <masipcat@users.noreply.github.com>
+From: "neonphog" <neonphog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Mon, 25 May 2020 22:38:30 +0000
-Message-ID: <88767.rc430089778@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.rc429633084@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.rc429633084@nixpkgs.nixlore.dev>
+Subject: Package Request: cargo-sort-ck - rust tool
+Date: Mon, 25 May 2020 22:48:06 +0000
+Message-ID: <88904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r430089778
-X-GitHub-Login: masipcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88904
+X-GitHub-Login: neonphog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    libxkbcommon
-> +  ];
-> +
-> +  cargoSha256 = "1fkhj4i2l2hdk9wvld6ryvnm1mxfwx3s555r7n42pg9f5namn1sr";
-> +
-> +  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
-> +
-> +  configurePhase = "meson . _build/";
+**Project description**
+A tool to check that your Cargo.toml dependencies are sorted alphabetically.
 
-I mean, if I build using the custom phases I obtain the `squeekboard` binary and it works fine. But If I remove the three custom phases, the resulting derivation only contains a `bin/test_layout` and `lib/librs.a`. 
+**Metadata**
 
-EDIT: I'm not sure if this is what you were asking...
+* homepage URL: https://github.com/DevinR528/cargo-sort-ck
+* source URL: https://github.com/DevinR528/cargo-sort-ck
+* license: MIT/Apache-2.0
+* platforms: unix, linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88904
