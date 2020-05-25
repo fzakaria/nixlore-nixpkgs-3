@@ -1,19 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] surge: init at 1.7.1
-Date: Sun, 24 May 2020 20:18:01 +0000
-Message-ID: <82308.r417388001@nixpkgs.nixlore.dev>
-In-Reply-To: <82308@nixpkgs.nixlore.dev>
-References: <82308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix inconsistent caching of VM xchg dirs
+Date: Mon, 25 May 2020 08:58:59 +0000
+Message-ID: <82258.c633463166@nixpkgs.nixlore.dev>
+In-Reply-To: <82258@nixpkgs.nixlore.dev>
+References: <82258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82308#pullrequestreview-417388001
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82258#issuecomment-633463166
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Yes :+1:
-
-Reviewed-by: puzzlewolf <puzzlewolf@users.noreply.github.com>
+@flokli removing the `sync` in the test driver will lead to bugs in case we add a cached backend in the future. I'll let you decide whether to drop it.
