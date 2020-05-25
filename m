@@ -1,15 +1,21 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "countoren" <countoren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot boot live cd
-Date: Fri, 22 May 2020 23:16:32 +0000
-Message-ID: <6265.c632940584@nixpkgs.nixlore.dev>
-In-Reply-To: <6265@nixpkgs.nixlore.dev>
-References: <6265@nixpkgs.nixlore.dev>
+Subject: Re: Users can't run "nix-collect-garbage -d" any more
+Date: Mon, 25 May 2020 22:50:44 +0000
+Message-ID: <6244.c633735791@nixpkgs.nixlore.dev>
+In-Reply-To: <6244@nixpkgs.nixlore.dev>
+References: <6244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6265#issuecomment-632940584
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6244#issuecomment-633735791
+X-GitHub-Login: countoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unetbootin does a lot of interesting things where we have no control over. From what I remember it tries to hook up the kernel and initrd its own. It detects which distro it is handling and since it doesn't have explicit support for NixOS it does some generic things that may not work. It might be convenient to not reformat an usb stick, but it's just very hard to assure it keeps working.
+I have a [PR](https://github.com/NixOS/nixpkgs/pull/76427) base on this [project](https://github.com/countoren/VSCodeEnv) related to this issue. 
+This package brings a wrapper over vscode that is built to run in a nix-shell of a project. 
+It uses a unique data-dir per project, so everything is compartmentalized.
+It gives the ability to:
+
+- set settings (which disable auto-updates).
+- declaratively define extensions and mutable extensions(that won't live in the nix store).
