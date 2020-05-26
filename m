@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thelounge: Set THELOUNGE_HOME environment variable
-Date: Fri, 01 May 2020 16:37:22 +0000
-Message-ID: <70318.merged.1588351042@nixpkgs.nixlore.dev>
-In-Reply-To: <70318@nixpkgs.nixlore.dev>
-References: <70318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xflr5: init at 6.47
+Date: Tue, 26 May 2020 22:00:06 +0000
+Message-ID: <70487.merged.1590530406@nixpkgs.nixlore.dev>
+In-Reply-To: <70487@nixpkgs.nixlore.dev>
+References: <70487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70318
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70487
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f9a48d919c9806bc8cb1bdc1127ecb287941d69.
+Merged into master as ed25a120709cd63944b52f0606d2eeac46abe61b.
