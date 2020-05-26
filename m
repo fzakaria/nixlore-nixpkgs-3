@@ -1,68 +1,60 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/convos: add test
-Date: Tue, 26 May 2020 14:08:22 +0000
-Message-ID: <88940.patch.a71fd5cb20b5@nixpkgs.nixlore.dev>
-In-Reply-To: <88940@nixpkgs.nixlore.dev>
-References: <88940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.udisks2-qt5: 5.0.0 -> 5.0.3
+Date: Tue, 26 May 2020 14:12:26 +0000
+Message-ID: <88902.c634050875@nixpkgs.nixlore.dev>
+In-Reply-To: <88902@nixpkgs.nixlore.dev>
+References: <88902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88940/commits/a71fd5cb20b566e005ba1b47ed268d5d20ea8fa8
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88902#issuecomment-634050875
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/convos.nix    | 30 ++++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 nixos/tests/convos.nix
+Result of `nixpkgs-review pr 88902` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7056d414e9e9..2fbadd68be82 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -65,6 +65,7 @@ in
-   containers-portforward = handleTest ./containers-portforward.nix {};
-   containers-restart_networking = handleTest ./containers-restart_networking.nix {};
-   containers-tmpfs = handleTest ./containers-tmpfs.nix {};
-+  convos = handleTest ./convos.nix {};
-   corerad = handleTest ./corerad.nix {};
-   couchdb = handleTest ./couchdb.nix {};
-   deluge = handleTest ./deluge.nix {};
-diff --git a/nixos/tests/convos.nix b/nixos/tests/convos.nix
-new file mode 100644
-index 000000000000..b4ff1188fd8b
---- /dev/null
-+++ b/nixos/tests/convos.nix
-@@ -0,0 +1,30 @@
-+import ./make-test-python.nix ({ lib, pkgs, ... }:
-+
-+with lib;
-+let
-+  port = 3333;
-+in
-+{
-+  name = "convos";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ sgo ];
-+  };
-+
-+  nodes = {
-+    machine =
-+      { pkgs, ... }:
-+      {
-+        services.convos = {
-+          enable = true;
-+          listenPort = port;
-+        };
-+      };
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("convos")
-+    machine.wait_for_open_port("${toString port}")
-+    machine.succeed("journalctl -u convos | grep -q 'Listening at.*${toString port}'")
-+    machine.succeed("curl http://localhost:${toString port}/")
-+  '';
-+})
+  2 packages marked as broken and skipped:
+- linuxPackages_hardkernel_4_14.deepin-anything
+
+- linuxPackages_hardkernel_latest.deepin-anything
+
+  4 packages failed to build:
+- linuxPackages_hardened.deepin-anything
+
+- linuxPackages_latest_hardened.deepin-anything
+
+- linuxPackages_latest_xen_dom0_hardened.deepin-anything
+
+- linuxPackages_xen_dom0_hardened.deepin-anything
+
+  15 packages built:
+- deepin.dde-file-manager
+
+- deepin.deepin-anything
+
+- deepin.startdde
+
+- deepin.udisks2-qt5
+
+- linuxPackages-libre.deepin-anything
+
+- linuxPackages.deepin-anything (linuxPackages_5_4.deepin-anything)
+
+- linuxPackages_4_14.deepin-anything
+
+- linuxPackages_4_19.deepin-anything
+
+- linuxPackages_4_4.deepin-anything
+
+- linuxPackages_4_9.deepin-anything
+
+- linuxPackages_5_6.deepin-anything (linuxPackages_latest.deepin-anything)
+
+- linuxPackages_latest-libre.deepin-anything
+
+- linuxPackages_latest_xen_dom0.deepin-anything
+
+- linuxPackages_testing_bcachefs.deepin-anything
+
+- linuxPackages_xen_dom0.deepin-anything
