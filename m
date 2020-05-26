@@ -1,30 +1,33 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] displaycal: 3.5 -> 3.8.9.3
-Date: Tue, 26 May 2020 14:29:27 +0000
-Message-ID: <88889.c634061164@nixpkgs.nixlore.dev>
-In-Reply-To: <88889@nixpkgs.nixlore.dev>
-References: <88889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zuki-themes: 3.34-2 -> 3.36-2
+Date: Tue, 26 May 2020 14:33:49 +0000
+Message-ID: <88941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88889#issuecomment-634061164
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88941
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First off, i do not own a calibration device. Since i was asked, i am doing a review as far as i can. 
-I checked it out with `nixpkgs-review pr --eval local 88889`, and started it in the resulting shell with `displaycal`.
+###### Motivation for this change
 
-Result of nixpkgs-review
-1 package built:
-displaycal
+Update to version [3.36-2](https://github.com/lassekongo83/zuki-themes/releases/tag/v3.36-2)
 
-Application started without significant errors, at least did not stop execution.
-`ImportError: No module named faulthandler`, probably when handling this warning:
-`Warning: org.freedesktop.DBus.Error.ServiceUnknown: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ColorManager was not provided by any .service files: org.freedesktop.ColorManager` which does not surprise since i am running on sway and do not have the x11 `colord` service running.
+###### Things done
 
-Next were some warnings about missing app icons (the one, that represent the displaycal application), but i couldn't care less about these.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I clicked around (as far as it goes without calibration device) and so far everything works.
-
-Good job, thanks @paperdigits
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88941
+base-commit: bed73effbdbe9aa3abd9c73a45892cd67bfed5d7
