@@ -1,37 +1,27 @@
-From: "vponte" <valerio.ponte@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidenv: add missing emulator dynamic libraries
-Date: Tue, 26 May 2020 11:53:33 +0000
-Message-ID: <88936.patch.f97c1dfa3436@nixpkgs.nixlore.dev>
-In-Reply-To: <88936@nixpkgs.nixlore.dev>
-References: <88936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Tue, 26 May 2020 12:18:25 +0000
+Message-ID: <88767.c633988889@nixpkgs.nixlore.dev>
+In-Reply-To: <88767@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88936/commits/f97c1dfa3436c5bcdb15ec00ecfbbdc718808db1
-X-GitHub-Login: riso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#issuecomment-633988889
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/androidenv/emulator.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> > It seems phosh controls squeekboard visibility via dbus: https://source.puri.sm/Librem5/phosh/-/blob/master/src/osk-manager.c#L17. The .desktop file should be unrelated.
+> > One should be able to show/hide the keyboard with the following commands:
+> > $ busctl call --user sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b true
+> > $ busctl call --user sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b fals
+> 
+> @flokli I'm not sure but I think the desktop file is used to register/activate the domain with an application https://developer.gnome.org/desktop-entry-spec/ so dbus neens to find the desktop file.
+> but I don't know..
 
-diff --git a/pkgs/development/mobile/androidenv/emulator.nix b/pkgs/development/mobile/androidenv/emulator.nix
-index 2402d5433ed2..5840598d1c32 100644
---- a/pkgs/development/mobile/androidenv/emulator.nix
-+++ b/pkgs/development/mobile/androidenv/emulator.nix
-@@ -36,9 +36,12 @@ deployAndroidPackage {
-     addAutoPatchelfSearchPath ${pkgs.libuuid.out}/lib
-     autoPatchelf $out
- 
--    # Wrap emulator so that it can load libdbus-1.so at runtime and it no longer complains about XKB keymaps
-+    # Wrap emulator so that it can load required libraries at runtime
-     wrapProgram $out/libexec/android-sdk/emulator/emulator \
--      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pkgs.dbus ]} \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ 
-+        pkgs.dbus
-+        pkgs.systemd
-+      ]} \
-       --set QT_XKB_CONFIG_ROOT ${pkgs.xkeyboard_config}/share/X11/xkb \
-       --set QTCOMPOSE ${pkgs.xorg.libX11.out}/share/X11/locale
-   '';
+Hmm… inside the `.desktop` file, you can specify that this can be dbus-activated, and I can also see a squeekboard [interface file](https://developer.gnome.org/desktop-entry-spec/#dbus) in their [sources](https://source.puri.sm/Librem5/squeekboard/-/commit/c1af9b2ba423a8ff31dd903492cdae9ad46fdea4).
+
+I'm not sure if that's already enough to get dbus-activated user applications, or if it needs something like a systemd user daemon.
+
+You might be able to take a look at how it's done in PureOS, by looking at their [image](https://developer.puri.sm/Librem5/Development_Environment/Boards/qemu.html)).
