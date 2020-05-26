@@ -1,33 +1,55 @@
-From: "Victor Luft" <victor@luft.io>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sublime-merge: 1116 -> 2020
-Date: Tue, 26 May 2020 15:53:59 +0000
-Message-ID: <88952.patch.4523f8e9f0f0@nixpkgs.nixlore.dev>
-In-Reply-To: <88952@nixpkgs.nixlore.dev>
-References: <88952@nixpkgs.nixlore.dev>
+Subject: libgme references gcc-unwrapped
+Date: Tue, 26 May 2020 15:57:23 +0000
+Message-ID: <88953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88952/commits/4523f8e9f0f0d5eac1880e22ad82436d0be8f344
-X-GitHub-Login: victorluft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88953
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/version-management/sublime-merge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
-index a1cb2a2ea952..a8fb944319cc 100644
---- a/pkgs/applications/version-management/sublime-merge/default.nix
-+++ b/pkgs/applications/version-management/sublime-merge/default.nix
-@@ -4,8 +4,8 @@ let
-   common = opts: callPackage (import ./common.nix opts);
- in {
-   sublime-merge = common {
--    buildVersion = "1116";
--    sha256 = "0cwvn47dv0sg8cp8i3njmp4p58c6wjv6g75g09igx25waysn9cx6";
-+    buildVersion = "2020";
-+    sha256 = "0r5qqappaiicc4srk08az2vx42m7b6a75yn2ji5pv4w4085hlrzp";
-   } {};
- 
-   sublime-merge-dev = common {
+`libgme` references `gcc-unwrapped`. I can't figure out yet why.
+
+**To Reproduce**
+
+```
+nix why-depends nixpkgs.libgme nixpkgs.gcc-unwrapped
+```
+
+**Expected behavior**
+
+No gcc reference.
+
+**Additional context**
+
+`libgme` is a dependency of `gst-plugins-bad` which is a common dependency for many applications.
+
+**Notify maintainers**
+
+@lheckemann 
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.13, NixOS, 20.09pre226148.0f5ce2fac0c (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.09pre226148.0f5ce2fac0c"`
+ - channels(doron): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: libgme
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88953
