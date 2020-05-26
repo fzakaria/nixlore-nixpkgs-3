@@ -1,55 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libgme references gcc-unwrapped
-Date: Tue, 26 May 2020 15:57:23 +0000
-Message-ID: <88953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deepin.{go-dbus-generator;dbus-factory}: remove
+Date: Tue, 26 May 2020 16:06:24 +0000
+Message-ID: <88954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88953
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88954
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-`libgme` references `gcc-unwrapped`. I can't figure out yet why.
+They have been archived upstream and no other package really depends on them.
 
-**To Reproduce**
+###### Things done
 
-```
-nix why-depends nixpkgs.libgme nixpkgs.gcc-unwrapped
-```
-
-**Expected behavior**
-
-No gcc reference.
-
-**Additional context**
-
-`libgme` is a dependency of `gst-plugins-bad` which is a common dependency for many applications.
-
-**Notify maintainers**
-
-@lheckemann 
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.13, NixOS, 20.09pre226148.0f5ce2fac0c (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.09pre226148.0f5ce2fac0c"`
- - channels(doron): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: libgme
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/88953
+GitHub: https://github.com/NixOS/nixpkgs/pull/88954
+base-commit: 72066757c8bd31cc592914cb944f8d7da569d741
