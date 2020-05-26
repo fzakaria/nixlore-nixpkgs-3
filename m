@@ -1,21 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: 1.21.0 -> 2.4.0
-Date: Tue, 26 May 2020 05:20:22 +0000
-Message-ID: <88456.c633812773@nixpkgs.nixlore.dev>
-In-Reply-To: <88456@nixpkgs.nixlore.dev>
-References: <88456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.curly: init at 2019-11-14
+Date: Tue, 26 May 2020 06:09:08 +0000
+Message-ID: <88463.merged.1590473348@nixpkgs.nixlore.dev>
+In-Reply-To: <88463@nixpkgs.nixlore.dev>
+References: <88463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88456#issuecomment-633812773
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88463
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> at a minimum we need virtualenv bumped first to v20
-
-That’s happened now (#88613).
-
-> also I'm not sure how nixpkgs supports different version in `nixpkgs.python27Packages` and in python3
-
-I don’t think there’s any reason we need to continue supporting `python27Packages.pre-commit`.
+Merged into master as 9d33cb414a464e3f1141cfc439ebd2090f81a34e.
