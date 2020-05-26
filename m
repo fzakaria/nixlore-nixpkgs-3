@@ -1,15 +1,15 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] operator-sdk: init at 0.18.2
-Date: Mon, 25 May 2020 07:31:32 +0000
-Message-ID: <78451.c633424916@nixpkgs.nixlore.dev>
-In-Reply-To: <78451@nixpkgs.nixlore.dev>
-References: <78451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mopidy-mpris: init at 3.0.1 mopidy-somafm: init at 2.0.0 mopidy-youtube: 2.0.2 -> 3.0 mopidy-gmusic: 3.0.0 -> 4.0.0
+Date: Tue, 26 May 2020 11:34:21 +0000
+Message-ID: <78361.c633969950@nixpkgs.nixlore.dev>
+In-Reply-To: <78361@nixpkgs.nixlore.dev>
+References: <78361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78451#issuecomment-633424916
-X-GitHub-Login: arnarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78361#issuecomment-633969950
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar I most likely made these commits using my old work email which I recently removed from my GitHub profile. I can rebase the commits again.
+@balsoft @jpotier @jonringer @FRidh Any remaining objections or should I merge this?
