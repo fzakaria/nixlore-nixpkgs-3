@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Ubertooth package and module
-Date: Tue, 26 May 2020 09:07:48 +0000
-Message-ID: <87750.rc430266076@nixpkgs.nixlore.dev>
-In-Reply-To: <87750.patch.3f2942458880@nixpkgs.nixlore.dev>
-References: <87750@nixpkgs.nixlore.dev> <87750.patch.3f2942458880@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2020 09:15:48 +0000
+Message-ID: <87750.rc430270911@nixpkgs.nixlore.dev>
+In-Reply-To: <87750.rc430266076@nixpkgs.nixlore.dev>
+References: <87750@nixpkgs.nixlore.dev> <87750.rc430266076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87750#discussion_r430266076
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87750#discussion_r430270911
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ cmake pkgconfig ];
 > +  buildInputs = [ bluez libbtbb libpcap libusb1 ];
 
-I suppose to make it build, we also remove bluez on macOS.
-Could be done by someone who actually has macOS though.
+Thanks for this catch. Based on the [Build Guide](https://github.com/greatscottgadgets/ubertooth/wiki/Build-Guide) their are no additional dependencies for macOS. Thus, I would make this optional and perhaps somebody could check this? Otherwise I would mark this as a Linux-only package.
