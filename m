@@ -1,32 +1,19 @@
-From: "moinessim" <moinessim@users.noreply.github.com>
+From: "tgunnoe" <tgunnoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/18]_vscode-utils/vscodeEnv:_add_vscodeWithConfigu?= =?utf-8?q?ration,_vscodeExts2nix_a=E2=80=A6?=
-Date: Mon, 25 May 2020 23:15:55 +0000
-Message-ID: <76427.c633739601@nixpkgs.nixlore.dev>
-In-Reply-To: <76427@nixpkgs.nixlore.dev>
-References: <76427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: init 1.12.13+hotfix.8
+Date: Tue, 26 May 2020 20:54:24 +0000
+Message-ID: <76420.c634273694@nixpkgs.nixlore.dev>
+In-Reply-To: <76420@nixpkgs.nixlore.dev>
+References: <76420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76427#issuecomment-633739601
-X-GitHub-Login: moinessim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-634273694
+X-GitHub-Login: tgunnoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a use example:
-```nix
-    let  
-        personal-extensions-file = ./personal-extensions.nix;
-    in
-    vscodeEnv {
-        nixExtensions = import ./extensions.nix 
-          ++ (
-                    if builtins.pathExists personal-extensions-file 
-                    then import personal-extensions-file else []
-                );
-        mutableExtensionsFile = ./mutable-extensions.nix; 
-        settings = 
-        {
-          "FSharp.useSdkScripts" = true;
-        };
-      }
-```
+> Do you know what format this "accepted license" thing is
+
+@matthewbauer sorry for the late reply. As I mentioned yes it's read-only and flutter does want to write to that directory. the end result of `flutter doctor --android-licenses` is the `y/n` texts of the android sdk licenses you typically get when you run `sdkmanager --licenses`
+
+This comment https://github.com/NixOS/nixpkgs/issues/23910#issuecomment-633720185 has solved the mystery for me. `android_sdk.accept_license = true;` doesnt apply if you don't build your project with the nix derivation `androidenv.buildApp`, which makes sense to me, and it goes back to the problems with the nonfree licensing of the SDK.
