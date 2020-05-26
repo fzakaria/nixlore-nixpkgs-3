@@ -1,40 +1,27 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.71.0 -> 0.71.1
-Date: Tue, 26 May 2020 19:26:47 +0000
-Message-ID: <88967.patch.95724ecee7f5@nixpkgs.nixlore.dev>
-In-Reply-To: <88967@nixpkgs.nixlore.dev>
-References: <88967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ergo: init at 3.2.5
+Date: Tue, 26 May 2020 19:29:35 +0000
+Message-ID: <88881.rc430654647@nixpkgs.nixlore.dev>
+In-Reply-To: <88881.rc430639590@nixpkgs.nixlore.dev>
+References: <88881@nixpkgs.nixlore.dev> <88881.rc430639590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88967/commits/95724ecee7f536ce06ac3c1cdbd463f103aa8f81
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88881#discussion_r430654647
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/ergo.nix b/nixos/modules/services/networking/ergo.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +      name = cfg.user;
+> +      group = cfg.group;
+> +      description = "Ergo daemon user";
+> +      home = cfg.dataDir;
+> +      isSystemUser = true;
+> +    };
+> +
+> +    users.groups.${cfg.group} = {};
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index ca5eb34b9562..7fe94cd2ff84 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.71.0";
-+  version = "0.71.1";
- 
-   buildInputs = [ libsass ];
- 
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1cjf69y8wvjq7kpncvqzmhc03pmf21nfxqpdnh64v34d14gpa1aa";
-+    sha256 = "0kx3q2i5p8k1dfkh02ns5ns97aqqvdcs0kx4bl9d38jk3lw3jrgh";
-   };
- 
-   golibsass = fetchFromGitHub {
+Ah, right.
