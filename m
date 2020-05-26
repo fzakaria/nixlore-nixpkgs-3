@@ -1,32 +1,42 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zola: 0.10.1 -> 0.11.0
-Date: Tue, 26 May 2020 21:54:02 +0000
-Message-ID: <88987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zola: 0.10.1 -> 0.11.0
+Date: Tue, 26 May 2020 21:54:03 +0000
+Message-ID: <88987.patch.308185f0de7f@nixpkgs.nixlore.dev>
+In-Reply-To: <88987@nixpkgs.nixlore.dev>
+References: <88987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88987/commits/308185f0de7f6bd009da48f416b906d66036615b
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/getzola/zola/releases/tag/v0.11.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88987
-base-commit: 2dfbe24bad4ed3271fcf78af0e08b8da3444b5b2
+ pkgs/applications/misc/zola/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/zola/default.nix b/pkgs/applications/misc/zola/default.nix
+index 6616f7e4294e..d88d7296fd64 100644
+--- a/pkgs/applications/misc/zola/default.nix
++++ b/pkgs/applications/misc/zola/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "zola";
+-  version = "0.10.1";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "getzola";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "07zg4ia983rgvgvmw4xbi347lr4rxlf1xv8rw72cflc74kyia67n";
++    sha256 = "137ak9gzcn3689fmcb90wa4szw43rh2m51mf26l77a5gksn5y6cn";
+   };
+ 
+-  cargoSha256 = "13lnl01h8k8xv2ls1kjskfnyjmmk8iyk2mvbk01p2wmhp5m876md";
++  cargoSha256 = "0v40bcqh48dlhdc0kz7wm3q9r3i1m6j9s74bfiv237dqx5dymmsg";
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs = [ openssl ]
