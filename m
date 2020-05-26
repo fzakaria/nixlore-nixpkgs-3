@@ -1,15 +1,15 @@
-From: "Aver1y" <Aver1y@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] haskell: Fix developPackage ignoring extend
-Date: Tue, 26 May 2020 18:00:42 +0000
-Message-ID: <88841.c634182932@nixpkgs.nixlore.dev>
-In-Reply-To: <88841@nixpkgs.nixlore.dev>
-References: <88841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.qcef: remove
+Date: Tue, 26 May 2020 18:01:51 +0000
+Message-ID: <88905.c634183907@nixpkgs.nixlore.dev>
+In-Reply-To: <88905@nixpkgs.nixlore.dev>
+References: <88905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88841#issuecomment-634182932
-X-GitHub-Login: Aver1y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88905#issuecomment-634183907
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we could even add it to `fixed-points.nix`?
+Closing, because there is a package that depends on `qcef`.
