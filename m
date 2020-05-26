@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdc: init at 9.3.0
-Date: Sat, 23 May 2020 21:34:53 +0000
-Message-ID: <69144.c633143513@nixpkgs.nixlore.dev>
-In-Reply-To: <69144@nixpkgs.nixlore.dev>
-References: <69144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sqldiff: init at 3.33.0
+Date: Tue, 26 May 2020 20:15:19 +0000
+Message-ID: <69112.c634255014@nixpkgs.nixlore.dev>
+In-Reply-To: <69112@nixpkgs.nixlore.dev>
+References: <69112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69144#issuecomment-633143513
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69112#issuecomment-634255014
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer Thanks!
+sadly sqlite was bumped and the assertion fals
