@@ -1,19 +1,23 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cycle detected in Darwin->Linux cross GCC
-Date: Tue, 26 May 2020 10:36:12 +0000
-Message-ID: <88213.c633946079@nixpkgs.nixlore.dev>
-In-Reply-To: <88213@nixpkgs.nixlore.dev>
-References: <88213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: 1.21.0 -> 2.4.0
+Date: Tue, 26 May 2020 10:58:27 +0000
+Message-ID: <88456.rc430327851@nixpkgs.nixlore.dev>
+In-Reply-To: <88456@nixpkgs.nixlore.dev>
+References: <88456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88213#issuecomment-633946079
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88456#discussion_r430327851
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Progress: I got gcc to build, but building `hello` and `nix-copy-closure`ing it to my linux box results in this:
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2406,7 +2406,7 @@ in {
+>  
+>    pkginfo = callPackage ../development/python-modules/pkginfo { };
+>  
+> -  pre-commit = callPackage ../development/python-modules/pre-commit { };
+> +  pre-commit = disabledIf isPy27 (callPackage ../development/python-modules/pre-commit { });
 
-```
-Inconsistency detected by ld.so: get-dynamic-info.h: 146: elf_get_dynamic_info: Assertion `info[DT_RUNPATH] == NULL' failed!
-```
+Not sure if this right thing to do, the top comment in this file states that python cli utils don't belong to that file, so I think we should remove this line.
