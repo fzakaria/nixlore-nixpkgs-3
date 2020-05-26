@@ -1,34 +1,37 @@
-From: "riso" <riso@users.noreply.github.com>
+From: "vponte" <valerio.ponte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidenv: add missing emulator dynamic libraries
-Date: Tue, 26 May 2020 11:53:32 +0000
-Message-ID: <88936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidenv: add missing emulator dynamic libraries
+Date: Tue, 26 May 2020 11:53:33 +0000
+Message-ID: <88936.patch.f97c1dfa3436@nixpkgs.nixlore.dev>
+In-Reply-To: <88936@nixpkgs.nixlore.dev>
+References: <88936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88936/commits/f97c1dfa3436c5bcdb15ec00ecfbbdc718808db1
 X-GitHub-Login: riso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-On Linux accessing the Android emulator sidebar causes the program to crash. This is because the emulator attempts to load udev at runtime when accessing the sidebar and none is available.
-
-This PR addresses that issue by adding systemd to the LD_LIBRARY_PATH when running the emulator, which provides udev.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88936
-base-commit: bf0b10fbdd50e4add6a7b6ee60da3435f6e15cec
+ pkgs/development/mobile/androidenv/emulator.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/mobile/androidenv/emulator.nix b/pkgs/development/mobile/androidenv/emulator.nix
+index 2402d5433ed2..5840598d1c32 100644
+--- a/pkgs/development/mobile/androidenv/emulator.nix
++++ b/pkgs/development/mobile/androidenv/emulator.nix
+@@ -36,9 +36,12 @@ deployAndroidPackage {
+     addAutoPatchelfSearchPath ${pkgs.libuuid.out}/lib
+     autoPatchelf $out
+ 
+-    # Wrap emulator so that it can load libdbus-1.so at runtime and it no longer complains about XKB keymaps
++    # Wrap emulator so that it can load required libraries at runtime
+     wrapProgram $out/libexec/android-sdk/emulator/emulator \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pkgs.dbus ]} \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ 
++        pkgs.dbus
++        pkgs.systemd
++      ]} \
+       --set QT_XKB_CONFIG_ROOT ${pkgs.xkeyboard_config}/share/X11/xkb \
+       --set QTCOMPOSE ${pkgs.xorg.libX11.out}/share/X11/locale
+   '';
