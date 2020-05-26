@@ -1,8 +1,8 @@
 From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] navidrome: init at 0.23.1
-Date: Tue, 26 May 2020 14:58:59 +0000
-Message-ID: <88928.closed.1590505139@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2020 15:01:22 +0000
+Message-ID: <88928.reopened.1590505282@nixpkgs.nixlore.dev>
 In-Reply-To: <88928@nixpkgs.nixlore.dev>
 References: <88928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
