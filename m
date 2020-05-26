@@ -1,60 +1,29 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.udisks2-qt5: 5.0.0 -> 5.0.3
-Date: Tue, 26 May 2020 14:12:26 +0000
-Message-ID: <88902.c634050875@nixpkgs.nixlore.dev>
-In-Reply-To: <88902@nixpkgs.nixlore.dev>
-References: <88902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Tue, 26 May 2020 14:13:52 +0000
+Message-ID: <88767.rc430444839@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.rc429633084@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.rc429633084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88902#issuecomment-634050875
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r430444839
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 88902` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    libxkbcommon
+> +  ];
+> +
+> +  cargoSha256 = "1fkhj4i2l2hdk9wvld6ryvnm1mxfwx3s555r7n42pg9f5namn1sr";
+> +
+> +  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+> +
+> +  configurePhase = "meson . _build/";
 
-  2 packages marked as broken and skipped:
-- linuxPackages_hardkernel_4_14.deepin-anything
+Oh, did not notice this is `buildRustPackage`. In that case you need to set the phases to `null` to use the ones from `stdenv.mkDerivation`, see e.g. fractal expression:
 
-- linuxPackages_hardkernel_latest.deepin-anything
-
-  4 packages failed to build:
-- linuxPackages_hardened.deepin-anything
-
-- linuxPackages_latest_hardened.deepin-anything
-
-- linuxPackages_latest_xen_dom0_hardened.deepin-anything
-
-- linuxPackages_xen_dom0_hardened.deepin-anything
-
-  15 packages built:
-- deepin.dde-file-manager
-
-- deepin.deepin-anything
-
-- deepin.startdde
-
-- deepin.udisks2-qt5
-
-- linuxPackages-libre.deepin-anything
-
-- linuxPackages.deepin-anything (linuxPackages_5_4.deepin-anything)
-
-- linuxPackages_4_14.deepin-anything
-
-- linuxPackages_4_19.deepin-anything
-
-- linuxPackages_4_4.deepin-anything
-
-- linuxPackages_4_9.deepin-anything
-
-- linuxPackages_5_6.deepin-anything (linuxPackages_latest.deepin-anything)
-
-- linuxPackages_latest-libre.deepin-anything
-
-- linuxPackages_latest_xen_dom0.deepin-anything
-
-- linuxPackages_testing_bcachefs.deepin-anything
-
-- linuxPackages_xen_dom0.deepin-anything
+https://github.com/NixOS/nixpkgs/blob/612d330c67e3b24625c2707edd0b29dfe08a8483/pkgs/applications/networking/instant-messengers/fractal/default.nix#L75-L79
