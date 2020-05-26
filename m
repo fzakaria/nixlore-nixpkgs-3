@@ -1,13 +1,13 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kicad: link through /lib and /share from kicad.base
-Date: Tue, 26 May 2020 10:37:29 +0000
-Message-ID: <88923.rc430317049@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2020 10:43:11 +0000
+Message-ID: <88923.rc430319943@nixpkgs.nixlore.dev>
 In-Reply-To: <88923.rc430239866@nixpkgs.nixlore.dev>
 References: <88923@nixpkgs.nixlore.dev> <88923.rc430239866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88923#discussion_r430317049
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88923#discussion_r430319943
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # a link to this exists as python3.pkgs.[kicad|kicad-unstable]
 > +  passthru.py = python.pkgs.toPythonModule base;
 
-resolved with the new commit? (will be squashed before undrafting)
+lookup the definition of `toPythonModule`. It adds a `passthru` that sets relevant attributes for it to be usable by `python.buildEnv`/`python.withPackages`.
