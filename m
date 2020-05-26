@@ -1,19 +1,15 @@
-From: "cript0nauta" <cript0nauta@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv crashes with scripts using luasocket
-Date: Tue, 26 May 2020 23:35:46 +0000
-Message-ID: <88584.c634335520@nixpkgs.nixlore.dev>
-In-Reply-To: <88584@nixpkgs.nixlore.dev>
-References: <88584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] enlightenment.enlightenment: 0.23.1 -> 0.24.0, cleanup and fixes
+Date: Tue, 26 May 2020 23:43:01 +0000
+Message-ID: <88603.merged.1590536581@nixpkgs.nixlore.dev>
+In-Reply-To: <88603@nixpkgs.nixlore.dev>
+References: <88603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88584#issuecomment-634335520
-X-GitHub-Login: cript0nauta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88603
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought in reporting it to upstream, but it seems only nixpkgs' mpv is affected. I tested this in Debian Buster, Xubuntu 20.04 and Arch Linux. All of them use libsamba and show the `[script] bind successful` message, so I suspect the problem is in nixpkgs itself and not in the upstream version.
-
-> the wrapper has in the environment LUA_CPATH and LUA_PATH while samba's symbols are supposed to be linked "hardly" as reported by ldd - without any relation to the environment.
-
-This is a good observation and could give a hint on the bug. It is strange that luasocket, which doesn't depend on libsamba, confuses its own functions with libsamba's functions.
+Merged into master as d4fc8a16a29d1a7488f3d24b1562b1de3e3de19e.
