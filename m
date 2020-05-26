@@ -1,13 +1,13 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libayatana-appindicator: init at 0.5.4 libayatana-indicator: init at 0.6.3 ayatana-ido: init at 0.4.90
-Date: Tue, 26 May 2020 17:47:41 +0000
-Message-ID: <88783.rc430595490@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2020 17:57:00 +0000
+Message-ID: <88783.rc430601053@nixpkgs.nixlore.dev>
 In-Reply-To: <88783.rc430567888@nixpkgs.nixlore.dev>
 References: <88783@nixpkgs.nixlore.dev> <88783.rc430567888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88783#discussion_r430595490
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88783#discussion_r430601053
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +, pkgconfig, autoreconfHook , gtk-doc
 > +, gtkVersion ? "3"
 
-I wasn't aware that these variables have conventions, I just followed what libappindicator did to be consistent; it makes sense for them both to match no, seeing as they are compatible libraries?
+You do what you think is best, but I would personally prefer the proposed method (and don't see the fact that it's compatible as a reason to carry around cruft in a new package).
