@@ -1,15 +1,25 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mathcomp-extra: refactor
-Date: Tue, 26 May 2020 18:52:05 +0000
-Message-ID: <88641.c634210990@nixpkgs.nixlore.dev>
-In-Reply-To: <88641@nixpkgs.nixlore.dev>
-References: <88641@nixpkgs.nixlore.dev>
+Subject: package request: legendary
+Date: Tue, 26 May 2020 18:52:32 +0000
+Message-ID: <88963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88641#issuecomment-634210990
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88963
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl ok for a merge?
+**Project description**
+
+A free and open-source replacement for the Epic Games Launcher.
+
+**Metadata**
+
+* homepage URL: https://github.com/derrod/legendary
+* source URL: https://github.com/derrod/legendary
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88963
