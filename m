@@ -1,29 +1,20 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imag: init at 0.10.0
-Date: Sun, 24 May 2020 22:48:37 +0000
-Message-ID: <77362.c633311999@nixpkgs.nixlore.dev>
-In-Reply-To: <77362@nixpkgs.nixlore.dev>
-References: <77362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.livelossplot: init at v0.5.0
+Date: Tue, 26 May 2020 00:15:51 +0000
+Message-ID: <77281.c633749498@nixpkgs.nixlore.dev>
+In-Reply-To: <77281@nixpkgs.nixlore.dev>
+References: <77281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77362#issuecomment-633311999
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77281#issuecomment-633749498
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg-Log:
-```
-   Vendoring xdg-basedir v1.0.0 (/build/source/cargo-home.es6/registry/src/github.com-1ecc6299db9ec823/xdg-basedir-1.0.0) to imag-0.10.0-vendor.tar.gz/xdg-basedir
-   Vendoring xml-rs v0.8.0 (/build/source/cargo-home.es6/registry/src/github.com-1ecc6299db9ec823/xml-rs-0.8.0) to imag-0.10.0-vendor.tar.gz/xml-rs
-To use vendored sources, add this to your .cargo/config for this project:
+Result of `nixpkgs-review pr 77281` [1](https://github.com/Mic92/nixpkgs-review)
 
-installing
-hash mismatch in fixed-output derivation '/nix/store/la60sfqsig6amjj59xvl47s8mdk3qm2q-imag-0.10.0-vendor.tar.gz':
-  wanted: sha256:11l38wx5hi8a6gk4biqr11i05b0aa3mjphmzh6b8np9ghn0iym58
-  got:    sha256:1ja1m3igjmmdbsjilmgfb3czlzlvpc6s4z4r5gsns2m807cd4kzq
-cannot build derivation '/nix/store/sggs3sjxabyirwixw59kd6j1nymc3li5-imag-0.10.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/sggs3sjxabyirwixw59kd6j1nymc3li5-imag-0.10.0.drv' failed
-```
+  2 packages built:
+- python37Packages.livelossplot
 
-I suspect this is related to the missing `Cargo.lock`. During the nix build, `cargo` pulls different versions of the dependencies than the ones used when the given `cargoSha256` was computed, resulting in a different hash for the vendored dependencies.
+- python38Packages.livelossplot
