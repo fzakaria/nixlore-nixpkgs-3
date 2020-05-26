@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python27Packages.elasticsearch: 7.6.0 -> 7.7.0
-Date: Tue, 26 May 2020 19:06:02 +0000
-Message-ID: <88964.patch.e2ab75a03f5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] elasticsearch-curator: fix override for click 6.7
+Date: Tue, 26 May 2020 19:06:03 +0000
+Message-ID: <88964.patch.092d9d781a67@nixpkgs.nixlore.dev>
 In-Reply-To: <88964@nixpkgs.nixlore.dev>
 References: <88964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88964/commits/e2ab75a03f5cc19c166f0a6955de640ac3053d88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88964/commits/092d9d781a6785ffb9a6974c673f059c6037930c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elasticsearch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/elasticsearch-curator/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
-index 8c6d0bb543a6..821a890346fc 100644
---- a/pkgs/development/python-modules/elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage (rec {
-   pname = "elasticsearch";
--  version = "7.6.0";
-+  version = "7.7.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1j499w9hbpyx0v83xnn1vrm45amx5lbnhlik65v5z1n0gb9v4a6j";
-+    sha256 = "1fm6lalyiy4ayj0mp400dvy629j2av5cqww72w4cg8bqifb83pim";
+diff --git a/pkgs/tools/admin/elasticsearch-curator/default.nix b/pkgs/tools/admin/elasticsearch-curator/default.nix
+index 88ae57251b7f..60a7e0586f5f 100644
+--- a/pkgs/tools/admin/elasticsearch-curator/default.nix
++++ b/pkgs/tools/admin/elasticsearch-curator/default.nix
+@@ -9,6 +9,8 @@ py = python.override {
+         inherit version;
+         sha256 = "f15516df478d5a56180fbf80e68f206010e6d160fc39fa508b65e035fd75130b";
+       };
++      doCheck = false;
++      postPatch = "";
+     });
    };
- 
-   # Check is disabled because running them destroy the content of the local cluster!
+ };
