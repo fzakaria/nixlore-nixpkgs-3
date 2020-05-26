@@ -1,19 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] node_exporter: 0.18.1 -> 1.0.0
-Date: Tue, 26 May 2020 20:11:52 +0000
-Message-ID: <88966.r418643646@nixpkgs.nixlore.dev>
-In-Reply-To: <88966@nixpkgs.nixlore.dev>
-References: <88966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
+Date: Tue, 26 May 2020 20:18:02 +0000
+Message-ID: <88950.rc430683236@nixpkgs.nixlore.dev>
+In-Reply-To: <88950.rc430636726@nixpkgs.nixlore.dev>
+References: <88950@nixpkgs.nixlore.dev> <88950.rc430636726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88966#pullrequestreview-418643646
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#discussion_r430683236
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/ardour/ardour5.nix b/pkgs/applications/audio/ardour/ardour5.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +  ];
+> +
+> +  wafConfigureFlags = [
+> +    "--optimize"
+> +    "--docs"
+> +    "--use-external-libs"
+> +    "--freedesktop"
+> +    "--with-backends=jack,alsa,dummy"
 
-Metrics still working after upgrade
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Thanks, done.
