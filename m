@@ -1,42 +1,90 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kicad: link through /lib and /share from kicad.base
-Date: Tue, 26 May 2020 08:18:01 +0000
-Message-ID: <88923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kicad: link through /lib and /share
+Date: Tue, 26 May 2020 08:18:02 +0000
+Message-ID: <88923.patch.ab08f195d95d@nixpkgs.nixlore.dev>
+In-Reply-To: <88923@nixpkgs.nixlore.dev>
+References: <88923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88923/commits/ab08f195d95da9d47f1d0851aa98ee5dc07959ab
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://discourse.nixos.org/t/7317
-and #40835
+pass through a kicad.py
+and link to it with python.pkgs.kicad
+to allow access to the bindings without pulling in the 3d models etc
 
-###### Things done
-
-- add a `kicad.py` attribute which is `toPythonModule kicad.base` (this yields the same as `kicad.base`, does it add context?)
-  - change `python.pkgs.kicad` to point to that, add `python.pkgs.kicad-unstable`
-- link through to `kicad.base`'s `/lib`
-  - exposes the python bindings and some .so files
-- link through to `kicad.base`'s `/share`
-  - exposes some `.desktop` files, `MIME` info
-    - and a whole bunch more stuff i'm not sure need to be
-- bump `kicad-unstable` to the latest version
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+linking /lib and /share should allow the same while keep kicad usable
+it also exposes .desktop files and mime info
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88923
-base-commit: 7adb91df59d6b024693c1278fdf5acfc498cbb40
+ .../science/electronics/kicad/default.nix          | 14 +++++++++++---
+ pkgs/top-level/python-packages.nix                 |  6 +++---
+ 2 files changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+index a8340a2c22c4..921ba9e90860 100644
+--- a/pkgs/applications/science/electronics/kicad/default.nix
++++ b/pkgs/applications/science/electronics/kicad/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, gnome3, wxGTK30, wxGTK31
+-, makeWrapper
++, makeWrapper, lndir
+ , gsettings-desktop-schemas, hicolor-icon-theme
+ , callPackage, callPackages
+ , librsvg, cups
+@@ -39,6 +39,8 @@ in
+ stdenv.mkDerivation rec {
+ 
+   passthru.libraries = callPackages ./libraries.nix versionConfig.libVersion;
++  # a link to this exists as python3.pkgs.[kicad|kicad-unstable]
++  passthru.py = python.pkgs.toPythonModule base;
+   base = callPackage ./base.nix {
+     inherit versions stable baseName;
+     inherit wxGTK python wxPython;
+@@ -52,12 +54,11 @@ stdenv.mkDerivation rec {
+   dontUnpack = true;
+   dontConfigure = true;
+   dontBuild = true;
+-  dontFixup = true;
+ 
+   pythonPath = optionals (scriptingSupport)
+     [ wxPython python.pkgs.six ];
+ 
+-  nativeBuildInputs = [ makeWrapper ]
++  nativeBuildInputs = [ makeWrapper lndir ]
+     ++ optionals (scriptingSupport)
+       [ python.pkgs.wrapPython ];
+ 
+@@ -109,6 +110,13 @@ stdenv.mkDerivation rec {
+     )
+   ;
+ 
++  # this should be in installPhase or postInstall...
++  fixupPhase = ''
++    mkdir -p $out/lib $out/share
++    lndir ${base}/lib $out/lib
++    lndir ${base}/share $out/share
++  '';
++
+   # can't run this for each pname
+   # stable and unstable are in the same versions.nix
+   # and kicad-small reuses stable
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d644092758a0..dd4526286345 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3181,9 +3181,9 @@ in {
+ 
+   jsonwatch = callPackage ../development/python-modules/jsonwatch { };
+ 
+-  kicad = disabledIf isPy27 (toPythonModule (pkgs.kicad.override {
+-    python3 = python;
+-  }).src);
++  # kicad's built with python3 only
++  kicad = disabledIf isPy27 pkgs.kicad.py;
++  kicad-unstable = disabledIf isPy27 pkgs.kicad-unstable.py;
+ 
+   latexcodec = callPackage ../development/python-modules/latexcodec {};
+ 
