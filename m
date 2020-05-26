@@ -1,31 +1,42 @@
-From: "Christian Mainka" <Christian.Mainka@rub.de>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] removed rafaelgg and raquelgb from maintainers
-Date: Tue, 26 May 2020 08:10:20 +0000
-Message-ID: <88922.patch.07461354d82e@nixpkgs.nixlore.dev>
-In-Reply-To: <88922@nixpkgs.nixlore.dev>
-References: <88922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kicad: link through /lib and /share from kicad.base
+Date: Tue, 26 May 2020 08:18:01 +0000
+Message-ID: <88923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88922/commits/07461354d82e6e52451f6150007bf96a822f7b20
-X-GitHub-Login: CheariX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88923
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/joplin-desktop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+https://discourse.nixos.org/t/7317
+and #40835
 
-diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-index f6b0cff5582d..6515b3132d27 100644
---- a/pkgs/applications/misc/joplin-desktop/default.nix
-+++ b/pkgs/applications/misc/joplin-desktop/default.nix
-@@ -42,7 +42,7 @@ in appimageTools.wrapType2 rec {
-     '';
-     homepage = "https://joplinapp.org";
-     license = licenses.mit;
--    maintainers = with maintainers; [ hugoreeves rafaelgg raquelgb ];
-+    maintainers = with maintainers; [ hugoreeves ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+###### Things done
+
+- add a `kicad.py` attribute which is `toPythonModule kicad.base` (this yields the same as `kicad.base`, does it add context?)
+  - change `python.pkgs.kicad` to point to that, add `python.pkgs.kicad-unstable`
+- link through to `kicad.base`'s `/lib`
+  - exposes the python bindings and some .so files
+- link through to `kicad.base`'s `/share`
+  - exposes some `.desktop` files, `MIME` info
+    - and a whole bunch more stuff i'm not sure need to be
+- bump `kicad-unstable` to the latest version
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88923
+base-commit: 7adb91df59d6b024693c1278fdf5acfc498cbb40
