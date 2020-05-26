@@ -1,37 +1,43 @@
 From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.PyMuPDF: 1.16.18 -> 1.17.0
-Date: Tue, 26 May 2020 06:41:21 +0000
-Message-ID: <88919.patch.b20b08dc8719@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] zathura-pdf-mupdf: add patch for MuPDF 1.17 support
+Date: Tue, 26 May 2020 06:41:22 +0000
+Message-ID: <88919.patch.859f1c7ddaa9@nixpkgs.nixlore.dev>
 In-Reply-To: <88919@nixpkgs.nixlore.dev>
 References: <88919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88919/commits/b20b08dc8719d5768fe0268f31ba6f4d9bd3e8ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88919/commits/859f1c7ddaa9d1ce9df00eccad2f00436ada5b36
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update for compatibility with MuPDF 1.17
 ---
- pkgs/development/python-modules/pymupdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/zathura/pdf-mupdf/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index 1625b15f2ee9..c91892585d60 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, buildPythonPackage, fetchPypi, mupdf, swig }:
- buildPythonPackage rec {
-   pname = "PyMuPDF";
--  version = "1.16.18";
-+  version = "1.17.0";
+diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+index 82c94d48068a..32a2ec420110 100644
+--- a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
++++ b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, meson, ninja, fetchurl
++{ stdenv, lib, meson, ninja, fetchurl, fetchpatch
+ , pkgconfig, zathura_core, cairo , gtk-mac-integration, girara, mupdf }:
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0gpcmmcjgwc6x4rn6nm3akiijdkpa9nahsw2x8a0i7z7kzj4firk";
-+    sha256 = "0de92a8fb65db6e661594cc5865a340a2daac3cb9bb58e030820769ece1343c1";
+ stdenv.mkDerivation rec {
+@@ -10,6 +10,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1pjwsb7zwclxsvz229fl7y2saf1pv3ifwv3ay8viqxgrp9x3z9hq";
    };
  
-   patchPhase = ''
++  patches = [
++    # compatibility with MuPDF 1.17
++    (fetchpatch {
++      url = "https://git.pwmt.org/pwmt/zathura-pdf-mupdf/-/commit/c7f341addb76d5e6fd8c24c666d8fe97c451a4cb.patch";
++      sha256 = "12rikx2j7dpngfma9x4i504w58a8xx3rc0gmyz183v19hn54c075";
++    })
++  ];
++
+   nativeBuildInputs = [ meson ninja pkgconfig ];
+ 
+   buildInputs = [
