@@ -1,17 +1,29 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: fix kernel config options
-Date: Tue, 26 May 2020 15:28:05 +0000
-Message-ID: <88946.c634097498@nixpkgs.nixlore.dev>
-In-Reply-To: <88946@nixpkgs.nixlore.dev>
-References: <88946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mfc9332cdw: init at 1.1.3-0/1.1.4-0
+Date: Tue, 26 May 2020 15:32:34 +0000
+Message-ID: <88914.rc430504873@nixpkgs.nixlore.dev>
+In-Reply-To: <88914.patch.71d26e490962@nixpkgs.nixlore.dev>
+References: <88914@nixpkgs.nixlore.dev> <88914.patch.71d26e490962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#issuecomment-634097498
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88914#discussion_r430504873
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, great, I hadn't noticed that.
-I'll rebase this on top of staging with only the config option changes.
-Some of the config changes I made seem to be more accurate than what's on #84032.
+> diff --git a/pkgs/misc/cups/drivers/brother/mfc9332cdw/default.nix b/pkgs/misc/cups/drivers/brother/mfc9332cdw/default.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +      rm -r $out/var/tmp
+> +    '';
+> +
+> +    cleanPhase = ''
+> +      make -C brcupsconfig/ clean
+> +    '';
+> +
+> +    meta = {
+
+```suggestion
+    meta = with lib; {
+```
