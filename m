@@ -1,27 +1,33 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
-Date: Tue, 26 May 2020 23:33:21 +0000
-Message-ID: <88950.rc430763318@nixpkgs.nixlore.dev>
-In-Reply-To: <88950.rc430721724@nixpkgs.nixlore.dev>
-References: <88950@nixpkgs.nixlore.dev> <88950.rc430721724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat: 0.15.1 -> 0.15.3
+Date: Tue, 26 May 2020 23:34:32 +0000
+Message-ID: <88991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#discussion_r430763318
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88991
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-> @@ -54,25 +61,25 @@ let
-> [...]
->  in stdenv.mkDerivation rec {
->    name = "ardour-${tag}";
->  
->    src = fetchgit {
->      url = "git://git.ardour.org/ardour/ardour.git";
-> -    rev = "ae0dcdc0c5d13483271065c360e378202d20170a";
-> -    sha256 = "0mla5lm51ryikc2rrk53max2m7a5ds6i1ai921l2h95wrha45nkr";
-> +    rev = "360c81b815efe1e7b117ad6f96f8493f675d51bf";
+###### Motivation for this change
+https://github.com/sharkdp/bat/releases/tag/v0.15.2
+https://github.com/sharkdp/bat/releases/tag/v0.15.3
 
-done
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88991
+base-commit: 4c8c8885c3c1a73b9acbd4d4ab3d5b202e768c7c
