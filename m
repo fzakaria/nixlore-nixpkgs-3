@@ -1,67 +1,71 @@
 From: "Ben Sima" <ben@bsima.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] shen-sources: init at 22.3
-Date: Tue, 26 May 2020 04:32:41 +0000
-Message-ID: <88915.patch.5303493efc24@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] shen-sbcl: init at 3.0.3
+Date: Tue, 26 May 2020 04:32:42 +0000
+Message-ID: <88915.patch.12ce76d7a551@nixpkgs.nixlore.dev>
 In-Reply-To: <88915@nixpkgs.nixlore.dev>
 References: <88915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88915/commits/5303493efc24660810924ba6040b99a5a5c4782f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88915/commits/12ce76d7a55112754e8fe9d50afcee59bb9955cc
 X-GitHub-Login: bsima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/shen-sources/default.nix     | 28 +++++++++++++++++++
+ .../interpreters/shen-sbcl/default.nix        | 32 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/interpreters/shen-sources/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/interpreters/shen-sbcl/default.nix
 
-diff --git a/pkgs/development/interpreters/shen-sources/default.nix b/pkgs/development/interpreters/shen-sources/default.nix
+diff --git a/pkgs/development/interpreters/shen-sbcl/default.nix b/pkgs/development/interpreters/shen-sbcl/default.nix
 new file mode 100644
-index 000000000000..42376689f545
+index 000000000000..55389d9b71db
 --- /dev/null
-+++ b/pkgs/development/interpreters/shen-sources/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/interpreters/shen-sbcl/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv
 +, fetchurl
++, shen-sources
++, sbcl
 +}:
 +
 +stdenv.mkDerivation rec {
-+  name = "shen-sources-${version}";
-+  version = "22.3";
-+
++  name = "shen-sbcl-${version}";
++  version = "3.0.3";
 +  src = fetchurl {
-+    url = "https://github.com/Shen-Language/shen-sources/releases/download/shen-${version}/ShenOSKernel-${version}.tar.gz";
-+    sha256 = "16jaliga3bia0f8c8ja1y22wanbnbriv31qfqdc87a4p4dx9c77q";
++    url = "https://github.com/Shen-Language/shen-cl/releases/download/v${version}/shen-cl-v${version}-sources.tar.gz";
++    sha256 = "0mc10jlrxqi337m6ngwbr547zi4qgk69g1flz5dsddjy5x41j0yz";
 +  };
-+
-+  buildInputs = [];
-+  buildPhase = "";
++  buildInputs = [
++    sbcl shen-sources
++  ];
++  buildPhase = ''
++    ln -s ${shen-sources} kernel
++    make sbcl
++  '';
 +  installPhase = ''
 +    mkdir -p $out
-+    cp . $out -R
++    install -m755 -D bin/sbcl/shen $out/bin/shen-sbcl
 +  '';
-+
 +  meta = with stdenv.lib; {
 +    homepage = https://shenlanguage.org;
-+    description = "Source code for the Shen Language";
++    description = "Port of Shen running on Steel Bank Common Lisp";
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ bsima ];
 +    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 062e5bc97bc1..13c076812ff3 100644
+index 13c076812ff3..945bb3196c6b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -6587,6 +6587,8 @@ in
  
    schema2ldif = callPackage ../tools/text/schema2ldif { };
  
-+  shen-sources = callPackage ../development/interpreters/shen-sources { };
++  shen-sbcl = callPackage ../development/interpreters/shen-sbcl { };
 +
-   shocco = callPackage ../tools/text/shocco { };
+   shen-sources = callPackage ../development/interpreters/shen-sources { };
  
-   shopify-themekit = callPackage ../development/web/shopify-themekit { };
+   shocco = callPackage ../tools/text/shocco { };
