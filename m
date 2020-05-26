@@ -1,33 +1,78 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deepin.{go-dbus-generator;dbus-factory}: remove
-Date: Tue, 26 May 2020 16:06:24 +0000
-Message-ID: <88954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deepin.go-dbus-generator: remove
+Date: Tue, 26 May 2020 16:06:25 +0000
+Message-ID: <88954.patch.7dbf35e3c448@nixpkgs.nixlore.dev>
+In-Reply-To: <88954@nixpkgs.nixlore.dev>
+References: <88954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88954/commits/7dbf35e3c448598c379da10d70ea286613e923e4
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-They have been archived upstream and no other package really depends on them.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It has been archived upstream and no other package currently depends
+on it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88954
-base-commit: 72066757c8bd31cc592914cb944f8d7da569d741
+ pkgs/desktops/deepin/default.nix              |  1 -
+ .../deepin/go-dbus-generator/default.nix      | 38 -------------------
+ 2 files changed, 39 deletions(-)
+ delete mode 100644 pkgs/desktops/deepin/go-dbus-generator/default.nix
+
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index 8d33ac154afa..001d49f447ae 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -50,7 +50,6 @@ let
+     dtkwidget = callPackage ./dtkwidget { };
+     dtkwm = callPackage ./dtkwm { };
+     go-dbus-factory = callPackage ./go-dbus-factory { };
+-    go-dbus-generator = callPackage ./go-dbus-generator { };
+     go-gir-generator = callPackage ./go-gir-generator { };
+     go-lib = callPackage ./go-lib { };
+     qcef = callPackage ./qcef { };
+diff --git a/pkgs/desktops/deepin/go-dbus-generator/default.nix b/pkgs/desktops/deepin/go-dbus-generator/default.nix
+deleted file mode 100644
+index d0b2d8c07e67..000000000000
+--- a/pkgs/desktops/deepin/go-dbus-generator/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ stdenv
+-, fetchFromGitHub
+-, go
+-, go-lib
+-, deepin
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "go-dbus-generator";
+-  version = "5.0.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "linuxdeepin";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "17rzicqizyyrhjjf4rild7py1cyd07b2zdcd9nabvwn4gvj6lhfb";
+-  };
+-
+-  nativeBuildInputs = [
+-    go
+-    go-lib
+-  ];
+-
+-  makeFlags = [
+-    "PREFIX=${placeholder "out"}"
+-    "GOCACHE=$(TMPDIR)/go-cache"
+-  ];
+-
+-  passthru.updateScript = deepin.updateScript { inherit pname version src; };
+-
+-  meta = with stdenv.lib; {
+-    description = "Convert dbus interfaces to go-lang or qml wrapper code";
+-    homepage = "https://github.com/linuxdeepin/go-dbus-generator";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ romildo ];
+-  };
+-}
