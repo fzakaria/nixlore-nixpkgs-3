@@ -1,19 +1,15 @@
-From: "foxit64" <foxit64@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dstask: init at 0.18
-Date: Mon, 25 May 2020 08:00:05 +0000
-Message-ID: <87383.r417528874@nixpkgs.nixlore.dev>
-In-Reply-To: <87383@nixpkgs.nixlore.dev>
-References: <87383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.7.92 -> 1.8.90
+Date: Tue, 26 May 2020 10:15:02 +0000
+Message-ID: <87162.c633937108@nixpkgs.nixlore.dev>
+In-Reply-To: <87162@nixpkgs.nixlore.dev>
+References: <87162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87383#pullrequestreview-417528874
-X-GitHub-Login: foxit64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87162#issuecomment-633937108
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: foxit64 <foxit64@users.noreply.github.com>
+I guess this can be closed, #87277 was merged.
