@@ -1,27 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Ubertooth package and module
-Date: Tue, 26 May 2020 09:33:34 +0000
-Message-ID: <87750.rc430281636@nixpkgs.nixlore.dev>
-In-Reply-To: <87750.rc430266076@nixpkgs.nixlore.dev>
-References: <87750@nixpkgs.nixlore.dev> <87750.rc430266076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bazel 3
+Date: Tue, 26 May 2020 21:29:55 +0000
+Message-ID: <87726.c634289956@nixpkgs.nixlore.dev>
+In-Reply-To: <87726@nixpkgs.nixlore.dev>
+References: <87726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87750#discussion_r430281636
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87726#issuecomment-634289956
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/ubertooth/default.nix b/pkgs/applications/radio/ubertooth/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "1da5fsjwc5szclq6h5wznvgwikd1qqv8gbmv38h0fpc12lwn85c4";
-> +  };
-> +
-> +  sourceRoot = "source/host";
-> +
-> +  nativeBuildInputs = [ cmake pkgconfig ];
-> +  buildInputs = [ bluez libbtbb libpcap libusb1 ];
-
-The updated PR should now contain `CoreBluetooth` and `IOBluetooth` for Darwin. However, I have no idea if this does the trick.
+@Profpatsch That patch would require changing all the hashes of the fetch derivations in packages that use `build-bazel-package`, which is required for Bazel version updates as well - this is the only reason I thought it might be worth doing these at the same time.
