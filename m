@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_linux=5Frpi,_rasperrypifw:_1.20190925_=E2=86=92?= =?utf-8?q?_1.20200212,_raspberrypiWirelessFirmware:_2019-08-16_=E2=86=92_?= =?utf-8?q?2020-04-17?=
-Date: Tue, 26 May 2020 02:31:22 +0000
-Message-ID: <88059.c633776213@nixpkgs.nixlore.dev>
-In-Reply-To: <88059@nixpkgs.nixlore.dev>
-References: <88059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: 1.21.0 -> 2.4.0
+Date: Tue, 26 May 2020 05:20:22 +0000
+Message-ID: <88456.c633812773@nixpkgs.nixlore.dev>
+In-Reply-To: <88456@nixpkgs.nixlore.dev>
+References: <88456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88059#issuecomment-633776213
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88456#issuecomment-633812773
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meanwhile I'm on 5.6.10 and WLAN is still thoroughly broken. The firmware of this radio is probably beyond repair.
+> at a minimum we need virtualenv bumped first to v20
+
+That’s happened now (#88613).
+
+> also I'm not sure how nixpkgs supports different version in `nixpkgs.python27Packages` and in python3
+
+I don’t think there’s any reason we need to continue supporting `python27Packages.pre-commit`.
