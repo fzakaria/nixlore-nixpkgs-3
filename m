@@ -1,30 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/haproxy: add reloading support, use upstream service hardening
-Date: Tue, 26 May 2020 09:14:41 +0000
-Message-ID: <88434.rc430270200@nixpkgs.nixlore.dev>
-In-Reply-To: <88434.patch.c784d3ab76e8@nixpkgs.nixlore.dev>
-References: <88434@nixpkgs.nixlore.dev> <88434.patch.c784d3ab76e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libressl: add 3.1.3, default to it, remove 2.9
+Date: Tue, 26 May 2020 10:04:15 +0000
+Message-ID: <88195.c633932440@nixpkgs.nixlore.dev>
+In-Reply-To: <88195@nixpkgs.nixlore.dev>
+References: <88195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88434#discussion_r430270200
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88195#issuecomment-633932440
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/haproxy.nix b/nixos/tests/haproxy.nix
-> @@ -43,5 +45,12 @@ import ./make-test-python.nix ({ pkgs, ...}: {
->      assert "haproxy_process_pool_allocated_bytes" in machine.succeed(
->          "curl -k http://localhost:80/metrics"
->      )
-> +
-> +    with subtest("reload"):
-> +        machine.succeed("systemctl reload haproxy")
-> +        sleep(1)
+> Perhaps it'll be best to change wasm-pack to use openssl in a different PR, so then the maintainer of wasm will stay focused.
 
-```suggestion
-        # wait some time to ensure the following request hits the reloaded nginx
-        machine.sleep(5)
+There's an upstream issue for wasm-pack with openssl, as indicated by the comment in wasm's default.nix: https://github.com/rustwasm/wasm-pack/issues/650
+
+I'm taking my words back. An even cleaner solution, would be this:
+
+```diff
+diff --git i/pkgs/top-level/all-packages.nix w/pkgs/top-level/all-packages.nix
+index 548b09a6849..8ff32d7fc92 100644
+--- i/pkgs/top-level/all-packages.nix
++++ w/pkgs/top-level/all-packages.nix
+@@ -26174,6 +26174,7 @@ in
+   wasmer = callPackage ../development/interpreters/wasmer { };
+ 
+   wasm-pack = callPackage ../development/tools/wasm-pack {
++    libressl = libressl_3_0;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
 ```
 
-I propose to even sleep a bit longer.
+Which will even reduce by 1 the amount of packages ofborg will detect as affected by this change.
