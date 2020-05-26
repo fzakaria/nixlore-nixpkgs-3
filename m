@@ -1,35 +1,38 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] MuPDF: 1.16.1 -> 1.17, PyMuPDF: 1.16.18 -> 1.17.0, llpp: v31 -> v32, zathura: patch for muPDF 1.17
-Date: Tue, 26 May 2020 06:41:19 +0000
-Message-ID: <88919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mupdf: 1.16.1 -> 1.17.0
+Date: Tue, 26 May 2020 06:41:20 +0000
+Message-ID: <88919.patch.c2e576b1986c@nixpkgs.nixlore.dev>
+In-Reply-To: <88919@nixpkgs.nixlore.dev>
+References: <88919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88919/commits/c2e576b1986c48487159b8135efeecda839d4a4e
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-MuPDF version bump including downstream updates due to API changes. Bundled in a single PR to avoid intermediate breakage on master.
-
-Supersedes/Includes https://github.com/NixOS/nixpkgs/pull/87238
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 88919"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit f51b59383bdb13d70cc564e904baeacb75dc95c3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88919
-base-commit: 19e939d98e204c94561b95dc23803d58bde99ab9
+ pkgs/applications/misc/mupdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 34ada062c717..61eb32bbd5cd 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -13,12 +13,12 @@ let
+ 
+ 
+ in stdenv.mkDerivation rec {
+-  version = "1.16.1";
++  version = "1.17.0";
+   pname = "mupdf";
+ 
+   src = fetchurl {
+     url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
+-    sha256 = "0iz4ickj52fxjp8crg573kjrl4viq279g589isdpgpckslysf7g7";
++    sha256 = "13nl9nrcx2awz9l83mlv2psi1lmn3hdnfwxvwgwiwbxlkjl3zqq0";
+   };
+ 
+   patches =
