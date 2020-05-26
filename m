@@ -1,15 +1,25 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "ConradMearns" <ConradMearns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' of https://github.com/NixOS/nixpkgs into usql
-Date: Tue, 26 May 2020 00:09:22 +0000
-Message-ID: <88909.patch.bd27ebd63db8@nixpkgs.nixlore.dev>
-In-Reply-To: <88909@nixpkgs.nixlore.dev>
-References: <88909@nixpkgs.nixlore.dev>
+Subject: Python - huggingface's neuralcoref for spaCy
+Date: Tue, 26 May 2020 00:10:38 +0000
+Message-ID: <88910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88909/commits/bd27ebd63db845230711727450a4c86e35301974
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88910
+X-GitHub-Login: ConradMearns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bd27ebd63db845230711727450a4c86e35301974 is a merge and has no patch of its own.]
+**Project description**
+NeuralCoref is a pipeline extension for spaCy 2.1+ which annotates and resolves coreference clusters using a neural network. 
+
+**Metadata**
+Related to  #87059
+
+* homepage URL: https://github.com/huggingface/neuralcoref
+* source URL: https://github.com/huggingface/neuralcoref
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88910
