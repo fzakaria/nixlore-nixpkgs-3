@@ -1,25 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
-Date: Tue, 26 May 2020 22:38:58 +0000
-Message-ID: <88950.rc430745888@nixpkgs.nixlore.dev>
-In-Reply-To: <88950.rc430721662@nixpkgs.nixlore.dev>
-References: <88950@nixpkgs.nixlore.dev> <88950.rc430721662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idris2: 0.2.0-840e020 -> 0.2.0
+Date: Tue, 26 May 2020 22:41:19 +0000
+Message-ID: <88989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#discussion_r430745888
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88989
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-> @@ -54,25 +61,25 @@ let
->    # "git describe" when _not_ on an annotated tag(!): MAJOR.MINOR-REV-HASH.
->  
->    # Version to build.
-> -  tag = "5.12";
-> +  tag = "6.0";
->  in stdenv.mkDerivation rec {
->    name = "ardour-${tag}";
+###### Motivation for this change
+* Upgrade to release version of idris2
+* Add config for proper testing phase
 
-If you are talking about nix-env, for your current PR it will parse `name` to extract the name of the software, it will find "ardour" and will do the same replacement. If you don't want this to happen, you need to set `pname = "ardour6"` for the new version and/or `pname = "ardour5"` for the old one. In any case, use of `name` attribute is mostly deprecated.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88989
+base-commit: 4c8c8885c3c1a73b9acbd4d4ab3d5b202e768c7c
