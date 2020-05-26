@@ -1,32 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.qcef: 1.1.7 -> 1.1.8
-Date: Tue, 26 May 2020 18:26:32 +0000
-Message-ID: <88960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.qcef: 1.1.7 -> 1.1.8
+Date: Tue, 26 May 2020 18:26:33 +0000
+Message-ID: <88960.patch.a57c17cb5bd6@nixpkgs.nixlore.dev>
+In-Reply-To: <88960@nixpkgs.nixlore.dev>
+References: <88960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88960/commits/a57c17cb5bd627d1dfaf47b8e0e920f1f1c97dc4
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.1.8](https://github.com/linuxdeepin/qcef/releases)
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88960
-base-commit: 72066757c8bd31cc592914cb944f8d7da569d741
+ pkgs/desktops/deepin/qcef/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/deepin/qcef/default.nix b/pkgs/desktops/deepin/qcef/default.nix
+index fb6bb89d9393..c37915377d88 100644
+--- a/pkgs/desktops/deepin/qcef/default.nix
++++ b/pkgs/desktops/deepin/qcef/default.nix
+@@ -64,14 +64,14 @@ let
+ in
+ mkDerivation rec {
+   pname = "qcef";
+-  version = "1.1.7";
++  version = "1.1.8";
+ 
+   srcs = [
+     (fetchFromGitHub {
+       owner = "linuxdeepin";
+       repo = pname;
+       rev = version;
+-      sha256 = "1x0vb4nkfa1lq0nh6iqpxfvsqmb6qfn305pbc92bsqpgiqd7jvb1";
++      sha256 = "14a33af1h3wj3yph080c1ri3m27bqj1v1k0jdqc63x7c3smnpwfk";
+       name = pname;
+     })
+     (fetchFromGitHub {
