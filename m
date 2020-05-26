@@ -1,27 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jtcoolen" <jtcoolen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Declare several versions of OCamlformat
-Date: Tue, 26 May 2020 10:10:30 +0000
-Message-ID: <88799.rc430303001@nixpkgs.nixlore.dev>
-In-Reply-To: <88799.patch.bd1212313a2f@nixpkgs.nixlore.dev>
-References: <88799@nixpkgs.nixlore.dev> <88799.patch.bd1212313a2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphql_ppx: init at 0.7.1
+Date: Tue, 26 May 2020 10:15:50 +0000
+Message-ID: <88931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88799#discussion_r430303001
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88931
+X-GitHub-Login: jtcoolen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
-> @@ -25,11 +56,49 @@ with ocamlPackages; buildDunePackage rec {
-> [...]
->      menhir
->    ];
-> +in
-> +
-> +rec {
-> +  ocamlformat_0_11_0 = mkOCamlformat {
-> +    version = "0.11.0";
-> +    url = "https://github.com/ocaml-ppx/ocamlformat/archive/0.11.0.tar.gz";
+###### Motivation for this change
+GraphQL PPX rewriter for Bucklescript/ReasonML written in ReasonML.
+See: https://github.com/reasonml-community/graphql_ppx
 
-This URL is not good for `fetchurl` (the archive is dynamically generated and its hash may change).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88931
+base-commit: be483c8c6c00dd9bfe5e9c835d7405d57f89a57f
