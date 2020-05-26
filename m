@@ -1,17 +1,15 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pytorch-metric-learning: init at 0.9.81
-Date: Tue, 26 May 2020 01:09:14 +0000
-Message-ID: <80458.r417916094@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2020 01:09:15 +0000
+Message-ID: <80458.merged.1590455355@nixpkgs.nixlore.dev>
 In-Reply-To: <80458@nixpkgs.nixlore.dev>
 References: <80458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80458#pullrequestreview-417916094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80458
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+Merged into master as 82fbcf6ac370e16f362b29df3c7babca36bf032a.
