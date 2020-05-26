@@ -1,17 +1,38 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joplin-desktop: 1.0.201 -> 1.0.216
-Date: Tue, 26 May 2020 20:02:40 +0000
-Message-ID: <88922.c634249094@nixpkgs.nixlore.dev>
-In-Reply-To: <88922@nixpkgs.nixlore.dev>
-References: <88922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deepin.qt5dxcb-plugin: 5.0.1 -> 5.0.11
+Date: Tue, 26 May 2020 20:04:11 +0000
+Message-ID: <88969.c634249723@nixpkgs.nixlore.dev>
+In-Reply-To: <88969@nixpkgs.nixlore.dev>
+References: <88969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88922#issuecomment-634249094
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88969#issuecomment-634249723
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     * impossible to go back.
+Result of `nixpkgs-review pr 88969` [1](https://github.com/Mic92/nixpkgs-review)
 
-If you have it synchronized to a server, you can throw away your config and start over, with an older version.
+  11 packages built:
+- deepin.dde-control-center
+
+- deepin.dde-file-manager
+
+- deepin.dde-kwin
+
+- deepin.deepin-image-viewer
+
+- deepin.deepin-menu
+
+- deepin.deepin-screenshot
+
+- deepin.deepin-shortcut-viewer
+
+- deepin.deepin-terminal
+
+- deepin.qt5integration
+
+- deepin.qt5platform-plugins
+
+- deepin.startdde
