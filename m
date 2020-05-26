@@ -1,45 +1,74 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pick-colour-picker: icon missing
-Date: Tue, 26 May 2020 15:08:13 +0000
-Message-ID: <78484.c634085242@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2020 15:51:23 +0000
+Message-ID: <78484.c634112433@nixpkgs.nixlore.dev>
 In-Reply-To: <78484@nixpkgs.nixlore.dev>
 References: <78484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78484#issuecomment-634085242
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78484#issuecomment-634112433
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it should also work with nix run.
-
-I agree, sounds like it's wrapping related - on my system:
+On my system:
 
 ```
-$ echo $XDG_DATA_DIRS | sed 's/:/\n/g'
-/nix/store/hypvzdxqbdkc2bilp42ldbk1a9xk04h5-gtk+3-3.24.20/share/gsettings-schemas/gtk+3-3.24.20
-/nix/store/vhc7j53yqsvrr35whr178bh7spxpan6n-gsettings-desktop-schemas-3.36.1/share/gsettings-schemas/gsettings-desktop-schemas-3.36.1
-/home/doron/.local/share/flatpak/exports/share
-/var/lib/flatpak/exports/share
-/home/doron/.nix-profile/share
-/etc/profiles/per-user/doron/share
+[davidak@nixos:~]$ echo $XDG_DATA_DIRS | sed 's/:/\n/g'
+/nix/store/r83h6pbqanjmj52asvddnmd3rj3lqv85-elementary-terminal-5.5.2/share
+/nix/store/8pygfc7lj4ha9lqrwmnz1mqxw8mxif91-gtk+3-3.24.13/share/gsettings-schemas/gtk+3-3.24.13
+/nix/store/7k46faqlr4gffdyksffrhllp9vav95i5-gsettings-desktop-schemas-3.34.0/share/gsettings-schemas/gsettings-desktop-schemas-3.34.0
+/nix/store/8pygfc7lj4ha9lqrwmnz1mqxw8mxif91-gtk+3-3.24.13/share/gsettings-schemas/gtk+3-3.24.13
+/nix/store/7k46faqlr4gffdyksffrhllp9vav95i5-gsettings-desktop-schemas-3.34.0/share/gsettings-schemas/gsettings-desktop-schemas-3.34.0
+/nix/store/r83h6pbqanjmj52asvddnmd3rj3lqv85-elementary-terminal-5.5.2/share/gsettings-schemas/elementary-terminal-5.5.2
+/nix/store/8pygfc7lj4ha9lqrwmnz1mqxw8mxif91-gtk+3-3.24.13/share
+/nix/store/zsgxlrvvxgidrqxfc7bpd8jj1jd1yhk1-elementary-icon-theme-5.2.0/share
+/nix/store/sawis0vr4nl10rmywv7l7dd3ckk8dzzb-hicolor-icon-theme-0.17/share
+/nix/store/x05pg0pz44jb4kvfsmlziayx6qcq07x4-granite-5.3.1/share
+/nix/store/gaf8cpbad72gc7phr39x0zdaw3fx21aa-cups-2.3.3/share
+/nix/store/8pygfc7lj4ha9lqrwmnz1mqxw8mxif91-gtk+3-3.24.13/share
+/nix/store/zsgxlrvvxgidrqxfc7bpd8jj1jd1yhk1-elementary-icon-theme-5.2.0/share
+/nix/store/sawis0vr4nl10rmywv7l7dd3ckk8dzzb-hicolor-icon-theme-0.17/share
+/nix/store/x05pg0pz44jb4kvfsmlziayx6qcq07x4-granite-5.3.1/share
+/nix/store/gaf8cpbad72gc7phr39x0zdaw3fx21aa-cups-2.3.3/share
+/nix/store/sy1frpj8d21kyqrsnwixsmy4d7q0idag-elementary-dock-unstable-2020-02-28/share
+/nix/store/8pygfc7lj4ha9lqrwmnz1mqxw8mxif91-gtk+3-3.24.13/share/gsettings-schemas/gtk+3-3.24.13
+/nix/store/7k46faqlr4gffdyksffrhllp9vav95i5-gsettings-desktop-schemas-3.34.0/share/gsettings-schemas/gsettings-desktop-schemas-3.34.0
+/nix/store/8pygfc7lj4ha9lqrwmnz1mqxw8mxif91-gtk+3-3.24.13/share/gsettings-schemas/gtk+3-3.24.13
+/nix/store/7k46faqlr4gffdyksffrhllp9vav95i5-gsettings-desktop-schemas-3.34.0/share/gsettings-schemas/gsettings-desktop-schemas-3.34.0
+/nix/store/sy1frpj8d21kyqrsnwixsmy4d7q0idag-elementary-dock-unstable-2020-02-28/share/gsettings-schemas/elementary-dock-unstable-2020-02-28
+/nix/store/rlsg858xy4bjn5y7g97nwnl0whzlqq58-elementary-session-settings-5.0.3/share
+/home/davidak/.nix-profile/share
+/etc/profiles/per-user/davidak/share
 /nix/var/nix/profiles/default/share
 /run/current-system/sw/share
+/nix/store/gsq1nqc444yrxp2lpmmvf3sci9d9vg33-pantheon-agent-geoclue2-1.0.4/share/gsettings-schemas/pantheon-agent-geoclue2-1.0.4
+/nix/store/ycdig389kh1pzknhwl9lfgzmrxq46qd1-gnome-session-3.34.2/share
+/nix/store/7k46faqlr4gffdyksffrhllp9vav95i5-gsettings-desktop-schemas-3.34.0/share/gsettings-schemas/gsettings-desktop-schemas-3.34.0
+/nix/store/7k46faqlr4gffdyksffrhllp9vav95i5-gsettings-desktop-schemas-3.34.0/share/gsettings-schemas/gsettings-desktop-schemas-3.34.0
+/nix/store/8pygfc7lj4ha9lqrwmnz1mqxw8mxif91-gtk+3-3.24.13/share/gsettings-schemas/gtk+3-3.24.13
+/nix/store/8pygfc7lj4ha9lqrwmnz1mqxw8mxif91-gtk+3-3.24.13/share/gsettings-schemas/gtk+3-3.24.13
+/nix/store/m8b41yjr2ws8r0ajbmv76bx1lj22wjgj-gnome-settings-daemon-3.34.2/share/gsettings-schemas/gnome-settings-daemon-3.34.2
+/nix/store/m8b41yjr2ws8r0ajbmv76bx1lj22wjgj-gnome-settings-daemon-3.34.2/share/gsettings-schemas/gnome-settings-daemon-3.34.2
+/nix/store/7k46faqlr4gffdyksffrhllp9vav95i5-gsettings-desktop-schemas-3.34.0/share/gsettings-schemas/gsettings-desktop-schemas-3.34.0
+/nix/store/7k46faqlr4gffdyksffrhllp9vav95i5-gsettings-desktop-schemas-3.34.0/share/gsettings-schemas/gsettings-desktop-schemas-3.34.0
+/nix/store/8pygfc7lj4ha9lqrwmnz1mqxw8mxif91-gtk+3-3.24.13/share/gsettings-schemas/gtk+3-3.24.13
+/nix/store/8pygfc7lj4ha9lqrwmnz1mqxw8mxif91-gtk+3-3.24.13/share/gsettings-schemas/gtk+3-3.24.13
+/nix/store/m8b41yjr2ws8r0ajbmv76bx1lj22wjgj-gnome-settings-daemon-3.34.2/share/gsettings-schemas/gnome-settings-daemon-3.34.2
+/nix/store/m8b41yjr2ws8r0ajbmv76bx1lj22wjgj-gnome-settings-daemon-3.34.2/share/gsettings-schemas/gnome-settings-daemon-3.34.2
+/nix/store/ycdig389kh1pzknhwl9lfgzmrxq46qd1-gnome-session-3.34.2/share/gsettings-schemas/gnome-session-3.34.2
+/nix/store/ycdig389kh1pzknhwl9lfgzmrxq46qd1-gnome-session-3.34.2/share/gsettings-schemas/gnome-session-3.34.2
+/nix/store/a0ylbfr77ykpmvl92fyjwfz5ibqhzl9y-gnome-shell-3.34.4/share
 ```
 
-And in `/run/current-system/sw/share`, I have:
-
 ```
-$ ls -l /run/current-system/sw/share/icons
-total 12
-lrwxrwxrwx 1 root root  89 Jan  1  1970 Adwaita -> /nix/store/r0j7nv84y8dvnk52xxkv0iyrkrdn5wnh-adwaita-icon-theme-3.36.1/share/icons/Adwaita
-lrwxrwxrwx 1 root root  82 Jan  1  1970 breeze -> /nix/store/zjcbpvqamdvwfa3cggzdy3h7x0n3xsqz-breeze-icons-5.68.0/share/icons/breeze
-lrwxrwxrwx 1 root root  87 Jan  1  1970 breeze-dark -> /nix/store/zjcbpvqamdvwfa3cggzdy3h7x0n3xsqz-breeze-icons-5.68.0/share/icons/breeze-dark
-dr-xr-xr-x 1 root root 250 Jan  1  1970 hicolor
-dr-xr-xr-x 1 root root  62 Jan  1  1970 locolor
-dr-xr-xr-x 1 root root   0 Jan  1  1970 pdfsam-basic.svg
-dr-xr-xr-x 1 root root  40 Jan  1  1970 scalable
+[davidak@nixos:~]$ ls -l /run/current-system/sw/share/icons
+total 16
+dr-xr-xr-x  2 root root 4096 Jan  1  1970 Adwaita
+lrwxrwxrwx  1 root root   94 Jan  1  1970 elementary -> /nix/store/zsgxlrvvxgidrqxfc7bpd8jj1jd1yhk1-elementary-icon-theme-5.2.0/share/icons/elementary
+dr-xr-xr-x 23 root root 4096 Jan  1  1970 hicolor
+dr-xr-xr-x  3 root root 4096 Jan  1  1970 HighContrast
 ```
 
-So I suspect the icons are loaded from there. If we'd wrap pick-colour-picker properly we wouldn't encounter this, but that's impossible with our current wrapping methods, if you ask me. Anyway, I added this to my TODO for [my declarative wrappers enhancement](https://github.com/NixOS/nixpkgs/pull/85103) and I'll write an RFC someday for this, examplifying this issue.
+No `breeze-icons` but it still works. And that should also be accessible in nix shell, but packages should also work in pure shell.
