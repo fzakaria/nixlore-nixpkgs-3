@@ -1,29 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Tue, 26 May 2020 14:13:52 +0000
-Message-ID: <88767.rc430444839@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.rc429633084@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.rc429633084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displaycal: 3.5 -> 3.8.9.3
+Date: Tue, 26 May 2020 14:29:27 +0000
+Message-ID: <88889.c634061164@nixpkgs.nixlore.dev>
+In-Reply-To: <88889@nixpkgs.nixlore.dev>
+References: <88889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r430444839
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88889#issuecomment-634061164
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    libxkbcommon
-> +  ];
-> +
-> +  cargoSha256 = "1fkhj4i2l2hdk9wvld6ryvnm1mxfwx3s555r7n42pg9f5namn1sr";
-> +
-> +  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
-> +
-> +  configurePhase = "meson . _build/";
+First off, i do not own a calibration device. Since i was asked, i am doing a review as far as i can. 
+I checked it out with `nixpkgs-review pr --eval local 88889`, and started it in the resulting shell with `displaycal`.
 
-Oh, did not notice this is `buildRustPackage`. In that case you need to set the phases to `null` to use the ones from `stdenv.mkDerivation`, see e.g. fractal expression:
+Result of nixpkgs-review
+1 package built:
+displaycal
 
-https://github.com/NixOS/nixpkgs/blob/612d330c67e3b24625c2707edd0b29dfe08a8483/pkgs/applications/networking/instant-messengers/fractal/default.nix#L75-L79
+Application started without significant errors, at least did not stop execution.
+`ImportError: No module named faulthandler`, probably when handling this warning:
+`Warning: org.freedesktop.DBus.Error.ServiceUnknown: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ColorManager was not provided by any .service files: org.freedesktop.ColorManager` which does not surprise since i am running on sway and do not have the x11 `colord` service running.
+
+Next were some warnings about missing app icons (the one, that represent the displaycal application), but i couldn't care less about these.
+
+I clicked around (as far as it goes without calibration device) and so far everything works.
+
+Good job, thanks @paperdigits
