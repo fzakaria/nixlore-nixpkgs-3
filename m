@@ -1,17 +1,33 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: fix kernel config options
-Date: Tue, 26 May 2020 15:41:35 +0000
-Message-ID: <88946.c634106091@nixpkgs.nixlore.dev>
-In-Reply-To: <88946@nixpkgs.nixlore.dev>
-References: <88946@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_coqPackages.Verdi:_20190202_=E2=86=92_20200131?=
+Date: Tue, 26 May 2020 15:42:49 +0000
+Message-ID: <88947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#issuecomment-634106091
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88947
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @teto Done, let me know if I should do anything else.
+###### Motivation for this change
 
-Note: I've mostly used https://cateee.net/lkddb/web-lkddb/ to figure out kernel version constraints.
+Compatibility with Coq ≥ 8.10
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88947
+base-commit: 72066757c8bd31cc592914cb944f8d7da569d741
