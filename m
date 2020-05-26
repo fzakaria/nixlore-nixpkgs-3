@@ -1,34 +1,35 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "aciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] navidrome: init at 0.23.1
-Date: Tue, 26 May 2020 09:16:46 +0000
-Message-ID: <88928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: added aciceri
+Date: Tue, 26 May 2020 09:16:47 +0000
+Message-ID: <88928.patch.a04315f38b05@nixpkgs.nixlore.dev>
+In-Reply-To: <88928@nixpkgs.nixlore.dev>
+References: <88928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88928/commits/a04315f38b0557f32e62dedcce45deae943e8539
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Because it's a nice application
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-This is my first pull request, hope that I've done everything correctly. Tell me if there are problems.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88928
-base-commit: 740fa4dc5b326f98a5e7cc5d0b590e9803287889
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b7ee71285138..593ae3f1bbd9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -139,6 +139,12 @@
+     githubId = 1517066;
+     name = "Aiken Cairncross";
+   };
++  aciceri = {
++    name = "Andrea Ciceri";
++    email = "andrea.ciceri@autistici.org";
++    github = "aciceri";
++    githubId = 2318843;
++  };
+   acowley = {
+     email = "acowley@gmail.com";
+     github = "acowley";
