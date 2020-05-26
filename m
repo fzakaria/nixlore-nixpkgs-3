@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rivet: 2.7.2 -> 3.1.1
-Date: Tue, 26 May 2020 19:52:09 +0000
-Message-ID: <88476.merged.1590522729@nixpkgs.nixlore.dev>
-In-Reply-To: <88476@nixpkgs.nixlore.dev>
-References: <88476@nixpkgs.nixlore.dev>
+Subject: Re: cycle detected in Darwin->Linux cross GCC
+Date: Tue, 26 May 2020 20:02:59 +0000
+Message-ID: <88213.c634249244@nixpkgs.nixlore.dev>
+In-Reply-To: <88213@nixpkgs.nixlore.dev>
+References: <88213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88476
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88213#issuecomment-634249244
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5035c65a600b5a8fbea10c41b41b7bd52c4a3ef1.
+@matthewbauer yes, directly invoking `ld-linux-x86-64.so.2` yields the same error. `readelf` tells me that it has a RUNPATH of `[]`.
+
+`readelf` on a working `ld-linux-x86-64.so.2` reports no RUNPATH at all, so perhaps there's a distinction between an empty RUNPATH and no RUNPATH.
