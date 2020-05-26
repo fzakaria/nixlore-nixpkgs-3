@@ -1,33 +1,61 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gsettings-qt: 0.1.20170824 -> 0.2
-Date: Tue, 26 May 2020 21:17:54 +0000
-Message-ID: <88983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gsettings-qt: 0.1.20170824 -> 0.2
+Date: Tue, 26 May 2020 21:17:55 +0000
+Message-ID: <88983.patch.01fc61f585ea@nixpkgs.nixlore.dev>
+In-Reply-To: <88983@nixpkgs.nixlore.dev>
+References: <88983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88983/commits/01fc61f585ea93e88371f89e95e25c2516014f36
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.2](https://gitlab.com/ubports/core/gsettings-qt/-/tags/v0.2)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- Update to version 0.2
+- Upstream moved to gitlab (see https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=951019).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88983
-base-commit: ac3128f22dc42b54b38976a87f5c3fe22046bd25
+ .../libraries/gsettings-qt/default.nix        | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/gsettings-qt/default.nix b/pkgs/development/libraries/gsettings-qt/default.nix
+index 5f09f437f04f..27b03a04bdb8 100644
+--- a/pkgs/development/libraries/gsettings-qt/default.nix
++++ b/pkgs/development/libraries/gsettings-qt/default.nix
+@@ -1,16 +1,18 @@
+-{ stdenv, fetchbzr, pkgconfig
++{ stdenv, fetchFromGitLab, pkgconfig
+ , qmake, qtbase, qtdeclarative, wrapQtAppsHook
+ , glib, gobject-introspection
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "gsettings-qt";
+-  version = "0.1.20170824";
++  version = "0.2";
+ 
+-  src = fetchbzr {
+-    url = "http://bazaar.launchpad.net/~system-settings-touch/gsettings-qt/trunk";
+-    rev = "85";
+-    sha256 = "1kcw0fgdyndx9c0dyha11wkj0gi05spdc1adf1609mrinbb4rnyi";
++  src = fetchFromGitLab {
++    group = "ubports";
++    owner = "core";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "14l8xphw4jd9ckqba13cyxq0i362x8lfsd0zlfawwi2z1q1vqm92";
+   };
+ 
+   nativeBuildInputs = [
+@@ -53,8 +55,8 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "Qt/QML bindings for GSettings";
+-    homepage = "https://launchpad.net/gsettings-qt";
++    description = "Library to access GSettings from Qt";
++    homepage = "https://gitlab.com/ubports/core/gsettings-qt";
+     license = licenses.lgpl3;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.romildo ];
