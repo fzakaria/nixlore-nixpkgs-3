@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make Meson aware of include directories and library paths
-Date: Mon, 25 May 2020 21:11:15 +0000
-Message-ID: <86159.c633717402@nixpkgs.nixlore.dev>
-In-Reply-To: <86159@nixpkgs.nixlore.dev>
-References: <86159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librespot: init a 0.1.1
+Date: Tue, 26 May 2020 16:44:44 +0000
+Message-ID: <86105.rc430558456@nixpkgs.nixlore.dev>
+In-Reply-To: <86105.patch.031a1e6c8aa2@nixpkgs.nixlore.dev>
+References: <86105@nixpkgs.nixlore.dev> <86105.patch.031a1e6c8aa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86159#issuecomment-633717402
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86105#discussion_r430558456
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not actually sure why we do not use regular `LDFLAGS`
+> diff --git a/nixos/tests/librespot.nix b/nixos/tests/librespot.nix
+> @@ -0,0 +1,23 @@
+> +import ./make-test-python.nix ({ pkgs, ...} : {
 
-Yes, I have wondered that myself. I suspect it is due to a fear of various make-based build systems overwriting it, but we should probably give it a shot. We do use `PKG_CONFIG_PATH` after all.
+now there is a lib missing :P
