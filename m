@@ -1,22 +1,42 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ergo: init at 3.2.5
-Date: Tue, 26 May 2020 19:20:26 +0000
-Message-ID: <88881.r418603245@nixpkgs.nixlore.dev>
-In-Reply-To: <88881@nixpkgs.nixlore.dev>
-References: <88881@nixpkgs.nixlore.dev>
+Subject: Re: mesa fails to (cross-)compile
+Date: Tue, 26 May 2020 19:24:14 +0000
+Message-ID: <88961.c634228014@nixpkgs.nixlore.dev>
+In-Reply-To: <88961@nixpkgs.nixlore.dev>
+References: <88961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88881#pullrequestreview-418603245
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88961#issuecomment-634228014
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Doing something like this makes it build, but is likely the wrong way to approach the problem?
 
-* [x] reviewed the diff and commit messages
-* [x] made sure ofBorg build succeeded for all applicable platforms
-* [x] ran nix-review without any failures
-* [x] ran and tested the binaries as well as the service itself
+```diff
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 7eb18dd31c1..d4556fc2637 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv, lib, fetchurl, fetchpatch
++, pkgsBuildTarget
+ , pkgconfig, intltool, ninja, meson
+ , file, flex, bison, expat, libdrm, xorg, wayland, wayland-protocols, openssl
+ , llvmPackages, libffi, libomxil-bellagio, libva-minimal
+@@ -116,8 +117,13 @@ stdenv.mkDerivation {
+     pkgconfig meson ninja
+     intltool bison flex file
+     python3Packages.python python3Packages.Mako
++    wayland
+   ];
 
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
++  preUnpack = ''
++    export PKG_CONFIG_PATH_FOR_BUILD="${pkgsBuildTarget.wayland}/lib/pkgconfig"
++  '';
++
+   propagatedBuildInputs = with xorg; [
+     libXdamage libXxf86vm
+   ] ++ optional stdenv.isLinux libdrm
+```
