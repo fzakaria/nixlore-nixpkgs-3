@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (i2pd.nix) value is a function while a Boolean was expected [20.03]
-Date: Tue, 26 May 2020 06:59:44 +0000
-Message-ID: <86540.closed.1590476384@nixpkgs.nixlore.dev>
-In-Reply-To: <86540@nixpkgs.nixlore.dev>
-References: <86540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump powershell
+Date: Tue, 26 May 2020 11:40:15 +0000
+Message-ID: <86423.c633972324@nixpkgs.nixlore.dev>
+In-Reply-To: <86423@nixpkgs.nixlore.dev>
+References: <86423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86540
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86423#issuecomment-633972324
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Don't know the backporting policy but @dasJ you can consider using unstable for powershell.
