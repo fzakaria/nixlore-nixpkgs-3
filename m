@@ -1,21 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpi: use pkgsHostTarget for gfortran
-Date: Tue, 26 May 2020 22:07:48 +0000
-Message-ID: <88984.r418712964@nixpkgs.nixlore.dev>
-In-Reply-To: <88984@nixpkgs.nixlore.dev>
-References: <88984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssldump: 0.9b3 -> 1.1
+Date: Tue, 26 May 2020 22:08:06 +0000
+Message-ID: <88986.merged.1590530886@nixpkgs.nixlore.dev>
+In-Reply-To: <88986@nixpkgs.nixlore.dev>
+References: <88986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88984#pullrequestreview-418712964
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88986
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah this is good. Sometimes I like to do things like:
-```nix
-pkgsBuildBuild.targetPackages.stdenv.cc
-pkgsBuildHost.targetPackages.stdenv.cc
-pkgsBuildTarget.targetPackages.stdenv.cc
-```
-where the `targetPackages` and `stdenv` effectively "cancel out", and then the `pkgsXxxYyy` says the host and target platform of the tool, but that doesn't really apply here.
+Merged into master as 717b547f489795b3676b7030a2ad68eec3735eb5.
