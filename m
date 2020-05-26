@@ -1,17 +1,17 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "HugoReeves" <HugoReeves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gi: fix buildInputs vs nativeBuildInputs
-Date: Tue, 26 May 2020 21:07:03 +0000
-Message-ID: <88980.r418679575@nixpkgs.nixlore.dev>
-In-Reply-To: <88980@nixpkgs.nixlore.dev>
-References: <88980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joplin-desktop: 1.0.201 -> 1.0.216
+Date: Tue, 26 May 2020 21:07:43 +0000
+Message-ID: <88922.r418680035@nixpkgs.nixlore.dev>
+In-Reply-To: <88922@nixpkgs.nixlore.dev>
+References: <88922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88980#pullrequestreview-418679575
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88922#pullrequestreview-418680035
+X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the contribution!
+Approved.
 
-Your changes all look reasonable, but is python really not supposed to be in buildInputs?
+Reviewed-by: HugoReeves <HugoReeves@users.noreply.github.com>
