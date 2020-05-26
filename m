@@ -1,41 +1,55 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] powerdevil: add DDC support
-Date: Tue, 26 May 2020 14:34:48 +0000
-Message-ID: <88942.patch.7517ecd7016c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/plasma: support setting brightness via DDC
+Date: Tue, 26 May 2020 14:34:49 +0000
+Message-ID: <88942.patch.a3aec35383b5@nixpkgs.nixlore.dev>
 In-Reply-To: <88942@nixpkgs.nixlore.dev>
 References: <88942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88942/commits/7517ecd7016cd451fe334718443387242d01642c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88942/commits/a3aec35383b5a4bfd89035b6d2501e03d647772e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/powerdevil.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../services/x11/desktop-managers/plasma5.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/desktops/plasma-5/powerdevil.nix b/pkgs/desktops/plasma-5/powerdevil.nix
-index 65fc5446c16e..e53e986060f7 100644
---- a/pkgs/desktops/plasma-5/powerdevil.nix
-+++ b/pkgs/desktops/plasma-5/powerdevil.nix
-@@ -3,7 +3,7 @@
-   extra-cmake-modules, kdoctools,
-   bluez-qt, kactivities, kauth, kconfig, kdbusaddons, kdelibs4support,
-   kglobalaccel, ki18n, kidletime, kio, knotifyconfig, kwayland, libkscreen,
--  networkmanager-qt, plasma-workspace, qtx11extras, solid, udev
-+  ddcutil, networkmanager-qt, plasma-workspace, qtx11extras, solid, udev
- }:
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index 60ef0159ff1a..6d48b899d231 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -158,6 +158,19 @@ in
+         example = "vlc";
+         description = "Phonon audio backend to install.";
+       };
++
++      supportDDC = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Support setting monitor brightness via DDC.
++          </para>
++          <para>
++          This is not needed for controlling brightness of the internal monitor
++          of a laptop and as it is considered experimental by upstream, it is
++          disabled by default.
++        '';
++      };
+     };
  
- mkDerivation {
-@@ -13,5 +13,9 @@ mkDerivation {
-     kconfig kdbusaddons knotifyconfig solid udev bluez-qt kactivities kauth
-     kdelibs4support kglobalaccel ki18n kio kidletime kwayland libkscreen
-     networkmanager-qt plasma-workspace qtx11extras
-+    ddcutil
-+  ];
-+  cmakeFlags = [
-+    "-DHAVE_DDCUTIL=On"
-   ];
- }
+   };
+@@ -184,6 +197,12 @@ in
+         };
+       };
+ 
++      # DDC support
++      boot.kernelModules = lib.optional cfg.supportDDC "i2c_dev";
++      services.udev.extraRules = lib.optionalString cfg.supportDDC ''
++        KERNEL=="i2c-[0-9]*", TAG+="uaccess"
++      '';
++
+       environment.systemPackages = with pkgs; with qt5; with libsForQt5; with plasma5; with kdeApplications;
+         [
+           frameworkintegration
