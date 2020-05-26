@@ -1,32 +1,44 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gleam: 0.8.0 -> 0.8.1
-Date: Tue, 26 May 2020 20:08:33 +0000
-Message-ID: <88973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gleam: 0.8.0 -> 0.8.1
+Date: Tue, 26 May 2020 20:08:34 +0000
+Message-ID: <88973.patch.2bb7ba8099e3@nixpkgs.nixlore.dev>
+In-Reply-To: <88973@nixpkgs.nixlore.dev>
+References: <88973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88973/commits/2bb7ba8099e38df09f5a1ec8b2e6a6ddefedfe3f
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/gleam-lang/gleam/releases/tag/v0.8.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88973
-base-commit: ac3128f22dc42b54b38976a87f5c3fe22046bd25
+ pkgs/development/compilers/gleam/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
+index 1fa8720a400a..0e70bf4111a7 100644
+--- a/pkgs/development/compilers/gleam/default.nix
++++ b/pkgs/development/compilers/gleam/default.nix
+@@ -2,18 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gleam";
+-  version = "0.8.0";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gleam-lang";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "05n8a7b63i9946fvbxphfh8n6ib20qnbv44ghlzcjwca9qvlx7i7";
++    sha256 = "06mqczlngy7kravmfdmz77n4yzlb5bz3lnjppa8yaa7w5aq6j0mg";
+   };
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
+ 
+-  cargoSha256 = "1ga5dinkmibkg53bfr6vc0i4bbgyn2y3d5qjf5bd965c1v7ba1jl";
++  cargoSha256 = "1mjvl6327skcsl0dww4r2l9g0ys88f8415p5s6cbprb0jvag7xcb";
+ 
+   meta = with stdenv.lib; {
+     description = "A statically typed language for the Erlang VM";
