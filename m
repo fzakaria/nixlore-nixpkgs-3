@@ -1,18 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-prezto: 2019-03-18 -> 2020-05-02
-Date: Tue, 26 May 2020 12:15:35 +0000
-Message-ID: <88036.c633987620@nixpkgs.nixlore.dev>
-In-Reply-To: <88036@nixpkgs.nixlore.dev>
-References: <88036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] precice: 2020-01-20 -> 2.0.2
+Date: Tue, 26 May 2020 13:29:01 +0000
+Message-ID: <87816.c634025350@nixpkgs.nixlore.dev>
+In-Reply-To: <87816@nixpkgs.nixlore.dev>
+References: <87816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88036#issuecomment-633987620
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87816#issuecomment-634025350
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 88036` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-- zsh-prezto
+is the binary meant to be named `binprecice` ?
