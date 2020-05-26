@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osinfo-db-tools: 1.6.0 -> 1.7.0, osinfo-db: 20200214 -> 20200515, libosinfo: fix test
-Date: Mon, 25 May 2020 10:38:12 +0000
-Message-ID: <83534.c633506935@nixpkgs.nixlore.dev>
-In-Reply-To: <83534@nixpkgs.nixlore.dev>
-References: <83534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.3.13 -> 2.4.0
+Date: Tue, 26 May 2020 11:37:45 +0000
+Message-ID: <83280.c633971316@nixpkgs.nixlore.dev>
+In-Reply-To: <83280@nixpkgs.nixlore.dev>
+References: <83280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83534#issuecomment-633506935
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83280#issuecomment-633971316
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.
+@danbst do you want to approve this?
