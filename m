@@ -1,31 +1,63 @@
-From: "winpat" <winpat@users.noreply.github.com>
+From: "Patrick Winter" <patrick.winter@adfinis-sygroup.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] django-rq: init at 2.3.2
-Date: Tue, 26 May 2020 18:49:55 +0000
-Message-ID: <88962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] django-rq: init at 2.3.2
+Date: Tue, 26 May 2020 18:49:56 +0000
+Message-ID: <88962.patch.0fd0c96ba9a7@nixpkgs.nixlore.dev>
+In-Reply-To: <88962@nixpkgs.nixlore.dev>
+References: <88962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88962/commits/0fd0c96ba9a77a8bd63229180ab6a541639e40d9
 X-GitHub-Login: winpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88962
-base-commit: 1607e821ff226800dad176545eeee759edf87578
+ .../python-modules/django-rq/default.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-rq/default.nix
+
+diff --git a/pkgs/development/python-modules/django-rq/default.nix b/pkgs/development/python-modules/django-rq/default.nix
+new file mode 100644
+index 000000000000..93cc619e7cb1
+--- /dev/null
++++ b/pkgs/development/python-modules/django-rq/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchPypi, buildPythonPackage, redis, rq, django }:
++
++buildPythonPackage rec {
++  pname = "django-rq";
++  version = "2.3.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0lksnjn3q3f7y72bj2yr8870w28a5b6x0vjnd9nhpq2ah6xfz6pf";
++  };
++
++  # test require a running redis rerver, which is something we can't do yet
++  doCheck = false;
++
++  propagatedBuildInputs = [ rq django redis ];
++
++  meta = with stdenv.lib; {
++    description = "A simple app that provides django integration for RQ (Redis Queue)";
++    homepage = "https://github.com/rq/django-rq";
++    maintainers = with maintainers; [ winpat ];
++    license = licenses.mit;
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9a67079b0834..63c482294b8f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1455,6 +1455,8 @@ in {
+ 
+   rq = callPackage ../development/python-modules/rq { };
+ 
++  django-rq = callPackage ../development/python-modules/django-rq { };
++
+   rx = callPackage ../development/python-modules/rx { };
+ 
+   sabyenc = callPackage ../development/python-modules/sabyenc { };
