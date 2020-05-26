@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
-Date: Tue, 26 May 2020 12:04:02 +0000
-Message-ID: <86699.rc430360674@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2020 12:12:07 +0000
+Message-ID: <86699.rc430364939@nixpkgs.nixlore.dev>
 In-Reply-To: <86699.rc430109245@nixpkgs.nixlore.dev>
 References: <86699@nixpkgs.nixlore.dev> <86699.rc430109245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86699#discussion_r430360674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86699#discussion_r430364939
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +  fetchFromGitHub (pin // { passthru.commit = pin.rev; })
 
-There was an update from time to time but it was not in sync with the version used to generate hackage-packages.nix. I opened NixOS/cabal2nix#456 and NixOS/cabal2nix#457 to make sure that is the case in the future.
+In fact it is essential that either one of those PRs is merged before this one is because otherwise the script will not be able to find the versions used for generating the current hackage-packages.nix,
+as I really wanted to avoid parsing the git commit messages in it.
