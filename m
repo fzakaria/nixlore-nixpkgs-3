@@ -1,31 +1,38 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nnn: 3.1 -> 3.2
-Date: Tue, 26 May 2020 06:18:30 +0000
-Message-ID: <88918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nnn: 3.1 -> 3.2
+Date: Tue, 26 May 2020 06:18:31 +0000
+Message-ID: <88918.patch.336db1f7c2b9@nixpkgs.nixlore.dev>
+In-Reply-To: <88918@nixpkgs.nixlore.dev>
+References: <88918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88918/commits/336db1f7c2b987359a87edb4339c6ca2f99efff5
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[CHANGELOG](https://github.com/jarun/nnn/blob/master/CHANGELOG)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88918
-base-commit: 9d33cb414a464e3f1141cfc439ebd2090f81a34e
+ pkgs/applications/misc/nnn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
+index 7adc777c00da..95920362a5f4 100644
+--- a/pkgs/applications/misc/nnn/default.nix
++++ b/pkgs/applications/misc/nnn/default.nix
+@@ -4,13 +4,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "nnn";
+-  version = "3.1";
++  version = "3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jarun";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0wvn3jbxjcpdg9jzxkhx5dlc0zx2idky6mb75fpha8ww1jg7qf1g";
++    sha256 = "13p3379c26l57121ymx0kw7afh51zv614p57di311d2a41jaz5cw";
+   };
+ 
+   configFile = optionalString (conf != null) (builtins.toFile "nnn.h" conf);
