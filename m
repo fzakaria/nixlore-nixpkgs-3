@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.jellyfish: 0.7.2 -> 0.8.2
-Date: Tue, 26 May 2020 20:30:38 +0000
-Message-ID: <88976.patch.930f634a4680@nixpkgs.nixlore.dev>
-In-Reply-To: <88976@nixpkgs.nixlore.dev>
-References: <88976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] wrangler: 1.9.1 -> 1.9.2
+Date: Tue, 26 May 2020 20:31:07 +0000
+Message-ID: <88977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88976/commits/930f634a4680b9279ab7956e427bbc90e794ac99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88977
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jellyfish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/cloudflare/wrangler/releases/tag/v1.9.2
 
-diff --git a/pkgs/development/python-modules/jellyfish/default.nix b/pkgs/development/python-modules/jellyfish/default.nix
-index 45f427017fc8..9f4b57ba8979 100644
---- a/pkgs/development/python-modules/jellyfish/default.nix
-+++ b/pkgs/development/python-modules/jellyfish/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "jellyfish";
--  version = "0.7.2";
-+  version = "0.8.2";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "11jja4wlzcr2pwvp3blj1jg6570zr0mpcm3nzhkbkdrbgq6wa2fb";
-+    sha256 = "02q3d9b933hf8lyvg7w7lgmhij8bjs748vjmsfxhabai04a796d4";
-   };
- 
-   checkInputs = [ pytest unicodecsv ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88977
+base-commit: ac3128f22dc42b54b38976a87f5c3fe22046bd25
