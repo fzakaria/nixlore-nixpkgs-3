@@ -1,61 +1,36 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "victorluft" <victorluft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openmpi fails to cross-compile
-Date: Tue, 26 May 2020 15:53:07 +0000
-Message-ID: <88951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sublime-merge: 1116 -> 2020; sublime-merge-dev: 1115 -> 2011
+Date: Tue, 26 May 2020 15:53:56 +0000
+Message-ID: <88952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88951
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88952
+X-GitHub-Login: victorluft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-```
-$ nix build -L -f '<nixpkgs>' pkgsCross.aarch64-multiplatform.openmpi
-error: attribute 'gfortran' missing, at /nix/store/dlg2shsy7xv1razi5gv8q3j2fcl70kr2-nixos-20.09pre225898.7319061eef4
-/nixos/pkgs/development/libraries/openmpi/default.nix:87:38
-(use '--show-trace' to show detailed location information)
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix build -L -f '<nixpkgs>' pkgsCross.aarch64-multiplatform.openmpi`
+###### Motivation for this change
+Upstream changelogs:
+[stable](https://www.sublimemerge.com/download)
+[dev](https://www.sublimemerge.com/dev)
 
-**Expected behavior**
+libGL was added to buildInputs/rpath as it is used in Sublime Merge 2.
 
-Cross-compile should succeed
+###### Things done
 
-**Additional context**
-
-The error appears to be stemming from [this line](https://github.com/NixOS/nixpkgs/blob/72066757c8bd31cc592914cb944f8d7da569d741/pkgs/development/libraries/openmpi/default.nix#L87), but it is not clear to me what the correct fix would be, but spelunking with `nix repl` reveals that `pkgsTargetTarget` contains no packages other than `stdenv`:
-```
-nix-repl> :l <nixpkgs>
-Added 11871 variables.
-nix-repl> :p pkgsCross.aarch64-multiplatform.pkgsTargetTarget
-{ __raw = true; recurseForDerivations = false; stdenv = { cc = «derivation /nix/store/5arr75j28416hs6n0xm5mv4w62jz1ykg-gcc-debug-wrapper-9.3.0.drv»; }; }
-```
-**Notify maintainers**
-
-@markuskowa
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.13, NixOS, 20.09pre225898.7319061eef4 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.09pre225898.7319061eef4"`
- - channels(nagisa): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/88951
+GitHub: https://github.com/NixOS/nixpkgs/pull/88952
+base-commit: eb0c4056703bf5752d0c2eca5ba291011ca6b3d6
