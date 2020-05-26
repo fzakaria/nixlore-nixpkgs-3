@@ -1,23 +1,36 @@
-From: "masipcat" <masipcat@users.noreply.github.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Tue, 26 May 2020 11:28:50 +0000
-Message-ID: <88767.c633967758@nixpkgs.nixlore.dev>
-In-Reply-To: <88767@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 12.10.2 -> 13.0.0
+Date: Tue, 26 May 2020 11:34:39 +0000
+Message-ID: <88935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#issuecomment-633967758
-X-GitHub-Login: masipcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88935
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems phosh controls squeekboard visibility via dbus: https://source.puri.sm/Librem5/phosh/-/blob/master/src/osk-manager.c#L17. The .desktop file should be unrelated.
-> 
-> One should be able to show/hide the keyboard with the following commands:
-> 
-> $ busctl call --user sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b true
-> $ busctl call --user sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b fals
+###### Motivation for this change
 
-@flokli I'm not sure but I think the desktop file is used to register/activate the domain with an application https://developer.gnome.org/desktop-entry-spec/ so dbus neens to find the desktop file. 
-but I don't know..
+Update to latest version. 
+https://gitlab.com/gitlab-org/gitlab-runner/blob/v13.0.0/CHANGELOG.md
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @bachp @zimbatm @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88935
+base-commit: fdecd9eedab4dca3e526005b666a3bb5a14d16d6
