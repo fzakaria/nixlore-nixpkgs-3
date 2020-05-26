@@ -1,13 +1,13 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "x42" <x42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
-Date: Tue, 26 May 2020 19:01:49 +0000
-Message-ID: <88950.rc430639708@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2020 19:02:51 +0000
+Message-ID: <88950.rc430640284@nixpkgs.nixlore.dev>
 In-Reply-To: <88950.rc430620484@nixpkgs.nixlore.dev>
 References: <88950@nixpkgs.nixlore.dev> <88950.rc430620484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#discussion_r430639708
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#discussion_r430640284
+X-GitHub-Login: x42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,5 @@ Content-Transfer-Encoding: 8bit
 >      patchShebangs ./tools/
 > +    sed "382 s/mingw/x86_64/" -i libs/ardour/wscript
 
-Well, you're already changing that part from `mingw` to `x86_64` -- why not a patch that does the same? This way, git will be able to automatically resolve slight location changes (e.g. added line here or there), but will fail if the patch doesn't apply (e.g. that line gets removed entirely).
+This could go upstream, but I'd first like to understand why it's needed for NixOS only.
+other distros with the  GNU assembler  2.31.1 don't have this issue.
