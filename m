@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ppx_tools_versioned: 5.3.0 -> 5.4.0
-Date: Tue, 26 May 2020 10:04:55 +0000
-Message-ID: <88930.patch.e60bd1d18145@nixpkgs.nixlore.dev>
-In-Reply-To: <88930@nixpkgs.nixlore.dev>
-References: <88930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Declare several versions of OCamlformat
+Date: Tue, 26 May 2020 10:10:30 +0000
+Message-ID: <88799.rc430303001@nixpkgs.nixlore.dev>
+In-Reply-To: <88799.patch.bd1212313a2f@nixpkgs.nixlore.dev>
+References: <88799@nixpkgs.nixlore.dev> <88799.patch.bd1212313a2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88930/commits/e60bd1d18145b0242e90d3eadc6a2731786d4f32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88799#discussion_r430303001
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/ocaml-modules/ppx_tools_versioned/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+> @@ -25,11 +56,49 @@ with ocamlPackages; buildDunePackage rec {
+> [...]
+>      menhir
+>    ];
+> +in
+> +
+> +rec {
+> +  ocamlformat_0_11_0 = mkOCamlformat {
+> +    version = "0.11.0";
+> +    url = "https://github.com/ocaml-ppx/ocamlformat/archive/0.11.0.tar.gz";
 
-diff --git a/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix b/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix
-index 7fd939e58ec2..958c088cd6a2 100644
---- a/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix
-@@ -2,13 +2,13 @@
- 
- buildDunePackage rec {
-   pname = "ppx_tools_versioned";
--  version = "5.3.0";
-+  version = "5.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "ocaml-ppx";
-     repo = pname;
-     rev = version;
--    sha256 = "0c735w9mq49dmvkdw9ahfwh0icsk2sbhnfwmdhpibj86phfm17yj";
-+    sha256 = "07lnj4yzwvwyh5fhpp1dxrys4ddih15jhgqjn59pmgxinbnddi66";
-   };
- 
-   propagatedBuildInputs = [ ocaml-migrate-parsetree ];
+This URL is not good for `fetchurl` (the archive is dynamically generated and its hash may change).
