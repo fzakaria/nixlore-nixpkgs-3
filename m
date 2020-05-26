@@ -1,29 +1,46 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
-Date: Tue, 26 May 2020 21:36:30 +0000
-Message-ID: <88950.rc430721724@nixpkgs.nixlore.dev>
-In-Reply-To: <88950.patch.973b838178d4@nixpkgs.nixlore.dev>
-References: <88950@nixpkgs.nixlore.dev> <88950.patch.973b838178d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmpi: use pkgsHostTarget for gfortran
+Date: Tue, 26 May 2020 21:45:16 +0000
+Message-ID: <88984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#discussion_r430721724
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88984
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-> @@ -54,25 +61,25 @@ let
-> [...]
->  in stdenv.mkDerivation rec {
->    name = "ardour-${tag}";
->  
->    src = fetchgit {
->      url = "git://git.ardour.org/ardour/ardour.git";
-> -    rev = "ae0dcdc0c5d13483271065c360e378202d20170a";
-> -    sha256 = "0mla5lm51ryikc2rrk53max2m7a5ds6i1ai921l2h95wrha45nkr";
-> +    rev = "360c81b815efe1e7b117ad6f96f8493f675d51bf";
+This is very confusing. “stdenv” is created from the parent stage so
+pkgsTargetTarget.stdenv.cc is a compiler that runs /on/ host platform
+and creates binaries for target platform. gfortran on the other hand
+is not special cased like stdenv, so the equivalent to
+pkgsTargetTarget.stdenv.cc is pkgsHostTarget.gfortran.
 
-```suggestion
-    rev = version;
-```
+I’ve rewritten this to be a little less confusing, “pkgsHostTarget” is
+equivalent to “pkgs” so it is unneeded. All that is left is
+“pkgsTargetTarget.stdenv” which is equivalent to
+“targetPackages.stdenv”.
+
+Fixes #88951
+
+/cc @markuskowa @ericson2314
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88984
+base-commit: 2dfbe24bad4ed3271fcf78af0e08b8da3444b5b2
