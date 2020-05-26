@@ -1,25 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
-Date: Tue, 26 May 2020 22:13:19 +0000
-Message-ID: <88950.rc430736727@nixpkgs.nixlore.dev>
-In-Reply-To: <88950.rc430721662@nixpkgs.nixlore.dev>
-References: <88950@nixpkgs.nixlore.dev> <88950.rc430721662@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2020 22:13:20 +0000
+Message-ID: <88950.c634308538@nixpkgs.nixlore.dev>
+In-Reply-To: <88950@nixpkgs.nixlore.dev>
+References: <88950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#discussion_r430736727
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#issuecomment-634308538
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-> @@ -54,25 +61,25 @@ let
->    # "git describe" when _not_ on an annotated tag(!): MAJOR.MINOR-REV-HASH.
->  
->    # Version to build.
-> -  tag = "5.12";
-> +  tag = "6.0";
->  in stdenv.mkDerivation rec {
->    name = "ardour-${tag}";
+I made an earlier PR here: https://github.com/NixOS/nixpkgs/pull/87274 - Please make sure you cherry-pick all of the changes from my PR that you want to include. I will close my PR in favor of this one afterward.
 
-@veprbl Thanks for the review, but like this it replaces ardour5 when installing 6, which what I wanted to avoid, see the commit message about the new latency compensation.
+Also it's always a good idea to check for other PRs, before starting your own, to avoid duplicate work.
