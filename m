@@ -1,17 +1,20 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ergo: init at 3.2.5
-Date: Tue, 26 May 2020 18:33:55 +0000
-Message-ID: <88881.r418570508@nixpkgs.nixlore.dev>
-In-Reply-To: <88881@nixpkgs.nixlore.dev>
-References: <88881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.qcef: 1.1.7 -> 1.1.8
+Date: Tue, 26 May 2020 18:35:45 +0000
+Message-ID: <88960.c634202626@nixpkgs.nixlore.dev>
+In-Reply-To: <88960@nixpkgs.nixlore.dev>
+References: <88960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88881#pullrequestreview-418570508
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88960#issuecomment-634202626
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 88960` [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+  2 packages built:
+- deepin.qcef
+
+- netease-cloud-music
