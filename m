@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel: 20200422 -> 20200522
-Date: Tue, 26 May 2020 10:24:58 +0000
-Message-ID: <88932.patch.eaa784173424@nixpkgs.nixlore.dev>
-In-Reply-To: <88932@nixpkgs.nixlore.dev>
-References: <88932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Declare several versions of OCamlformat
+Date: Tue, 26 May 2020 10:27:45 +0000
+Message-ID: <88799.rc430312079@nixpkgs.nixlore.dev>
+In-Reply-To: <88799.rc430303001@nixpkgs.nixlore.dev>
+References: <88799@nixpkgs.nixlore.dev> <88799.rc430303001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88932/commits/eaa7841734244785cb15c07e1837acf880cb12c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88799#discussion_r430312079
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/parallel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+> @@ -25,11 +56,49 @@ with ocamlPackages; buildDunePackage rec {
+> [...]
+>      menhir
+>    ];
+> +in
+> +
+> +rec {
+> +  ocamlformat_0_11_0 = mkOCamlformat {
+> +    version = "0.11.0";
+> +    url = "https://github.com/ocaml-ppx/ocamlformat/archive/0.11.0.tar.gz";
 
-diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
-index 0720ca76f253..059b43baec39 100644
---- a/pkgs/tools/misc/parallel/default.nix
-+++ b/pkgs/tools/misc/parallel/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv, perl, makeWrapper, procps }:
- 
- stdenv.mkDerivation rec {
--  name = "parallel-20200422";
-+  name = "parallel-20200522";
- 
-   src = fetchurl {
-     url = "mirror://gnu/parallel/${name}.tar.bz2";
--    sha256 = "0c2mr2rzsz0y24q4mbm2zmc2fz6bcda4gbc4qgg59sirrj8vzpjb";
-+    sha256 = "10is46v5dpccxibby0zikg1q68mdwpmgdpxk796zka93idd6id29";
-   };
- 
-   outputs = [ "out" "man" ];
+Are `fetchzip` et al. more robust because the hash is checked after unpacking?
