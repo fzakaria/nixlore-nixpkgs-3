@@ -1,15 +1,25 @@
-From: "aycanirican" <aycanirican@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssldump: 0.9b3 -> 1.1
-Date: Tue, 26 May 2020 22:08:06 +0000
-Message-ID: <88986.merged.1590530886@nixpkgs.nixlore.dev>
-In-Reply-To: <88986@nixpkgs.nixlore.dev>
-References: <88986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
+Date: Tue, 26 May 2020 22:13:19 +0000
+Message-ID: <88950.rc430736727@nixpkgs.nixlore.dev>
+In-Reply-To: <88950.rc430721662@nixpkgs.nixlore.dev>
+References: <88950@nixpkgs.nixlore.dev> <88950.rc430721662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88986
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#discussion_r430736727
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 717b547f489795b3676b7030a2ad68eec3735eb5.
+> diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
+> @@ -54,25 +61,25 @@ let
+>    # "git describe" when _not_ on an annotated tag(!): MAJOR.MINOR-REV-HASH.
+>  
+>    # Version to build.
+> -  tag = "5.12";
+> +  tag = "6.0";
+>  in stdenv.mkDerivation rec {
+>    name = "ardour-${tag}";
+
+@veprbl Thanks for the review, but like this it replaces ardour5 when installing 6, which what I wanted to avoid, see the commit message about the new latency compensation.
