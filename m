@@ -1,37 +1,31 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt: 1.14.1 -> 1.14.2
-Date: Tue, 26 May 2020 06:08:56 +0000
-Message-ID: <88917.patch.5ebc1d70fa9c@nixpkgs.nixlore.dev>
-In-Reply-To: <88917@nixpkgs.nixlore.dev>
-References: <88917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nnn: 3.1 -> 3.2
+Date: Tue, 26 May 2020 06:18:30 +0000
+Message-ID: <88918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88917/commits/5ebc1d70fa9c7fcadaa18a914e7c56ab0611fdbe
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88918
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+[CHANGELOG](https://github.com/jarun/nnn/blob/master/CHANGELOG)
 
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index e82769ad317a..c188e46d0076 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -27,11 +27,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "1.14.1";
-+  version = "1.14.2";
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    sha256 = "09a4hhl9h6y57yfq1gx83fzqxp3wb88y17rl8f54ndpp6p1n9m9m";
-+    sha256 = "0cdcls0x6f2w99hkjz48hxhnx86w3bnyxzibchdc9yspih770bz2";
-   };
- 
-   patches = optional smimeSupport (fetchpatch {
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88918
+base-commit: 9d33cb414a464e3f1141cfc439ebd2090f81a34e
