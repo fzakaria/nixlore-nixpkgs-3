@@ -1,32 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bump mongodb-compass from 1.17 -> 1.21 (crashes on nixos-unstable)
-Date: Tue, 26 May 2020 19:53:38 +0000
-Message-ID: <88971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nomacs/maintainer change
+Date: Tue, 26 May 2020 19:53:51 +0000
+Message-ID: <88957.merged.1590522831@nixpkgs.nixlore.dev>
+In-Reply-To: <88957@nixpkgs.nixlore.dev>
+References: <88957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88971
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88957
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-I wanted to try mongodb-compass for a new project but the nixos-unstable version crashes on startup. I tried a 30sec bump but it's more involving apparently:
-
-https://www.mongodb.com/download-center/compass
-
-```
-➜ nix-build -A mongodb-compass                                                                                                ~/nixpkgs
-these derivations will be built:
-  /nix/store/5jbpg1vk0gzbzf9y6bqjda67xi197s0b-mongodb-compass-1.21.2.drv
-building '/nix/store/5jbpg1vk0gzbzf9y6bqjda67xi197s0b-mongodb-compass-1.21.2.drv'...
-tar: ./usr/lib/mongodb-compass/chrome-sandbox: Cannot change mode to rwsr-xr-x: Operation not permitted
-tar: Exiting with failure status due to previous errors
-dpkg-deb: error: tar subprocess returned error exit status 2
-note: keeping build directory '/tmp/nix-build-mongodb-compass-1.21.2.drv-0'
-```
-If anyone has another mongodb gui to recommend I would be glad to try it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/88971
+Merged into master as 7a36742c3687159e62a03773f8edf075dff23ac7.
