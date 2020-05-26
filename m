@@ -1,31 +1,24 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
-Date: Tue, 26 May 2020 16:47:51 +0000
-Message-ID: <88950.rc430560392@nixpkgs.nixlore.dev>
-In-Reply-To: <88950@nixpkgs.nixlore.dev>
-References: <88950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepin.{go-dbus-generator;dbus-factory}: remove
+Date: Tue, 26 May 2020 16:50:01 +0000
+Message-ID: <88954.r418491368@nixpkgs.nixlore.dev>
+In-Reply-To: <88954@nixpkgs.nixlore.dev>
+References: <88954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#discussion_r430560392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88954#pullrequestreview-418491368
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ardour/ardour5.nix b/pkgs/applications/audio/ardour/ardour5.nix
-> @@ -0,0 +1,165 @@
-> [...]
-> +, liblo
-> +, libogg
-> +, librdf_raptor
-> +, librdf_rasqal
-> +, libsamplerate
-> +, libsigcxx
-> +, libsndfile
-> +, libusb
+Changes requested.
 
-`libusb` is an alias (which we don't allow in packages). It is aliased to `libusb1`, so that might fix borg's discontent (at least about using aliases):
-
-```suggestion
-, libusb1
 ```
+$ rg 'go-dbus-generator'
+pkgs/desktops/deepin/dbus-factory/default.nix
+5:, go-dbus-generator
+23:    go-dbus-generator
+```
+
+Looks like you missed a reverse dependency.
