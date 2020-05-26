@@ -1,33 +1,66 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.gh: 0.8.0 -> 0.9.0
-Date: Tue, 26 May 2020 23:55:38 +0000
-Message-ID: <88993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.gh: 0.8.0 -> 0.9.0
+Date: Tue, 26 May 2020 23:55:39 +0000
+Message-ID: <88993.patch.ad77631a6a14@nixpkgs.nixlore.dev>
+In-Reply-To: <88993@nixpkgs.nixlore.dev>
+References: <88993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88993/commits/ad77631a6a14c23d393b42e26f06c81623d8b7ee
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/cli/cli/releases/tag/v0.9.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88993
-base-commit: fbf136faf3cdb7b2e6ce4e4620e5176634ed2e3f
+ .../git-and-tools/gh/default.nix              | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+index 2386ac87ceab..300570f7efd2 100644
+--- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+@@ -2,25 +2,27 @@
+ 
+ buildGoModule rec {
+   pname = "gh";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cli";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "08fy3677yq52x40rab49ijhw4r25ls2807dbv9wpna6w07n7r8v7";
++    sha256 = "050wqjng0l42ilaiglwm1mzrrmnk0bg9icnzq9sm88axgl4xpmdy";
+   };
+ 
+   vendorSha256 = "0s99bjmsafnzhl3s2lcybxgsw1s4i1h3vh6p40gz4vsfhndidqrq";
+ 
+-  buildFlagsArray = [
+-    "-ldflags=-s -w -X github.com/cli/cli/command.Version=${version}"
+-  ];
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildPhase = ''
++    make GH_VERSION=${version} bin/gh manpages
++  '';
+ 
+-  subPackages = [ "cmd/gh" ];
++  installPhase = ''
++    install -Dm755 bin/gh -t $out/bin
++    installManPage share/man/*/*.[1-9]
+ 
+-  nativeBuildInputs = [ installShellFiles ];
+-  postInstall = ''
+     for shell in bash fish zsh; do
+       $out/bin/gh completion -s $shell > gh.$shell
+       installShellCompletion gh.$shell
+@@ -33,4 +35,4 @@ buildGoModule rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ zowoq ];
+   };
+-}
+\ No newline at end of file
++}
