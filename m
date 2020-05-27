@@ -1,38 +1,40 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.slixmpp: 1.4.2 -> 1.5.2
-Date: Wed, 27 May 2020 09:00:35 +0000
-Message-ID: <89007.patch.0f487c616b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] poezio: 0.12.1 -> 0.13
+Date: Wed, 27 May 2020 09:00:36 +0000
+Message-ID: <89007.patch.00e0bfa9177f@nixpkgs.nixlore.dev>
 In-Reply-To: <89007@nixpkgs.nixlore.dev>
 References: <89007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89007/commits/0f487c616b41e8e7e1b13459029f0e879878c008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89007/commits/00e0bfa9177f596e5928d7a6dd340fa6ade7462c
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/slixmpp/default.nix | 4 ++--
+ .../networking/instant-messengers/poezio/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/slixmpp/default.nix b/pkgs/development/python-modules/slixmpp/default.nix
-index b5315549119e..2fd7d92e3d7c 100644
---- a/pkgs/development/python-modules/slixmpp/default.nix
-+++ b/pkgs/development/python-modules/slixmpp/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/poezio/default.nix b/pkgs/applications/networking/instant-messengers/poezio/default.nix
+index f7238419b539..0f07ee975490 100644
+--- a/pkgs/applications/networking/instant-messengers/poezio/default.nix
++++ b/pkgs/applications/networking/instant-messengers/poezio/default.nix
+@@ -2,7 +2,7 @@
+ , pytest, aiodns, slixmpp, pyinotify, potr, mpd2, cffi, pkgconfig }:
+ buildPythonApplication rec {
+     pname = "poezio";
+-    version = "0.12.1";
++    version = "0.13";
  
- buildPythonPackage rec {
-   pname = "slixmpp";
--  version = "1.4.2";
-+  version = "1.5.2";
+     disabled = pythonOlder "3.4";
  
-   disabled = !isPy3k;
+@@ -14,7 +14,7 @@ buildPythonApplication rec {
+       owner = pname;
+       repo = pname;
+       rev = "v${version}";
+-      sha256 = "04qnsr0l12i55k6xl4q4akx317gai9wv5f1wpkfkq01wp181i5ll";
++      sha256 = "14ig7va0yf5wdhi8hk00f1wni8pj37agggdnvsicvcw2rz1cdw0x";
+     };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0rqpmscxjznxyz3dyxpc56gib319k01vl837r8g8w57dinz4y863";
-+    sha256 = "0c5g4r5c6zm5fgvk6dd0dbx9gl3ws2swajc5knlacnpfykwzp5b4";
-   };
- 
-   patches = [
+     checkPhase = ''
