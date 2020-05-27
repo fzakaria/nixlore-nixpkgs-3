@@ -1,17 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "victorluft" <victorluft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.core: remove at 112.24.01
-Date: Wed, 27 May 2020 16:42:53 +0000
-Message-ID: <89006.r419415149@nixpkgs.nixlore.dev>
-In-Reply-To: <89006@nixpkgs.nixlore.dev>
-References: <89006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sublime-merge: 1116 -> 2020; sublime-merge-dev: 1115 -> 2011
+Date: Wed, 27 May 2020 16:43:32 +0000
+Message-ID: <88952.c634791953@nixpkgs.nixlore.dev>
+In-Reply-To: <88952@nixpkgs.nixlore.dev>
+References: <88952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89006#pullrequestreview-419415149
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88952#issuecomment-634791953
+X-GitHub-Login: victorluft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Makes sense. Done!
