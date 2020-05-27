@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Wed, 27 May 2020 21:42:08 +0000
-Message-ID: <88767.rc431459156@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.patch.683e9e4ab5e4@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.patch.683e9e4ab5e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
+Date: Wed, 27 May 2020 21:42:21 +0000
+Message-ID: <89034.c634957631@nixpkgs.nixlore.dev>
+In-Reply-To: <89034@nixpkgs.nixlore.dev>
+References: <89034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r431459156
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#issuecomment-634957631
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    gnome3.mutter
-> +    wayland
-> +    wlroots
-> +  ];
-> +
-> +  NIX_CFLAGS_COMPILE = "-I${libdrm.dev}/include/libdrm/";
-> +
-> +  dontUseCmakeConfigure = true;
+> Actually, both :)
 
-That should not be necessary any more, now that we do not have a cmake dependency.
+Then you'll probably want to do something similar to https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#topythonapplication-function in which you export the package as a top-level attribute as well
