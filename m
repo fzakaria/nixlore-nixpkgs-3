@@ -1,37 +1,33 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add nixpkgs-{go,rust}
-Date: Wed, 27 May 2020 12:24:29 +0000
-Message-ID: <89017.patch.5650202eda01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] buildRustPackage: add nixpkgs-rust maintainer
+Date: Wed, 27 May 2020 12:24:30 +0000
+Message-ID: <89017.patch.2613e6d0e744@nixpkgs.nixlore.dev>
 In-Reply-To: <89017@nixpkgs.nixlore.dev>
 References: <89017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89017/commits/5650202eda015d52d80591e5e1a1a338f0267523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89017/commits/2613e6d0e74406f9ed68676a4348cd3c73eb9032
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/build-support/rust/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 81dc86368b7d..1f9f1a12eab3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5826,6 +5826,14 @@
-     githubId = 16385648;
-     name = "Niko Pavlinek";
-   };
-+  nixpkgs-go = {
-+    email = "go@nixpkgs";
-+    name = "Nixpkgs Go Packages";
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index 9e9f2cb4e3bc..08f1febea3e4 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -241,5 +241,9 @@ stdenv.mkDerivation (args // {
+   meta = {
+     # default to Rust's platforms
+     platforms = rustc.meta.platforms;
+-  } // meta;
++  } // meta // {
++      # add an extra maintainer to every package
++      maintainers = (meta.maintainers or []) ++
++                    [ stdenv.lib.maintainers.nixpkgs-rust ];
 +  };
-+  nixpkgs-rust = {
-+    email = "rust@nixpkgs";
-+    name = "Nixpkgs Rust Packages";
-+  };
-   nixy = {
-     email = "nixy@nixy.moe";
-     github = "nixy";
+ })
