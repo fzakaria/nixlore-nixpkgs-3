@@ -1,70 +1,84 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pygments-better-html: init at 0.1.4
-Date: Wed, 27 May 2020 00:19:11 +0000
-Message-ID: <88995.patch.e973bb65c694@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pinnwand: init at 1.1.0
+Date: Wed, 27 May 2020 00:19:12 +0000
+Message-ID: <88995.patch.ff4597801a1c@nixpkgs.nixlore.dev>
 In-Reply-To: <88995@nixpkgs.nixlore.dev>
 References: <88995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88995/commits/e973bb65c69452ec24d2c8e0267db17ab3c0cf2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88995/commits/ff4597801a1c951dc84bb9a43da41b2c5a44282c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pygments-better-html/default.nix          | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/pygments-better-html/default.nix
+ pkgs/servers/pinnwand/default.nix | 45 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/servers/pinnwand/default.nix
 
-diff --git a/pkgs/development/python-modules/pygments-better-html/default.nix b/pkgs/development/python-modules/pygments-better-html/default.nix
+diff --git a/pkgs/servers/pinnwand/default.nix b/pkgs/servers/pinnwand/default.nix
 new file mode 100644
-index 000000000000..87b8e0b3ffb7
+index 000000000000..37307eae4030
 --- /dev/null
-+++ b/pkgs/development/python-modules/pygments-better-html/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, pygments
-+, isPy3k
-+}:
++++ b/pkgs/servers/pinnwand/default.nix
+@@ -0,0 +1,45 @@
++{ lib, python3, fetchFromGitHub }:
 +
-+buildPythonPackage rec {
-+  pname = "pygments_better_html";
-+  version = "0.1.4";
-+  disabled = ! isPy3k;
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      tornado = super.tornado.overridePythonAttrs (oldAttrs: rec {
++        version = "6.0.4";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "1p5n7sw4580pkybywg93p8ddqdj9lhhy72rzswfa801vlidx9qhg";
++        };
++      });
++    };
++  };
++in with python.pkgs; buildPythonApplication rec {
++  pname = "pinnwand";
++  version = "1.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "028szd3k295yhz943bj19i4kx6f0pfh1fd2q14id0g84dl4i49dm";
++    sha256 = "0j5fbdma9zahx8d4xdj167gqkshzn7c98587awrzxv7wwbmlazxd";
 +  };
 +
-+  propagatedBuildInputs = [ pygments ];
++  propagatedBuildInputs = [
++    click
++    docutils
++    tornado
++    pygments-better-html
++    toml
++    sqlalchemy
++  ];
 +
-+  # has no tests
-+  doCheck = false;
++  # tests are only available when fetching from GitHub, where they in turn don't have a setup.py :(
++  checkPhase = ''
++    $out/bin/pinnwand --help > /dev/null
++  '';
 +
-+  pythonImportsCheck = [ "pygments_better_html" ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/Kwpolska/pygments_better_html";
-+    description = "Improved line numbering for Pygments’ HTML formatter.";
-+    license = licenses.bsd3;
++  meta = with lib; {
++    homepage = "https://supakeen.com/project/pinnwand/";
++    license = licenses.mit;
++    description = "A Python pastebin that tries to keep it simple.";
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 316589791859..5c836a48fd1f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6967,6 +6967,8 @@ in {
- 
-   ansi = callPackage ../development/python-modules/ansi { };
- 
-+  pygments-better-html = callPackage ../development/python-modules/pygments-better-html { };
 +
-   pygments-markdown-lexer = callPackage ../development/python-modules/pygments-markdown-lexer { };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 651be4c8aff4..f4a8992f7499 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5974,6 +5974,8 @@ in
  
-   telegram = callPackage ../development/python-modules/telegram { };
+   pingtcp = callPackage ../tools/networking/pingtcp { };
+ 
++  pinnwand = callPackage ../servers/pinnwand { };
++
+   pirate-get = callPackage ../tools/networking/pirate-get { };
+ 
+   pipreqs = callPackage ../tools/misc/pipreqs { };
