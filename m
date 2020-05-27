@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.convertdate: 2.2.0 -> 2.2.1
-Date: Wed, 27 May 2020 18:51:53 +0000
-Message-ID: <88673.r419515645@nixpkgs.nixlore.dev>
-In-Reply-To: <88673@nixpkgs.nixlore.dev>
-References: <88673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pikepdf: 1.11.2 -> 1.13.0
+Date: Wed, 27 May 2020 18:52:28 +0000
+Message-ID: <88680.r419516087@nixpkgs.nixlore.dev>
+In-Reply-To: <88680@nixpkgs.nixlore.dev>
+References: <88680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88673#pullrequestreview-419515645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88680#pullrequestreview-419516087
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,14 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 88673 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-- python27Packages.convertdate
-- python27Packages.holidays
-- python37Packages.convertdate
-- python37Packages.holidays
-- python38Packages.convertdate
-- python38Packages.holidays
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/88680
+1 package failed to build:
+ocrmypdf
+
+3 packages built:
+pdfarranger python37Packages.pikepdf python38Packages.pikepdf
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
