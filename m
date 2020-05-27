@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages.shh: Disable tests
-Date: Wed, 27 May 2020 03:39:57 +0000
-Message-ID: <89001.c634409143@nixpkgs.nixlore.dev>
-In-Reply-To: <89001@nixpkgs.nixlore.dev>
-References: <89001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.phonenumbers: 8.12.2 -> 8.12.4
+Date: Wed, 27 May 2020 04:28:12 +0000
+Message-ID: <88996.merged.1590553692@nixpkgs.nixlore.dev>
+In-Reply-To: <88996@nixpkgs.nixlore.dev>
+References: <88996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89001#issuecomment-634409143
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88996
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haskellPackages.shh
+Merged into master as 7da72d58adb2d9eb9c551acaaafb0dae8ecba948.
