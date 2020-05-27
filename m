@@ -1,33 +1,49 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deepin.dde-qt-dbus-factory: 5.0.1 -> 5.1.0.1
-Date: Wed, 27 May 2020 02:51:50 +0000
-Message-ID: <89002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deepin.dde-qt-dbus-factory: 5.0.1 -> 5.1.0.1
+Date: Wed, 27 May 2020 02:51:51 +0000
+Message-ID: <89002.patch.904e0516a354@nixpkgs.nixlore.dev>
+In-Reply-To: <89002@nixpkgs.nixlore.dev>
+References: <89002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89002/commits/904e0516a3542d23f585fffe1d9acba1917f0b4b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [5.1.0.1](https://github.com/linuxdeepin/dde-qt-dbus-factory/tags)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89002
-base-commit: 260b2af29281cfc1e5d2ea7ae8dbb1e38a16e896
+ pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix b/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix
+index c7efb0f4b044..f6006232258d 100644
+--- a/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix
++++ b/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dde-qt-dbus-factory";
+-  version = "5.0.1";
++  version = "5.1.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    sha256 = "1wbh4jgvy3c09ivy0vvfk0azkg4d2sv37y23c9rq49jb3sakcjgm";
++    sha256 = "1bfl8dhm5ms93kxlfdvn08ax8h7ab64z8hsdfdrn86mwhlkvm1lq";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
+       libdframeworkdbus/libdframeworkdbus.pro
+   '';
+ 
++  qmakeFlags = [
++    "QMAKE_PKGCONFIG_PREFIX=${placeholder "out"}"
++  ];
++
+   enableParallelBuilding = true;
+ 
+   passthru.updateScript = deepin.updateScript { inherit pname version src; };
