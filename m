@@ -1,35 +1,36 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python27Packages.thinc: 7.4.0 -> 7.4.1
-Date: Wed, 27 May 2020 13:37:27 +0000
-Message-ID: <89022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python27Packages.thinc: 7.4.0 -> 7.4.1
+Date: Wed, 27 May 2020 13:37:28 +0000
+Message-ID: <89022.patch.2886d7784013@nixpkgs.nixlore.dev>
+In-Reply-To: <89022@nixpkgs.nixlore.dev>
+References: <89022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89022/commits/2886d778401338af3d83e00ee5ddafb7197be1a7
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Extension of #89004 to also patch spaCy to work with the thinc update.
-
-Tested with the annotation example from the spaCy website.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89022
-base-commit: 51a8c23e4fe8546d5c55ba754fcecfaf843a2cd9
+ pkgs/development/python-modules/thinc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index 6f1eaa804958..e47e17094af3 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -23,11 +23,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "thinc";
+-  version = "7.4.0";
++  version = "7.4.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1f2qpjb8nfdklqp3vf6m36bklydlnr8y8v207p8d2gmapzhrngjj";
++    sha256 = "17lampllwq50yjl2djs9bs5rp29xw55gqj762npqi3cvvj2glf81";
+   };
+ 
+   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
