@@ -1,105 +1,21 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imag: init at 0.10.1
-Date: Wed, 27 May 2020 12:23:26 +0000
-Message-ID: <89016.patch.d5b0454f4393@nixpkgs.nixlore.dev>
-In-Reply-To: <89016@nixpkgs.nixlore.dev>
-References: <89016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Group packages by language/builder via dummy maintainer
+Date: Wed, 27 May 2020 12:24:28 +0000
+Message-ID: <89017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89016/commits/d5b0454f43931d4ee8d2c4df079428d2743f3046
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89017
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Oleksii Filonenko <brightone@protonmail.com>
----
- pkgs/applications/misc/imag/default.nix | 63 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  4 ++
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/applications/misc/imag/default.nix
+I'd like to sort these by language/builder for repology, e.g. being able to see which rust packages are outdated.
 
-diff --git a/pkgs/applications/misc/imag/default.nix b/pkgs/applications/misc/imag/default.nix
-new file mode 100644
-index 000000000000..bb6956aaa596
---- /dev/null
-+++ b/pkgs/applications/misc/imag/default.nix
-@@ -0,0 +1,63 @@
-+{ stdenv
-+, rustPlatform
-+, fetchFromGitHub
-+, llvmPackages
-+, openssl
-+, pkg-config
-+, installShellFiles
-+, Security
-+, gitMinimal
-+, utillinuxMinimal
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "imag";
-+  version = "0.10.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "matthiasbeyer";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0f9915f083z5qqcxyavj0w6m973c8m1x7kfb89pah5agryy5mkaq";
-+  };
-+
-+  nativeBuildInputs = [ installShellFiles pkg-config ];
-+  buildInputs = [ openssl ]
-+    ++ stdenv.lib.optional stdenv.isDarwin Security;
-+  checkInputs = [ gitMinimal utillinuxMinimal ];
-+
-+  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
-+
-+  cargoSha256 = "0n8cw70qh8g4hfwfaxwwxbrrx5hm2z037z8kdhvdpqkxljl9189x";
-+
-+  checkPhase = ''
-+    export HOME=$TMPDIR
-+    git config --global user.email "nobody@example.com"
-+    git config --global user.name "Nobody"
-+
-+    # UI tests uses executables directly, so we need to build them before
-+    # launching the tests
-+    cargo build
-+  '' + (
-+    # CLI uses the presence of a controlling TTY to check if arguments are
-+    # passed in stdin, or in the command-line, so we use script to create
-+    # a PTY for us.
-+    if !stdenv.isDarwin then ''
-+      script -qfec "cargo test --workspace"
-+    '' else ''
-+      script -q "cargo test --workspace"
-+    ''
-+  );
-+
-+  postInstall = ''
-+    installShellCompletion target/imag.{bash,fish} --zsh target/_imag
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Commandline personal information management suite";
-+    homepage = "https://imag-pim.org/";
-+    license = licenses.lgpl21;
-+    maintainers = with maintainers; [ filalex77 minijackson ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bbac14b4852e..69384874509f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20184,6 +20184,10 @@ in
- 
-   iksemel = callPackage ../development/libraries/iksemel { };
- 
-+  imag = callPackage ../applications/misc/imag {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   imagej = callPackage ../applications/graphics/imagej { };
- 
-   imagemagick_light = imagemagick.override {
+cc @grahamc @Infinisil 
+
+I don't think this will cause any problems with ofborg, rfc33 or the github id checks?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89017
+base-commit: dfc39d7ae69684bcb3e882a491c4172b5bf3a6fd
