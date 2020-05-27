@@ -1,22 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebank: 5.4.1 -> 5.4.2
-Date: Wed, 27 May 2020 19:14:05 +0000
-Message-ID: <88556.r419533921@nixpkgs.nixlore.dev>
-In-Reply-To: <88556@nixpkgs.nixlore.dev>
-References: <88556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencc: 1.0.6 -> 1.1.0
+Date: Wed, 27 May 2020 19:17:47 +0000
+Message-ID: <88647.r419536577@nixpkgs.nixlore.dev>
+In-Reply-To: <88647@nixpkgs.nixlore.dev>
+References: <88647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88556#pullrequestreview-419533921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88647#pullrequestreview-419536577
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
+some regressions:
+```
+https://github.com/NixOS/nixpkgs/pull/88647
+3 packages failed to build:
+brise fcitx-engines.rime librime
 
-Result of nixpkgs-review pr 88556 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- homebank
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+2 packages built:
+goldendict opencc
+```
