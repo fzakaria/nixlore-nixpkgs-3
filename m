@@ -1,29 +1,20 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] rustPlatform: increase build-speed of `checkPhase` for rust-packages
-Date: Wed, 27 May 2020 17:56:03 +0000
-Message-ID: <82342.rc431336332@nixpkgs.nixlore.dev>
-In-Reply-To: <82342.patch.59e8e7a129c1@nixpkgs.nixlore.dev>
-References: <82342@nixpkgs.nixlore.dev> <82342.patch.59e8e7a129c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix inconsistent caching of VM xchg dirs
+Date: Wed, 27 May 2020 20:10:15 +0000
+Message-ID: <82258.c634913148@nixpkgs.nixlore.dev>
+In-Reply-To: <82258@nixpkgs.nixlore.dev>
+References: <82258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#discussion_r431336332
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82258#issuecomment-634913148
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -75,6 +75,72 @@ pkgs.rustPlatform.buildRustPackage {
-> [...]
-> +
-> +#### Disabling package-tests
-> +
-> +In some cases it's necessary to disable the tests (which can be done by declaring
-> +`doCheck = false;`) which is fine in the following cases:
-> +
-> +* If no tests exist, the `checkPhase` should be explicitly disabled to skip
-> +  unnecessary build-steps to speed-up the build.
-
-```suggestion
-  unnecessary build steps to speed up the build.
-```
+I've had a thorough look at these syncs now.
+- with xchg dir caching, [this sync](https://github.com/NixOS/nixpkgs/blob/798fcaafa4e9212e13c04f101794be83fbd56ba9/nixos/lib/test-driver/test-driver.py#L621) is needed to commit the VM data to the host. This sync can be removed when removing caching. 
+I'm now removing this sync in my original commit.
+- the 3 other syncs in `copy_from_host` and `copy_from_vm` try to transfer host data changes to the VM, but this is pointless (irrespective of xchg dir caching) because 1) syncing in the VM can't possibly pull in host data and 2) 9p is accessing the host filesystem on the cached layer anyways, so even syncing on the host would have no effect in the VM.
+(@flokli, would you consider this reasoning to be correct?)
+I'm removing these syncs in a separate commit.
