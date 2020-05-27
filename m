@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azuredatastudio: init at 1.17.1
-Date: Mon, 25 May 2020 14:15:32 +0000
-Message-ID: <80610.merged.1590416132@nixpkgs.nixlore.dev>
-In-Reply-To: <80610@nixpkgs.nixlore.dev>
-References: <80610@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling gtk3.dev fails
+Date: Wed, 27 May 2020 03:06:38 +0000
+Message-ID: <80813.c634399959@nixpkgs.nixlore.dev>
+In-Reply-To: <80813@nixpkgs.nixlore.dev>
+References: <80813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80610
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80813#issuecomment-634399959
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9da092d14795b10f97d97c66a003e89428787cb3.
+#88222 does that, but that is just for the introspection data that is built the same time as gir-repository itself. We need to also rig up something elsewhere (via the setup hook?) for packages using meson.
