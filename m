@@ -1,27 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64ex: init at unstable-2020-06-19
-Date: Wed, 27 May 2020 22:25:39 +0000
-Message-ID: <88821.rc431477580@nixpkgs.nixlore.dev>
-In-Reply-To: <88821.rc431476940@nixpkgs.nixlore.dev>
-References: <88821@nixpkgs.nixlore.dev> <88821.rc431476940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
+Date: Wed, 27 May 2020 22:27:00 +0000
+Message-ID: <89034.rc431478065@nixpkgs.nixlore.dev>
+In-Reply-To: <89034.rc431462716@nixpkgs.nixlore.dev>
+References: <89034@nixpkgs.nixlore.dev> <89034.rc431462716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88821#discussion_r431477580
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r431478065
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/sm64pc/default.nix b/pkgs/games/sm64pc/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/development/python-modules/nassl/nix-ssl-cert-file.patch b/pkgs/development/python-modules/nassl/nix-ssl-cert-file.patch
+> @@ -0,0 +1,14 @@
 > [...]
-> +  buildInputs = [ audiofile SDL2 hexdump ];
-> +
-> +  inherit baseRom;
-> +
-> +  makeFlags = [ "VERSION=${region}" ] ++ compileFlags;
-> +
-> +  preBuild = ''
-> +    substituteInPlace extract_assets.py --replace "/usr/bin/env python3" "${python3}/bin/python3"
+> +--- openssl-1.0.2j-orig/crypto/x509/by_file.c	2016-09-26 11:49:07.000000000 +0200
+> ++++ openssl-1.0.2j/crypto/x509/by_file.c	2016-10-13 16:54:31.400288302 +0200
+> +@@ -97,7 +97,9 @@
+> +     switch (cmd) {
+> +     case X509_L_FILE_LOAD:
+> +         if (argl == X509_FILETYPE_DEFAULT) {
+> +-            file = getenv(X509_get_default_cert_file_env());
+> ++            file = getenv("NIX_SSL_CERT_FILE");
 
-Was not aware of that. Indeed a lot cleaner IMO, I'll do that :+1:
+Yes, you're right, was missing `cacert` as a package input
