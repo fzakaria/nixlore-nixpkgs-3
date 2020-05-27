@@ -1,19 +1,25 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "pstch" <pstch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gazebo: remove
-Date: Wed, 27 May 2020 09:07:26 +0000
-Message-ID: <88466.c634531244@nixpkgs.nixlore.dev>
-In-Reply-To: <88466@nixpkgs.nixlore.dev>
-References: <88466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/haproxy: add reloading support, use upstream service hardening
+Date: Wed, 27 May 2020 09:58:11 +0000
+Message-ID: <88434.rc431000072@nixpkgs.nixlore.dev>
+In-Reply-To: <88434.rc430270200@nixpkgs.nixlore.dev>
+References: <88434@nixpkgs.nixlore.dev> <88434.rc430270200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88466#issuecomment-634531244
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88434#discussion_r431000072
+X-GitHub-Login: pstch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for your answers!
+> diff --git a/nixos/tests/haproxy.nix b/nixos/tests/haproxy.nix
+> @@ -43,5 +45,12 @@ import ./make-test-python.nix ({ pkgs, ...}: {
+>      assert "haproxy_process_pool_allocated_bytes" in machine.succeed(
+>          "curl -k http://localhost:80/metrics"
+>      )
+> +
+> +    with subtest("reload"):
+> +        machine.succeed("systemctl reload haproxy")
+> +        sleep(1)
 
-@therealpxc: Ok, I'll remove `pxc` from `maintainer-list.nix`, and from the packages where you are listed as maintainer. 
-I noticed that `ignition.transport` is broken since 2018, so I'll remove that package too.
-Do you think it makes sense to keep `genromfs`, `ignition-math` and `qgroundcontrol` around?
+Done.
