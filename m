@@ -1,15 +1,23 @@
-From: "victorluft" <victorluft@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sublime-merge: 1116 -> 2020; sublime-merge-dev: 1115 -> 2011
-Date: Wed, 27 May 2020 16:28:06 +0000
-Message-ID: <88952.c634782299@nixpkgs.nixlore.dev>
-In-Reply-To: <88952@nixpkgs.nixlore.dev>
-References: <88952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc9: don't run patchELF on statically linked binaries
+Date: Wed, 27 May 2020 16:30:34 +0000
+Message-ID: <89030.rc431279406@nixpkgs.nixlore.dev>
+In-Reply-To: <89030.patch.10eac7df092b@nixpkgs.nixlore.dev>
+References: <89030@nixpkgs.nixlore.dev> <89030.patch.10eac7df092b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88952#issuecomment-634782299
-X-GitHub-Login: victorluft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89030#discussion_r431279406
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably not; I figured there's a chance somebody might for some reason want to override with a previous version, but I'm happy to un-conditional it if preferred.
+> diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+> @@ -241,7 +241,7 @@ postInstall() {
+>      # More dependencies with the previous gcc or some libs (gccbug stores the build command line)
+>      rm -rf $out/bin/gccbug
+>  
+> -    if type "patchelf"; then
+> +    if [ -n "${dontPatchELF}" ] && type "patchelf"; then
+
+this should be `-z` i think?
