@@ -1,23 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.immutables: 0.12 -> 0.14
-Date: Wed, 27 May 2020 18:34:31 +0000
-Message-ID: <88687.r419503320@nixpkgs.nixlore.dev>
-In-Reply-To: <88687@nixpkgs.nixlore.dev>
-References: <88687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Wed, 27 May 2020 18:34:45 +0000
+Message-ID: <88767.rc431359014@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.rc429632727@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.rc429632727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88687#pullrequestreview-419503320
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r431359014
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    gnome3.mutter
+> +    wayland
+> +    wlroots
+> +  ];
+> +
+> +  NIX_CFLAGS_COMPILE = "-I${libdrm.dev}/include/libdrm/";
+> +
+> +  configurePhase = "meson build --prefix=$out";
 
-LGTM
+With CMake and meson, we need to disable the setup hook with
 
-Result of nixpkgs-review pr 88687 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.immutables
-- python38Packages.immutables
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```nix
+dontUseCmakeConfigure = true;
+```
