@@ -1,27 +1,17 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
-Date: Wed, 27 May 2020 21:05:49 +0000
-Message-ID: <89034.rc431441863@nixpkgs.nixlore.dev>
-In-Reply-To: <89034.rc431305005@nixpkgs.nixlore.dev>
-References: <89034@nixpkgs.nixlore.dev> <89034.rc431305005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imag: init at 0.10.1
+Date: Wed, 27 May 2020 21:07:50 +0000
+Message-ID: <89016.c634940540@nixpkgs.nixlore.dev>
+In-Reply-To: <89016@nixpkgs.nixlore.dev>
+References: <89016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r431441863
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89016#issuecomment-634940540
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sslyze/default.nix b/pkgs/development/python-modules/sslyze/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    version = cryptographyVersion;
-> +    src = fetchPypi {
-> +      inherit version;
-> +      pname = o.pname;
-> +      sha256 = "0vlqy2pki0fh1h6l6cbb43z3g2n9fv0849dzb5gqwjv0bkpx7b0c";
-> +    };
-> +  });
-> +in
+@minijackson I think `passthru.tests` should be checked too.
 
-Done!
+@GrahamcOfBorg build imag.passthru.tests
