@@ -1,39 +1,105 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imag: init at 0.10.1
-Date: Wed, 27 May 2020 12:23:25 +0000
-Message-ID: <89016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imag: init at 0.10.1
+Date: Wed, 27 May 2020 12:23:26 +0000
+Message-ID: <89016.patch.d5b0454f4393@nixpkgs.nixlore.dev>
+In-Reply-To: <89016@nixpkgs.nixlore.dev>
+References: <89016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89016/commits/d5b0454f43931d4ee8d2c4df079428d2743f3046
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Based on #77362 by @filalex77
-
-As discussed there, the differences are:
-
-- Update to 0.10.1, which removes the `Cargo.lock` patch
-- Run the tests under a created PTY to make them pass
-- Install the shell completion scripts
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Oleksii Filonenko <brightone@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89016
-base-commit: 37954492827881b74c610978578f7e078be64a04
+ pkgs/applications/misc/imag/default.nix | 63 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  4 ++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/applications/misc/imag/default.nix
+
+diff --git a/pkgs/applications/misc/imag/default.nix b/pkgs/applications/misc/imag/default.nix
+new file mode 100644
+index 000000000000..bb6956aaa596
+--- /dev/null
++++ b/pkgs/applications/misc/imag/default.nix
+@@ -0,0 +1,63 @@
++{ stdenv
++, rustPlatform
++, fetchFromGitHub
++, llvmPackages
++, openssl
++, pkg-config
++, installShellFiles
++, Security
++, gitMinimal
++, utillinuxMinimal
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "imag";
++  version = "0.10.1";
++
++  src = fetchFromGitHub {
++    owner = "matthiasbeyer";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0f9915f083z5qqcxyavj0w6m973c8m1x7kfb89pah5agryy5mkaq";
++  };
++
++  nativeBuildInputs = [ installShellFiles pkg-config ];
++  buildInputs = [ openssl ]
++    ++ stdenv.lib.optional stdenv.isDarwin Security;
++  checkInputs = [ gitMinimal utillinuxMinimal ];
++
++  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
++
++  cargoSha256 = "0n8cw70qh8g4hfwfaxwwxbrrx5hm2z037z8kdhvdpqkxljl9189x";
++
++  checkPhase = ''
++    export HOME=$TMPDIR
++    git config --global user.email "nobody@example.com"
++    git config --global user.name "Nobody"
++
++    # UI tests uses executables directly, so we need to build them before
++    # launching the tests
++    cargo build
++  '' + (
++    # CLI uses the presence of a controlling TTY to check if arguments are
++    # passed in stdin, or in the command-line, so we use script to create
++    # a PTY for us.
++    if !stdenv.isDarwin then ''
++      script -qfec "cargo test --workspace"
++    '' else ''
++      script -q "cargo test --workspace"
++    ''
++  );
++
++  postInstall = ''
++    installShellCompletion target/imag.{bash,fish} --zsh target/_imag
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Commandline personal information management suite";
++    homepage = "https://imag-pim.org/";
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ filalex77 minijackson ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbac14b4852e..69384874509f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20184,6 +20184,10 @@ in
+ 
+   iksemel = callPackage ../development/libraries/iksemel { };
+ 
++  imag = callPackage ../applications/misc/imag {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   imagej = callPackage ../applications/graphics/imagej { };
+ 
+   imagemagick_light = imagemagick.override {
