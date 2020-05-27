@@ -1,15 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa fails to (cross-)compile
-Date: Wed, 27 May 2020 15:22:03 +0000
-Message-ID: <88961.c634736092@nixpkgs.nixlore.dev>
-In-Reply-To: <88961@nixpkgs.nixlore.dev>
-References: <88961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc9: don't run patchELF on statically linked binaries
+Date: Wed, 27 May 2020 15:59:48 +0000
+Message-ID: <89030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88961#issuecomment-634736092
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89030
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wayland-scanner is cross-compiled by meson (https://github.com/wayland-project/wayland/blob/6d4497371014cacbf0dc4ed9983fd6617ec25c9a/src/meson.build#L38-L45, so I don't think we can treat it like xxx-config (even if that is more correct). wayland itself, even, needs the native wayland-scanner to cross compile (https://github.com/NixOS/nixpkgs/blob/7e571eb9943d770c2a68ed11f8beb14e6062180a/pkgs/development/libraries/wayland/default.nix#L38-L39). meson makes it pretty hard to not pull native build inputs from PKG_CONFIG_PATH_FOR_BUILD.
+This produces an error, at least when cross compiling statically for AArch32.
+
+###### Motivation for this change
+Fixes #88956
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89030
+base-commit: 683004d092e6c4b5dc68d40684e8ecf65c87c1fc
