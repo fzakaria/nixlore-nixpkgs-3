@@ -1,36 +1,35 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
-Date: Wed, 27 May 2020 21:55:26 +0000
-Message-ID: <89034.rc431465350@nixpkgs.nixlore.dev>
-In-Reply-To: <89034.patch.343f68985420@nixpkgs.nixlore.dev>
-References: <89034@nixpkgs.nixlore.dev> <89034.patch.343f68985420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.hiyapyco: init at 0.4.16
+Date: Wed, 27 May 2020 21:58:27 +0000
+Message-ID: <88871.rc431466701@nixpkgs.nixlore.dev>
+In-Reply-To: <88871.patch.9d4772b67211@nixpkgs.nixlore.dev>
+References: <88871@nixpkgs.nixlore.dev> <88871.patch.9d4772b67211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r431465350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88871#discussion_r431466701
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tls-parser/default.nix b/pkgs/development/python-modules/tls-parser/default.nix
+> diff --git a/pkgs/development/python-modules/hiyapyco/default.nix b/pkgs/development/python-modules/hiyapyco/default.nix
 > @@ -0,0 +1,20 @@
-> +{ stdenv, lib, fetchFromGitHub, buildPythonPackage }:
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1qb7fb90jzpzx84adzwsabxq4hb5nc44szxn08nxkr2flzp1kvpz";
+> +  };
 > +
-> +buildPythonPackage rec {
-> +  name = "tls-parser";
-> +  version = "1.2.1";
+> +  propagatedBuildInputs = [ pyyaml jinja2 ];
+> +
+> +  meta = with lib; {
 
-```suggestion
-  version = "1.2.1";
-  disabled = isPy27;
+There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
+
+If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors.
+
 ```
-```
-  ERROR: Could not find a version that satisfies the requirement typing; python_version < "3.5" (from tls-parser==1.2.1) (from versions: none)
-  ERROR: No matching distribution found for typing; python_version < "3.5" (from tls-parser==1.2.1)
-cannot build derivation '/nix/store/14186w0z9q9kfqripya4prc7w6m7dj5b-env.drv': 1 dependencies couldn't be built
-[0 built (1 failed)]
-error: build of '/nix/store/14186w0z9q9kfqripya4prc7w6m7dj5b-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/89034
-1 package failed to build:
-python27Packages.tls-parser
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
 ```
