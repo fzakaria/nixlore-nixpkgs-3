@@ -1,16 +1,30 @@
-From: "dcbaker" <dcbaker@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa fails to (cross-)compile
-Date: Wed, 27 May 2020 16:04:26 +0000
-Message-ID: <88961.c634766166@nixpkgs.nixlore.dev>
-In-Reply-To: <88961@nixpkgs.nixlore.dev>
-References: <88961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckdb: init at 0.1.7
+Date: Wed, 27 May 2020 16:08:12 +0000
+Message-ID: <89000.rc431264541@nixpkgs.nixlore.dev>
+In-Reply-To: <89000.patch.a48c4d2edd15@nixpkgs.nixlore.dev>
+References: <89000@nixpkgs.nixlore.dev> <89000.patch.a48c4d2edd15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88961#issuecomment-634766166
-X-GitHub-Login: dcbaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89000#discussion_r431264541
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314, yes we do an x86 -> arm build. Here's the CI results for current master:
-https://gitlab.freedesktop.org/mesa/mesa/pipelines/152118
+> diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +, pytest
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "duckdb";
+> +  version = duckdb.version;
+> +
+> +  src = duckdb.src;
+
+a little more concise, but I don't feel super strongly about it:
+```suggestion
+  inherit (duckdb) version src;
+```
