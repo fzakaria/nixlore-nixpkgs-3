@@ -1,27 +1,29 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
-Date: Wed, 27 May 2020 17:15:38 +0000
-Message-ID: <89034.rc431309779@nixpkgs.nixlore.dev>
-In-Reply-To: <89034.rc431305005@nixpkgs.nixlore.dev>
-References: <89034@nixpkgs.nixlore.dev> <89034.rc431305005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.sqlalchemy-utils: 0.36.3 -> 0.36.5
+Date: Wed, 27 May 2020 17:15:53 +0000
+Message-ID: <88752.r419443017@nixpkgs.nixlore.dev>
+In-Reply-To: <88752@nixpkgs.nixlore.dev>
+References: <88752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r431309779
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88752#pullrequestreview-419443017
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sslyze/default.nix b/pkgs/development/python-modules/sslyze/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    version = cryptographyVersion;
-> +    src = fetchPypi {
-> +      inherit version;
-> +      pname = o.pname;
-> +      sha256 = "0vlqy2pki0fh1h6l6cbb43z3g2n9fv0849dzb5gqwjv0bkpx7b0c";
-> +    };
-> +  });
-> +in
+Approved.
 
-Okay, I wasn't aware of that but it seems that 2.9.1 works as well.
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/88752
+1 package failed to build:
+python38Packages.apache-airflow
+
+15 packages built:
+apache-airflow python27Packages.sqlalchemy-utils python37Packages.flask-appbuilder python37Packages.sqlalchemy-utils python38Packages.flask-appbuilder python38Packages.sqlalchemy-utils sourcehut.buildsrht sourcehut.dispatchsrht sourcehut.gitsrht sourcehut.hgsrht sourcehut.listssrht sourcehut.mansrht sourcehut.metasrht sourcehut.pastesrht sourcehut.todosrht
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
