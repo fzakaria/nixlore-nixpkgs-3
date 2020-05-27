@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whitebophir: init at 1.7.0 (package and service)
-Date: Tue, 26 May 2020 20:13:00 +0000
-Message-ID: <85842.r418641288@nixpkgs.nixlore.dev>
-In-Reply-To: <85842@nixpkgs.nixlore.dev>
-References: <85842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciao: init at 1.19.0
+Date: Wed, 27 May 2020 00:58:31 +0000
+Message-ID: <85986.merged.1590541111@nixpkgs.nixlore.dev>
+In-Reply-To: <85986@nixpkgs.nixlore.dev>
+References: <85986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85842#pullrequestreview-418641288
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85986
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Just a quick review of the module (I don't review `node` packages, not familiar with it). Looking good :+1:
-
-Is the idea to put this behind a reverse proxy or something?
+Merged into master as 24f9bc0243ebf873cc0a34790dd0dd265d23f44f.
