@@ -1,32 +1,22 @@
-From: "masipcat" <masipcat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Wed, 27 May 2020 21:33:27 +0000
-Message-ID: <88767.rc431455385@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.rc429636138@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.rc429636138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datasette: add setuptools to propagatedBuildInputs
+Date: Wed, 27 May 2020 21:37:07 +0000
+Message-ID: <89051.r419627121@nixpkgs.nixlore.dev>
+In-Reply-To: <89051@nixpkgs.nixlore.dev>
+References: <89051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r431455385
-X-GitHub-Login: masipcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89051#pullrequestreview-419627121
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
-> @@ -0,0 +1,150 @@
-> [...]
-> +    domain = "gitlab.gnome.org";
-> +    owner = "GNOME";
-> +    repo = "libgnome-volume-control";
-> +    rev = "ae1a34aafce7026b8c0f65a43c9192d756fe1057";
-> +    sha256 = "0a4qh5pgyjki904qf7qmvqz2ksxb0p8xhgl2aixfbhixn0pw6saw";
-> +  };
-> +
-> +  # The upstream desktop file in phosh repo points to a stub executable
+Approved.
 
-I checked a bit how to write a nixos module and I'm thinking to:
+LGTM
 
-1. Add back sm.puri.OSK0.desktop to phosh derivation
-2. In the nixos module install phosh, squeekboard and `environment.pathsToLink` to `/share/applications`
+Result of nixpkgs-review pr 89051 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- datasette (python37Packages.datasette)
 
-Am I missing something (probably yes...)? :P
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
