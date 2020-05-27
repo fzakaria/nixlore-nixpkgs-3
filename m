@@ -1,23 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa wayland: Fix/simplify cross
-Date: Wed, 27 May 2020 20:14:53 +0000
-Message-ID: <89036.rc431415817@nixpkgs.nixlore.dev>
-In-Reply-To: <89036.patch.62e6d73a0987@nixpkgs.nixlore.dev>
-References: <89036@nixpkgs.nixlore.dev> <89036.patch.62e6d73a0987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
+Date: Wed, 27 May 2020 20:15:40 +0000
+Message-ID: <88950.r419575118@nixpkgs.nixlore.dev>
+In-Reply-To: <88950@nixpkgs.nixlore.dev>
+References: <88950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89036#discussion_r431415817
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#pullrequestreview-419575118
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -73,6 +73,12 @@ stdenv.mkDerivation {
->        })
->      ];
->  
-> +  postPatch = ''
-> +    substituteInPlace meson.build --replace \
+Approved.
 
-doesn't meson know of two pkg-config versions?
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
