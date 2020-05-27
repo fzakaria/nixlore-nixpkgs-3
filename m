@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicity: 0.8.12.1612 -> 0.8.13
-Date: Wed, 27 May 2020 19:45:04 +0000
-Message-ID: <88424.r419555023@nixpkgs.nixlore.dev>
-In-Reply-To: <88424@nixpkgs.nixlore.dev>
-References: <88424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsync: 2.3.0 -> 2.3.1
+Date: Wed, 27 May 2020 19:45:06 +0000
+Message-ID: <88450.r419555052@nixpkgs.nixlore.dev>
+In-Reply-To: <88450@nixpkgs.nixlore.dev>
+References: <88450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88424#pullrequestreview-419555023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88450#pullrequestreview-419555052
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,12 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 88424 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 88450 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+- burp
 - deja-dup
 - duplicity
 - duply
+- librsync
+- rdiff-backup
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
