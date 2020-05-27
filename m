@@ -1,17 +1,33 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] displaycal: 3.5 -> 3.8.9.3
-Date: Wed, 27 May 2020 02:49:57 +0000
-Message-ID: <88889.c634395479@nixpkgs.nixlore.dev>
-In-Reply-To: <88889@nixpkgs.nixlore.dev>
-References: <88889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deepin.dde-qt-dbus-factory: 5.0.1 -> 5.1.0.1
+Date: Wed, 27 May 2020 02:51:50 +0000
+Message-ID: <89002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88889#issuecomment-634395479
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89002
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@calbrecht I wouldn't expect DisplayCal to work well on Wayland, since wayland doesn't have a working color management system yet :P
+###### Motivation for this change
 
-Thank you for your review!
+Update to version [5.1.0.1](https://github.com/linuxdeepin/dde-qt-dbus-factory/tags)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89002
+base-commit: 260b2af29281cfc1e5d2ea7ae8dbb1e38a16e896
