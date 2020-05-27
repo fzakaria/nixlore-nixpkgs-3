@@ -1,33 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyenchant: 3.0.1 -> 3.1.0
-Date: Wed, 27 May 2020 05:54:15 +0000
-Message-ID: <88735.r418875577@nixpkgs.nixlore.dev>
-In-Reply-To: <88735@nixpkgs.nixlore.dev>
-References: <88735@nixpkgs.nixlore.dev>
+Subject: Re: mesa fails to (cross-)compile
+Date: Wed, 27 May 2020 06:00:42 +0000
+Message-ID: <88961.c634446596@nixpkgs.nixlore.dev>
+In-Reply-To: <88961@nixpkgs.nixlore.dev>
+References: <88961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88735#pullrequestreview-418875577
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88961#issuecomment-634446596
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 88735 [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
-- apostrophe
-- mwic
-- paperwork
-- python37Packages.paperwork-backend
-- python37Packages.pyenchant
-- python37Packages.sopel
-- python37Packages.sphinxcontrib-spelling
-- python38Packages.paperwork-backend
-- python38Packages.pyenchant
-- python38Packages.sopel
-- python38Packages.sphinxcontrib-spelling
-- retext
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Fixing cross-builds for complex packages like mesa might turn out to be hard, especially in our default feature-ful config.  My motivation for aarch64 there isn't high, as we have natively compiled version from Hydra and even https://github.com/nix-community/aarch64-build-box
