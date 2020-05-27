@@ -1,15 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/haproxy: Implement hitless reloads
-Date: Wed, 27 May 2020 23:32:28 +0000
-Message-ID: <89012.c634998254@nixpkgs.nixlore.dev>
-In-Reply-To: <89012@nixpkgs.nixlore.dev>
-References: <89012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc9: don't run patchELF on statically linked binaries
+Date: Wed, 27 May 2020 23:43:08 +0000
+Message-ID: <89030.rc431503871@nixpkgs.nixlore.dev>
+In-Reply-To: <89030.rc431279406@nixpkgs.nixlore.dev>
+References: <89030@nixpkgs.nixlore.dev> <89030.rc431279406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89012#issuecomment-634998254
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89030#discussion_r431503871
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on my reading of https://www.haproxy.com/blog/hitless-reloads-with-haproxy-howto/, `forking` isn't necessary. Did you try it out without?
+> diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+> @@ -241,7 +241,7 @@ postInstall() {
+>      # More dependencies with the previous gcc or some libs (gccbug stores the build command line)
+>      rm -rf $out/bin/gccbug
+>  
+> -    if type "patchelf"; then
+> +    if [ -n "${dontPatchELF}" ] && type "patchelf"; then
+
+yeah i think that will work
