@@ -1,36 +1,68 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] morph: 1.4.0 -> 1.5.0
-Date: Wed, 27 May 2020 12:53:12 +0000
-Message-ID: <89020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] morph: 1.4.0 -> 1.5.0
+Date: Wed, 27 May 2020 12:53:13 +0000
+Message-ID: <89020.patch.6448b903aa79@nixpkgs.nixlore.dev>
+In-Reply-To: <89020@nixpkgs.nixlore.dev>
+References: <89020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89020/commits/6448b903aa79fb1330236e8c6835ce9caa12bcb8
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump morph to latest released version.
-
-also; make package more easily patchable by delaying to postPatch and not
-referring to $src.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+also; make package more patchable by delaying to postPatch and not
+referring to $src
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89020
-base-commit: 99d96a7db1f0fddb0b4fc3214547f2f053f3844c
+ pkgs/tools/package-management/morph/default.nix | 8 ++++----
+ pkgs/tools/package-management/morph/deps.nix    | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/package-management/morph/default.nix b/pkgs/tools/package-management/morph/default.nix
+index 130bf2bb2e5f..5ae4f5731ba7 100644
+--- a/pkgs/tools/package-management/morph/default.nix
++++ b/pkgs/tools/package-management/morph/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "morph";
+-  version = "1.4.0";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dbcdk";
+     repo = "morph";
+     rev = "v${version}";
+-    sha256 = "1y6clzi8sfnrv4an26b44r24nnxds1kj9aw3lmjbgxl9yrxxsj1k";
++    sha256 = "064ccvvq4yk17jy5jvi1nxfp5ajvnvn2k4zvh9v0n3ragcl3rd20";
+   };
+ 
+   goPackagePath = "github.com/dbcdk/morph";
+@@ -22,13 +22,13 @@ buildGoPackage rec {
+     main.version=${version}
+   '';
+ 
+-  prePatch = ''
++  postPatch = ''
+     go-bindata -pkg assets -o assets/assets.go data/
+   '';
+ 
+   postInstall = ''
+     mkdir -p $lib
+-    cp -v $src/data/*.nix $lib
++    cp -v go/src/$goPackagePath/data/*.nix $lib
+     wrapProgram $out/bin/morph --prefix PATH : ${lib.makeBinPath [ openssh ]};
+   '';
+ 
+diff --git a/pkgs/tools/package-management/morph/deps.nix b/pkgs/tools/package-management/morph/deps.nix
+index fdae5ef39ee2..4da6f0278b79 100644
+--- a/pkgs/tools/package-management/morph/deps.nix
++++ b/pkgs/tools/package-management/morph/deps.nix
+@@ -63,4 +63,4 @@
+       sha256 = "06xrp05njwam4sn031fkmd4gym5wfsw5q0v24nqhs4883lsx9dwq";
+     };
+   }
+-]
++]
+\ No newline at end of file
