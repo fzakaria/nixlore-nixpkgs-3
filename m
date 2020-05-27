@@ -1,29 +1,57 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.svgwrite: 1.3.1 -> 1.4
-Date: Wed, 27 May 2020 11:07:06 +0000
-Message-ID: <89009.rc431036306@nixpkgs.nixlore.dev>
-In-Reply-To: <89009.patch.c9e0014c2174@nixpkgs.nixlore.dev>
-References: <89009@nixpkgs.nixlore.dev> <89009.patch.c9e0014c2174@nixpkgs.nixlore.dev>
+Subject: php package does not consider anymore /etc/php.d/xxx.ini
+Date: Wed, 27 May 2020 11:08:11 +0000
+Message-ID: <89011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89009#discussion_r431036306
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89011
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/svgwrite/default.nix b/pkgs/development/python-modules/svgwrite/default.nix
-> @@ -1,21 +1,26 @@
-> [...]
->      repo = "svgwrite";
->      rev = "v${version}";
-> -    sha256 = "14wz0y118a5wwfzin6cirr9254p4y825lnrnackihdbpw22gcw11";
-> +    sha256 = "15xjz5b4dw1sg3a5k4wmzky4h5v1n937id8vl6hha1a2xj42z2s5";
->    };
->  
-> +  # svgwrite requires Python 3.6 or newer
-> +  disabled = !isPy3k || pythonOlder "3.6";
+**Describe the bug**
+PHP does not consider anymore ini files under /etc/php.d/
 
-```suggestion
-  disabled = pythonOlder "3.6";
+**To Reproduce**
 ```
+environment.etc."php.d/shyim.ini" = {
+    text = ''
+      memory_limit=2G
+          '';
+
+    mode = "0777";
+  };
+```
+php -i | grep memory_limit is still 128MB.
+This did worked in previous channel
+
+**Expected behavior**
+I can override the default values
+
+**Screenshots**
+
+
+**Additional context**
+
+
+**Notify maintainers**
+@etu 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.13, NixOS, 20.09pre226148.0f5ce2fac0c (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(shyim): `"nixos-20.09pre226148.0f5ce2fac0c"`
+ - channels(root): `"nixos-20.09pre226148.0f5ce2fac0c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nix
+
+Maintainer information:
+```yaml
+attribute: php
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89011
