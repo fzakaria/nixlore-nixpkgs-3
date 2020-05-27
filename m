@@ -1,54 +1,41 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.owl: 0.8.0 -> 0.9.0
-Date: Wed, 27 May 2020 16:47:42 +0000
-Message-ID: <89032.patch.59efe3515371@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.biocaml: patch for -safe-string compilation with Ocaml 4.10
+Date: Wed, 27 May 2020 16:47:43 +0000
+Message-ID: <89032.patch.9b2408ead812@nixpkgs.nixlore.dev>
 In-Reply-To: <89032@nixpkgs.nixlore.dev>
 References: <89032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89032/commits/59efe35153713ab2af97ea7dccd70933c0b9fe06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89032/commits/9b2408ead812fa6004f9b892ba93e0d8301acf0f
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/owl-base/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/ocaml-modules/biocaml/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/owl-base/default.nix b/pkgs/development/ocaml-modules/owl-base/default.nix
-index 9d2bf74a3ace..3e1eb09faad6 100644
---- a/pkgs/development/ocaml-modules/owl-base/default.nix
-+++ b/pkgs/development/ocaml-modules/owl-base/default.nix
-@@ -2,24 +2,25 @@
+diff --git a/pkgs/development/ocaml-modules/biocaml/default.nix b/pkgs/development/ocaml-modules/biocaml/default.nix
+index de54c24b7742..be62a1c6d2cd 100644
+--- a/pkgs/development/ocaml-modules/biocaml/default.nix
++++ b/pkgs/development/ocaml-modules/biocaml/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildDunePackage, fetchFromGitHub
++{ stdenv, buildDunePackage, fetchFromGitHub, fetchpatch
+ , ounit, async, base64, camlzip, cfstream
+ , core, ppx_jane, ppx_sexp_conv, rresult, uri, xmlm }:
  
- buildDunePackage rec {
-   pname = "owl-base";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   useDune2 = true;
- 
-   src = fetchFromGitHub {
--    owner  = "owlbarn";
--    repo   = "owl";
--    rev    = version;
--    sha256 = "1j3xmr4izfznmv8lbn8vkx9c77py2xr6fqyn6ypjlf5k9b8g4mmw";
-+    owner = "owlbarn";
-+    repo = "owl";
-+    rev  = version;
-+    sha256 = "0xxchsymmdbwszs6barqq8x4vqz5hbap64yxq82c2la9sdxgk0vv";
+@@ -17,6 +17,12 @@ buildDunePackage rec {
+     sha256 = "1f19nc8ld0iv45jjnsvaah3ddj88s2n9wj8mrz726kzg85cfr8xj";
    };
  
-   propagatedBuildInputs = [ stdlib-shims ];
- 
--  minimumOCamlVersion = "4.06";
-+  minimumOCamlVersion = "4.10";
- 
-   meta = with stdenv.lib; {
-     description = "Numerical computing library for Ocaml";
-     homepage = "https://ocaml.xyz";
-+    changelog = "https://github.com/owlbarn/owl/releases";
-     platforms = platforms.x86_64;
-     maintainers = [ maintainers.bcdarwin ];
-     license = licenses.mit;
++  # fix compilation without and disable -unsafe-string, needed for Ocaml 4.10:
++  patches = [ (fetchpatch {
++      url = "https://github.com/biocaml/biocaml/commit/597fa7b0d203684e45ffe03f56c74335b6173ffc.patch";
++      sha256 = "0b8jdg215cv2k4y3ww7vak2ag5v6v9w8b76qjivr5d1qxz47mqxv";
++  }) ];
++
+   buildInputs = [ ppx_jane ppx_sexp_conv ];
+   checkInputs = [ ounit ];
+   propagatedBuildInputs = [ async base64 camlzip cfstream core rresult uri xmlm ];
