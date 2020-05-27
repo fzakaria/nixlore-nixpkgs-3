@@ -1,22 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden_rs-vault: 2.13.2b -> 2.14.0
-Date: Wed, 27 May 2020 17:12:13 +0000
-Message-ID: <88795.r419440234@nixpkgs.nixlore.dev>
-In-Reply-To: <88795@nixpkgs.nixlore.dev>
-References: <88795@nixpkgs.nixlore.dev>
+Subject: Re: php package does not consider anymore /etc/php.d/xxx.ini
+Date: Wed, 27 May 2020 17:12:17 +0000
+Message-ID: <89011.c634810644@nixpkgs.nixlore.dev>
+In-Reply-To: <89011@nixpkgs.nixlore.dev>
+References: <89011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88795#pullrequestreview-419440234
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89011#issuecomment-634810644
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@shyim correct, this impure side effect inducing behavior was removed. You are encouraged to use `php.buildEnv { extraConfig = '''; ini contents here'''; }` now. In the case that you need to maintain your current workflow I think between command line options, potentially appending/override `PHP_INI_SCAN_DIR`, per directory `.ini` files, and the various `phpOptions` options we can get a working solution for you - and possibly document it in the manual (though we don't want to encourage this as it introduces impure side effects).
 
-LGTM
-
-Result of nixpkgs-review pr 88795 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- bitwarden_rs-vault
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Is your use case `php-fpm`, `mod_php`, or simply `php` from the command line?
