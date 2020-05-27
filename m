@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: 1.4.3 -> 1.4.4
-Date: Wed, 27 May 2020 17:14:39 +0000
-Message-ID: <88758.r419442080@nixpkgs.nixlore.dev>
-In-Reply-To: <88758@nixpkgs.nixlore.dev>
-References: <88758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
+Date: Wed, 27 May 2020 17:15:38 +0000
+Message-ID: <89034.rc431309779@nixpkgs.nixlore.dev>
+In-Reply-To: <89034.rc431305005@nixpkgs.nixlore.dev>
+References: <89034@nixpkgs.nixlore.dev> <89034.rc431305005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88758#pullrequestreview-419442080
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r431309779
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/sslyze/default.nix b/pkgs/development/python-modules/sslyze/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    version = cryptographyVersion;
+> +    src = fetchPypi {
+> +      inherit version;
+> +      pname = o.pname;
+> +      sha256 = "0vlqy2pki0fh1h6l6cbb43z3g2n9fv0849dzb5gqwjv0bkpx7b0c";
+> +    };
+> +  });
+> +in
 
-LGTM
-
-Result of nixpkgs-review pr 88758 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- remmina
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Okay, I wasn't aware of that but it seems that 2.9.1 works as well.
