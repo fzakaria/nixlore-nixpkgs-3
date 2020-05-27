@@ -1,19 +1,26 @@
-From: "6AA4FD" <6AA4FD@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP]: NixOS: (Jack / Pro) Audio Infrastructure
-Date: Sun, 24 May 2020 19:02:42 +0000
-Message-ID: <71283.c633278482@nixpkgs.nixlore.dev>
-In-Reply-To: <71283@nixpkgs.nixlore.dev>
-References: <71283@nixpkgs.nixlore.dev>
+Subject: Re: SteamVR fails to load into games
+Date: Wed, 27 May 2020 01:18:56 +0000
+Message-ID: <71554.c634366786@nixpkgs.nixlore.dev>
+In-Reply-To: <71554@nixpkgs.nixlore.dev>
+References: <71554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71283#issuecomment-633278482
-X-GitHub-Login: 6AA4FD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71554#issuecomment-634366786
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon It's really just a version bump. It also overrides the modDirVersion so I can use the fix version (y in x.x.y) nixpkgs has even if it's different from the patch which might be inadvisable. Is adding -rtX to buildLinux.version fixing the modDirVersion issue in musnix?
+The superuser permissions are only needed to give the vr launcher executable thingy the capability to set a nice below 0 for better performance. This is optional of course and has nothing to do with the actual issue.
 
-The rest of the differences are just pruning the deadline patch, getting rid of kernel.optimize (you should probably package that kind of thing as a kernel patch with an extraConfig attr), getting rid of latency_top. Debatably either "cleaning up" or lazily removing useful stuff.
+A few things you might want to do:
 
-Polyphone is irrelevant to the kernel, this is just the overlay for my whole audio configuration module. It's a program for writing .sf2 files which is useful for some sampling workflows if you want to program them with midi. Think water droplets or desk slaps.
+1. Restart Steam/SteamVR, Reboot and re-plug. Yes, I know it's obvious but you wouldn't believe how often this has fixed my VR setup. I had the same error seen in OP's second screenshot yesterday and fixed it by restarting Steam and SteamVR.
+2. Make sure it actually works on Windows, SteamOS and/or Ubuntu; this might not be a NixOS problem.
+3. Try different ports for HDMI and USB
+4. Try a different DE/windowManager
+
+I'm on unstable with i3 and works just fine on my Vive\* after a bit of twiddling but getting VR to work properly is a bit of a process anyways.
+
+\* Well, about as fine as it can work on Linux currently. No power management or motion smoothing and bad stuttering on Nvidia :(
