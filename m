@@ -1,15 +1,18 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: add service generation for swaylock
-Date: Wed, 27 May 2020 13:56:36 +0000
-Message-ID: <89019.c634678519@nixpkgs.nixlore.dev>
-In-Reply-To: <89019@nixpkgs.nixlore.dev>
-References: <89019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert ".github/CODEOWNERS: add podman team"
+Date: Wed, 27 May 2020 13:56:43 +0000
+Message-ID: <89024.c634678594@nixpkgs.nixlore.dev>
+In-Reply-To: <89024@nixpkgs.nixlore.dev>
+References: <89024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89019#issuecomment-634678519
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89024#issuecomment-634678594
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use Sway as compositor, but I enable it via home-manager, maybe that's the reason, why this option was not set
+~How do you mean that it's not useful?~
+
+Sorry for my confusion, I know what you mean now.
+I still don't see any harm in keeping the entries.
