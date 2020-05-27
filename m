@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.thinc: 7.4.0 -> 7.4.1
-Date: Wed, 27 May 2020 06:48:37 +0000
-Message-ID: <89004.r418900316@nixpkgs.nixlore.dev>
-In-Reply-To: <89004@nixpkgs.nixlore.dev>
-References: <89004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.async_kernel: remove at 112.24.00
+Date: Wed, 27 May 2020 07:01:26 +0000
+Message-ID: <88592.merged.1590562886@nixpkgs.nixlore.dev>
+In-Reply-To: <88592@nixpkgs.nixlore.dev>
+References: <88592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89004#pullrequestreview-418900316
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88592
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As usual with spaCy, all packages need to be updated in concert. In this case, spaCy hard-depends on `thinc == 7.4.0`. We could relax the dependency to `7.4.*` and see if spaCy still works.
+Merged into master as 670237ec9322c6964153d5170f954b2e79ba1006.
