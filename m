@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "masipcat" <masipcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datasette: add setuptools to propagatedBuildInputs
-Date: Wed, 27 May 2020 21:37:07 +0000
-Message-ID: <89051.r419627121@nixpkgs.nixlore.dev>
-In-Reply-To: <89051@nixpkgs.nixlore.dev>
-References: <89051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Wed, 27 May 2020 21:39:07 +0000
+Message-ID: <88767.rc431457831@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.rc429632727@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.rc429632727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89051#pullrequestreview-419627121
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r431457831
+X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    gnome3.mutter
+> +    wayland
+> +    wlroots
+> +  ];
+> +
+> +  NIX_CFLAGS_COMPILE = "-I${libdrm.dev}/include/libdrm/";
+> +
+> +  configurePhase = "meson build --prefix=$out";
 
-LGTM
-
-Result of nixpkgs-review pr 89051 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- datasette (python37Packages.datasette)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+solved! :)
