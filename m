@@ -1,27 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinnwand: init at 1.1.0
-Date: Wed, 27 May 2020 18:59:42 +0000
-Message-ID: <88995.rc431372900@nixpkgs.nixlore.dev>
-In-Reply-To: <88995.rc431371274@nixpkgs.nixlore.dev>
-References: <88995@nixpkgs.nixlore.dev> <88995.rc431371274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.branca: 0.3.1 -> 0.4.1
+Date: Wed, 27 May 2020 19:00:46 +0000
+Message-ID: <88670.r419522204@nixpkgs.nixlore.dev>
+In-Reply-To: <88670@nixpkgs.nixlore.dev>
+References: <88670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88995#discussion_r431372900
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88670#pullrequestreview-419522204
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pinnwand/default.nix b/pkgs/servers/pinnwand/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  # tests are only available when fetching from GitHub, where they in turn don't have a setup.py :(
-> +  doCheck = false;
-> +
-> +  checkInputs = [ pytest ];
-> +  checkPhase = ''
-> +    # https://github.com/supakeen/pinnwand/blob/master/.pre-commit-config.yaml
-> +    python -m pytest -q
-> +  '';
+Approved.
 
-Done, good call.
+LGTM
+
+Result of nixpkgs-review pr 88670 [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
+- python27Packages.branca
+- python37Packages.branca
+- python37Packages.folium
+- python37Packages.osmnx
+- python38Packages.branca
+- python38Packages.folium
+- python38Packages.osmnx
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
