@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
-Date: Wed, 27 May 2020 03:06:16 +0000
-Message-ID: <88950.c634399880@nixpkgs.nixlore.dev>
-In-Reply-To: <88950@nixpkgs.nixlore.dev>
-References: <88950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages.shh: Disable tests
+Date: Wed, 27 May 2020 03:39:57 +0000
+Message-ID: <89001.c634409143@nixpkgs.nixlore.dev>
+In-Reply-To: <89001@nixpkgs.nixlore.dev>
+References: <89001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88950#issuecomment-634399880
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89001#issuecomment-634409143
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon Forgot to push the updated commits?
+@GrahamcOfBorg build haskellPackages.shh
