@@ -1,17 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv crashes with scripts using luasocket
-Date: Wed, 27 May 2020 05:13:06 +0000
-Message-ID: <88584.c634432909@nixpkgs.nixlore.dev>
-In-Reply-To: <88584@nixpkgs.nixlore.dev>
-References: <88584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinnwand: init at 1.1.0
+Date: Wed, 27 May 2020 05:36:27 +0000
+Message-ID: <88995.c634439299@nixpkgs.nixlore.dev>
+In-Reply-To: <88995@nixpkgs.nixlore.dev>
+References: <88995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88584#issuecomment-634432909
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88995#issuecomment-634439299
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tested this in Debian Buster, Xubuntu 20.04 and Arch Linux.
+is this the only package which needs tornado 6? I would prefer to remove pinning from python_modules, as it can make incoherent environments.
 
-Can you try and test this when the luasocket rock is installed in a non default location and you use `LUA_PATH` and `LUA_CPATH` pointing to that location?
+please move the pinning into the application expressions, aws-cli is an example of how to do this.
+
+edit. I glanced over this in the first review, sorry
