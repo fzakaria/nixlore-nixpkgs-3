@@ -1,17 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imag: init at 0.10.1
-Date: Wed, 27 May 2020 13:06:50 +0000
-Message-ID: <89016.c634646907@nixpkgs.nixlore.dev>
-In-Reply-To: <89016@nixpkgs.nixlore.dev>
-References: <89016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parcellite: enable appindicator support
+Date: Wed, 27 May 2020 13:08:18 +0000
+Message-ID: <88785.c634647741@nixpkgs.nixlore.dev>
+In-Reply-To: <88785@nixpkgs.nixlore.dev>
+References: <88785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89016#issuecomment-634646907
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88785#issuecomment-634647741
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking Darwin build.
-
-@GrahamcOfBorg build imag
+Even when building with this, and parcellite advertises AppIndicator support, I'm not actually able to get it to work...
