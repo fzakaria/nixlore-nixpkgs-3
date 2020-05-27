@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "masipcat" <masipcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmlrpc_c: 1.39.12 -> 1.51.06
-Date: Wed, 27 May 2020 21:29:46 +0000
-Message-ID: <89053.patch.4fdefd52dcaa@nixpkgs.nixlore.dev>
-In-Reply-To: <89053@nixpkgs.nixlore.dev>
-References: <89053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Wed, 27 May 2020 21:33:27 +0000
+Message-ID: <88767.rc431455385@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.rc429636138@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.rc429636138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89053/commits/4fdefd52dcaab6960cc785f5eae62c74ff2cd107
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r431455385
+X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xmlrpc-c/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +    domain = "gitlab.gnome.org";
+> +    owner = "GNOME";
+> +    repo = "libgnome-volume-control";
+> +    rev = "ae1a34aafce7026b8c0f65a43c9192d756fe1057";
+> +    sha256 = "0a4qh5pgyjki904qf7qmvqz2ksxb0p8xhgl2aixfbhixn0pw6saw";
+> +  };
+> +
+> +  # The upstream desktop file in phosh repo points to a stub executable
 
-diff --git a/pkgs/development/libraries/xmlrpc-c/default.nix b/pkgs/development/libraries/xmlrpc-c/default.nix
-index d9786d26a71f..41cdbf0b4f16 100644
---- a/pkgs/development/libraries/xmlrpc-c/default.nix
-+++ b/pkgs/development/libraries/xmlrpc-c/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, curl, libxml2 }:
- 
- stdenv.mkDerivation rec {
--  name = "xmlrpc-c-1.39.12";
-+  name = "xmlrpc-c-1.51.06";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/xmlrpc-c/${name}.tgz";
--    sha256 = "026fh7w7y3q9pvxd09i5d4hq3l6gd81n9k19yq4zwbc398kg6c6q";
-+    sha256 = "1l4zz22q10081vr06b8sii0l3krr64xyiywz6rcladw8kiyxip06";
-   };
- 
-   buildInputs = [ curl libxml2 ];
+I checked a bit how to write a nixos module and I'm thinking to:
+
+1. Add back sm.puri.OSK0.desktop to phosh derivation
+2. In the nixos module install phosh, squeekboard and `environment.pathsToLink` to `/share/applications`
+
+Am I missing something (probably yes...)? :P
