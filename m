@@ -1,27 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
-Date: Wed, 27 May 2020 17:07:33 +0000
-Message-ID: <89034.rc431305005@nixpkgs.nixlore.dev>
-In-Reply-To: <89034.patch.9ec1297d8a54@nixpkgs.nixlore.dev>
-References: <89034@nixpkgs.nixlore.dev> <89034.patch.9ec1297d8a54@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc9: don't run patchELF on statically linked binaries
+Date: Wed, 27 May 2020 17:07:55 +0000
+Message-ID: <89030.rc431305235@nixpkgs.nixlore.dev>
+In-Reply-To: <89030.rc431279406@nixpkgs.nixlore.dev>
+References: <89030@nixpkgs.nixlore.dev> <89030.rc431279406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r431305005
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89030#discussion_r431305235
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sslyze/default.nix b/pkgs/development/python-modules/sslyze/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    version = cryptographyVersion;
-> +    src = fetchPypi {
-> +      inherit version;
-> +      pname = o.pname;
-> +      sha256 = "0vlqy2pki0fh1h6l6cbb43z3g2n9fv0849dzb5gqwjv0bkpx7b0c";
-> +    };
-> +  });
-> +in
+> diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+> @@ -241,7 +241,7 @@ postInstall() {
+>      # More dependencies with the previous gcc or some libs (gccbug stores the build command line)
+>      rm -rf $out/bin/gccbug
+>  
+> -    if type "patchelf"; then
+> +    if [ -n "${dontPatchELF}" ] && type "patchelf"; then
 
-unfortunately this isn't allowed in `python-modules` as it can create an incoherent python package set when paired with other python packages. Please try first to relax the version bounds.
+Good point... that probably means that this isn't being set properly on the static builds! I'll look into it.
