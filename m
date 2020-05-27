@@ -1,15 +1,28 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Variety is not working
-Date: Wed, 27 May 2020 17:17:55 +0000
-Message-ID: <82387.c634813988@nixpkgs.nixlore.dev>
-In-Reply-To: <82387@nixpkgs.nixlore.dev>
-References: <82387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] rustPlatform: increase build-speed of `checkPhase` for rust-packages
+Date: Wed, 27 May 2020 17:52:02 +0000
+Message-ID: <82342.rc431332647@nixpkgs.nixlore.dev>
+In-Reply-To: <82342.patch.59e8e7a129c1@nixpkgs.nixlore.dev>
+References: <82342@nixpkgs.nixlore.dev> <82342.patch.59e8e7a129c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82387#issuecomment-634813988
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#discussion_r431332647
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zfnmxt Could you please remove yourself from the `variety.meta.maintainers` then?
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -75,6 +75,72 @@ pkgs.rustPlatform.buildRustPackage {
+>  }
+>  ```
+>  
+> +### Running package tests
+> +
+> +When using `buildRustPackage`, the `checkPhase` is enabled by default and runs
+> +`cargo test` on the package to build. To make sure that we don't compile the
+> +sources twice and to actually test the artifacts that will be used after that,
+
+```suggestion
+sources twice and to actually test the artifacts that will be used at runtime, 
+```
