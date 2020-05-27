@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Wed, 27 May 2020 18:34:45 +0000
-Message-ID: <88767.rc431359014@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2020 18:38:05 +0000
+Message-ID: <88767.rc431360855@nixpkgs.nixlore.dev>
 In-Reply-To: <88767.rc429632727@nixpkgs.nixlore.dev>
 References: <88767@nixpkgs.nixlore.dev> <88767.rc429632727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r431359014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r431360855
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  configurePhase = "meson build --prefix=$out";
 
-With CMake and meson, we need to disable the setup hook with
+But here it looks like we are trying to build wlroots from the subproject since it is an auto feature:
 
-```nix
-dontUseCmakeConfigure = true;
-```
+https://source.puri.sm/Librem5/phoc/-/blob/1ca2c9cfbf09f4b68de378bb97e0a17d3b75ef39/meson_options.txt#L2-3
+
+So we need to pass `-Dembed-wlroots=no` to `mesonFlags`.
