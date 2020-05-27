@@ -1,21 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dcbaker" <dcbaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages: Add support for Darwin
-Date: Wed, 27 May 2020 16:02:18 +0000
-Message-ID: <88750.r419378808@nixpkgs.nixlore.dev>
-In-Reply-To: <88750@nixpkgs.nixlore.dev>
-References: <88750@nixpkgs.nixlore.dev>
+Subject: Re: mesa fails to (cross-)compile
+Date: Wed, 27 May 2020 16:04:26 +0000
+Message-ID: <88961.c634766166@nixpkgs.nixlore.dev>
+In-Reply-To: <88961@nixpkgs.nixlore.dev>
+References: <88961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88750#pullrequestreview-419378808
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88961#issuecomment-634766166
+X-GitHub-Login: dcbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-we should probably create a script to update this
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@Ericson2314, yes we do an x86 -> arm build. Here's the CI results for current master:
+https://gitlab.freedesktop.org/mesa/mesa/pipelines/152118
