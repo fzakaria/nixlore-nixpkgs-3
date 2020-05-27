@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.6.2 -> 0.7.1
-Date: Wed, 27 May 2020 20:48:19 +0000
-Message-ID: <88187.r419596240@nixpkgs.nixlore.dev>
-In-Reply-To: <88187@nixpkgs.nixlore.dev>
-References: <88187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3lock-color: 2.12.c.1 -> 2.12.c.4
+Date: Wed, 27 May 2020 20:49:03 +0000
+Message-ID: <88149.r419596746@nixpkgs.nixlore.dev>
+In-Reply-To: <88149@nixpkgs.nixlore.dev>
+References: <88149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88187#pullrequestreview-419596240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88149#pullrequestreview-419596746
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,9 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 88187 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- mill
+Result of nixpkgs-review pr 88149 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- betterlockscreen
+- i3lock-color
+- i3lock-fancy
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
