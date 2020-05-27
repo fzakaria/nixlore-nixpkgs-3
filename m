@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-12_x: 12.16.3 -> 12.17.0
-Date: Wed, 27 May 2020 13:48:11 +0000
-Message-ID: <89014.merged.1590587291@nixpkgs.nixlore.dev>
-In-Reply-To: <89014@nixpkgs.nixlore.dev>
-References: <89014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert ".github/CODEOWNERS: add podman team"
+Date: Wed, 27 May 2020 13:50:15 +0000
+Message-ID: <89024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89014
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89024
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46f975f81e0f71ba0d2b2bb8fe4006a9aa4c6c5c.
+This reverts commit 89b6d5f175e276acdacfdaee2b0bb2e141076ab9.
+
+The team needs write permissions to the repo so it isn't actually useful for us.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89024
+base-commit: 46f975f81e0f71ba0d2b2bb8fe4006a9aa4c6c5c
