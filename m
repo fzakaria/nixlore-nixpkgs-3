@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.helpdev: 0.6.10 -> 0.7.1
-Date: Wed, 27 May 2020 18:45:10 +0000
-Message-ID: <88703.r419510876@nixpkgs.nixlore.dev>
-In-Reply-To: <88703@nixpkgs.nixlore.dev>
-References: <88703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.pyacoustid: 1.1.7 -> 1.2.0
+Date: Wed, 27 May 2020 18:45:40 +0000
+Message-ID: <88731.r419511213@nixpkgs.nixlore.dev>
+In-Reply-To: <88731@nixpkgs.nixlore.dev>
+References: <88731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88703#pullrequestreview-419510876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88731#pullrequestreview-419511213
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,10 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 88703 [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
-- electron-cash
-- electrum
-- python27Packages.helpdev
-- python27Packages.qdarkstyle
-- python37Packages.helpdev
-- python37Packages.qdarkstyle
-- spyder (python37Packages.spyder)
-- python37Packages.stytra
-- python38Packages.helpdev
-- python38Packages.qdarkstyle
-- python38Packages.stytra
-- vorta
+Result of nixpkgs-review pr 88731 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+- beets
+- python27Packages.pyacoustid
+- python37Packages.pyacoustid
+- python38Packages.pyacoustid
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
