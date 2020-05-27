@@ -1,19 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpi: use pkgsHostTarget for gfortran
-Date: Wed, 27 May 2020 11:18:14 +0000
-Message-ID: <88984.r419093258@nixpkgs.nixlore.dev>
-In-Reply-To: <88984@nixpkgs.nixlore.dev>
-References: <88984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.svgwrite: 1.3.1 -> 1.4
+Date: Wed, 27 May 2020 11:26:25 +0000
+Message-ID: <89009.rc431045842@nixpkgs.nixlore.dev>
+In-Reply-To: <89009.rc431036130@nixpkgs.nixlore.dev>
+References: <89009@nixpkgs.nixlore.dev> <89009.rc431036130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88984#pullrequestreview-419093258
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89009#discussion_r431045842
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/svgwrite/default.nix b/pkgs/development/python-modules/svgwrite/default.nix
+> @@ -1,21 +1,26 @@
+> [...]
+>    };
+>  
+> +  # svgwrite requires Python 3.6 or newer
+> +  disabled = !isPy3k || pythonOlder "3.6";
+> +
+>    propagatedBuildInputs = [
+>      pyparsing
+>    ];
 
-Looks good to me. I am no expert in cross compilation. Thanks for fixing it.
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+Done & removed from Inputs.
