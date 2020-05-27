@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "victorluft" <victorluft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: scrypt: remove myself from maintainers
-Date: Wed, 27 May 2020 16:25:54 +0000
-Message-ID: <89027.c634780947@nixpkgs.nixlore.dev>
-In-Reply-To: <89027@nixpkgs.nixlore.dev>
-References: <89027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sublime-merge: 1116 -> 2020; sublime-merge-dev: 1115 -> 2011
+Date: Wed, 27 May 2020 16:28:06 +0000
+Message-ID: <88952.c634782299@nixpkgs.nixlore.dev>
+In-Reply-To: <88952@nixpkgs.nixlore.dev>
+References: <88952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89027#issuecomment-634780947
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88952#issuecomment-634782299
+X-GitHub-Login: victorluft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like this package is still being used by electrum-ltc
+Probably not; I figured there's a chance somebody might for some reason want to override with a previous version, but I'm happy to un-conditional it if preferred.
