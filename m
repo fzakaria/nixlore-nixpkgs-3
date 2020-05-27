@@ -1,31 +1,33 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fontconfig: 2.12.6 -> 2.13.92
-Date: Wed, 27 May 2020 21:31:28 +0000
-Message-ID: <73795.c634952697@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2020 22:18:17 +0000
+Message-ID: <73795.c634973341@nixpkgs.nixlore.dev>
 In-Reply-To: <73795@nixpkgs.nixlore.dev>
 References: <73795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73795#issuecomment-634952697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73795#issuecomment-634973341
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried in Fedora VM and can confirm that FreeCAD no longer shows these warnings
+I confirmed it on `gedit`
 
+```ShellSession
+[jan@localhost ~]$ /nix/store/jcdvq7qgizfn403b3wa8m7i19j2gcx6j-gedit-3.36.2/bin/gedit 
+
+(gedit:3327): Gtk-WARNING **: 00:12:37.163: Locale not supported by C library.
+    Using the fallback 'C' locale.
 ```
-[root@localhost-live liveuser]# /nix/store/91y2lsp822qb8cxprrkfnidm00bwn64c-freecad-0.18.4/bin/FreeCAD
-FreeCAD 0.18, Libs: 0.18RUnknown
-© Juergen Riegel, Werner Mayer, Yorik van Havre 2001-2019
-  #####                 ####  ###   ####  
-  #                    #      # #   #   # 
-  #     ##  #### ####  #     #   #  #   # 
-  ####  # # #  # #  #  #     #####  #   # 
-  #     #   #### ####  #    #     # #   # 
-  #     #   #    #     #    #     # #   #  ##  ##  ##
-  #     #   #### ####   ### #     # ####   ##  ##  ##
 
+compared to
+
+```ShellSession
+[jan@localhost ~]$ /nix/store/l2n8w3rzvyra37gpynrzy659h5aqvayl-gedit-3.36.2/bin/gedit 
+
+(gedit:3160): Gtk-WARNING **: 23:53:37.191: Locale not supported by C library.
+    Using the fallback 'C' locale.
 Fontconfig warning: "/etc/fonts/fonts.conf", line 5: unknown element "its:rules"
 Fontconfig warning: "/etc/fonts/fonts.conf", line 6: unknown element "its:translateRule"
 Fontconfig error: "/etc/fonts/fonts.conf", line 6: invalid attribute 'translate'
@@ -36,25 +38,8 @@ Fontconfig warning: "/etc/fonts/fonts.conf", line 9: unknown element "descriptio
 Fontconfig error: Cannot load config file from /etc/fonts/fonts.conf
 ```
 
-but it crashes:
+But in both cases the program just runs, regardless of the error. Seems like the issue was misattributed.
 
 
-```
-[jan@localhost ~]$ /nix/store/qmplqyfkfjma2cm70nfwdgkvn42b67x5-freecad-0.18.4/bin/FreeCAD
-FreeCAD 0.18, Libs: 0.18RUnknown
-© Juergen Riegel, Werner Mayer, Yorik van Havre 2001-2019
-  #####                 ####  ###   ####  
-  #                    #      # #   #   # 
-  #     ##  #### ####  #     #   #  #   # 
-  ####  # # #  # #  #  #     #####  #   # 
-  #     #   #### ####  #    #     # #   # 
-  #     #   #    #     #    #     # #   #  ##  ##  ##
-  #     #   #### ####   ### #     # ####   ##  ##  ##
 
-
-(process:2863): Gtk-WARNING **: 23:29:03.105: Locale not supported by C library.
-	Using the fallback 'C' locale.
-Aborted (core dumped)
-```
-
-Do you have other programs that I could test?
+Now the only problematic workflow will be running programs compiled against fontconfig 2.12 on NixOS with 2.13, since that will not have 2.12 config dir and will fall back to the legacy fontconfig files. Maybe we should remove them altogether, or add an empty `fonts.conf` to prevent the fallthrough.
