@@ -1,47 +1,67 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mkDerivation: Don't need to specify pkg-config for meson any more
-Date: Wed, 27 May 2020 17:34:28 +0000
-Message-ID: <89036.patch.162c0c3e6100@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wayland: Simplify cross build
+Date: Wed, 27 May 2020 17:34:29 +0000
+Message-ID: <89036.patch.f005272623ab@nixpkgs.nixlore.dev>
 In-Reply-To: <89036@nixpkgs.nixlore.dev>
 References: <89036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89036/commits/162c0c3e6100461b5ed59144e6a69c179dfde84a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89036/commits/f005272623abfb9eb470b0317a9d18250daa3526
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Env var will work fine.
+Now that we have a pkg-config wrapper, we can get build-time deps via
+pkg-config.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/wayland/default.nix     |  7 ++++---
+ .../wayland/fix-wayland-cross-compilation.patch    | 14 --------------
+ 2 files changed, 4 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 09879451d8e4..993ae68e9e81 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -262,7 +262,7 @@ in rec {
-               else if isx86_32  then "x86"
-               else if isx86_64  then "x86_64"
-               else platform.parsed.cpu.family + builtins.toString platform.parsed.cpu.bits;
--            crossFile = builtins.toFile "cross-file.conf" (''
-+            crossFile = builtins.toFile "cross-file.conf" ''
-               [properties]
-               needs_exe_wrapper = true
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+index e3b2941e8eee..402177b899c3 100644
+--- a/pkgs/development/libraries/wayland/default.nix
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -23,16 +23,17 @@ in stdenv.mkDerivation rec {
  
-@@ -271,13 +271,7 @@ in rec {
-               cpu_family = '${cpuFamily stdenv.targetPlatform}'
-               cpu = '${stdenv.targetPlatform.parsed.cpu.name}'
-               endian = ${if stdenv.targetPlatform.isLittleEndian then "'little'" else "'big'"}
--            ''
--            # TODO should have target prefix too, issue #86077
--            + ''
+   mesonFlags = [ "-Ddocumentation=${lib.boolToString withDocumentation}" ];
+ 
+-  patches = lib.optional isCross ./fix-wayland-cross-compilation.patch;
 -
--              [binaries]
--              pkgconfig = 'pkg-config'
--            '');
-+            '';
-           in [ "--cross-file=${crossFile}" ] ++ mesonFlags;
-         } // lib.optionalAttrs (attrs.enableParallelBuilding or false) {
-           enableParallelChecking = attrs.enableParallelChecking or true;
+   postPatch = lib.optionalString withDocumentation ''
+     patchShebangs doc/doxygen/gen-doxygen.py
+-  '' + lib.optionalString isCross ''
+     substituteInPlace egl/meson.build --replace \
+       "find_program('nm').path()" \
+       "find_program('${stdenv.cc.targetPrefix}nm').path()"
+   '';
+ 
++  depsBuildBuild = [
++    pkgconfig
++  ];
++
+   nativeBuildInputs = [
+     meson pkgconfig ninja
+   ] ++ lib.optionals isCross [
+diff --git a/pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch b/pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch
+deleted file mode 100644
+index 77639acb6530..000000000000
+--- a/pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+-diff --git a/src/meson.build b/src/meson.build
+-index 3e8c9bf..75241cb 100644
+---- a/src/meson.build
+-+++ b/src/meson.build
+-@@ -55,8 +55,7 @@ pkgconfig.generate(
+- )
+- 
+- if meson.is_cross_build()
+--	scanner_dep = dependency('wayland-scanner', native: true, version: '>=1.14.0')
+--	wayland_scanner_for_build = find_program(scanner_dep.get_pkgconfig_variable('wayland_scanner'))
+-+	wayland_scanner_for_build = find_program('wayland-scanner', native: true, version: '>=1.14.0')
+- else
+- 	wayland_scanner_for_build = wayland_scanner
+- endif
