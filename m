@@ -1,17 +1,15 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] _3mux: 0.2.0 -> 1.0.1
-Date: Tue, 26 May 2020 23:04:26 +0000
-Message-ID: <86309.r418736837@nixpkgs.nixlore.dev>
-In-Reply-To: <86309@nixpkgs.nixlore.dev>
-References: <86309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump powershell
+Date: Wed, 27 May 2020 00:19:49 +0000
+Message-ID: <86423.c634348821@nixpkgs.nixlore.dev>
+In-Reply-To: <86423@nixpkgs.nixlore.dev>
+References: <86423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86309#pullrequestreview-418736837
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86423#issuecomment-634348821
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Oh wait. I think CGO_ENABLED should be enabled for all OSes?
+@dasJ Unless there's a major security vulnerability, I think not issuing another major version would be wise for the release branch
