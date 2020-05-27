@@ -1,65 +1,87 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] duckdb: init at 0.1.7
-Date: Wed, 27 May 2020 01:30:18 +0000
-Message-ID: <89000.patch.a1fd8fd64a1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.duckdb: init at 0.1.7
+Date: Wed, 27 May 2020 01:30:19 +0000
+Message-ID: <89000.patch.a48c4d2edd15@nixpkgs.nixlore.dev>
 In-Reply-To: <89000@nixpkgs.nixlore.dev>
 References: <89000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89000/commits/a1fd8fd64a1aae92502f4aa242568b3a809a25a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89000/commits/a48c4d2edd15ede405c4232d9519806a3705d87b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/duckdb/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/duckdb/default.nix
+ .../python-modules/duckdb/default.nix         | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/duckdb/default.nix
 
-diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
+diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
 new file mode 100644
-index 000000000000..e37856abe2bd
+index 000000000000..c839dea3d1a6
 --- /dev/null
-+++ b/pkgs/development/libraries/duckdb/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
++++ b/pkgs/development/python-modules/duckdb/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, duckdb
++, numpy
++, pandas
++, pybind11
++, setuptools_scm
++, pytestrunner
++, pytest
 +}:
 +
-+stdenv.mkDerivation rec {
++buildPythonPackage rec {
 +  pname = "duckdb";
-+  version = "0.1.7";
++  inherit (duckdb) version src;
 +
-+  src = fetchFromGitHub {
-+    owner = "cwida";
-+    repo = "duckdb";
-+    rev = "v${version}";
-+    sha256 = "1pz2q9c3803w8vbqiz9lag4g1kgl4ff9xca0kpcz72ap39pbp5jk";
-+  };
++  postConfigure = ''
++    cd tools/pythonpkg
++    export SETUPTOOLS_SCM_PRETEND_VERSION=${version}
++  '';
 +
-+  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    pybind11
++    setuptools_scm
++    pytestrunner
++  ];
 +
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/cwida/duckdb";
++  checkInputs = [
++    pytest
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++    pandas
++  ];
++
++  checkPhase = ''
++    pytest
++  '';
++
++  meta = with lib; {
 +    description = "DuckDB is an embeddable SQL OLAP Database Management System";
++    homepage = "https://pypi.python.org/pypi/duckdb";
 +    license = licenses.mit;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ costrouc ];
++    maintainers = [ maintainers.costrouc ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 651be4c8aff4..d85f00b9d194 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11585,6 +11585,8 @@ in
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 316589791859..a66df9c0da86 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3617,6 +3617,10 @@ in {
  
-   dssi = callPackage ../development/libraries/dssi {};
+   SPARQLWrapper = callPackage ../development/python-modules/sparqlwrapper { };
  
-+  duckdb = callPackage ../development/libraries/duckdb {};
++  duckdb = callPackage ../development/python-modules/duckdb {
++    duckdb = pkgs.duckdb;
++  };
 +
-   dxflib = callPackage ../development/libraries/dxflib {};
- 
-   easyloggingpp = callPackage ../development/libraries/easyloggingpp {};
+   dulwich = callPackage ../development/python-modules/dulwich {
+     inherit (pkgs) git glibcLocales;
+   };
