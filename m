@@ -1,15 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "zookatron" <zookatron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.owl: 0.8.0 -> 0.9.0
-Date: Wed, 27 May 2020 16:49:44 +0000
-Message-ID: <89032.c634795849@nixpkgs.nixlore.dev>
-In-Reply-To: <89032@nixpkgs.nixlore.dev>
-References: <89032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sublime-merge: 1116 -> 2020; sublime-merge-dev: 1115 -> 2011
+Date: Wed, 27 May 2020 16:53:37 +0000
+Message-ID: <88952.r419425649@nixpkgs.nixlore.dev>
+In-Reply-To: <88952@nixpkgs.nixlore.dev>
+References: <88952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89032#issuecomment-634795849
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88952#pullrequestreview-419425649
+X-GitHub-Login: zookatron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build ocamlPackages.owl ocamlPackages.biocaml ocamlPackages.phylogenetics
+Approved.
+
+I ran the new version through various tests on my machine and these changes look good to go!
+
+Reviewed-by: zookatron <zookatron@users.noreply.github.com>
