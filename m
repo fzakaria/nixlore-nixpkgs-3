@@ -1,39 +1,70 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pinnwand: init at 1.1.0
-Date: Wed, 27 May 2020 00:19:10 +0000
-Message-ID: <88995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pygments-better-html: init at 0.1.4
+Date: Wed, 27 May 2020 00:19:11 +0000
+Message-ID: <88995.patch.e973bb65c694@nixpkgs.nixlore.dev>
+In-Reply-To: <88995@nixpkgs.nixlore.dev>
+References: <88995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88995/commits/e973bb65c69452ec24d2c8e0267db17ab3c0cf2d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> A Python pastebin that tries to keep it simple. https://supakeen.com/project/pinnwand
-
-https://github.com/supakeen/pinnwand
-
-This is the pastebin software used at https://bpa.st/.
-
-Had to <s>introduce `tornado_6` and<&s> package `pygments-better-html` (has no tests) as dependencies.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88995
-base-commit: 25e49a88c53f72c294df733c1dbd2f86f45486b0
+ .../pygments-better-html/default.nix          | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pygments-better-html/default.nix
+
+diff --git a/pkgs/development/python-modules/pygments-better-html/default.nix b/pkgs/development/python-modules/pygments-better-html/default.nix
+new file mode 100644
+index 000000000000..87b8e0b3ffb7
+--- /dev/null
++++ b/pkgs/development/python-modules/pygments-better-html/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, pygments
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  pname = "pygments_better_html";
++  version = "0.1.4";
++  disabled = ! isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "028szd3k295yhz943bj19i4kx6f0pfh1fd2q14id0g84dl4i49dm";
++  };
++
++  propagatedBuildInputs = [ pygments ];
++
++  # has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "pygments_better_html" ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/Kwpolska/pygments_better_html";
++    description = "Improved line numbering for Pygments’ HTML formatter.";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 316589791859..5c836a48fd1f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6967,6 +6967,8 @@ in {
+ 
+   ansi = callPackage ../development/python-modules/ansi { };
+ 
++  pygments-better-html = callPackage ../development/python-modules/pygments-better-html { };
++
+   pygments-markdown-lexer = callPackage ../development/python-modules/pygments-markdown-lexer { };
+ 
+   telegram = callPackage ../development/python-modules/telegram { };
