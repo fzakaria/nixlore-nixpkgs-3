@@ -1,17 +1,23 @@
-From: "zookatron" <zookatron@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sublime-merge: 1116 -> 2020; sublime-merge-dev: 1115 -> 2011
-Date: Wed, 27 May 2020 16:24:08 +0000
-Message-ID: <88952.c634779919@nixpkgs.nixlore.dev>
-In-Reply-To: <88952@nixpkgs.nixlore.dev>
-References: <88952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckdb: init at 0.1.7
+Date: Wed, 27 May 2020 16:24:43 +0000
+Message-ID: <89000.r419398517@nixpkgs.nixlore.dev>
+In-Reply-To: <89000@nixpkgs.nixlore.dev>
+References: <89000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88952#issuecomment-634779919
-X-GitHub-Login: zookatron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89000#pullrequestreview-419398517
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran the new version through various tests on my machine and these changes look good to go! Thanks for the pull request, @victorluft .
+Approved.
 
-Not that big of a deal, but is there any reason why [the new libGL inclusion here](https://github.com/NixOS/nixpkgs/pull/88952/commits/6fa1ca2631b6a9ca0a82d68b1ad5f8768f191191#diff-db31abc09e70bc1c9c18be5b45b0d43eR43) needs to be conditional...? Is it really likely that the version is ever going to be < 2000 after this is merged in? Even if it was it doesn't seem like it would cause a problem to have libGL included anyway?
+LGTM
+
+Result of nixpkgs-review pr 89000 [1](https://github.com/Mic92/nixpkgs-review)  17 packages marked as broken and skipped:
+- digitalbitbox  - iterm2  - linuxPackages_4_4.evdi  - linuxPackages_hardkernel_4_14.digimend  - linuxPackages_hardkernel_4_14.evdi  - linuxPackages_hardkernel_4_14.nvidia_x11_legacy390  - linuxPackages_hardkernel_4_14.nvidiabl  - muslCross  - newlibCross  - octave-jit  - php72Packages.phpmd  - php73Packages.phpmd  - php74Extensions.pcs  - php74Extensions.pthreads  - python37Packages.notify  - python37Packages.pyblock  - python38Packages.notify  4 packages built:
+- duckdb  - python27Packages.duckdb  - python37Packages.duckdb  - python38Packages.duckdb
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
