@@ -1,15 +1,20 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php package does not consider anymore /etc/php.d/xxx.ini
-Date: Wed, 27 May 2020 17:22:31 +0000
-Message-ID: <89011.c634816653@nixpkgs.nixlore.dev>
-In-Reply-To: <89011@nixpkgs.nixlore.dev>
-References: <89011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imag: init at 0.10.1
+Date: Wed, 27 May 2020 17:23:37 +0000
+Message-ID: <89016.r419448752@nixpkgs.nixlore.dev>
+In-Reply-To: <89016@nixpkgs.nixlore.dev>
+References: <89016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89011#issuecomment-634816653
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89016#pullrequestreview-419448752
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just want to increase the limit on the cli and all php packages like composer etc
+Approved.
+
+diff LGTM
+`nixpkgs-review` passed on NixOS 20.03
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
