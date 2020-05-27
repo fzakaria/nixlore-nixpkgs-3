@@ -1,24 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.plexapi: 3.4.0 -> 3.6.0
-Date: Wed, 27 May 2020 04:47:16 +0000
-Message-ID: <88997.r418853816@nixpkgs.nixlore.dev>
-In-Reply-To: <88997@nixpkgs.nixlore.dev>
-References: <88997@nixpkgs.nixlore.dev>
+Subject: Re: Does beesd actually work?
+Date: Wed, 27 May 2020 05:05:23 +0000
+Message-ID: <88955.c634430713@nixpkgs.nixlore.dev>
+In-Reply-To: <88955@nixpkgs.nixlore.dev>
+References: <88955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88997#pullrequestreview-418853816
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88955#issuecomment-634430713
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+thank you very much for the fast and helpful response!
 
-LGTM
+> if you're running a bunch of lxc containers, you'd want to directly mount a shared Nix store into all of their namespaces, so that shared store wouldn't be duplicated (and require deduplication) in the first place.
 
-Result of nixpkgs-review pr 88997 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-- python27Packages.plexapi
-- python37Packages.plexapi
-- python38Packages.plexapi
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+can you give me a hint how to do that in practice?
