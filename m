@@ -1,70 +1,17 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Many systemd units are not-found after fresh install
-Date: Wed, 27 May 2020 14:43:50 +0000
-Message-ID: <88597.c634709671@nixpkgs.nixlore.dev>
-In-Reply-To: <88597@nixpkgs.nixlore.dev>
-References: <88597@nixpkgs.nixlore.dev>
+Subject: Re: mpv crashes with scripts using luasocket
+Date: Wed, 27 May 2020 14:45:47 +0000
+Message-ID: <88584.c634711042@nixpkgs.nixlore.dev>
+In-Reply-To: <88584@nixpkgs.nixlore.dev>
+References: <88584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88597#issuecomment-634709671
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88584#issuecomment-634711042
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have update the list with the results from these commands:
-```
-systemctl list-dependencies --reverse tmp.mount
-systemctl list-dependencies --reverse auditd.service
-systemctl list-dependencies --reverse display-manager.service
-systemctl list-dependencies --reverse dracut-mount.service
-systemctl list-dependencies --reverse nfs-kernel-server.service
-systemctl list-dependencies --reverse nfs-server.service
-systemctl list-dependencies --reverse plymouth-quit-wait.service
-systemctl list-dependencies --reverse plymouth-start.service
-systemctl list-dependencies --reverse rpc-statd-notify.service
-systemctl list-dependencies --reverse smb.service
-systemctl list-dependencies --reverse syslog.service
-systemctl list-dependencies --reverse systemd-hwdb-update.service
-systemctl list-dependencies --reverse systemd-quotacheck.service
-systemctl list-dependencies --reverse systemd-sysusers.service
-systemctl list-dependencies --reverse cryptsetup.target
-systemctl list-dependencies --reverse initrd-switch-root.target
-systemctl list-dependencies --reverse time-set.target
+> I thought in reporting it to upstream, but it seems only nixpkgs' mpv is affected. I tested this in Debian Buster, Xubuntu 20.04 and Arch Linux. All of them use libsamba and show the [script] bind successful message, so I suspect the problem is in nixpkgs itself and not in the upstream version.
 
-systemctl list-dependencies --before tmp.mount
-systemctl list-dependencies --before auditd.service
-systemctl list-dependencies --before display-manager.service
-systemctl list-dependencies --before dracut-mount.service
-systemctl list-dependencies --before nfs-kernel-server.service
-systemctl list-dependencies --before nfs-server.service
-systemctl list-dependencies --before plymouth-quit-wait.service
-systemctl list-dependencies --before plymouth-start.service
-systemctl list-dependencies --before rpc-statd-notify.service
-systemctl list-dependencies --before smb.service
-systemctl list-dependencies --before syslog.service
-systemctl list-dependencies --before systemd-hwdb-update.service
-systemctl list-dependencies --before systemd-quotacheck.service
-systemctl list-dependencies --before systemd-sysusers.service
-systemctl list-dependencies --before cryptsetup.target
-systemctl list-dependencies --before initrd-switch-root.target
-systemctl list-dependencies --before time-set.target
-
-systemctl list-dependencies --after tmp.mount
-systemctl list-dependencies --after auditd.service
-systemctl list-dependencies --after display-manager.service
-systemctl list-dependencies --after dracut-mount.service
-systemctl list-dependencies --after nfs-kernel-server.service
-systemctl list-dependencies --after nfs-server.service
-systemctl list-dependencies --after plymouth-quit-wait.service
-systemctl list-dependencies --after plymouth-start.service
-systemctl list-dependencies --after rpc-statd-notify.service
-systemctl list-dependencies --after smb.service
-systemctl list-dependencies --after syslog.service
-systemctl list-dependencies --after systemd-hwdb-update.service
-systemctl list-dependencies --after systemd-quotacheck.service
-systemctl list-dependencies --after systemd-sysusers.service
-systemctl list-dependencies --after cryptsetup.target
-systemctl list-dependencies --after initrd-switch-root.target
-systemctl list-dependencies --after time-set.target
-```
+Maybe when calling the binaries the link resolution is solved in a certain order while the ordering in NixOS is not always the same.
