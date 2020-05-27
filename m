@@ -1,33 +1,34 @@
-From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
+From: "joachimschmidt557" <joachim.schmidt557@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/rethinkdb: refactor enable option
-Date: Wed, 27 May 2020 19:38:17 +0000
-Message-ID: <89044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rethinkdb: refactor enable option
+Date: Wed, 27 May 2020 19:38:18 +0000
+Message-ID: <89044.patch.2059f44af09f@nixpkgs.nixlore.dev>
+In-Reply-To: <89044@nixpkgs.nixlore.dev>
+References: <89044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89044/commits/2059f44af09f6a27291c5659b4ebec73b4cdc5c4
 X-GitHub-Login: joachimschmidt557
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-More consistency with other NixOS modules (analogous to #87177 and #87812)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89044
-base-commit: 84c39bd8249870b6c88561c5c1dbe38b5a4bdcfc
+ nixos/modules/services/databases/rethinkdb.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/databases/rethinkdb.nix b/nixos/modules/services/databases/rethinkdb.nix
+index f18fbaf5b062..c764d6c21c6c 100644
+--- a/nixos/modules/services/databases/rethinkdb.nix
++++ b/nixos/modules/services/databases/rethinkdb.nix
+@@ -15,10 +15,7 @@ in
+ 
+     services.rethinkdb = {
+ 
+-      enable = mkOption {
+-        default = false;
+-        description = "Whether to enable the RethinkDB server.";
+-      };
++      enable = mkEnableOption "RethinkDB server";
+ 
+       #package = mkOption {
+       #  default = pkgs.rethinkdb;
