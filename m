@@ -1,17 +1,33 @@
-From: "fnords" <fnords@users.noreply.github.com>
+From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] convos: init at 4.22
-Date: Wed, 27 May 2020 19:33:46 +0000
-Message-ID: <88940.r419547488@nixpkgs.nixlore.dev>
-In-Reply-To: <88940@nixpkgs.nixlore.dev>
-References: <88940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/rethinkdb: refactor enable option
+Date: Wed, 27 May 2020 19:38:17 +0000
+Message-ID: <89044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88940#pullrequestreview-419547488
-X-GitHub-Login: fnords
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89044
+X-GitHub-Login: joachimschmidt557
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: fnords <fnords@users.noreply.github.com>
+More consistency with other NixOS modules (analogous to #87177 and #87812)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89044
+base-commit: 84c39bd8249870b6c88561c5c1dbe38b5a4bdcfc
