@@ -1,25 +1,29 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64ex: init at unstable-2020-06-19
-Date: Wed, 27 May 2020 21:39:23 +0000
-Message-ID: <88821.c634956300@nixpkgs.nixlore.dev>
-In-Reply-To: <88821@nixpkgs.nixlore.dev>
-References: <88821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Wed, 27 May 2020 21:39:53 +0000
+Message-ID: <88767.rc431458172@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.rc429636138@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.rc429636138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88821#issuecomment-634956300
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r431458172
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What was the issue you were having with if statements? It should have worked. Although, it might be easier to index a set for this case:
+> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +    domain = "gitlab.gnome.org";
+> +    owner = "GNOME";
+> +    repo = "libgnome-volume-control";
+> +    rev = "ae1a34aafce7026b8c0f65a43c9192d756fe1057";
+> +    sha256 = "0a4qh5pgyjki904qf7qmvqz2ksxb0p8xhgl2aixfbhixn0pw6saw";
+> +  };
+> +
+> +  # The upstream desktop file in phosh repo points to a stub executable
 
-```nix
-{
-  sha256 = {
-    "eu" = "0000000000000000000000000000000000000000000000000000000000000000";
-    "jp" = "0000000000000000000000000000000000000000000000000000000000000000";
-    "us" = "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91";
-  }.${region};
-}
-```
+Not sure if phosh is a good place for the keyboard module (other than the stub that is there by default). I would expect either a `librem5-base` package, or ad-hoc packages using `makeDesktopItem`.
+
+I think `pathsToLink` are already handled by one of the xdg modules.
