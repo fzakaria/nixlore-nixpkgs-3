@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Modify buildGoModules to use -mod=vendor instead of the go package cache.
-Date: Wed, 27 May 2020 11:57:19 +0000
-Message-ID: <86376.c634611344@nixpkgs.nixlore.dev>
-In-Reply-To: <86376@nixpkgs.nixlore.dev>
-References: <86376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cldr-emoji-annotation: 36.12.120191002_0 -> 36.12.120200305_0
+Date: Thu, 28 May 2020 02:16:20 +0000
+Message-ID: <86537.merged.1590632180@nixpkgs.nixlore.dev>
+In-Reply-To: <86537@nixpkgs.nixlore.dev>
+References: <86537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86376#issuecomment-634611344
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86537
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm @Mic92 @c00w would you mind taking a look at the questions I asked above? :)
+Merged into master as f0c4c0bc7b8b459efa2aef5b6c322ac77ec344ba.
