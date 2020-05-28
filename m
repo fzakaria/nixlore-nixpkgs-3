@@ -1,17 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osu-lazer: init at 2020.714.0
-Date: Wed, 27 May 2020 14:45:01 +0000
-Message-ID: <85021.c634710578@nixpkgs.nixlore.dev>
-In-Reply-To: <85021@nixpkgs.nixlore.dev>
-References: <85021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pokerth: use mkDerivation from Qt
+Date: Thu, 28 May 2020 15:04:22 +0000
+Message-ID: <84612.c635407490@nixpkgs.nixlore.dev>
+In-Reply-To: <84612@nixpkgs.nixlore.dev>
+References: <84612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85021#issuecomment-634710578
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84612#issuecomment-635407490
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @cole-h What is blocking this now?
-
-Waiting on an interested party that has merge capabilities and is willing to exercise that ability.
+According to discussion on irc this might need to be backported to 20.03 @NixOS/backports
