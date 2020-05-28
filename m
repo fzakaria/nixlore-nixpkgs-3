@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /boot/config.txt related questions for Raspberry Pi
-Date: Wed, 27 May 2020 09:56:20 +0000
-Message-ID: <67792.c634556330@nixpkgs.nixlore.dev>
-In-Reply-To: <67792@nixpkgs.nixlore.dev>
-References: <67792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/81] Vacation PR: multi-paged, styled, searchable docs with wrapper tooling and epubs for NixOS and Nixpkgs
+Date: Thu, 28 May 2020 06:45:43 +0000
+Message-ID: <68020.c635141186@nixpkgs.nixlore.dev>
+In-Reply-To: <68020@nixpkgs.nixlore.dev>
+References: <68020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67792#issuecomment-634556330
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020#issuecomment-635141186
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/raspberry-pi-4-add-i2c-to-device-tree/7380/2
+Should we close this PR?
