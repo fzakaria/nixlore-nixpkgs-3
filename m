@@ -1,44 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xercesc: 3.2.2 -> 3.2.3
-Date: Wed, 27 May 2020 21:16:44 +0000
-Message-ID: <87568.r419614920@nixpkgs.nixlore.dev>
-In-Reply-To: <87568@nixpkgs.nixlore.dev>
-References: <87568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draco: init at 1.3.6
+Date: Thu, 28 May 2020 09:59:32 +0000
+Message-ID: <87682.r419957014@nixpkgs.nixlore.dev>
+In-Reply-To: <87682@nixpkgs.nixlore.dev>
+References: <87682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87568#pullrequestreview-419614920
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87682#pullrequestreview-419957014
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Thanks for the contribution! Looks good to me
 
-Result of nixpkgs-review pr 87568 [1](https://github.com/Mic92/nixpkgs-review)  23 packages built:
-- appleseed (python27Packages.appleseed)
-- dbxml
-- freecad
-- g4py
-- libcutl
-- libdigidocpp
-- liblinphone
-- linphone
-- megaglest
-- open-vm-tools
-- open-vm-tools-headless
-- opensaml-cpp
-- pwsafe
-- qdigidoc
-- shibboleth-sp
-- sigil
-- xalanc
-- xercesc
-- xml-security-c
-- xml-tooling-c
-- xmlcopyeditor
-- xqilla
-- xsd
+Did a basic test by using `draco_encoder` on an obj mesh, and `draco_decoder` on the result.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Result of `nixpkgs-review pr 87682` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- draco
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
