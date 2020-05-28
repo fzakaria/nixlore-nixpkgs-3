@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cldr-emoji-annotation: 36.12.120191002_0 -> 36.12.120200305_0
-Date: Thu, 28 May 2020 02:16:20 +0000
-Message-ID: <86537.merged.1590632180@nixpkgs.nixlore.dev>
-In-Reply-To: <86537@nixpkgs.nixlore.dev>
-References: <86537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/virtualbox-guest: support VMSVGA graphics adapter
+Date: Thu, 28 May 2020 07:44:38 +0000
+Message-ID: <86473.c635173478@nixpkgs.nixlore.dev>
+In-Reply-To: <86473@nixpkgs.nixlore.dev>
+References: <86473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86537
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86473#issuecomment-635173478
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0c4c0bc7b8b459efa2aef5b6c322ac77ec344ba.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/does-anybody-have-working-automatic-resizing-in-virtualbox/7391/4
