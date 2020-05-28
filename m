@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go-neb: Init at unstable-2020-04-09
-Date: Wed, 27 May 2020 20:17:06 +0000
-Message-ID: <87854.c634916263@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2020 04:17:48 +0000
+Message-ID: <87854.r419765956@nixpkgs.nixlore.dev>
 In-Reply-To: <87854@nixpkgs.nixlore.dev>
 References: <87854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87854#issuecomment-634916263
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87854#pullrequestreview-419765956
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/170
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>
