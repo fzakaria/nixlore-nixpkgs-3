@@ -1,17 +1,27 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joplin-desktop: 1.0.201 -> 1.0.216
-Date: Thu, 28 May 2020 21:48:30 +0000
-Message-ID: <88922.r420516987@nixpkgs.nixlore.dev>
-In-Reply-To: <88922@nixpkgs.nixlore.dev>
-References: <88922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
+Date: Thu, 28 May 2020 21:51:30 +0000
+Message-ID: <89034.rc432144481@nixpkgs.nixlore.dev>
+In-Reply-To: <89034.rc431304143@nixpkgs.nixlore.dev>
+References: <89034@nixpkgs.nixlore.dev> <89034.rc431304143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88922#pullrequestreview-420516987
-X-GitHub-Login: HugoReeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r432144481
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/nassl/default.nix b/pkgs/development/python-modules/nassl/default.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +      deps/openssl-OpenSSL_1_1_1/
+> +    ln -s ${opensslStatic.out.dev}/include deps/openssl-OpenSSL_1_1_1/include 
+> +
+> +    mkdir -p deps/zlib-1.2.11/
+> +    cp ${zlibStatic.out}/lib/libz.a deps/zlib-1.2.11/
+> +  '';
+> +
+> +  propagatedBuildInputs = [ tls-parser pytest ];
 
-Reviewed-by: HugoReeves <HugoReeves@users.noreply.github.com>
+that should be fine...
