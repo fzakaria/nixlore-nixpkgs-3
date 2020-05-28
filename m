@@ -1,19 +1,19 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-go: fix executable name
-Date: Thu, 28 May 2020 07:20:49 +0000
-Message-ID: <88610.c635158954@nixpkgs.nixlore.dev>
-In-Reply-To: <88610@nixpkgs.nixlore.dev>
-References: <88610@nixpkgs.nixlore.dev>
+Subject: Re: php package does not consider anymore /etc/php.d/xxx.ini
+Date: Thu, 28 May 2020 07:26:19 +0000
+Message-ID: <89011.c635162189@nixpkgs.nixlore.dev>
+In-Reply-To: <89011@nixpkgs.nixlore.dev>
+References: <89011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88610#issuecomment-635158954
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89011#issuecomment-635162189
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The official `.app` bundles everything it needs.
+I actually didn't know that the old `php` derivation was impure in this sense.
 
-However if you are after some terminal-based or plaintext-configuration-based solution, then, I think, getting LnL7/nix-darwin#79 to work is the coolest option. IIUC when I was working on it, I got stuck at the route management part, and I didn’t like how it was implemented in the Wireguard upstream script either, so I was trying to come up with an alternative solution and then gave up, because the .app appeared.
+But if it was, it was bad I'd say. And I'm happy that we fixed that.
 
-Now I think the best option would be to actually use the proper VPN api of the OS (as the WireGuard.app does), I am just not sure how to easily hook nix-darwin to it.
+But since it was impure before and is pure now we should probably add a mention for that in the release notes for 20.09.
