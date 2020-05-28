@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] prosody: 0.11.3 -> 0.11.5
-Date: Thu, 28 May 2020 04:55:34 +0000
-Message-ID: <88798.merged.1590641734@nixpkgs.nixlore.dev>
-In-Reply-To: <88798@nixpkgs.nixlore.dev>
-References: <88798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scikit-optimize: 0.6 -> 0.7.4
+Date: Thu, 28 May 2020 05:43:49 +0000
+Message-ID: <89013.rc431593760@nixpkgs.nixlore.dev>
+In-Reply-To: <89013.patch.18d3975f3a0e@nixpkgs.nixlore.dev>
+References: <89013@nixpkgs.nixlore.dev> <89013.patch.18d3975f3a0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88798
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89013#discussion_r431593760
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 64a59a5b300bf044513a391164a641675288045d.
+> diff --git a/pkgs/development/python-modules/scikit-optimize/default.nix b/pkgs/development/python-modules/scikit-optimize/default.nix
+> @@ -1,6 +1,7 @@
+>  { lib
+>  , buildPythonPackage
+>  , fetchFromGitHub
+
+```suggestion
+, fetchFromGitHub
+, isPy27
+```
