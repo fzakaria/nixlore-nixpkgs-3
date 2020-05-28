@@ -1,26 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions/update-8
-Date: Thu, 28 May 2020 05:53:03 +0000
-Message-ID: <88843.rc431596552@nixpkgs.nixlore.dev>
-In-Reply-To: <88843.rc429696753@nixpkgs.nixlore.dev>
-References: <88843@nixpkgs.nixlore.dev> <88843.rc429696753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python27Packages.thinc: 7.4.0 -> 7.4.1
+Date: Thu, 28 May 2020 06:12:23 +0000
+Message-ID: <89022.rc431602676@nixpkgs.nixlore.dev>
+In-Reply-To: <89022.rc431267250@nixpkgs.nixlore.dev>
+References: <89022@nixpkgs.nixlore.dev> <89022.rc431267250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88843#discussion_r431596552
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89022#discussion_r431602676
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-> @@ -37,19 +38,26 @@ let
->        sha256 = languageServerSha256;
->      };
->    };
-> +
-> +  libcMusl = runCommand "libc-musl-x86_64" {} ''
-> +    mkdir -p $out/lib
-> +    cp -pdv ${musl}/lib/libc.so $out/lib/libc.musl-x86_64.so.1
-> +    ln -s $out/lib/libc.musl-x86_64.so.1 $out/lib/libc.musl-x86_64.so
+> diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+> @@ -53,6 +53,10 @@ buildPythonPackage rec {
+>    #   ${python.interpreter} -m pytest spacy/tests --vectors --models --slow
+>    # '';
+> 
+> +  postPatch = ''
+> +    substituteInPlace setup.cfg --replace "thinc==7.4.0" "thinc>=7.4.0,<7.5.0"
 
-most likely, but that can be a separate PR
+I was a bit hesitant, since IIRC they broke something before in a minor bump (which is probably why they set a hard constraint). But since they are working on thinc 0.8 now, it's not very likely to break now.
+
+It seems that GH's suggest functionality cannot amend an existing commit, so I have just manually updated with your suggestion. Thanks!
