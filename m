@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k6: 0.24.0 -> 0.26.2
-Date: Thu, 28 May 2020 02:41:02 +0000
-Message-ID: <88794.merged.1590633662@nixpkgs.nixlore.dev>
-In-Reply-To: <88794@nixpkgs.nixlore.dev>
-References: <88794@nixpkgs.nixlore.dev>
+Subject: Re: Does beesd actually work?
+Date: Thu, 28 May 2020 02:49:30 +0000
+Message-ID: <88955.c635063153@nixpkgs.nixlore.dev>
+In-Reply-To: <88955@nixpkgs.nixlore.dev>
+References: <88955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88794
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88955#issuecomment-635063153
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 817deba40d797a30db6aac42985eef30ab2716c0.
+Closing this ticket for now. Wish you luck in getting something that works for you.
