@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
-Date: Thu, 28 May 2020 21:51:30 +0000
-Message-ID: <89034.rc432144481@nixpkgs.nixlore.dev>
-In-Reply-To: <89034.rc431304143@nixpkgs.nixlore.dev>
-References: <89034@nixpkgs.nixlore.dev> <89034.rc431304143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joplin-desktop: 1.0.201 -> 1.0.216
+Date: Thu, 28 May 2020 21:52:23 +0000
+Message-ID: <88922.merged.1590702743@nixpkgs.nixlore.dev>
+In-Reply-To: <88922@nixpkgs.nixlore.dev>
+References: <88922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r432144481
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88922
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nassl/default.nix b/pkgs/development/python-modules/nassl/default.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +      deps/openssl-OpenSSL_1_1_1/
-> +    ln -s ${opensslStatic.out.dev}/include deps/openssl-OpenSSL_1_1_1/include 
-> +
-> +    mkdir -p deps/zlib-1.2.11/
-> +    cp ${zlibStatic.out}/lib/libz.a deps/zlib-1.2.11/
-> +  '';
-> +
-> +  propagatedBuildInputs = [ tls-parser pytest ];
-
-that should be fine...
+Merged into master as f5859e62e53302e946fac067e2bd9bb37ed773bb.
