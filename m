@@ -1,26 +1,27 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] improve obs-v4l2sink
-Date: Wed, 27 May 2020 20:55:27 +0000
-Message-ID: <85690.c634934296@nixpkgs.nixlore.dev>
-In-Reply-To: <85690@nixpkgs.nixlore.dev>
-References: <85690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whitebophir: init at 1.7.0 (package and service)
+Date: Thu, 28 May 2020 07:39:19 +0000
+Message-ID: <85842.rc431640252@nixpkgs.nixlore.dev>
+In-Reply-To: <85842.rc430678150@nixpkgs.nixlore.dev>
+References: <85842@nixpkgs.nixlore.dev> <85842.rc430678150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#issuecomment-634934296
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85842#discussion_r431640252
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[From my nixcfg](https://github.com/colemickens/nixcfg/blob/8aac50b1066c4aca861ef8798172fa0ab4c8d52e/home/users/cole/gui.nix#L92): home-manager makes it easy:
+> diff --git a/nixos/modules/services/web-apps/whitebophir.nix b/nixos/modules/services/web-apps/whitebophir.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.whitebophir;
+> +in {
+> +  options = {
+> +    services.whitebophir = {
+> +      enable = mkOption {
 
-```
-    home-manager.users.cole = { pkgs, ... }: {
-      programs = {
-        obs-studio = {
-          enable = true;
-          plugins = with pkgs; [ obs-wlrobs obs-v4l2sink ];
-        };
-      };
-    };
-```
+Thanks for the pointer! Fixed in next push.
