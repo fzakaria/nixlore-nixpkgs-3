@@ -1,25 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python27Packages.thinc: 7.4.0 -> 7.4.1
-Date: Thu, 28 May 2020 06:12:23 +0000
-Message-ID: <89022.rc431602676@nixpkgs.nixlore.dev>
-In-Reply-To: <89022.rc431267250@nixpkgs.nixlore.dev>
-References: <89022@nixpkgs.nixlore.dev> <89022.rc431267250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.owl: 0.8.0 -> 0.9.0
+Date: Thu, 28 May 2020 06:54:48 +0000
+Message-ID: <89032.c635145422@nixpkgs.nixlore.dev>
+In-Reply-To: <89032@nixpkgs.nixlore.dev>
+References: <89032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89022#discussion_r431602676
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89032#issuecomment-635145422
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-> @@ -53,6 +53,10 @@ buildPythonPackage rec {
->    #   ${python.interpreter} -m pytest spacy/tests --vectors --models --slow
->    # '';
-> 
-> +  postPatch = ''
-> +    substituteInPlace setup.cfg --replace "thinc==7.4.0" "thinc>=7.4.0,<7.5.0"
-
-I was a bit hesitant, since IIRC they broke something before in a minor bump (which is probably why they set a hard constraint). But since they are working on thinc 0.8 now, it's not very likely to break now.
-
-It seems that GH's suggest functionality cannot amend an existing commit, so I have just manually updated with your suggestion. Thanks!
+@GrahamcOfBorg build ocamlPackages.phylogenetics
