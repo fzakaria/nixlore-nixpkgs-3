@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whitebophir: init at 1.7.0 (package and service)
-Date: Thu, 28 May 2020 09:59:19 +0000
-Message-ID: <85842.c635243598@nixpkgs.nixlore.dev>
-In-Reply-To: <85842@nixpkgs.nixlore.dev>
-References: <85842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireguard: test against multiple kernel versions
+Date: Thu, 28 May 2020 22:07:29 +0000
+Message-ID: <86055.merged.1590703649@nixpkgs.nixlore.dev>
+In-Reply-To: <86055@nixpkgs.nixlore.dev>
+References: <86055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85842#issuecomment-635243598
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86055
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/171
+Merged into master as 8f0182304678082f055e981232a27aecef204d5d.
