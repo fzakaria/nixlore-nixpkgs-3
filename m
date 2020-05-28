@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 28.9.1 -> 28.9.3
-Date: Thu, 28 May 2020 12:50:34 +0000
-Message-ID: <87868.c635330049@nixpkgs.nixlore.dev>
-In-Reply-To: <87868@nixpkgs.nixlore.dev>
-References: <87868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oniguruma: 6.9.4 -> 6.9.5_rev1
+Date: Thu, 28 May 2020 14:09:37 +0000
+Message-ID: <88040.merged.1590674977@nixpkgs.nixlore.dev>
+In-Reply-To: <88040@nixpkgs.nixlore.dev>
+References: <88040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87868#issuecomment-635330049
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88040
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce, sorry. Testing on Ubuntu 18.04 myself - alot less free disk space on root than you (<60GiB free), 6GiB RAM, 3 build cores. I'm more than 40min in and the build ~~looks like it's about to succeed~~ just succeeded, how curious.
+Merged into master as 0c836fa1afbe3988f5e7376c0f448bf825d37a34.
