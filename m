@@ -1,23 +1,32 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minecraft-server: add fifo controll and stop warning
-Date: Thu, 28 May 2020 16:02:07 +0000
-Message-ID: <88432.rc431950096@nixpkgs.nixlore.dev>
-In-Reply-To: <88432.patch.220c91cefc2f@nixpkgs.nixlore.dev>
-References: <88432@nixpkgs.nixlore.dev> <88432.patch.220c91cefc2f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ksmoothdock: init at 6.3 stable
+Date: Thu, 28 May 2020 16:08:28 +0000
+Message-ID: <88204.c635443491@nixpkgs.nixlore.dev>
+In-Reply-To: <88204@nixpkgs.nixlore.dev>
+References: <88204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88432#discussion_r431950096
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88204#issuecomment-635443491
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
-> @@ -158,6 +158,32 @@ in {
->            + "-XX:MinHeapFreeRatio=5 -XX:MaxHeapFreeRatio=10";
->          description = "JVM options for the Minecraft server.";
->        };
-> +
-> +      fifo = mkOption {
+That commit just seems to remove the derivation all together?
 
-How about `standardInputFifo` instead
+As for the previous commit that does have the derivation:
+https://github.com/NixOS/nixpkgs/blob/ed9b1fb73c5759a2815258972e1965f15735a715/pkgs/desktops/plasma-5/ksmoothdock/default.nix#L31 should use `cmakeDir`, i think.
+
+Also, the use of `lib` and `stdenv.lib` in meta is not consistent. Could just do 
+```nix
+  meta = with stdenv.lib; {
+    description = "A cool desktop panel for KDE Plasma 5";
+    license = licenses.mit;
+    homepage = "https://dangvd.github.io/ksmoothdock/";
+    maintainers = with maintainers; [ shamilton ];
+    platforms = platforms.linux;
+  };
+```
+and lose the `lib` attribute, a bit cleaner imo.
+
+Also, shouldn't `extra-cmake-modules` be a `nativeBuildInput`?
