@@ -1,26 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions/update-8
-Date: Thu, 28 May 2020 14:53:21 +0000
-Message-ID: <88843.rc431900592@nixpkgs.nixlore.dev>
-In-Reply-To: <88843.rc429696753@nixpkgs.nixlore.dev>
-References: <88843@nixpkgs.nixlore.dev> <88843.rc429696753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmt: fix cmake include path
+Date: Thu, 28 May 2020 16:31:15 +0000
+Message-ID: <88723.closed.1590683475@nixpkgs.nixlore.dev>
+In-Reply-To: <88723@nixpkgs.nixlore.dev>
+References: <88723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88843#discussion_r431900592
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88723
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-> @@ -37,19 +38,26 @@ let
->        sha256 = languageServerSha256;
->      };
->    };
-> +
-> +  libcMusl = runCommand "libc-musl-x86_64" {} ''
-> +    mkdir -p $out/lib
-> +    cp -pdv ${musl}/lib/libc.so $out/lib/libc.musl-x86_64.so.1
-> +    ln -s $out/lib/libc.musl-x86_64.so.1 $out/lib/libc.musl-x86_64.so
-
-https://github.com/NixOS/nixpkgs/pull/89112
+Closed without merging.
