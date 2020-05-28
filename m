@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tudu: 0.10.3 -> 0.10.4
-Date: Thu, 28 May 2020 03:13:45 +0000
-Message-ID: <89038.merged.1590635625@nixpkgs.nixlore.dev>
-In-Reply-To: <89038@nixpkgs.nixlore.dev>
-References: <89038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: 1.37.0 -> 1.38.0
+Date: Thu, 28 May 2020 03:25:11 +0000
+Message-ID: <88573.r419751880@nixpkgs.nixlore.dev>
+In-Reply-To: <88573@nixpkgs.nixlore.dev>
+References: <88573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89038
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88573#pullrequestreview-419751880
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ee07b70869eed44cc3be580fcf72f864b16c6f5.
+Approved.
+
+Changes look okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
