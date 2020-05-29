@@ -1,15 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: init at 2020.Q2.5
-Date: Fri, 29 May 2020 10:12:16 +0000
-Message-ID: <82305.c635892726@nixpkgs.nixlore.dev>
-In-Reply-To: <82305@nixpkgs.nixlore.dev>
-References: <82305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mattermost: 5.15.0 -> 5.20.1
+Date: Fri, 29 May 2020 23:13:03 +0000
+Message-ID: <82172.rc432777956@nixpkgs.nixlore.dev>
+In-Reply-To: <82172.patch.18eb593b5c84@nixpkgs.nixlore.dev>
+References: <82172@nixpkgs.nixlore.dev> <82172.patch.18eb593b5c84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82305#issuecomment-635892726
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82172#discussion_r432777956
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't have the power to merge anything I'm afraid, but I just wanted to note that I tried this just now to play with the new Path of Exile Vulkan beta (RADV crashes) and it worked wonderfully.
+> diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
+> @@ -207,8 +206,7 @@ in
+>            PermissionsStartOnly = true;
+>            User = cfg.user;
+>            Group = cfg.group;
+> -          ExecStart = "${pkgs.mattermost}/bin/mattermost" +
+> -            (lib.optionalString (!cfg.mutableConfig) " -c ${database}");
+
+Why is this changing?
+
+Was it wrong before, or is there a change in the verison upgrade that makes it wrong?
+
+Please also write the answer into the commit message.
