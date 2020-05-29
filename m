@@ -1,17 +1,19 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel 3
-Date: Fri, 29 May 2020 09:27:13 +0000
-Message-ID: <87726.c635873102@nixpkgs.nixlore.dev>
-In-Reply-To: <87726@nixpkgs.nixlore.dev>
-References: <87726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR23: init at 23.0.2
+Date: Fri, 29 May 2020 11:59:05 +0000
+Message-ID: <87738.c635933404@nixpkgs.nixlore.dev>
+In-Reply-To: <87738@nixpkgs.nixlore.dev>
+References: <87738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87726#issuecomment-635873102
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87738#issuecomment-635933404
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bazel 3.2 was released two days ago stuck_out_tongue_closed_eyes
+So I've updated to Erlang 23.0.2 now.
+Additionally I've now running WSL2 with Nix so I can better test my updates.
 
-New PR here: #89157 :rocket:
+But sadly `nix-build -A erlang` already runs since some hours...
+Can somebody guide what to do to test pkg updates like this in a fast reliable way?
