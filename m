@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "stigok" <stigok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.libpinyin: 1.11.1 -> 1.11.92
-Date: Thu, 28 May 2020 23:25:00 +0000
-Message-ID: <83142.closed.1590708300@nixpkgs.nixlore.dev>
-In-Reply-To: <83142@nixpkgs.nixlore.dev>
-References: <83142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: don't implicitly enable local resolver in resolvconf
+Date: Fri, 29 May 2020 07:08:25 +0000
+Message-ID: <83540.c635801844@nixpkgs.nixlore.dev>
+In-Reply-To: <83540@nixpkgs.nixlore.dev>
+References: <83540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83142
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83540#issuecomment-635801844
+X-GitHub-Login: stigok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No traction
