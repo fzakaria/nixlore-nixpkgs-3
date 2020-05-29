@@ -1,23 +1,15 @@
-From: "fourdragons" <fourdragons@users.noreply.github.com>
+From: "SkyWriter" <SkyWriter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nix-collect-garbage -d" should also cleanup boot entries
-Date: Fri, 03 Jan 2020 07:32:59 +0000
-Message-ID: <3542.c570490137@nixpkgs.nixlore.dev>
-In-Reply-To: <3542@nixpkgs.nixlore.dev>
-References: <3542@nixpkgs.nixlore.dev>
+Subject: Re: Provide more assistance for users to find SSL certificates (the "unable to get local issuer certificate" problem)
+Date: Fri, 29 May 2020 11:12:59 +0000
+Message-ID: <3382.c635916342@nixpkgs.nixlore.dev>
+In-Reply-To: <3382@nixpkgs.nixlore.dev>
+References: <3382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3542#issuecomment-570490137
-X-GitHub-Login: fourdragons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-635916342
+X-GitHub-Login: SkyWriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it! FINALLY! Here goes:
-
-`sudo rm /nix/var/nix/profiles/system-profiles/<entries>` (There will be two for each)
-`sudo nix-collect-garbage -d`
-`sudo nixos-rebuild switch`
-`sudo rm /boot/loader/entries/<entry>`
-`shutdown -r now`
-
-Voila!
+Nice to stumble upon it 6 years after the initial discovery. Still lurking and still causing trouble. For me it was a per project nix-shell and direnv
