@@ -1,22 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cript0nauta" <cript0nauta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.py_scrypt: 0.8.13 -> 0.8.15
-Date: Fri, 29 May 2020 02:19:50 +0000
-Message-ID: <89003.r420610906@nixpkgs.nixlore.dev>
-In-Reply-To: <89003@nixpkgs.nixlore.dev>
-References: <89003@nixpkgs.nixlore.dev>
+Subject: Re: mpv crashes with scripts using luasocket
+Date: Fri, 29 May 2020 02:27:21 +0000
+Message-ID: <88584.c635719962@nixpkgs.nixlore.dev>
+In-Reply-To: <88584@nixpkgs.nixlore.dev>
+References: <88584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89003#pullrequestreview-420610906
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88584#issuecomment-635719962
+X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ok, I've been able to reproduce the problem using Arch Linux and luarocks by running:
 
-LGTM
+```
+pacman -S mpv luarocks base-devel
+luarocks install luasocket --version=5.2
+mpv /dev/null --script=/tmp/script.lua
+```
 
-Result of nixpkgs-review pr 89003 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-- electrum-ltc  - python27Packages.py_scrypt  - python37Packages.py_scrypt  - python38Packages.py_scrypt
+I didn't have to set `LUA_PATH` nor `LUA_CPATH` because luasocket it is installed in the default location.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+If I install the `lua52-socket` package instead of using luarocks, the script runs successfully. Now I'm going to compare both versions to see why is the luarocks versions failing.
