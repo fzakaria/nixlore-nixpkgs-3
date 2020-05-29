@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qmapshack: add gdal/routino tools to PATH
-Date: Fri, 29 May 2020 00:05:51 +0000
-Message-ID: <84145.c635680948@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2020 03:35:34 +0000
+Message-ID: <84145.merged.1590723334@nixpkgs.nixlore.dev>
 In-Reply-To: <84145@nixpkgs.nixlore.dev>
 References: <84145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84145#issuecomment-635680948
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84145
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/174
+Merged into master as e6f442639ee32507f52eff2ec4e60d4162dfc9a0.
