@@ -1,23 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmpt123: 0.4.12 -> 0.5.0
-Date: Fri, 29 May 2020 05:30:43 +0000
-Message-ID: <88872.rc432263522@nixpkgs.nixlore.dev>
-In-Reply-To: <88872.rc432199983@nixpkgs.nixlore.dev>
-References: <88872@nixpkgs.nixlore.dev> <88872.rc432199983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
+Date: Fri, 29 May 2020 07:22:48 +0000
+Message-ID: <89034.rc432301020@nixpkgs.nixlore.dev>
+In-Reply-To: <89034.rc432146115@nixpkgs.nixlore.dev>
+References: <89034@nixpkgs.nixlore.dev> <89034.rc432146115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88872#discussion_r432263522
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r432301020
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2923,10 +2923,10 @@
->      name = "Robin Gloster";
->    };
->    gnidorah = {
-> -    email = "gnidorah@yandex.com";
-> +    email = "gnidorah@users.noreply.github.com";
+> diff --git a/pkgs/development/python-modules/nassl/default.nix b/pkgs/development/python-modules/nassl/default.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +        url = "https://www.openssl.org/source/${name}.tar.gz";
+> +        sha256 = "1zqb1rff1wikc62a7vj5qxd1k191m8qif5d05mwdxz2wnzywlg72";
+> +      };
+> +      configureFlags = oldAttrs.configureFlags ++ nasslOpensslFlagsCommon;
+> +      patches = [ ];
+> +      buildInputs = oldAttrs.buildInputs ++ [ zlibStatic ];
+> +    }
+> +  );
 
-@marsam Done, thanks!
+Excellent idea! This works now without the `openssl-1.0.2e` warning / limitation 👍
