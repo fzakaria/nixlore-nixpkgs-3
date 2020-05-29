@@ -1,29 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.ptvsd: init at 4.3.2
-Date: Fri, 29 May 2020 02:22:36 +0000
-Message-ID: <88005.rc432221716@nixpkgs.nixlore.dev>
-In-Reply-To: <88005.patch.800cbee8aa89@nixpkgs.nixlore.dev>
-References: <88005@nixpkgs.nixlore.dev> <88005.patch.800cbee8aa89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rethinkdb: 2.3.6 -> 2.4.0, fix
+Date: Fri, 29 May 2020 02:50:43 +0000
+Message-ID: <87828.rc432228197@nixpkgs.nixlore.dev>
+In-Reply-To: <87828.patch.02e72108cf49@nixpkgs.nixlore.dev>
+References: <87828@nixpkgs.nixlore.dev> <87828.patch.02e72108cf49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88005#discussion_r432221716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87828#discussion_r432228197
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ptvsd/default.nix b/pkgs/development/python-modules/ptvsd/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/development/python-modules/rethinkdb/default.nix b/pkgs/development/python-modules/rethinkdb/default.nix
+> @@ -1,23 +1,26 @@
 > [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    extension = "zip";
-> +    sha256 = "3b05c06018fdbce5943c50fb0baac695b5c11326f9e21a5266c854306bda28ab";
-> +  };
-> +
-> +  # no tests in the wheel or the zip
-> +  doCheck = false;
+>      inherit pname version;
+> -    sha256 = "e1c1f8ad93bc1c6f2aaa73afc333c57d505d8cc08c437d78a5c1eb8dc4b7e8c2";
+> +    sha256 = "0x4xg2252k612g9i4n64rimvjy2znc78gmq73v8gbwwa94mjbd2f";
+>    };
+>  
+>    doCheck = false;
+>  
+> +  buildInputs = with python2.pkgs; [ six ];
 
-There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
-
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors.
+in python-modules, the python packages are parameterized per python interpreter, don't bring in interpreter, rather individual packages
+```suggestion
+  buildInputs = [ six ];
+```
