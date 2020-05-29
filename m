@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sqlite: 3.31.1 -> 3.32.2
-Date: Fri, 29 May 2020 03:01:19 +0000
-Message-ID: <89029.c635729151@nixpkgs.nixlore.dev>
-In-Reply-To: <89029@nixpkgs.nixlore.dev>
-References: <89029@nixpkgs.nixlore.dev>
+Subject: Re: package request: legendary
+Date: Fri, 29 May 2020 03:27:47 +0000
+Message-ID: <88963.c635736272@nixpkgs.nixlore.dev>
+In-Reply-To: <88963@nixpkgs.nixlore.dev>
+References: <88963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89029#issuecomment-635729151
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88963#issuecomment-635736272
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bumped it to 3.32.1 patch
+@pbogdan I added the requested package as `legendary-gl` in the linked pull request. Please check out the PR and test it, since I cannot (I don't own any EPIC games). Once done, please leave a comment in the PR explaining what you tested. Thanks :)
