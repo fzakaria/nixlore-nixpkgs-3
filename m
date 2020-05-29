@@ -1,27 +1,32 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "tizoc" <tizoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Declare several versions of OCamlformat
-Date: Fri, 29 May 2020 12:22:45 +0000
-Message-ID: <88799.rc432446686@nixpkgs.nixlore.dev>
-In-Reply-To: <88799.rc430308941@nixpkgs.nixlore.dev>
-References: <88799@nixpkgs.nixlore.dev> <88799.rc430308941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] shen-sbcl: init at 3.0.3
+Date: Fri, 29 May 2020 12:24:30 +0000
+Message-ID: <88915.c635943902@nixpkgs.nixlore.dev>
+In-Reply-To: <88915@nixpkgs.nixlore.dev>
+References: <88915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88799#discussion_r432446686
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88915#issuecomment-635943902
+X-GitHub-Login: tizoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9078,7 +9078,10 @@ in
->  
->    ocaml-crunch = ocamlPackages.crunch.bin;
->  
-> -  ocamlformat = callPackage ../development/tools/ocaml/ocamlformat { };
-> +  inherit (callPackage ../development/tools/ocaml/ocamlformat { })
-> +    ocamlformat # lastest version
-> +    ocamlformat_0_11_0 ocamlformat_0_12 ocamlformat_0_13_0 ocamlformat_0_14_0
-> +    ocamlformat_0_14_1 ocamlformat_0_14_2;
+FYI, I was able to successfully build the shen-sbcl package under OSX
 
-OCamlformat being a tool, I think the cache is important because build dependencies are huge and output is small.
-Are there other conventions to expose several versions of a package ?
+```
+bash-3.2$ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+bash-3.2$ nix-build -A shen-sbcl
+# ...... snip ......
+patching script interpreter paths in /nix/store/cqb82sl7yfr0yag7a73j9c5rmxcd34i6-shen-sbcl-3.0.3
+/nix/store/cqb82sl7yfr0yag7a73j9c5rmxcd34i6-shen-sbcl-3.0.3
+bash-3.2$ result/bin/shen-sbcl 
+
+Shen, copyright (C) 2010-2015 Mark Tarver
+www.shenlanguage.org, Shen 22.2
+running under Common Lisp, implementation: SBCL
+port 3.0.3 ported by Mark Tarver, Robert Koeninger and Bruno Deferrari
+exit REPL with (cl.exit)
+
+(0-) 
+```
