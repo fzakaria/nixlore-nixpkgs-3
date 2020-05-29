@@ -1,15 +1,31 @@
-From: "swansonba" <swansonba@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running pkexec without a graphical agent fails even with falling back onto pkttyagent - polkit-agent-helper-1: error response to PolicyKit daemon: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: No session for cookie
-Date: Fri, 22 May 2020 02:21:52 +0000
-Message-ID: <18012.c632441685@nixpkgs.nixlore.dev>
-In-Reply-To: <18012@nixpkgs.nixlore.dev>
-References: <18012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mattermost service
+Date: Fri, 29 May 2020 22:52:06 +0000
+Message-ID: <17743.c636226382@nixpkgs.nixlore.dev>
+In-Reply-To: <17743@nixpkgs.nixlore.dev>
+References: <17743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-632441685
-X-GitHub-Login: swansonba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17743#issuecomment-636226382
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, saved my bacon.
+@fpletz I don't quite get how to use it.
+
+With
+
+```
+  services.mattermost = {
+    enable = true;
+  };
+```
+
+on 20.03 I get a `Register` button for the first user but after I register, it shows:
+
+![image](https://user-images.githubusercontent.com/399535/83311466-9ec2d800-a20f-11ea-9f9e-da2a6d62ff20.png)
+
+Is there some further config one is expected to make?
+
+**Edit:** Moved to https://github.com/NixOS/nixpkgs/issues/89194#issue-627588131 instead.
