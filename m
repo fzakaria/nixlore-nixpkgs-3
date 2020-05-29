@@ -1,26 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Declare several versions of OCamlformat
-Date: Fri, 29 May 2020 12:28:31 +0000
-Message-ID: <88799.rc432449604@nixpkgs.nixlore.dev>
-In-Reply-To: <88799.rc430308941@nixpkgs.nixlore.dev>
-References: <88799@nixpkgs.nixlore.dev> <88799.rc430308941@nixpkgs.nixlore.dev>
+Subject: Re: nixos/networking: ICMPv6: RA: ndisc_router_discovery failed to add default route
+Date: Fri, 29 May 2020 12:33:00 +0000
+Message-ID: <89025.c635947359@nixpkgs.nixlore.dev>
+In-Reply-To: <89025@nixpkgs.nixlore.dev>
+References: <89025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88799#discussion_r432449604
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89025#issuecomment-635947359
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9078,7 +9078,10 @@ in
->  
->    ocaml-crunch = ocamlPackages.crunch.bin;
->  
-> -  ocamlformat = callPackage ../development/tools/ocaml/ocamlformat { };
-> +  inherit (callPackage ../development/tools/ocaml/ocamlformat { })
-> +    ocamlformat # lastest version
-> +    ocamlformat_0_11_0 ocamlformat_0_12 ocamlformat_0_13_0 ocamlformat_0_14_0
-> +    ocamlformat_0_14_1 ocamlformat_0_14_2;
+This message is a warning coming from the kernel.
 
-I would say the convention you choose is the most common one. I don't have objections against it.
+If the network is announcing RAs, and you manually configure a gateway, but don't ignore RAs (via the corresponding `sysctl`s), this is kinda expected.
+
+Sounds like a WONTFIX to me.
