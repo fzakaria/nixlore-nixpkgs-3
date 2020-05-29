@@ -1,27 +1,17 @@
-From: "matthias-t" <matthias-t@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rethinkdb: 2.3.6 -> 2.4.0, fix
-Date: Fri, 29 May 2020 10:10:17 +0000
-Message-ID: <87828.rc432387828@nixpkgs.nixlore.dev>
-In-Reply-To: <87828.patch.bc82c4a74d6d@nixpkgs.nixlore.dev>
-References: <87828@nixpkgs.nixlore.dev> <87828.patch.bc82c4a74d6d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webbrowser: init at 29.0.0rc1
+Date: Fri, 29 May 2020 13:38:59 +0000
+Message-ID: <88012.c635977646@nixpkgs.nixlore.dev>
+In-Reply-To: <88012@nixpkgs.nixlore.dev>
+References: <88012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87828#discussion_r432387828
-X-GitHub-Login: matthias-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88012#issuecomment-635977646
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/rethinkdb/default.nix b/pkgs/servers/nosql/rethinkdb/default.nix
-> @@ -36,6 +31,8 @@ stdenv.mkDerivation rec {
->      "--lib-path=${jemalloc}/lib"
->    ];
->  
-> +  makeFlags = [ "rethinkdb" ];
-
-> Fix build by building only the database server. Other make targets fetch
-dependencies at build time and this behaviour cannot be overriden.
-Therefore, the clients and web interface are no longer built. See
-rethinkdb/rethinkdb#6867.
-
-Is this ok?
+@puzzlewolf I'm not much used with Git, so I tried to squash and rename my commits using `git rebase -i`, I hope I did the right thing ...
+And for all the `sed`s, I think it is better to replace elements in the default config so that is works with NixOS instead of copying it and changing elements. This shows what we actually replace in the default config, and should be easier to maintain if the default config changes.
+EDIT : and as you see, I fixed what you reviewed, thanks for that !
