@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/networking: ICMPv6: RA: ndisc_router_discovery failed to add default route
-Date: Fri, 29 May 2020 12:33:00 +0000
-Message-ID: <89025.c635947359@nixpkgs.nixlore.dev>
-In-Reply-To: <89025@nixpkgs.nixlore.dev>
-References: <89025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: fix kernel config options
+Date: Fri, 29 May 2020 12:48:57 +0000
+Message-ID: <88946.c635954283@nixpkgs.nixlore.dev>
+In-Reply-To: <88946@nixpkgs.nixlore.dev>
+References: <88946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89025#issuecomment-635947359
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#issuecomment-635954283
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This message is a warning coming from the kernel.
-
-If the network is announcing RAs, and you manually configure a gateway, but don't ignore RAs (via the corresponding `sysctl`s), this is kinda expected.
-
-Sounds like a WONTFIX to me.
+You just made me realize that a few kernel config options that I had explicitly disabled were being silently enabled by `common-config.nix`...
