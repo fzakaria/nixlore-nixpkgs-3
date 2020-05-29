@@ -1,19 +1,17 @@
-From: "chip4" <chip4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.snowpack: init at 2.0.3
-Date: Fri, 29 May 2020 05:56:15 +0000
-Message-ID: <86371.c635775897@nixpkgs.nixlore.dev>
-In-Reply-To: <86371@nixpkgs.nixlore.dev>
-References: <86371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/virtualbox-guest: support VMSVGA graphics adapter
+Date: Fri, 29 May 2020 08:30:21 +0000
+Message-ID: <86473.c635845881@nixpkgs.nixlore.dev>
+In-Reply-To: <86473@nixpkgs.nixlore.dev>
+References: <86473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86371#issuecomment-635775897
-X-GitHub-Login: chip4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86473#issuecomment-635845881
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version 2.0.3 of snowpack is failing to build with `nix-build -A nodePackages.snowpack` with an npm postinstall script error from `esbuild@0.3.9`:
-```
-Error: Command failed: npm install --silent --prefer-offline --no-audit --progress=false esbuild-linux-64@0.3.9
-```
-This wasn't happening with snowpack version 1.7.1, I'll have to debug this issue and put up another PR if/when I have the time.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/does-anybody-have-working-automatic-resizing-in-virtualbox/7391/6
