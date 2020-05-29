@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mamueller" <mamueller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] netcdf4:init at 1.5.1.2
-Date: Fri, 29 May 2020 03:53:36 +0000
-Message-ID: <67338.rc432241685@nixpkgs.nixlore.dev>
-In-Reply-To: <67338.patch.60b0d15d72fe@nixpkgs.nixlore.dev>
-References: <67338@nixpkgs.nixlore.dev> <67338.patch.60b0d15d72fe@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2020 15:26:04 +0000
+Message-ID: <67338.rc432561842@nixpkgs.nixlore.dev>
+In-Reply-To: <67338.rc432241685@nixpkgs.nixlore.dev>
+References: <67338@nixpkgs.nixlore.dev> <67338.rc432241685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#discussion_r432241685
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#discussion_r432561842
+X-GitHub-Login: mamueller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +diff -cr netCDF4-1.5.3/test/tst_dap.py netCDF4-1.5.3.new/test/tst_dap.py
 > +*** netCDF4-1.5.3/test/tst_dap.py	2019-10-21 18:38:12.000000000 +0200
 
-This patch is messy. Please remove it. You probably should be able to achieve the same effect with "rm test/tst_dap.py". Would be better to switch to `pytestCheckHook` and put those in `disabledTests`.
+I have used the rm version, since I had trouble using pytest (which I tried first).
+I observed some very strange behavior that I could not understand at all:
+When I used nix-shell --pure the pytest was working but with nix-build they never got further than starting to collect. I could not see the actual error message. 
+This is the reason I switched to unittest.
+This is very esoteric and for my further endeavors in the nix world I would be very happy to get a clue what exactly is different in the nix-shell env. I have hunted for shell variables but could not explain the different outcome.
