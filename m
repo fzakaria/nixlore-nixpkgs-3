@@ -1,15 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-neb: Init at unstable-2020-04-09
-Date: Thu, 28 May 2020 22:30:39 +0000
-Message-ID: <87854.c635642505@nixpkgs.nixlore.dev>
-In-Reply-To: <87854@nixpkgs.nixlore.dev>
-References: <87854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openorienteering-mapper: 0.9.2 -> 0.9.3
+Date: Fri, 29 May 2020 00:05:52 +0000
+Message-ID: <87950.c635680953@nixpkgs.nixlore.dev>
+In-Reply-To: <87950@nixpkgs.nixlore.dev>
+References: <87950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87854#issuecomment-635642505
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87950#issuecomment-635680953
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sweet, thanks!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/174
