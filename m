@@ -1,15 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Th0rgal" <Th0rgal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/18]_vscode-utils/vscodeEnv:_add_vscodeWithConfigu?= =?utf-8?q?ration,_vscodeExts2nix_a=E2=80=A6?=
-Date: Fri, 29 May 2020 19:33:33 +0000
-Message-ID: <76427.merged.1590780813@nixpkgs.nixlore.dev>
-In-Reply-To: <76427@nixpkgs.nixlore.dev>
-References: <76427@nixpkgs.nixlore.dev>
+Subject: Re: please update typora to 0.9.80
+Date: Fri, 29 May 2020 20:53:53 +0000
+Message-ID: <76249.c636187665@nixpkgs.nixlore.dev>
+In-Reply-To: <76249@nixpkgs.nixlore.dev>
+References: <76249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76427
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76249#issuecomment-636187665
+X-GitHub-Login: Th0rgal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e080ab1e61bd9e177b35953fd33560770c35ac7d.
+Hey, I just noticed that the current version 0.9.73 is broken (download link at least), I'll update it to 0.9.9.33.2.
+
+Edit: I just noticed that the url using the version is now broken ...for all versions.
+We should replace the deb package:
+https://www.typora.io/linux/typora_${version}_amd64.deb
+by
+https://typora.io/linux/Typora-linux-x64.tar.gz
+
+Do you have a better idea?
