@@ -1,12 +1,12 @@
 From: "matthias-t" <matthias-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rethinkdb: 2.3.6 -> 2.4.0, fix
-Date: Fri, 29 May 2020 09:25:43 +0000
-Message-ID: <87828.rc432364517@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2020 09:33:13 +0000
+Message-ID: <87828.rc432368664@nixpkgs.nixlore.dev>
 In-Reply-To: <87828.rc432228666@nixpkgs.nixlore.dev>
 References: <87828@nixpkgs.nixlore.dev> <87828.rc432228666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87828#discussion_r432364517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87828#discussion_r432368664
 X-GitHub-Login: matthias-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  ];
 > +  patches = [ ./v8-no-snapshot.patch ];
 
-Maybe we could ask @pbogdan? 26ebbac2c42f2d2bb898e9669b2459ff63d0563e
+The associated PR mentions this issue upstream rethinkdb/rethinkdb#5757, which was closed with mandating `CXX=clang++`.
