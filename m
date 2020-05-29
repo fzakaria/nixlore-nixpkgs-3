@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "tizoc" <tizoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musikcube: 0.90.1 -> 0.92.1
-Date: Fri, 29 May 2020 10:46:17 +0000
-Message-ID: <88998.merged.1590749177@nixpkgs.nixlore.dev>
-In-Reply-To: <88998@nixpkgs.nixlore.dev>
-References: <88998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] shen-sbcl: init at 3.0.3
+Date: Fri, 29 May 2020 12:03:08 +0000
+Message-ID: <88915.c635935198@nixpkgs.nixlore.dev>
+In-Reply-To: <88915@nixpkgs.nixlore.dev>
+References: <88915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88998
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88915#issuecomment-635935198
+X-GitHub-Login: tizoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22a231ce279829d0c4bddb8bd16381f208f832f9.
+@bsima do you need help testing this in OSX ?
