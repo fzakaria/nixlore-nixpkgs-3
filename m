@@ -1,15 +1,15 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libressl: add 3.1.3, default to it, remove 2.9
-Date: Fri, 29 May 2020 18:53:32 +0000
-Message-ID: <88195.c636132371@nixpkgs.nixlore.dev>
-In-Reply-To: <88195@nixpkgs.nixlore.dev>
-References: <88195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .editorconfig: various
+Date: Fri, 29 May 2020 23:42:44 +0000
+Message-ID: <88431.c636237890@nixpkgs.nixlore.dev>
+In-Reply-To: <88431@nixpkgs.nixlore.dev>
+References: <88431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88195#issuecomment-636132371
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88431#issuecomment-636237890
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice, cc @fpletz, is there anything else I can do to help move this forward?
+I wanted to set a treewide default and require that files opt-out but there are too many miscellaneous files checked in for a default to be enforced without it becoming tedious.
