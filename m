@@ -1,13 +1,13 @@
-From: "foxit64" <foxit64@users.noreply.github.com>
+From: "stianlagstad" <stianlagstad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dstask: init at 0.18
-Date: Fri, 29 May 2020 05:41:56 +0000
-Message-ID: <87383.rc432266330@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2020 06:05:31 +0000
+Message-ID: <87383.rc432273091@nixpkgs.nixlore.dev>
 In-Reply-To: <87383.rc432036027@nixpkgs.nixlore.dev>
 References: <87383@nixpkgs.nixlore.dev> <87383.rc432036027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87383#discussion_r432266330
-X-GitHub-Login: foxit64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87383#discussion_r432273091
+X-GitHub-Login: stianlagstad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    -X "github.com/naggie/dstask.VERSION=v${version}"
 > +    -X "github.com/naggie/dstask.GIT_COMMIT=${rev}"
 
-thanks naggie for the explanation.
+Thanks naggie!:)
