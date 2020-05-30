@@ -1,13 +1,13 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
-Date: Sat, 30 May 2020 04:05:12 +0000
-Message-ID: <86699.rc432807850@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2020 04:09:54 +0000
+Message-ID: <86699.rc432808160@nixpkgs.nixlore.dev>
 In-Reply-To: <86699.rc430110342@nixpkgs.nixlore.dev>
 References: <86699@nixpkgs.nixlore.dev> <86699.rc430110342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86699#discussion_r432807850
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86699#discussion_r432808160
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # from the latest master instead of the current version on Hackage.
 > +  cabal2nix-latest = self.callPackage ./cabal2nix-latest.nix { };
 
-It looks like NixOS/cabal2nix#457 and NixOS/cabal2nix#456 have been closed.
-
-Does that change the approach you want to take in this PR?
+I'll leave it up to someone else to fork (or change directly, if they are a maintainer) this PR if they find it useful and implement commit parsing, as I do not find myself willing to put something like that into nixpkgs.
