@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.no-title-bar: unbreak, 9 -> 2020-05-14
-Date: Sat, 30 May 2020 13:49:07 +0000
-Message-ID: <88679.c636333548@nixpkgs.nixlore.dev>
-In-Reply-To: <88679@nixpkgs.nixlore.dev>
-References: <88679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.redoc-cli: init at 0.9.8
+Date: Sat, 30 May 2020 14:02:45 +0000
+Message-ID: <88793.c636335301@nixpkgs.nixlore.dev>
+In-Reply-To: <88793@nixpkgs.nixlore.dev>
+References: <88793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88679#issuecomment-636333548
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88793#issuecomment-636335301
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be nice to ask upstream to make a release. (I personally don't like packaging unreleased software.)
+> Please rework your PR. It now has a merge conflict after merging #89184
+
+Done!
