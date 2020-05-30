@@ -1,17 +1,15 @@
-From: "piperswe" <piperswe@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minecraft: 2.1.13509 -> 2.1.14947
-Date: Sat, 30 May 2020 12:07:51 +0000
-Message-ID: <88218.c636321986@nixpkgs.nixlore.dev>
-In-Reply-To: <88218@nixpkgs.nixlore.dev>
-References: <88218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iosevka, iosevka-bin: 2.3.3 -> 3.2.2
+Date: Sat, 30 May 2020 12:27:08 +0000
+Message-ID: <88533.c636324253@nixpkgs.nixlore.dev>
+In-Reply-To: <88533@nixpkgs.nixlore.dev>
+References: <88533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88218#issuecomment-636321986
-X-GitHub-Login: piperswe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88533#issuecomment-636324253
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Doesn't run, seems to fail to find libuuid:
-
-Thanks for pointing that out - tested and runs now.
+Please rework your PR. It now has a merge conflict after merging https://github.com/NixOS/nixpkgs/pull/89184
