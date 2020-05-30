@@ -1,27 +1,16 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypi-eeprom: Init at 2020-10-05
-Date: Sat, 30 May 2020 03:30:41 +0000
-Message-ID: <88825.rc432805913@nixpkgs.nixlore.dev>
-In-Reply-To: <88825.patch.cdabe1007c89@nixpkgs.nixlore.dev>
-References: <88825@nixpkgs.nixlore.dev> <88825.patch.cdabe1007c89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8821ce: bump to 5.5.2_34066.20200325
+Date: Sat, 30 May 2020 03:57:25 +0000
+Message-ID: <88809.c636271278@nixpkgs.nixlore.dev>
+In-Reply-To: <88809@nixpkgs.nixlore.dev>
+References: <88809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88825#discussion_r432805913
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88809#issuecomment-636271278
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  '';
-> +
-> +  fixupPhase = ''
-> +    patchShebangs $out/bin
-> +    wrapProgram $out/bin/rpi-eeprom-update \
-> +      --set FIRMWARE_ROOT $out/share/rpi-eeprom \
-> +      --set VCMAILBOX ${raspberrypi-tools}/bin/vcmailbox \
-> +      --prefix PATH : "${lib.makeBinPath [ binutils-unwrapped findutils kmod pciutils raspberrypi-tools (placeholder "out") ]}"
-
-it may help to omit `raspberrypi-tools`,  `vl805` and maybe `rpi-eeprom-update` when targeting x86, since the `rpi-eeprom-config` script still works on x86, and is useful to have there
+after taking a second look at this:
+diff looks good. though the commits should be squased, with `rtl8821ce: 5.2.5_1.26055.20180108 -> 5.5.2_34066.20200325` as the message, according to [the contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes)
