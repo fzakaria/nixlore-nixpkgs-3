@@ -1,22 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] navidrome: init at 0.23.1
-Date: Sat, 30 May 2020 17:26:37 +0000
-Message-ID: <88928.rc432872041@nixpkgs.nixlore.dev>
-In-Reply-To: <88928.patch.a04315f38b05@nixpkgs.nixlore.dev>
-References: <88928@nixpkgs.nixlore.dev> <88928.patch.a04315f38b05@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sm64ex: init at unstable-2020-06-19
+Date: Sat, 30 May 2020 17:27:44 +0000
+Message-ID: <88821.r421429611@nixpkgs.nixlore.dev>
+In-Reply-To: <88821@nixpkgs.nixlore.dev>
+References: <88821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88928#discussion_r432872041
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88821#pullrequestreview-421429611
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -8811,4 +8811,10 @@
->      github = "cpcloud";
->      githubId = 417981;
->    };
-> +  aciceri = {
+Approved.
 
-Keep the list of maintainers sorted
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
