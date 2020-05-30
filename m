@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xflr5: init at 6.47
-Date: Tue, 26 May 2020 22:00:06 +0000
-Message-ID: <70487.merged.1590530406@nixpkgs.nixlore.dev>
-In-Reply-To: <70487@nixpkgs.nixlore.dev>
-References: <70487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.carto: init at 1.2.0
+Date: Sat, 30 May 2020 12:32:19 +0000
+Message-ID: <70226.c636324840@nixpkgs.nixlore.dev>
+In-Reply-To: <70226@nixpkgs.nixlore.dev>
+References: <70226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70487
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70226#issuecomment-636324840
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed25a120709cd63944b52f0606d2eeac46abe61b.
+Please rework your PR. It now has a merge conflict after PR https://github.com/NixOS/nixpkgs/pull/89184 has been merged
