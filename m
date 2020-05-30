@@ -1,29 +1,22 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] navidrome: init at 0.23.1
-Date: Sat, 30 May 2020 17:24:02 +0000
-Message-ID: <88928.rc432871855@nixpkgs.nixlore.dev>
-In-Reply-To: <88928.patch.70fa933bf14a@nixpkgs.nixlore.dev>
-References: <88928@nixpkgs.nixlore.dev> <88928.patch.70fa933bf14a@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2020 17:26:37 +0000
+Message-ID: <88928.rc432872041@nixpkgs.nixlore.dev>
+In-Reply-To: <88928.patch.a04315f38b05@nixpkgs.nixlore.dev>
+References: <88928@nixpkgs.nixlore.dev> <88928.patch.a04315f38b05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88928#discussion_r432871855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88928#discussion_r432872041
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +     mkdir -p $out/bin
-> +     cp navidrome $out/bin
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Navidrome Music Server and Streamer compatible with Subsonic/Airsonic";
-> +    homepage = "https://www.navidrome.org/";
-> +    license = stdenv.lib.licenses.gpl3;
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8811,4 +8811,10 @@
+>      github = "cpcloud";
+>      githubId = 417981;
+>    };
+> +  aciceri = {
 
-```suggestion
-    license = licenses.gpl3;
-```
+Keep the list of maintainers sorted
