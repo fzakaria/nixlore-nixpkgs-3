@@ -1,21 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Add python packages: pyensembl and its dependencies, gffutils, pyBigWig
-Date: Sat, 30 May 2020 09:41:34 +0000
-Message-ID: <87551.r421392871@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2020 11:22:51 +0000
+Message-ID: <87551.c636317091@nixpkgs.nixlore.dev>
 In-Reply-To: <87551@nixpkgs.nixlore.dev>
 References: <87551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87551#pullrequestreview-421392871
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87551#issuecomment-636317091
+X-GitHub-Login: moritzschaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@FRidh thanks for pointing this out. The module 'pybigwig' already existed in the correct format (lowercase) so I just reverted that commit. 
 
-Please ensure the modules are somehow tested. Maybe supporting the unit tests is too much, but we have the `pythonImportsCheckHook` so you could do import checks at least.
+I cannot guarantee to maintain the packages in a timely manner, but will try to update their versions from time to time.
 
-Also, remove empty lists and strings.
+I'm rebasing to master now and will push then. 
 
-Finally, will you maintain the new packages?
+New rebase is here: https://github.com/NixOS/nixpkgs/pull/89213
+I close this one.
