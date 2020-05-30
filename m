@@ -1,8 +1,8 @@
 From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Activation script snippet "nix" failed
-Date: Fri, 29 May 2020 21:09:04 +0000
-Message-ID: <72372.reopened.1590786544@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2020 19:48:20 +0000
+Message-ID: <72372.closed.1590868100@nixpkgs.nixlore.dev>
 In-Reply-To: <72372@nixpkgs.nixlore.dev>
 References: <72372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
