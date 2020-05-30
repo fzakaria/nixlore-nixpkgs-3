@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "naggie" <naggie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dstask: init at 0.18
-Date: Fri, 29 May 2020 20:24:35 +0000
-Message-ID: <87383.rc432717940@nixpkgs.nixlore.dev>
-In-Reply-To: <87383.patch.036eb89f1658@nixpkgs.nixlore.dev>
-References: <87383@nixpkgs.nixlore.dev> <87383.patch.036eb89f1658@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2020 07:31:10 +0000
+Message-ID: <87383.rc432819282@nixpkgs.nixlore.dev>
+In-Reply-To: <87383.rc432717940@nixpkgs.nixlore.dev>
+References: <87383@nixpkgs.nixlore.dev> <87383.rc432717940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87383#discussion_r432717940
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87383#discussion_r432819282
+X-GitHub-Login: naggie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +    -X "github.com/naggie/dstask.VERSION=v${version}"
 > +    -X "github.com/naggie/dstask.GIT_COMMIT=${rev}"
 
-How about this:
+Seems like a good change as it would keep the output of dstask version consistent with the official binary, which currently outputs:
 
-```suggestion
-    -X "github.com/naggie/dstask.VERSION=${version}"
-    -X "github.com/naggie/dstask.GIT_COMMIT=v${version}"
 ```
+Version: v0.18
+Git commit: d687a0f9aec634a808cfa0df4aecb06ab4f57732
+Build date: Wed 13 May 18:34:38 BST 2020
 
-I don't see why there should be a `v` prefix for the version. At the same time, `v${version}` is the name of the tag and therefore a valid specifier of a git commit.
+```
