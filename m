@@ -1,15 +1,15 @@
-From: "nioncode" <nioncode@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: materia-theme: check boxes broken (at least in Firefox)
-Date: Wed, 13 May 2020 18:05:47 +0000
-Message-ID: <36827.closed.1589393147@nixpkgs.nixlore.dev>
-In-Reply-To: <36827@nixpkgs.nixlore.dev>
-References: <36827@nixpkgs.nixlore.dev>
+Subject: Re: QGIS problem with ~/.qgis2/qgis.db permissions
+Date: Sat, 30 May 2020 00:28:47 +0000
+Message-ID: <37042.c636246621@nixpkgs.nixlore.dev>
+In-Reply-To: <37042@nixpkgs.nixlore.dev>
+References: <37042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36827
-X-GitHub-Login: nioncode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37042#issuecomment-636246621
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm still running into this issue with QGIS 3.10.4.
