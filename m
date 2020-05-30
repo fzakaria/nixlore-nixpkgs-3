@@ -1,12 +1,12 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.inliner: init at 1.13.1
-Date: Sat, 30 May 2020 12:33:35 +0000
-Message-ID: <65006.c636324976@nixpkgs.nixlore.dev>
-In-Reply-To: <65006@nixpkgs.nixlore.dev>
-References: <65006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] node-packages-v10: add sass cli program
+Date: Sat, 30 May 2020 12:34:13 +0000
+Message-ID: <64566.c636325044@nixpkgs.nixlore.dev>
+In-Reply-To: <64566@nixpkgs.nixlore.dev>
+References: <64566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65006#issuecomment-636324976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64566#issuecomment-636325044
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
