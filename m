@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling gtk3.dev fails
-Date: Wed, 27 May 2020 03:06:38 +0000
-Message-ID: <80813.c634399959@nixpkgs.nixlore.dev>
-In-Reply-To: <80813@nixpkgs.nixlore.dev>
-References: <80813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: netlify-cli init at 2.59.1
+Date: Sat, 30 May 2020 12:30:08 +0000
+Message-ID: <80770.c636324589@nixpkgs.nixlore.dev>
+In-Reply-To: <80770@nixpkgs.nixlore.dev>
+References: <80770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80813#issuecomment-634399959
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80770#issuecomment-636324589
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#88222 does that, but that is just for the introspection data that is built the same time as gir-repository itself. We need to also rig up something elsewhere (via the setup hook?) for packages using meson.
+Please rework your PR. It now has a merge conflict after PR https://github.com/NixOS/nixpkgs/pull/89184 has been merged
