@@ -1,15 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Duplicates in androidenv generated/addons.nix
-Date: Fri, 29 May 2020 21:15:34 +0000
-Message-ID: <86043.c636195499@nixpkgs.nixlore.dev>
-In-Reply-To: <86043@nixpkgs.nixlore.dev>
-References: <86043@nixpkgs.nixlore.dev>
+Subject: Re: systemd: ship dbus system services
+Date: Sat, 30 May 2020 15:01:06 +0000
+Message-ID: <85855.c636342427@nixpkgs.nixlore.dev>
+In-Reply-To: <85855@nixpkgs.nixlore.dev>
+References: <85855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86043#issuecomment-636195499
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85855#issuecomment-636342427
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update on this: haven't forgotten, just moving at the speed of open source...
+Another symptom is:
+```
+$  systemd-run --user --pipe --wait env
+Failed to start transient service unit: The name org.freedesktop.systemd1 was not provided by any .service files
+```
