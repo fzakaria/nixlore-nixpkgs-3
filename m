@@ -1,15 +1,18 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] activemq: 5.14.5 -> 5.15.12
-Date: Sat, 30 May 2020 07:39:42 +0000
-Message-ID: <88878.merged.1590824382@nixpkgs.nixlore.dev>
-In-Reply-To: <88878@nixpkgs.nixlore.dev>
-References: <88878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8821ce: bump to 5.5.2_34066.20200325
+Date: Sat, 30 May 2020 07:56:19 +0000
+Message-ID: <88809.c636295177@nixpkgs.nixlore.dev>
+In-Reply-To: <88809@nixpkgs.nixlore.dev>
+References: <88809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88878
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88809#issuecomment-636295177
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as adad0021b79aa9280c65c84af557fd4bcc7e4bb3.
+> after taking a second look at this:
+> diff looks good. though the commits should be squased, with `rtl8821ce: 5.2.5_1.26055.20180108 -> 5.5.2_34066.20200325` as the message, according to [the contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes)
+
+Thanks for pointing that out, not sure how I missed it. Rebased and squashed, should be good to go now :)
