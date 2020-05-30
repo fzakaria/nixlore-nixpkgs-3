@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
-Date: Tue, 26 May 2020 14:32:14 +0000
-Message-ID: <61202.closed.1590503534@nixpkgs.nixlore.dev>
-In-Reply-To: <61202@nixpkgs.nixlore.dev>
-References: <61202@nixpkgs.nixlore.dev>
+Subject: Re: Request to package tslint into nodePackages
+Date: Sat, 30 May 2020 20:34:46 +0000
+Message-ID: <61124.c636382040@nixpkgs.nixlore.dev>
+In-Reply-To: <61124@nixpkgs.nixlore.dev>
+References: <61124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61124#issuecomment-636382040
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+tslint is deprecated, since 2019 everyone should use eslint
