@@ -1,17 +1,26 @@
-From: "ysndr" <ysndr@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.mermaid-cli: init 8.4.8
-Date: Sun, 31 May 2020 12:43:29 +0000
-Message-ID: <87766.c636466409@nixpkgs.nixlore.dev>
-In-Reply-To: <87766@nixpkgs.nixlore.dev>
-References: <87766@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages.tsun doesn't start up
+Date: Sun, 31 May 2020 12:43:49 +0000
+Message-ID: <88046.c636466450@nixpkgs.nixlore.dev>
+In-Reply-To: <88046@nixpkgs.nixlore.dev>
+References: <88046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87766#issuecomment-636466409
-X-GitHub-Login: ysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88046#issuecomment-636466450
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please change commit message to: `nodePackages.mermaid-cli: init 8.4.8`
+It is the `NODE_PATH` that needs to be set, so this would work:
+```
+    tsun = super.tsun.overrideAttrs (oldAttrs: {
+      buildInputs = oldAttrs.buildInputs ++ [ pkgs.makeWrapper ];
+      postInstall = ''
+        wrapProgram "$out/bin/tsun" \
+        --prefix NODE_PATH : ${super.typescript}/lib/node_modules
+      '';
+    });
+```
 
-done.
+I see now that there are other overrides in the `default.nix` so I should update this package with this code there.
