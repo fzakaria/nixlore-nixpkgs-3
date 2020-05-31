@@ -1,15 +1,30 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libexif: 0.6.21 -> 0.6.22
-Date: Sun, 31 May 2020 20:11:34 +0000
-Message-ID: <88096.closed.1590955894@nixpkgs.nixlore.dev>
-In-Reply-To: <88096@nixpkgs.nixlore.dev>
-References: <88096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/haproxy: add reloading support, use upstream service hardening
+Date: Sun, 31 May 2020 20:29:03 +0000
+Message-ID: <88434.rc432981283@nixpkgs.nixlore.dev>
+In-Reply-To: <88434.patch.c784d3ab76e8@nixpkgs.nixlore.dev>
+References: <88434@nixpkgs.nixlore.dev> <88434.patch.c784d3ab76e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88096
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88434#discussion_r432981283
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/networking/haproxy.nix b/nixos/modules/services/networking/haproxy.nix
+> @@ -64,11 +67,32 @@ with lib;
+> [...]
+> +          # when running the config test, don't be quiet so we can see what goes wrong
+> +          "/run/haproxy/haproxy -c -f ${haproxyCfg}"
+> +        ];
+> +        ExecStart = "/run/haproxy/haproxy -Ws -f /etc/haproxy.cfg -p /run/haproxy/haproxy.pid";
+> +        # support reloading
+> +        ExecReload = [
+> +          "${pkgs.coreutils}/bin/ln -sf ${pkgs.haproxy}/sbin/haproxy /run/haproxy/haproxy"
+> +          "/run/haproxy/haproxy -c -f ${haproxyCfg}"
+
+```suggestion
+          "${pkgs.haproxy}/sbin/haproxy -c -f ${haproxyCfg}"
+          "${pkgs.coreutils}/bin/ln -sf ${pkgs.haproxy}/sbin/haproxy /run/haproxy/haproxy"
+```
