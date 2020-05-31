@@ -1,17 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl8821ce: bump to 5.5.2_34066.20200325
-Date: Sun, 31 May 2020 05:09:35 +0000
-Message-ID: <88809.r421462056@nixpkgs.nixlore.dev>
-In-Reply-To: <88809@nixpkgs.nixlore.dev>
-References: <88809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlv-app: init at 1.11
+Date: Sun, 31 May 2020 06:59:56 +0000
+Message-ID: <88882.merged.1590908396@nixpkgs.nixlore.dev>
+In-Reply-To: <88882@nixpkgs.nixlore.dev>
+References: <88882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88809#pullrequestreview-421462056
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88882
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
+Merged into master as 2defee2981107428aae547773ddcf2cab65d2c6f.
