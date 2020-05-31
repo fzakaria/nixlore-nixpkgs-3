@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libressl: add 3.1.3, default to it, remove 2.9
-Date: Sun, 31 May 2020 21:04:44 +0000
-Message-ID: <88195.c636529765@nixpkgs.nixlore.dev>
-In-Reply-To: <88195@nixpkgs.nixlore.dev>
-References: <88195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/haproxy: add reloading support, use upstream service hardening
+Date: Sun, 31 May 2020 21:11:33 +0000
+Message-ID: <88434.r421528068@nixpkgs.nixlore.dev>
+In-Reply-To: <88434@nixpkgs.nixlore.dev>
+References: <88434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88195#issuecomment-636529765
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88434#pullrequestreview-421528068
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/nixpkgs-policy-regarding-libraries-available-in-multiple-versions/7026/4
+Reviewed-by: flokli <flokli@users.noreply.github.com>
