@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sqlite: 3.31.1 -> 3.32.2
-Date: Sun, 31 May 2020 09:20:08 +0000
-Message-ID: <89029.c636444650@nixpkgs.nixlore.dev>
-In-Reply-To: <89029@nixpkgs.nixlore.dev>
-References: <89029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: add option to use qboot
+Date: Sun, 31 May 2020 09:20:33 +0000
+Message-ID: <88574.c636444694@nixpkgs.nixlore.dev>
+In-Reply-To: <88574@nixpkgs.nixlore.dev>
+References: <88574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89029#issuecomment-636444650
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88574#issuecomment-636444694
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream claims more CVE fixes in these bumps than found by the bot: https://www.sqlite.org/cves.html#status_of_recent_sqlite_cves   Also /cc roundup https://github.com/NixOS/nixpkgs/issues/88403 and maintainer @pesterhazy.
+@ofborg test simple qboot pkgsi686Linux.nixosTests.simple pkgsi686Linux.nixosTests.qboot
+
+@rnhmjoj done as requested.
