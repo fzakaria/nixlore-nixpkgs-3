@@ -1,17 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "pstch" <pstch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/haproxy: add reloading support, use upstream service hardening
-Date: Sun, 31 May 2020 20:31:44 +0000
-Message-ID: <88434.r421525165@nixpkgs.nixlore.dev>
-In-Reply-To: <88434@nixpkgs.nixlore.dev>
-References: <88434@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2020 20:33:33 +0000
+Message-ID: <88434.rc432981717@nixpkgs.nixlore.dev>
+In-Reply-To: <88434.rc432981283@nixpkgs.nixlore.dev>
+References: <88434@nixpkgs.nixlore.dev> <88434.rc432981283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88434#pullrequestreview-421525165
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88434#discussion_r432981717
+X-GitHub-Login: pstch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/networking/haproxy.nix b/nixos/modules/services/networking/haproxy.nix
+> @@ -64,11 +67,32 @@ with lib;
+> [...]
+> +          # when running the config test, don't be quiet so we can see what goes wrong
+> +          "/run/haproxy/haproxy -c -f ${haproxyCfg}"
+> +        ];
+> +        ExecStart = "/run/haproxy/haproxy -Ws -f /etc/haproxy.cfg -p /run/haproxy/haproxy.pid";
+> +        # support reloading
+> +        ExecReload = [
+> +          "${pkgs.coreutils}/bin/ln -sf ${pkgs.haproxy}/sbin/haproxy /run/haproxy/haproxy"
+> +          "/run/haproxy/haproxy -c -f ${haproxyCfg}"
 
-I assume we want to do the config test with the (possibly new) haproxy binary, but we only want to flip the symlink if the reload was successful - otherwise, this could mess up manual reloads.
+RIght, sorry for missing that.
