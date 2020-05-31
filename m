@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodePackages.clean-css: rename to clean-css-cli
-Date: Sun, 31 May 2020 05:16:13 +0000
-Message-ID: <84577.c636423483@nixpkgs.nixlore.dev>
-In-Reply-To: <84577@nixpkgs.nixlore.dev>
-References: <84577@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2020 08:09:31 +0000
+Message-ID: <84577.rc432921677@nixpkgs.nixlore.dev>
+In-Reply-To: <84577.patch.2f0c382e48f2@nixpkgs.nixlore.dev>
+References: <84577@nixpkgs.nixlore.dev> <84577.patch.2f0c382e48f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84577#issuecomment-636423483
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84577#discussion_r432921677
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed merged conflicts.
+> diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+> @@ -53570,21 +53570,34 @@ in
+> [...]
+> +      sources."wrappy-1.0.2"
+>      ];
+>      buildInputs = globalBuildInputs;
+>      meta = {
+> -      description = "A well-tested CSS minifier";
+> -      homepage = https://github.com/jakubpawlowicz/clean-css;
+> +      description = "A command-line interface to clean-css CSS optimization library";
+> +      homepage = "https://github.com/jakubpawlowicz/clean-css-cli#readme";
+
+nitpick: `#readme` at the end is redundant
