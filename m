@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel-media-sdk references gcc
-Date: Sun, 31 May 2020 20:20:37 +0000
-Message-ID: <88939.closed.1590956437@nixpkgs.nixlore.dev>
-In-Reply-To: <88939@nixpkgs.nixlore.dev>
-References: <88939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: jdk: make it point to latest version
+Date: Sun, 31 May 2020 21:04:42 +0000
+Message-ID: <88714.c636529760@nixpkgs.nixlore.dev>
+In-Reply-To: <88714@nixpkgs.nixlore.dev>
+References: <88714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88939
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88714#issuecomment-636529760
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgs-policy-regarding-libraries-available-in-multiple-versions/7026/4
