@@ -1,13 +1,13 @@
-From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dvb_apps: fix broken package
-Date: Sun, 31 May 2020 10:17:32 +0000
-Message-ID: <89023.rc432931429@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2020 10:57:58 +0000
+Message-ID: <89023.rc432934712@nixpkgs.nixlore.dev>
 In-Reply-To: <89023.rc432931010@nixpkgs.nixlore.dev>
 References: <89023@nixpkgs.nixlore.dev> <89023.rc432931010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89023#discussion_r432931429
-X-GitHub-Login: emanueleperuffo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89023#discussion_r432934712
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  name = "dvb-apps-7f68f9c8d311";
 > +pkgsi686Linux.stdenv.mkDerivation {
 
-I tried, but it was compiling with errors. This is the only way that worked and I didn't have much time to inspect the issues better.
+It is `0003-handle-static-shared-only-build.patch` which causes that problem. If you remove that patch it compiles with `stdenv.mkDerivation`. We do not really need that patch anyway. It would be nice if the build system honors static/shared but it does not hurt here to have both static and shared libs in the same output..
