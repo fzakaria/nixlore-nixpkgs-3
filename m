@@ -1,15 +1,15 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: add pipewire patch for wayland users
-Date: Sat, 30 May 2020 16:27:36 +0000
-Message-ID: <84233.c636353899@nixpkgs.nixlore.dev>
-In-Reply-To: <84233@nixpkgs.nixlore.dev>
-References: <84233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cpython: Use optimizations, for a 25% speedup.
+Date: Sun, 31 May 2020 17:37:46 +0000
+Message-ID: <84072.c636503215@nixpkgs.nixlore.dev>
+In-Reply-To: <84072@nixpkgs.nixlore.dev>
+References: <84072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84233#issuecomment-636353899
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#issuecomment-636503215
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I moved the manually configured services into `configuration.nix` and updated [Readme](https://github.com/calbrecht/nixpkgs-overlays/blob/master/Readme.md)
+Usually I don't bump, but I can't wait to see the effects of this PR :yum:.
