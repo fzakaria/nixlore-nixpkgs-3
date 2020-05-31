@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: jdk: make it point to latest version
-Date: Sun, 31 May 2020 21:04:42 +0000
-Message-ID: <88714.c636529760@nixpkgs.nixlore.dev>
-In-Reply-To: <88714@nixpkgs.nixlore.dev>
-References: <88714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] lvm2: systemd fixes and update
+Date: Sun, 31 May 2020 21:41:20 +0000
+Message-ID: <88565.c636534239@nixpkgs.nixlore.dev>
+In-Reply-To: <88565@nixpkgs.nixlore.dev>
+References: <88565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88714#issuecomment-636529760
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88565#issuecomment-636534239
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Enabling dmeventd doesn't actually work right now, because of 
+```
+cycle detected in the references of '/nix/store/9x3ny30dvb8i2lrc5pybgjvrjci4hb3x-lvm2-2.03.09-lib' from '/nix/store/nhrji14hh4nq3grg1jzgkrzbp04qymg1-lvm2-2.03.09-bin'
+```
 
-https://discourse.nixos.org/t/nixpkgs-policy-regarding-libraries-available-in-multiple-versions/7026/4
+Not sure how to fix that while keeping the split outputs.
