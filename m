@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netadata: enable simple sandboxing
-Date: Sun, 31 May 2020 08:35:15 +0000
-Message-ID: <87867.rc432923638@nixpkgs.nixlore.dev>
-In-Reply-To: <87867.rc430483940@nixpkgs.nixlore.dev>
-References: <87867@nixpkgs.nixlore.dev> <87867.rc430483940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webbrowser: init at 29.0.0rc1
+Date: Sun, 31 May 2020 09:30:20 +0000
+Message-ID: <88012.c636445706@nixpkgs.nixlore.dev>
+In-Reply-To: <88012@nixpkgs.nixlore.dev>
+References: <88012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87867#discussion_r432923638
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88012#issuecomment-636445706
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-> @@ -158,11 +148,31 @@ in {
-> [...]
->          User = cfg.user;
->          Group = cfg.group;
-> -        # Runtime directory and mode
-> -        RuntimeDirectory = "netdata";
-> -        RuntimeDirectoryMode = "0755";
->          # Performance
->          LimitNOFILE = "30000";
-> +        # Runtime directory and mode
-
-Need to fix something?
+Ok I now use `substituteInPlace` instead of the `sed`s, maybe just check if I didn't do any mistake there. And thanks for the `git rebase` tutorial, I'm still a git noob :D now it should be good.
