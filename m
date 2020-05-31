@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/scripted-networking: use udev to configure link MACAddress and MTUBytes
-Date: Sun, 31 May 2020 20:34:26 +0000
-Message-ID: <88032.c636525881@nixpkgs.nixlore.dev>
-In-Reply-To: <88032@nixpkgs.nixlore.dev>
-References: <88032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccls: Use latest llvmPackages
+Date: Sun, 31 May 2020 21:04:43 +0000
+Message-ID: <87848.c636529761@nixpkgs.nixlore.dev>
+In-Reply-To: <87848@nixpkgs.nixlore.dev>
+References: <87848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88032#issuecomment-636525881
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87848#issuecomment-636529761
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the confirmation, nice to hear it works for you :-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgs-policy-regarding-libraries-available-in-multiple-versions/7026/4
