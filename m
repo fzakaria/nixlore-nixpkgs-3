@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.typescript-language-server: add typescript dependency
-Date: Sat, 30 May 2020 17:29:13 +0000
-Message-ID: <73119.r421429713@nixpkgs.nixlore.dev>
-In-Reply-To: <73119@nixpkgs.nixlore.dev>
-References: <73119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add configuration for GitHub stale bot
+Date: Sun, 31 May 2020 03:48:15 +0000
+Message-ID: <73444.c636416545@nixpkgs.nixlore.dev>
+In-Reply-To: <73444@nixpkgs.nixlore.dev>
+References: <73444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73119#pullrequestreview-421429713
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73444#issuecomment-636416545
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+@ryantm Is this bot disabled or should it be active?
