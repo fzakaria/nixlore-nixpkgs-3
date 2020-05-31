@@ -1,27 +1,17 @@
-From: "pstch" <pstch@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/haproxy: add reloading support, use upstream service hardening
-Date: Sun, 31 May 2020 20:33:33 +0000
-Message-ID: <88434.rc432981717@nixpkgs.nixlore.dev>
-In-Reply-To: <88434.rc432981283@nixpkgs.nixlore.dev>
-References: <88434@nixpkgs.nixlore.dev> <88434.rc432981283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libressl: add 3.1.3, default to it, remove 2.9
+Date: Sun, 31 May 2020 21:04:44 +0000
+Message-ID: <88195.c636529765@nixpkgs.nixlore.dev>
+In-Reply-To: <88195@nixpkgs.nixlore.dev>
+References: <88195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88434#discussion_r432981717
-X-GitHub-Login: pstch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88195#issuecomment-636529765
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/haproxy.nix b/nixos/modules/services/networking/haproxy.nix
-> @@ -64,11 +67,32 @@ with lib;
-> [...]
-> +          # when running the config test, don't be quiet so we can see what goes wrong
-> +          "/run/haproxy/haproxy -c -f ${haproxyCfg}"
-> +        ];
-> +        ExecStart = "/run/haproxy/haproxy -Ws -f /etc/haproxy.cfg -p /run/haproxy/haproxy.pid";
-> +        # support reloading
-> +        ExecReload = [
-> +          "${pkgs.coreutils}/bin/ln -sf ${pkgs.haproxy}/sbin/haproxy /run/haproxy/haproxy"
-> +          "/run/haproxy/haproxy -c -f ${haproxyCfg}"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-RIght, sorry for missing that.
+https://discourse.nixos.org/t/nixpkgs-policy-regarding-libraries-available-in-multiple-versions/7026/4
