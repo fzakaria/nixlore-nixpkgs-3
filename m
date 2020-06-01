@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mycroft-core,mycroft-gui
-Date: Mon, 01 Jun 2020 05:25:04 +0000
-Message-ID: <73769.c636619708@nixpkgs.nixlore.dev>
-In-Reply-To: <73769@nixpkgs.nixlore.dev>
-References: <73769@nixpkgs.nixlore.dev>
+Subject: Re: (discussion) gnunet package: uncontrolled patching of localhost to 127.0.0.1 has sideeffects
+Date: Mon, 01 Jun 2020 05:25:05 +0000
+Message-ID: <73793.c636619716@nixpkgs.nixlore.dev>
+In-Reply-To: <73793@nixpkgs.nixlore.dev>
+References: <73793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73769#issuecomment-636619708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73793#issuecomment-636619716
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
