@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python2Packages.webtest fails to build
-Date: Mon, 01 Jun 2020 11:04:39 +0000
-Message-ID: <71824.c636788226@nixpkgs.nixlore.dev>
-In-Reply-To: <71824@nixpkgs.nixlore.dev>
-References: <71824@nixpkgs.nixlore.dev>
+Subject: Re: Volume wheel on Corsair K70 erratic (debouncing?) since 19.09
+Date: Mon, 01 Jun 2020 12:04:28 +0000
+Message-ID: <72035.c636818910@nixpkgs.nixlore.dev>
+In-Reply-To: <72035@nixpkgs.nixlore.dev>
+References: <72035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71824#issuecomment-636788226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72035#issuecomment-636818910
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
