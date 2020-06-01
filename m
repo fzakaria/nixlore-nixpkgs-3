@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make-disk-image: support for non-kvm hosts
-Date: Mon, 01 Jun 2020 16:09:31 +0000
-Message-ID: <71387.c636952721@nixpkgs.nixlore.dev>
-In-Reply-To: <71387@nixpkgs.nixlore.dev>
-References: <71387@nixpkgs.nixlore.dev>
+Subject: Re: znc: Listener ports being set when useLegacyConfig = false
+Date: Mon, 01 Jun 2020 16:09:35 +0000
+Message-ID: <71279.c636952804@nixpkgs.nixlore.dev>
+In-Reply-To: <71279@nixpkgs.nixlore.dev>
+References: <71279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71387#issuecomment-636952721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71279#issuecomment-636952804
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
