@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package upgrades: Request link to changelog in commit message?
-Date: Mon, 01 Jun 2020 06:25:23 +0000
-Message-ID: <50483.c636637530@nixpkgs.nixlore.dev>
-In-Reply-To: <50483@nixpkgs.nixlore.dev>
-References: <50483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix test evaluation in restrict-eval
+Date: Mon, 01 Jun 2020 16:08:25 +0000
+Message-ID: <50342.c636951357@nixpkgs.nixlore.dev>
+In-Reply-To: <50342@nixpkgs.nixlore.dev>
+References: <50342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50483#issuecomment-636637530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50342#issuecomment-636951357
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
