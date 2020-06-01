@@ -1,15 +1,22 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patchutils: various fixes
-Date: Mon, 01 Jun 2020 19:26:49 +0000
-Message-ID: <53449.c637056623@nixpkgs.nixlore.dev>
-In-Reply-To: <53449@nixpkgs.nixlore.dev>
-References: <53449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugtrain: init at 0.4.1
+Date: Mon, 01 Jun 2020 19:51:30 +0000
+Message-ID: <53407.c637067929@nixpkgs.nixlore.dev>
+In-Reply-To: <53407@nixpkgs.nixlore.dev>
+References: <53407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53449#issuecomment-637056623
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53407#issuecomment-637067929
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124 I don't plan to work on this any time soon. I'd be happy to review if you want to take this over though.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
