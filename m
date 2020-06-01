@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] WIP lib: Better extensible attrsets
-Date: Mon, 01 Jun 2020 11:03:43 +0000
-Message-ID: <51213.c636787722@nixpkgs.nixlore.dev>
-In-Reply-To: <51213@nixpkgs.nixlore.dev>
-References: <51213@nixpkgs.nixlore.dev>
+Subject: Re: Haskell mkDerivation env attribute sucks in the source
+Date: Mon, 01 Jun 2020 12:04:27 +0000
+Message-ID: <51079.c636818898@nixpkgs.nixlore.dev>
+In-Reply-To: <51079@nixpkgs.nixlore.dev>
+References: <51079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51213#issuecomment-636787722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51079#issuecomment-636818898
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
