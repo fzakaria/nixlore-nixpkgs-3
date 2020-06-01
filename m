@@ -1,24 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xawtv: 3.106 -> 3.107
-Date: Mon, 01 Jun 2020 17:16:30 +0000
-Message-ID: <89052.c636995632@nixpkgs.nixlore.dev>
-In-Reply-To: <89052@nixpkgs.nixlore.dev>
-References: <89052@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages.swagger doesn't work
+Date: Mon, 01 Jun 2020 17:37:51 +0000
+Message-ID: <88741.c637006115@nixpkgs.nixlore.dev>
+In-Reply-To: <88741@nixpkgs.nixlore.dev>
+References: <88741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89052#issuecomment-636995632
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88741#issuecomment-637006115
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it runs on Ubuntu 18.04, though can't fully test b/c I don't the proper hardware.
-
-```bash
-[nix-shell:~/.cache/nixpkgs-review/pr-89052]$ xawtv
-This is xawtv-3.107, running on Linux/x86_64 (4.15.0-91-generic)
-Warning: locale not supported by C library, locale unchanged
-vid-open-auto: failed to open a capture device
-vid-open: could not find a suitable videodev
-no video grabber device available
-```
+Oh well. This is a release from 5 years ago. Nothing big has happened since then, See also https://github.com/swagger-api/swagger-node/issues/592. I guess you would be better off searching something similar like [kogosoftwarellc/open-api](https://github.com/kogosoftwarellc/open-api), [Mermade/openapi-codegen](https://github.com/Mermade/openapi-codegen) or find something on [openapi.tools](https://openapi.tools)
