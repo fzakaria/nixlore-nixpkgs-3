@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: electrode-native
-Date: Mon, 01 Jun 2020 05:25:09 +0000
-Message-ID: <73609.c636619736@nixpkgs.nixlore.dev>
-In-Reply-To: <73609@nixpkgs.nixlore.dev>
-References: <73609@nixpkgs.nixlore.dev>
+Subject: Re: Netbooting image results in EFI stub: ERROR: Failed to alloc highmem for files
+Date: Mon, 01 Jun 2020 05:25:10 +0000
+Message-ID: <73588.c636619739@nixpkgs.nixlore.dev>
+In-Reply-To: <73588@nixpkgs.nixlore.dev>
+References: <73588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73609#issuecomment-636619736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73588#issuecomment-636619739
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
