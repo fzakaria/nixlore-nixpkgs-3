@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grafana - Migration failed err: pq: relation \"UQE_user_login\" already exists"
-Date: Mon, 01 Jun 2020 04:25:09 +0000
-Message-ID: <64281.c636605534@nixpkgs.nixlore.dev>
-In-Reply-To: <64281@nixpkgs.nixlore.dev>
-References: <64281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zerotierone: Sandbox the systemd service
+Date: Mon, 01 Jun 2020 06:24:13 +0000
+Message-ID: <64384.c636637154@nixpkgs.nixlore.dev>
+In-Reply-To: <64384@nixpkgs.nixlore.dev>
+References: <64384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64281#issuecomment-636605534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64384#issuecomment-636637154
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
