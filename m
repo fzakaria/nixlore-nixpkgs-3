@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allure: init at 2.7.0
-Date: Mon, 01 Jun 2020 16:08:33 +0000
-Message-ID: <47376.c636951520@nixpkgs.nixlore.dev>
-In-Reply-To: <47376@nixpkgs.nixlore.dev>
-References: <47376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fceux: adding optional gtk ui
+Date: Mon, 01 Jun 2020 17:08:27 +0000
+Message-ID: <47543.c636991363@nixpkgs.nixlore.dev>
+In-Reply-To: <47543@nixpkgs.nixlore.dev>
+References: <47543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#issuecomment-636951520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47543#issuecomment-636991363
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
