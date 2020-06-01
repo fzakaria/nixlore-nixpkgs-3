@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openvpn: update-resolve-conf.sh not found
-Date: Mon, 01 Jun 2020 04:25:24 +0000
-Message-ID: <73822.c636605606@nixpkgs.nixlore.dev>
-In-Reply-To: <73822@nixpkgs.nixlore.dev>
-References: <73822@nixpkgs.nixlore.dev>
+Subject: Re: Add profiling support to GJS
+Date: Mon, 01 Jun 2020 04:25:27 +0000
+Message-ID: <73892.c636605621@nixpkgs.nixlore.dev>
+In-Reply-To: <73892@nixpkgs.nixlore.dev>
+References: <73892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73822#issuecomment-636605606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73892#issuecomment-636605621
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
