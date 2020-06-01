@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /etc/os-release is an absolute symlink but should be a relative one for e.g. systemd-nspawn
-Date: Mon, 01 Jun 2020 11:04:17 +0000
-Message-ID: <28833.c636788030@nixpkgs.nixlore.dev>
-In-Reply-To: <28833@nixpkgs.nixlore.dev>
-References: <28833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] misc pkgs: Adjust Perl dependencies
+Date: Mon, 01 Jun 2020 12:03:33 +0000
+Message-ID: <28769.c636818414@nixpkgs.nixlore.dev>
+In-Reply-To: <28769@nixpkgs.nixlore.dev>
+References: <28769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28833#issuecomment-636788030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28769#issuecomment-636818414
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
