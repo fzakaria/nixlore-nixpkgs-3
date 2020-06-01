@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users: Allow mutable shells for declarative users
-Date: Mon, 01 Jun 2020 11:03:27 +0000
-Message-ID: <41966.c636787575@nixpkgs.nixlore.dev>
-In-Reply-To: <41966@nixpkgs.nixlore.dev>
-References: <41966@nixpkgs.nixlore.dev>
+Subject: Re: Current phantomjs2 not being linked with libQt5Core.so.5?
+Date: Mon, 01 Jun 2020 12:04:39 +0000
+Message-ID: <41680.c636818999@nixpkgs.nixlore.dev>
+In-Reply-To: <41680@nixpkgs.nixlore.dev>
+References: <41680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41966#issuecomment-636787575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41680#issuecomment-636818999
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
