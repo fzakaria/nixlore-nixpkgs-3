@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Allow overriding SSL library in Erlang
-Date: Mon, 01 Jun 2020 08:23:11 +0000
-Message-ID: <65233.c636692161@nixpkgs.nixlore.dev>
-In-Reply-To: <65233@nixpkgs.nixlore.dev>
-References: <65233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nudoku: init at 1.0.0
+Date: Mon, 01 Jun 2020 09:23:38 +0000
+Message-ID: <65251.c636730781@nixpkgs.nixlore.dev>
+In-Reply-To: <65251@nixpkgs.nixlore.dev>
+References: <65251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65233#issuecomment-636692161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65251#issuecomment-636730781
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
