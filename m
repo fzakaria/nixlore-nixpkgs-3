@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-bin should support darwin
-Date: Mon, 01 Jun 2020 08:23:44 +0000
-Message-ID: <71689.c636692475@nixpkgs.nixlore.dev>
-In-Reply-To: <71689@nixpkgs.nixlore.dev>
-References: <71689@nixpkgs.nixlore.dev>
+Subject: Re: Samsung M2070 still not working
+Date: Mon, 01 Jun 2020 08:24:11 +0000
+Message-ID: <71815.c636692744@nixpkgs.nixlore.dev>
+In-Reply-To: <71815@nixpkgs.nixlore.dev>
+References: <71815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71689#issuecomment-636692475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71815#issuecomment-636692744
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
