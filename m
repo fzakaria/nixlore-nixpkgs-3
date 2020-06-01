@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildRustCrate` cannot handle dependency to two version of the same named crates
-Date: Mon, 01 Jun 2020 19:52:44 +0000
-Message-ID: <70270.c637068497@nixpkgs.nixlore.dev>
-In-Reply-To: <70270@nixpkgs.nixlore.dev>
-References: <70270@nixpkgs.nixlore.dev>
+Subject: Re: bluez-alsa unusable without alsa experience
+Date: Mon, 01 Jun 2020 19:52:45 +0000
+Message-ID: <70254.c637068510@nixpkgs.nixlore.dev>
+In-Reply-To: <70254@nixpkgs.nixlore.dev>
+References: <70254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70270#issuecomment-637068497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70254#issuecomment-637068510
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
