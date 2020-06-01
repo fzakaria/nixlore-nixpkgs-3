@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: munin-node hardcoded host *
-Date: Mon, 01 Jun 2020 11:04:35 +0000
-Message-ID: <72308.c636788191@nixpkgs.nixlore.dev>
-In-Reply-To: <72308@nixpkgs.nixlore.dev>
-References: <72308@nixpkgs.nixlore.dev>
+Subject: Re: `passAsFile` doesn't work in VMs
+Date: Mon, 01 Jun 2020 11:04:36 +0000
+Message-ID: <72358.c636788200@nixpkgs.nixlore.dev>
+In-Reply-To: <72358@nixpkgs.nixlore.dev>
+References: <72358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72308#issuecomment-636788191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72358#issuecomment-636788200
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
