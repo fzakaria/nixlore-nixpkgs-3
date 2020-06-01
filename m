@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/device-tree: fix overlays in the Nix store
-Date: Mon, 01 Jun 2020 03:24:10 +0000
-Message-ID: <74582.c636592447@nixpkgs.nixlore.dev>
-In-Reply-To: <74582@nixpkgs.nixlore.dev>
-References: <74582@nixpkgs.nixlore.dev>
+Subject: Re: cudatoolkit build fails with "cd: pkg/run_files: no such file or directory"
+Date: Mon, 01 Jun 2020 03:25:16 +0000
+Message-ID: <74720.c636592729@nixpkgs.nixlore.dev>
+In-Reply-To: <74720@nixpkgs.nixlore.dev>
+References: <74720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74582#issuecomment-636592447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74720#issuecomment-636592729
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
