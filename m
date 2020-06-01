@@ -1,17 +1,22 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ipfs: workaround for upstream bug; other small fixes
-Date: Wed, 29 Apr 2020 21:22:58 +0000
-Message-ID: <29133.c621471728@nixpkgs.nixlore.dev>
-In-Reply-To: <29133@nixpkgs.nixlore.dev>
-References: <29133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ld-wrapper: Use .dylib not .so on Darwin
+Date: Mon, 01 Jun 2020 12:03:32 +0000
+Message-ID: <29317.c636818404@nixpkgs.nixlore.dev>
+In-Reply-To: <29317@nixpkgs.nixlore.dev>
+References: <29317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29133#issuecomment-621471728
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29317#issuecomment-636818404
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elitak I have no experience with ipfs developers, however, if the [release notes for go-ipfs 0.5](https://github.com/ipfs/go-ipfs/releases/tag/v0.5.0) are correct, it should truly be no longer necessary (nor available, in fact).
-
-Proposed in #86242.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
