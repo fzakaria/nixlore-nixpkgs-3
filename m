@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotty: 0.14.0-RC1 -> 0.19.0-RC1
-Date: Mon, 01 Jun 2020 08:23:01 +0000
-Message-ID: <70037.c636692060@nixpkgs.nixlore.dev>
-In-Reply-To: <70037@nixpkgs.nixlore.dev>
-References: <70037@nixpkgs.nixlore.dev>
+Subject: Re: NVidia with GRUB/Luks
+Date: Mon, 01 Jun 2020 19:52:50 +0000
+Message-ID: <70050.c637068553@nixpkgs.nixlore.dev>
+In-Reply-To: <70050@nixpkgs.nixlore.dev>
+References: <70050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70037#issuecomment-636692060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70050#issuecomment-637068553
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
