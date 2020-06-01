@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waifu2x-converter-cpp: 5.2.4 -> 5.3 + OpenCL support
-Date: Mon, 01 Jun 2020 23:19:33 +0000
-Message-ID: <64345.c637176103@nixpkgs.nixlore.dev>
-In-Reply-To: <64345@nixpkgs.nixlore.dev>
-References: <64345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pydot_ng: fix graphviz path and tests (fixes #64461)
+Date: Mon, 01 Jun 2020 23:19:35 +0000
+Message-ID: <64462.c637176117@nixpkgs.nixlore.dev>
+In-Reply-To: <64462@nixpkgs.nixlore.dev>
+References: <64462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64345#issuecomment-637176103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64462#issuecomment-637176117
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
