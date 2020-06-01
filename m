@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bamf: generate bamf-2.index
-Date: Mon, 01 Jun 2020 09:23:37 +0000
-Message-ID: <55470.c636730773@nixpkgs.nixlore.dev>
-In-Reply-To: <55470@nixpkgs.nixlore.dev>
-References: <55470@nixpkgs.nixlore.dev>
+Subject: Re: Firejail drops OpenGL support
+Date: Mon, 01 Jun 2020 11:04:38 +0000
+Message-ID: <55191.c636788215@nixpkgs.nixlore.dev>
+In-Reply-To: <55191@nixpkgs.nixlore.dev>
+References: <55191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55470#issuecomment-636730773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55191#issuecomment-636788215
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
