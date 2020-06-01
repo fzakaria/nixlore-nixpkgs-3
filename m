@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging the Deepin Desktop Environment
-Date: Mon, 01 Jun 2020 03:25:08 +0000
-Message-ID: <59023.c636592686@nixpkgs.nixlore.dev>
-In-Reply-To: <59023@nixpkgs.nixlore.dev>
-References: <59023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mspdebug: darwin fixes and enableParallelBuilding
+Date: Mon, 01 Jun 2020 06:24:17 +0000
+Message-ID: <58598.c636637181@nixpkgs.nixlore.dev>
+In-Reply-To: <58598@nixpkgs.nixlore.dev>
+References: <58598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59023#issuecomment-636592686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58598#issuecomment-636637181
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
