@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hadoop: do not trigger cmake hook for maven deps derivation
-Date: Mon, 01 Jun 2020 06:24:11 +0000
-Message-ID: <71475.c636637139@nixpkgs.nixlore.dev>
-In-Reply-To: <71475@nixpkgs.nixlore.dev>
-References: <71475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cetch: init at 071796f
+Date: Mon, 01 Jun 2020 06:24:16 +0000
+Message-ID: <71265.c636637176@nixpkgs.nixlore.dev>
+In-Reply-To: <71265@nixpkgs.nixlore.dev>
+References: <71265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71475#issuecomment-636637139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71265#issuecomment-636637176
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
