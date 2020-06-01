@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picat: 1.9 -> 2.7
-Date: Mon, 01 Jun 2020 05:24:00 +0000
-Message-ID: <73068.c636619423@nixpkgs.nixlore.dev>
-In-Reply-To: <73068@nixpkgs.nixlore.dev>
-References: <73068@nixpkgs.nixlore.dev>
+Subject: Re: Mitigating the JCC Intel erratum
+Date: Mon, 01 Jun 2020 05:25:12 +0000
+Message-ID: <73412.c636619749@nixpkgs.nixlore.dev>
+In-Reply-To: <73412@nixpkgs.nixlore.dev>
+References: <73412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73068#issuecomment-636619423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73412#issuecomment-636619749
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
