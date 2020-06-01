@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeWrapper doesn't work with set +u
-Date: Mon, 01 Jun 2020 11:04:37 +0000
-Message-ID: <35164.c636788208@nixpkgs.nixlore.dev>
-In-Reply-To: <35164@nixpkgs.nixlore.dev>
-References: <35164@nixpkgs.nixlore.dev>
+Subject: Re: NixOS system misconfiguration: ldconfig -p has exit status 1
+Date: Mon, 01 Jun 2020 16:09:48 +0000
+Message-ID: <35387.c636953067@nixpkgs.nixlore.dev>
+In-Reply-To: <35387@nixpkgs.nixlore.dev>
+References: <35387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35164#issuecomment-636788208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35387#issuecomment-636953067
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
