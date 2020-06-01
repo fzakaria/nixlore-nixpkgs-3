@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] sapmachine: init at 13.0.1
-Date: Mon, 01 Jun 2020 04:24:01 +0000
-Message-ID: <72385.c636605237@nixpkgs.nixlore.dev>
-In-Reply-To: <72385@nixpkgs.nixlore.dev>
-References: <72385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] WIP: Windows cross compilation via LLVM
+Date: Mon, 01 Jun 2020 04:24:22 +0000
+Message-ID: <72366.c636605328@nixpkgs.nixlore.dev>
+In-Reply-To: <72366@nixpkgs.nixlore.dev>
+References: <72366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72385#issuecomment-636605237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366#issuecomment-636605328
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
