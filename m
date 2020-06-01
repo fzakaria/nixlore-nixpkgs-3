@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmlsec: add library path to lt_dladdsearchdir
-Date: Mon, 01 Jun 2020 09:23:38 +0000
-Message-ID: <68488.c636730783@nixpkgs.nixlore.dev>
-In-Reply-To: <68488@nixpkgs.nixlore.dev>
-References: <68488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP nixos/sks: init script: build from .{gpg=>pgp} files
+Date: Mon, 01 Jun 2020 09:23:49 +0000
+Message-ID: <68238.c636730925@nixpkgs.nixlore.dev>
+In-Reply-To: <68238@nixpkgs.nixlore.dev>
+References: <68238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68488#issuecomment-636730783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68238#issuecomment-636730925
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
