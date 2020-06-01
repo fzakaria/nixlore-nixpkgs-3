@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patchutils: various fixes
-Date: Mon, 01 Jun 2020 03:24:24 +0000
-Message-ID: <53449.c636592512@nixpkgs.nixlore.dev>
-In-Reply-To: <53449@nixpkgs.nixlore.dev>
-References: <53449@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fcitx sogou pinyin
+Date: Mon, 01 Jun 2020 03:25:26 +0000
+Message-ID: <53085.c636592780@nixpkgs.nixlore.dev>
+In-Reply-To: <53085@nixpkgs.nixlore.dev>
+References: <53085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53449#issuecomment-636592512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53085#issuecomment-636592780
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
