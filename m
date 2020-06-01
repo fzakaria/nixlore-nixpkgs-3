@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cglm: init at 0.6.0
-Date: Mon, 01 Jun 2020 05:24:05 +0000
-Message-ID: <73019.c636619453@nixpkgs.nixlore.dev>
-In-Reply-To: <73019@nixpkgs.nixlore.dev>
-References: <73019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sclack: init at unstable-2019-07-15
+Date: Mon, 01 Jun 2020 05:24:07 +0000
+Message-ID: <72994.c636619459@nixpkgs.nixlore.dev>
+In-Reply-To: <72994@nixpkgs.nixlore.dev>
+References: <72994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73019#issuecomment-636619453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72994#issuecomment-636619459
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
