@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: builder for '/nix/store/...-b43-firmware-5.100.138.drv' failed with exit code 126
-Date: Mon, 01 Jun 2020 16:09:28 +0000
-Message-ID: <71206.c636952665@nixpkgs.nixlore.dev>
-In-Reply-To: <71206@nixpkgs.nixlore.dev>
-References: <71206@nixpkgs.nixlore.dev>
+Subject: Re: icu-config package reports wrong location for --incpkgdatafile
+Date: Mon, 01 Jun 2020 16:09:29 +0000
+Message-ID: <71142.c636952681@nixpkgs.nixlore.dev>
+In-Reply-To: <71142@nixpkgs.nixlore.dev>
+References: <71142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71206#issuecomment-636952665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71142#issuecomment-636952681
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
