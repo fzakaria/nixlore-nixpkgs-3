@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-common: 0.3.11 -> 0.4.12
-Date: Mon, 01 Jun 2020 05:24:21 +0000
-Message-ID: <71493.c636619534@nixpkgs.nixlore.dev>
-In-Reply-To: <71493@nixpkgs.nixlore.dev>
-References: <71493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Fix vscode-with-extensions with #70486
+Date: Mon, 01 Jun 2020 05:24:26 +0000
+Message-ID: <71264.c636619562@nixpkgs.nixlore.dev>
+In-Reply-To: <71264@nixpkgs.nixlore.dev>
+References: <71264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71493#issuecomment-636619534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71264#issuecomment-636619562
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
