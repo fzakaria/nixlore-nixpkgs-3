@@ -1,20 +1,17 @@
-From: "kimat" <kimat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-pi: 3.1.0 -> 3.2.0
-Date: Sun, 31 May 2020 16:37:12 +0000
-Message-ID: <82043.c636495242@nixpkgs.nixlore.dev>
-In-Reply-To: <82043@nixpkgs.nixlore.dev>
-References: <82043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambootracker: init at 0.4.3
+Date: Mon, 01 Jun 2020 15:55:20 +0000
+Message-ID: <81840.c636936920@nixpkgs.nixlore.dev>
+In-Reply-To: <81840@nixpkgs.nixlore.dev>
+References: <81840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82043#issuecomment-636495242
-X-GitHub-Login: kimat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81840#issuecomment-636936920
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sohalt It was an issue with jack indeed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I can now, confirm the following works :
-
-- the package builds successfully using : `nixpkgs-review pr 82043`
-- the app itself runs using `[nix-shell:~/.cache/nixpkgs-review/pr-82043-2]$ ./results/sonic-pi/bin/sonic-pi` : I managed to get it to play audio.
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/175
