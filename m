@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Autoupgrade fails on laptops with wi-fi
-Date: Mon, 01 Jun 2020 03:25:24 +0000
-Message-ID: <73945.c636592762@nixpkgs.nixlore.dev>
-In-Reply-To: <73945@nixpkgs.nixlore.dev>
-References: <73945@nixpkgs.nixlore.dev>
+Subject: Re: The undervolt module needs warnings
+Date: Mon, 01 Jun 2020 03:25:25 +0000
+Message-ID: <74029.c636592770@nixpkgs.nixlore.dev>
+In-Reply-To: <74029@nixpkgs.nixlore.dev>
+References: <74029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73945#issuecomment-636592762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74029#issuecomment-636592770
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
