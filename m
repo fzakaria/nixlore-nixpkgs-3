@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage fails for projects with no dependencies in Cargo.toml
-Date: Mon, 01 Jun 2020 11:04:33 +0000
-Message-ID: <22737.c636788174@nixpkgs.nixlore.dev>
-In-Reply-To: <22737@nixpkgs.nixlore.dev>
-References: <22737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Apps out of ocaml packages
+Date: Mon, 01 Jun 2020 16:08:40 +0000
+Message-ID: <22996.c636951676@nixpkgs.nixlore.dev>
+In-Reply-To: <22996@nixpkgs.nixlore.dev>
+References: <22996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22737#issuecomment-636788174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22996#issuecomment-636951676
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
