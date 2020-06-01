@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python package box2d is not working for python 3
-Date: Mon, 01 Jun 2020 16:09:22 +0000
-Message-ID: <71435.c636952540@nixpkgs.nixlore.dev>
-In-Reply-To: <71435@nixpkgs.nixlore.dev>
-References: <71435@nixpkgs.nixlore.dev>
+Subject: Re: emacs package clang-format can't be installed (disappeared from archived versions).
+Date: Mon, 01 Jun 2020 16:09:23 +0000
+Message-ID: <71433.c636952560@nixpkgs.nixlore.dev>
+In-Reply-To: <71433@nixpkgs.nixlore.dev>
+References: <71433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71435#issuecomment-636952540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71433#issuecomment-636952560
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
