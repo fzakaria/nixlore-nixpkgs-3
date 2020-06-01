@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why are ioquake3's executables not placed in bin/
-Date: Mon, 01 Jun 2020 23:20:49 +0000
-Message-ID: <69162.c637176618@nixpkgs.nixlore.dev>
-In-Reply-To: <69162@nixpkgs.nixlore.dev>
-References: <69162@nixpkgs.nixlore.dev>
+Subject: Re: libressl: no static archives generated
+Date: Mon, 01 Jun 2020 23:20:54 +0000
+Message-ID: <69104.c637176643@nixpkgs.nixlore.dev>
+In-Reply-To: <69104@nixpkgs.nixlore.dev>
+References: <69104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69162#issuecomment-637176618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69104#issuecomment-637176643
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
