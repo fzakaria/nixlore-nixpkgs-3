@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP nixos/sks: init script: build from .{gpg=>pgp} files
+Subject: Re: [PATCH 0/1] shuriken: init at 0.5.2
 Date: Mon, 01 Jun 2020 09:23:49 +0000
-Message-ID: <68238.c636730925@nixpkgs.nixlore.dev>
-In-Reply-To: <68238@nixpkgs.nixlore.dev>
-References: <68238@nixpkgs.nixlore.dev>
+Message-ID: <68246.c636730918@nixpkgs.nixlore.dev>
+In-Reply-To: <68246@nixpkgs.nixlore.dev>
+References: <68246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68238#issuecomment-636730925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68246#issuecomment-636730918
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
