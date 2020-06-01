@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Vcard
-Date: Mon, 01 Jun 2020 09:23:19 +0000
-Message-ID: <69288.c636730550@nixpkgs.nixlore.dev>
-In-Reply-To: <69288@nixpkgs.nixlore.dev>
-References: <69288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedpkg: fix build
+Date: Mon, 01 Jun 2020 09:23:37 +0000
+Message-ID: <69128.c636730775@nixpkgs.nixlore.dev>
+In-Reply-To: <69128@nixpkgs.nixlore.dev>
+References: <69128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69288#issuecomment-636730550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69128#issuecomment-636730775
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
