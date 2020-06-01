@@ -1,15 +1,22 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sources: Add explicitSource
-Date: Mon, 01 Jun 2020 13:11:33 +0000
-Message-ID: <56985.c636852613@nixpkgs.nixlore.dev>
-In-Reply-To: <56985@nixpkgs.nixlore.dev>
-References: <56985@nixpkgs.nixlore.dev>
+Subject: Re: Cuckoo Sandbox module tracking issue (WIP)
+Date: Mon, 01 Jun 2020 23:20:49 +0000
+Message-ID: <56975.c637176613@nixpkgs.nixlore.dev>
+In-Reply-To: <56975@nixpkgs.nixlore.dev>
+References: <56975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56985#issuecomment-636852613
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56975#issuecomment-637176613
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I subscribed to this issue because I ran into confusion with the currently available methods so I'd definitely still like to see progress.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
