@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] github-desktop: add GitHub Desktop to NixOS
-Date: Mon, 01 Jun 2020 12:03:38 +0000
-Message-ID: <53637.c636818464@nixpkgs.nixlore.dev>
-In-Reply-To: <53637@nixpkgs.nixlore.dev>
-References: <53637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [PoC] fetchurl: use Software Heritage as a content addressable mirror
+Date: Mon, 01 Jun 2020 23:19:40 +0000
+Message-ID: <53787.c637176142@nixpkgs.nixlore.dev>
+In-Reply-To: <53787@nixpkgs.nixlore.dev>
+References: <53787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53637#issuecomment-636818464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53787#issuecomment-637176142
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
