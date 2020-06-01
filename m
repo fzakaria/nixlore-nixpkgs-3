@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] u-boot: Add ROC-PC-RK3399 build
-Date: Mon, 01 Jun 2020 08:22:45 +0000
-Message-ID: <70794.c636691889@nixpkgs.nixlore.dev>
-In-Reply-To: <70794@nixpkgs.nixlore.dev>
-References: <70794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport: ispc: do not test on the "host" target
+Date: Mon, 01 Jun 2020 08:22:46 +0000
+Message-ID: <70788.c636691903@nixpkgs.nixlore.dev>
+In-Reply-To: <70788@nixpkgs.nixlore.dev>
+References: <70788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70794#issuecomment-636691889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70788#issuecomment-636691903
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
