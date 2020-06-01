@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] nixos/refind: init
-Date: Mon, 01 Jun 2020 04:24:03 +0000
-Message-ID: <58121.c636605244@nixpkgs.nixlore.dev>
-In-Reply-To: <58121@nixpkgs.nixlore.dev>
-References: <58121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilfs-utils: force malloc(0) realloc(0) to be valid
+Date: Mon, 01 Jun 2020 08:22:57 +0000
+Message-ID: <58056.c636692022@nixpkgs.nixlore.dev>
+In-Reply-To: <58056@nixpkgs.nixlore.dev>
+References: <58056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58121#issuecomment-636605244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58056#issuecomment-636692022
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
