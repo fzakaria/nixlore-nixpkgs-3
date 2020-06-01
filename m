@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonar-scanner-bin: init at 3.3.0.1492
-Date: Mon, 01 Jun 2020 12:03:22 +0000
-Message-ID: <55558.c636818284@nixpkgs.nixlore.dev>
-In-Reply-To: <55558@nixpkgs.nixlore.dev>
-References: <55558@nixpkgs.nixlore.dev>
+Subject: Re: pycurl tests fail on one machine but work on another
+Date: Mon, 01 Jun 2020 12:04:26 +0000
+Message-ID: <55945.c636818887@nixpkgs.nixlore.dev>
+In-Reply-To: <55945@nixpkgs.nixlore.dev>
+References: <55945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55558#issuecomment-636818284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55945#issuecomment-636818887
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
