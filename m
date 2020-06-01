@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hachoir: init at 3.1.1
-Date: Mon, 01 Jun 2020 06:24:15 +0000
-Message-ID: <70354.c636637168@nixpkgs.nixlore.dev>
-In-Reply-To: <70354@nixpkgs.nixlore.dev>
-References: <70354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Refactor Synapse plugins, add matrix-synapse-pam
+Date: Mon, 01 Jun 2020 06:24:21 +0000
+Message-ID: <70327.c636637209@nixpkgs.nixlore.dev>
+In-Reply-To: <70327@nixpkgs.nixlore.dev>
+References: <70327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70354#issuecomment-636637168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70327#issuecomment-636637209
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
