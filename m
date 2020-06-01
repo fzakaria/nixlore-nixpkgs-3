@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: aws-sdk-cpp: 1.7.90 -> 1.7.217
-Date: Mon, 01 Jun 2020 05:24:13 +0000
-Message-ID: <72716.c636619486@nixpkgs.nixlore.dev>
-In-Reply-To: <72716@nixpkgs.nixlore.dev>
-References: <72716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythia: 8.243 -> 8.301
+Date: Mon, 01 Jun 2020 05:24:19 +0000
+Message-ID: <72622.c636619524@nixpkgs.nixlore.dev>
+In-Reply-To: <72622@nixpkgs.nixlore.dev>
+References: <72622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72716#issuecomment-636619486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72622#issuecomment-636619524
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
