@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lean can't be built on i686
-Date: Mon, 01 Jun 2020 05:25:16 +0000
-Message-ID: <73493.c636619771@nixpkgs.nixlore.dev>
-In-Reply-To: <73493@nixpkgs.nixlore.dev>
-References: <73493@nixpkgs.nixlore.dev>
+Subject: Re: Python test driver does not handle incomplete shell syntax
+Date: Mon, 01 Jun 2020 05:25:18 +0000
+Message-ID: <73141.c636619778@nixpkgs.nixlore.dev>
+In-Reply-To: <73141@nixpkgs.nixlore.dev>
+References: <73141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73493#issuecomment-636619771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73141#issuecomment-636619778
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
