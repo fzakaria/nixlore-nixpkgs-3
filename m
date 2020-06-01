@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: programs.bash.loginShellInit produces 3 simultaneous instances of a bash script after booting
-Date: Mon, 01 Jun 2020 06:25:01 +0000
-Message-ID: <73374.c636637408@nixpkgs.nixlore.dev>
-In-Reply-To: <73374@nixpkgs.nixlore.dev>
-References: <73374@nixpkgs.nixlore.dev>
+Subject: Re: flatpak-builder rofiles-fuse not available, doing without
+Date: Mon, 01 Jun 2020 06:25:02 +0000
+Message-ID: <73325.c636637413@nixpkgs.nixlore.dev>
+In-Reply-To: <73325@nixpkgs.nixlore.dev>
+References: <73325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73374#issuecomment-636637408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73325#issuecomment-636637413
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
