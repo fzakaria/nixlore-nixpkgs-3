@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default.nix: More thoroughly explain the macOS upgrade process
-Date: Mon, 01 Jun 2020 16:08:31 +0000
-Message-ID: <46207.c636951484@nixpkgs.nixlore.dev>
-In-Reply-To: <46207@nixpkgs.nixlore.dev>
-References: <46207@nixpkgs.nixlore.dev>
+Subject: Re: python urllib3 build cripples metadata
+Date: Mon, 01 Jun 2020 16:09:47 +0000
+Message-ID: <46318.c636953048@nixpkgs.nixlore.dev>
+In-Reply-To: <46318@nixpkgs.nixlore.dev>
+References: <46318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46207#issuecomment-636951484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46318#issuecomment-636953048
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
