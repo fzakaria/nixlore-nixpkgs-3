@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refind: create refind-full variant w/ proper deps
-Date: Mon, 01 Jun 2020 08:22:49 +0000
-Message-ID: <70587.c636691928@nixpkgs.nixlore.dev>
-In-Reply-To: <70587@nixpkgs.nixlore.dev>
-References: <70587@nixpkgs.nixlore.dev>
+Subject: Re: vixie cron email not accepted by gmail
+Date: Mon, 01 Jun 2020 17:09:25 +0000
+Message-ID: <70562.c636991917@nixpkgs.nixlore.dev>
+In-Reply-To: <70562@nixpkgs.nixlore.dev>
+References: <70562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70587#issuecomment-636691928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70562#issuecomment-636991917
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
