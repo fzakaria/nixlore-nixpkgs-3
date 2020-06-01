@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys-withGui: New wrapper derivation with GUI runtime dependencies
-Date: Mon, 01 Jun 2020 04:24:00 +0000
-Message-ID: <73856.c636605234@nixpkgs.nixlore.dev>
-In-Reply-To: <73856@nixpkgs.nixlore.dev>
-References: <73856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage-1: create temporary secrets directory in /tmp and not in cwd
+Date: Mon, 01 Jun 2020 04:24:02 +0000
+Message-ID: <73780.c636605240@nixpkgs.nixlore.dev>
+In-Reply-To: <73780@nixpkgs.nixlore.dev>
+References: <73780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73856#issuecomment-636605234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73780#issuecomment-636605240
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
