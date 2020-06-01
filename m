@@ -1,22 +1,23 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix: use curl with blocking resolver
-Date: Mon, 01 Jun 2020 17:08:36 +0000
-Message-ID: <41619.c636991524@nixpkgs.nixlore.dev>
-In-Reply-To: <41619@nixpkgs.nixlore.dev>
-References: <41619@nixpkgs.nixlore.dev>
+Subject: Re: libstdc++5 broken on master
+Date: Mon, 01 Jun 2020 18:38:15 +0000
+Message-ID: <41585.c637034695@nixpkgs.nixlore.dev>
+In-Reply-To: <41585@nixpkgs.nixlore.dev>
+References: <41585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41619#issuecomment-636991524
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41585#issuecomment-637034695
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+Seems to be building fine according to `hydra-check`:
+
+```
+$ hydra-check libstdcxx5
+Build Status for nixpkgs.libstdcxx5.x86_64-linux on unstable
+✔ libstdc++5-3.3.6 from 2020-05-29 - https://hydra.nixos.org/build/120808363
+```
+
+I'm closing as this issue is ancient and seems to be resolved mysteriously to me.
