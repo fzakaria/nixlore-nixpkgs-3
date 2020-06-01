@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bluegriffon
-Date: Mon, 01 Jun 2020 04:25:18 +0000
-Message-ID: <74162.c636605576@nixpkgs.nixlore.dev>
-In-Reply-To: <74162@nixpkgs.nixlore.dev>
-References: <74162@nixpkgs.nixlore.dev>
+Subject: Re: Package request intel oneapi
+Date: Mon, 01 Jun 2020 04:25:21 +0000
+Message-ID: <74148.c636605588@nixpkgs.nixlore.dev>
+In-Reply-To: <74148@nixpkgs.nixlore.dev>
+References: <74148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74162#issuecomment-636605576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74148#issuecomment-636605588
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
