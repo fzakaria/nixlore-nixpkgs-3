@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: init at 1.6.3
-Date: Mon, 01 Jun 2020 06:24:06 +0000
-Message-ID: <69384.c636637103@nixpkgs.nixlore.dev>
-In-Reply-To: <69384@nixpkgs.nixlore.dev>
-References: <69384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bs1770gain: 0.5.2 -> 0.6.5
+Date: Mon, 01 Jun 2020 06:24:23 +0000
+Message-ID: <69495.c636637221@nixpkgs.nixlore.dev>
+In-Reply-To: <69495@nixpkgs.nixlore.dev>
+References: <69495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69384#issuecomment-636637103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69495#issuecomment-636637221
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
