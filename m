@@ -1,15 +1,22 @@
-From: "vvs-" <vvs-@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMake can't find gdkconfig.h and glibconfig.h
-Date: Mon, 01 Jun 2020 16:43:34 +0000
-Message-ID: <71091.c636978329@nixpkgs.nixlore.dev>
-In-Reply-To: <71091@nixpkgs.nixlore.dev>
-References: <71091@nixpkgs.nixlore.dev>
+Subject: Re: elinks does not detect spidermonkey
+Date: Mon, 01 Jun 2020 17:09:36 +0000
+Message-ID: <71063.c636992016@nixpkgs.nixlore.dev>
+In-Reply-To: <71063@nixpkgs.nixlore.dev>
+References: <71063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71091#issuecomment-636978329
-X-GitHub-Login: vvs-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71063#issuecomment-636992016
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this ever will be fixed, given priority for "latest and greatest", but let's our hope to extend for another few months at least.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
