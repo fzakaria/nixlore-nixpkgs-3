@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add installed tests
-Date: Mon, 01 Jun 2020 08:23:46 +0000
-Message-ID: <34987.c636692496@nixpkgs.nixlore.dev>
-In-Reply-To: <34987@nixpkgs.nixlore.dev>
-References: <34987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] A (rough but working) way to restart systemd to activate config changes.
+Date: Mon, 01 Jun 2020 16:08:21 +0000
+Message-ID: <35036.c636951285@nixpkgs.nixlore.dev>
+In-Reply-To: <35036@nixpkgs.nixlore.dev>
+References: <35036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34987#issuecomment-636692496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35036#issuecomment-636951285
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
