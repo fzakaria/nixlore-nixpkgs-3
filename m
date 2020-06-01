@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sqitchPg does not work with SCRAM authentication for PostgreSQL
-Date: Mon, 01 Jun 2020 08:24:09 +0000
-Message-ID: <72781.c636692716@nixpkgs.nixlore.dev>
-In-Reply-To: <72781@nixpkgs.nixlore.dev>
-References: <72781@nixpkgs.nixlore.dev>
+Subject: Re: Packaging requests: actiona
+Date: Mon, 01 Jun 2020 08:24:10 +0000
+Message-ID: <72766.c636692737@nixpkgs.nixlore.dev>
+In-Reply-To: <72766@nixpkgs.nixlore.dev>
+References: <72766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72781#issuecomment-636692716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72766#issuecomment-636692737
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
