@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-14 cannot be enabled alongside some other desktop environemnts
-Date: Mon, 01 Jun 2020 19:52:43 +0000
-Message-ID: <69208.c637068489@nixpkgs.nixlore.dev>
-In-Reply-To: <69208@nixpkgs.nixlore.dev>
-References: <69208@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager fails to autoconnect on login
+Date: Mon, 01 Jun 2020 19:53:01 +0000
+Message-ID: <69368.c637068637@nixpkgs.nixlore.dev>
+In-Reply-To: <69368@nixpkgs.nixlore.dev>
+References: <69368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69208#issuecomment-637068489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69368#issuecomment-637068637
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
