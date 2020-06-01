@@ -1,22 +1,27 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager-qt: build using Qt mkDerivation
-Date: Mon, 01 Jun 2020 11:03:30 +0000
-Message-ID: <67613.c636787617@nixpkgs.nixlore.dev>
-In-Reply-To: <67613@nixpkgs.nixlore.dev>
-References: <67613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make_ext4fs: init at unstable-2017-05-21
+Date: Mon, 01 Jun 2020 11:28:14 +0000
+Message-ID: <67744.rc433181455@nixpkgs.nixlore.dev>
+In-Reply-To: <67744.patch.b9f161cd9531@nixpkgs.nixlore.dev>
+References: <67744@nixpkgs.nixlore.dev> <67744.patch.b9f161cd9531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67613#issuecomment-636787617
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67744#discussion_r433181455
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+> diff --git a/pkgs/tools/filesystems/make_ext4fs/0001-uuid-add-facilities-to-parse-and-print-UUIDs.patch b/pkgs/tools/filesystems/make_ext4fs/0001-uuid-add-facilities-to-parse-and-print-UUIDs.patch
+> @@ -0,0 +1,82 @@
+> [...]
+> ++	}
+> ++}
+> ++
+> ++void uuid_to_string(const uint8_t uuid [16], char result [UUID_STR_LEN])
+> ++{
+> ++	/* Index in uuid */
+> ++	int u = 0;
+> ++	for (int i = 0; i < UUID_STR_LEN-1; i++) {
+
+The rest of this codebase seems to declare `int i` before the loop. Apparently doing it the way you do here is a C99 feature, which they might be trying to avoid.
