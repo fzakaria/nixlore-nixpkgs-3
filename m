@@ -1,27 +1,22 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] netcdf4:init at 1.5.1.2
-Date: Fri, 29 May 2020 16:34:16 +0000
-Message-ID: <67338.rc432602304@nixpkgs.nixlore.dev>
-In-Reply-To: <67338.patch.76123afc277c@nixpkgs.nixlore.dev>
-References: <67338@nixpkgs.nixlore.dev> <67338.patch.76123afc277c@nixpkgs.nixlore.dev>
+Subject: Re: Why don't apple_sdk frameworks use __propagatedImpureHostDeps?
+Date: Mon, 01 Jun 2020 03:25:06 +0000
+Message-ID: <67166.c636592678@nixpkgs.nixlore.dev>
+In-Reply-To: <67166@nixpkgs.nixlore.dev>
+References: <67166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#discussion_r432602304
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67166#issuecomment-636592678
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5391,6 +5391,11 @@ in
->    netcdfcxx4 = callPackage ../development/libraries/netcdf-cxx4 { };
->  
->    netcdffortran = callPackage ../development/libraries/netcdf-fortran { };
-> +  
-> +  netcdffortran-mpi = appendToName "mpi" (netcdffortran.override {
-> +    hdf5 = hdf5-mpi;
-> +    netcdf= netcdf-mpi;
-
-```suggestion
-    netcdf = netcdf-mpi;
-```
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
