@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add licenseCheckPredicate for arbitrary license checks
-Date: Mon, 01 Jun 2020 05:24:28 +0000
-Message-ID: <72079.c636619570@nixpkgs.nixlore.dev>
-In-Reply-To: <72079@nixpkgs.nixlore.dev>
-References: <72079@nixpkgs.nixlore.dev>
+Subject: Re: snappy does not provide a pkg-config
+Date: Mon, 01 Jun 2020 05:25:29 +0000
+Message-ID: <72179.c636619834@nixpkgs.nixlore.dev>
+In-Reply-To: <72179@nixpkgs.nixlore.dev>
+References: <72179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72079#issuecomment-636619570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72179#issuecomment-636619834
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
