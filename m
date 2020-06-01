@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vistafonts-cht: init
-Date: Mon, 01 Jun 2020 16:08:42 +0000
-Message-ID: <66437.c636951730@nixpkgs.nixlore.dev>
-In-Reply-To: <66437@nixpkgs.nixlore.dev>
-References: <66437@nixpkgs.nixlore.dev>
+Subject: Re: tinc: Configuring a hostname as the Address fails
+Date: Mon, 01 Jun 2020 23:20:51 +0000
+Message-ID: <66432.c637176628@nixpkgs.nixlore.dev>
+In-Reply-To: <66432@nixpkgs.nixlore.dev>
+References: <66432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66437#issuecomment-636951730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66432#issuecomment-637176628
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
