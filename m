@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch: fix cross-compilation
+Subject: Re: [PATCH 0/4] Docker-related cross-compilation fixes
 Date: Mon, 01 Jun 2020 09:23:39 +0000
-Message-ID: <68895.c636730798@nixpkgs.nixlore.dev>
-In-Reply-To: <68895@nixpkgs.nixlore.dev>
-References: <68895@nixpkgs.nixlore.dev>
+Message-ID: <68900.c636730797@nixpkgs.nixlore.dev>
+In-Reply-To: <68900@nixpkgs.nixlore.dev>
+References: <68900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68895#issuecomment-636730798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68900#issuecomment-636730797
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
