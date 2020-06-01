@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluentd: add cloudwatchlogs plugin
-Date: Mon, 01 Jun 2020 06:24:20 +0000
-Message-ID: <68028.c636637203@nixpkgs.nixlore.dev>
-In-Reply-To: <68028@nixpkgs.nixlore.dev>
-References: <68028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxychains-ng: init at 4.14
+Date: Mon, 01 Jun 2020 06:24:28 +0000
+Message-ID: <67688.c636637241@nixpkgs.nixlore.dev>
+In-Reply-To: <67688@nixpkgs.nixlore.dev>
+References: <67688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68028#issuecomment-636637203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67688#issuecomment-636637241
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
