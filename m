@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel config: CONFIG_DRM_DP_AUX_CHARDEV
-Date: Mon, 01 Jun 2020 04:24:10 +0000
-Message-ID: <33283.c636605278@nixpkgs.nixlore.dev>
-In-Reply-To: <33283@nixpkgs.nixlore.dev>
-References: <33283@nixpkgs.nixlore.dev>
+Subject: Re: mount can't find systemd-ask-password
+Date: Mon, 01 Jun 2020 04:25:20 +0000
+Message-ID: <33475.c636605584@nixpkgs.nixlore.dev>
+In-Reply-To: <33475@nixpkgs.nixlore.dev>
+References: <33475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33283#issuecomment-636605278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33475#issuecomment-636605584
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
