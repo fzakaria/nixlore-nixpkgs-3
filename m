@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vagrant: add update script
-Date: Mon, 01 Jun 2020 17:08:44 +0000
-Message-ID: <65800.c636991584@nixpkgs.nixlore.dev>
-In-Reply-To: <65800@nixpkgs.nixlore.dev>
-References: <65800@nixpkgs.nixlore.dev>
+Subject: Re: networking.networkmanager.appendNameservers doesn't do anything
+Date: Mon, 01 Jun 2020 17:09:53 +0000
+Message-ID: <65925.c636992192@nixpkgs.nixlore.dev>
+In-Reply-To: <65925@nixpkgs.nixlore.dev>
+References: <65925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65800#issuecomment-636991584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65925#issuecomment-636992192
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
