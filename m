@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add vihag/terraform-provider-qubole to providers.txt
-Date: Mon, 01 Jun 2020 08:22:53 +0000
-Message-ID: <70359.c636691980@nixpkgs.nixlore.dev>
-In-Reply-To: <70359@nixpkgs.nixlore.dev>
-References: <70359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Refactor Synapse plugins, add matrix-synapse-pam
+Date: Mon, 01 Jun 2020 08:30:48 +0000
+Message-ID: <70327.c636696474@nixpkgs.nixlore.dev>
+In-Reply-To: <70327@nixpkgs.nixlore.dev>
+References: <70327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70359#issuecomment-636691980
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70327#issuecomment-636696474
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+cleaned-up the PR a bit. It should be good to go.
