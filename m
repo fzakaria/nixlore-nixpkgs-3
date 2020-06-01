@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q-text-as-data: 1.7.4 -> 2.0.0
-Date: Mon, 01 Jun 2020 03:24:06 +0000
-Message-ID: <74615.c636592426@nixpkgs.nixlore.dev>
-In-Reply-To: <74615@nixpkgs.nixlore.dev>
-References: <74615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber-cli: init at 0.31.0
+Date: Mon, 01 Jun 2020 03:24:07 +0000
+Message-ID: <74718.c636592433@nixpkgs.nixlore.dev>
+In-Reply-To: <74718@nixpkgs.nixlore.dev>
+References: <74718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74615#issuecomment-636592426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74718#issuecomment-636592433
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
