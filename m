@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] NixOS: Add networking.rini module
-Date: Mon, 01 Jun 2020 11:03:44 +0000
-Message-ID: <39691.c636787731@nixpkgs.nixlore.dev>
-In-Reply-To: <39691@nixpkgs.nixlore.dev>
-References: <39691@nixpkgs.nixlore.dev>
+Subject: Re: XFCE: main screen stays dark after hibernate
+Date: Mon, 01 Jun 2020 11:04:20 +0000
+Message-ID: <39648.c636788059@nixpkgs.nixlore.dev>
+In-Reply-To: <39648@nixpkgs.nixlore.dev>
+References: <39648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39691#issuecomment-636787731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39648#issuecomment-636788059
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
