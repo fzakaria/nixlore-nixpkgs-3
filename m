@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Easy wins for the `mono` closure size
-Date: Mon, 01 Jun 2020 23:20:48 +0000
-Message-ID: <69146.c637176609@nixpkgs.nixlore.dev>
-In-Reply-To: <69146@nixpkgs.nixlore.dev>
-References: <69146@nixpkgs.nixlore.dev>
+Subject: Re: Why are ioquake3's executables not placed in bin/
+Date: Mon, 01 Jun 2020 23:20:49 +0000
+Message-ID: <69162.c637176618@nixpkgs.nixlore.dev>
+In-Reply-To: <69162@nixpkgs.nixlore.dev>
+References: <69162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69146#issuecomment-637176609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69162#issuecomment-637176618
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
