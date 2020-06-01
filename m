@@ -1,21 +1,22 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bundix does not work: "Could not find 'bundler'"
-Date: Mon, 01 Jun 2020 11:45:55 +0000
-Message-ID: <68089.c636809708@nixpkgs.nixlore.dev>
-In-Reply-To: <68089@nixpkgs.nixlore.dev>
-References: <68089@nixpkgs.nixlore.dev>
+Subject: Re: localtimed fails to set time zone
+Date: Mon, 01 Jun 2020 12:04:43 +0000
+Message-ID: <68489.c636819037@nixpkgs.nixlore.dev>
+In-Reply-To: <68489@nixpkgs.nixlore.dev>
+References: <68489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68089#issuecomment-636809708
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68489#issuecomment-636819037
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "workaround" is to use `bundix` and `bundler` from the same nixpkgs version.
-
-When it complains about old version, just re-generate the `Gemfile.lock` by running `bundle lock` which will then change the `BUNDLED WITH` to the matching one. You can also just delete the version, or change it manually to the version you need.
-
-I'm not sure what we can do on our side to make this more clear... This is mostly an annoying habit of bundler and we cannot circumvent that without patching its `Gemfile.lock` generation directly.
-
-So bundler upgrades in nixpkgs remain annoying, but are neccesary.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
