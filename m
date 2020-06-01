@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-docker: handle overrides correctly
-Date: Mon, 01 Jun 2020 04:24:25 +0000
-Message-ID: <73120.c636605343@nixpkgs.nixlore.dev>
-In-Reply-To: <73120@nixpkgs.nixlore.dev>
-References: <73120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kubernetes: ensure kubelet cert contains a well-formed user
+Date: Mon, 01 Jun 2020 04:24:26 +0000
+Message-ID: <73139.c636605351@nixpkgs.nixlore.dev>
+In-Reply-To: <73139@nixpkgs.nixlore.dev>
+References: <73139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73120#issuecomment-636605343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73139#issuecomment-636605351
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
