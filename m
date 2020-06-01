@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix bug. Replace networking.enableIntel2200BGFirmware
-Date: Mon, 01 Jun 2020 11:03:25 +0000
-Message-ID: <63091.c636787559@nixpkgs.nixlore.dev>
-In-Reply-To: <63091@nixpkgs.nixlore.dev>
-References: <63091@nixpkgs.nixlore.dev>
+Subject: Re: Python: handle circular test dependencies
+Date: Mon, 01 Jun 2020 16:09:21 +0000
+Message-ID: <63168.c636952521@nixpkgs.nixlore.dev>
+In-Reply-To: <63168@nixpkgs.nixlore.dev>
+References: <63168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63091#issuecomment-636787559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63168#issuecomment-636952521
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
