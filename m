@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] overlays: (partially) recursive merge
-Date: Mon, 11 May 2020 17:03:39 +0000
-Message-ID: <54266.c626828642@nixpkgs.nixlore.dev>
-In-Reply-To: <54266@nixpkgs.nixlore.dev>
-References: <54266@nixpkgs.nixlore.dev>
+Subject: Re: texdoc crashing
+Date: Mon, 01 Jun 2020 16:09:25 +0000
+Message-ID: <54286.c636952595@nixpkgs.nixlore.dev>
+In-Reply-To: <54286@nixpkgs.nixlore.dev>
+References: <54286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54266#issuecomment-626828642
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54286#issuecomment-636952595
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/makeextensibleasoverlay/7116/3
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
