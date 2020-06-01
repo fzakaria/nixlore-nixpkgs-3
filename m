@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: init at 0.8.3
-Date: Mon, 01 Jun 2020 05:24:24 +0000
-Message-ID: <72209.c636619554@nixpkgs.nixlore.dev>
-In-Reply-To: <72209@nixpkgs.nixlore.dev>
-References: <72209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/system/boot: Add support for btrfs auto-resizing at boot
+Date: Mon, 01 Jun 2020 05:24:25 +0000
+Message-ID: <72143.c636619558@nixpkgs.nixlore.dev>
+In-Reply-To: <72143@nixpkgs.nixlore.dev>
+References: <72143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72209#issuecomment-636619554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72143#issuecomment-636619558
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
