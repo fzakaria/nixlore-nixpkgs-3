@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] make-system-tarball.sh: double quote to prevent globbing and word splitting.
-Date: Mon, 01 Jun 2020 17:08:21 +0000
-Message-ID: <49427.c636991237@nixpkgs.nixlore.dev>
-In-Reply-To: <49427@nixpkgs.nixlore.dev>
-References: <49427@nixpkgs.nixlore.dev>
+Subject: Re: Installing NixOS on EFI based Intel NUC using USB stick does not output to VGA console
+Date: Mon, 01 Jun 2020 19:52:50 +0000
+Message-ID: <49511.c637068550@nixpkgs.nixlore.dev>
+In-Reply-To: <49511@nixpkgs.nixlore.dev>
+References: <49511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49427#issuecomment-636991237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49511#issuecomment-637068550
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
