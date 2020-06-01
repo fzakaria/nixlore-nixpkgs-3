@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] closh init at 0.2.2
-Date: Mon, 01 Jun 2020 06:24:08 +0000
-Message-ID: <44636.c636637113@nixpkgs.nixlore.dev>
-In-Reply-To: <44636@nixpkgs.nixlore.dev>
-References: <44636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Criterion package
+Date: Mon, 01 Jun 2020 08:22:48 +0000
+Message-ID: <44911.c636691918@nixpkgs.nixlore.dev>
+In-Reply-To: <44911@nixpkgs.nixlore.dev>
+References: <44911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44636#issuecomment-636637113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44911#issuecomment-636691918
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
