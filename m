@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild: Ask for admin privileges
-Date: Mon, 01 Jun 2020 16:09:34 +0000
-Message-ID: <55802.c636952786@nixpkgs.nixlore.dev>
-In-Reply-To: <55802@nixpkgs.nixlore.dev>
-References: <55802@nixpkgs.nixlore.dev>
+Subject: Re: Instructions for local haskell packages don't seem to work
+Date: Mon, 01 Jun 2020 17:09:48 +0000
+Message-ID: <55969.c636992144@nixpkgs.nixlore.dev>
+In-Reply-To: <55969@nixpkgs.nixlore.dev>
+References: <55969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55802#issuecomment-636952786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55969#issuecomment-636992144
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
