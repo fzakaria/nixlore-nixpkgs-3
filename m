@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pySMART_smartx: init at 0.3.10
-Date: Mon, 01 Jun 2020 06:24:18 +0000
-Message-ID: <70927.c636637187@nixpkgs.nixlore.dev>
-In-Reply-To: <70927@nixpkgs.nixlore.dev>
-References: <70927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] [Very WIP] nixos/desktop-managers: cfg.fallbackXsetrootParam to customize fallback from lack of wallpaper
+Date: Mon, 01 Jun 2020 06:24:25 +0000
+Message-ID: <70985.c636637228@nixpkgs.nixlore.dev>
+In-Reply-To: <70985@nixpkgs.nixlore.dev>
+References: <70985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70927#issuecomment-636637187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70985#issuecomment-636637228
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
