@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to package jupyter-contrib-nbextensions
+Subject: Re: Emacs melpaStablePackages.forge missing git dependency
 Date: Mon, 01 Jun 2020 08:24:09 +0000
-Message-ID: <72750.c636692725@nixpkgs.nixlore.dev>
-In-Reply-To: <72750@nixpkgs.nixlore.dev>
-References: <72750@nixpkgs.nixlore.dev>
+Message-ID: <72776.c636692715@nixpkgs.nixlore.dev>
+In-Reply-To: <72776@nixpkgs.nixlore.dev>
+References: <72776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72750#issuecomment-636692725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72776#issuecomment-636692715
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
