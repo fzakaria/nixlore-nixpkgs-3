@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: applications/editors/mg is broken on darwin
-Date: Mon, 01 Jun 2020 16:09:44 +0000
-Message-ID: <71136.c636952988@nixpkgs.nixlore.dev>
-In-Reply-To: <71136@nixpkgs.nixlore.dev>
-References: <71136@nixpkgs.nixlore.dev>
+Subject: Re: nixos testing for NetworkManager
+Date: Mon, 01 Jun 2020 16:09:45 +0000
+Message-ID: <71151.c636953005@nixpkgs.nixlore.dev>
+In-Reply-To: <71151@nixpkgs.nixlore.dev>
+References: <71151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71136#issuecomment-636952988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71151#issuecomment-636953005
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
