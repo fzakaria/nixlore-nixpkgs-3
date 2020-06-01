@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disk_indicator: 2014-05-19 -> 2018-12-18
-Date: Mon, 01 Jun 2020 16:08:18 +0000
-Message-ID: <65230.c636951218@nixpkgs.nixlore.dev>
-In-Reply-To: <65230@nixpkgs.nixlore.dev>
-References: <65230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] countdown: init at 1.0.0
+Date: Mon, 01 Jun 2020 17:08:47 +0000
+Message-ID: <65411.c636991606@nixpkgs.nixlore.dev>
+In-Reply-To: <65411@nixpkgs.nixlore.dev>
+References: <65411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65230#issuecomment-636951218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65411#issuecomment-636991606
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
