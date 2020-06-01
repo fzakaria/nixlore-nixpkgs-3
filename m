@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Asymptote runtime problem in "three" module
-Date: Mon, 01 Jun 2020 11:04:18 +0000
-Message-ID: <31097.c636788038@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2020 16:19:55 +0000
+Message-ID: <31097.c636964997@nixpkgs.nixlore.dev>
 In-Reply-To: <31097@nixpkgs.nixlore.dev>
 References: <31097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31097#issuecomment-636788038
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31097#issuecomment-636964997
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+Closing this issue as I believe this has long since been resolved. Please reopen if you're still experiencing this with 2.65.
