@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Typo in oauth2_proxy expression
-Date: Mon, 01 Jun 2020 08:23:47 +0000
-Message-ID: <34095.c636692505@nixpkgs.nixlore.dev>
-In-Reply-To: <34095@nixpkgs.nixlore.dev>
-References: <34095@nixpkgs.nixlore.dev>
+Subject: Re: ncurses recursive symlink
+Date: Mon, 01 Jun 2020 08:23:48 +0000
+Message-ID: <34472.c636692514@nixpkgs.nixlore.dev>
+In-Reply-To: <34472@nixpkgs.nixlore.dev>
+References: <34472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34095#issuecomment-636692505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34472#issuecomment-636692514
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
