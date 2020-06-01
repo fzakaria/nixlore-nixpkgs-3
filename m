@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [WIP] autoPatchelfHook: search a valid interpreter, or fail
-Date: Mon, 01 Jun 2020 08:22:47 +0000
-Message-ID: <66620.c636691913@nixpkgs.nixlore.dev>
-In-Reply-To: <66620@nixpkgs.nixlore.dev>
-References: <66620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.mps: init at 2019.2
+Date: Mon, 01 Jun 2020 11:03:34 +0000
+Message-ID: <66824.c636787645@nixpkgs.nixlore.dev>
+In-Reply-To: <66824@nixpkgs.nixlore.dev>
+References: <66824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66620#issuecomment-636691913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66824#issuecomment-636787645
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
