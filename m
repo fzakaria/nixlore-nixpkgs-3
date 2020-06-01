@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should python3Packages.imutils support opencv4?
-Date: Mon, 01 Jun 2020 03:25:03 +0000
-Message-ID: <74914.c636592667@nixpkgs.nixlore.dev>
-In-Reply-To: <74914@nixpkgs.nixlore.dev>
-References: <74914@nixpkgs.nixlore.dev>
+Subject: Re: Add pipx
+Date: Mon, 01 Jun 2020 16:09:20 +0000
+Message-ID: <74986.c636952500@nixpkgs.nixlore.dev>
+In-Reply-To: <74986@nixpkgs.nixlore.dev>
+References: <74986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74914#issuecomment-636592667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74986#issuecomment-636952500
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
