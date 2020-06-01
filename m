@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "andreabedini" <andreabedini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changed CHICKEN_REPOSITORY_PATH to $HOME/lib/chicken/11
-Date: Mon, 01 Jun 2020 12:03:16 +0000
-Message-ID: <67432.c636818224@nixpkgs.nixlore.dev>
-In-Reply-To: <67432@nixpkgs.nixlore.dev>
-References: <67432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sam-cli: avoid hard-coded requests version (use the nix package version)
+Date: Mon, 01 Jun 2020 13:02:28 +0000
+Message-ID: <67286.c636848367@nixpkgs.nixlore.dev>
+In-Reply-To: <67286@nixpkgs.nixlore.dev>
+References: <67286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67432#issuecomment-636818224
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67286#issuecomment-636848367
+X-GitHub-Login: andreabedini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+I should take myself off the maintainers. I am not using this package anymore
