@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aqemu: "Cannot Locate AQEMU Data Folder"
-Date: Mon, 01 Jun 2020 03:25:19 +0000
-Message-ID: <74636.c636592741@nixpkgs.nixlore.dev>
-In-Reply-To: <74636@nixpkgs.nixlore.dev>
-References: <74636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/device-tree: fix overlays in the Nix store
+Date: Mon, 01 Jun 2020 15:47:32 +0000
+Message-ID: <74582.c636933058@nixpkgs.nixlore.dev>
+In-Reply-To: <74582@nixpkgs.nixlore.dev>
+References: <74582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74636#issuecomment-636592741
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74582#issuecomment-636933058
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+This still needs to be fixed, but might be handled by #79370
