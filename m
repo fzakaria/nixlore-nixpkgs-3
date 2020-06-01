@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidiaLegacy304: dead link (again)
-Date: Mon, 01 Jun 2020 23:20:38 +0000
-Message-ID: <59354.c637176537@nixpkgs.nixlore.dev>
-In-Reply-To: <59354@nixpkgs.nixlore.dev>
-References: <59354@nixpkgs.nixlore.dev>
+Subject: Re: services.influxdb service requires java ?
+Date: Mon, 01 Jun 2020 23:20:44 +0000
+Message-ID: <59124.c637176582@nixpkgs.nixlore.dev>
+In-Reply-To: <59124@nixpkgs.nixlore.dev>
+References: <59124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59354#issuecomment-637176537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59124#issuecomment-637176582
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
