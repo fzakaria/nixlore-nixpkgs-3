@@ -1,15 +1,22 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: running tinc via systemd does not seem to able to use dns
-Date: Sat, 30 May 2020 13:11:22 +0000
-Message-ID: <14433.c636329072@nixpkgs.nixlore.dev>
-In-Reply-To: <14433@nixpkgs.nixlore.dev>
-References: <14433@nixpkgs.nixlore.dev>
+Subject: Re: RFC: remove node packages
+Date: Mon, 01 Jun 2020 06:25:12 +0000
+Message-ID: <14532.c636637464@nixpkgs.nixlore.dev>
+In-Reply-To: <14532@nixpkgs.nixlore.dev>
+References: <14532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14433#issuecomment-636329072
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14532#issuecomment-636637464
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #66432.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
