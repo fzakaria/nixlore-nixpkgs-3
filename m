@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] substitute: init at 0
-Date: Mon, 01 Jun 2020 03:24:25 +0000
-Message-ID: <73712.c636592514@nixpkgs.nixlore.dev>
-In-Reply-To: <73712@nixpkgs.nixlore.dev>
-References: <73712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drone-server: init
+Date: Mon, 01 Jun 2020 03:24:28 +0000
+Message-ID: <73971.c636592529@nixpkgs.nixlore.dev>
+In-Reply-To: <73971@nixpkgs.nixlore.dev>
+References: <73971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73712#issuecomment-636592514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73971#issuecomment-636592529
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
