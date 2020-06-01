@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make journald restart unconditionally when it crashes
-Date: Mon, 01 Jun 2020 11:04:24 +0000
-Message-ID: <72510.c636788101@nixpkgs.nixlore.dev>
-In-Reply-To: <72510@nixpkgs.nixlore.dev>
-References: <72510@nixpkgs.nixlore.dev>
+Subject: Re: libpthread.so.0: error adding symbols: DSO missing from command line
+Date: Mon, 01 Jun 2020 11:04:26 +0000
+Message-ID: <72277.c636788108@nixpkgs.nixlore.dev>
+In-Reply-To: <72277@nixpkgs.nixlore.dev>
+References: <72277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72510#issuecomment-636788101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72277#issuecomment-636788108
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
