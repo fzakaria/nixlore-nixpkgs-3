@@ -1,15 +1,27 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "masipcat" <masipcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages.create-react-app doesn't work
-Date: Mon, 01 Jun 2020 18:13:45 +0000
-Message-ID: <88712.c637023308@nixpkgs.nixlore.dev>
-In-Reply-To: <88712@nixpkgs.nixlore.dev>
-References: <88712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Mon, 01 Jun 2020 18:50:19 +0000
+Message-ID: <88767.rc433423194@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.rc429635041@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.rc429635041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88712#issuecomment-637023308
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r433423194
+X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The copying from `/nix/store` leads to the file `yarn.lock` having no write permissions.
+> diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  buildInputs = [
+> +    libdrm.dev
+> +    libxkbcommon
+> +    libinput
+> +    glib
+> +    gtk3
+> +    gnome3.gnome-desktop
+> +    gnome3.mutter
+
+done
