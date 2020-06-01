@@ -1,15 +1,22 @@
-From: "ciil" <ciil@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: Add support for the REQUIRE_SIGNIN_VIEW option
-Date: Mon, 01 Jun 2020 08:51:24 +0000
-Message-ID: <57671.closed.1591001484@nixpkgs.nixlore.dev>
-In-Reply-To: <57671@nixpkgs.nixlore.dev>
-References: <57671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/manual: rename "Configuration Syntax" section to "Options Management" [WIP]
+Date: Mon, 01 Jun 2020 19:51:54 +0000
+Message-ID: <57675.c637068113@nixpkgs.nixlore.dev>
+In-Reply-To: <57675@nixpkgs.nixlore.dev>
+References: <57675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57671
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57675#issuecomment-637068113
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
