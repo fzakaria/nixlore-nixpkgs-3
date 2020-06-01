@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyspark: call wrapped python script correctly
-Date: Mon, 01 Jun 2020 23:19:30 +0000
-Message-ID: <64740.c637176082@nixpkgs.nixlore.dev>
-In-Reply-To: <64740@nixpkgs.nixlore.dev>
-References: <64740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add modprobe.d config options for stage 1 (initrd)
+Date: Mon, 01 Jun 2020 23:19:32 +0000
+Message-ID: <64737.c637176093@nixpkgs.nixlore.dev>
+In-Reply-To: <64737@nixpkgs.nixlore.dev>
+References: <64737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64740#issuecomment-637176082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64737#issuecomment-637176093
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
