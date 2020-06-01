@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Service missing: drone-ci
-Date: Mon, 01 Jun 2020 04:25:11 +0000
-Message-ID: <70519.c636605545@nixpkgs.nixlore.dev>
-In-Reply-To: <70519@nixpkgs.nixlore.dev>
-References: <70519@nixpkgs.nixlore.dev>
+Subject: Re: glibc doesn't cross-compile to AArch64 on 19.09
+Date: Mon, 01 Jun 2020 04:25:19 +0000
+Message-ID: <70406.c636605580@nixpkgs.nixlore.dev>
+In-Reply-To: <70406@nixpkgs.nixlore.dev>
+References: <70406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70519#issuecomment-636605545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70406#issuecomment-636605580
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
