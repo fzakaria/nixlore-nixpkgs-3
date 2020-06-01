@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalyr: init at git-20190628
-Date: Mon, 01 Jun 2020 11:03:26 +0000
-Message-ID: <64721.c636787567@nixpkgs.nixlore.dev>
-In-Reply-To: <64721@nixpkgs.nixlore.dev>
-References: <64721@nixpkgs.nixlore.dev>
+Subject: Re: Run NixOS tests on Darwin
+Date: Mon, 01 Jun 2020 11:04:46 +0000
+Message-ID: <64578.c636788290@nixpkgs.nixlore.dev>
+In-Reply-To: <64578@nixpkgs.nixlore.dev>
+References: <64578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64721#issuecomment-636787567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64578#issuecomment-636788290
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
