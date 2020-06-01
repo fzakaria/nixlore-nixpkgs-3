@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: add module option to set users profile picture
-Date: Mon, 01 Jun 2020 08:22:50 +0000
-Message-ID: <70492.c636691942@nixpkgs.nixlore.dev>
-In-Reply-To: <70492@nixpkgs.nixlore.dev>
-References: <70492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add vihag/terraform-provider-qubole to providers.txt
+Date: Mon, 01 Jun 2020 08:22:53 +0000
+Message-ID: <70359.c636691980@nixpkgs.nixlore.dev>
+In-Reply-To: <70359@nixpkgs.nixlore.dev>
+References: <70359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70492#issuecomment-636691942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70359#issuecomment-636691980
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
