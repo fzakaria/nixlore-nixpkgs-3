@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: topmenu-gtk
-Date: Mon, 01 Jun 2020 05:25:02 +0000
-Message-ID: <73811.c636619689@nixpkgs.nixlore.dev>
-In-Reply-To: <73811@nixpkgs.nixlore.dev>
-References: <73811@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Choqok
+Date: Mon, 01 Jun 2020 05:25:03 +0000
+Message-ID: <73821.c636619696@nixpkgs.nixlore.dev>
+In-Reply-To: <73821@nixpkgs.nixlore.dev>
+References: <73821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73811#issuecomment-636619689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73821#issuecomment-636619696
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
