@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make the Erlang and Java grades optional for Mercury
-Date: Mon, 01 Jun 2020 03:25:11 +0000
-Message-ID: <74142.c636592700@nixpkgs.nixlore.dev>
-In-Reply-To: <74142@nixpkgs.nixlore.dev>
-References: <74142@nixpkgs.nixlore.dev>
+Subject: Re: CMake builds can't find `pthread.h`
+Date: Mon, 01 Jun 2020 03:25:17 +0000
+Message-ID: <74303.c636592734@nixpkgs.nixlore.dev>
+In-Reply-To: <74303@nixpkgs.nixlore.dev>
+References: <74303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74142#issuecomment-636592700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74303#issuecomment-636592734
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
