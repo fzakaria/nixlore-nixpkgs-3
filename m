@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Prevent `mkIf`'s from being `//`'d, and co.
-Date: Mon, 01 Jun 2020 04:24:17 +0000
-Message-ID: <72949.c636605308@nixpkgs.nixlore.dev>
-In-Reply-To: <72949@nixpkgs.nixlore.dev>
-References: <72949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: Fix allowed values for IPv6PrefixDelegation
+Date: Mon, 01 Jun 2020 04:24:20 +0000
+Message-ID: <72884.c636605321@nixpkgs.nixlore.dev>
+In-Reply-To: <72884@nixpkgs.nixlore.dev>
+References: <72884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72949#issuecomment-636605308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72884#issuecomment-636605321
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
