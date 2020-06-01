@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] NEW Athame-zsh
-Date: Mon, 01 Jun 2020 03:24:04 +0000
-Message-ID: <74804.c636592415@nixpkgs.nixlore.dev>
-In-Reply-To: <74804@nixpkgs.nixlore.dev>
-References: <74804@nixpkgs.nixlore.dev>
+Subject: Re: planner: use python3
+Date: Mon, 01 Jun 2020 03:25:02 +0000
+Message-ID: <74949.c636592664@nixpkgs.nixlore.dev>
+In-Reply-To: <74949@nixpkgs.nixlore.dev>
+References: <74949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74804#issuecomment-636592415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74949#issuecomment-636592664
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
