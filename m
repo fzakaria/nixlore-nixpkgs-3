@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edbrowse: Include documentation and allow for ODBC
-Date: Mon, 01 Jun 2020 04:24:07 +0000
-Message-ID: <71373.c636605265@nixpkgs.nixlore.dev>
-In-Reply-To: <71373@nixpkgs.nixlore.dev>
-References: <71373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Clarify nixos-test screenshot name.
+Date: Mon, 01 Jun 2020 04:24:09 +0000
+Message-ID: <71123.c636605275@nixpkgs.nixlore.dev>
+In-Reply-To: <71123@nixpkgs.nixlore.dev>
+References: <71123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71373#issuecomment-636605265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71123#issuecomment-636605275
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
