@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Puppeteer headless test have slightly different result depending on how nixos kvm test is triggered.
-Date: Mon, 01 Jun 2020 16:09:26 +0000
-Message-ID: <71181.c636952620@nixpkgs.nixlore.dev>
-In-Reply-To: <71181@nixpkgs.nixlore.dev>
-References: <71181@nixpkgs.nixlore.dev>
+Subject: Re: services.xserver.synaptics.enable=true causes exception while upgrading to 19.9
+Date: Mon, 01 Jun 2020 16:09:28 +0000
+Message-ID: <71194.c636952658@nixpkgs.nixlore.dev>
+In-Reply-To: <71194@nixpkgs.nixlore.dev>
+References: <71194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71181#issuecomment-636952620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71194#issuecomment-636952658
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
