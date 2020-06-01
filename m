@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: disable tests
-Date: Mon, 01 Jun 2020 11:03:35 +0000
-Message-ID: <65612.c636787651@nixpkgs.nixlore.dev>
-In-Reply-To: <65612@nixpkgs.nixlore.dev>
-References: <65612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nilfs2: init module
+Date: Mon, 01 Jun 2020 17:08:41 +0000
+Message-ID: <65748.c636991566@nixpkgs.nixlore.dev>
+In-Reply-To: <65748@nixpkgs.nixlore.dev>
+References: <65748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65612#issuecomment-636787651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65748#issuecomment-636991566
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
