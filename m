@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mixxx 2.2.2 does not render properly in wayland
-Date: Mon, 01 Jun 2020 04:25:23 +0000
-Message-ID: <73931.c636605602@nixpkgs.nixlore.dev>
-In-Reply-To: <73931@nixpkgs.nixlore.dev>
-References: <73931@nixpkgs.nixlore.dev>
+Subject: Re: openvpn: update-resolve-conf.sh not found
+Date: Mon, 01 Jun 2020 04:25:24 +0000
+Message-ID: <73822.c636605606@nixpkgs.nixlore.dev>
+In-Reply-To: <73822@nixpkgs.nixlore.dev>
+References: <73822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73931#issuecomment-636605602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73822#issuecomment-636605606
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
