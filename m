@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aqemu: does not work with current kvm with network
-Date: Mon, 01 Jun 2020 03:25:18 +0000
-Message-ID: <74638.c636592737@nixpkgs.nixlore.dev>
-In-Reply-To: <74638@nixpkgs.nixlore.dev>
-References: <74638@nixpkgs.nixlore.dev>
+Subject: Re: aqemu: "Cannot Locate AQEMU Data Folder"
+Date: Mon, 01 Jun 2020 03:25:19 +0000
+Message-ID: <74636.c636592741@nixpkgs.nixlore.dev>
+In-Reply-To: <74636@nixpkgs.nixlore.dev>
+References: <74636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74638#issuecomment-636592737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74636#issuecomment-636592741
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
