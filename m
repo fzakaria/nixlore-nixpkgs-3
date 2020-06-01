@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libpthread.so.0: error adding symbols: DSO missing from command line
-Date: Mon, 01 Jun 2020 11:04:26 +0000
-Message-ID: <72277.c636788108@nixpkgs.nixlore.dev>
-In-Reply-To: <72277@nixpkgs.nixlore.dev>
-References: <72277@nixpkgs.nixlore.dev>
+Subject: Re: Could not resolve flake reference 'null'
+Date: Mon, 01 Jun 2020 11:04:27 +0000
+Message-ID: <72083.c636788119@nixpkgs.nixlore.dev>
+In-Reply-To: <72083@nixpkgs.nixlore.dev>
+References: <72083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72277#issuecomment-636788108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72083#issuecomment-636788119
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
