@@ -1,15 +1,21 @@
-From: "histonemark" <histonemark@users.noreply.github.com>
+From: "flyfloh" <flyfloh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bioconductor packages: 3.8 -> 3.10, update R packages, other fixes
-Date: Mon, 01 Jun 2020 17:18:23 +0000
-Message-ID: <85522.c636996548@nixpkgs.nixlore.dev>
-In-Reply-To: <85522@nixpkgs.nixlore.dev>
-References: <85522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] forked-daapd: init at 27.2
+Date: Mon, 01 Jun 2020 20:00:22 +0000
+Message-ID: <85550.c637071906@nixpkgs.nixlore.dev>
+In-Reply-To: <85550@nixpkgs.nixlore.dev>
+References: <85550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85522#issuecomment-636996548
-X-GitHub-Login: histonemark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85550#issuecomment-637071906
+X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch Rhdf5lib.patch also fails for me. And I wholeheartedly agree with @timsears with the need of rapid adaptation for data analysis environments in which packages are changing their dependencies very other day.
+I've now:
+
+ * rewritten the module to the style described in RFC42
+ * made spotify support optional (it relies on the non-free libspotify)
+ * added a test that tries to start the service and checks whether something is reachable on the port
+
+Unfortunately checks are failing in the pipeline. Can someone help me understand what it is that fails?
