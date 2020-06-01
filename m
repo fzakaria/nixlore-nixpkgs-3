@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mozc: can't open Preferences as mozc_tool doesn't work
-Date: Mon, 01 Jun 2020 08:23:59 +0000
-Message-ID: <72896.c636692620@nixpkgs.nixlore.dev>
-In-Reply-To: <72896@nixpkgs.nixlore.dev>
-References: <72896@nixpkgs.nixlore.dev>
+Subject: Re: intel-compute-runtime: can't find libstdc++.so.6
+Date: Mon, 01 Jun 2020 08:24:00 +0000
+Message-ID: <72898.c636692632@nixpkgs.nixlore.dev>
+In-Reply-To: <72898@nixpkgs.nixlore.dev>
+References: <72898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72896#issuecomment-636692620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72898#issuecomment-636692632
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
