@@ -1,22 +1,26 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-chili: init at 0.5.5
-Date: Mon, 01 Jun 2020 06:24:26 +0000
-Message-ID: <70495.c636637231@nixpkgs.nixlore.dev>
-In-Reply-To: <70495@nixpkgs.nixlore.dev>
-References: <70495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Refactor Synapse plugins, add matrix-synapse-pam
+Date: Mon, 01 Jun 2020 07:56:56 +0000
+Message-ID: <70327.rc433093300@nixpkgs.nixlore.dev>
+In-Reply-To: <70327.patch.cd92184f3de5@nixpkgs.nixlore.dev>
+References: <70327@nixpkgs.nixlore.dev> <70327.patch.cd92184f3de5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495#issuecomment-636637231
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70327#discussion_r433093300
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+> @@ -118,6 +121,14 @@ in {
+>            Overridable attribute of the matrix synapse server package to use.
+>          '';
+>        };
+> +      plugins = mkOption {
+> +        type = types.listOf types.package;
+> +        default = with pkgs.matrix-synapse-plugins; [ matrix-synapse-ldap3 matrix-synapse-pam ];
+
+```suggestion
+        default = with pkgs.matrix-synapse-plugins; [ ];
+```
