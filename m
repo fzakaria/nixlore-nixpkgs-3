@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: documentation angle bracket syntax
-Date: Mon, 01 Jun 2020 06:24:14 +0000
-Message-ID: <63033.c636637159@nixpkgs.nixlore.dev>
-In-Reply-To: <63033@nixpkgs.nixlore.dev>
-References: <63033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] WIP: improve support for crosscompiling to musl32
+Date: Mon, 01 Jun 2020 08:32:50 +0000
+Message-ID: <62817.c636697664@nixpkgs.nixlore.dev>
+In-Reply-To: <62817@nixpkgs.nixlore.dev>
+References: <62817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63033#issuecomment-636637159
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62817#issuecomment-636697664
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+I would really like to see this merged in one form or another.
