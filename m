@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install next package in i686 nixos
-Date: Mon, 01 Jun 2020 16:09:24 +0000
-Message-ID: <70360.c636952576@nixpkgs.nixlore.dev>
-In-Reply-To: <70360@nixpkgs.nixlore.dev>
-References: <70360@nixpkgs.nixlore.dev>
+Subject: Re: UEFI Boot Option fails to start after fresh 19.03 install
+Date: Mon, 01 Jun 2020 16:09:43 +0000
+Message-ID: <70518.c636952963@nixpkgs.nixlore.dev>
+In-Reply-To: <70518@nixpkgs.nixlore.dev>
+References: <70518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70360#issuecomment-636952576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70518#issuecomment-636952963
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
