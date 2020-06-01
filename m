@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: znc: Listener ports being set when useLegacyConfig = false
-Date: Mon, 01 Jun 2020 16:09:35 +0000
-Message-ID: <71279.c636952804@nixpkgs.nixlore.dev>
-In-Reply-To: <71279@nixpkgs.nixlore.dev>
-References: <71279@nixpkgs.nixlore.dev>
+Subject: Re: document how to install dictionaries
+Date: Mon, 01 Jun 2020 16:09:36 +0000
+Message-ID: <71278.c636952826@nixpkgs.nixlore.dev>
+In-Reply-To: <71278@nixpkgs.nixlore.dev>
+References: <71278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71279#issuecomment-636952804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71278#issuecomment-636952826
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
