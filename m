@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] [Very WIP] nixos/desktop-managers: cfg.fallbackXsetrootParam to customize fallback from lack of wallpaper
-Date: Mon, 01 Jun 2020 06:24:25 +0000
-Message-ID: <70985.c636637228@nixpkgs.nixlore.dev>
-In-Reply-To: <70985@nixpkgs.nixlore.dev>
-References: <70985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-boot: Add ROC-PC-RK3399 build
+Date: Mon, 01 Jun 2020 08:22:45 +0000
+Message-ID: <70794.c636691889@nixpkgs.nixlore.dev>
+In-Reply-To: <70794@nixpkgs.nixlore.dev>
+References: <70794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70985#issuecomment-636637228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70794#issuecomment-636691889
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
