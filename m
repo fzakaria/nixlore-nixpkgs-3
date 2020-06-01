@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] Recursive debian packages
-Date: Mon, 01 Jun 2020 19:51:50 +0000
-Message-ID: <58777.c637068079@nixpkgs.nixlore.dev>
-In-Reply-To: <58777@nixpkgs.nixlore.dev>
-References: <58777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edb: init at 1.3.0
+Date: Mon, 01 Jun 2020 19:51:53 +0000
+Message-ID: <58962.c637068097@nixpkgs.nixlore.dev>
+In-Reply-To: <58962@nixpkgs.nixlore.dev>
+References: <58962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58777#issuecomment-637068079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58962#issuecomment-637068097
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
