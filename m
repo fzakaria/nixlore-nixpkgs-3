@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tamarin-prover doesn't compile: No instance for (Bin.Binary ZonedTime)
-Date: Mon, 01 Jun 2020 23:20:39 +0000
-Message-ID: <69292.c637176549@nixpkgs.nixlore.dev>
-In-Reply-To: <69292@nixpkgs.nixlore.dev>
-References: <69292@nixpkgs.nixlore.dev>
+Subject: Re: networking.firewall.extraCommands: should run before all drop/reject
+Date: Mon, 01 Jun 2020 23:20:40 +0000
+Message-ID: <69265.c637176555@nixpkgs.nixlore.dev>
+In-Reply-To: <69265@nixpkgs.nixlore.dev>
+References: <69265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69292#issuecomment-637176549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69265#issuecomment-637176555
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
