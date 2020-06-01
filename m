@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Removes zfs from only the "new_kernel" installer variants
-Date: Mon, 01 Jun 2020 08:23:03 +0000
-Message-ID: <59863.c636692081@nixpkgs.nixlore.dev>
-In-Reply-To: <59863@nixpkgs.nixlore.dev>
-References: <59863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/config: add user configuration homeMode option
+Date: Mon, 01 Jun 2020 09:23:19 +0000
+Message-ID: <59988.c636730560@nixpkgs.nixlore.dev>
+In-Reply-To: <59988@nixpkgs.nixlore.dev>
+References: <59988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59863#issuecomment-636692081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59988#issuecomment-636730560
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
