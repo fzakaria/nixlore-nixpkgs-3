@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.timezone: set TZ to :/etc/localtime
-Date: Mon, 01 Jun 2020 16:08:26 +0000
-Message-ID: <23078.c636951376@nixpkgs.nixlore.dev>
-In-Reply-To: <23078@nixpkgs.nixlore.dev>
-References: <23078@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Modularize the firewall and nixify the rules
+Date: Mon, 01 Jun 2020 23:20:56 +0000
+Message-ID: <23181.c637176652@nixpkgs.nixlore.dev>
+In-Reply-To: <23181@nixpkgs.nixlore.dev>
+References: <23181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23078#issuecomment-636951376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23181#issuecomment-637176652
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
