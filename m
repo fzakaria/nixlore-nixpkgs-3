@@ -1,15 +1,22 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling Clang fails because clang-tblgen must be run.
-Date: Tue, 07 Apr 2020 06:10:05 +0000
-Message-ID: <40602.c610194664@nixpkgs.nixlore.dev>
-In-Reply-To: <40602@nixpkgs.nixlore.dev>
-References: <40602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Feature/gcc ng
+Date: Mon, 01 Jun 2020 16:08:35 +0000
+Message-ID: <40637.c636951560@nixpkgs.nixlore.dev>
+In-Reply-To: <40637@nixpkgs.nixlore.dev>
+References: <40637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40602#issuecomment-610194664
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40637#issuecomment-636951560
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This actually works now.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
