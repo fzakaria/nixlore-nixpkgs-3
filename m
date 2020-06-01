@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: remove node packages
-Date: Mon, 01 Jun 2020 06:25:12 +0000
-Message-ID: <14532.c636637464@nixpkgs.nixlore.dev>
-In-Reply-To: <14532@nixpkgs.nixlore.dev>
-References: <14532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] Force no undefined symbols in shared libraries by default
+Date: Mon, 01 Jun 2020 23:19:39 +0000
+Message-ID: <14379.c637176138@nixpkgs.nixlore.dev>
+In-Reply-To: <14379@nixpkgs.nixlore.dev>
+References: <14379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14532#issuecomment-636637464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14379#issuecomment-637176138
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
