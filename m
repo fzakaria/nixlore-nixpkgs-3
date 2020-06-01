@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager fails to autoconnect on login
-Date: Mon, 01 Jun 2020 19:53:01 +0000
-Message-ID: <69368.c637068637@nixpkgs.nixlore.dev>
-In-Reply-To: <69368@nixpkgs.nixlore.dev>
-References: <69368@nixpkgs.nixlore.dev>
+Subject: Re: docker-machine-kvm2: Build fails
+Date: Mon, 01 Jun 2020 19:53:02 +0000
+Message-ID: <69499.c637068647@nixpkgs.nixlore.dev>
+In-Reply-To: <69499@nixpkgs.nixlore.dev>
+References: <69499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69368#issuecomment-637068637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69499#issuecomment-637068647
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
