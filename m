@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bs1770gain: 0.5.2 -> 0.6.5
-Date: Mon, 01 Jun 2020 06:24:23 +0000
-Message-ID: <69495.c636637221@nixpkgs.nixlore.dev>
-In-Reply-To: <69495@nixpkgs.nixlore.dev>
-References: <69495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tks: init at 1.0.32
+Date: Mon, 01 Jun 2020 08:22:42 +0000
+Message-ID: <69341.c636691857@nixpkgs.nixlore.dev>
+In-Reply-To: <69341@nixpkgs.nixlore.dev>
+References: <69341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69495#issuecomment-636637221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69341#issuecomment-636691857
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
