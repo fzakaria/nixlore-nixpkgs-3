@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Duplicate AUCTeX package
-Date: Mon, 01 Jun 2020 11:04:30 +0000
-Message-ID: <72438.c636788151@nixpkgs.nixlore.dev>
-In-Reply-To: <72438@nixpkgs.nixlore.dev>
-References: <72438@nixpkgs.nixlore.dev>
+Subject: Re: munin-cron with ssh transport cannot find ssh
+Date: Mon, 01 Jun 2020 11:04:33 +0000
+Message-ID: <72309.c636788181@nixpkgs.nixlore.dev>
+In-Reply-To: <72309@nixpkgs.nixlore.dev>
+References: <72309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72438#issuecomment-636788151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72309#issuecomment-636788181
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
