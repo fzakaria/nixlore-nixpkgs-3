@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firejail: add wrappedPackages option
-Date: Mon, 01 Jun 2020 17:08:26 +0000
-Message-ID: <45469.c636991341@nixpkgs.nixlore.dev>
-In-Reply-To: <45469@nixpkgs.nixlore.dev>
-References: <45469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchunpack: add fetchzip alias
+Date: Mon, 01 Jun 2020 17:08:35 +0000
+Message-ID: <45480.c636991514@nixpkgs.nixlore.dev>
+In-Reply-To: <45480@nixpkgs.nixlore.dev>
+References: <45480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45469#issuecomment-636991341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45480#issuecomment-636991514
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
