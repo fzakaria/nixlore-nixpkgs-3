@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Refactor Synapse plugins, add matrix-synapse-pam
-Date: Mon, 01 Jun 2020 08:30:48 +0000
-Message-ID: <70327.c636696474@nixpkgs.nixlore.dev>
-In-Reply-To: <70327@nixpkgs.nixlore.dev>
-References: <70327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hachoir: init at 3.1.1
+Date: Mon, 01 Jun 2020 09:38:13 +0000
+Message-ID: <70354.c636740716@nixpkgs.nixlore.dev>
+In-Reply-To: <70354@nixpkgs.nixlore.dev>
+References: <70354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70327#issuecomment-636696474
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70354#issuecomment-636740716
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cleaned-up the PR a bit. It should be good to go.
+This is still relevant to me. Marking as WIP, because I vaguely remember that the `hachoir` package also pulls in the `hachoir-wx` and `hachoir-urwid` scripts that don't work without the additional dependencies. I'll restart work soonish.
