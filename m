@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm: 4.14.2.1 -> 4.15.1
-Date: Mon, 01 Jun 2020 04:24:14 +0000
-Message-ID: <72956.c636605298@nixpkgs.nixlore.dev>
-In-Reply-To: <72956@nixpkgs.nixlore.dev>
-References: <72956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prevent `mkIf`'s from being `//`'d, and co.
+Date: Mon, 01 Jun 2020 04:24:17 +0000
+Message-ID: <72949.c636605308@nixpkgs.nixlore.dev>
+In-Reply-To: <72949@nixpkgs.nixlore.dev>
+References: <72949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72956#issuecomment-636605298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72949#issuecomment-636605308
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
