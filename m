@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freedesktop modules: disable by default
-Date: Mon, 01 Jun 2020 12:03:43 +0000
-Message-ID: <45920.c636818503@nixpkgs.nixlore.dev>
-In-Reply-To: <45920@nixpkgs.nixlore.dev>
-References: <45920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findlib: make scripts using `#use "topfind"` work
+Date: Mon, 01 Jun 2020 16:08:27 +0000
+Message-ID: <45799.c636951401@nixpkgs.nixlore.dev>
+In-Reply-To: <45799@nixpkgs.nixlore.dev>
+References: <45799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45920#issuecomment-636818503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45799#issuecomment-636951401
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
