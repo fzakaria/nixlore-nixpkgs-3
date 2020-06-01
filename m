@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gorun: Init at 2018-04-08
-Date: Mon, 01 Jun 2020 19:51:43 +0000
-Message-ID: <60300.c637068034@nixpkgs.nixlore.dev>
-In-Reply-To: <60300@nixpkgs.nixlore.dev>
-References: <60300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv, treewide: Better configure platforms
+Date: Mon, 01 Jun 2020 19:52:00 +0000
+Message-ID: <60166.c637068162@nixpkgs.nixlore.dev>
+In-Reply-To: <60166@nixpkgs.nixlore.dev>
+References: <60166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60300#issuecomment-637068034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60166#issuecomment-637068162
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
