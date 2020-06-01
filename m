@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unicode not displaying correctly in notmuch-bower-0.11
-Date: Mon, 01 Jun 2020 04:25:10 +0000
-Message-ID: <73896.c636605541@nixpkgs.nixlore.dev>
-In-Reply-To: <73896@nixpkgs.nixlore.dev>
-References: <73896@nixpkgs.nixlore.dev>
+Subject: Re: networking.wireless nixos module name leads to confusion
+Date: Mon, 01 Jun 2020 04:25:13 +0000
+Message-ID: <73942.c636605554@nixpkgs.nixlore.dev>
+In-Reply-To: <73942@nixpkgs.nixlore.dev>
+References: <73942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73896#issuecomment-636605541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73942#issuecomment-636605554
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
