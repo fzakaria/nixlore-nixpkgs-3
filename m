@@ -1,15 +1,22 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dovecot: More sieve options and precompiling of scripts
-Date: Mon, 01 Jun 2020 10:00:40 +0000
-Message-ID: <35536.c636753755@nixpkgs.nixlore.dev>
-In-Reply-To: <35536@nixpkgs.nixlore.dev>
-References: <35536@nixpkgs.nixlore.dev>
+Subject: Re: makeWrapper doesn't work with set +u
+Date: Mon, 01 Jun 2020 11:04:37 +0000
+Message-ID: <35164.c636788208@nixpkgs.nixlore.dev>
+In-Reply-To: <35164@nixpkgs.nixlore.dev>
+References: <35164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536#issuecomment-636753755
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35164#issuecomment-636788208
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use Sieve but LGTM. I'm not that bothered by the paths vs text issue.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
