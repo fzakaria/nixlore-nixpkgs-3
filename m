@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package elixir-ls
-Date: Mon, 01 Jun 2020 06:25:14 +0000
-Message-ID: <73231.c636637471@nixpkgs.nixlore.dev>
-In-Reply-To: <73231@nixpkgs.nixlore.dev>
-References: <73231@nixpkgs.nixlore.dev>
+Subject: Re: Packaging requests: eddie-ui
+Date: Mon, 01 Jun 2020 06:25:15 +0000
+Message-ID: <73233.c636637477@nixpkgs.nixlore.dev>
+In-Reply-To: <73233@nixpkgs.nixlore.dev>
+References: <73233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73231#issuecomment-636637471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73233#issuecomment-636637477
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
