@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start X11 in Hyper-V VM because "no screen detected"
-Date: Mon, 01 Jun 2020 06:25:26 +0000
-Message-ID: <57290.c636637552@nixpkgs.nixlore.dev>
-In-Reply-To: <57290@nixpkgs.nixlore.dev>
-References: <57290@nixpkgs.nixlore.dev>
+Subject: Re: [request] hyperspace (mastodon client)
+Date: Mon, 01 Jun 2020 08:24:05 +0000
+Message-ID: <57357.c636692689@nixpkgs.nixlore.dev>
+In-Reply-To: <57357@nixpkgs.nixlore.dev>
+References: <57357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57290#issuecomment-636637552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57357#issuecomment-636692689
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
