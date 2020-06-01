@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluez-alsa unusable without alsa experience
-Date: Mon, 01 Jun 2020 19:52:45 +0000
-Message-ID: <70254.c637068510@nixpkgs.nixlore.dev>
-In-Reply-To: <70254@nixpkgs.nixlore.dev>
-References: <70254@nixpkgs.nixlore.dev>
+Subject: Re: AppCenter for Pantheon desktop with our Flatpak backend
+Date: Mon, 01 Jun 2020 19:52:48 +0000
+Message-ID: <70214.c637068540@nixpkgs.nixlore.dev>
+In-Reply-To: <70214@nixpkgs.nixlore.dev>
+References: <70214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70254#issuecomment-637068510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70214#issuecomment-637068540
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
