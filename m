@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: allowUnfreePredicate steam not working
-Date: Mon, 01 Jun 2020 08:24:06 +0000
-Message-ID: <55678.c636692698@nixpkgs.nixlore.dev>
-In-Reply-To: <55678@nixpkgs.nixlore.dev>
-References: <55678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar-scanner-bin: init at 3.3.0.1492
+Date: Mon, 01 Jun 2020 12:03:22 +0000
+Message-ID: <55558.c636818284@nixpkgs.nixlore.dev>
+In-Reply-To: <55558@nixpkgs.nixlore.dev>
+References: <55558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55678#issuecomment-636692698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55558#issuecomment-636818284
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
