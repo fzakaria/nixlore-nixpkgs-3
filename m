@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bazel can't find ar
-Date: Mon, 01 Jun 2020 06:25:09 +0000
-Message-ID: <38471.c636637448@nixpkgs.nixlore.dev>
-In-Reply-To: <38471@nixpkgs.nixlore.dev>
-References: <38471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] Refactor libprefixed packages to multioutput
+Date: Mon, 01 Jun 2020 17:08:45 +0000
+Message-ID: <38494.c636991589@nixpkgs.nixlore.dev>
+In-Reply-To: <38494@nixpkgs.nixlore.dev>
+References: <38494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38471#issuecomment-636637448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38494#issuecomment-636991589
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
