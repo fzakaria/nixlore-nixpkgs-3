@@ -1,15 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mbed-cli: 1.9.1 -> 1.10.2
-Date: Wed, 27 May 2020 20:58:09 +0000
-Message-ID: <68947.c634935562@nixpkgs.nixlore.dev>
-In-Reply-To: <68947@nixpkgs.nixlore.dev>
-References: <68947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfssl: 1.3.2 -> 1.3.3
+Date: Mon, 01 Jun 2020 04:24:08 +0000
+Message-ID: <68833.c636605271@nixpkgs.nixlore.dev>
+In-Reply-To: <68833@nixpkgs.nixlore.dev>
+References: <68833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68947#issuecomment-634935562
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68833#issuecomment-636605271
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this could potentially work with buildFHSUserEnv, but I don't have much experience using that utility
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
