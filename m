@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] argtable: init at 2.13
-Date: Mon, 01 Jun 2020 16:08:17 +0000
-Message-ID: <53007.c636951197@nixpkgs.nixlore.dev>
-In-Reply-To: <53007@nixpkgs.nixlore.dev>
-References: <53007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.tinyprog: init at 1.0.21
+Date: Mon, 01 Jun 2020 19:51:31 +0000
+Message-ID: <52878.c637067934@nixpkgs.nixlore.dev>
+In-Reply-To: <52878@nixpkgs.nixlore.dev>
+References: <52878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53007#issuecomment-636951197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52878#issuecomment-637067934
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
