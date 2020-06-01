@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autogen: reduce closure size
-Date: Mon, 01 Jun 2020 12:03:40 +0000
-Message-ID: <66729.c636818478@nixpkgs.nixlore.dev>
-In-Reply-To: <66729@nixpkgs.nixlore.dev>
-References: <66729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pykalman: init at 0.9.5
+Date: Mon, 01 Jun 2020 12:03:41 +0000
+Message-ID: <66734.c636818489@nixpkgs.nixlore.dev>
+In-Reply-To: <66734@nixpkgs.nixlore.dev>
+References: <66734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66729#issuecomment-636818478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66734#issuecomment-636818489
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
