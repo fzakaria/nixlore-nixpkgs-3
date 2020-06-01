@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znc: require network-online.target to start
-Date: Mon, 01 Jun 2020 17:08:29 +0000
-Message-ID: <47163.c636991402@nixpkgs.nixlore.dev>
-In-Reply-To: <47163@nixpkgs.nixlore.dev>
-References: <47163@nixpkgs.nixlore.dev>
+Subject: Re: nixos module for dunst
+Date: Mon, 01 Jun 2020 23:20:46 +0000
+Message-ID: <47398.c637176596@nixpkgs.nixlore.dev>
+In-Reply-To: <47398@nixpkgs.nixlore.dev>
+References: <47398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47163#issuecomment-636991402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47398#issuecomment-637176596
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
