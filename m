@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clonehero: init at 0.23.2.2
-Date: Mon, 01 Jun 2020 11:03:22 +0000
-Message-ID: <67643.c636787548@nixpkgs.nixlore.dev>
-In-Reply-To: <67643@nixpkgs.nixlore.dev>
-References: <67643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make_ext4fs: init at unstable-2017-05-21
+Date: Mon, 01 Jun 2020 11:03:27 +0000
+Message-ID: <67744.c636787583@nixpkgs.nixlore.dev>
+In-Reply-To: <67744@nixpkgs.nixlore.dev>
+References: <67744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67643#issuecomment-636787548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67744#issuecomment-636787583
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
