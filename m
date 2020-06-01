@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildkite service fails to start when secrets aren't globally readable
-Date: Mon, 01 Jun 2020 05:25:28 +0000
-Message-ID: <64670.c636619828@nixpkgs.nixlore.dev>
-In-Reply-To: <64670@nixpkgs.nixlore.dev>
-References: <64670@nixpkgs.nixlore.dev>
+Subject: Re: `ghc` does not support Unicode, reports locale encoding ASCII.
+Date: Mon, 01 Jun 2020 06:25:28 +0000
+Message-ID: <64603.c636637562@nixpkgs.nixlore.dev>
+In-Reply-To: <64603@nixpkgs.nixlore.dev>
+References: <64603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64670#issuecomment-636619828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64603#issuecomment-636637562
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
