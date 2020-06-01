@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zerotierone doesn't leave networks if they are removed from nix config
-Date: Mon, 01 Jun 2020 12:04:32 +0000
-Message-ID: <61079.c636818946@nixpkgs.nixlore.dev>
-In-Reply-To: <61079@nixpkgs.nixlore.dev>
-References: <61079@nixpkgs.nixlore.dev>
+Subject: Re: [19.03] tensorflow-tensorboard requires tensorflow python module to be importable
+Date: Mon, 01 Jun 2020 12:04:39 +0000
+Message-ID: <61173.c636819004@nixpkgs.nixlore.dev>
+In-Reply-To: <61173@nixpkgs.nixlore.dev>
+References: <61173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61079#issuecomment-636818946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61173#issuecomment-636819004
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
