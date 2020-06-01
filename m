@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: apply pruneLibtoolFiles
-Date: Mon, 01 Jun 2020 16:08:45 +0000
-Message-ID: <50296.c636951786@nixpkgs.nixlore.dev>
-In-Reply-To: <50296@nixpkgs.nixlore.dev>
-References: <50296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_custom should accept a list of kernel patches
+Date: Mon, 01 Jun 2020 16:08:46 +0000
+Message-ID: <50241.c636951808@nixpkgs.nixlore.dev>
+In-Reply-To: <50241@nixpkgs.nixlore.dev>
+References: <50241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50296#issuecomment-636951786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50241#issuecomment-636951808
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
