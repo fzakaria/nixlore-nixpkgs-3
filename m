@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: accountsservice .face icons/avatars do not work out of the box on NixOS
-Date: Mon, 01 Jun 2020 04:25:17 +0000
-Message-ID: <73976.c636605572@nixpkgs.nixlore.dev>
-In-Reply-To: <73976@nixpkgs.nixlore.dev>
-References: <73976@nixpkgs.nixlore.dev>
+Subject: Re: mixxx 2.2.2 does not render properly in wayland
+Date: Mon, 01 Jun 2020 04:25:23 +0000
+Message-ID: <73931.c636605602@nixpkgs.nixlore.dev>
+In-Reply-To: <73931@nixpkgs.nixlore.dev>
+References: <73931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73976#issuecomment-636605572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73931#issuecomment-636605602
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
