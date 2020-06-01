@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: avoid hard-coded requests version (use the nix package version)
-Date: Mon, 01 Jun 2020 11:03:36 +0000
-Message-ID: <67286.c636787661@nixpkgs.nixlore.dev>
-In-Reply-To: <67286@nixpkgs.nixlore.dev>
-References: <67286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] android-file-transfer: get working for darwin
+Date: Mon, 01 Jun 2020 11:03:38 +0000
+Message-ID: <67301.c636787679@nixpkgs.nixlore.dev>
+In-Reply-To: <67301@nixpkgs.nixlore.dev>
+References: <67301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67286#issuecomment-636787661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67301#issuecomment-636787679
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
