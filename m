@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python urllib3 build cripples metadata
-Date: Mon, 01 Jun 2020 16:09:47 +0000
-Message-ID: <46318.c636953048@nixpkgs.nixlore.dev>
-In-Reply-To: <46318@nixpkgs.nixlore.dev>
-References: <46318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Chordbook: init at 0.1
+Date: Mon, 01 Jun 2020 17:08:18 +0000
+Message-ID: <46066.c636991161@nixpkgs.nixlore.dev>
+In-Reply-To: <46066@nixpkgs.nixlore.dev>
+References: <46066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46318#issuecomment-636953048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46066#issuecomment-636991161
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
