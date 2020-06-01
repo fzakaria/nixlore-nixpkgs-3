@@ -1,15 +1,22 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Refactor Synapse plugins, add matrix-synapse-pam
-Date: Mon, 01 Jun 2020 07:58:44 +0000
-Message-ID: <70327.r421659520@nixpkgs.nixlore.dev>
-In-Reply-To: <70327@nixpkgs.nixlore.dev>
-References: <70327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbtools: init at 38.69
+Date: Mon, 01 Jun 2020 08:22:45 +0000
+Message-ID: <70458.c636691886@nixpkgs.nixlore.dev>
+In-Reply-To: <70458@nixpkgs.nixlore.dev>
+References: <70458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70327#pullrequestreview-421659520
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70458#issuecomment-636691886
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: good idea
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
