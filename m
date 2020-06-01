@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vixie crontab(5) man page does not mention @reboot
-Date: Mon, 01 Jun 2020 17:09:26 +0000
-Message-ID: <70906.c636991925@nixpkgs.nixlore.dev>
-In-Reply-To: <70906@nixpkgs.nixlore.dev>
-References: <70906@nixpkgs.nixlore.dev>
+Subject: Re: Duplicate entries on systemsettings with Plasma 5.16 (19.09)
+Date: Mon, 01 Jun 2020 17:09:29 +0000
+Message-ID: <71023.c636991956@nixpkgs.nixlore.dev>
+In-Reply-To: <71023@nixpkgs.nixlore.dev>
+References: <71023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70906#issuecomment-636991925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71023#issuecomment-636991956
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
