@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pantheon.switchboard-plug-onlineaccounts is non-functional
-Date: Mon, 01 Jun 2020 19:52:56 +0000
-Message-ID: <54557.c637068598@nixpkgs.nixlore.dev>
-In-Reply-To: <54557@nixpkgs.nixlore.dev>
-References: <54557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk: 2.1.403 -> 2.1.503 and add dotnet: 2.1.7
+Date: Mon, 01 Jun 2020 23:19:31 +0000
+Message-ID: <55013.c637176087@nixpkgs.nixlore.dev>
+In-Reply-To: <55013@nixpkgs.nixlore.dev>
+References: <55013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54557#issuecomment-637068598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55013#issuecomment-637176087
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
