@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmic-qt: try to use gmic from Nix
-Date: Mon, 01 Jun 2020 03:24:15 +0000
-Message-ID: <74375.c636592464@nixpkgs.nixlore.dev>
-In-Reply-To: <74375@nixpkgs.nixlore.dev>
-References: <74375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel.tests: update the protobuf test to the latest protobuf version
+Date: Mon, 01 Jun 2020 03:24:18 +0000
+Message-ID: <74216.c636592476@nixpkgs.nixlore.dev>
+In-Reply-To: <74216@nixpkgs.nixlore.dev>
+References: <74216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74375#issuecomment-636592464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74216#issuecomment-636592476
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
