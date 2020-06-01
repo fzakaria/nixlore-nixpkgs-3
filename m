@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel-compute-runtime: can't find libstdc++.so.6
-Date: Mon, 01 Jun 2020 08:24:00 +0000
-Message-ID: <72898.c636692632@nixpkgs.nixlore.dev>
-In-Reply-To: <72898@nixpkgs.nixlore.dev>
-References: <72898@nixpkgs.nixlore.dev>
+Subject: Re: gst-launch-1.0 needs glib-networking for SSL/TLS support
+Date: Mon, 01 Jun 2020 08:24:04 +0000
+Message-ID: <72579.c636692675@nixpkgs.nixlore.dev>
+In-Reply-To: <72579@nixpkgs.nixlore.dev>
+References: <72579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72898#issuecomment-636692632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72579#issuecomment-636692675
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
