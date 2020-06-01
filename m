@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pymc3 does not run under nixos
-Date: Mon, 01 Jun 2020 04:25:22 +0000
-Message-ID: <73051.c636605596@nixpkgs.nixlore.dev>
-In-Reply-To: <73051@nixpkgs.nixlore.dev>
-References: <73051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cglm: init at 0.6.0
+Date: Mon, 01 Jun 2020 05:24:05 +0000
+Message-ID: <73019.c636619453@nixpkgs.nixlore.dev>
+In-Reply-To: <73019@nixpkgs.nixlore.dev>
+References: <73019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73051#issuecomment-636605596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73019#issuecomment-636619453
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
