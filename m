@@ -1,15 +1,17 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium hangs in Vmware Guest
-Date: Mon, 01 Jun 2020 14:58:56 +0000
-Message-ID: <73294.closed.1591023536@nixpkgs.nixlore.dev>
-In-Reply-To: <73294@nixpkgs.nixlore.dev>
-References: <73294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kubernetes: ensure kubelet cert contains a well-formed user
+Date: Mon, 01 Jun 2020 17:00:00 +0000
+Message-ID: <73139.r422018789@nixpkgs.nixlore.dev>
+In-Reply-To: <73139@nixpkgs.nixlore.dev>
+References: <73139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73294
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73139#pullrequestreview-422018789
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
