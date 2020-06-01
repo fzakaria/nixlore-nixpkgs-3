@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: Add option to save passphrases.
-Date: Mon, 01 Jun 2020 23:19:43 +0000
-Message-ID: <64374.c637176168@nixpkgs.nixlore.dev>
-In-Reply-To: <64374@nixpkgs.nixlore.dev>
-References: <64374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-confinement: Fix DynamicUser support
+Date: Mon, 01 Jun 2020 23:19:44 +0000
+Message-ID: <64405.c637176175@nixpkgs.nixlore.dev>
+In-Reply-To: <64405@nixpkgs.nixlore.dev>
+References: <64405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64374#issuecomment-637176168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64405#issuecomment-637176175
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
