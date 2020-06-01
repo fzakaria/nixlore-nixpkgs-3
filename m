@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evaluate the necessity of gdk-pixbuf-xlib
-Date: Mon, 01 Jun 2020 04:25:07 +0000
-Message-ID: <74272.c636605516@nixpkgs.nixlore.dev>
-In-Reply-To: <74272@nixpkgs.nixlore.dev>
-References: <74272@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Prospect Mail
+Date: Mon, 01 Jun 2020 04:25:08 +0000
+Message-ID: <74257.c636605524@nixpkgs.nixlore.dev>
+In-Reply-To: <74257@nixpkgs.nixlore.dev>
+References: <74257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74272#issuecomment-636605516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74257#issuecomment-636605524
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
