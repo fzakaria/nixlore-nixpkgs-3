@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
-Date: Mon, 01 Jun 2020 12:03:30 +0000
-Message-ID: <32552.c636818384@nixpkgs.nixlore.dev>
-In-Reply-To: <32552@nixpkgs.nixlore.dev>
-References: <32552@nixpkgs.nixlore.dev>
+Subject: Re: compdata-0.11 busted
+Date: Mon, 01 Jun 2020 17:09:49 +0000
+Message-ID: <32152.c636992150@nixpkgs.nixlore.dev>
+In-Reply-To: <32152@nixpkgs.nixlore.dev>
+References: <32152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#issuecomment-636818384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32152#issuecomment-636992150
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
