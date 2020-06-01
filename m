@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] android-file-transfer: get working for darwin
-Date: Mon, 01 Jun 2020 11:03:38 +0000
-Message-ID: <67301.c636787679@nixpkgs.nixlore.dev>
-In-Reply-To: <67301@nixpkgs.nixlore.dev>
-References: <67301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Docs: clarify Rust overlay on non-NixOS
+Date: Mon, 01 Jun 2020 11:03:39 +0000
+Message-ID: <67496.c636787692@nixpkgs.nixlore.dev>
+In-Reply-To: <67496@nixpkgs.nixlore.dev>
+References: <67496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67301#issuecomment-636787679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67496#issuecomment-636787692
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
