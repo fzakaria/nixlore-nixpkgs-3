@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why don't apple_sdk frameworks use __propagatedImpureHostDeps?
-Date: Mon, 01 Jun 2020 03:25:06 +0000
-Message-ID: <67166.c636592678@nixpkgs.nixlore.dev>
-In-Reply-To: <67166@nixpkgs.nixlore.dev>
-References: <67166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3ql: clean up dependencies, build for release, fix tests, fix `--systemd` option, fix `umount.s3ql`
+Date: Mon, 01 Jun 2020 08:23:02 +0000
+Message-ID: <67541.c636692075@nixpkgs.nixlore.dev>
+In-Reply-To: <67541@nixpkgs.nixlore.dev>
+References: <67541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67166#issuecomment-636592678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67541#issuecomment-636692075
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
