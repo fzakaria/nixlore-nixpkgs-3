@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CodiMD does not provide options for storing db password outside the Nix store
-Date: Mon, 01 Jun 2020 04:25:26 +0000
-Message-ID: <73502.c636605616@nixpkgs.nixlore.dev>
-In-Reply-To: <73502@nixpkgs.nixlore.dev>
-References: <73502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picat: 1.9 -> 2.7
+Date: Mon, 01 Jun 2020 05:24:00 +0000
+Message-ID: <73068.c636619423@nixpkgs.nixlore.dev>
+In-Reply-To: <73068@nixpkgs.nixlore.dev>
+References: <73068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73502#issuecomment-636605616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73068#issuecomment-636619423
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
