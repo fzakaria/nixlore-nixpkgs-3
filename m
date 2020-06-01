@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: Add option to set pam-u2f appid
-Date: Mon, 01 Jun 2020 04:24:06 +0000
-Message-ID: <73591.c636605258@nixpkgs.nixlore.dev>
-In-Reply-To: <73591@nixpkgs.nixlore.dev>
-References: <73591@nixpkgs.nixlore.dev>
+Subject: Re: Unicode not displaying correctly in notmuch-bower-0.11
+Date: Mon, 01 Jun 2020 04:25:10 +0000
+Message-ID: <73896.c636605541@nixpkgs.nixlore.dev>
+In-Reply-To: <73896@nixpkgs.nixlore.dev>
+References: <73896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73591#issuecomment-636605258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73896#issuecomment-636605541
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
