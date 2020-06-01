@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/manual: rename "Configuration Syntax" section to "Options Management" [WIP]
-Date: Mon, 01 Jun 2020 19:51:54 +0000
-Message-ID: <57675.c637068113@nixpkgs.nixlore.dev>
-In-Reply-To: <57675@nixpkgs.nixlore.dev>
-References: <57675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Fix rebar3 release
+Date: Mon, 01 Jun 2020 19:51:58 +0000
+Message-ID: <57909.c637068149@nixpkgs.nixlore.dev>
+In-Reply-To: <57909@nixpkgs.nixlore.dev>
+References: <57909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57675#issuecomment-637068113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57909#issuecomment-637068149
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
