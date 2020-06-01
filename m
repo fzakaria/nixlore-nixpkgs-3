@@ -1,25 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webbrowser: init at 29.0.0rc1
-Date: Mon, 01 Jun 2020 22:05:03 +0000
-Message-ID: <88012.rc433515142@nixpkgs.nixlore.dev>
-In-Reply-To: <88012.patch.aeaa93c7e705@nixpkgs.nixlore.dev>
-References: <88012@nixpkgs.nixlore.dev> <88012.patch.aeaa93c7e705@nixpkgs.nixlore.dev>
+Subject: Re: sway: How to package the scripts in contrib/
+Date: Mon, 01 Jun 2020 22:46:30 +0000
+Message-ID: <87979.c637164874@nixpkgs.nixlore.dev>
+In-Reply-To: <87979@nixpkgs.nixlore.dev>
+References: <87979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88012#discussion_r433515142
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87979#issuecomment-637164874
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/webbrowser/default.nix b/pkgs/applications/networking/browsers/webbrowser/default.nix
-> @@ -0,0 +1,108 @@
-> +{ stdenv, lib, fetchgit, makeDesktopItem, pkgconfig, makeWrapper
-> +# Build
-> +, python2, autoconf213, yasm, perl, ccache
-> +, unzip, gnome2, gnum4
-> +
-> +# Runtime
-
-```suggestion
-```
+not sure if people following this issue got notified, but i opened #88577 implementing the solution apparently agreed to here
