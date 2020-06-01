@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QEMU segfault when a test VM is interactively started
-Date: Mon, 01 Jun 2020 21:08:14 +0000
-Message-ID: <69158.c637102669@nixpkgs.nixlore.dev>
-In-Reply-To: <69158@nixpkgs.nixlore.dev>
-References: <69158@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-14 cannot be enabled alongside some other desktop environemnts
+Date: Mon, 01 Jun 2020 22:44:07 +0000
+Message-ID: <69208.c637164133@nixpkgs.nixlore.dev>
+In-Reply-To: <69208@nixpkgs.nixlore.dev>
+References: <69208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69158#issuecomment-637102669
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69208#issuecomment-637164133
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems `nixos-run-vms` simply invokes `qemu-kvm`, and wrapping gtk binaries is as simple as https://github.com/NixOS/nixpkgs/pull/89328, so I opened this PR. @nlewo, I'd appreciate if you could test this, as I wasn't able to reproduce this issue locally.
+It is not fixed completely yet.
