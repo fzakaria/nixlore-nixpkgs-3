@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lightdm-gtk-greeter: make it overridable by other greeters
-Date: Mon, 01 Jun 2020 16:08:24 +0000
-Message-ID: <44926.c636951334@nixpkgs.nixlore.dev>
-In-Reply-To: <44926@nixpkgs.nixlore.dev>
-References: <44926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings: guard against an easy mistake
+Date: Mon, 01 Jun 2020 19:51:33 +0000
+Message-ID: <44928.c637067951@nixpkgs.nixlore.dev>
+In-Reply-To: <44928@nixpkgs.nixlore.dev>
+References: <44928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44926#issuecomment-636951334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44928#issuecomment-637067951
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
