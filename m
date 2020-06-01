@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerPreloader fails due to "read-only file system" error
-Date: Mon, 01 Jun 2020 04:25:14 +0000
-Message-ID: <74143.c636605562@nixpkgs.nixlore.dev>
-In-Reply-To: <74143@nixpkgs.nixlore.dev>
-References: <74143@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bluegriffon
+Date: Mon, 01 Jun 2020 04:25:18 +0000
+Message-ID: <74162.c636605576@nixpkgs.nixlore.dev>
+In-Reply-To: <74162@nixpkgs.nixlore.dev>
+References: <74162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74143#issuecomment-636605562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74162#issuecomment-636605576
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
