@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: Fix allowed values for IPv6PrefixDelegation
-Date: Mon, 01 Jun 2020 04:24:20 +0000
-Message-ID: <72884.c636605321@nixpkgs.nixlore.dev>
-In-Reply-To: <72884@nixpkgs.nixlore.dev>
-References: <72884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ntopng: 2.0 -> 3.8
+Date: Mon, 01 Jun 2020 04:24:24 +0000
+Message-ID: <72862.c636605337@nixpkgs.nixlore.dev>
+In-Reply-To: <72862@nixpkgs.nixlore.dev>
+References: <72862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72884#issuecomment-636605321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72862#issuecomment-636605337
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
