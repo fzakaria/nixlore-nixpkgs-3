@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: expose pepperFlash version option
-Date: Mon, 01 Jun 2020 06:24:27 +0000
-Message-ID: <68148.c636637236@nixpkgs.nixlore.dev>
-In-Reply-To: <68148@nixpkgs.nixlore.dev>
-References: <68148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmlsec: add library path to lt_dladdsearchdir
+Date: Mon, 01 Jun 2020 09:23:38 +0000
+Message-ID: <68488.c636730783@nixpkgs.nixlore.dev>
+In-Reply-To: <68488@nixpkgs.nixlore.dev>
+References: <68488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68148#issuecomment-636637236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68488#issuecomment-636730783
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
