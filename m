@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos testing for NetworkManager
-Date: Mon, 01 Jun 2020 16:09:45 +0000
-Message-ID: <71151.c636953005@nixpkgs.nixlore.dev>
-In-Reply-To: <71151@nixpkgs.nixlore.dev>
-References: <71151@nixpkgs.nixlore.dev>
+Subject: Re: scribusUnstable: PDF import fails
+Date: Mon, 01 Jun 2020 16:09:46 +0000
+Message-ID: <71154.c636953028@nixpkgs.nixlore.dev>
+In-Reply-To: <71154@nixpkgs.nixlore.dev>
+References: <71154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71151#issuecomment-636953005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71154#issuecomment-636953028
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
