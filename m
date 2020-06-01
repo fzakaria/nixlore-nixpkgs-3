@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] Add hardware.enableAllUdevRules
-Date: Mon, 01 Jun 2020 08:22:51 +0000
-Message-ID: <69168.c636691949@nixpkgs.nixlore.dev>
-In-Reply-To: <69168@nixpkgs.nixlore.dev>
-References: <69168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] generic-extlinux-compatible: generate build-time and host-time extlinux builders
+Date: Mon, 01 Jun 2020 08:23:07 +0000
+Message-ID: <69548.c636692121@nixpkgs.nixlore.dev>
+In-Reply-To: <69548@nixpkgs.nixlore.dev>
+References: <69548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69168#issuecomment-636691949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69548#issuecomment-636692121
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
