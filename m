@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: Make unexpected resolvconf integration separately opt-in
-Date: Mon, 01 Jun 2020 11:03:29 +0000
-Message-ID: <67598.c636787594@nixpkgs.nixlore.dev>
-In-Reply-To: <67598@nixpkgs.nixlore.dev>
-References: <67598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-manager-qt: build using Qt mkDerivation
+Date: Mon, 01 Jun 2020 11:03:30 +0000
+Message-ID: <67613.c636787617@nixpkgs.nixlore.dev>
+In-Reply-To: <67613@nixpkgs.nixlore.dev>
+References: <67613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67598#issuecomment-636787594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67613#issuecomment-636787617
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
