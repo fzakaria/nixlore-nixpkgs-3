@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/dysnomia is out of date/broken
-Date: Mon, 01 Jun 2020 08:23:54 +0000
-Message-ID: <72962.c636692566@nixpkgs.nixlore.dev>
-In-Reply-To: <72962@nixpkgs.nixlore.dev>
-References: <72962@nixpkgs.nixlore.dev>
+Subject: Re: xib2nib: clean up
+Date: Mon, 01 Jun 2020 08:23:55 +0000
+Message-ID: <72910.c636692582@nixpkgs.nixlore.dev>
+In-Reply-To: <72910@nixpkgs.nixlore.dev>
+References: <72910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72962#issuecomment-636692566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72910#issuecomment-636692582
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
