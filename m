@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam In-home-streaming has broken hardware decoding
-Date: Mon, 01 Jun 2020 06:25:29 +0000
-Message-ID: <52496.c636637565@nixpkgs.nixlore.dev>
-In-Reply-To: <52496@nixpkgs.nixlore.dev>
-References: <52496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rendersvg: init at 0.7.0
+Date: Mon, 01 Jun 2020 09:23:40 +0000
+Message-ID: <52433.c636730816@nixpkgs.nixlore.dev>
+In-Reply-To: <52433@nixpkgs.nixlore.dev>
+References: <52433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52496#issuecomment-636637565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52433#issuecomment-636730816
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
