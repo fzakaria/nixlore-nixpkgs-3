@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aws-sdk-cpp does not work with cmake's find_package()
-Date: Mon, 01 Jun 2020 19:52:53 +0000
-Message-ID: <70075.c637068576@nixpkgs.nixlore.dev>
-In-Reply-To: <70075@nixpkgs.nixlore.dev>
-References: <70075@nixpkgs.nixlore.dev>
+Subject: Re: Can't install next package in i686 nixos
+Date: Mon, 01 Jun 2020 20:59:45 +0000
+Message-ID: <70360.c637098788@nixpkgs.nixlore.dev>
+In-Reply-To: <70360@nixpkgs.nixlore.dev>
+References: <70360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70075#issuecomment-637068576
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70360#issuecomment-637098788
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+I switched the netbook to guix otherwise I have no i686 cpus anymore.
