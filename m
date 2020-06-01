@@ -1,19 +1,22 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.callCabal2nix has no way to specify cabal2nix flags
-Date: Tue, 19 May 2020 17:11:59 +0000
-Message-ID: <46477.c630957621@nixpkgs.nixlore.dev>
-In-Reply-To: <46477@nixpkgs.nixlore.dev>
-References: <46477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] RFC #33
+Date: Mon, 01 Jun 2020 11:03:37 +0000
+Message-ID: <46530.c636787670@nixpkgs.nixlore.dev>
+In-Reply-To: <46530@nixpkgs.nixlore.dev>
+References: <46530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46477#issuecomment-630957621
-X-GitHub-Login: steve-chavez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46530#issuecomment-636787670
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just find out the way to do this:
-
-```
-pkgs.haskell.lib.enableCabalFlag (pkgs.haskellPackages.callCabal2nix name src {}) "myflag";
-```
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
