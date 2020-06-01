@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd confinement tries to create /usr directory and logs an error
-Date: Mon, 01 Jun 2020 16:09:33 +0000
-Message-ID: <64392.c636952765@nixpkgs.nixlore.dev>
-In-Reply-To: <64392@nixpkgs.nixlore.dev>
-References: <64392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP]nixos/firejail:added program.firejail.firecfg option
+Date: Mon, 01 Jun 2020 19:51:45 +0000
+Message-ID: <64448.c637068043@nixpkgs.nixlore.dev>
+In-Reply-To: <64448@nixpkgs.nixlore.dev>
+References: <64448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64392#issuecomment-636952765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64448#issuecomment-637068043
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
