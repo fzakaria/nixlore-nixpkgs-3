@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enable musl support for ebtables
-Date: Mon, 01 Jun 2020 05:24:16 +0000
-Message-ID: <50242.c636619505@nixpkgs.nixlore.dev>
-In-Reply-To: <50242@nixpkgs.nixlore.dev>
-References: <50242@nixpkgs.nixlore.dev>
+Subject: Re: Package upgrades: Request link to changelog in commit message?
+Date: Mon, 01 Jun 2020 06:25:23 +0000
+Message-ID: <50483.c636637530@nixpkgs.nixlore.dev>
+In-Reply-To: <50483@nixpkgs.nixlore.dev>
+References: <50483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50242#issuecomment-636619505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50483#issuecomment-636637530
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
