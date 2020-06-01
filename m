@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Volume wheel on Corsair K70 erratic (debouncing?) since 19.09
-Date: Mon, 01 Jun 2020 12:04:28 +0000
-Message-ID: <72035.c636818910@nixpkgs.nixlore.dev>
-In-Reply-To: <72035@nixpkgs.nixlore.dev>
-References: <72035@nixpkgs.nixlore.dev>
+Subject: Re: Haskell: markBrokenVersion results in misleading error location message
+Date: Mon, 01 Jun 2020 12:04:31 +0000
+Message-ID: <71994.c636818939@nixpkgs.nixlore.dev>
+In-Reply-To: <71994@nixpkgs.nixlore.dev>
+References: <71994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72035#issuecomment-636818910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71994#issuecomment-636818939
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
