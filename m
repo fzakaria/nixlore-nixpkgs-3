@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] make_ext4fs: init at unstable-2017-05-21
-Date: Mon, 01 Jun 2020 11:03:27 +0000
-Message-ID: <67744.c636787583@nixpkgs.nixlore.dev>
-In-Reply-To: <67744@nixpkgs.nixlore.dev>
-References: <67744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: Make unexpected resolvconf integration separately opt-in
+Date: Mon, 01 Jun 2020 11:03:29 +0000
+Message-ID: <67598.c636787594@nixpkgs.nixlore.dev>
+In-Reply-To: <67598@nixpkgs.nixlore.dev>
+References: <67598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67744#issuecomment-636787583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67598#issuecomment-636787594
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
