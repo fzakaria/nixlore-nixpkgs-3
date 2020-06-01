@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: fix linking problems
-Date: Mon, 01 Jun 2020 06:24:06 +0000
-Message-ID: <71326.c636637098@nixpkgs.nixlore.dev>
-In-Reply-To: <71326@nixpkgs.nixlore.dev>
-References: <71326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix description for services.kubernetes.addonManager.enable
+Date: Mon, 01 Jun 2020 06:24:09 +0000
+Message-ID: <71448.c636637122@nixpkgs.nixlore.dev>
+In-Reply-To: <71448@nixpkgs.nixlore.dev>
+References: <71448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71326#issuecomment-636637098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71448#issuecomment-636637122
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
