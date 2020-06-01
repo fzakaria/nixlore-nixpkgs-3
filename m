@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cursor is too tiny on HiDPI displays
-Date: Mon, 01 Jun 2020 06:25:24 +0000
-Message-ID: <34603.c636637538@nixpkgs.nixlore.dev>
-In-Reply-To: <34603@nixpkgs.nixlore.dev>
-References: <34603@nixpkgs.nixlore.dev>
+Subject: Re: Add installed tests
+Date: Mon, 01 Jun 2020 08:23:46 +0000
+Message-ID: <34987.c636692496@nixpkgs.nixlore.dev>
+In-Reply-To: <34987@nixpkgs.nixlore.dev>
+References: <34987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34603#issuecomment-636637538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34987#issuecomment-636692496
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
