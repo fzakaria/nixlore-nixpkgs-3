@@ -1,17 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No way to install/use a specific package version?
-Date: Sun, 03 May 2020 13:31:39 +0000
-Message-ID: <9682.c623110845@nixpkgs.nixlore.dev>
-In-Reply-To: <9682@nixpkgs.nixlore.dev>
-References: <9682@nixpkgs.nixlore.dev>
+Subject: Re: Run NixOS inside LXC container on Ubuntu 14.04 as host
+Date: Mon, 01 Jun 2020 03:25:29 +0000
+Message-ID: <9735.c636592797@nixpkgs.nixlore.dev>
+In-Reply-To: <9735@nixpkgs.nixlore.dev>
+References: <9735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9682#issuecomment-623110845
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9735#issuecomment-636592797
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Such tools can be useful, but note that if a package is broken in nixpkgs... we typically don't want to leave it that way.  Moreover, if there's good motivation, we do keep multiple versions in nixpkgs (say, llvm has many).
-
-_EDIT: flakes were linked above already :-/_
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
