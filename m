@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could not resolve flake reference 'null'
-Date: Mon, 01 Jun 2020 11:04:27 +0000
-Message-ID: <72083.c636788119@nixpkgs.nixlore.dev>
-In-Reply-To: <72083@nixpkgs.nixlore.dev>
-References: <72083@nixpkgs.nixlore.dev>
+Subject: Re: Packaging requests: Smath Studio (mono)
+Date: Mon, 01 Jun 2020 11:04:28 +0000
+Message-ID: <72470.c636788132@nixpkgs.nixlore.dev>
+In-Reply-To: <72470@nixpkgs.nixlore.dev>
+References: <72470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72083#issuecomment-636788119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72470#issuecomment-636788132
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
