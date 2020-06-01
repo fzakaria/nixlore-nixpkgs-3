@@ -1,15 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Guidance for packaging packages providing Python bindings
-Date: Sun, 24 May 2020 06:48:53 +0000
-Message-ID: <40835.c633188187@nixpkgs.nixlore.dev>
-In-Reply-To: <40835@nixpkgs.nixlore.dev>
-References: <40835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hledger: initial web/api services
+Date: Mon, 01 Jun 2020 12:03:21 +0000
+Message-ID: <40777.c636818276@nixpkgs.nixlore.dev>
+In-Reply-To: <40777@nixpkgs.nixlore.dev>
+References: <40777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40835#issuecomment-633188187
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40777#issuecomment-636818276
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`kicad.src` is used, so not the wrapper.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
