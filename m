@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Deprecate packageOverrides
+Subject: Re: [PATCH 0/1] [WIP] sage: use proper overlays
 Date: Mon, 01 Jun 2020 11:03:40 +0000
-Message-ID: <43560.c636787698@nixpkgs.nixlore.dev>
-In-Reply-To: <43560@nixpkgs.nixlore.dev>
-References: <43560@nixpkgs.nixlore.dev>
+Message-ID: <43755.c636787704@nixpkgs.nixlore.dev>
+In-Reply-To: <43755@nixpkgs.nixlore.dev>
+References: <43755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43560#issuecomment-636787698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43755#issuecomment-636787704
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
