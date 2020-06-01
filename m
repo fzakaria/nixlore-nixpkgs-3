@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS Python test driver: Python package and Sphinx docs
-Date: Mon, 01 Jun 2020 03:24:23 +0000
-Message-ID: <73496.c636592506@nixpkgs.nixlore.dev>
-In-Reply-To: <73496@nixpkgs.nixlore.dev>
-References: <73496@nixpkgs.nixlore.dev>
+Subject: Re: USB sound card is not detected after updating 19.09 channel
+Date: Mon, 01 Jun 2020 03:25:12 +0000
+Message-ID: <73531.c636592704@nixpkgs.nixlore.dev>
+In-Reply-To: <73531@nixpkgs.nixlore.dev>
+References: <73531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73496#issuecomment-636592506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73531#issuecomment-636592704
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
