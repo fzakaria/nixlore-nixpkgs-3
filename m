@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-container: allow custom nixpkgs path.
-Date: Mon, 01 Jun 2020 04:24:05 +0000
-Message-ID: <73458.c636605255@nixpkgs.nixlore.dev>
-In-Reply-To: <73458@nixpkgs.nixlore.dev>
-References: <73458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: libappindicator-gtk3 for tray icons
+Date: Mon, 01 Jun 2020 04:24:11 +0000
+Message-ID: <73058.c636605282@nixpkgs.nixlore.dev>
+In-Reply-To: <73058@nixpkgs.nixlore.dev>
+References: <73058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73458#issuecomment-636605255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73058#issuecomment-636605282
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
