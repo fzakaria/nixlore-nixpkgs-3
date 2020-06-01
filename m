@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-daemon.nix: fix requireSignedBinaryCaches with Nix 1.11
-Date: Mon, 01 Jun 2020 17:08:46 +0000
-Message-ID: <36402.c636991600@nixpkgs.nixlore.dev>
-In-Reply-To: <36402@nixpkgs.nixlore.dev>
-References: <36402@nixpkgs.nixlore.dev>
+Subject: Re: GIMP: does not reuse already running GIMP instance
+Date: Mon, 01 Jun 2020 19:52:37 +0000
+Message-ID: <36341.c637068441@nixpkgs.nixlore.dev>
+In-Reply-To: <36341@nixpkgs.nixlore.dev>
+References: <36341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36402#issuecomment-636991600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36341#issuecomment-637068441
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
