@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scilab-bin: error while loading shared library libstdc++.so.6
-Date: Mon, 01 Jun 2020 05:25:26 +0000
-Message-ID: <70319.c636619818@nixpkgs.nixlore.dev>
-In-Reply-To: <70319@nixpkgs.nixlore.dev>
-References: <70319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hachoir: init at 3.1.1
+Date: Mon, 01 Jun 2020 06:24:15 +0000
+Message-ID: <70354.c636637168@nixpkgs.nixlore.dev>
+In-Reply-To: <70354@nixpkgs.nixlore.dev>
+References: <70354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70319#issuecomment-636619818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70354#issuecomment-636637168
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
