@@ -1,23 +1,22 @@
-From: "Lykathia" <Lykathia@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos graphical install ISO results in black screen on vmware workstation
-Date: Sat, 30 May 2020 14:39:46 +0000
-Message-ID: <16569.c636339863@nixpkgs.nixlore.dev>
-In-Reply-To: <16569@nixpkgs.nixlore.dev>
-References: <16569@nixpkgs.nixlore.dev>
+Subject: Re: Remove types.string
+Date: Mon, 01 Jun 2020 12:04:35 +0000
+Message-ID: <16750.c636818973@nixpkgs.nixlore.dev>
+In-Reply-To: <16750@nixpkgs.nixlore.dev>
+References: <16750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16569#issuecomment-636339863
-X-GitHub-Login: Lykathia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16750#issuecomment-636818973
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried nixos-20.03 and ran into this... however...
-
-VMWare workstation doesn't detect the linux installation type from the ISO, so I set it to 5.x kernel and changed the boot to use UEFI (with secure boot turned off).
-
-VMWare _also_ defaults an unknown linux VM to an incredibly low amount of ram. With the default settings I hit a black screen w/ a cursor, but after bumping up the ram to 4G it booted perfectly fine.
-
-Looks to me like KDE was just unable to run due to too low of system resources.
-
-So, at least w/ VMWare Workstation 15.5.2 and nixos-20.03 this is no longer an issue.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
