@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [19.09] Backport rng improvements
-Date: Mon, 01 Jun 2020 03:24:19 +0000
-Message-ID: <73314.c636592484@nixpkgs.nixlore.dev>
-In-Reply-To: <73314@nixpkgs.nixlore.dev>
-References: <73314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS Python test driver: Python package and Sphinx docs
+Date: Mon, 01 Jun 2020 03:24:23 +0000
+Message-ID: <73496.c636592506@nixpkgs.nixlore.dev>
+In-Reply-To: <73496@nixpkgs.nixlore.dev>
+References: <73496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73314#issuecomment-636592484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73496#issuecomment-636592506
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
