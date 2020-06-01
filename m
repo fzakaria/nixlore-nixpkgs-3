@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pydot_ng: fix graphviz path and tests (fixes #64461)
-Date: Mon, 01 Jun 2020 23:19:35 +0000
-Message-ID: <64462.c637176117@nixpkgs.nixlore.dev>
-In-Reply-To: <64462@nixpkgs.nixlore.dev>
-References: <64462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dj-static: init at 0.0.6
+Date: Mon, 01 Jun 2020 23:19:39 +0000
+Message-ID: <64527.c637176136@nixpkgs.nixlore.dev>
+In-Reply-To: <64527@nixpkgs.nixlore.dev>
+References: <64527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64462#issuecomment-637176117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64527#issuecomment-637176136
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
