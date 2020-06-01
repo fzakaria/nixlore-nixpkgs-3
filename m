@@ -1,15 +1,22 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nilfs2: init module
-Date: Mon, 01 Jun 2020 19:40:01 +0000
-Message-ID: <65748.closed.1591040401@nixpkgs.nixlore.dev>
-In-Reply-To: <65748@nixpkgs.nixlore.dev>
-References: <65748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam: add redHatModules option
+Date: Mon, 01 Jun 2020 19:51:36 +0000
+Message-ID: <65636.c637067972@nixpkgs.nixlore.dev>
+In-Reply-To: <65636@nixpkgs.nixlore.dev>
+References: <65636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65748
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65636#issuecomment-637067972
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
