@@ -1,19 +1,22 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Daedalus wallet
-Date: Thu, 07 May 2020 04:53:50 +0000
-Message-ID: <32516.c625028425@nixpkgs.nixlore.dev>
-In-Reply-To: <32516@nixpkgs.nixlore.dev>
-References: <32516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
+Date: Mon, 01 Jun 2020 12:03:30 +0000
+Message-ID: <32552.c636818384@nixpkgs.nixlore.dev>
+In-Reply-To: <32552@nixpkgs.nixlore.dev>
+References: <32552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32516#issuecomment-625028425
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#issuecomment-636818384
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, Daedalus build is now fully "nixified": https://github.com/input-output-hk/daedalus/issues/492
-
-Not sure if that makes adding it to nixpkgs any easier.
-
-I wonder why and how is Daedalus so different from all other crypto software like bitcoin, monero etc, so that its addition to nixpkgs is so much more difficult. Feels weird.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
