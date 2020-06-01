@@ -1,15 +1,22 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pymc3 does not run under nixos
-Date: Mon, 01 Jun 2020 10:22:51 +0000
-Message-ID: <73051.c636766886@nixpkgs.nixlore.dev>
-In-Reply-To: <73051@nixpkgs.nixlore.dev>
-References: <73051@nixpkgs.nixlore.dev>
+Subject: Re: virtualisation/containers.nix - Typo in param separator for systemd-nspawn "--capability" option
+Date: Mon, 01 Jun 2020 11:04:22 +0000
+Message-ID: <72585.c636788075@nixpkgs.nixlore.dev>
+In-Reply-To: <72585@nixpkgs.nixlore.dev>
+References: <72585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73051#issuecomment-636766886
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72585#issuecomment-636788075
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't see me working with pymc3 for the next 6 months - I guess I can always change its label if I do start working with it.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
