@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages.pyswip: init at 0.2.9
-Date: Mon, 01 Jun 2020 03:24:17 +0000
-Message-ID: <72803.c636592474@nixpkgs.nixlore.dev>
-In-Reply-To: <72803@nixpkgs.nixlore.dev>
-References: <72803@nixpkgs.nixlore.dev>
+Subject: Re: Grub from release-19.09 fails to load on Dell XPS 7390 Developer Edition; grub from master works
+Date: Mon, 01 Jun 2020 03:25:10 +0000
+Message-ID: <72936.c636592697@nixpkgs.nixlore.dev>
+In-Reply-To: <72936@nixpkgs.nixlore.dev>
+References: <72936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72803#issuecomment-636592474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72936#issuecomment-636592697
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
