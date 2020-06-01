@@ -1,15 +1,15 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acl2: build standard library as well
-Date: Mon, 01 Jun 2020 03:01:42 +0000
-Message-ID: <85903.c636587674@nixpkgs.nixlore.dev>
-In-Reply-To: <85903@nixpkgs.nixlore.dev>
-References: <85903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus: fix dconf database
+Date: Mon, 01 Jun 2020 23:57:30 +0000
+Message-ID: <85992.c637187331@nixpkgs.nixlore.dev>
+In-Reply-To: <85992@nixpkgs.nixlore.dev>
+References: <85992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85903#issuecomment-636587674
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85992#issuecomment-637187331
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I think this is ready for review at this point. Everything builds successfully, though there's plenty of stuff that could stand to be removed from the default distribution, as mentioned in the PR description.
+Is https://github.com/NixOS/nixpkgs/commit/bd6c12ba32b1b076baee6cfc0f1fc80b22e04987#diff-a149871f918ec698c20b8b19f3f2e6d6 no longer necessary?
