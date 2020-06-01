@@ -1,22 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ncurses recursive symlink
-Date: Mon, 01 Jun 2020 08:23:48 +0000
-Message-ID: <34472.c636692514@nixpkgs.nixlore.dev>
-In-Reply-To: <34472@nixpkgs.nixlore.dev>
-References: <34472@nixpkgs.nixlore.dev>
+Subject: Re: Recursive nix?
+Date: Mon, 01 Jun 2020 14:43:06 +0000
+Message-ID: <34284.c636899680@nixpkgs.nixlore.dev>
+In-Reply-To: <34284@nixpkgs.nixlore.dev>
+References: <34284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34472#issuecomment-636692514
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34284#issuecomment-636899680
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+Doesn't look like anything new can come from here, closing.
+Thank you for your contribution.
