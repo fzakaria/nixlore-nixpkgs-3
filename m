@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroc-ice: fix on Darwin
-Date: Mon, 01 Jun 2020 09:23:50 +0000
-Message-ID: <68235.c636730938@nixpkgs.nixlore.dev>
-In-Reply-To: <68235@nixpkgs.nixlore.dev>
-References: <68235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litmus: init at 0.13
+Date: Mon, 01 Jun 2020 09:24:17 +0000
+Message-ID: <68118.c636731215@nixpkgs.nixlore.dev>
+In-Reply-To: <68118@nixpkgs.nixlore.dev>
+References: <68118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68235#issuecomment-636730938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68118#issuecomment-636731215
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
