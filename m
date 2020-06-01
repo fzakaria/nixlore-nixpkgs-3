@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim-plugins: tommcdo/vim-fubitive: init at 2016-03-21
-Date: Mon, 01 Jun 2020 04:24:18 +0000
-Message-ID: <73373.c636605313@nixpkgs.nixlore.dev>
-In-Reply-To: <73373@nixpkgs.nixlore.dev>
-References: <73373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos boot doc: document boot.debug1devices
+Date: Mon, 01 Jun 2020 04:24:19 +0000
+Message-ID: <73350.c636605316@nixpkgs.nixlore.dev>
+In-Reply-To: <73350@nixpkgs.nixlore.dev>
+References: <73350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73373#issuecomment-636605313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73350#issuecomment-636605316
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
