@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use non-official branding by default for Pale Moon
-Date: Mon, 01 Jun 2020 08:23:05 +0000
-Message-ID: <36917.c636692103@nixpkgs.nixlore.dev>
-In-Reply-To: <36917@nixpkgs.nixlore.dev>
-References: <36917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: Make `perl-bindings` an overridable derivation
+Date: Mon, 01 Jun 2020 16:08:19 +0000
+Message-ID: <36684.c636951239@nixpkgs.nixlore.dev>
+In-Reply-To: <36684@nixpkgs.nixlore.dev>
+References: <36684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36917#issuecomment-636692103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36684#issuecomment-636951239
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
