@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libosmocore: add patch to fix darwin build
-Date: Mon, 01 Jun 2020 08:22:58 +0000
-Message-ID: <57038.c636692034@nixpkgs.nixlore.dev>
-In-Reply-To: <57038@nixpkgs.nixlore.dev>
-References: <57038@nixpkgs.nixlore.dev>
+Subject: Re: package request: Matlab
+Date: Mon, 01 Jun 2020 08:35:36 +0000
+Message-ID: <56887.c636699495@nixpkgs.nixlore.dev>
+In-Reply-To: <56887@nixpkgs.nixlore.dev>
+References: <56887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57038#issuecomment-636692034
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56887#issuecomment-636699495
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+still important to me
