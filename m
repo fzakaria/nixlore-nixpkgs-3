@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Documentation fix: installing-pxe.xml now has a bullet list
-Date: Mon, 01 Jun 2020 04:24:16 +0000
-Message-ID: <64254.c636605305@nixpkgs.nixlore.dev>
-In-Reply-To: <64254@nixpkgs.nixlore.dev>
-References: <64254@nixpkgs.nixlore.dev>
+Subject: Re: Grafana - Migration failed err: pq: relation \"UQE_user_login\" already exists"
+Date: Mon, 01 Jun 2020 04:25:09 +0000
+Message-ID: <64281.c636605534@nixpkgs.nixlore.dev>
+In-Reply-To: <64281@nixpkgs.nixlore.dev>
+References: <64281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64254#issuecomment-636605305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64281#issuecomment-636605534
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
