@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PyWebDAV's davserver binary not working
-Date: Mon, 01 Jun 2020 16:09:40 +0000
-Message-ID: <71209.c636952904@nixpkgs.nixlore.dev>
-In-Reply-To: <71209@nixpkgs.nixlore.dev>
-References: <71209@nixpkgs.nixlore.dev>
+Subject: Re: utsushi fails to scan with ES-60W
+Date: Mon, 01 Jun 2020 16:09:42 +0000
+Message-ID: <71070.c636952945@nixpkgs.nixlore.dev>
+In-Reply-To: <71070@nixpkgs.nixlore.dev>
+References: <71070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71209#issuecomment-636952904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71070#issuecomment-636952945
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
