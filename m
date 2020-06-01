@@ -1,25 +1,16 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minecraft-server: add fifo controll and stop warning
-Date: Mon, 01 Jun 2020 13:44:35 +0000
-Message-ID: <88432.c636869214@nixpkgs.nixlore.dev>
-In-Reply-To: <88432@nixpkgs.nixlore.dev>
-References: <88432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] DNS resolver security updates for "nxnsattack"
+Date: Mon, 01 Jun 2020 14:29:10 +0000
+Message-ID: <88159.c636892655@nixpkgs.nixlore.dev>
+In-Reply-To: <88159@nixpkgs.nixlore.dev>
+References: <88159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88432#issuecomment-636869214
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88159#issuecomment-636892655
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Other than the minor bits in the review, my only other concern is:
-> 
-> ```shell
-> $ systemctl stop minecraft-server
-> Warning: Stopping minecraft-server.service, but it can still be activated by:
->   minecraft-server.socket
-> ```
-> 
-> For what we use the socket for, I don't think it makes sense for it to be allowed to start the service. If there's no way to turn this off then I guess we'll just roll with it though.
-
-The only way I see is to run a PostStop script which calls systemd to stop `minecraft-server.socket`. Unsure if we want this
+BTW, upgrading BIND from 9.14 to 9.16 would probably be desirable soon.  (But _I_ won't be looking into that.)
+> BIND 9.16 has replaced 9.14 as the current stable version. This BIND release is the last one in the BIND 9.14 release train. For those needing long-term support, the current Extended Support Version (ESV) is BIND 9.11, which will be supported until at least December 2021. See https://kb.isc.org/docs/aa-00896 for details of ISC's software support policy.
