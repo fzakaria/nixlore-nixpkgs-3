@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.mps: init at 2019.2
-Date: Mon, 01 Jun 2020 11:03:34 +0000
-Message-ID: <66824.c636787645@nixpkgs.nixlore.dev>
-In-Reply-To: <66824@nixpkgs.nixlore.dev>
-References: <66824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autogen: reduce closure size
+Date: Mon, 01 Jun 2020 12:03:40 +0000
+Message-ID: <66729.c636818478@nixpkgs.nixlore.dev>
+In-Reply-To: <66729@nixpkgs.nixlore.dev>
+References: <66729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66824#issuecomment-636787645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66729#issuecomment-636818478
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
