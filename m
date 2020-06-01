@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keybase fails to start
-Date: Mon, 01 Jun 2020 04:25:12 +0000
-Message-ID: <72324.c636605551@nixpkgs.nixlore.dev>
-In-Reply-To: <72324@nixpkgs.nixlore.dev>
-References: <72324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zigbee2mqtt package & module
+Date: Mon, 01 Jun 2020 05:24:22 +0000
+Message-ID: <72320.c636619539@nixpkgs.nixlore.dev>
+In-Reply-To: <72320@nixpkgs.nixlore.dev>
+References: <72320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72324#issuecomment-636605551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72320#issuecomment-636619539
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
