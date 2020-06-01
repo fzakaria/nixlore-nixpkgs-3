@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Prospect Mail
-Date: Mon, 01 Jun 2020 04:25:08 +0000
-Message-ID: <74257.c636605524@nixpkgs.nixlore.dev>
-In-Reply-To: <74257@nixpkgs.nixlore.dev>
-References: <74257@nixpkgs.nixlore.dev>
+Subject: Re: dockerPreloader fails due to "read-only file system" error
+Date: Mon, 01 Jun 2020 04:25:14 +0000
+Message-ID: <74143.c636605562@nixpkgs.nixlore.dev>
+In-Reply-To: <74143@nixpkgs.nixlore.dev>
+References: <74143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74257#issuecomment-636605524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74143#issuecomment-636605562
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
