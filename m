@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcpj1100dw-cups: init at 1.0.5-0
-Date: Mon, 01 Jun 2020 05:24:11 +0000
-Message-ID: <72758.c636619474@nixpkgs.nixlore.dev>
-In-Reply-To: <72758@nixpkgs.nixlore.dev>
-References: <72758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtc,python.pkgs.libfdt: drop python buildInput
+Date: Mon, 01 Jun 2020 05:24:12 +0000
+Message-ID: <72744.c636619478@nixpkgs.nixlore.dev>
+In-Reply-To: <72744@nixpkgs.nixlore.dev>
+References: <72744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72758#issuecomment-636619474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72744#issuecomment-636619478
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
