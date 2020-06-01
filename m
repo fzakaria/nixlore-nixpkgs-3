@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meson does not run tests in buildPythonPackage
-Date: Mon, 01 Jun 2020 11:04:44 +0000
-Message-ID: <47390.c636788283@nixpkgs.nixlore.dev>
-In-Reply-To: <47390@nixpkgs.nixlore.dev>
-References: <47390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allure: init at 2.7.0
+Date: Mon, 01 Jun 2020 16:08:33 +0000
+Message-ID: <47376.c636951520@nixpkgs.nixlore.dev>
+In-Reply-To: <47376@nixpkgs.nixlore.dev>
+References: <47376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47390#issuecomment-636788283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#issuecomment-636951520
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
