@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/config: add user configuration homeMode option
-Date: Mon, 01 Jun 2020 09:23:19 +0000
-Message-ID: <59988.c636730560@nixpkgs.nixlore.dev>
-In-Reply-To: <59988@nixpkgs.nixlore.dev>
-References: <59988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] deepin.deepin-manual: init at 2.0.19
+Date: Mon, 01 Jun 2020 19:51:49 +0000
+Message-ID: <59953.c637068073@nixpkgs.nixlore.dev>
+In-Reply-To: <59953@nixpkgs.nixlore.dev>
+References: <59953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59988#issuecomment-636730560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59953#issuecomment-637068073
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
