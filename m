@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Not allowed to have a loginless system
-Date: Mon, 01 Jun 2020 06:25:25 +0000
-Message-ID: <73003.c636637546@nixpkgs.nixlore.dev>
-In-Reply-To: <73003@nixpkgs.nixlore.dev>
-References: <73003@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.thumbor broken on macos
+Date: Mon, 01 Jun 2020 06:25:30 +0000
+Message-ID: <73001.c636637568@nixpkgs.nixlore.dev>
+In-Reply-To: <73001@nixpkgs.nixlore.dev>
+References: <73001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73003#issuecomment-636637546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73001#issuecomment-636637568
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
