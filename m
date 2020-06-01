@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxqt-config-monitor is not working
-Date: Mon, 01 Jun 2020 23:20:38 +0000
-Message-ID: <69315.c637176543@nixpkgs.nixlore.dev>
-In-Reply-To: <69315@nixpkgs.nixlore.dev>
-References: <69315@nixpkgs.nixlore.dev>
+Subject: Re: tamarin-prover doesn't compile: No instance for (Bin.Binary ZonedTime)
+Date: Mon, 01 Jun 2020 23:20:39 +0000
+Message-ID: <69292.c637176549@nixpkgs.nixlore.dev>
+In-Reply-To: <69292@nixpkgs.nixlore.dev>
+References: <69292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69315#issuecomment-637176543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69292#issuecomment-637176549
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
