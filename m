@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't continue boot with missing LUKS disk
-Date: Mon, 01 Jun 2020 04:25:04 +0000
-Message-ID: <74281.c636605507@nixpkgs.nixlore.dev>
-In-Reply-To: <74281@nixpkgs.nixlore.dev>
-References: <74281@nixpkgs.nixlore.dev>
+Subject: Re: intel-vaapi-driver-git-20190211: configure: WARNING: unrecognized options: --enable-drm
+Date: Mon, 01 Jun 2020 04:25:05 +0000
+Message-ID: <74252.c636605510@nixpkgs.nixlore.dev>
+In-Reply-To: <74252@nixpkgs.nixlore.dev>
+References: <74252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74281#issuecomment-636605507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74252#issuecomment-636605510
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
