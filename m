@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frab: 2016-12-28 -> 2019-03-22
-Date: Mon, 01 Jun 2020 05:24:03 +0000
-Message-ID: <59142.c636619439@nixpkgs.nixlore.dev>
-In-Reply-To: <59142@nixpkgs.nixlore.dev>
-References: <59142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/mptcp: multipath TCP module
+Date: Mon, 01 Jun 2020 12:03:19 +0000
+Message-ID: <59342.c636818265@nixpkgs.nixlore.dev>
+In-Reply-To: <59342@nixpkgs.nixlore.dev>
+References: <59342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59142#issuecomment-636619439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59342#issuecomment-636818265
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
