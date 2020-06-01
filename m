@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bareos (15.2.1): assorted build issues?
-Date: Mon, 01 Jun 2020 17:09:22 +0000
-Message-ID: <15913.c636991888@nixpkgs.nixlore.dev>
-In-Reply-To: <15913@nixpkgs.nixlore.dev>
-References: <15913@nixpkgs.nixlore.dev>
+Subject: Re: boost headers: not recognized as "system"
+Date: Mon, 01 Jun 2020 23:20:50 +0000
+Message-ID: <15931.c637176624@nixpkgs.nixlore.dev>
+In-Reply-To: <15931@nixpkgs.nixlore.dev>
+References: <15931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15913#issuecomment-636991888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15931#issuecomment-637176624
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
