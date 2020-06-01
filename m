@@ -1,22 +1,27 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/dovecot: More sieve options and precompiling of scripts
-Date: Mon, 01 Jun 2020 04:24:29 +0000
-Message-ID: <35536.c636605370@nixpkgs.nixlore.dev>
-In-Reply-To: <35536@nixpkgs.nixlore.dev>
-References: <35536@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2020 09:59:04 +0000
+Message-ID: <35536.rc433145550@nixpkgs.nixlore.dev>
+In-Reply-To: <35536.rc181696904@nixpkgs.nixlore.dev>
+References: <35536@nixpkgs.nixlore.dev> <35536.rc181696904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536#issuecomment-636605370
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536#discussion_r433145550
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -131,6 +247,60 @@ let
+> [...]
+> +          Name of a mailbox for which administrator scripts are configured.
+> +          This setting supports wildcards with a syntax compatible with the
+> +          IMAP LIST command, meaning that this setting can apply to multiple or
+> +          even all ("*") mailboxes.
+> +        '';
+> +      };
+> +      beforeScript = mkOption {
+> +        type = types.nullOr types.path;
+
+How about having both text and path attributes? Or, if a Sieve script can never be a single line starting with `/`, autodetect?
