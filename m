@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] leap-motion: init at 2.3.1
-Date: Mon, 01 Jun 2020 05:24:23 +0000
-Message-ID: <70522.c636619548@nixpkgs.nixlore.dev>
-In-Reply-To: <70522@nixpkgs.nixlore.dev>
-References: <70522@nixpkgs.nixlore.dev>
+Subject: Re: scilab-bin: error while loading shared library libstdc++.so.6
+Date: Mon, 01 Jun 2020 05:25:26 +0000
+Message-ID: <70319.c636619818@nixpkgs.nixlore.dev>
+In-Reply-To: <70319@nixpkgs.nixlore.dev>
+References: <70319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70522#issuecomment-636619548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70319#issuecomment-636619818
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
