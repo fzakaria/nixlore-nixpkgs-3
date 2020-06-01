@@ -1,26 +1,22 @@
-From: "jasom" <jasom@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnucash: No suitable backend for sqlite save files
-Date: Wed, 20 May 2020 16:15:26 +0000
-Message-ID: <57445.c631576682@nixpkgs.nixlore.dev>
-In-Reply-To: <57445@nixpkgs.nixlore.dev>
-References: <57445@nixpkgs.nixlore.dev>
+Subject: Re: Can't start X11 in Hyper-V VM because "no screen detected"
+Date: Mon, 01 Jun 2020 06:25:26 +0000
+Message-ID: <57290.c636637552@nixpkgs.nixlore.dev>
+In-Reply-To: <57290@nixpkgs.nixlore.dev>
+References: <57290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57445#issuecomment-631576682
-X-GitHub-Login: jasom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57290#issuecomment-636637552
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a patch that fixes the problem; I ran into it independently yesterday.  If nobody else submits a PR, I'll get setup for that.
-```
---- default.nix 2020-05-20 09:13:28.963013780 -0700
-+++ /nix/store/lp3xw6fildch606zvqm16nvq0jq14q7d-nixos-20.03.1589.9137f05564e/nixos/pkgs/applications/office/gnucash/default.nix 1969-12-31 16:00:01.000000000 -0800
-@@ -65,7 +65,6 @@
-       --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/${pname}-${version}" \
-       --prefix XDG_DATA_DIRS : "${hicolor-icon-theme}/share" \
-       --prefix PERL5LIB ":" "$PERL5LIB" \
--      --set GNC_DBD_DIR ${libdbiDrivers}/lib/dbd \
-       --prefix GIO_EXTRA_MODULES : "${stdenv.lib.getLib dconf}/lib/gio/modules"
-   '';
- ```
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
