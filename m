@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Godot: Packaging a Godot binary and running it only displays a gray window.
-Date: Mon, 01 Jun 2020 08:24:03 +0000
-Message-ID: <21743.c636692652@nixpkgs.nixlore.dev>
-In-Reply-To: <21743@nixpkgs.nixlore.dev>
-References: <21743@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 Support
+Date: Mon, 01 Jun 2020 23:20:29 +0000
+Message-ID: <22014.c637176486@nixpkgs.nixlore.dev>
+In-Reply-To: <22014@nixpkgs.nixlore.dev>
+References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21743#issuecomment-636692652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-637176486
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
