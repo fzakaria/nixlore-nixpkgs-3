@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] libreoffice,libreoffice-fresh: fix build on Darwin
-Date: Mon, 01 Jun 2020 11:03:25 +0000
-Message-ID: <54573.c636787563@nixpkgs.nixlore.dev>
-In-Reply-To: <54573@nixpkgs.nixlore.dev>
-References: <54573@nixpkgs.nixlore.dev>
+Subject: Re: pantheon.switchboard-plug-onlineaccounts is non-functional
+Date: Mon, 01 Jun 2020 19:52:56 +0000
+Message-ID: <54557.c637068598@nixpkgs.nixlore.dev>
+In-Reply-To: <54557@nixpkgs.nixlore.dev>
+References: <54557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54573#issuecomment-636787563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54557#issuecomment-637068598
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
