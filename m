@@ -1,15 +1,22 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.tcltls doesn't seem to work / add tcl.withPackages
-Date: Fri, 15 May 2020 21:54:00 +0000
-Message-ID: <38406.c629513426@nixpkgs.nixlore.dev>
-In-Reply-To: <38406@nixpkgs.nixlore.dev>
-References: <38406@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Cockpit
+Date: Mon, 01 Jun 2020 05:25:24 +0000
+Message-ID: <38161.c636619810@nixpkgs.nixlore.dev>
+In-Reply-To: <38161@nixpkgs.nixlore.dev>
+References: <38161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38406#issuecomment-629513426
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38161#issuecomment-636619810
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran into this again. It's really frustrating because it means I can't use `nix-shell` with a shebang to invoke `tclsh` with the appropriate libraries. I was really hoping to be able to do that. I guess we do need a tcl build hook.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
