@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] WIP: improve support for crosscompiling to musl32
-Date: Mon, 01 Jun 2020 05:24:04 +0000
-Message-ID: <62817.c636619448@nixpkgs.nixlore.dev>
-In-Reply-To: <62817@nixpkgs.nixlore.dev>
-References: <62817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc: documentation angle bracket syntax
+Date: Mon, 01 Jun 2020 06:24:14 +0000
+Message-ID: <63033.c636637159@nixpkgs.nixlore.dev>
+In-Reply-To: <63033@nixpkgs.nixlore.dev>
+References: <63033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62817#issuecomment-636619448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63033#issuecomment-636637159
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
