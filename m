@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs-test: Allow overriding kernel packages
-Date: Mon, 01 Jun 2020 09:23:20 +0000
-Message-ID: <67203.c636730572@nixpkgs.nixlore.dev>
-In-Reply-To: <67203@nixpkgs.nixlore.dev>
-References: <67203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimplugin-unison-syntax: init at 1.0M1c
+Date: Mon, 01 Jun 2020 09:23:43 +0000
+Message-ID: <67229.c636730857@nixpkgs.nixlore.dev>
+In-Reply-To: <67229@nixpkgs.nixlore.dev>
+References: <67229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67203#issuecomment-636730572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67229#issuecomment-636730857
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
