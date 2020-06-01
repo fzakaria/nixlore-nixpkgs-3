@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/physlock: add suspend-then-hibernate to lockOn.suspend units
-Date: Mon, 01 Jun 2020 03:24:09 +0000
-Message-ID: <74589.c636592441@nixpkgs.nixlore.dev>
-In-Reply-To: <74589@nixpkgs.nixlore.dev>
-References: <74589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/device-tree: fix overlays in the Nix store
+Date: Mon, 01 Jun 2020 03:24:10 +0000
+Message-ID: <74582.c636592447@nixpkgs.nixlore.dev>
+In-Reply-To: <74582@nixpkgs.nixlore.dev>
+References: <74582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74589#issuecomment-636592441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74582#issuecomment-636592447
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
