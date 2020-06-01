@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSH substituter with nologin as shell should not result in serialized integer error
-Date: Mon, 01 Jun 2020 12:04:29 +0000
-Message-ID: <37287.c636818921@nixpkgs.nixlore.dev>
-In-Reply-To: <37287@nixpkgs.nixlore.dev>
-References: <37287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Rewrite meta-check.nix type checking logic.
+Date: Mon, 01 Jun 2020 16:08:21 +0000
+Message-ID: <37252.c636951275@nixpkgs.nixlore.dev>
+In-Reply-To: <37252@nixpkgs.nixlore.dev>
+References: <37252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37287#issuecomment-636818921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252#issuecomment-636951275
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
