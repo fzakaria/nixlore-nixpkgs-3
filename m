@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs: introduce `package-list.nix` and `trivialPackages` stage
-Date: Mon, 01 Jun 2020 12:03:37 +0000
-Message-ID: <50643.c636818453@nixpkgs.nixlore.dev>
-In-Reply-To: <50643@nixpkgs.nixlore.dev>
-References: <50643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Preserve environment variables from base image in Docker buildImage
+Date: Mon, 01 Jun 2020 16:08:30 +0000
+Message-ID: <50690.c636951463@nixpkgs.nixlore.dev>
+In-Reply-To: <50690@nixpkgs.nixlore.dev>
+References: <50690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50643#issuecomment-636818453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50690#issuecomment-636951463
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
