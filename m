@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cfssl: module improvements
-Date: Mon, 01 Jun 2020 09:23:43 +0000
-Message-ID: <68834.c636730855@nixpkgs.nixlore.dev>
-In-Reply-To: <68834@nixpkgs.nixlore.dev>
-References: <68834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aggregateModules: fix cross-compilation
+Date: Mon, 01 Jun 2020 09:23:46 +0000
+Message-ID: <68596.c636730885@nixpkgs.nixlore.dev>
+In-Reply-To: <68596@nixpkgs.nixlore.dev>
+References: <68596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68834#issuecomment-636730855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68596#issuecomment-636730885
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
