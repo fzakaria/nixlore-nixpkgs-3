@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdroidserver: fix gradlew-fdroid interpreter
-Date: Mon, 01 Jun 2020 05:24:17 +0000
-Message-ID: <71838.c636619513@nixpkgs.nixlore.dev>
-In-Reply-To: <71838@nixpkgs.nixlore.dev>
-References: <71838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keeperrl: init at 2019-10-21
+Date: Mon, 01 Jun 2020 05:24:27 +0000
+Message-ID: <72051.c636619566@nixpkgs.nixlore.dev>
+In-Reply-To: <72051@nixpkgs.nixlore.dev>
+References: <72051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71838#issuecomment-636619513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72051#issuecomment-636619566
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
