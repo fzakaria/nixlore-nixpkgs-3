@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] RFC #33
-Date: Mon, 01 Jun 2020 11:03:37 +0000
-Message-ID: <46530.c636787670@nixpkgs.nixlore.dev>
-In-Reply-To: <46530@nixpkgs.nixlore.dev>
-References: <46530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] default.nix: More thoroughly explain the macOS upgrade process
+Date: Mon, 01 Jun 2020 16:08:31 +0000
+Message-ID: <46207.c636951484@nixpkgs.nixlore.dev>
+In-Reply-To: <46207@nixpkgs.nixlore.dev>
+References: <46207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46530#issuecomment-636787670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46207#issuecomment-636951484
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
