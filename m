@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: add command line options
-Date: Mon, 01 Jun 2020 09:24:08 +0000
-Message-ID: <64045.c636731109@nixpkgs.nixlore.dev>
-In-Reply-To: <64045@nixpkgs.nixlore.dev>
-References: <64045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add mapDir and mapDirFiles
+Date: Mon, 01 Jun 2020 17:08:39 +0000
+Message-ID: <63871.c636991549@nixpkgs.nixlore.dev>
+In-Reply-To: <63871@nixpkgs.nixlore.dev>
+References: <63871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64045#issuecomment-636731109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63871#issuecomment-636991549
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
