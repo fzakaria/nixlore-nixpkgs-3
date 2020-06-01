@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mspdebug: darwin fixes and enableParallelBuilding
-Date: Mon, 01 Jun 2020 06:24:17 +0000
-Message-ID: <58598.c636637181@nixpkgs.nixlore.dev>
-In-Reply-To: <58598@nixpkgs.nixlore.dev>
-References: <58598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] iso-image: make reproducible by not relying on mcopy's readdir
+Date: Mon, 01 Jun 2020 09:23:41 +0000
+Message-ID: <58694.c636730826@nixpkgs.nixlore.dev>
+In-Reply-To: <58694@nixpkgs.nixlore.dev>
+References: <58694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58598#issuecomment-636637181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58694#issuecomment-636730826
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
