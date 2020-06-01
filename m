@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pykalman: init at 0.9.5
-Date: Mon, 01 Jun 2020 12:03:41 +0000
-Message-ID: <66734.c636818489@nixpkgs.nixlore.dev>
-In-Reply-To: <66734@nixpkgs.nixlore.dev>
-References: <66734@nixpkgs.nixlore.dev>
+Subject: Re: No archive context menu after installing thunar-archive-plugin
+Date: Mon, 01 Jun 2020 12:04:42 +0000
+Message-ID: <66735.c636819023@nixpkgs.nixlore.dev>
+In-Reply-To: <66735@nixpkgs.nixlore.dev>
+References: <66735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66734#issuecomment-636818489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66735#issuecomment-636819023
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
