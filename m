@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging requests: Smath Studio (mono)
-Date: Mon, 01 Jun 2020 11:04:28 +0000
-Message-ID: <72470.c636788132@nixpkgs.nixlore.dev>
-In-Reply-To: <72470@nixpkgs.nixlore.dev>
-References: <72470@nixpkgs.nixlore.dev>
+Subject: Re: Packaging requests: MathMod
+Date: Mon, 01 Jun 2020 11:04:29 +0000
+Message-ID: <72469.c636788146@nixpkgs.nixlore.dev>
+In-Reply-To: <72469@nixpkgs.nixlore.dev>
+References: <72469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72470#issuecomment-636788132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72469#issuecomment-636788146
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
