@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Viber hash mismatch in fixed-output derivation
-Date: Mon, 01 Jun 2020 12:04:40 +0000
-Message-ID: <71766.c636819006@nixpkgs.nixlore.dev>
-In-Reply-To: <71766@nixpkgs.nixlore.dev>
-References: <71766@nixpkgs.nixlore.dev>
+Subject: Re: `nix-channel --update && nix-env -u` caused one package to be replaced with another identically named one
+Date: Mon, 01 Jun 2020 12:04:44 +0000
+Message-ID: <71682.c636819050@nixpkgs.nixlore.dev>
+In-Reply-To: <71682@nixpkgs.nixlore.dev>
+References: <71682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71766#issuecomment-636819006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71682#issuecomment-636819050
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
