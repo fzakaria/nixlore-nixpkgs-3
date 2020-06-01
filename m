@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] deepin.deepin-manual: init at 2.0.19
-Date: Mon, 01 Jun 2020 19:51:49 +0000
-Message-ID: <59953.c637068073@nixpkgs.nixlore.dev>
-In-Reply-To: <59953@nixpkgs.nixlore.dev>
-References: <59953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] binutils, build-fhs-userenv: make use of ld fallback
+Date: Mon, 01 Jun 2020 19:51:53 +0000
+Message-ID: <59595.c637068102@nixpkgs.nixlore.dev>
+In-Reply-To: <59595@nixpkgs.nixlore.dev>
+References: <59595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59953#issuecomment-637068073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59595#issuecomment-637068102
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
