@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Cockpit
-Date: Mon, 01 Jun 2020 05:25:24 +0000
-Message-ID: <38161.c636619810@nixpkgs.nixlore.dev>
-In-Reply-To: <38161@nixpkgs.nixlore.dev>
-References: <38161@nixpkgs.nixlore.dev>
+Subject: Re: Bazel can't find ar
+Date: Mon, 01 Jun 2020 06:25:09 +0000
+Message-ID: <38471.c636637448@nixpkgs.nixlore.dev>
+In-Reply-To: <38471@nixpkgs.nixlore.dev>
+References: <38471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38161#issuecomment-636619810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38471#issuecomment-636637448
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
