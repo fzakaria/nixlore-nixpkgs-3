@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update prl-tools to new version on NixOS
-Date: Mon, 01 Jun 2020 11:04:41 +0000
-Message-ID: <60077.c636788246@nixpkgs.nixlore.dev>
-In-Reply-To: <60077@nixpkgs.nixlore.dev>
-References: <60077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gorun: Init at 2018-04-08
+Date: Mon, 01 Jun 2020 19:51:43 +0000
+Message-ID: <60300.c637068034@nixpkgs.nixlore.dev>
+In-Reply-To: <60300@nixpkgs.nixlore.dev>
+References: <60300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60077#issuecomment-636788246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60300#issuecomment-637068034
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
