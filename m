@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libtcod is missing a pkgconfig declaration
-Date: Mon, 01 Jun 2020 17:09:39 +0000
-Message-ID: <70926.c636992046@nixpkgs.nixlore.dev>
-In-Reply-To: <70926@nixpkgs.nixlore.dev>
-References: <70926@nixpkgs.nixlore.dev>
+Subject: Re: scylladb build produce huge file size.
+Date: Mon, 01 Jun 2020 17:09:42 +0000
+Message-ID: <70825.c636992081@nixpkgs.nixlore.dev>
+In-Reply-To: <70825@nixpkgs.nixlore.dev>
+References: <70825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70926#issuecomment-636992046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70825#issuecomment-636992081
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
