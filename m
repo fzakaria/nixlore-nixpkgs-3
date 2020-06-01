@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Clarify docs for whitelistedLicenses
-Date: Mon, 01 Jun 2020 06:23:59 +0000
-Message-ID: <72075.c636637066@nixpkgs.nixlore.dev>
-In-Reply-To: <72075@nixpkgs.nixlore.dev>
-References: <72075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] composer2nix and phpPackages.language-server: init at 5.4.6
+Date: Mon, 01 Jun 2020 06:24:01 +0000
+Message-ID: <72066.c636637080@nixpkgs.nixlore.dev>
+In-Reply-To: <72066@nixpkgs.nixlore.dev>
+References: <72066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72075#issuecomment-636637066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72066#issuecomment-636637080
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
