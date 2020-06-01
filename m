@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh does not source set-environment when run as a non-login shell
-Date: Mon, 01 Jun 2020 04:25:06 +0000
-Message-ID: <20548.c636605514@nixpkgs.nixlore.dev>
-In-Reply-To: <20548@nixpkgs.nixlore.dev>
-References: <20548@nixpkgs.nixlore.dev>
+Subject: Re: Spam Assassin Server: IPv6 related error in Perl when invoking sa-update
+Date: Mon, 01 Jun 2020 05:25:06 +0000
+Message-ID: <20450.c636619719@nixpkgs.nixlore.dev>
+In-Reply-To: <20450@nixpkgs.nixlore.dev>
+References: <20450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20548#issuecomment-636605514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20450#issuecomment-636619719
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
