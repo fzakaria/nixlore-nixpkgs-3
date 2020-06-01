@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meta issue about kernel configuration
-Date: Mon, 01 Jun 2020 23:20:52 +0000
-Message-ID: <69014.c637176636@nixpkgs.nixlore.dev>
-In-Reply-To: <69014@nixpkgs.nixlore.dev>
-References: <69014@nixpkgs.nixlore.dev>
+Subject: Re: elfutils-0.176 is broken on musl
+Date: Mon, 01 Jun 2020 23:20:55 +0000
+Message-ID: <68699.c637176647@nixpkgs.nixlore.dev>
+In-Reply-To: <68699@nixpkgs.nixlore.dev>
+References: <68699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69014#issuecomment-637176636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68699#issuecomment-637176647
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
