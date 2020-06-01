@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Chili sddm theme
-Date: Mon, 01 Jun 2020 03:24:16 +0000
-Message-ID: <59016.c636592468@nixpkgs.nixlore.dev>
-In-Reply-To: <59016@nixpkgs.nixlore.dev>
-References: <59016@nixpkgs.nixlore.dev>
+Subject: Re: Packaging the Deepin Desktop Environment
+Date: Mon, 01 Jun 2020 03:25:08 +0000
+Message-ID: <59023.c636592686@nixpkgs.nixlore.dev>
+In-Reply-To: <59023@nixpkgs.nixlore.dev>
+References: <59023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59016#issuecomment-636592468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59023#issuecomment-636592686
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
