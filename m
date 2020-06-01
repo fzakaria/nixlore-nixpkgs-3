@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging requests: Clojupyter (jupyter kernel)
-Date: Mon, 01 Jun 2020 11:04:23 +0000
-Message-ID: <72464.c636788087@nixpkgs.nixlore.dev>
-In-Reply-To: <72464@nixpkgs.nixlore.dev>
-References: <72464@nixpkgs.nixlore.dev>
+Subject: Re: Make journald restart unconditionally when it crashes
+Date: Mon, 01 Jun 2020 11:04:24 +0000
+Message-ID: <72510.c636788101@nixpkgs.nixlore.dev>
+In-Reply-To: <72510@nixpkgs.nixlore.dev>
+References: <72510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72464#issuecomment-636788087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72510#issuecomment-636788101
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
