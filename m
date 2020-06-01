@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon image: fetch meta-data everytime in case if something changes
-Date: Mon, 01 Jun 2020 16:08:32 +0000
-Message-ID: <66487.c636951505@nixpkgs.nixlore.dev>
-In-Reply-To: <66487@nixpkgs.nixlore.dev>
-References: <66487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] EC2 instance connect support
+Date: Mon, 01 Jun 2020 16:08:34 +0000
+Message-ID: <66463.c636951537@nixpkgs.nixlore.dev>
+In-Reply-To: <66463@nixpkgs.nixlore.dev>
+References: <66463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66487#issuecomment-636951505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66463#issuecomment-636951537
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
