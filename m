@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP]: initialRamdisk: Use systemd for initrd's /init
-Date: Mon, 01 Jun 2020 03:24:01 +0000
-Message-ID: <74842.c636592405@nixpkgs.nixlore.dev>
-In-Reply-To: <74842@nixpkgs.nixlore.dev>
-References: <74842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] NEW Athame-zsh
+Date: Mon, 01 Jun 2020 03:24:04 +0000
+Message-ID: <74804.c636592415@nixpkgs.nixlore.dev>
+In-Reply-To: <74804@nixpkgs.nixlore.dev>
+References: <74804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74842#issuecomment-636592405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74804#issuecomment-636592415
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
