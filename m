@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qemu_test: disable features that are not needed for tests (closure 641 -> 335.3M)
-Date: Mon, 01 Jun 2020 08:23:10 +0000
-Message-ID: <49403.c636692152@nixpkgs.nixlore.dev>
-In-Reply-To: <49403@nixpkgs.nixlore.dev>
-References: <49403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make-system-tarball.sh: double quote to prevent globbing and word splitting.
+Date: Mon, 01 Jun 2020 17:08:21 +0000
+Message-ID: <49427.c636991237@nixpkgs.nixlore.dev>
+In-Reply-To: <49427@nixpkgs.nixlore.dev>
+References: <49427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49403#issuecomment-636692152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49427#issuecomment-636991237
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
