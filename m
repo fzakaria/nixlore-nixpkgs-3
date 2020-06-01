@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xvfb-run: clean up and update package
-Date: Mon, 01 Jun 2020 03:24:11 +0000
-Message-ID: <74499.c636592449@nixpkgs.nixlore.dev>
-In-Reply-To: <74499@nixpkgs.nixlore.dev>
-References: <74499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Webtorrent source build
+Date: Mon, 01 Jun 2020 03:24:12 +0000
+Message-ID: <74056.c636592451@nixpkgs.nixlore.dev>
+In-Reply-To: <74056@nixpkgs.nixlore.dev>
+References: <74056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74499#issuecomment-636592449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74056#issuecomment-636592451
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
