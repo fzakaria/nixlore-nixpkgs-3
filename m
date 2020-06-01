@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The undervolt module needs warnings
-Date: Mon, 01 Jun 2020 03:25:25 +0000
-Message-ID: <74029.c636592770@nixpkgs.nixlore.dev>
-In-Reply-To: <74029@nixpkgs.nixlore.dev>
-References: <74029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drone-server: init
+Date: Mon, 01 Jun 2020 04:20:29 +0000
+Message-ID: <73971.c636604401@nixpkgs.nixlore.dev>
+In-Reply-To: <73971@nixpkgs.nixlore.dev>
+References: <73971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74029#issuecomment-636592770
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73971#issuecomment-636604401
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+@filalex77 do you want to continue this? i would love to run drone natively on nixos. but in docker is also fine i guess
