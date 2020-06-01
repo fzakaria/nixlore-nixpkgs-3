@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] Set absolute sonames
-Date: Mon, 01 Jun 2020 23:19:42 +0000
-Message-ID: <45105.c637176157@nixpkgs.nixlore.dev>
-In-Reply-To: <45105@nixpkgs.nixlore.dev>
-References: <45105@nixpkgs.nixlore.dev>
+Subject: Re: VLC segfaults on opening of a file
+Date: Mon, 01 Jun 2020 23:20:36 +0000
+Message-ID: <45508.c637176523@nixpkgs.nixlore.dev>
+In-Reply-To: <45508@nixpkgs.nixlore.dev>
+References: <45508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45105#issuecomment-637176157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45508#issuecomment-637176523
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
