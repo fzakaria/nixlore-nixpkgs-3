@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UEFI Boot Option fails to start after fresh 19.03 install
-Date: Mon, 01 Jun 2020 16:09:43 +0000
-Message-ID: <70518.c636952963@nixpkgs.nixlore.dev>
-In-Reply-To: <70518@nixpkgs.nixlore.dev>
-References: <70518@nixpkgs.nixlore.dev>
+Subject: Re: Build fails for python-igraph
+Date: Mon, 01 Jun 2020 17:09:39 +0000
+Message-ID: <70543.c636992048@nixpkgs.nixlore.dev>
+In-Reply-To: <70543@nixpkgs.nixlore.dev>
+References: <70543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70518#issuecomment-636952963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70543#issuecomment-636992048
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
