@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Don't depend `curl-config` when cross-compiling.
-Date: Mon, 01 Jun 2020 05:24:18 +0000
-Message-ID: <61552.c636619518@nixpkgs.nixlore.dev>
-In-Reply-To: <61552@nixpkgs.nixlore.dev>
-References: <61552@nixpkgs.nixlore.dev>
+Subject: Re: zerotierone doesn't leave networks if they are removed from nix config
+Date: Mon, 01 Jun 2020 12:04:32 +0000
+Message-ID: <61079.c636818946@nixpkgs.nixlore.dev>
+In-Reply-To: <61079@nixpkgs.nixlore.dev>
+References: <61079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61552#issuecomment-636619518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61079#issuecomment-636818946
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
