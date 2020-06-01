@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i3lock-fancy crashes if busybox is installed
-Date: Mon, 01 Jun 2020 17:09:50 +0000
-Message-ID: <70162.c636992160@nixpkgs.nixlore.dev>
-In-Reply-To: <70162@nixpkgs.nixlore.dev>
-References: <70162@nixpkgs.nixlore.dev>
+Subject: Re: The `prepatch' of py3status should be updated.
+Date: Mon, 01 Jun 2020 19:52:42 +0000
+Message-ID: <70302.c637068484@nixpkgs.nixlore.dev>
+In-Reply-To: <70302@nixpkgs.nixlore.dev>
+References: <70302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70162#issuecomment-636992160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70302#issuecomment-637068484
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
