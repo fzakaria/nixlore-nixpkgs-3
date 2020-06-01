@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rubygems with native extensions reference /bin/sh directly
-Date: Mon, 01 Jun 2020 06:25:05 +0000
-Message-ID: <73310.c636637424@nixpkgs.nixlore.dev>
-In-Reply-To: <73310@nixpkgs.nixlore.dev>
-References: <73310@nixpkgs.nixlore.dev>
+Subject: Re: Trying to package the sycl branch from llvm
+Date: Mon, 01 Jun 2020 06:25:06 +0000
+Message-ID: <73317.c636637432@nixpkgs.nixlore.dev>
+In-Reply-To: <73317@nixpkgs.nixlore.dev>
+References: <73317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73310#issuecomment-636637424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73317#issuecomment-636637432
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
