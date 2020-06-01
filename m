@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: Matlab
-Date: Mon, 01 Jun 2020 06:25:04 +0000
-Message-ID: <56887.c636637421@nixpkgs.nixlore.dev>
-In-Reply-To: <56887@nixpkgs.nixlore.dev>
-References: <56887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosmocore: add patch to fix darwin build
+Date: Mon, 01 Jun 2020 08:22:58 +0000
+Message-ID: <57038.c636692034@nixpkgs.nixlore.dev>
+In-Reply-To: <57038@nixpkgs.nixlore.dev>
+References: <57038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56887#issuecomment-636637421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57038#issuecomment-636692034
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
