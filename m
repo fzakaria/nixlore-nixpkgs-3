@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] VM test closure checks
-Date: Mon, 01 Jun 2020 06:24:00 +0000
-Message-ID: <70981.c636637073@nixpkgs.nixlore.dev>
-In-Reply-To: <70981@nixpkgs.nixlore.dev>
-References: <70981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pySMART_smartx: init at 0.3.10
+Date: Mon, 01 Jun 2020 06:24:18 +0000
+Message-ID: <70927.c636637187@nixpkgs.nixlore.dev>
+In-Reply-To: <70927@nixpkgs.nixlore.dev>
+References: <70927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70981#issuecomment-636637073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70927#issuecomment-636637187
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
