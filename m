@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.dyndnsc: init at 0.5.1
-Date: Mon, 01 Jun 2020 08:22:55 +0000
-Message-ID: <68663.c636692009@nixpkgs.nixlore.dev>
-In-Reply-To: <68663@nixpkgs.nixlore.dev>
-References: <68663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.openssh: add banner item
+Date: Mon, 01 Jun 2020 08:22:59 +0000
+Message-ID: <68887.c636692039@nixpkgs.nixlore.dev>
+In-Reply-To: <68887@nixpkgs.nixlore.dev>
+References: <68887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68663#issuecomment-636692009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68887#issuecomment-636692039
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
