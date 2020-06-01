@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Preserve environment variables from base image in Docker buildImage
-Date: Mon, 01 Jun 2020 16:08:30 +0000
-Message-ID: <50690.c636951463@nixpkgs.nixlore.dev>
-In-Reply-To: <50690@nixpkgs.nixlore.dev>
-References: <50690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update-users-groups.pl: create intermediate home directories as 0755
+Date: Mon, 01 Jun 2020 17:08:23 +0000
+Message-ID: <50857.c636991276@nixpkgs.nixlore.dev>
+In-Reply-To: <50857@nixpkgs.nixlore.dev>
+References: <50857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50690#issuecomment-636951463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50857#issuecomment-636991276
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
