@@ -1,15 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkShell needs more documentation in the manual
-Date: Wed, 27 May 2020 11:10:58 +0000
-Message-ID: <58624.c634591136@nixpkgs.nixlore.dev>
-In-Reply-To: <58624@nixpkgs.nixlore.dev>
-References: <58624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Chili sddm theme
+Date: Mon, 01 Jun 2020 03:24:16 +0000
+Message-ID: <59016.c636592468@nixpkgs.nixlore.dev>
+In-Reply-To: <59016@nixpkgs.nixlore.dev>
+References: <59016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58624#issuecomment-634591136
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59016#issuecomment-636592468
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any reason to ever use non-native buildInputs, since the derivation is never built and thus there is no build target, but instead the inputs should be working on the 'builder' that invokes the shell?
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
