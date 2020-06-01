@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: 2.94 -> 3.00
-Date: Mon, 01 Jun 2020 10:21:27 +0000
-Message-ID: <88701.c636766097@nixpkgs.nixlore.dev>
-In-Reply-To: <88701@nixpkgs.nixlore.dev>
-References: <88701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add keysmith
+Date: Mon, 01 Jun 2020 11:25:38 +0000
+Message-ID: <88614.rc433180359@nixpkgs.nixlore.dev>
+In-Reply-To: <88614.patch.ab190020439c@nixpkgs.nixlore.dev>
+References: <88614@nixpkgs.nixlore.dev> <88614.patch.ab190020439c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88701#issuecomment-636766097
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88614#discussion_r433180359
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the new version does migrate the `*.torrent` files to a new naming scheme, but that worked for me without a problem.  Perhaps it would be best to discuss your case with upstream.
+> diff --git a/pkgs/tools/security/keysmith/default.nix b/pkgs/tools/security/keysmith/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake extra-cmake-modules ];
+> +
+> +  buildInputs = [ oathToolkit kirigami2 qtquickcontrols2 qtbase ];
+> +
+> +  meta = {
+> +    description = "OTP client for Plasma Mobile and Desktop.";
+
+This shouldn't have a period at the end, as the [contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) state.
