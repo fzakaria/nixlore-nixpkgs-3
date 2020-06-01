@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] plasma-hud: init at 19.10.1
-Date: Mon, 01 Jun 2020 03:24:02 +0000
-Message-ID: <74085.c636592407@nixpkgs.nixlore.dev>
-In-Reply-To: <74085@nixpkgs.nixlore.dev>
-References: <74085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox with extensions and global config
+Date: Mon, 01 Jun 2020 03:24:05 +0000
+Message-ID: <74297.c636592419@nixpkgs.nixlore.dev>
+In-Reply-To: <74297@nixpkgs.nixlore.dev>
+References: <74297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74085#issuecomment-636592407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74297#issuecomment-636592419
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
