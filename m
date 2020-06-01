@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Decide on a single vim plugin infrastructure
-Date: Mon, 01 Jun 2020 04:25:02 +0000
-Message-ID: <56338.c636605495@nixpkgs.nixlore.dev>
-In-Reply-To: <56338@nixpkgs.nixlore.dev>
-References: <56338@nixpkgs.nixlore.dev>
+Subject: Re: cracklib "error loading dictionary"
+Date: Mon, 01 Jun 2020 11:04:42 +0000
+Message-ID: <56179.c636788259@nixpkgs.nixlore.dev>
+In-Reply-To: <56179@nixpkgs.nixlore.dev>
+References: <56179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56338#issuecomment-636605495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56179#issuecomment-636788259
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
