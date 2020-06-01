@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: traefik: ship webui
-Date: Mon, 01 Jun 2020 17:09:27 +0000
-Message-ID: <41378.c636991936@nixpkgs.nixlore.dev>
-In-Reply-To: <41378@nixpkgs.nixlore.dev>
-References: <41378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/etc: sanitize /etc setup script
+Date: Mon, 01 Jun 2020 19:51:35 +0000
+Message-ID: <41276.c637067964@nixpkgs.nixlore.dev>
+In-Reply-To: <41276@nixpkgs.nixlore.dev>
+References: <41276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41378#issuecomment-636991936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41276#issuecomment-637067964
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
