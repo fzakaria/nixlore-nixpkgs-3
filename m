@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Show that we have patches in version?
-Date: Mon, 01 Jun 2020 03:25:27 +0000
-Message-ID: <73228.c636592787@nixpkgs.nixlore.dev>
-In-Reply-To: <73228@nixpkgs.nixlore.dev>
-References: <73228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-container: allow custom nixpkgs path.
+Date: Mon, 01 Jun 2020 04:24:05 +0000
+Message-ID: <73458.c636605255@nixpkgs.nixlore.dev>
+In-Reply-To: <73458@nixpkgs.nixlore.dev>
+References: <73458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73228#issuecomment-636592787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73458#issuecomment-636605255
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
