@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: createRustPackage fails for packages which use the patch feature in Cargo.toml
-Date: Mon, 01 Jun 2020 08:23:45 +0000
-Message-ID: <72859.c636692481@nixpkgs.nixlore.dev>
-In-Reply-To: <72859@nixpkgs.nixlore.dev>
-References: <72859@nixpkgs.nixlore.dev>
+Subject: Re: fsck and mount systemd units fail on multidevice bcachefs filesystem
+Date: Mon, 01 Jun 2020 08:23:52 +0000
+Message-ID: <72970.c636692556@nixpkgs.nixlore.dev>
+In-Reply-To: <72970@nixpkgs.nixlore.dev>
+References: <72970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72859#issuecomment-636692481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72970#issuecomment-636692556
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
