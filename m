@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambootracker: init at 0.4.3
-Date: Mon, 01 Jun 2020 15:55:20 +0000
-Message-ID: <81840.c636936920@nixpkgs.nixlore.dev>
-In-Reply-To: <81840@nixpkgs.nixlore.dev>
-References: <81840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl88x2bu: init at 2020-03-05
+Date: Mon, 01 Jun 2020 16:06:57 +0000
+Message-ID: <82032.c636949632@nixpkgs.nixlore.dev>
+In-Reply-To: <82032@nixpkgs.nixlore.dev>
+References: <82032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81840#issuecomment-636936920
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82032#issuecomment-636949632
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/175
+I just had the same driver missing. Thanks for your PR. Can you please update the rev and sha256. Upstream got updated while this is still waiting for merging. We really need some way to make review for PR faster.
