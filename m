@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lutris: clean up metadata
-Date: Mon, 01 Jun 2020 08:23:55 +0000
-Message-ID: <72921.c636692574@nixpkgs.nixlore.dev>
-In-Reply-To: <72921@nixpkgs.nixlore.dev>
-References: <72921@nixpkgs.nixlore.dev>
+Subject: Re: Update emscriptenPackages.xmlmirror
+Date: Mon, 01 Jun 2020 08:23:56 +0000
+Message-ID: <72909.c636692593@nixpkgs.nixlore.dev>
+In-Reply-To: <72909@nixpkgs.nixlore.dev>
+References: <72909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72921#issuecomment-636692574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72909#issuecomment-636692593
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
