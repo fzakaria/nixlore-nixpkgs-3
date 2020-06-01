@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: gdb: Make target-independent and auto-load-safe-path with a wrapper
-Date: Mon, 01 Jun 2020 03:24:00 +0000
-Message-ID: <74808.c636592401@nixpkgs.nixlore.dev>
-In-Reply-To: <74808@nixpkgs.nixlore.dev>
-References: <74808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP]: initialRamdisk: Use systemd for initrd's /init
+Date: Mon, 01 Jun 2020 03:24:01 +0000
+Message-ID: <74842.c636592405@nixpkgs.nixlore.dev>
+In-Reply-To: <74842@nixpkgs.nixlore.dev>
+References: <74842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74808#issuecomment-636592401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74842#issuecomment-636592405
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
