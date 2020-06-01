@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfssl: 1.3.2 -> 1.3.3
-Date: Mon, 01 Jun 2020 04:24:08 +0000
-Message-ID: <68833.c636605271@nixpkgs.nixlore.dev>
-In-Reply-To: <68833@nixpkgs.nixlore.dev>
-References: <68833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.dyndnsc: init at 0.5.1
+Date: Mon, 01 Jun 2020 08:22:55 +0000
+Message-ID: <68663.c636692009@nixpkgs.nixlore.dev>
+In-Reply-To: <68663@nixpkgs.nixlore.dev>
+References: <68663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68833#issuecomment-636605271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68663#issuecomment-636692009
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
