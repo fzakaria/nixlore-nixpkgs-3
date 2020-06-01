@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elfutils-0.176 is broken on musl
-Date: Mon, 01 Jun 2020 23:20:55 +0000
-Message-ID: <68699.c637176647@nixpkgs.nixlore.dev>
-In-Reply-To: <68699@nixpkgs.nixlore.dev>
-References: <68699@nixpkgs.nixlore.dev>
+Subject: Re: Package `gitfs` doesn't work (needs to write `/var/lib/gitfs`)
+Date: Mon, 01 Jun 2020 23:20:57 +0000
+Message-ID: <68986.c637176657@nixpkgs.nixlore.dev>
+In-Reply-To: <68986@nixpkgs.nixlore.dev>
+References: <68986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68699#issuecomment-637176647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68986#issuecomment-637176657
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
