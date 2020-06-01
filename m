@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: sound: warn about changes to defaults
-Date: Mon, 01 Jun 2020 17:08:28 +0000
-Message-ID: <46490.c636991380@nixpkgs.nixlore.dev>
-In-Reply-To: <46490@nixpkgs.nixlore.dev>
-References: <46490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Feature/git annex remote google
+Date: Mon, 01 Jun 2020 17:08:30 +0000
+Message-ID: <46554.c636991422@nixpkgs.nixlore.dev>
+In-Reply-To: <46554@nixpkgs.nixlore.dev>
+References: <46554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46490#issuecomment-636991380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46554#issuecomment-636991422
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
