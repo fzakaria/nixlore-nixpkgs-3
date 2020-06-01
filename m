@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nftables: iif/oif startup problems
-Date: Mon, 01 Jun 2020 16:09:39 +0000
-Message-ID: <71227.c636952879@nixpkgs.nixlore.dev>
-In-Reply-To: <71227@nixpkgs.nixlore.dev>
-References: <71227@nixpkgs.nixlore.dev>
+Subject: Re: PyWebDAV's davserver binary not working
+Date: Mon, 01 Jun 2020 16:09:40 +0000
+Message-ID: <71209.c636952904@nixpkgs.nixlore.dev>
+In-Reply-To: <71209@nixpkgs.nixlore.dev>
+References: <71209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71227#issuecomment-636952879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71209#issuecomment-636952904
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
