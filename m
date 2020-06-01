@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Netbooting image results in EFI stub: ERROR: Failed to alloc highmem for files
-Date: Mon, 01 Jun 2020 05:25:10 +0000
-Message-ID: <73588.c636619739@nixpkgs.nixlore.dev>
-In-Reply-To: <73588@nixpkgs.nixlore.dev>
-References: <73588@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud not compatible with nginx acme
+Date: Mon, 01 Jun 2020 05:25:11 +0000
+Message-ID: <73585.c636619747@nixpkgs.nixlore.dev>
+In-Reply-To: <73585@nixpkgs.nixlore.dev>
+References: <73585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73588#issuecomment-636619739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73585#issuecomment-636619747
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
