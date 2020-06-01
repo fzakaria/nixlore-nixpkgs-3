@@ -1,15 +1,22 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: logo change isn't complete yet
-Date: Sun, 22 Mar 2020 18:04:56 +0000
-Message-ID: <11305.closed.1584900296@nixpkgs.nixlore.dev>
-In-Reply-To: <11305@nixpkgs.nixlore.dev>
-References: <11305@nixpkgs.nixlore.dev>
+Subject: Re: How to ease/improve PR reviewing process
+Date: Mon, 01 Jun 2020 03:25:04 +0000
+Message-ID: <11166.c636592672@nixpkgs.nixlore.dev>
+In-Reply-To: <11166@nixpkgs.nixlore.dev>
+References: <11166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11305
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11166#issuecomment-636592672
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
