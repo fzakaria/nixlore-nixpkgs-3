@@ -1,15 +1,22 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildkite service fails to start when secrets aren't globally readable
-Date: Mon, 01 Jun 2020 07:02:45 +0000
-Message-ID: <64670.closed.1590994965@nixpkgs.nixlore.dev>
-In-Reply-To: <64670@nixpkgs.nixlore.dev>
-References: <64670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalyr: init at git-20190628
+Date: Mon, 01 Jun 2020 11:03:26 +0000
+Message-ID: <64721.c636787567@nixpkgs.nixlore.dev>
+In-Reply-To: <64721@nixpkgs.nixlore.dev>
+References: <64721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64670
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64721#issuecomment-636787567
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
