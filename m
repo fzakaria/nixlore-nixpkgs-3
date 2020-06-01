@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: php-fpm and nextcloud-setup services fail when nginx is not enabled
-Date: Mon, 01 Jun 2020 23:20:43 +0000
-Message-ID: <69261.c637176574@nixpkgs.nixlore.dev>
-In-Reply-To: <69261@nixpkgs.nixlore.dev>
-References: <69261@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build pim-data-exporter
+Date: Mon, 01 Jun 2020 23:20:47 +0000
+Message-ID: <69188.c637176598@nixpkgs.nixlore.dev>
+In-Reply-To: <69188@nixpkgs.nixlore.dev>
+References: <69188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69261#issuecomment-637176574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69188#issuecomment-637176598
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
