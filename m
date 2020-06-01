@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cura is missing dependency on Qt5 stuff
-Date: Mon, 01 Jun 2020 03:25:07 +0000
-Message-ID: <56039.c636592683@nixpkgs.nixlore.dev>
-In-Reply-To: <56039@nixpkgs.nixlore.dev>
-References: <56039@nixpkgs.nixlore.dev>
+Subject: Re: allowUnfreePredicate steam not working
+Date: Mon, 01 Jun 2020 08:24:06 +0000
+Message-ID: <55678.c636692698@nixpkgs.nixlore.dev>
+In-Reply-To: <55678@nixpkgs.nixlore.dev>
+References: <55678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56039#issuecomment-636592683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55678#issuecomment-636692698
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
