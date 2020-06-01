@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sclack: init at unstable-2019-07-15
-Date: Mon, 01 Jun 2020 05:24:07 +0000
-Message-ID: <72994.c636619459@nixpkgs.nixlore.dev>
-In-Reply-To: <72994@nixpkgs.nixlore.dev>
-References: <72994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chromium: replace update.nix with Python impl
+Date: Mon, 01 Jun 2020 05:24:08 +0000
+Message-ID: <72932.c636619462@nixpkgs.nixlore.dev>
+In-Reply-To: <72932@nixpkgs.nixlore.dev>
+References: <72932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72994#issuecomment-636619459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72932#issuecomment-636619462
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
