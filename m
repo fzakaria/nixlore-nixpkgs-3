@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.timew-report: init at 1.0.2
-Date: Mon, 01 Jun 2020 23:19:46 +0000
-Message-ID: <64240.c637176187@nixpkgs.nixlore.dev>
-In-Reply-To: <64240@nixpkgs.nixlore.dev>
-References: <64240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waifu2x-converter-cpp: 5.2.4 -> 5.3 + OpenCL support
+Date: Mon, 01 Jun 2020 23:28:13 +0000
+Message-ID: <64345.c637178870@nixpkgs.nixlore.dev>
+In-Reply-To: <64345@nixpkgs.nixlore.dev>
+References: <64345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64240#issuecomment-637176187
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64345#issuecomment-637178870
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+Needs a rebase. And upstream is at 5.3.3 now. Also @xzfc's feedback should be incorporated.
