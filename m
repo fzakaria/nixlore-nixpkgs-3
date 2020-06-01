@@ -1,22 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nspin" <nspin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aggregateModules: fix cross-compilation
-Date: Mon, 01 Jun 2020 09:23:46 +0000
-Message-ID: <68596.c636730885@nixpkgs.nixlore.dev>
-In-Reply-To: <68596@nixpkgs.nixlore.dev>
-References: <68596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Docker-related cross-compilation fixes
+Date: Mon, 01 Jun 2020 09:34:19 +0000
+Message-ID: <68900.c636738231@nixpkgs.nixlore.dev>
+In-Reply-To: <68900@nixpkgs.nixlore.dev>
+References: <68900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68596#issuecomment-636730885
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68900#issuecomment-636738231
+X-GitHub-Login: nspin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+(In response to the automatic marking of this PR as stale)
+
+I'm still interested in how cross compilations issues like this one, brought about as a side effect of splicing, are best addressed.
