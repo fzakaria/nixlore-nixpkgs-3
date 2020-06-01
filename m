@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unity3d webgl build module error.
-Date: Mon, 01 Jun 2020 03:25:30 +0000
-Message-ID: <59830.c636592802@nixpkgs.nixlore.dev>
-In-Reply-To: <59830@nixpkgs.nixlore.dev>
-References: <59830@nixpkgs.nixlore.dev>
+Subject: Re: nixos services.restya-board: restya-board-init.service failure
+Date: Mon, 01 Jun 2020 04:25:25 +0000
+Message-ID: <59636.c636605612@nixpkgs.nixlore.dev>
+In-Reply-To: <59636@nixpkgs.nixlore.dev>
+References: <59636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59830#issuecomment-636592802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59636#issuecomment-636605612
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
