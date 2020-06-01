@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jcrben" <jcrben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GIMP: does not reuse already running GIMP instance
-Date: Mon, 01 Jun 2020 19:52:37 +0000
-Message-ID: <36341.c637068441@nixpkgs.nixlore.dev>
-In-Reply-To: <36341@nixpkgs.nixlore.dev>
-References: <36341@nixpkgs.nixlore.dev>
+Subject: Re: Specify Version of Package in Build Inputs
+Date: Mon, 01 Jun 2020 21:36:53 +0000
+Message-ID: <36266.c637123505@nixpkgs.nixlore.dev>
+In-Reply-To: <36266@nixpkgs.nixlore.dev>
+References: <36266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36341#issuecomment-637068441
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36266#issuecomment-637123505
+X-GitHub-Login: jcrben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+@cosarara check out flakes https://www.tweag.io/blog/2020-05-25-flakes/
