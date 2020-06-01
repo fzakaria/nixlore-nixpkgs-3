@@ -1,19 +1,22 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clementine: update to qt5
-Date: Sun, 17 May 2020 09:52:35 +0000
-Message-ID: <58353.c629771593@nixpkgs.nixlore.dev>
-In-Reply-To: <58353@nixpkgs.nixlore.dev>
-References: <58353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustCrate: overridable stdenv, and propagatedBuildInputs
+Date: Mon, 01 Jun 2020 03:24:21 +0000
+Message-ID: <58212.c636592497@nixpkgs.nixlore.dev>
+In-Reply-To: <58212@nixpkgs.nixlore.dev>
+References: <58212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58353#issuecomment-629771593
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58212#issuecomment-636592497
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The binary produced by the derivation says that it is using Qt 4.8.7 (when I run it and click "About Qt..." in the Help menu), even though it's built with `libsForQt5.callPackage`. `ldd -v` on the binary also shows it's linking to Qt 4.8.7 libs, not Qt 5.
-
-I think the dependency on `liblastfm` (which is a Qt4 lib in nixpkgs at the moment, though I am trying to port it to Qt5 now) is pulling in Qt 4.8, and Qt 5 is not pulled in because it is never used in the build. So it seems to me that the only thing this PR does is obscure the fact that the package depends on Qt4.
-
-What do you think?
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
