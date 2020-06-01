@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome nixpkgs documention doesn't explain manual wrapping
-Date: Mon, 01 Jun 2020 06:25:19 +0000
-Message-ID: <73091.c636637501@nixpkgs.nixlore.dev>
-In-Reply-To: <73091@nixpkgs.nixlore.dev>
-References: <73091@nixpkgs.nixlore.dev>
+Subject: Re: Document how to test packages automatically
+Date: Mon, 01 Jun 2020 06:25:21 +0000
+Message-ID: <73076.c636637517@nixpkgs.nixlore.dev>
+In-Reply-To: <73076@nixpkgs.nixlore.dev>
+References: <73076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73091#issuecomment-636637501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73076#issuecomment-636637517
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
