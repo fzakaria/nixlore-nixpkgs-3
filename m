@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt: the default virtual network cannot be removed
-Date: Mon, 01 Jun 2020 05:25:23 +0000
-Message-ID: <73418.c636619805@nixpkgs.nixlore.dev>
-In-Reply-To: <73418@nixpkgs.nixlore.dev>
-References: <73418@nixpkgs.nixlore.dev>
+Subject: Re: [Feature] Implement programs.fish.enableCompletion
+Date: Mon, 01 Jun 2020 05:25:25 +0000
+Message-ID: <73264.c636619815@nixpkgs.nixlore.dev>
+In-Reply-To: <73264@nixpkgs.nixlore.dev>
+References: <73264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73418#issuecomment-636619805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73264#issuecomment-636619815
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
