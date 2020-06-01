@@ -1,15 +1,22 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] systemd: patch to build on musl
-Date: Mon, 04 May 2020 13:44:46 +0000
-Message-ID: <37715.c623472918@nixpkgs.nixlore.dev>
-In-Reply-To: <37715@nixpkgs.nixlore.dev>
-References: <37715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shibboleth-sp: Add Logging Configuration File Option
+Date: Mon, 01 Jun 2020 17:08:40 +0000
+Message-ID: <37708.c636991557@nixpkgs.nixlore.dev>
+In-Reply-To: <37708@nixpkgs.nixlore.dev>
+References: <37708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37715#issuecomment-623472918
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37708#issuecomment-636991557
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92  both `libudev` and `libsystemd` can be built statically I recently discovered.  So they'll probably (hopefully) also be more friendly to build with musl?
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
