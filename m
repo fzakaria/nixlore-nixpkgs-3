@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build libgda on darwin due to itstool error
-Date: Mon, 01 Jun 2020 03:25:23 +0000
-Message-ID: <73762.c636592759@nixpkgs.nixlore.dev>
-In-Reply-To: <73762@nixpkgs.nixlore.dev>
-References: <73762@nixpkgs.nixlore.dev>
+Subject: Re: Autoupgrade fails on laptops with wi-fi
+Date: Mon, 01 Jun 2020 03:25:24 +0000
+Message-ID: <73945.c636592762@nixpkgs.nixlore.dev>
+In-Reply-To: <73945@nixpkgs.nixlore.dev>
+References: <73945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73762#issuecomment-636592759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73945#issuecomment-636592762
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
