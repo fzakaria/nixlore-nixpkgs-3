@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-cli: init at 0.31.0
-Date: Mon, 01 Jun 2020 03:24:07 +0000
-Message-ID: <74718.c636592433@nixpkgs.nixlore.dev>
-In-Reply-To: <74718@nixpkgs.nixlore.dev>
-References: <74718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/physlock: add suspend-then-hibernate to lockOn.suspend units
+Date: Mon, 01 Jun 2020 03:24:09 +0000
+Message-ID: <74589.c636592441@nixpkgs.nixlore.dev>
+In-Reply-To: <74589@nixpkgs.nixlore.dev>
+References: <74589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74718#issuecomment-636592433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74589#issuecomment-636592441
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
