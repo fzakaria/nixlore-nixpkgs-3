@@ -1,15 +1,22 @@
-From: "paraseba" <paraseba@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python ctypes extension fails to build due to purity issues
-Date: Thu, 21 May 2020 15:20:55 +0000
-Message-ID: <56285.c632145954@nixpkgs.nixlore.dev>
-In-Reply-To: <56285@nixpkgs.nixlore.dev>
-References: <56285@nixpkgs.nixlore.dev>
+Subject: Re: Decide on a single vim plugin infrastructure
+Date: Mon, 01 Jun 2020 04:25:02 +0000
+Message-ID: <56338.c636605495@nixpkgs.nixlore.dev>
+In-Reply-To: <56338@nixpkgs.nixlore.dev>
+References: <56338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56285#issuecomment-632145954
-X-GitHub-Login: paraseba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56338#issuecomment-636605495
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm hitting this same problem on python 3.8. I'm also building on aarch64-linux  with `system=armv7l-linux`. Any ideas?
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
