@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] clickhouse: enable for darwin
-Date: Mon, 01 Jun 2020 12:03:39 +0000
-Message-ID: <62843.c636818470@nixpkgs.nixlore.dev>
-In-Reply-To: <62843@nixpkgs.nixlore.dev>
-References: <62843@nixpkgs.nixlore.dev>
+Subject: Re: Support for ZFS Systemd Mount generator
+Date: Mon, 01 Jun 2020 19:52:41 +0000
+Message-ID: <62644.c637068476@nixpkgs.nixlore.dev>
+In-Reply-To: <62644@nixpkgs.nixlore.dev>
+References: <62644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62843#issuecomment-636818470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62644#issuecomment-637068476
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
