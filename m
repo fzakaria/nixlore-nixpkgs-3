@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-metric-learning: init at 0.9.81
-Date: Tue, 26 May 2020 01:09:15 +0000
-Message-ID: <80458.merged.1590455355@nixpkgs.nixlore.dev>
-In-Reply-To: <80458@nixpkgs.nixlore.dev>
-References: <80458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autoPatchelfHook: Support arbitrary paths in runtimeDependencies
+Date: Mon, 01 Jun 2020 05:22:16 +0000
+Message-ID: <80070.closed.1590988936@nixpkgs.nixlore.dev>
+In-Reply-To: <80070@nixpkgs.nixlore.dev>
+References: <80070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80458
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80070
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82fbcf6ac370e16f362b29df3c7babca36bf032a.
+Closed without merging.
