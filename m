@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btrfs raid rootfs timing problem leads to mount fail
-Date: Mon, 01 Jun 2020 03:25:20 +0000
-Message-ID: <74468.c636592744@nixpkgs.nixlore.dev>
-In-Reply-To: <74468@nixpkgs.nixlore.dev>
-References: <74468@nixpkgs.nixlore.dev>
+Subject: Re: Catboost
+Date: Mon, 01 Jun 2020 03:25:21 +0000
+Message-ID: <74395.c636592748@nixpkgs.nixlore.dev>
+In-Reply-To: <74395@nixpkgs.nixlore.dev>
+References: <74395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74468#issuecomment-636592744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74395#issuecomment-636592748
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
