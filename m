@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wyvern: init at 1.4.1
-Date: Mon, 01 Jun 2020 05:24:01 +0000
-Message-ID: <66641.c636619427@nixpkgs.nixlore.dev>
-In-Reply-To: <66641@nixpkgs.nixlore.dev>
-References: <66641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [WIP] autoPatchelfHook: search a valid interpreter, or fail
+Date: Mon, 01 Jun 2020 08:22:47 +0000
+Message-ID: <66620.c636691913@nixpkgs.nixlore.dev>
+In-Reply-To: <66620@nixpkgs.nixlore.dev>
+References: <66620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66641#issuecomment-636619427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66620#issuecomment-636691913
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
