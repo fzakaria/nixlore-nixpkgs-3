@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: munin-cron with ssh transport cannot find ssh
-Date: Mon, 01 Jun 2020 11:04:33 +0000
-Message-ID: <72309.c636788181@nixpkgs.nixlore.dev>
-In-Reply-To: <72309@nixpkgs.nixlore.dev>
-References: <72309@nixpkgs.nixlore.dev>
+Subject: Re: munin-node hardcoded host *
+Date: Mon, 01 Jun 2020 11:04:35 +0000
+Message-ID: <72308.c636788191@nixpkgs.nixlore.dev>
+In-Reply-To: <72308@nixpkgs.nixlore.dev>
+References: <72308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72309#issuecomment-636788181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72308#issuecomment-636788191
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
