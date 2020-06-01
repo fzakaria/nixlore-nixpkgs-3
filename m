@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Maintainers: handle renamed accounts, add more IDs
-Date: Mon, 01 Jun 2020 09:23:47 +0000
-Message-ID: <67774.c636730900@nixpkgs.nixlore.dev>
-In-Reply-To: <67774@nixpkgs.nixlore.dev>
-References: <67774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clonehero: init at 0.23.2.2
+Date: Mon, 01 Jun 2020 11:03:22 +0000
+Message-ID: <67643.c636787548@nixpkgs.nixlore.dev>
+In-Reply-To: <67643@nixpkgs.nixlore.dev>
+References: <67643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67774#issuecomment-636730900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67643#issuecomment-636787548
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
