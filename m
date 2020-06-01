@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add "linter" warning for common unstable fetchpatch URLs
-Date: Mon, 01 Jun 2020 11:04:41 +0000
-Message-ID: <72294.c636788248@nixpkgs.nixlore.dev>
-In-Reply-To: <72294@nixpkgs.nixlore.dev>
-References: <72294@nixpkgs.nixlore.dev>
+Subject: Re: please help: how to pin the kernel version?
+Date: Mon, 01 Jun 2020 11:04:43 +0000
+Message-ID: <72130.c636788266@nixpkgs.nixlore.dev>
+In-Reply-To: <72130@nixpkgs.nixlore.dev>
+References: <72130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72294#issuecomment-636788248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72130#issuecomment-636788266
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
