@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Refactor Synapse plugins, add matrix-synapse-pam
-Date: Mon, 01 Jun 2020 06:24:21 +0000
-Message-ID: <70327.c636637209@nixpkgs.nixlore.dev>
-In-Reply-To: <70327@nixpkgs.nixlore.dev>
-References: <70327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-chili: init at 0.5.5
+Date: Mon, 01 Jun 2020 06:24:26 +0000
+Message-ID: <70495.c636637231@nixpkgs.nixlore.dev>
+In-Reply-To: <70495@nixpkgs.nixlore.dev>
+References: <70495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70327#issuecomment-636637209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495#issuecomment-636637231
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
