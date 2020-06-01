@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: Skip paths excluded by pathsToLink as soon as they are encountered.
-Date: Mon, 01 Jun 2020 03:24:26 +0000
-Message-ID: <60396.c636592521@nixpkgs.nixlore.dev>
-In-Reply-To: <60396@nixpkgs.nixlore.dev>
-References: <60396@nixpkgs.nixlore.dev>
+Subject: Re: Update prl-tools to new version on NixOS
+Date: Mon, 01 Jun 2020 11:04:41 +0000
+Message-ID: <60077.c636788246@nixpkgs.nixlore.dev>
+In-Reply-To: <60077@nixpkgs.nixlore.dev>
+References: <60077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60396#issuecomment-636592521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60077#issuecomment-636788246
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
