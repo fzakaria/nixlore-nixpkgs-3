@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flatpak-builder rofiles-fuse not available, doing without
-Date: Mon, 01 Jun 2020 06:25:02 +0000
-Message-ID: <73325.c636637413@nixpkgs.nixlore.dev>
-In-Reply-To: <73325@nixpkgs.nixlore.dev>
-References: <73325@nixpkgs.nixlore.dev>
+Subject: Re: zathura can't be installed on MacOS
+Date: Mon, 01 Jun 2020 06:25:03 +0000
+Message-ID: <73337.c636637418@nixpkgs.nixlore.dev>
+In-Reply-To: <73337@nixpkgs.nixlore.dev>
+References: <73337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73325#issuecomment-636637413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73337#issuecomment-636637418
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
