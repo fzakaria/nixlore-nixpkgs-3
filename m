@@ -1,15 +1,17 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "tyrion" <tyrion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 4.2.0 -> 5.0.0
-Date: Sat, 30 May 2020 14:48:07 +0000
-Message-ID: <86291.c636340867@nixpkgs.nixlore.dev>
-In-Reply-To: <86291@nixpkgs.nixlore.dev>
-References: <86291@nixpkgs.nixlore.dev>
+Subject: Re: Package request: JabRef 5
+Date: Mon, 01 Jun 2020 08:25:52 +0000
+Message-ID: <86331.c636693631@nixpkgs.nixlore.dev>
+In-Reply-To: <86331@nixpkgs.nixlore.dev>
+References: <86331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86291#issuecomment-636340867
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86331#issuecomment-636693631
+X-GitHub-Login: tyrion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When will this hit master? I'd like to add virtiofsd support and I don't want to work on top of staging.
+I also failed to compile JabRef from source under nixos (not sure if I did something wrong as I am no java expert). Anyway here is how I packaged JabRef 5, using the deb: https://gist.github.com/tyrion/7be8fec894181e881b7b6803d5772b76
+
+I am not sure if this is good enough to be included in nixpkgs. Let me know if you want me to open a PR with this.
