@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] added pythonPackages.tensorboardX
-Date: Mon, 01 Jun 2020 12:03:19 +0000
-Message-ID: <52939.c636818264@nixpkgs.nixlore.dev>
-In-Reply-To: <52939@nixpkgs.nixlore.dev>
-References: <52939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: get rid of libkrb5 in the darwin closure
+Date: Mon, 01 Jun 2020 12:03:25 +0000
+Message-ID: <52591.c636818328@nixpkgs.nixlore.dev>
+In-Reply-To: <52591@nixpkgs.nixlore.dev>
+References: <52591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52939#issuecomment-636818264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52591#issuecomment-636818328
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
