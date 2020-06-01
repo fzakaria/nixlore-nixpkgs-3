@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muon: init at 2019-11-27
-Date: Mon, 01 Jun 2020 03:24:13 +0000
-Message-ID: <74337.c636592458@nixpkgs.nixlore.dev>
-In-Reply-To: <74337@nixpkgs.nixlore.dev>
-References: <74337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssm-agent: 2.0.633.0 -> 2.3.760.0
+Date: Mon, 01 Jun 2020 03:24:14 +0000
+Message-ID: <74384.c636592462@nixpkgs.nixlore.dev>
+In-Reply-To: <74384@nixpkgs.nixlore.dev>
+References: <74384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74337#issuecomment-636592458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74384#issuecomment-636592462
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
