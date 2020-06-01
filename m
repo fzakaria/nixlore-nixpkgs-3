@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egalaxtouch: init at 2.5.9321
-Date: Mon, 01 Jun 2020 23:19:21 +0000
-Message-ID: <65394.c637176015@nixpkgs.nixlore.dev>
-In-Reply-To: <65394@nixpkgs.nixlore.dev>
-References: <65394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbindgen: Disable tests rather than abusing RUSTC_BOOTSTRAP
+Date: Mon, 01 Jun 2020 23:19:22 +0000
+Message-ID: <65303.c637176024@nixpkgs.nixlore.dev>
+In-Reply-To: <65303@nixpkgs.nixlore.dev>
+References: <65303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65394#issuecomment-637176015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65303#issuecomment-637176024
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
