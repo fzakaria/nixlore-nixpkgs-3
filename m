@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Criterion package
-Date: Mon, 01 Jun 2020 08:22:48 +0000
-Message-ID: <44911.c636691918@nixpkgs.nixlore.dev>
-In-Reply-To: <44911@nixpkgs.nixlore.dev>
-References: <44911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lightdm-gtk-greeter: make it overridable by other greeters
+Date: Mon, 01 Jun 2020 16:08:24 +0000
+Message-ID: <44926.c636951334@nixpkgs.nixlore.dev>
+In-Reply-To: <44926@nixpkgs.nixlore.dev>
+References: <44926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44911#issuecomment-636691918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44926#issuecomment-636951334
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
