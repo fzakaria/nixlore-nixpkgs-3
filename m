@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS system misconfiguration: ldconfig -p has exit status 1
-Date: Mon, 01 Jun 2020 16:09:48 +0000
-Message-ID: <35387.c636953067@nixpkgs.nixlore.dev>
-In-Reply-To: <35387@nixpkgs.nixlore.dev>
-References: <35387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] stdenv: inherit `src.meta` to allow moving most of `meta` into `src.meta`
+Date: Mon, 01 Jun 2020 23:19:26 +0000
+Message-ID: <35075.c637176060@nixpkgs.nixlore.dev>
+In-Reply-To: <35075@nixpkgs.nixlore.dev>
+References: <35075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35387#issuecomment-636953067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35075#issuecomment-637176060
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
