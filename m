@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quadrafuzz: init at 0.1.1
-Date: Mon, 01 Jun 2020 07:05:06 +0000
-Message-ID: <74046.c636653168@nixpkgs.nixlore.dev>
-In-Reply-To: <74046@nixpkgs.nixlore.dev>
-References: <74046@nixpkgs.nixlore.dev>
+Subject: Re: mixxx 2.2.2 does not render properly in wayland
+Date: Mon, 01 Jun 2020 08:18:53 +0000
+Message-ID: <73931.closed.1590999533@nixpkgs.nixlore.dev>
+In-Reply-To: <73931@nixpkgs.nixlore.dev>
+References: <73931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74046#issuecomment-636653168
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73931
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone please merge this!  :)
+Closed.
