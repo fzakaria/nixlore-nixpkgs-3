@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libX11 dev-dependency in intel-media-driver causes runtime problems
-Date: Mon, 01 Jun 2020 06:25:10 +0000
-Message-ID: <73236.c636637452@nixpkgs.nixlore.dev>
-In-Reply-To: <73236@nixpkgs.nixlore.dev>
-References: <73236@nixpkgs.nixlore.dev>
+Subject: Re: Help: Bisq, openjdk, libcrypto and gnome2 deps
+Date: Mon, 01 Jun 2020 06:25:13 +0000
+Message-ID: <73246.c636637467@nixpkgs.nixlore.dev>
+In-Reply-To: <73246@nixpkgs.nixlore.dev>
+References: <73246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73236#issuecomment-636637452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73246#issuecomment-636637467
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
