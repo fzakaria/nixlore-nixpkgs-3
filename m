@@ -1,21 +1,22 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Zettlr
-Date: Sat, 30 May 2020 17:36:23 +0000
-Message-ID: <81516.c636361714@nixpkgs.nixlore.dev>
-In-Reply-To: <81516@nixpkgs.nixlore.dev>
-References: <81516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: Add metadata from lutris-unwrapped also to lutris
+Date: Mon, 01 Jun 2020 22:03:11 +0000
+Message-ID: <81107.rc433514490@nixpkgs.nixlore.dev>
+In-Reply-To: <81107.rc395931017@nixpkgs.nixlore.dev>
+References: <81107@nixpkgs.nixlore.dev> <81107.rc395931017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81516#issuecomment-636361714
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81107#discussion_r433514490
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, sorry for the delay.
+> diff --git a/pkgs/applications/misc/lutris/chrootenv.nix b/pkgs/applications/misc/lutris/chrootenv.nix
+> @@ -113,5 +113,13 @@ in buildFHSUserEnv {
+>      mkdir -p $out/share
+>      ln -sf ${lutris-unwrapped}/share/applications $out/share
+>      ln -sf ${lutris-unwrapped}/share/icons $out/share
+> +    ln -s $out/bin/lutris-${lutris-unwrapped.version} $out/bin/lutris
 
-I've tested it now and it runs, however it will crash stating `(zettlr:7902): GLib-GIO-ERROR **: 18:24:05.964: No GSettings schemas are installed on the system` when I click on `Open existing directory` in the top menu. I'm running i3wm, not sure if that's the reason, and I'm not at all well versed in packaging electron-based packages.
-
-Have you encountered this issue?
-
-Thanks again for working on it. :)
+this
