@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: fix steam-run expression
-Date: Mon, 01 Jun 2020 23:19:41 +0000
-Message-ID: <64315.c637176146@nixpkgs.nixlore.dev>
-In-Reply-To: <64315@nixpkgs.nixlore.dev>
-References: <64315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: Add option to save passphrases.
+Date: Mon, 01 Jun 2020 23:19:43 +0000
+Message-ID: <64374.c637176168@nixpkgs.nixlore.dev>
+In-Reply-To: <64374@nixpkgs.nixlore.dev>
+References: <64374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64315#issuecomment-637176146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64374#issuecomment-637176168
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
