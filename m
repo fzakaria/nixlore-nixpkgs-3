@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AppCenter for Pantheon desktop with our Flatpak backend
-Date: Mon, 01 Jun 2020 19:52:48 +0000
-Message-ID: <70214.c637068540@nixpkgs.nixlore.dev>
-In-Reply-To: <70214@nixpkgs.nixlore.dev>
-References: <70214@nixpkgs.nixlore.dev>
+Subject: Re: aws-sdk-cpp does not work with cmake's find_package()
+Date: Mon, 01 Jun 2020 19:52:53 +0000
+Message-ID: <70075.c637068576@nixpkgs.nixlore.dev>
+In-Reply-To: <70075@nixpkgs.nixlore.dev>
+References: <70075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70214#issuecomment-637068540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70075#issuecomment-637068576
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
