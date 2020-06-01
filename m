@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl5.30.0-Gtk2-1 fails to build
-Date: Mon, 01 Jun 2020 16:09:32 +0000
-Message-ID: <70829.c636952749@nixpkgs.nixlore.dev>
-In-Reply-To: <70829@nixpkgs.nixlore.dev>
-References: <70829@nixpkgs.nixlore.dev>
+Subject: Re: haskell.packages.ghc844.Diff: build failed
+Date: Mon, 01 Jun 2020 17:09:24 +0000
+Message-ID: <70961.c636991908@nixpkgs.nixlore.dev>
+In-Reply-To: <70961@nixpkgs.nixlore.dev>
+References: <70961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70829#issuecomment-636952749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70961#issuecomment-636991908
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
