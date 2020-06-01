@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spam Assassin Server: IPv6 related error in Perl when invoking sa-update
-Date: Mon, 01 Jun 2020 05:25:06 +0000
-Message-ID: <20450.c636619719@nixpkgs.nixlore.dev>
-In-Reply-To: <20450@nixpkgs.nixlore.dev>
-References: <20450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] displayManager, windowManager, desktopManager: use extensible option types
+Date: Mon, 01 Jun 2020 19:51:42 +0000
+Message-ID: <20271.c637068023@nixpkgs.nixlore.dev>
+In-Reply-To: <20271@nixpkgs.nixlore.dev>
+References: <20271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20450#issuecomment-636619719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20271#issuecomment-637068023
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
