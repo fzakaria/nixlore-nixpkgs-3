@@ -1,22 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localtimed fails to set time zone
-Date: Mon, 01 Jun 2020 12:04:43 +0000
-Message-ID: <68489.c636819037@nixpkgs.nixlore.dev>
-In-Reply-To: <68489@nixpkgs.nixlore.dev>
-References: <68489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] np2kai: init at 0.86rev22
+Date: Mon, 01 Jun 2020 15:55:19 +0000
+Message-ID: <68328.c636936914@nixpkgs.nixlore.dev>
+In-Reply-To: <68328@nixpkgs.nixlore.dev>
+References: <68328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68489#issuecomment-636819037
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68328#issuecomment-636936914
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/175
