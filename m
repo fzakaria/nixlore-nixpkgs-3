@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildRustCrate: overridable stdenv, and propagatedBuildInputs
-Date: Mon, 01 Jun 2020 03:24:21 +0000
-Message-ID: <58212.c636592497@nixpkgs.nixlore.dev>
-In-Reply-To: <58212@nixpkgs.nixlore.dev>
-References: <58212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/refind: init
+Date: Mon, 01 Jun 2020 04:24:03 +0000
+Message-ID: <58121.c636605244@nixpkgs.nixlore.dev>
+In-Reply-To: <58121@nixpkgs.nixlore.dev>
+References: <58121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58212#issuecomment-636592497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58121#issuecomment-636605244
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
