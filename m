@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bbtools: init at 38.69
-Date: Mon, 01 Jun 2020 08:22:45 +0000
-Message-ID: <70458.c636691886@nixpkgs.nixlore.dev>
-In-Reply-To: <70458@nixpkgs.nixlore.dev>
-References: <70458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: add module option to set users profile picture
+Date: Mon, 01 Jun 2020 08:22:50 +0000
+Message-ID: <70492.c636691942@nixpkgs.nixlore.dev>
+In-Reply-To: <70492@nixpkgs.nixlore.dev>
+References: <70492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70458#issuecomment-636691886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70492#issuecomment-636691942
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
