@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP Python: use NIX_PYTHONPATH everywhere instead of PYTHONPATH
-Date: Mon, 01 Jun 2020 06:24:19 +0000
-Message-ID: <71118.c636637196@nixpkgs.nixlore.dev>
-In-Reply-To: <71118@nixpkgs.nixlore.dev>
-References: <71118@nixpkgs.nixlore.dev>
+Subject: Re: Installed binary with duplicating name not added to path: case of npm.
+Date: Mon, 01 Jun 2020 12:04:30 +0000
+Message-ID: <71315.c636818926@nixpkgs.nixlore.dev>
+In-Reply-To: <71315@nixpkgs.nixlore.dev>
+References: <71315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71118#issuecomment-636637196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71315#issuecomment-636818926
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
