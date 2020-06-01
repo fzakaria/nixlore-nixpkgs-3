@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shuriken: init at 0.5.2
-Date: Mon, 01 Jun 2020 09:23:49 +0000
-Message-ID: <68246.c636730918@nixpkgs.nixlore.dev>
-In-Reply-To: <68246@nixpkgs.nixlore.dev>
-References: <68246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroc-ice: fix on Darwin
+Date: Mon, 01 Jun 2020 09:23:50 +0000
+Message-ID: <68235.c636730938@nixpkgs.nixlore.dev>
+In-Reply-To: <68235@nixpkgs.nixlore.dev>
+References: <68235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68246#issuecomment-636730918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68235#issuecomment-636730938
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
