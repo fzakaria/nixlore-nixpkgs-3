@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: cross compile support
-Date: Mon, 01 Jun 2020 05:24:14 +0000
-Message-ID: <58042.c636619493@nixpkgs.nixlore.dev>
-In-Reply-To: <58042@nixpkgs.nixlore.dev>
-References: <58042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: Add support for the REQUIRE_SIGNIN_VIEW option
+Date: Mon, 01 Jun 2020 06:24:22 +0000
+Message-ID: <57671.c636637215@nixpkgs.nixlore.dev>
+In-Reply-To: <57671@nixpkgs.nixlore.dev>
+References: <57671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58042#issuecomment-636619493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57671#issuecomment-636637215
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
