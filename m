@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove useless dont_clobber_environment.patch for Godot
-Date: Mon, 01 Jun 2020 06:24:12 +0000
-Message-ID: <66349.c636637143@nixpkgs.nixlore.dev>
-In-Reply-To: <66349@nixpkgs.nixlore.dev>
-References: <66349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glm: 0.9.8.5 -> 0.9.9.5
+Date: Mon, 01 Jun 2020 11:03:19 +0000
+Message-ID: <66430.c636787516@nixpkgs.nixlore.dev>
+In-Reply-To: <66430@nixpkgs.nixlore.dev>
+References: <66430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66349#issuecomment-636637143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66430#issuecomment-636787516
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
