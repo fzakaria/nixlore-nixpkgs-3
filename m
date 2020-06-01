@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell: markBrokenVersion results in misleading error location message
-Date: Mon, 01 Jun 2020 12:04:31 +0000
-Message-ID: <71994.c636818939@nixpkgs.nixlore.dev>
-In-Reply-To: <71994@nixpkgs.nixlore.dev>
-References: <71994@nixpkgs.nixlore.dev>
+Subject: Re: wrong merging of kernel "optional" setting
+Date: Mon, 01 Jun 2020 12:04:38 +0000
+Message-ID: <71803.c636818996@nixpkgs.nixlore.dev>
+In-Reply-To: <71803@nixpkgs.nixlore.dev>
+References: <71803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71994#issuecomment-636818939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71803#issuecomment-636818996
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
