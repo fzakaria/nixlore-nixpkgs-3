@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos boot doc: document boot.debug1devices
-Date: Mon, 01 Jun 2020 04:24:19 +0000
-Message-ID: <73350.c636605316@nixpkgs.nixlore.dev>
-In-Reply-To: <73350@nixpkgs.nixlore.dev>
-References: <73350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-docker: handle overrides correctly
+Date: Mon, 01 Jun 2020 04:24:25 +0000
+Message-ID: <73120.c636605343@nixpkgs.nixlore.dev>
+In-Reply-To: <73120@nixpkgs.nixlore.dev>
+References: <73120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73350#issuecomment-636605316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73120#issuecomment-636605343
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
