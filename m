@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ld-wrapper: Use .dylib not .so on Darwin
-Date: Mon, 01 Jun 2020 12:03:32 +0000
-Message-ID: <29317.c636818404@nixpkgs.nixlore.dev>
-In-Reply-To: <29317@nixpkgs.nixlore.dev>
-References: <29317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add new top-level package set for headless packages
+Date: Mon, 01 Jun 2020 16:08:28 +0000
+Message-ID: <29283.c636951416@nixpkgs.nixlore.dev>
+In-Reply-To: <29283@nixpkgs.nixlore.dev>
+References: <29283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29317#issuecomment-636818404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29283#issuecomment-636951416
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
