@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: password-store derivation does not properly allow overriding
-Date: Mon, 01 Jun 2020 05:25:07 +0000
-Message-ID: <73701.c636619723@nixpkgs.nixlore.dev>
-In-Reply-To: <73701@nixpkgs.nixlore.dev>
-References: <73701@nixpkgs.nixlore.dev>
+Subject: Re: Package request: electrode-native
+Date: Mon, 01 Jun 2020 05:25:09 +0000
+Message-ID: <73609.c636619736@nixpkgs.nixlore.dev>
+In-Reply-To: <73609@nixpkgs.nixlore.dev>
+References: <73609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73701#issuecomment-636619723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73609#issuecomment-636619736
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
