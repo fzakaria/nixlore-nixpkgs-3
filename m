@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythia: 8.243 -> 8.301
-Date: Mon, 01 Jun 2020 05:24:19 +0000
-Message-ID: <72622.c636619524@nixpkgs.nixlore.dev>
-In-Reply-To: <72622@nixpkgs.nixlore.dev>
-References: <72622@nixpkgs.nixlore.dev>
+Subject: Re: keepassxc: aborting with `libgcc_s.so.1 must be installed for pthread_cancel to work`
+Date: Mon, 01 Jun 2020 05:25:22 +0000
+Message-ID: <72818.c636619800@nixpkgs.nixlore.dev>
+In-Reply-To: <72818@nixpkgs.nixlore.dev>
+References: <72818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72622#issuecomment-636619524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72818#issuecomment-636619800
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
