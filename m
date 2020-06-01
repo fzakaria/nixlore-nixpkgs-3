@@ -1,15 +1,22 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: zsh does not source set-environment when run as a non-login shell
-Date: Tue, 26 Nov 2019 19:22:56 +0000
-Message-ID: <20548.c558780545@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2020 04:25:06 +0000
+Message-ID: <20548.c636605514@nixpkgs.nixlore.dev>
 In-Reply-To: <20548@nixpkgs.nixlore.dev>
 References: <20548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20548#issuecomment-558780545
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20548#issuecomment-636605514
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've run into this too and only now found the issue.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
