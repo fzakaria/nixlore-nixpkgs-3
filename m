@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texdoc crashing
-Date: Mon, 01 Jun 2020 16:09:25 +0000
-Message-ID: <54286.c636952595@nixpkgs.nixlore.dev>
-In-Reply-To: <54286@nixpkgs.nixlore.dev>
-References: <54286@nixpkgs.nixlore.dev>
+Subject: Re: Cursor sporadically starts drifting on Lenovo T460 (Nub / Trackpoint issue)
+Date: Mon, 01 Jun 2020 17:09:51 +0000
+Message-ID: <54453.c636992169@nixpkgs.nixlore.dev>
+In-Reply-To: <54453@nixpkgs.nixlore.dev>
+References: <54453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54286#issuecomment-636952595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54453#issuecomment-636992169
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
