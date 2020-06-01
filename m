@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add test links
-Date: Mon, 01 Jun 2020 17:08:20 +0000
-Message-ID: <50026.c636991214@nixpkgs.nixlore.dev>
-In-Reply-To: <50026@nixpkgs.nixlore.dev>
-References: <50026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/netdata: Add configDir option
+Date: Mon, 01 Jun 2020 23:19:49 +0000
+Message-ID: <50048.c637176211@nixpkgs.nixlore.dev>
+In-Reply-To: <50048@nixpkgs.nixlore.dev>
+References: <50048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50026#issuecomment-636991214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50048#issuecomment-637176211
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
