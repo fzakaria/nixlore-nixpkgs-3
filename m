@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenHAB: packages and module
-Date: Mon, 01 Jun 2020 03:25:14 +0000
-Message-ID: <55364.c636592716@nixpkgs.nixlore.dev>
-In-Reply-To: <55364@nixpkgs.nixlore.dev>
-References: <55364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bamf: generate bamf-2.index
+Date: Mon, 01 Jun 2020 09:23:37 +0000
+Message-ID: <55470.c636730773@nixpkgs.nixlore.dev>
+In-Reply-To: <55470@nixpkgs.nixlore.dev>
+References: <55470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55364#issuecomment-636592716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55470#issuecomment-636730773
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
