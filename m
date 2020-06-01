@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to test packages automatically
-Date: Mon, 01 Jun 2020 06:25:21 +0000
-Message-ID: <73076.c636637517@nixpkgs.nixlore.dev>
-In-Reply-To: <73076@nixpkgs.nixlore.dev>
-References: <73076@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: the default virtual network cannot be removed
+Date: Mon, 01 Jun 2020 09:43:30 +0000
+Message-ID: <73418.c636743973@nixpkgs.nixlore.dev>
+In-Reply-To: <73418@nixpkgs.nixlore.dev>
+References: <73418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73076#issuecomment-636637517
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73418#issuecomment-636743973
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+This is still an issue.
