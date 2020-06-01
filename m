@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unstable part of version instead of pname
-Date: Mon, 01 Jun 2020 23:20:47 +0000
-Message-ID: <68518.c637176603@nixpkgs.nixlore.dev>
-In-Reply-To: <68518@nixpkgs.nixlore.dev>
-References: <68518@nixpkgs.nixlore.dev>
+Subject: Re: systemctl suspend doesn't work as user
+Date: Mon, 01 Jun 2020 23:20:53 +0000
+Message-ID: <68462.c637176639@nixpkgs.nixlore.dev>
+In-Reply-To: <68462@nixpkgs.nixlore.dev>
+References: <68462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68518#issuecomment-637176603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68462#issuecomment-637176639
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
