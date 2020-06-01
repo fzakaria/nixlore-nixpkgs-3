@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libqb,corosync: update; kronosnet: init at 1.7
-Date: Mon, 01 Jun 2020 03:24:27 +0000
-Message-ID: <56804.c636592527@nixpkgs.nixlore.dev>
-In-Reply-To: <56804@nixpkgs.nixlore.dev>
-References: <56804@nixpkgs.nixlore.dev>
+Subject: Re: package request: Matlab
+Date: Mon, 01 Jun 2020 06:25:04 +0000
+Message-ID: <56887.c636637421@nixpkgs.nixlore.dev>
+In-Reply-To: <56887@nixpkgs.nixlore.dev>
+References: <56887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56804#issuecomment-636592527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56887#issuecomment-636637421
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
