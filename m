@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix binutils on darwin when cross compiling
-Date: Mon, 01 Jun 2020 06:24:04 +0000
-Message-ID: <68399.c636637092@nixpkgs.nixlore.dev>
-In-Reply-To: <68399@nixpkgs.nixlore.dev>
-References: <68399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: expose pepperFlash version option
+Date: Mon, 01 Jun 2020 06:24:27 +0000
+Message-ID: <68148.c636637236@nixpkgs.nixlore.dev>
+In-Reply-To: <68148@nixpkgs.nixlore.dev>
+References: <68148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68399#issuecomment-636637092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68148#issuecomment-636637236
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
