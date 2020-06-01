@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zplug: init at 2.4.2.
-Date: Mon, 01 Jun 2020 09:23:47 +0000
-Message-ID: <66508.c636730907@nixpkgs.nixlore.dev>
-In-Reply-To: <66508@nixpkgs.nixlore.dev>
-References: <66508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rivalcfg: init at 3.6.0
+Date: Mon, 01 Jun 2020 12:03:23 +0000
+Message-ID: <66534.c636818297@nixpkgs.nixlore.dev>
+In-Reply-To: <66534@nixpkgs.nixlore.dev>
+References: <66534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66508#issuecomment-636730907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66534#issuecomment-636818297
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
