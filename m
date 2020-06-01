@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Measure phase metrics in stdenv
-Date: Mon, 01 Jun 2020 12:03:28 +0000
-Message-ID: <45744.c636818360@nixpkgs.nixlore.dev>
-In-Reply-To: <45744@nixpkgs.nixlore.dev>
-References: <45744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freedesktop modules: disable by default
+Date: Mon, 01 Jun 2020 12:03:43 +0000
+Message-ID: <45920.c636818503@nixpkgs.nixlore.dev>
+In-Reply-To: <45920@nixpkgs.nixlore.dev>
+References: <45920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45744#issuecomment-636818360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45920#issuecomment-636818503
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
