@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] firefox-send: init at 3.0.12
-Date: Mon, 01 Jun 2020 19:51:48 +0000
-Message-ID: <63959.c637068062@nixpkgs.nixlore.dev>
-In-Reply-To: <63959@nixpkgs.nixlore.dev>
-References: <63959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: support running the testsuite.
+Date: Mon, 01 Jun 2020 23:19:29 +0000
+Message-ID: <63808.c637176077@nixpkgs.nixlore.dev>
+In-Reply-To: <63808@nixpkgs.nixlore.dev>
+References: <63808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63959#issuecomment-637068062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63808#issuecomment-637176077
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
