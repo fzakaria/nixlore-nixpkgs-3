@@ -1,15 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] WIP: treewide: Always prefix compilers
-Date: Tue, 05 May 2020 14:26:24 +0000
-Message-ID: <44583.c624088088@nixpkgs.nixlore.dev>
-In-Reply-To: <44583@nixpkgs.nixlore.dev>
-References: <44583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] closh init at 0.2.2
+Date: Mon, 01 Jun 2020 06:24:08 +0000
+Message-ID: <44636.c636637113@nixpkgs.nixlore.dev>
+In-Reply-To: <44636@nixpkgs.nixlore.dev>
+References: <44636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44583#issuecomment-624088088
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44636#issuecomment-636637113
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout It's fine. I'll reopen if/when I get back to them.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
