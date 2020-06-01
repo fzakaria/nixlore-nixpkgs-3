@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: snappy does not provide a pkg-config
-Date: Mon, 01 Jun 2020 05:25:29 +0000
-Message-ID: <72179.c636619834@nixpkgs.nixlore.dev>
-In-Reply-To: <72179@nixpkgs.nixlore.dev>
-References: <72179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Clarify docs for whitelistedLicenses
+Date: Mon, 01 Jun 2020 06:23:59 +0000
+Message-ID: <72075.c636637066@nixpkgs.nixlore.dev>
+In-Reply-To: <72075@nixpkgs.nixlore.dev>
+References: <72075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72179#issuecomment-636619834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72075#issuecomment-636637066
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
