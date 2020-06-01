@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cracklib "error loading dictionary"
-Date: Mon, 01 Jun 2020 11:04:42 +0000
-Message-ID: <56179.c636788259@nixpkgs.nixlore.dev>
-In-Reply-To: <56179@nixpkgs.nixlore.dev>
-References: <56179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
+Date: Mon, 01 Jun 2020 12:03:20 +0000
+Message-ID: <56227.c636818269@nixpkgs.nixlore.dev>
+In-Reply-To: <56227@nixpkgs.nixlore.dev>
+References: <56227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56179#issuecomment-636788259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#issuecomment-636818269
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
