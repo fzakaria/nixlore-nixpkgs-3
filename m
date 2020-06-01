@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundlerApp: add support for wildcards [WIP]
-Date: Mon, 01 Jun 2020 19:51:46 +0000
-Message-ID: <64238.c637068050@nixpkgs.nixlore.dev>
-In-Reply-To: <64238@nixpkgs.nixlore.dev>
-References: <64238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: build-rust-crate: fix for binary crate building.
+Date: Mon, 01 Jun 2020 19:51:47 +0000
+Message-ID: <64385.c637068058@nixpkgs.nixlore.dev>
+In-Reply-To: <64385@nixpkgs.nixlore.dev>
+References: <64385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64238#issuecomment-637068050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64385#issuecomment-637068058
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
