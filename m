@@ -1,15 +1,15 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install next package in i686 nixos
-Date: Mon, 01 Jun 2020 20:59:45 +0000
-Message-ID: <70360.c637098788@nixpkgs.nixlore.dev>
-In-Reply-To: <70360@nixpkgs.nixlore.dev>
-References: <70360@nixpkgs.nixlore.dev>
+Subject: Re: AppCenter for Pantheon desktop with our Flatpak backend
+Date: Mon, 01 Jun 2020 23:03:14 +0000
+Message-ID: <70214.c637170643@nixpkgs.nixlore.dev>
+In-Reply-To: <70214@nixpkgs.nixlore.dev>
+References: <70214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70360#issuecomment-637098788
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70214#issuecomment-637170643
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched the netbook to guix otherwise I have no i686 cpus anymore.
+would still be nice
