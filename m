@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker-machine-kvm2: Build fails
-Date: Mon, 01 Jun 2020 19:53:02 +0000
-Message-ID: <69499.c637068647@nixpkgs.nixlore.dev>
-In-Reply-To: <69499@nixpkgs.nixlore.dev>
-References: <69499@nixpkgs.nixlore.dev>
+Subject: Re: ghc-8.6.5 fails to install on aarch64 (Ubuntu 18.04.2 LTS)
+Date: Mon, 01 Jun 2020 19:53:05 +0000
+Message-ID: <69372.c637068675@nixpkgs.nixlore.dev>
+In-Reply-To: <69372@nixpkgs.nixlore.dev>
+References: <69372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69499#issuecomment-637068647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69372#issuecomment-637068675
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
