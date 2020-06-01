@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nudoku: init at 1.0.0
-Date: Mon, 01 Jun 2020 09:23:38 +0000
-Message-ID: <65251.c636730781@nixpkgs.nixlore.dev>
-In-Reply-To: <65251@nixpkgs.nixlore.dev>
-References: <65251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make nixos.stateVersion mandatory
+Date: Mon, 01 Jun 2020 11:03:20 +0000
+Message-ID: <65314.c636787524@nixpkgs.nixlore.dev>
+In-Reply-To: <65314@nixpkgs.nixlore.dev>
+References: <65314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65251#issuecomment-636730781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65314#issuecomment-636787524
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
