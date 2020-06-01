@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.rider: debugger won't start for dotnet project
-Date: Mon, 01 Jun 2020 17:09:23 +0000
-Message-ID: <55435.c636991903@nixpkgs.nixlore.dev>
-In-Reply-To: <55435@nixpkgs.nixlore.dev>
-References: <55435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkdocs-exclude: Init at 1.0.1
+Date: Mon, 01 Jun 2020 19:51:39 +0000
+Message-ID: <55487.c637067995@nixpkgs.nixlore.dev>
+In-Reply-To: <55487@nixpkgs.nixlore.dev>
+References: <55487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55435#issuecomment-636991903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55487#issuecomment-637067995
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
