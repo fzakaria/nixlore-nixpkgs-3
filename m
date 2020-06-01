@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mlmmj: add more list headers
-Date: Mon, 01 Jun 2020 11:03:21 +0000
-Message-ID: <62160.c636787530@nixpkgs.nixlore.dev>
-In-Reply-To: <62160@nixpkgs.nixlore.dev>
-References: <62160@nixpkgs.nixlore.dev>
+Subject: Re: Service request: Signal DBus Service
+Date: Mon, 01 Jun 2020 11:04:18 +0000
+Message-ID: <62102.c636788049@nixpkgs.nixlore.dev>
+In-Reply-To: <62102@nixpkgs.nixlore.dev>
+References: <62102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62160#issuecomment-636787530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62102#issuecomment-636788049
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
