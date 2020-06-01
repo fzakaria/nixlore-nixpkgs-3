@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mendeley 1.19.1 crash
-Date: Mon, 01 Jun 2020 05:25:21 +0000
-Message-ID: <43461.c636619794@nixpkgs.nixlore.dev>
-In-Reply-To: <43461@nixpkgs.nixlore.dev>
-References: <43461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: introduce isBootstrap for conditionals
+Date: Mon, 01 Jun 2020 19:51:34 +0000
+Message-ID: <43439.c637067960@nixpkgs.nixlore.dev>
+In-Reply-To: <43439@nixpkgs.nixlore.dev>
+References: <43439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43461#issuecomment-636619794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43439#issuecomment-637067960
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
