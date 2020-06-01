@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cetch: init at 071796f
-Date: Mon, 01 Jun 2020 06:24:16 +0000
-Message-ID: <71265.c636637176@nixpkgs.nixlore.dev>
-In-Reply-To: <71265@nixpkgs.nixlore.dev>
-References: <71265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP Python: use NIX_PYTHONPATH everywhere instead of PYTHONPATH
+Date: Mon, 01 Jun 2020 06:24:19 +0000
+Message-ID: <71118.c636637196@nixpkgs.nixlore.dev>
+In-Reply-To: <71118@nixpkgs.nixlore.dev>
+References: <71118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71265#issuecomment-636637176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71118#issuecomment-636637196
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
