@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amazon-init: run userdata as a script if it starts with #!
+Subject: Re: [PATCH 0/1] changed CHICKEN_REPOSITORY_PATH to $HOME/lib/chicken/11
 Date: Mon, 01 Jun 2020 12:03:16 +0000
-Message-ID: <67345.c636818232@nixpkgs.nixlore.dev>
-In-Reply-To: <67345@nixpkgs.nixlore.dev>
-References: <67345@nixpkgs.nixlore.dev>
+Message-ID: <67432.c636818224@nixpkgs.nixlore.dev>
+In-Reply-To: <67432@nixpkgs.nixlore.dev>
+References: <67432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67345#issuecomment-636818232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67432#issuecomment-636818224
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
