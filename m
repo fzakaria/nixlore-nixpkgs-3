@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: utsushi fails to scan with ES-60W
-Date: Mon, 01 Jun 2020 16:09:42 +0000
-Message-ID: <71070.c636952945@nixpkgs.nixlore.dev>
-In-Reply-To: <71070@nixpkgs.nixlore.dev>
-References: <71070@nixpkgs.nixlore.dev>
+Subject: Re: applications/editors/mg is broken on darwin
+Date: Mon, 01 Jun 2020 16:09:44 +0000
+Message-ID: <71136.c636952988@nixpkgs.nixlore.dev>
+In-Reply-To: <71136@nixpkgs.nixlore.dev>
+References: <71136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71070#issuecomment-636952945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71136#issuecomment-636952988
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
