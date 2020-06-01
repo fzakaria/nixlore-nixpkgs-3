@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Catboost
-Date: Mon, 01 Jun 2020 03:25:21 +0000
-Message-ID: <74395.c636592748@nixpkgs.nixlore.dev>
-In-Reply-To: <74395@nixpkgs.nixlore.dev>
-References: <74395@nixpkgs.nixlore.dev>
+Subject: Re: Sourcetrail (all versions) is now FOSS
+Date: Mon, 01 Jun 2020 03:25:28 +0000
+Message-ID: <74351.c636592793@nixpkgs.nixlore.dev>
+In-Reply-To: <74351@nixpkgs.nixlore.dev>
+References: <74351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74395#issuecomment-636592748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74351#issuecomment-636592793
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
