@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nilfs-utils: force malloc(0) realloc(0) to be valid
-Date: Mon, 01 Jun 2020 08:22:57 +0000
-Message-ID: <58056.c636692022@nixpkgs.nixlore.dev>
-In-Reply-To: <58056@nixpkgs.nixlore.dev>
-References: <58056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/isync: init
+Date: Mon, 01 Jun 2020 08:22:58 +0000
+Message-ID: <58088.c636692027@nixpkgs.nixlore.dev>
+In-Reply-To: <58088@nixpkgs.nixlore.dev>
+References: <58088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58056#issuecomment-636692022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58088#issuecomment-636692027
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
