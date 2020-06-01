@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kismet:missing kismet_capture binary
-Date: Mon, 01 Jun 2020 12:04:22 +0000
-Message-ID: <30885.c636818838@nixpkgs.nixlore.dev>
-In-Reply-To: <30885@nixpkgs.nixlore.dev>
-References: <30885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a branch-restore.sh script for restoring branches after accidental deletion
+Date: Mon, 01 Jun 2020 16:08:29 +0000
+Message-ID: <30976.c636951440@nixpkgs.nixlore.dev>
+In-Reply-To: <30976@nixpkgs.nixlore.dev>
+References: <30976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30885#issuecomment-636818838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30976#issuecomment-636951440
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
