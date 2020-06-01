@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] color_coded: init at 2017-10-30
-Date: Mon, 01 Jun 2020 17:08:37 +0000
-Message-ID: <33060.c636991529@nixpkgs.nixlore.dev>
-In-Reply-To: <33060@nixpkgs.nixlore.dev>
-References: <33060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sata: support SATA drive timeouts
+Date: Mon, 01 Jun 2020 17:08:42 +0000
+Message-ID: <33095.c636991573@nixpkgs.nixlore.dev>
+In-Reply-To: <33095@nixpkgs.nixlore.dev>
+References: <33095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33060#issuecomment-636991529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33095#issuecomment-636991573
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
