@@ -1,15 +1,22 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fontconfig: 2.12.6 -> 2.13.92
-Date: Fri, 29 May 2020 18:48:55 +0000
-Message-ID: <73795.c636130372@nixpkgs.nixlore.dev>
-In-Reply-To: <73795@nixpkgs.nixlore.dev>
-References: <73795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quadrafuzz: init at 0.1.1
+Date: Mon, 01 Jun 2020 03:24:22 +0000
+Message-ID: <74046.c636592498@nixpkgs.nixlore.dev>
+In-Reply-To: <74046@nixpkgs.nixlore.dev>
+References: <74046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73795#issuecomment-636130372
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74046#issuecomment-636592498
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar As far as I know, the NixOS module will only consider fonts that are installed in the system profile, not ones installed to per-user profiles through `users.users.<name?>.packages`. I might be wrong though, haven't checked that for a while.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
