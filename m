@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x2go server
-Date: Mon, 01 Jun 2020 17:09:37 +0000
-Message-ID: <25253.c636992026@nixpkgs.nixlore.dev>
-In-Reply-To: <25253@nixpkgs.nixlore.dev>
-References: <25253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] nvidia-firmware: init at 325.15 - calling all nvidia users
+Date: Mon, 01 Jun 2020 19:51:41 +0000
+Message-ID: <25075.c637068016@nixpkgs.nixlore.dev>
+In-Reply-To: <25075@nixpkgs.nixlore.dev>
+References: <25075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25253#issuecomment-636992026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25075#issuecomment-637068016
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
