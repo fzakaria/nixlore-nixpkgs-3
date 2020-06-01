@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage does not work with private/ssh dependencies
-Date: Mon, 01 Jun 2020 03:25:15 +0000
-Message-ID: <37010.c636592724@nixpkgs.nixlore.dev>
-In-Reply-To: <37010@nixpkgs.nixlore.dev>
-References: <37010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use non-official branding by default for Pale Moon
+Date: Mon, 01 Jun 2020 08:23:05 +0000
+Message-ID: <36917.c636692103@nixpkgs.nixlore.dev>
+In-Reply-To: <36917@nixpkgs.nixlore.dev>
+References: <36917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37010#issuecomment-636592724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36917#issuecomment-636692103
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
