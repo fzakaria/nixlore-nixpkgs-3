@@ -1,17 +1,16 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sqlite: 3.31.1 -> 3.32.2
-Date: Mon, 01 Jun 2020 23:52:29 +0000
-Message-ID: <89029.r422254187@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2020 23:53:52 +0000
+Message-ID: <89029.c637186357@nixpkgs.nixlore.dev>
 In-Reply-To: <89029@nixpkgs.nixlore.dev>
 References: <89029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89029#pullrequestreview-422254187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89029#issuecomment-637186357
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@GrahamcOfBorg test grafana
+@GrahamcOfBorg test matrix-synapse
