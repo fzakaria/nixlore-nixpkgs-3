@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vixie cron email not accepted by gmail
-Date: Mon, 01 Jun 2020 17:09:25 +0000
-Message-ID: <70562.c636991917@nixpkgs.nixlore.dev>
-In-Reply-To: <70562@nixpkgs.nixlore.dev>
-References: <70562@nixpkgs.nixlore.dev>
+Subject: Re: Add NixOS test for Gnome Flashback
+Date: Mon, 01 Jun 2020 17:09:43 +0000
+Message-ID: <70561.c636992097@nixpkgs.nixlore.dev>
+In-Reply-To: <70561@nixpkgs.nixlore.dev>
+References: <70561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70562#issuecomment-636991917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70561#issuecomment-636992097
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
