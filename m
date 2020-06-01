@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: introduce isBootstrap for conditionals
-Date: Mon, 01 Jun 2020 19:51:34 +0000
-Message-ID: <43439.c637067960@nixpkgs.nixlore.dev>
-In-Reply-To: <43439@nixpkgs.nixlore.dev>
-References: <43439@nixpkgs.nixlore.dev>
+Subject: Re: HDMI output fails after suspend/hibernate using bumblebee and intel-virtual-output
+Date: Mon, 01 Jun 2020 19:52:46 +0000
+Message-ID: <43217.c637068517@nixpkgs.nixlore.dev>
+In-Reply-To: <43217@nixpkgs.nixlore.dev>
+References: <43217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43439#issuecomment-637067960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43217#issuecomment-637068517
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
