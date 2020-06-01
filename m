@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc-8.6.5 fails to install on aarch64 (Ubuntu 18.04.2 LTS)
-Date: Mon, 01 Jun 2020 19:53:05 +0000
-Message-ID: <69372.c637068675@nixpkgs.nixlore.dev>
-In-Reply-To: <69372@nixpkgs.nixlore.dev>
-References: <69372@nixpkgs.nixlore.dev>
+Subject: Re: QEMU segfault when a test VM is interactively started
+Date: Mon, 01 Jun 2020 21:08:14 +0000
+Message-ID: <69158.c637102669@nixpkgs.nixlore.dev>
+In-Reply-To: <69158@nixpkgs.nixlore.dev>
+References: <69158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69372#issuecomment-637068675
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69158#issuecomment-637102669
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+It seems `nixos-run-vms` simply invokes `qemu-kvm`, and wrapping gtk binaries is as simple as https://github.com/NixOS/nixpkgs/pull/89328, so I opened this PR. @nlewo, I'd appreciate if you could test this, as I wasn't able to reproduce this issue locally.
