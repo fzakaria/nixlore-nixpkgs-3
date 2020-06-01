@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] lib: modules: clear documentation of priority overrides hierarchy
-Date: Mon, 01 Jun 2020 08:23:08 +0000
-Message-ID: <69397.c636692137@nixpkgs.nixlore.dev>
-In-Reply-To: <69397@nixpkgs.nixlore.dev>
-References: <69397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systems/parse.nix: use split builtin if available
+Date: Mon, 01 Jun 2020 09:23:17 +0000
+Message-ID: <69361.c636730526@nixpkgs.nixlore.dev>
+In-Reply-To: <69361@nixpkgs.nixlore.dev>
+References: <69361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69397#issuecomment-636692137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69361#issuecomment-636730526
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
