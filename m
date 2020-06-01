@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling gir (gobject-introspection)
-Date: Mon, 01 Jun 2020 08:24:04 +0000
-Message-ID: <72868.c636692667@nixpkgs.nixlore.dev>
-In-Reply-To: <72868@nixpkgs.nixlore.dev>
-References: <72868@nixpkgs.nixlore.dev>
+Subject: Re: Request to package jupyter-contrib-nbextensions
+Date: Mon, 01 Jun 2020 08:24:09 +0000
+Message-ID: <72750.c636692725@nixpkgs.nixlore.dev>
+In-Reply-To: <72750@nixpkgs.nixlore.dev>
+References: <72750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72868#issuecomment-636692667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72750#issuecomment-636692725
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
