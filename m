@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xrdp: allow extra keymap files to be installed
-Date: Mon, 01 Jun 2020 11:03:33 +0000
-Message-ID: <48932.c636787636@nixpkgs.nixlore.dev>
-In-Reply-To: <48932@nixpkgs.nixlore.dev>
-References: <48932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Jack tools
+Date: Mon, 01 Jun 2020 16:08:41 +0000
+Message-ID: <48684.c636951705@nixpkgs.nixlore.dev>
+In-Reply-To: <48684@nixpkgs.nixlore.dev>
+References: <48684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48932#issuecomment-636787636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48684#issuecomment-636951705
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
