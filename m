@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mitigating the JCC Intel erratum
-Date: Mon, 01 Jun 2020 05:25:12 +0000
-Message-ID: <73412.c636619749@nixpkgs.nixlore.dev>
-In-Reply-To: <73412@nixpkgs.nixlore.dev>
-References: <73412@nixpkgs.nixlore.dev>
+Subject: Re: `xrandr` omits a detected Xorg display output
+Date: Mon, 01 Jun 2020 05:25:15 +0000
+Message-ID: <73527.c636619769@nixpkgs.nixlore.dev>
+In-Reply-To: <73527@nixpkgs.nixlore.dev>
+References: <73527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73412#issuecomment-636619749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73527#issuecomment-636619769
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
