@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtc,python.pkgs.libfdt: drop python buildInput
-Date: Mon, 01 Jun 2020 05:24:12 +0000
-Message-ID: <72744.c636619478@nixpkgs.nixlore.dev>
-In-Reply-To: <72744@nixpkgs.nixlore.dev>
-References: <72744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: aws-sdk-cpp: 1.7.90 -> 1.7.217
+Date: Mon, 01 Jun 2020 05:24:13 +0000
+Message-ID: <72716.c636619486@nixpkgs.nixlore.dev>
+In-Reply-To: <72716@nixpkgs.nixlore.dev>
+References: <72716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72744#issuecomment-636619478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72716#issuecomment-636619486
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
