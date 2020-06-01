@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: fcitx sogou pinyin
-Date: Mon, 01 Jun 2020 03:25:26 +0000
-Message-ID: <53085.c636592780@nixpkgs.nixlore.dev>
-In-Reply-To: <53085@nixpkgs.nixlore.dev>
-References: <53085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] patchutils: various fixes
+Date: Mon, 01 Jun 2020 11:41:51 +0000
+Message-ID: <53449.c636807785@nixpkgs.nixlore.dev>
+In-Reply-To: <53449@nixpkgs.nixlore.dev>
+References: <53449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53085#issuecomment-636592780
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53449#issuecomment-636807785
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+How about merging the other changes, without the version bump, since some people seem to have run into issues without them?
