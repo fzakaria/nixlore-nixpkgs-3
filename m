@@ -1,15 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/mptcp: multipath TCP module
-Date: Mon, 01 Jun 2020 12:17:00 +0000
-Message-ID: <59342.c636826144@nixpkgs.nixlore.dev>
-In-Reply-To: <59342@nixpkgs.nixlore.dev>
-References: <59342@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaLegacy304: dead link (again)
+Date: Mon, 01 Jun 2020 23:20:38 +0000
+Message-ID: <59354.c637176537@nixpkgs.nixlore.dev>
+In-Reply-To: <59354@nixpkgs.nixlore.dev>
+References: <59354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59342#issuecomment-636826144
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59354#issuecomment-637176537
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-let me alone bot, I am still on it :)
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
