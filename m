@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] EC2 instance connect support
-Date: Mon, 01 Jun 2020 16:08:34 +0000
-Message-ID: <66463.c636951537@nixpkgs.nixlore.dev>
-In-Reply-To: <66463@nixpkgs.nixlore.dev>
-References: <66463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vistafonts-cht: init
+Date: Mon, 01 Jun 2020 16:08:42 +0000
+Message-ID: <66437.c636951730@nixpkgs.nixlore.dev>
+In-Reply-To: <66437@nixpkgs.nixlore.dev>
+References: <66437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66463#issuecomment-636951537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66437#issuecomment-636951730
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
