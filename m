@@ -1,20 +1,22 @@
-From: "ersinakinci" <ersinakinci@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: nixos: update system.stateVersion disclaimer
-Date: Wed, 27 May 2020 20:30:47 +0000
-Message-ID: <74138.c634922702@nixpkgs.nixlore.dev>
-In-Reply-To: <74138@nixpkgs.nixlore.dev>
-References: <74138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] plasma-hud: init at 19.10.1
+Date: Mon, 01 Jun 2020 03:24:02 +0000
+Message-ID: <74085.c636592407@nixpkgs.nixlore.dev>
+In-Reply-To: <74085@nixpkgs.nixlore.dev>
+References: <74085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74138#issuecomment-634922702
-X-GitHub-Login: ersinakinci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74085#issuecomment-636592407
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created https://github.com/NixOS/nixpkgs/issues/88948 not knowing that this PR already existed.
-
-I think that this PR moves in the right direction, but I would make two suggestions:
-
-1. The updated comment doesn't explain _why_ `stateVersion` should never need to change. OTOH, that setting's description does it quite well: https://github.com/NixOS/nixpkgs/blob/147aded7df024288a387e1dde290f79f964e41bf/nixos/modules/misc/version.nix#L56-L73 Why don't we simply use this description as the comment? IMHO, the description should first be updated to make it a little more beginner-friendly as it assumes a high level of knowledge about NixOS' internal structure (e.g., "You should only bump this option, if you are sure that you can or have migrated all state on your system which is affected by this option").
-2. We should get rid of the "`Did you read the comment?`" parenthetical. At best, it has a bad doc smell--if you have to tell the reader to reread the previous section, there's a more fundamental problem. At worst, it has a somewhat passive-aggressive tone and could even be interpreted as condescending toward the reader.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
