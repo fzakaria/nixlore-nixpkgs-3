@@ -1,15 +1,15 @@
-From: "jcrben" <jcrben@users.noreply.github.com>
+From: "masipcat" <masipcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Specify Version of Package in Build Inputs
-Date: Mon, 01 Jun 2020 21:36:53 +0000
-Message-ID: <36266.c637123505@nixpkgs.nixlore.dev>
-In-Reply-To: <36266@nixpkgs.nixlore.dev>
-References: <36266@nixpkgs.nixlore.dev>
+Subject: Re: Report undeclared gio-unix-2.0 upstream
+Date: Mon, 01 Jun 2020 21:47:50 +0000
+Message-ID: <36468.c637131546@nixpkgs.nixlore.dev>
+In-Reply-To: <36468@nixpkgs.nixlore.dev>
+References: <36468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36266#issuecomment-637123505
-X-GitHub-Login: jcrben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36468#issuecomment-637131546
+X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cosarara check out flakes https://www.tweag.io/blog/2020-05-25-flakes/
+- [ ] squeekboard https://source.puri.sm/Librem5/squeekboard/-/issues/201
