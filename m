@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport: ispc: do not test on the "host" target
-Date: Mon, 01 Jun 2020 08:22:46 +0000
-Message-ID: <70788.c636691903@nixpkgs.nixlore.dev>
-In-Reply-To: <70788@nixpkgs.nixlore.dev>
-References: <70788@nixpkgs.nixlore.dev>
+Subject: Re: perl5.30.0-Gtk2-1 fails to build
+Date: Mon, 01 Jun 2020 16:09:32 +0000
+Message-ID: <70829.c636952749@nixpkgs.nixlore.dev>
+In-Reply-To: <70829@nixpkgs.nixlore.dev>
+References: <70829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70788#issuecomment-636691903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70829#issuecomment-636952749
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
