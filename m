@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] [WIP] Windows Subsystem for Linux
-Date: Mon, 01 Jun 2020 11:11:07 +0000
-Message-ID: <63049.c636791784@nixpkgs.nixlore.dev>
-In-Reply-To: <63049@nixpkgs.nixlore.dev>
-References: <63049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] clickhouse: enable for darwin
+Date: Mon, 01 Jun 2020 12:03:39 +0000
+Message-ID: <62843.c636818470@nixpkgs.nixlore.dev>
+In-Reply-To: <62843@nixpkgs.nixlore.dev>
+References: <62843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63049#issuecomment-636791784
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62843#issuecomment-636818470
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we close this one and hope somebody else picks it up?
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
