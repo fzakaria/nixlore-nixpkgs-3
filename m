@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build pim-data-exporter
-Date: Mon, 01 Jun 2020 23:20:47 +0000
-Message-ID: <69188.c637176598@nixpkgs.nixlore.dev>
-In-Reply-To: <69188@nixpkgs.nixlore.dev>
-References: <69188@nixpkgs.nixlore.dev>
+Subject: Re: Easy wins for the `mono` closure size
+Date: Mon, 01 Jun 2020 23:20:48 +0000
+Message-ID: <69146.c637176609@nixpkgs.nixlore.dev>
+In-Reply-To: <69146@nixpkgs.nixlore.dev>
+References: <69146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69188#issuecomment-637176598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69146#issuecomment-637176609
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
