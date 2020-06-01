@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [request] hyperspace (mastodon client)
-Date: Mon, 01 Jun 2020 08:24:05 +0000
-Message-ID: <57357.c636692689@nixpkgs.nixlore.dev>
-In-Reply-To: <57357@nixpkgs.nixlore.dev>
-References: <57357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
+Date: Mon, 01 Jun 2020 11:03:32 +0000
+Message-ID: <57554.c636787627@nixpkgs.nixlore.dev>
+In-Reply-To: <57554@nixpkgs.nixlore.dev>
+References: <57554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57357#issuecomment-636692689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#issuecomment-636787627
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
