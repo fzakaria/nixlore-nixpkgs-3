@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: handle circular test dependencies
-Date: Mon, 01 Jun 2020 16:09:21 +0000
-Message-ID: <63168.c636952521@nixpkgs.nixlore.dev>
-In-Reply-To: <63168@nixpkgs.nixlore.dev>
-References: <63168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS config option to disable networking entirely
+Date: Mon, 01 Jun 2020 17:08:38 +0000
+Message-ID: <63541.c636991536@nixpkgs.nixlore.dev>
+In-Reply-To: <63541@nixpkgs.nixlore.dev>
+References: <63541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63168#issuecomment-636952521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63541#issuecomment-636991536
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
