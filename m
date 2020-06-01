@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "druimalban" <druimalban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scribusUnstable: PDF import fails
-Date: Mon, 01 Jun 2020 16:09:46 +0000
-Message-ID: <71154.c636953028@nixpkgs.nixlore.dev>
-In-Reply-To: <71154@nixpkgs.nixlore.dev>
-References: <71154@nixpkgs.nixlore.dev>
+Subject: Re: applications/editors/mg is broken on darwin
+Date: Mon, 01 Jun 2020 16:14:39 +0000
+Message-ID: <71136.c636958684@nixpkgs.nixlore.dev>
+In-Reply-To: <71136@nixpkgs.nixlore.dev>
+References: <71136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71154#issuecomment-636953028
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71136#issuecomment-636958684
+X-GitHub-Login: druimalban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+Closing because fixed.
