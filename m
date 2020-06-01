@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentracing-cpp: 1.5.1 -> 1.6.0
-Date: Mon, 01 Jun 2020 05:23:59 +0000
-Message-ID: <71735.c636619412@nixpkgs.nixlore.dev>
-In-Reply-To: <71735@nixpkgs.nixlore.dev>
-References: <71735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdroidserver: fix gradlew-fdroid interpreter
+Date: Mon, 01 Jun 2020 05:24:17 +0000
+Message-ID: <71838.c636619513@nixpkgs.nixlore.dev>
+In-Reply-To: <71838@nixpkgs.nixlore.dev>
+References: <71838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71735#issuecomment-636619412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71838#issuecomment-636619513
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
