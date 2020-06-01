@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add mapDir and mapDirFiles
-Date: Mon, 01 Jun 2020 17:08:39 +0000
-Message-ID: <63871.c636991549@nixpkgs.nixlore.dev>
-In-Reply-To: <63871@nixpkgs.nixlore.dev>
-References: <63871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rust: fix building in debug mode
+Date: Mon, 01 Jun 2020 19:51:44 +0000
+Message-ID: <63666.c637068041@nixpkgs.nixlore.dev>
+In-Reply-To: <63666@nixpkgs.nixlore.dev>
+References: <63666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63871#issuecomment-636991549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63666#issuecomment-637068041
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
