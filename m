@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd-confinement: Fix DynamicUser support
-Date: Mon, 01 Jun 2020 23:19:44 +0000
-Message-ID: <64405.c637176175@nixpkgs.nixlore.dev>
-In-Reply-To: <64405@nixpkgs.nixlore.dev>
-References: <64405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.timew-report: init at 1.0.2
+Date: Mon, 01 Jun 2020 23:19:46 +0000
+Message-ID: <64240.c637176187@nixpkgs.nixlore.dev>
+In-Reply-To: <64240@nixpkgs.nixlore.dev>
+References: <64240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64405#issuecomment-637176175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64240#issuecomment-637176187
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
