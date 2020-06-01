@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: LibreDWG
-Date: Mon, 01 Jun 2020 12:04:41 +0000
-Message-ID: <71192.c636819011@nixpkgs.nixlore.dev>
-In-Reply-To: <71192@nixpkgs.nixlore.dev>
-References: <71192@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackage.blas-ffi: wrong dependency of blas package
+Date: Mon, 01 Jun 2020 12:04:48 +0000
+Message-ID: <71182.c636819080@nixpkgs.nixlore.dev>
+In-Reply-To: <71182@nixpkgs.nixlore.dev>
+References: <71182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71192#issuecomment-636819011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71182#issuecomment-636819080
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
