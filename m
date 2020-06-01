@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox and Linux Kernel can't compile with ccache
-Date: Mon, 01 Jun 2020 06:25:16 +0000
-Message-ID: <73029.c636637485@nixpkgs.nixlore.dev>
-In-Reply-To: <73029@nixpkgs.nixlore.dev>
-References: <73029@nixpkgs.nixlore.dev>
+Subject: Re: wine: clean up versions
+Date: Mon, 01 Jun 2020 06:25:22 +0000
+Message-ID: <72914.c636637523@nixpkgs.nixlore.dev>
+In-Reply-To: <72914@nixpkgs.nixlore.dev>
+References: <72914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73029#issuecomment-636637485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72914#issuecomment-636637523
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
