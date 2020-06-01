@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: icu-config package reports wrong location for --incpkgdatafile
-Date: Mon, 01 Jun 2020 16:09:29 +0000
-Message-ID: <71142.c636952681@nixpkgs.nixlore.dev>
-In-Reply-To: <71142@nixpkgs.nixlore.dev>
-References: <71142@nixpkgs.nixlore.dev>
+Subject: Re: make-disk-image: support for non-kvm hosts
+Date: Mon, 01 Jun 2020 16:09:31 +0000
+Message-ID: <71387.c636952721@nixpkgs.nixlore.dev>
+In-Reply-To: <71387@nixpkgs.nixlore.dev>
+References: <71387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71142#issuecomment-636952681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71387#issuecomment-636952721
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
