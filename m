@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keeperrl: init at 2019-10-21
-Date: Mon, 01 Jun 2020 05:24:27 +0000
-Message-ID: <72051.c636619566@nixpkgs.nixlore.dev>
-In-Reply-To: <72051@nixpkgs.nixlore.dev>
-References: <72051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all firejail local includes should look in /etc/firejail
+Date: Mon, 01 Jun 2020 06:24:03 +0000
+Message-ID: <72004.c636637087@nixpkgs.nixlore.dev>
+In-Reply-To: <72004@nixpkgs.nixlore.dev>
+References: <72004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72051#issuecomment-636619566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72004#issuecomment-636637087
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
