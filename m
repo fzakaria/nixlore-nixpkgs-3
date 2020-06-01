@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] certmgr: 1.6.4 -> 2.0.1, improvements for nixos module
-Date: Mon, 01 Jun 2020 09:23:42 +0000
-Message-ID: <68835.c636730838@nixpkgs.nixlore.dev>
-In-Reply-To: <68835@nixpkgs.nixlore.dev>
-References: <68835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cfssl: module improvements
+Date: Mon, 01 Jun 2020 09:23:43 +0000
+Message-ID: <68834.c636730855@nixpkgs.nixlore.dev>
+In-Reply-To: <68834@nixpkgs.nixlore.dev>
+References: <68834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68835#issuecomment-636730838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68834#issuecomment-636730855
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
