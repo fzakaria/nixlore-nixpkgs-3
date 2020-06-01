@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby-modules bundler-env: support `gemspec` keyword
-Date: Mon, 01 Jun 2020 16:08:38 +0000
-Message-ID: <25737.c636951626@nixpkgs.nixlore.dev>
-In-Reply-To: <25737@nixpkgs.nixlore.dev>
-References: <25737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python: add sitecustomize.py, listen to NIX_PYTHONPATH and NIX_PYTHON_SCRIPT_NAME
+Date: Mon, 01 Jun 2020 23:19:36 +0000
+Message-ID: <25985.c637176123@nixpkgs.nixlore.dev>
+In-Reply-To: <25985@nixpkgs.nixlore.dev>
+References: <25985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25737#issuecomment-636951626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25985#issuecomment-637176123
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
