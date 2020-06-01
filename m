@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all firejail local includes should look in /etc/firejail
-Date: Mon, 01 Jun 2020 06:24:03 +0000
-Message-ID: <72004.c636637087@nixpkgs.nixlore.dev>
-In-Reply-To: <72004@nixpkgs.nixlore.dev>
-References: <72004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: add hook to check against dependencies in a requirements.txt file
+Date: Mon, 01 Jun 2020 06:24:05 +0000
+Message-ID: <71908.c636637094@nixpkgs.nixlore.dev>
+In-Reply-To: <71908@nixpkgs.nixlore.dev>
+References: <71908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72004#issuecomment-636637087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71908#issuecomment-636637094
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
