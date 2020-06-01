@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] initrd-network service: stop networking before stage-2
-Date: Mon, 01 Jun 2020 05:24:02 +0000
-Message-ID: <62297.c636619435@nixpkgs.nixlore.dev>
-In-Reply-To: <62297@nixpkgs.nixlore.dev>
-References: <62297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mlmmj: add more list headers
+Date: Mon, 01 Jun 2020 11:03:21 +0000
+Message-ID: <62160.c636787530@nixpkgs.nixlore.dev>
+In-Reply-To: <62160@nixpkgs.nixlore.dev>
+References: <62160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62297#issuecomment-636619435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62160#issuecomment-636787530
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
