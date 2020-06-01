@@ -1,15 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin: cross compilation of glibc fails
-Date: Mon, 01 Jun 2020 02:44:10 +0000
-Message-ID: <80754.c636583440@nixpkgs.nixlore.dev>
-In-Reply-To: <80754@nixpkgs.nixlore.dev>
-References: <80754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stderred: init at unstable-2017-07-20
+Date: Mon, 01 Jun 2020 05:20:49 +0000
+Message-ID: <80973.c636618679@nixpkgs.nixlore.dev>
+In-Reply-To: <80973@nixpkgs.nixlore.dev>
+References: <80973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80754#issuecomment-636583440
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80973#issuecomment-636618679
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that #83180 is merged, this should be fixed and can be closed, right?
+No longer interested.
