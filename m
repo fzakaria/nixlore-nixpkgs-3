@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] saml2aws: 2.10.0 -> 2.13.0, add darwin to platforms
-Date: Mon, 01 Jun 2020 12:03:36 +0000
-Message-ID: <54119.c636818441@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2020 12:50:22 +0000
+Message-ID: <54119.c636842965@nixpkgs.nixlore.dev>
 In-Reply-To: <54119@nixpkgs.nixlore.dev>
 References: <54119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54119#issuecomment-636818441
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54119#issuecomment-636842965
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+Closing due to inactivity for 1.5 years
