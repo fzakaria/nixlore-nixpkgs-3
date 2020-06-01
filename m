@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/eval-config.nix: Add extraModules parameter for opt-in purity
-Date: Mon, 01 Jun 2020 12:03:34 +0000
-Message-ID: <51850.c636818422@nixpkgs.nixlore.dev>
-In-Reply-To: <51850@nixpkgs.nixlore.dev>
-References: <51850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoPatchelfHook: Use alternative interpreters in multilib envs
+Date: Mon, 01 Jun 2020 12:03:43 +0000
+Message-ID: <51588.c636818502@nixpkgs.nixlore.dev>
+In-Reply-To: <51588@nixpkgs.nixlore.dev>
+References: <51588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51850#issuecomment-636818422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51588#issuecomment-636818502
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
