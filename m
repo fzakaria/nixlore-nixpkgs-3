@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: First call to D-Bus services fail
-Date: Mon, 01 Jun 2020 19:52:55 +0000
-Message-ID: <69788.c637068594@nixpkgs.nixlore.dev>
-In-Reply-To: <69788@nixpkgs.nixlore.dev>
-References: <69788@nixpkgs.nixlore.dev>
+Subject: Re: Rwrapper or some rPackages fail to build on 19.09 branch
+Date: Mon, 01 Jun 2020 19:52:59 +0000
+Message-ID: <69638.c637068628@nixpkgs.nixlore.dev>
+In-Reply-To: <69638@nixpkgs.nixlore.dev>
+References: <69638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69788#issuecomment-637068594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69638#issuecomment-637068628
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
