@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gem-config: add pg_query
-Date: Mon, 01 Jun 2020 04:24:28 +0000
-Message-ID: <72967.c636605360@nixpkgs.nixlore.dev>
-In-Reply-To: <72967@nixpkgs.nixlore.dev>
-References: <72967@nixpkgs.nixlore.dev>
+Subject: Re: pymc3 does not run under nixos
+Date: Mon, 01 Jun 2020 04:25:22 +0000
+Message-ID: <73051.c636605596@nixpkgs.nixlore.dev>
+In-Reply-To: <73051@nixpkgs.nixlore.dev>
+References: <73051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72967#issuecomment-636605360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73051#issuecomment-636605596
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
