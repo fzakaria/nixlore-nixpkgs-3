@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video-transcoding: init at 0.25.2
-Date: Mon, 01 Jun 2020 03:24:29 +0000
-Message-ID: <69102.c636592533@nixpkgs.nixlore.dev>
-In-Reply-To: <69102@nixpkgs.nixlore.dev>
-References: <69102@nixpkgs.nixlore.dev>
+Subject: Re: wafHook imports python2
+Date: Mon, 01 Jun 2020 05:25:30 +0000
+Message-ID: <69305.c636619838@nixpkgs.nixlore.dev>
+In-Reply-To: <69305@nixpkgs.nixlore.dev>
+References: <69305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69102#issuecomment-636592533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69305#issuecomment-636619838
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
