@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 28.9.1 -> 28.9.3
-Date: Mon, 01 Jun 2020 15:55:21 +0000
-Message-ID: <87868.c636936934@nixpkgs.nixlore.dev>
-In-Reply-To: <87868@nixpkgs.nixlore.dev>
-References: <87868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webbrowser: init at 29.0.0rc1
+Date: Mon, 01 Jun 2020 16:37:14 +0000
+Message-ID: <88012.c636975248@nixpkgs.nixlore.dev>
+In-Reply-To: <88012@nixpkgs.nixlore.dev>
+References: <88012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87868#issuecomment-636936934
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88012#issuecomment-636975248
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/175
+Hello, the fork has a default configuration and doesn't use official branding, it actually tries do not appear as a palemoon fork, so replacing things in the default config should be ok.
+And I fixed this stupid mistake, thank you ! As you may all have noticed, I'm regularly doing those, I am still a beginner ;)
+NOW I suppose it should be good ?
