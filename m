@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/mptcp: multipath TCP module
-Date: Mon, 01 Jun 2020 12:03:19 +0000
-Message-ID: <59342.c636818265@nixpkgs.nixlore.dev>
-In-Reply-To: <59342@nixpkgs.nixlore.dev>
-References: <59342@nixpkgs.nixlore.dev>
+Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
+Date: Mon, 01 Jun 2020 12:04:34 +0000
+Message-ID: <59364.c636818960@nixpkgs.nixlore.dev>
+In-Reply-To: <59364@nixpkgs.nixlore.dev>
+References: <59364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59342#issuecomment-636818265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-636818960
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
