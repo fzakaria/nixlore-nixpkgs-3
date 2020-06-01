@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot change UI language in firefox and thunderbird
-Date: Mon, 01 Jun 2020 08:24:01 +0000
-Message-ID: <30962.c636692645@nixpkgs.nixlore.dev>
-In-Reply-To: <30962@nixpkgs.nixlore.dev>
-References: <30962@nixpkgs.nixlore.dev>
+Subject: Re: kismet:missing kismet_capture binary
+Date: Mon, 01 Jun 2020 12:04:22 +0000
+Message-ID: <30885.c636818838@nixpkgs.nixlore.dev>
+In-Reply-To: <30885@nixpkgs.nixlore.dev>
+References: <30885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30962#issuecomment-636692645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30885#issuecomment-636818838
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
