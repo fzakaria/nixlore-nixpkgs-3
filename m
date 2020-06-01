@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/airsonic: Fix user configuration
-Date: Mon, 01 Jun 2020 05:24:20 +0000
-Message-ID: <68219.c636619531@nixpkgs.nixlore.dev>
-In-Reply-To: <68219@nixpkgs.nixlore.dev>
-References: <68219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix binutils on darwin when cross compiling
+Date: Mon, 01 Jun 2020 06:24:04 +0000
+Message-ID: <68399.c636637092@nixpkgs.nixlore.dev>
+In-Reply-To: <68399@nixpkgs.nixlore.dev>
+References: <68399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68219#issuecomment-636619531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68399#issuecomment-636637092
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
