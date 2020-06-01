@@ -1,22 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jeffutter" <jeffutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: AWS CLI version 2
-Date: Mon, 01 Jun 2020 20:04:28 +0000
-Message-ID: <80956.c637073754@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2020 21:38:39 +0000
+Message-ID: <80956.c637125448@nixpkgs.nixlore.dev>
 In-Reply-To: <80956@nixpkgs.nixlore.dev>
 References: <80956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80956#issuecomment-637073754
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80956#issuecomment-637125448
+X-GitHub-Login: jeffutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey, I'm pretty new to nix here. Does anyone have any suggestions on how to use @dhess 's code with home-manager until the official package gets updated?
+Thanks for the help. Sorry I'm a little dense here and I realize this isn't a support forum, if there is somewhere better to ask this question I'd be glad to take it elsewhere.
 
-This can be done using an overlay:
-https://nixos.wiki/wiki/Overlays
+I can't seem to get it to work as an overlay. I put dhess' code in `~/.config/nix/overlays/awscli/default.nix`
 
-I would just create something like a `awscli.nix` in or local overlay directory and follow the example in wiki article, but substituting the code from above.
+and have this in my `~/.config/nix/default.nix`: 
+```
+self: super: {
+  awscli = super.callPackage ./awscli { };
+}
+```
 
-Another option would be to just open a PR where you do the changes and merge it into master (although this won't be an immediate change)
+but when I `home-manager build` I get:
+
+```
+error: infinite recursion encountered, at undefined position
+error: infinite recursion encountered, at undefined position
+```
+
+I'm sure I don't really understand how overlays work.
