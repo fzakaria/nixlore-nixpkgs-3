@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: set broadcast address
-Date: Mon, 01 Jun 2020 11:03:30 +0000
-Message-ID: <45003.c636787603@nixpkgs.nixlore.dev>
-In-Reply-To: <45003@nixpkgs.nixlore.dev>
-References: <45003@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.adb (Android Debug Bridge) fails to build
+Date: Mon, 01 Jun 2020 19:53:00 +0000
+Message-ID: <45037.c637068634@nixpkgs.nixlore.dev>
+In-Reply-To: <45037@nixpkgs.nixlore.dev>
+References: <45037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45003#issuecomment-636787603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45037#issuecomment-637068634
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
