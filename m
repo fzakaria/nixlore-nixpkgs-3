@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xrandrHeads doesnt seem to work (maybe nvidia related)
-Date: Mon, 01 Jun 2020 11:04:44 +0000
-Message-ID: <72250.c636788277@nixpkgs.nixlore.dev>
-In-Reply-To: <72250@nixpkgs.nixlore.dev>
-References: <72250@nixpkgs.nixlore.dev>
+Subject: Re: AMI release for 19.09
+Date: Mon, 01 Jun 2020 12:04:21 +0000
+Message-ID: <72132.c636818831@nixpkgs.nixlore.dev>
+In-Reply-To: <72132@nixpkgs.nixlore.dev>
+References: <72132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72250#issuecomment-636788277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72132#issuecomment-636818831
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
