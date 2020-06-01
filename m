@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix description for services.kubernetes.addonManager.enable
-Date: Mon, 01 Jun 2020 06:24:09 +0000
-Message-ID: <71448.c636637122@nixpkgs.nixlore.dev>
-In-Reply-To: <71448@nixpkgs.nixlore.dev>
-References: <71448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hadoop: do not trigger cmake hook for maven deps derivation
+Date: Mon, 01 Jun 2020 06:24:11 +0000
+Message-ID: <71475.c636637139@nixpkgs.nixlore.dev>
+In-Reply-To: <71475@nixpkgs.nixlore.dev>
+References: <71475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71448#issuecomment-636637122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71475#issuecomment-636637139
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
