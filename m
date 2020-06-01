@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] [WIP] Windows Subsystem for Linux
-Date: Mon, 01 Jun 2020 09:24:17 +0000
-Message-ID: <63049.c636731216@nixpkgs.nixlore.dev>
-In-Reply-To: <63049@nixpkgs.nixlore.dev>
-References: <63049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpssh: init at 1.3.3
+Date: Mon, 01 Jun 2020 11:03:22 +0000
+Message-ID: <62662.c636787543@nixpkgs.nixlore.dev>
+In-Reply-To: <62662@nixpkgs.nixlore.dev>
+References: <62662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63049#issuecomment-636731216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62662#issuecomment-636787543
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
