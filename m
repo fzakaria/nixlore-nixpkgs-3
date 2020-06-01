@@ -1,15 +1,22 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clonehero: init at 0.23.2.2
-Date: Mon, 01 Jun 2020 12:33:17 +0000
-Message-ID: <67643.c636834497@nixpkgs.nixlore.dev>
-In-Reply-To: <67643@nixpkgs.nixlore.dev>
-References: <67643@nixpkgs.nixlore.dev>
+Subject: Re: Installer ISO stuck in stage1 when booted from (micro) SD card
+Date: Mon, 01 Jun 2020 19:52:40 +0000
+Message-ID: <67821.c637068466@nixpkgs.nixlore.dev>
+In-Reply-To: <67821@nixpkgs.nixlore.dev>
+References: <67821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67643#issuecomment-636834497
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67821#issuecomment-637068466
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would still like to get this merged in. I was just waiting on others to verify the package and review the changes. v.23.2.2 is out now, so I'll push an update.
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
