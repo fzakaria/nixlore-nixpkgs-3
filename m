@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Clarify nixos-test screenshot name.
-Date: Mon, 01 Jun 2020 04:24:09 +0000
-Message-ID: <71123.c636605275@nixpkgs.nixlore.dev>
-In-Reply-To: <71123@nixpkgs.nixlore.dev>
-References: <71123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.gnome3-flashback: init
+Date: Mon, 01 Jun 2020 04:24:23 +0000
+Message-ID: <71212.c636605333@nixpkgs.nixlore.dev>
+In-Reply-To: <71212@nixpkgs.nixlore.dev>
+References: <71212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71123#issuecomment-636605275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71212#issuecomment-636605333
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
