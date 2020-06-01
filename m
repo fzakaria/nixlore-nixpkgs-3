@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.wily: init at 1.12.2
-Date: Mon, 01 Jun 2020 23:19:27 +0000
-Message-ID: <64393.c637176062@nixpkgs.nixlore.dev>
-In-Reply-To: <64393@nixpkgs.nixlore.dev>
-References: <64393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waifu2x-converter-cpp: 5.2.4 -> 5.3 + OpenCL support
+Date: Mon, 01 Jun 2020 23:19:33 +0000
+Message-ID: <64345.c637176103@nixpkgs.nixlore.dev>
+In-Reply-To: <64345@nixpkgs.nixlore.dev>
+References: <64345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64393#issuecomment-637176062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64345#issuecomment-637176103
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
