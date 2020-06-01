@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Feature/git annex remote google
-Date: Mon, 01 Jun 2020 17:08:30 +0000
-Message-ID: <46554.c636991422@nixpkgs.nixlore.dev>
-In-Reply-To: <46554@nixpkgs.nixlore.dev>
-References: <46554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd: Add thin-provisioning-tools binaries
+Date: Mon, 01 Jun 2020 17:08:31 +0000
+Message-ID: <46541.c636991459@nixpkgs.nixlore.dev>
+In-Reply-To: <46541@nixpkgs.nixlore.dev>
+References: <46541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46554#issuecomment-636991422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46541#issuecomment-636991459
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
