@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sd-image-aarch64: update deprecated option
-Date: Mon, 01 Jun 2020 19:51:40 +0000
-Message-ID: <65609.c637068005@nixpkgs.nixlore.dev>
-In-Reply-To: <65609@nixpkgs.nixlore.dev>
-References: <65609@nixpkgs.nixlore.dev>
+Subject: Re: Bacula module doesn't allow Autochanger
+Date: Mon, 01 Jun 2020 19:52:59 +0000
+Message-ID: <65805.c637068625@nixpkgs.nixlore.dev>
+In-Reply-To: <65805@nixpkgs.nixlore.dev>
+References: <65805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65609#issuecomment-637068005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65805#issuecomment-637068625
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
