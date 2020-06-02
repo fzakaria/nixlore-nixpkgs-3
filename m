@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Control+letter doesn't work in terminal
-Date: Tue, 02 Jun 2020 20:10:44 +0000
-Message-ID: <62092.c637779409@nixpkgs.nixlore.dev>
-In-Reply-To: <62092@nixpkgs.nixlore.dev>
-References: <62092@nixpkgs.nixlore.dev>
+Subject: Re: Abstract services.foo.database?
+Date: Tue, 02 Jun 2020 20:10:45 +0000
+Message-ID: <62073.c637779422@nixpkgs.nixlore.dev>
+In-Reply-To: <62073@nixpkgs.nixlore.dev>
+References: <62073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62092#issuecomment-637779409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62073#issuecomment-637779422
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
