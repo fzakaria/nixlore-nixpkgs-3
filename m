@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide middle-ground overlay between pkgsMusl and pkgsStatic
-Date: Tue, 02 Jun 2020 21:10:42 +0000
-Message-ID: <61575.c637808596@nixpkgs.nixlore.dev>
-In-Reply-To: <61575@nixpkgs.nixlore.dev>
-References: <61575@nixpkgs.nixlore.dev>
+Subject: Re: docker-machine-xhyve 0.4.0 was just released
+Date: Tue, 02 Jun 2020 21:10:45 +0000
+Message-ID: <61601.c637808621@nixpkgs.nixlore.dev>
+In-Reply-To: <61601@nixpkgs.nixlore.dev>
+References: <61601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-637808596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61601#issuecomment-637808621
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
