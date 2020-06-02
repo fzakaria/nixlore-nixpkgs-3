@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd enable user-unit globally
-Date: Tue, 02 Jun 2020 10:10:55 +0000
-Message-ID: <23714.c637438542@nixpkgs.nixlore.dev>
-In-Reply-To: <23714@nixpkgs.nixlore.dev>
-References: <23714@nixpkgs.nixlore.dev>
+Subject: Re: Inconsistent handling of JAVA_HOME across our various java expressions
+Date: Tue, 02 Jun 2020 11:10:30 +0000
+Message-ID: <23557.c637466789@nixpkgs.nixlore.dev>
+In-Reply-To: <23557@nixpkgs.nixlore.dev>
+References: <23557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23714#issuecomment-637438542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23557#issuecomment-637466789
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
