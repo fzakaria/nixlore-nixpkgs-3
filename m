@@ -1,13 +1,13 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "00-matt" <00-matt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxqt-config-monitor is not working
-Date: Mon, 01 Jun 2020 23:42:55 +0000
-Message-ID: <69315.closed.1591054975@nixpkgs.nixlore.dev>
-In-Reply-To: <69315@nixpkgs.nixlore.dev>
-References: <69315@nixpkgs.nixlore.dev>
+Subject: Re: docker-machine-kvm2: Build fails
+Date: Tue, 02 Jun 2020 08:31:46 +0000
+Message-ID: <69499.closed.1591086706@nixpkgs.nixlore.dev>
+In-Reply-To: <69499@nixpkgs.nixlore.dev>
+References: <69499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69315
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69499
+X-GitHub-Login: 00-matt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
