@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider adding validation to container (host)names
-Date: Tue, 02 Jun 2020 09:10:49 +0000
-Message-ID: <66663.c637405384@nixpkgs.nixlore.dev>
-In-Reply-To: <66663@nixpkgs.nixlore.dev>
-References: <66663@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit fails behind proxy
+Date: Tue, 02 Jun 2020 09:10:54 +0000
+Message-ID: <66614.c637405435@nixpkgs.nixlore.dev>
+In-Reply-To: <66614@nixpkgs.nixlore.dev>
+References: <66614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66663#issuecomment-637405384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66614#issuecomment-637405435
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
