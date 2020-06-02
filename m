@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of "darwin.usr-include"
-Date: Tue, 02 Jun 2020 06:10:57 +0000
-Message-ID: <26010.c637300951@nixpkgs.nixlore.dev>
-In-Reply-To: <26010@nixpkgs.nixlore.dev>
-References: <26010@nixpkgs.nixlore.dev>
+Subject: Re: the bundle command doesn't work with the rake package
+Date: Tue, 02 Jun 2020 07:10:48 +0000
+Message-ID: <25623.c637338351@nixpkgs.nixlore.dev>
+In-Reply-To: <25623@nixpkgs.nixlore.dev>
+References: <25623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26010#issuecomment-637300951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25623#issuecomment-637338351
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
