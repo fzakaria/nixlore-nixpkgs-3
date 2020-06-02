@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish shell segfaults trying to run script in a NixOS docker
-Date: Tue, 02 Jun 2020 23:10:53 +0000
-Message-ID: <59357.c637854468@nixpkgs.nixlore.dev>
-In-Reply-To: <59357@nixpkgs.nixlore.dev>
-References: <59357@nixpkgs.nixlore.dev>
+Subject: Re: remove -msse2 flag from haskell vector for current GHC head onwards
+Date: Tue, 02 Jun 2020 23:10:56 +0000
+Message-ID: <59291.c637854479@nixpkgs.nixlore.dev>
+In-Reply-To: <59291@nixpkgs.nixlore.dev>
+References: <59291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59357#issuecomment-637854468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59291#issuecomment-637854479
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
