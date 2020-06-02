@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python package build input executables not in PATH in development mode shell
-Date: Tue, 02 Jun 2020 18:10:47 +0000
-Message-ID: <59257.c637717155@nixpkgs.nixlore.dev>
-In-Reply-To: <59257@nixpkgs.nixlore.dev>
-References: <59257@nixpkgs.nixlore.dev>
+Subject: Re: Multipath TCP
+Date: Tue, 02 Jun 2020 19:10:33 +0000
+Message-ID: <59301.c637750483@nixpkgs.nixlore.dev>
+In-Reply-To: <59301@nixpkgs.nixlore.dev>
+References: <59301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59257#issuecomment-637717155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59301#issuecomment-637750483
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
