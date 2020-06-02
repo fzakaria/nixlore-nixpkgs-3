@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cyrus-imap
-Date: Tue, 02 Jun 2020 15:10:48 +0000
-Message-ID: <54012.c637605677@nixpkgs.nixlore.dev>
-In-Reply-To: <54012@nixpkgs.nixlore.dev>
-References: <54012@nixpkgs.nixlore.dev>
+Subject: Re: iso: error nixos-install with nur packages
+Date: Tue, 02 Jun 2020 16:10:50 +0000
+Message-ID: <53582.c637655460@nixpkgs.nixlore.dev>
+In-Reply-To: <53582@nixpkgs.nixlore.dev>
+References: <53582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54012#issuecomment-637605677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53582#issuecomment-637655460
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
