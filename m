@@ -1,15 +1,25 @@
-From: "kolloch" <kolloch@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustCrate should support nix-shell features
-Date: Tue, 02 Jun 2020 10:14:19 +0000
-Message-ID: <37945.c637440081@nixpkgs.nixlore.dev>
-In-Reply-To: <37945@nixpkgs.nixlore.dev>
-References: <37945@nixpkgs.nixlore.dev>
+Subject: Re: Packaging up libpostal
+Date: Tue, 02 Jun 2020 11:10:58 +0000
+Message-ID: <38024.c637467094@nixpkgs.nixlore.dev>
+In-Reply-To: <38024@nixpkgs.nixlore.dev>
+References: <38024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37945#issuecomment-637440081
-X-GitHub-Login: kolloch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38024#issuecomment-637467094
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main question is where the right place for this functionality is. Making progress in nixpkgs is more challenging. @andir is working on shell support in crate2nix: https://github.com/kolloch/crate2nix/pull/135
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
