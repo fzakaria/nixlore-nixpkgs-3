@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Eddie - OpenVPN GUI for AirVPN
-Date: Tue, 02 Jun 2020 01:49:02 +0000
-Message-ID: <68890.c637219190@nixpkgs.nixlore.dev>
-In-Reply-To: <68890@nixpkgs.nixlore.dev>
-References: <68890@nixpkgs.nixlore.dev>
+Subject: Re: Oh My Fish for Fish shell
+Date: Tue, 02 Jun 2020 01:49:04 +0000
+Message-ID: <68886.c637219203@nixpkgs.nixlore.dev>
+In-Reply-To: <68886@nixpkgs.nixlore.dev>
+References: <68886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68890#issuecomment-637219190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68886#issuecomment-637219203
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
