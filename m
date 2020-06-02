@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List-generations and rollback to any configuration
-Date: Mon, 01 Jun 2020 05:25:13 +0000
-Message-ID: <24374.c636619757@nixpkgs.nixlore.dev>
-In-Reply-To: <24374@nixpkgs.nixlore.dev>
-References: <24374@nixpkgs.nixlore.dev>
+Subject: Re: Have git ask password in the terminal as the default option.
+Date: Tue, 02 Jun 2020 02:49:10 +0000
+Message-ID: <24311.c637237565@nixpkgs.nixlore.dev>
+In-Reply-To: <24311@nixpkgs.nixlore.dev>
+References: <24311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24374#issuecomment-636619757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24311#issuecomment-637237565
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
