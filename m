@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package tests
-Date: Mon, 01 Jun 2020 06:25:17 +0000
-Message-ID: <27604.c636637491@nixpkgs.nixlore.dev>
-In-Reply-To: <27604@nixpkgs.nixlore.dev>
-References: <27604@nixpkgs.nixlore.dev>
+Subject: Re: Cuda-8.0 derivation does not build
+Date: Tue, 02 Jun 2020 02:49:00 +0000
+Message-ID: <27913.c637237493@nixpkgs.nixlore.dev>
+In-Reply-To: <27913@nixpkgs.nixlore.dev>
+References: <27913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27604#issuecomment-636637491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27913#issuecomment-637237493
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
