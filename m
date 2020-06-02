@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.vim-instant-markdown: init at 2019-09-06
-Date: Sat, 30 May 2020 12:30:45 +0000
-Message-ID: <78579.c636324664@nixpkgs.nixlore.dev>
-In-Reply-To: <78579@nixpkgs.nixlore.dev>
-References: <78579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile: disable parallel building for reproducibility
+Date: Tue, 02 Jun 2020 12:35:41 +0000
+Message-ID: <78778.c637513059@nixpkgs.nixlore.dev>
+In-Reply-To: <78778@nixpkgs.nixlore.dev>
+References: <78778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78579#issuecomment-636324664
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78778#issuecomment-637513059
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rework your PR. It now has a merge conflict after PR https://github.com/NixOS/nixpkgs/pull/89184 has been merged
+I could still reproduce the issue with the latest release of Guile. I've sent a follow-up mail to their issue tracker since it also occurs when using Guix.
