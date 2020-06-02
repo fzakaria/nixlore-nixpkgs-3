@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error message does not display option names correctly when path contains a "."
-Date: Tue, 02 Jun 2020 13:10:45 +0000
-Message-ID: <65659.c637532138@nixpkgs.nixlore.dev>
-In-Reply-To: <65659@nixpkgs.nixlore.dev>
-References: <65659@nixpkgs.nixlore.dev>
+Subject: Re: Can not add additional cross Systems via overlays
+Date: Tue, 02 Jun 2020 13:10:46 +0000
+Message-ID: <65589.c637532151@nixpkgs.nixlore.dev>
+In-Reply-To: <65589@nixpkgs.nixlore.dev>
+References: <65589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65659#issuecomment-637532138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65589#issuecomment-637532151
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
