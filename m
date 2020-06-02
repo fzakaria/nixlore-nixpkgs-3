@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong Nix expression URL for rxvt_unicode-with-plugins
-Date: Tue, 02 Jun 2020 02:49:06 +0000
-Message-ID: <68202.c637237538@nixpkgs.nixlore.dev>
-In-Reply-To: <68202@nixpkgs.nixlore.dev>
-References: <68202@nixpkgs.nixlore.dev>
+Subject: Re: perlPackages.GlibObjectIntrospection seems to be broken
+Date: Tue, 02 Jun 2020 02:49:13 +0000
+Message-ID: <68116.c637237586@nixpkgs.nixlore.dev>
+In-Reply-To: <68116@nixpkgs.nixlore.dev>
+References: <68116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68202#issuecomment-637237538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68116#issuecomment-637237586
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
