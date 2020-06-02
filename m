@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: determine duplicate packages in closure during evaluation
-Date: Tue, 02 Jun 2020 08:10:35 +0000
-Message-ID: <25430.c637369805@nixpkgs.nixlore.dev>
-In-Reply-To: <25430@nixpkgs.nixlore.dev>
-References: <25430@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request - Wireless Regulatory Domain
+Date: Tue, 02 Jun 2020 08:10:37 +0000
+Message-ID: <25378.c637369823@nixpkgs.nixlore.dev>
+In-Reply-To: <25378@nixpkgs.nixlore.dev>
+References: <25378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25430#issuecomment-637369805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25378#issuecomment-637369823
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
