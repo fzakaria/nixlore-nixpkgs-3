@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLD linker does not have required nixpkgs wrapper script and flags
-Date: Tue, 02 Jun 2020 12:10:47 +0000
-Message-ID: <24744.c637499892@nixpkgs.nixlore.dev>
-In-Reply-To: <24744@nixpkgs.nixlore.dev>
-References: <24744@nixpkgs.nixlore.dev>
+Subject: Re: Cannot run xpra using Xdummy in parallel with desktop X environment
+Date: Tue, 02 Jun 2020 14:10:48 +0000
+Message-ID: <24652.c637568841@nixpkgs.nixlore.dev>
+In-Reply-To: <24652@nixpkgs.nixlore.dev>
+References: <24652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24744#issuecomment-637499892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24652#issuecomment-637568841
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
