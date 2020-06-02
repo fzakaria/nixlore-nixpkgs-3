@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Network problems after resume from Suspend to ram
-Date: Tue, 02 Jun 2020 01:49:15 +0000
-Message-ID: <66268.c637219256@nixpkgs.nixlore.dev>
-In-Reply-To: <66268@nixpkgs.nixlore.dev>
-References: <66268@nixpkgs.nixlore.dev>
+Subject: Re: Documentation bug or incomplete check for python shellHook development mode
+Date: Tue, 02 Jun 2020 02:48:51 +0000
+Message-ID: <66460.c637237444@nixpkgs.nixlore.dev>
+In-Reply-To: <66460@nixpkgs.nixlore.dev>
+References: <66460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66268#issuecomment-637219256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66460#issuecomment-637237444
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
