@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.mkDerivation: can't override stdenv
-Date: Tue, 02 Jun 2020 12:10:53 +0000
-Message-ID: <66267.c637499949@nixpkgs.nixlore.dev>
-In-Reply-To: <66267@nixpkgs.nixlore.dev>
-References: <66267@nixpkgs.nixlore.dev>
+Subject: Re: Doc: use authentic example for cherry-picking for stable
+Date: Tue, 02 Jun 2020 12:10:55 +0000
+Message-ID: <66207.c637499968@nixpkgs.nixlore.dev>
+In-Reply-To: <66207@nixpkgs.nixlore.dev>
+References: <66207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66267#issuecomment-637499949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66207#issuecomment-637499968
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
