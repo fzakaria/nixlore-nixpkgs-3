@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: basic.target reached before home directory is mounted with dm-crypt
-Date: Tue, 02 Jun 2020 18:10:49 +0000
-Message-ID: <62814.c637717175@nixpkgs.nixlore.dev>
-In-Reply-To: <62814@nixpkgs.nixlore.dev>
-References: <62814@nixpkgs.nixlore.dev>
+Subject: Re: syncthing-gtk fails to start (ValueError: Namespace Notify not available)
+Date: Tue, 02 Jun 2020 18:10:50 +0000
+Message-ID: <62747.c637717185@nixpkgs.nixlore.dev>
+In-Reply-To: <62747@nixpkgs.nixlore.dev>
+References: <62747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62814#issuecomment-637717175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62747#issuecomment-637717185
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
