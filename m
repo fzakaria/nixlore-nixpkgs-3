@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser: install fails due to missing noscript xpi
-Date: Tue, 02 Jun 2020 01:48:53 +0000
-Message-ID: <64360.c637219138@nixpkgs.nixlore.dev>
-In-Reply-To: <64360@nixpkgs.nixlore.dev>
-References: <64360@nixpkgs.nixlore.dev>
+Subject: Re: Create a package for Rubinius.
+Date: Tue, 02 Jun 2020 02:49:11 +0000
+Message-ID: <64457.c637237570@nixpkgs.nixlore.dev>
+In-Reply-To: <64457@nixpkgs.nixlore.dev>
+References: <64457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64360#issuecomment-637219138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-637237570
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
