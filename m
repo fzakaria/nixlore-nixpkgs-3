@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-jsonrpc-server bad checksum in 19.03
-Date: Tue, 02 Jun 2020 15:10:50 +0000
-Message-ID: <64485.c637605698@nixpkgs.nixlore.dev>
-In-Reply-To: <64485@nixpkgs.nixlore.dev>
-References: <64485@nixpkgs.nixlore.dev>
+Subject: Re: pydot_ng tests fail
+Date: Tue, 02 Jun 2020 15:10:53 +0000
+Message-ID: <64461.c637605734@nixpkgs.nixlore.dev>
+In-Reply-To: <64461@nixpkgs.nixlore.dev>
+References: <64461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64485#issuecomment-637605698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64461#issuecomment-637605734
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
