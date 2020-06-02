@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nixos-generate-config
-Date: Tue, 02 Jun 2020 17:10:50 +0000
-Message-ID: <54174.c637687464@nixpkgs.nixlore.dev>
-In-Reply-To: <54174@nixpkgs.nixlore.dev>
-References: <54174@nixpkgs.nixlore.dev>
+Subject: Re: Just updated, display-manager crashes on boot
+Date: Tue, 02 Jun 2020 22:10:51 +0000
+Message-ID: <54088.c637832757@nixpkgs.nixlore.dev>
+In-Reply-To: <54088@nixpkgs.nixlore.dev>
+References: <54088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54174#issuecomment-637687464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54088#issuecomment-637832757
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
