@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC 8.8.1 haskell package set refers to undefined variables
-Date: Tue, 02 Jun 2020 01:48:55 +0000
-Message-ID: <68879.c637219149@nixpkgs.nixlore.dev>
-In-Reply-To: <68879@nixpkgs.nixlore.dev>
-References: <68879@nixpkgs.nixlore.dev>
+Subject: Re: Package request: djv
+Date: Tue, 02 Jun 2020 01:48:56 +0000
+Message-ID: <68937.c637219157@nixpkgs.nixlore.dev>
+In-Reply-To: <68937@nixpkgs.nixlore.dev>
+References: <68937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68879#issuecomment-637219149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68937#issuecomment-637219157
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
