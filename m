@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-provider-lxd: init at 2019-04-03
-Date: Tue, 02 Jun 2020 01:48:13 +0000
-Message-ID: <60706.c637218947@nixpkgs.nixlore.dev>
-In-Reply-To: <60706@nixpkgs.nixlore.dev>
-References: <60706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtorrent-ps, libtorrent-ps: init at 1.1-37c9d4b
+Date: Tue, 02 Jun 2020 02:47:50 +0000
+Message-ID: <60982.c637237118@nixpkgs.nixlore.dev>
+In-Reply-To: <60982@nixpkgs.nixlore.dev>
+References: <60982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60706#issuecomment-637218947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60982#issuecomment-637237118
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
