@@ -1,21 +1,15 @@
-From: "flyfloh" <flyfloh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forked-daapd: init at 27.2
-Date: Mon, 01 Jun 2020 20:00:22 +0000
-Message-ID: <85550.c637071906@nixpkgs.nixlore.dev>
-In-Reply-To: <85550@nixpkgs.nixlore.dev>
-References: <85550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bioconductor packages: 3.8 -> 3.10, update R packages, other fixes
+Date: Tue, 02 Jun 2020 07:33:57 +0000
+Message-ID: <85522.c637349919@nixpkgs.nixlore.dev>
+In-Reply-To: <85522@nixpkgs.nixlore.dev>
+References: <85522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85550#issuecomment-637071906
-X-GitHub-Login: flyfloh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85522#issuecomment-637349919
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've now:
-
- * rewritten the module to the style described in RFC42
- * made spotify support optional (it relies on the non-free libspotify)
- * added a test that tries to start the service and checks whether something is reachable on the port
-
-Unfortunately checks are failing in the pipeline. Can someone help me understand what it is that fails?
+@timsears said "would attempt to meet the requested changes if the target was clearer". Then I went out of my way to say what changes are required in https://github.com/NixOS/nixpkgs/pull/85522#issuecomment-625716684, but the effect has been zilch. What a waste of time. :-( I'm closing this PR for now. If anyone wants to pick up the baton, please don't hesitate to submit your changes in a new PR.
