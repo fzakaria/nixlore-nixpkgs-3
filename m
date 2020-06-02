@@ -1,16 +1,25 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: passwd doesn't set the password in the installer.
-Date: Tue, 20 Aug 2019 20:13:37 +0000
-Message-ID: <7489.c523176295@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2020 07:10:58 +0000
+Message-ID: <7489.c637338450@nixpkgs.nixlore.dev>
 In-Reply-To: <7489@nixpkgs.nixlore.dev>
 References: <7489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7489#issuecomment-523176295
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7489#issuecomment-637338450
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not as far as I know.
-I very much like @andrewufrank's suggestions though!
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
