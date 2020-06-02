@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: viber -- wrong sha256
-Date: Tue, 02 Jun 2020 07:10:42 +0000
-Message-ID: <67185.c637338289@nixpkgs.nixlore.dev>
-In-Reply-To: <67185@nixpkgs.nixlore.dev>
-References: <67185@nixpkgs.nixlore.dev>
+Subject: Re: pants: No module named 'wheel.install'
+Date: Tue, 02 Jun 2020 07:10:47 +0000
+Message-ID: <67122.c637338334@nixpkgs.nixlore.dev>
+In-Reply-To: <67122@nixpkgs.nixlore.dev>
+References: <67122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67185#issuecomment-637338289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67122#issuecomment-637338334
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
