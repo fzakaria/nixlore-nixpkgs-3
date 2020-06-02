@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxappearance-gtk3 crashes under wayland: invalid cast from 'GdkWaylandDisplay' to 'GdkX11Display'
-Date: Tue, 02 Jun 2020 05:11:03 +0000
-Message-ID: <67697.c637278401@nixpkgs.nixlore.dev>
-In-Reply-To: <67697@nixpkgs.nixlore.dev>
-References: <67697@nixpkgs.nixlore.dev>
+Subject: Re: nixos/luksroot: GPG Smartcard support does not work with nixops
+Date: Tue, 02 Jun 2020 05:11:04 +0000
+Message-ID: <67690.c637278411@nixpkgs.nixlore.dev>
+In-Reply-To: <67690@nixpkgs.nixlore.dev>
+References: <67690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67697#issuecomment-637278401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67690#issuecomment-637278411
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
