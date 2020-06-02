@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild switch` spends too much time checking ACME certs
-Date: Tue, 02 Jun 2020 17:10:41 +0000
-Message-ID: <62958.c637687386@nixpkgs.nixlore.dev>
-In-Reply-To: <62958@nixpkgs.nixlore.dev>
-References: <62958@nixpkgs.nixlore.dev>
+Subject: Re: Enable grub debug output by default
+Date: Tue, 02 Jun 2020 17:10:55 +0000
+Message-ID: <62905.c637687512@nixpkgs.nixlore.dev>
+In-Reply-To: <62905@nixpkgs.nixlore.dev>
+References: <62905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62958#issuecomment-637687386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62905#issuecomment-637687512
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
