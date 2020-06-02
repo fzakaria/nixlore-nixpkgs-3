@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: dont inconditionnally include glibc
-Date: Mon, 01 Jun 2020 12:03:29 +0000
-Message-ID: <44538.c636818373@nixpkgs.nixlore.dev>
-In-Reply-To: <44538@nixpkgs.nixlore.dev>
-References: <44538@nixpkgs.nixlore.dev>
+Subject: Re: springboot run with Invalid value for MonthOfYear[jarsigner error]
+Date: Tue, 02 Jun 2020 01:48:58 +0000
+Message-ID: <44304.c637219173@nixpkgs.nixlore.dev>
+In-Reply-To: <44304@nixpkgs.nixlore.dev>
+References: <44304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44538#issuecomment-636818373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44304#issuecomment-637219173
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
