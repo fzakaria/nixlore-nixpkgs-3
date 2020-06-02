@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: duplicity: newly-enabled tests all fail
-Date: Tue, 02 Jun 2020 15:10:32 +0000
-Message-ID: <64416.c637605497@nixpkgs.nixlore.dev>
-In-Reply-To: <64416@nixpkgs.nixlore.dev>
-References: <64416@nixpkgs.nixlore.dev>
+Subject: Re: pyspark fails: `SyntaxError: invalid syntax`
+Date: Tue, 02 Jun 2020 15:10:38 +0000
+Message-ID: <64358.c637605572@nixpkgs.nixlore.dev>
+In-Reply-To: <64358@nixpkgs.nixlore.dev>
+References: <64358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64416#issuecomment-637605497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64358#issuecomment-637605572
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
