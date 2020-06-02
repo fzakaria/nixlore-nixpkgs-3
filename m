@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 19.03: stable nvidia driver doesn't build with kernel 5.2.x (pkgs.linuxPackages_latest)
-Date: Tue, 02 Jun 2020 05:11:19 +0000
-Message-ID: <67482.c637278549@nixpkgs.nixlore.dev>
-In-Reply-To: <67482@nixpkgs.nixlore.dev>
-References: <67482@nixpkgs.nixlore.dev>
+Subject: Re: Decouple GNOME Shell from gnome-session
+Date: Tue, 02 Jun 2020 05:11:20 +0000
+Message-ID: <67546.c637278565@nixpkgs.nixlore.dev>
+In-Reply-To: <67546@nixpkgs.nixlore.dev>
+References: <67546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67482#issuecomment-637278549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67546#issuecomment-637278565
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
