@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document: bridged nixos-container to get IP via DHCP
-Date: Tue, 02 Jun 2020 18:10:36 +0000
-Message-ID: <62131.c637717061@nixpkgs.nixlore.dev>
-In-Reply-To: <62131@nixpkgs.nixlore.dev>
-References: <62131@nixpkgs.nixlore.dev>
+Subject: Re: Upgrading the latest bootable Azure image to stable requires stepping, results in broken image
+Date: Tue, 02 Jun 2020 19:10:38 +0000
+Message-ID: <62228.c637750525@nixpkgs.nixlore.dev>
+In-Reply-To: <62228@nixpkgs.nixlore.dev>
+References: <62228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62131#issuecomment-637717061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62228#issuecomment-637750525
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
