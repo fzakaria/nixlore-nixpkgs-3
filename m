@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tla-bin
-Date: Tue, 02 Jun 2020 22:10:41 +0000
-Message-ID: <61208.c637832703@nixpkgs.nixlore.dev>
-In-Reply-To: <61208@nixpkgs.nixlore.dev>
-References: <61208@nixpkgs.nixlore.dev>
+Subject: Re: gfortran: many versions
+Date: Tue, 02 Jun 2020 22:10:44 +0000
+Message-ID: <61130.c637832718@nixpkgs.nixlore.dev>
+In-Reply-To: <61130@nixpkgs.nixlore.dev>
+References: <61130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61208#issuecomment-637832703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61130#issuecomment-637832718
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
