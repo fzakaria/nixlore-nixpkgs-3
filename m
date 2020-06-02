@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: copyKernels should be enabled with ZFS or else grub can break
-Date: Tue, 02 Jun 2020 22:10:52 +0000
-Message-ID: <60902.c637832762@nixpkgs.nixlore.dev>
-In-Reply-To: <60902@nixpkgs.nixlore.dev>
-References: <60902@nixpkgs.nixlore.dev>
+Subject: Re: Kubernetes.addons.dns: Intermittent name resolution with Alpine
+Date: Tue, 02 Jun 2020 22:10:53 +0000
+Message-ID: <61023.c637832767@nixpkgs.nixlore.dev>
+In-Reply-To: <61023@nixpkgs.nixlore.dev>
+References: <61023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60902#issuecomment-637832762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61023#issuecomment-637832767
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
