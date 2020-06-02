@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot make Qt 5 applications look like GTK applications
-Date: Tue, 02 Jun 2020 10:10:44 +0000
-Message-ID: <20017.c637438452@nixpkgs.nixlore.dev>
-In-Reply-To: <20017@nixpkgs.nixlore.dev>
-References: <20017@nixpkgs.nixlore.dev>
+Subject: Re: Using `nix-env -i` to install (Python) libraries should generate a warning message.
+Date: Tue, 02 Jun 2020 12:10:34 +0000
+Message-ID: <19692.c637499770@nixpkgs.nixlore.dev>
+In-Reply-To: <19692@nixpkgs.nixlore.dev>
+References: <19692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20017#issuecomment-637438452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19692#issuecomment-637499770
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
