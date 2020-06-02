@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build fails with 8GB space on /tmp - No space left on device
-Date: Tue, 02 Jun 2020 07:11:01 +0000
-Message-ID: <54707.c637338482@nixpkgs.nixlore.dev>
-In-Reply-To: <54707@nixpkgs.nixlore.dev>
-References: <54707@nixpkgs.nixlore.dev>
+Subject: Re: Spotify segfaults because of gdk-pixbuf
+Date: Tue, 02 Jun 2020 13:10:30 +0000
+Message-ID: <55048.c637531979@nixpkgs.nixlore.dev>
+In-Reply-To: <55048@nixpkgs.nixlore.dev>
+References: <55048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54707#issuecomment-637338482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55048#issuecomment-637531979
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
