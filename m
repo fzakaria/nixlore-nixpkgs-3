@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv cannot be built with keepDebugInfo
-Date: Tue, 02 Jun 2020 14:10:50 +0000
-Message-ID: <64980.c637568859@nixpkgs.nixlore.dev>
-In-Reply-To: <64980@nixpkgs.nixlore.dev>
-References: <64980@nixpkgs.nixlore.dev>
+Subject: Re: bzip2: 1.0.7
+Date: Tue, 02 Jun 2020 14:10:52 +0000
+Message-ID: <64817.c637568875@nixpkgs.nixlore.dev>
+In-Reply-To: <64817@nixpkgs.nixlore.dev>
+References: <64817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64980#issuecomment-637568859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64817#issuecomment-637568875
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
