@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uvloop isn't using system libuv
-Date: Tue, 02 Jun 2020 18:10:38 +0000
-Message-ID: <62970.c637717074@nixpkgs.nixlore.dev>
-In-Reply-To: <62970@nixpkgs.nixlore.dev>
-References: <62970@nixpkgs.nixlore.dev>
+Subject: Re: Write a guide for debugging (not even WIP)
+Date: Tue, 02 Jun 2020 18:10:39 +0000
+Message-ID: <62913.c637717081@nixpkgs.nixlore.dev>
+In-Reply-To: <62913@nixpkgs.nixlore.dev>
+References: <62913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62970#issuecomment-637717074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62913#issuecomment-637717081
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
