@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-chrome can't read alsa.conf / audio playback fails
-Date: Tue, 02 Jun 2020 13:10:41 +0000
-Message-ID: <65725.c637532095@nixpkgs.nixlore.dev>
-In-Reply-To: <65725@nixpkgs.nixlore.dev>
-References: <65725@nixpkgs.nixlore.dev>
+Subject: Re: Error message does not display option names correctly when path contains a "."
+Date: Tue, 02 Jun 2020 13:10:45 +0000
+Message-ID: <65659.c637532138@nixpkgs.nixlore.dev>
+In-Reply-To: <65659@nixpkgs.nixlore.dev>
+References: <65659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65725#issuecomment-637532095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65659#issuecomment-637532138
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
