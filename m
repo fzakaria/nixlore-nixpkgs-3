@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't install haskellPackages.keter
-Date: Tue, 02 Jun 2020 01:49:08 +0000
-Message-ID: <68629.c637219218@nixpkgs.nixlore.dev>
-In-Reply-To: <68629@nixpkgs.nixlore.dev>
-References: <68629@nixpkgs.nixlore.dev>
+Subject: Re: nscd complaining about not finding `/etc/netgroup`
+Date: Tue, 02 Jun 2020 01:49:11 +0000
+Message-ID: <68603.c637219231@nixpkgs.nixlore.dev>
+In-Reply-To: <68603@nixpkgs.nixlore.dev>
+References: <68603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68629#issuecomment-637219218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68603#issuecomment-637219231
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
