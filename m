@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Oh My Fish for Fish shell
-Date: Tue, 02 Jun 2020 01:49:04 +0000
-Message-ID: <68886.c637219203@nixpkgs.nixlore.dev>
-In-Reply-To: <68886@nixpkgs.nixlore.dev>
-References: <68886@nixpkgs.nixlore.dev>
+Subject: Re: ycmd package --> Where located ycmd/examples/.ycm_extra_conf.py?
+Date: Tue, 02 Jun 2020 01:49:05 +0000
+Message-ID: <68868.c637219208@nixpkgs.nixlore.dev>
+In-Reply-To: <68868@nixpkgs.nixlore.dev>
+References: <68868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68886#issuecomment-637219203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68868#issuecomment-637219208
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
