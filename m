@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeModulesClosure referencing nonsensical modules
-Date: Tue, 02 Jun 2020 01:49:03 +0000
-Message-ID: <57421.c637219197@nixpkgs.nixlore.dev>
-In-Reply-To: <57421@nixpkgs.nixlore.dev>
-References: <57421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Teradici PCoIP Client: init at 3.9.0~dev11
+Date: Tue, 02 Jun 2020 02:48:10 +0000
+Message-ID: <57312.c637237229@nixpkgs.nixlore.dev>
+In-Reply-To: <57312@nixpkgs.nixlore.dev>
+References: <57312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57421#issuecomment-637219197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57312#issuecomment-637237229
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
