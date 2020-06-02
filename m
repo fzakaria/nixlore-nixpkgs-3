@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: selfoss does not work out of the box
-Date: Tue, 02 Jun 2020 09:10:48 +0000
-Message-ID: <66667.c637405371@nixpkgs.nixlore.dev>
-In-Reply-To: <66667@nixpkgs.nixlore.dev>
-References: <66667@nixpkgs.nixlore.dev>
+Subject: Re: Consider adding validation to container (host)names
+Date: Tue, 02 Jun 2020 09:10:49 +0000
+Message-ID: <66663.c637405384@nixpkgs.nixlore.dev>
+In-Reply-To: <66663@nixpkgs.nixlore.dev>
+References: <66663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66667#issuecomment-637405371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66663#issuecomment-637405384
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
