@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_haskellPackages.monky_doesn=E2=80=99t_work?=
-Date: Tue, 02 Jun 2020 11:10:40 +0000
-Message-ID: <22721.c637466908@nixpkgs.nixlore.dev>
-In-Reply-To: <22721@nixpkgs.nixlore.dev>
-References: <22721@nixpkgs.nixlore.dev>
+Subject: Re: Monitor EBS volumes being resized and resize filesystem and partition automatically
+Date: Tue, 02 Jun 2020 11:10:42 +0000
+Message-ID: <22800.c637466932@nixpkgs.nixlore.dev>
+In-Reply-To: <22800@nixpkgs.nixlore.dev>
+References: <22800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22721#issuecomment-637466908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22800#issuecomment-637466932
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
