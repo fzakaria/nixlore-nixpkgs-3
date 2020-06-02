@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: judy fails to cross-compile
-Date: Tue, 02 Jun 2020 05:11:07 +0000
-Message-ID: <67619.c637278440@nixpkgs.nixlore.dev>
-In-Reply-To: <67619@nixpkgs.nixlore.dev>
-References: <67619@nixpkgs.nixlore.dev>
+Subject: Re: Package request: imgbrd-grabber
+Date: Tue, 02 Jun 2020 05:11:10 +0000
+Message-ID: <67632.c637278469@nixpkgs.nixlore.dev>
+In-Reply-To: <67632@nixpkgs.nixlore.dev>
+References: <67632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67619#issuecomment-637278440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67632#issuecomment-637278469
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
