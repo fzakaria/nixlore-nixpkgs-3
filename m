@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate using OverlayFS for nixos containers
-Date: Tue, 02 Jun 2020 08:10:35 +0000
-Message-ID: <21183.c637369811@nixpkgs.nixlore.dev>
-In-Reply-To: <21183@nixpkgs.nixlore.dev>
-References: <21183@nixpkgs.nixlore.dev>
+Subject: Re: `stack exec` fails to find installed executables (nix support enabled)
+Date: Tue, 02 Jun 2020 12:10:36 +0000
+Message-ID: <21494.c637499786@nixpkgs.nixlore.dev>
+In-Reply-To: <21494@nixpkgs.nixlore.dev>
+References: <21494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21183#issuecomment-637369811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21494#issuecomment-637499786
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
