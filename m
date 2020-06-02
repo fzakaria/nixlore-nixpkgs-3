@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Renames stateVersion to stateEpoch
-Date: Tue, 02 Jun 2020 05:10:33 +0000
-Message-ID: <50112.c637278120@nixpkgs.nixlore.dev>
-In-Reply-To: <50112@nixpkgs.nixlore.dev>
-References: <50112@nixpkgs.nixlore.dev>
+Subject: Re: Request to package localstack
+Date: Tue, 02 Jun 2020 15:10:37 +0000
+Message-ID: <50445.c637605559@nixpkgs.nixlore.dev>
+In-Reply-To: <50445@nixpkgs.nixlore.dev>
+References: <50445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50112#issuecomment-637278120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50445#issuecomment-637605559
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
