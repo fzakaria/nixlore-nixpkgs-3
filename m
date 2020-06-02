@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: generate-config.pl does not work well with boot.kernelPatches.extraConfig
-Date: Tue, 02 Jun 2020 05:11:10 +0000
-Message-ID: <59914.c637278467@nixpkgs.nixlore.dev>
-In-Reply-To: <59914@nixpkgs.nixlore.dev>
-References: <59914@nixpkgs.nixlore.dev>
+Subject: Re: Could not connect to wpa_supplicant: (nil) - re-trying
+Date: Tue, 02 Jun 2020 09:11:01 +0000
+Message-ID: <59959.c637405519@nixpkgs.nixlore.dev>
+In-Reply-To: <59959@nixpkgs.nixlore.dev>
+References: <59959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59914#issuecomment-637278467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59959#issuecomment-637405519
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
