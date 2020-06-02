@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NUC8i7HVK kernel panic
-Date: Tue, 02 Jun 2020 01:49:01 +0000
-Message-ID: <61594.c637219187@nixpkgs.nixlore.dev>
-In-Reply-To: <61594@nixpkgs.nixlore.dev>
-References: <61594@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate `networking.defaultGateway{,6}`
+Date: Tue, 02 Jun 2020 02:49:14 +0000
+Message-ID: <61629.c637237588@nixpkgs.nixlore.dev>
+In-Reply-To: <61629@nixpkgs.nixlore.dev>
+References: <61629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61594#issuecomment-637219187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61629#issuecomment-637237588
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
