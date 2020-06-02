@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "cedws" <cedws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: rootfs tarball
-Date: Tue, 02 Jun 2020 11:10:50 +0000
-Message-ID: <19522.c637467008@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2020 18:14:18 +0000
+Message-ID: <19522.c637718968@nixpkgs.nixlore.dev>
 In-Reply-To: <19522@nixpkgs.nixlore.dev>
 References: <19522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19522#issuecomment-637467008
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19522#issuecomment-637718968
+X-GitHub-Login: cedws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I'm still interested in this. My use case for this is that I want to bootstrap a minimal image which is 'ready to go'. Kind of like how you can with debootstrap. I realise I could use something like Packer to run the installation ISO but I'm not too keen on this.
