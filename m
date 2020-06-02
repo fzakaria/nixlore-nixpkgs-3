@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bundle an expression that produces the smallest viable NixOS image
-Date: Tue, 02 Jun 2020 19:10:59 +0000
-Message-ID: <21315.c637750724@nixpkgs.nixlore.dev>
-In-Reply-To: <21315@nixpkgs.nixlore.dev>
-References: <21315@nixpkgs.nixlore.dev>
+Subject: Re: languagetool: desn't work with language other than english.
+Date: Tue, 02 Jun 2020 23:10:35 +0000
+Message-ID: <21283.c637854349@nixpkgs.nixlore.dev>
+In-Reply-To: <21283@nixpkgs.nixlore.dev>
+References: <21283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21315#issuecomment-637750724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21283#issuecomment-637854349
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
