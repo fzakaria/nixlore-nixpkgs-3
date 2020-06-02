@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Riemann-tools service could use more options
-Date: Tue, 02 Jun 2020 12:10:39 +0000
-Message-ID: <21506.c637499809@nixpkgs.nixlore.dev>
-In-Reply-To: <21506@nixpkgs.nixlore.dev>
-References: <21506@nixpkgs.nixlore.dev>
+Subject: Re: Add `nixos-latest` channel
+Date: Tue, 02 Jun 2020 12:10:41 +0000
+Message-ID: <21340.c637499822@nixpkgs.nixlore.dev>
+In-Reply-To: <21340@nixpkgs.nixlore.dev>
+References: <21340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21506#issuecomment-637499809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21340#issuecomment-637499822
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
