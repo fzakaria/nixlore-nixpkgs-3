@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should simple setcap/setuid modules be kept in NixOS?
-Date: Tue, 02 Jun 2020 19:10:41 +0000
-Message-ID: <50480.c637750551@nixpkgs.nixlore.dev>
-In-Reply-To: <50480@nixpkgs.nixlore.dev>
-References: <50480@nixpkgs.nixlore.dev>
+Subject: Re: NixOS services: When to have a package option
+Date: Tue, 02 Jun 2020 21:10:47 +0000
+Message-ID: <50476.c637808637@nixpkgs.nixlore.dev>
+In-Reply-To: <50476@nixpkgs.nixlore.dev>
+References: <50476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50480#issuecomment-637750551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50476#issuecomment-637808637
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
