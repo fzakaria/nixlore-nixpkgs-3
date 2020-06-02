@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LyX should support more spellcheckers
-Date: Tue, 02 Jun 2020 21:10:32 +0000
-Message-ID: <61761.c637808507@nixpkgs.nixlore.dev>
-In-Reply-To: <61761@nixpkgs.nixlore.dev>
-References: <61761@nixpkgs.nixlore.dev>
+Subject: Re: readline does not install pkgconfig files.
+Date: Tue, 02 Jun 2020 21:10:34 +0000
+Message-ID: <61750.c637808526@nixpkgs.nixlore.dev>
+In-Reply-To: <61750@nixpkgs.nixlore.dev>
+References: <61750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61761#issuecomment-637808507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61750#issuecomment-637808526
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
