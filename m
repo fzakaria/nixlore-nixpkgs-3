@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Polkit working incorrectly, always asks for password
-Date: Tue, 02 Jun 2020 09:10:32 +0000
-Message-ID: <25052.c637405189@nixpkgs.nixlore.dev>
-In-Reply-To: <25052@nixpkgs.nixlore.dev>
-References: <25052@nixpkgs.nixlore.dev>
+Subject: Re: EC2 instances fail to start up with no SSH key
+Date: Tue, 02 Jun 2020 09:10:33 +0000
+Message-ID: <25048.c637405198@nixpkgs.nixlore.dev>
+In-Reply-To: <25048@nixpkgs.nixlore.dev>
+References: <25048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25052#issuecomment-637405189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25048#issuecomment-637405198
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
