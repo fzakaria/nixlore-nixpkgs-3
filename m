@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSL certificates: figure out how libs/apps find them by default
-Date: Tue, 02 Jun 2020 12:10:54 +0000
-Message-ID: <8247.c637499955@nixpkgs.nixlore.dev>
-In-Reply-To: <8247@nixpkgs.nixlore.dev>
-References: <8247@nixpkgs.nixlore.dev>
+Subject: Re: fontconfig ignoring fonts installed with nix-env
+Date: Tue, 02 Jun 2020 17:10:57 +0000
+Message-ID: <8318.c637687529@nixpkgs.nixlore.dev>
+In-Reply-To: <8318@nixpkgs.nixlore.dev>
+References: <8318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-637499955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8318#issuecomment-637687529
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
