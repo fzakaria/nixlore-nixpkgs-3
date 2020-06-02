@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Link dynamic libraries more granularly to Java
-Date: Tue, 02 Jun 2020 11:10:45 +0000
-Message-ID: <21676.c637466961@nixpkgs.nixlore.dev>
-In-Reply-To: <21676@nixpkgs.nixlore.dev>
-References: <21676@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild overwrites existing files in /etc
+Date: Tue, 02 Jun 2020 11:10:53 +0000
+Message-ID: <22005.c637467042@nixpkgs.nixlore.dev>
+In-Reply-To: <22005@nixpkgs.nixlore.dev>
+References: <22005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21676#issuecomment-637466961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22005#issuecomment-637467042
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
