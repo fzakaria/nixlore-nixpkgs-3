@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rename dependency attributes
-Date: Tue, 02 Jun 2020 18:10:35 +0000
-Message-ID: <28327.c637717052@nixpkgs.nixlore.dev>
-In-Reply-To: <28327@nixpkgs.nixlore.dev>
-References: <28327@nixpkgs.nixlore.dev>
+Subject: Re: Never put `buildInputs` and `propagatedBuildInputs` on the PATH
+Date: Tue, 02 Jun 2020 18:10:56 +0000
+Message-ID: <28325.c637717236@nixpkgs.nixlore.dev>
+In-Reply-To: <28325@nixpkgs.nixlore.dev>
+References: <28325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28327#issuecomment-637717052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28325#issuecomment-637717236
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
