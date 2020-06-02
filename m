@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: intel/compute-runtime
-Date: Tue, 02 Jun 2020 17:10:34 +0000
-Message-ID: <63568.c637687327@nixpkgs.nixlore.dev>
-In-Reply-To: <63568@nixpkgs.nixlore.dev>
-References: <63568@nixpkgs.nixlore.dev>
+Subject: Re: Add libinput xorg configuration for mouse pointers (in addition to touchpad).
+Date: Tue, 02 Jun 2020 17:10:36 +0000
+Message-ID: <63633.c637687349@nixpkgs.nixlore.dev>
+In-Reply-To: <63633@nixpkgs.nixlore.dev>
+References: <63633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63568#issuecomment-637687327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63633#issuecomment-637687349
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
