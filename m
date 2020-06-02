@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Intel Parallel Studio stdenv
-Date: Tue, 02 Jun 2020 15:10:51 +0000
-Message-ID: <32434.c637605708@nixpkgs.nixlore.dev>
-In-Reply-To: <32434@nixpkgs.nixlore.dev>
-References: <32434@nixpkgs.nixlore.dev>
+Subject: Re: Move fetchFromGitHub & friends to pkgs/build-support/
+Date: Tue, 02 Jun 2020 21:10:39 +0000
+Message-ID: <32440.c637808569@nixpkgs.nixlore.dev>
+In-Reply-To: <32440@nixpkgs.nixlore.dev>
+References: <32440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32434#issuecomment-637605708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32440#issuecomment-637808569
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
