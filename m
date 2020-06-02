@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bash sources /etc/bashrc
-Date: Tue, 02 Jun 2020 12:10:42 +0000
-Message-ID: <16907.c637499837@nixpkgs.nixlore.dev>
-In-Reply-To: <16907@nixpkgs.nixlore.dev>
-References: <16907@nixpkgs.nixlore.dev>
+Subject: Re: runInLinuxVM combined with runCommand fails
+Date: Tue, 02 Jun 2020 12:10:43 +0000
+Message-ID: <16742.c637499846@nixpkgs.nixlore.dev>
+In-Reply-To: <16742@nixpkgs.nixlore.dev>
+References: <16742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16907#issuecomment-637499837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16742#issuecomment-637499846
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
