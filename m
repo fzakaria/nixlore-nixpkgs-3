@@ -1,23 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wayfire: init at 0.6.0
-Date: Tue, 02 Jun 2020 01:39:08 +0000
-Message-ID: <86606.c637216435@nixpkgs.nixlore.dev>
-In-Reply-To: <86606@nixpkgs.nixlore.dev>
-References: <86606@nixpkgs.nixlore.dev>
+Subject: Re: shellFor with callCabal2nix puts all the package's src into the store instead of just package.yaml
+Date: Tue, 02 Jun 2020 06:40:25 +0000
+Message-ID: <86775.c637311805@nixpkgs.nixlore.dev>
+In-Reply-To: <86775@nixpkgs.nixlore.dev>
+References: <86775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86606#issuecomment-637216435
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86775#issuecomment-637311805
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for being slow with this.
-
-> Huh, on running this standalone I lost the icons on wcm. Maybe `wrapGAppsHook` is necessary?
-
-I tried adding that to both wf-shell and wcm, but still no icons. Any other ideas? Did it work in your PR?
-
-> Also: We should look at adding some facility for launching `dbus` to the package. Otherwise things like the gnome pinentry won't work.
-
-Good idea. I’ll have a look at the sway wrapper and see what goodies we can steal.
+Perhaps something simple like an additional argument to callCabal2nix to turn off this behavior would be a good stopgap
