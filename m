@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `aa-genprof` is broken
-Date: Tue, 02 Jun 2020 10:10:40 +0000
-Message-ID: <66549.c637438429@nixpkgs.nixlore.dev>
-In-Reply-To: <66549@nixpkgs.nixlore.dev>
-References: <66549@nixpkgs.nixlore.dev>
+Subject: Re: LXD preseed option would be useful
+Date: Tue, 02 Jun 2020 11:10:34 +0000
+Message-ID: <66502.c637466835@nixpkgs.nixlore.dev>
+In-Reply-To: <66502@nixpkgs.nixlore.dev>
+References: <66502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66549#issuecomment-637438429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66502#issuecomment-637466835
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
