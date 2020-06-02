@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should "emacsWrapper" also wrap PATH and PYTHONPATH?
-Date: Tue, 02 Jun 2020 05:10:53 +0000
-Message-ID: <30705.c637278304@nixpkgs.nixlore.dev>
-In-Reply-To: <30705@nixpkgs.nixlore.dev>
-References: <30705@nixpkgs.nixlore.dev>
+Subject: Re: virtualenvwrapper wrapper in a Python environment
+Date: Tue, 02 Jun 2020 05:11:12 +0000
+Message-ID: <30586.c637278486@nixpkgs.nixlore.dev>
+In-Reply-To: <30586@nixpkgs.nixlore.dev>
+References: <30586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30705#issuecomment-637278304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30586#issuecomment-637278486
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
