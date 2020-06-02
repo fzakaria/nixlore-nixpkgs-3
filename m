@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: building HEAD w/ changes to libglvnd
-Date: Tue, 02 Jun 2020 13:10:57 +0000
-Message-ID: <65441.c637532256@nixpkgs.nixlore.dev>
-In-Reply-To: <65441@nixpkgs.nixlore.dev>
-References: <65441@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.servant: wrong hash for docs
+Date: Tue, 02 Jun 2020 14:10:30 +0000
+Message-ID: <65400.c637568641@nixpkgs.nixlore.dev>
+In-Reply-To: <65400@nixpkgs.nixlore.dev>
+References: <65400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65441#issuecomment-637532256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65400#issuecomment-637568641
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
