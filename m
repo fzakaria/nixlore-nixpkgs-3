@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Unified PAM settings for different display managers
-Date: Tue, 02 Jun 2020 11:10:51 +0000
-Message-ID: <17044.c637467018@nixpkgs.nixlore.dev>
-In-Reply-To: <17044@nixpkgs.nixlore.dev>
-References: <17044@nixpkgs.nixlore.dev>
+Subject: Re: Bash sources /etc/bashrc
+Date: Tue, 02 Jun 2020 12:10:42 +0000
+Message-ID: <16907.c637499837@nixpkgs.nixlore.dev>
+In-Reply-To: <16907@nixpkgs.nixlore.dev>
+References: <16907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17044#issuecomment-637467018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16907#issuecomment-637499837
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
