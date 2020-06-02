@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `git config --get-regexp url.*.insteadof` doesn't seem to work in a buildCommand.
-Date: Tue, 02 Jun 2020 10:10:42 +0000
-Message-ID: <24345.c637438439@nixpkgs.nixlore.dev>
-In-Reply-To: <24345@nixpkgs.nixlore.dev>
-References: <24345@nixpkgs.nixlore.dev>
+Subject: Re: build-support: need a "fetch from git-repo"
+Date: Tue, 02 Jun 2020 10:10:43 +0000
+Message-ID: <24228.c637438444@nixpkgs.nixlore.dev>
+In-Reply-To: <24228@nixpkgs.nixlore.dev>
+References: <24228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24345#issuecomment-637438439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24228#issuecomment-637438444
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
