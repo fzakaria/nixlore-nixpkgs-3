@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/virtualization: Options to add an extra disk in virtualbox VM
-Date: Tue, 02 Jun 2020 01:47:58 +0000
-Message-ID: <60246.c637218874@nixpkgs.nixlore.dev>
-In-Reply-To: <60246@nixpkgs.nixlore.dev>
-References: <60246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckb-next service: apply udev rules provided by package
+Date: Tue, 02 Jun 2020 01:48:15 +0000
+Message-ID: <60263.c637218957@nixpkgs.nixlore.dev>
+In-Reply-To: <60263@nixpkgs.nixlore.dev>
+References: <60263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60246#issuecomment-637218874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60263#issuecomment-637218957
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
