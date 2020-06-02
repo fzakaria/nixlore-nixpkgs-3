@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: locatingRules for DocBook on emacs
+Subject: Re: unable to build new virtual machine from local clean kernel source
 Date: Tue, 02 Jun 2020 02:48:57 +0000
-Message-ID: <68236.c637237477@nixpkgs.nixlore.dev>
-In-Reply-To: <68236@nixpkgs.nixlore.dev>
-References: <68236@nixpkgs.nixlore.dev>
+Message-ID: <68295.c637237475@nixpkgs.nixlore.dev>
+In-Reply-To: <68295@nixpkgs.nixlore.dev>
+References: <68295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68236#issuecomment-637237477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68295#issuecomment-637237475
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
