@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify segfaults because of gdk-pixbuf
-Date: Tue, 02 Jun 2020 13:10:30 +0000
-Message-ID: <55048.c637531979@nixpkgs.nixlore.dev>
-In-Reply-To: <55048@nixpkgs.nixlore.dev>
-References: <55048@nixpkgs.nixlore.dev>
+Subject: Re: Can't figure out why nix does not try to fetch from hydra
+Date: Tue, 02 Jun 2020 21:10:40 +0000
+Message-ID: <54589.c637808578@nixpkgs.nixlore.dev>
+In-Reply-To: <54589@nixpkgs.nixlore.dev>
+References: <54589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55048#issuecomment-637531979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54589#issuecomment-637808578
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
