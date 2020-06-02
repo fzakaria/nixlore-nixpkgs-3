@@ -1,15 +1,25 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos tries to start/stop "-.mount" target
-Date: Fri, 15 May 2020 22:07:35 +0000
-Message-ID: <4002.c629521444@nixpkgs.nixlore.dev>
-In-Reply-To: <4002@nixpkgs.nixlore.dev>
-References: <4002@nixpkgs.nixlore.dev>
+Subject: Re: python improvement: import all modules after the build is finished
+Date: Tue, 02 Jun 2020 06:10:52 +0000
+Message-ID: <3821.c637300904@nixpkgs.nixlore.dev>
+In-Reply-To: <3821@nixpkgs.nixlore.dev>
+References: <3821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4002#issuecomment-629521444
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3821#issuecomment-637300904
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got this *again* when adding my user to the `disk` group... Hmm
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
