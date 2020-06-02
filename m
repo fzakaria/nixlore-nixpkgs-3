@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: seccomp profiles are not supported on this docker daemon
-Date: Tue, 02 Jun 2020 10:10:36 +0000
-Message-ID: <24550.c637438388@nixpkgs.nixlore.dev>
-In-Reply-To: <24550@nixpkgs.nixlore.dev>
-References: <24550@nixpkgs.nixlore.dev>
+Subject: Re: Setting environment related options on non DE setups!
+Date: Tue, 02 Jun 2020 10:10:37 +0000
+Message-ID: <24534.c637438400@nixpkgs.nixlore.dev>
+In-Reply-To: <24534@nixpkgs.nixlore.dev>
+References: <24534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24550#issuecomment-637438388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24534#issuecomment-637438400
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
