@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBoxOVA does not work for more than 64gb baseImageSize
-Date: Tue, 02 Jun 2020 19:10:42 +0000
-Message-ID: <59867.c637750558@nixpkgs.nixlore.dev>
-In-Reply-To: <59867@nixpkgs.nixlore.dev>
-References: <59867@nixpkgs.nixlore.dev>
+Subject: Re: Key-Value pairs in the Yabar configuration
+Date: Tue, 02 Jun 2020 22:10:49 +0000
+Message-ID: <59883.c637832747@nixpkgs.nixlore.dev>
+In-Reply-To: <59883@nixpkgs.nixlore.dev>
+References: <59883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59867#issuecomment-637750558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59883#issuecomment-637832747
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
