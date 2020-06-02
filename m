@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing to build packages with Cargo nightly
-Date: Tue, 02 Jun 2020 15:10:57 +0000
-Message-ID: <61192.c637605781@nixpkgs.nixlore.dev>
-In-Reply-To: <61192@nixpkgs.nixlore.dev>
-References: <61192@nixpkgs.nixlore.dev>
+Subject: Re: nheko (qt app) doesn't launch under Wayland
+Date: Tue, 02 Jun 2020 19:10:44 +0000
+Message-ID: <61467.c637750576@nixpkgs.nixlore.dev>
+In-Reply-To: <61467@nixpkgs.nixlore.dev>
+References: <61467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61192#issuecomment-637605781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61467#issuecomment-637750576
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
