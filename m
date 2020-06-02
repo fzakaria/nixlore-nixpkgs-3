@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: system units picked up from user path and user units picked up from system path
-Date: Tue, 02 Jun 2020 23:10:34 +0000
-Message-ID: <59473.c637854339@nixpkgs.nixlore.dev>
-In-Reply-To: <59473@nixpkgs.nixlore.dev>
-References: <59473@nixpkgs.nixlore.dev>
+Subject: Re: Keyboard backlight doesn't work
+Date: Tue, 02 Jun 2020 23:10:52 +0000
+Message-ID: <59421.c637854461@nixpkgs.nixlore.dev>
+In-Reply-To: <59421@nixpkgs.nixlore.dev>
+References: <59421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59473#issuecomment-637854339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59421#issuecomment-637854461
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
