@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbindgen: Disable tests rather than abusing RUSTC_BOOTSTRAP
-Date: Mon, 01 Jun 2020 23:19:22 +0000
-Message-ID: <65303.c637176024@nixpkgs.nixlore.dev>
-In-Reply-To: <65303@nixpkgs.nixlore.dev>
-References: <65303@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_weechat-matrix-bridge:_fails_to_load_with_=E2=80=9Cundefine?= =?utf-8?q?d_symbol:_lua=5Fobjlen=E2=80=9D?=
+Date: Tue, 02 Jun 2020 02:49:19 +0000
+Message-ID: <65271.c637237608@nixpkgs.nixlore.dev>
+In-Reply-To: <65271@nixpkgs.nixlore.dev>
+References: <65271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65303#issuecomment-637176024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65271#issuecomment-637237608
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
