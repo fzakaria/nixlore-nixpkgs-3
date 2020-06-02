@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doc: use authentic example for cherry-picking for stable
-Date: Tue, 02 Jun 2020 12:10:55 +0000
-Message-ID: <66207.c637499968@nixpkgs.nixlore.dev>
-In-Reply-To: <66207@nixpkgs.nixlore.dev>
-References: <66207@nixpkgs.nixlore.dev>
+Subject: Re: stage 1/2 scripts produce unprintable log lines
+Date: Tue, 02 Jun 2020 13:10:31 +0000
+Message-ID: <66061.c637531996@nixpkgs.nixlore.dev>
+In-Reply-To: <66061@nixpkgs.nixlore.dev>
+References: <66061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66207#issuecomment-637499968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66061#issuecomment-637531996
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
