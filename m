@@ -1,25 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: The state of Emacs
-Date: Tue, 02 Jun 2020 12:10:48 +0000
-Message-ID: <11503.c637499896@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2020 12:23:11 +0000
+Message-ID: <11503.c637506459@nixpkgs.nixlore.dev>
 In-Reply-To: <11503@nixpkgs.nixlore.dev>
 References: <11503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-637499896
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-637506459
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I'm gonna go ahead and close this issue.
+Feel free to report any remaining items that need to be worked on in separate issues with a clear scope. It's very hard to gauge from reading this thread what is still not addressed.
