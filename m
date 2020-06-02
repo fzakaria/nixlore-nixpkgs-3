@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Commento and create NixOS module
-Date: Tue, 02 Jun 2020 06:10:30 +0000
-Message-ID: <67524.c637300736@nixpkgs.nixlore.dev>
-In-Reply-To: <67524@nixpkgs.nixlore.dev>
-References: <67524@nixpkgs.nixlore.dev>
+Subject: Re: Replace stdenv.mkDerivation with mkDerivation from an overlay for qt
+Date: Tue, 02 Jun 2020 06:10:40 +0000
+Message-ID: <67370.c637300802@nixpkgs.nixlore.dev>
+In-Reply-To: <67370@nixpkgs.nixlore.dev>
+References: <67370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67524#issuecomment-637300736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67370#issuecomment-637300802
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
