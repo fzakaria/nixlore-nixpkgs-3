@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace stdenv.mkDerivation with mkDerivation from an overlay for qt
-Date: Tue, 02 Jun 2020 06:10:40 +0000
-Message-ID: <67370.c637300802@nixpkgs.nixlore.dev>
-In-Reply-To: <67370@nixpkgs.nixlore.dev>
-References: <67370@nixpkgs.nixlore.dev>
+Subject: Re: netcdffortran-mpi
+Date: Tue, 02 Jun 2020 07:10:36 +0000
+Message-ID: <67340.c637338220@nixpkgs.nixlore.dev>
+In-Reply-To: <67340@nixpkgs.nixlore.dev>
+References: <67340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67370#issuecomment-637300802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67340#issuecomment-637338220
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
