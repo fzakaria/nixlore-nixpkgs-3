@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: locate index service don't index binaries
-Date: Tue, 02 Jun 2020 18:10:33 +0000
-Message-ID: <63086.c637717032@nixpkgs.nixlore.dev>
-In-Reply-To: <63086@nixpkgs.nixlore.dev>
-References: <63086@nixpkgs.nixlore.dev>
+Subject: Re: Python: handle circular test dependencies
+Date: Tue, 02 Jun 2020 21:52:34 +0000
+Message-ID: <63168.c637826001@nixpkgs.nixlore.dev>
+In-Reply-To: <63168@nixpkgs.nixlore.dev>
+References: <63168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63086#issuecomment-637717032
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63168#issuecomment-637826001
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+@FRidh unless we have a way to recursively disable tests for an entire dependency tree, I don't see this issue going anywhere. The current paradigm of disabling testing on the few packages when it's applicable (hypothesis, pytest, very few others) is okay with me for the time being. If this does become a broader issue, then it might be worth revisiting.
