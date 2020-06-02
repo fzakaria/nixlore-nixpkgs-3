@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: VMWare Workstation
-Date: Tue, 02 Jun 2020 18:10:55 +0000
-Message-ID: <56814.c637717228@nixpkgs.nixlore.dev>
-In-Reply-To: <56814@nixpkgs.nixlore.dev>
-References: <56814@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant: Problems connecting to WPA enterprise networks with v2.7
+Date: Tue, 02 Jun 2020 21:10:33 +0000
+Message-ID: <56955.c637808517@nixpkgs.nixlore.dev>
+In-Reply-To: <56955@nixpkgs.nixlore.dev>
+References: <56955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56814#issuecomment-637717228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56955#issuecomment-637808517
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
