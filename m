@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unifi frequently gives errors on `nixos-rebuild switch`
-Date: Tue, 02 Jun 2020 22:10:29 +0000
-Message-ID: <61424.c637832626@nixpkgs.nixlore.dev>
-In-Reply-To: <61424@nixpkgs.nixlore.dev>
-References: <61424@nixpkgs.nixlore.dev>
+Subject: Re: Request: Cinelerra-GG Infinity
+Date: Tue, 02 Jun 2020 22:10:30 +0000
+Message-ID: <61371.c637832631@nixpkgs.nixlore.dev>
+In-Reply-To: <61371@nixpkgs.nixlore.dev>
+References: <61371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61424#issuecomment-637832626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61371#issuecomment-637832631
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
