@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: use environment variable for script name
-Date: Tue, 02 Jun 2020 07:10:47 +0000
-Message-ID: <24525.c637338338@nixpkgs.nixlore.dev>
-In-Reply-To: <24525@nixpkgs.nixlore.dev>
-References: <24525@nixpkgs.nixlore.dev>
+Subject: Re: MySQL breaks when dataDir is set
+Date: Tue, 02 Jun 2020 07:10:50 +0000
+Message-ID: <24400.c637338373@nixpkgs.nixlore.dev>
+In-Reply-To: <24400@nixpkgs.nixlore.dev>
+References: <24400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24525#issuecomment-637338338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24400#issuecomment-637338373
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
