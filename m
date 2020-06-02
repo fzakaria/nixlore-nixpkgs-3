@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace magic sed for Python argv[0] with a python wrapper.
-Date: Tue, 02 Jun 2020 05:11:16 +0000
-Message-ID: <11168.c637278520@nixpkgs.nixlore.dev>
-In-Reply-To: <11168@nixpkgs.nixlore.dev>
-References: <11168@nixpkgs.nixlore.dev>
+Subject: Re: CUDA kernel/userspace interface issue due to cuda.so.1
+Date: Tue, 02 Jun 2020 08:10:36 +0000
+Message-ID: <11390.c637369816@nixpkgs.nixlore.dev>
+In-Reply-To: <11390@nixpkgs.nixlore.dev>
+References: <11390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11168#issuecomment-637278520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11390#issuecomment-637369816
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
