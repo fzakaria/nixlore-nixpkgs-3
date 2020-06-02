@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WiFi/Internet stops working without a disconnect (networkmanager)
-Date: Tue, 02 Jun 2020 14:10:42 +0000
-Message-ID: <65220.c637568772@nixpkgs.nixlore.dev>
-In-Reply-To: <65220@nixpkgs.nixlore.dev>
-References: <65220@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: GDC
+Date: Tue, 02 Jun 2020 14:10:45 +0000
+Message-ID: <65267.c637568806@nixpkgs.nixlore.dev>
+In-Reply-To: <65267@nixpkgs.nixlore.dev>
+References: <65267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65220#issuecomment-637568772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65267#issuecomment-637568806
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
