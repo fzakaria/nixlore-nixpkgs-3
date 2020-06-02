@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser: remove --no-remote option
-Date: Tue, 02 Jun 2020 01:47:48 +0000
-Message-ID: <63527.c637218810@nixpkgs.nixlore.dev>
-In-Reply-To: <63527@nixpkgs.nixlore.dev>
-References: <63527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] docker-containers: More container options, and tweaks to launch logic
+Date: Tue, 02 Jun 2020 01:47:49 +0000
+Message-ID: <63241.c637218815@nixpkgs.nixlore.dev>
+In-Reply-To: <63241@nixpkgs.nixlore.dev>
+References: <63241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63527#issuecomment-637218810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63241#issuecomment-637218815
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
