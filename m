@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.typing-extensions fails to build
-Date: Tue, 02 Jun 2020 09:10:40 +0000
-Message-ID: <66660.c637405289@nixpkgs.nixlore.dev>
-In-Reply-To: <66660@nixpkgs.nixlore.dev>
-References: <66660@nixpkgs.nixlore.dev>
+Subject: Re: Deprecated aliases should be annotated somehow to be obvious in `nix search` output
+Date: Tue, 02 Jun 2020 09:10:41 +0000
+Message-ID: <66731.c637405299@nixpkgs.nixlore.dev>
+In-Reply-To: <66731@nixpkgs.nixlore.dev>
+References: <66731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66660#issuecomment-637405289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66731#issuecomment-637405299
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
