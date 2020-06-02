@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add `private` option to `fetchFromGitLab`
-Date: Tue, 02 Jun 2020 15:10:43 +0000
-Message-ID: <43583.c637605629@nixpkgs.nixlore.dev>
-In-Reply-To: <43583@nixpkgs.nixlore.dev>
-References: <43583@nixpkgs.nixlore.dev>
+Subject: Re: Duplicati service user
+Date: Tue, 02 Jun 2020 16:10:58 +0000
+Message-ID: <43615.c637655545@nixpkgs.nixlore.dev>
+In-Reply-To: <43615@nixpkgs.nixlore.dev>
+References: <43615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43583#issuecomment-637605629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43615#issuecomment-637655545
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
