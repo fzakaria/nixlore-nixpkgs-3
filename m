@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wikidpad package (WIP)
-Date: Tue, 02 Jun 2020 13:10:37 +0000
-Message-ID: <55681.c637532060@nixpkgs.nixlore.dev>
-In-Reply-To: <55681@nixpkgs.nixlore.dev>
-References: <55681@nixpkgs.nixlore.dev>
+Subject: Re: Manual Ch. 6 Package management ambiguous examples
+Date: Tue, 02 Jun 2020 19:10:56 +0000
+Message-ID: <55556.c637750700@nixpkgs.nixlore.dev>
+In-Reply-To: <55556@nixpkgs.nixlore.dev>
+References: <55556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55681#issuecomment-637532060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55556#issuecomment-637750700
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
