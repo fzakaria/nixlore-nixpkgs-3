@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos containers: containers/*/var/empty not removable, even by root
-Date: Tue, 02 Jun 2020 16:10:45 +0000
-Message-ID: <63028.c637655406@nixpkgs.nixlore.dev>
-In-Reply-To: <63028@nixpkgs.nixlore.dev>
-References: <63028@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch` spends too much time checking ACME certs
+Date: Tue, 02 Jun 2020 17:10:41 +0000
+Message-ID: <62958.c637687386@nixpkgs.nixlore.dev>
+In-Reply-To: <62958@nixpkgs.nixlore.dev>
+References: <62958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63028#issuecomment-637655406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62958#issuecomment-637687386
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
