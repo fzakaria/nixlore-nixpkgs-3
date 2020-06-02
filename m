@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trivial-builders.nix functions should take a `...` argument and pass it through to runCommand
-Date: Tue, 02 Jun 2020 07:10:45 +0000
-Message-ID: <66827.c637338321@nixpkgs.nixlore.dev>
-In-Reply-To: <66827@nixpkgs.nixlore.dev>
-References: <66827@nixpkgs.nixlore.dev>
+Subject: Re: ease the use of `perf probe`
+Date: Tue, 02 Jun 2020 07:11:00 +0000
+Message-ID: <66924.c637338470@nixpkgs.nixlore.dev>
+In-Reply-To: <66924@nixpkgs.nixlore.dev>
+References: <66924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66827#issuecomment-637338321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66924#issuecomment-637338470
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
