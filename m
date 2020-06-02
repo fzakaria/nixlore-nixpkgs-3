@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing-gtk fails to start (ValueError: Namespace Notify not available)
-Date: Tue, 02 Jun 2020 18:10:50 +0000
-Message-ID: <62747.c637717185@nixpkgs.nixlore.dev>
-In-Reply-To: <62747@nixpkgs.nixlore.dev>
-References: <62747@nixpkgs.nixlore.dev>
+Subject: Re: Emacs Lucid segfaults when making a window
+Date: Tue, 02 Jun 2020 18:10:51 +0000
+Message-ID: <62778.c637717194@nixpkgs.nixlore.dev>
+In-Reply-To: <62778@nixpkgs.nixlore.dev>
+References: <62778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62747#issuecomment-637717185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62778#issuecomment-637717194
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
