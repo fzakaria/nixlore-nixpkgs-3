@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs implicit global configuration file is an hidden source of non reproducibility
-Date: Tue, 02 Jun 2020 17:10:49 +0000
-Message-ID: <62513.c637687458@nixpkgs.nixlore.dev>
-In-Reply-To: <62513@nixpkgs.nixlore.dev>
-References: <62513@nixpkgs.nixlore.dev>
+Subject: Re: Delete NIXOS_EXTRA_MODULE_PATH environment variable?
+Date: Tue, 02 Jun 2020 17:10:52 +0000
+Message-ID: <62116.c637687483@nixpkgs.nixlore.dev>
+In-Reply-To: <62116@nixpkgs.nixlore.dev>
+References: <62116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62513#issuecomment-637687458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62116#issuecomment-637687483
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
