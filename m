@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot start libreoffice after installation
-Date: Tue, 02 Jun 2020 02:48:48 +0000
-Message-ID: <67933.c637237427@nixpkgs.nixlore.dev>
-In-Reply-To: <67933@nixpkgs.nixlore.dev>
-References: <67933@nixpkgs.nixlore.dev>
+Subject: Re: Creating a wifi hotspot doesn't work
+Date: Tue, 02 Jun 2020 02:48:59 +0000
+Message-ID: <67956.c637237486@nixpkgs.nixlore.dev>
+In-Reply-To: <67956@nixpkgs.nixlore.dev>
+References: <67956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67933#issuecomment-637237427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67956#issuecomment-637237486
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
