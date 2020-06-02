@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Derivation fails, seems to be location-sensitive
-Date: Tue, 02 Jun 2020 21:10:48 +0000
-Message-ID: <61357.c637808643@nixpkgs.nixlore.dev>
-In-Reply-To: <61357@nixpkgs.nixlore.dev>
-References: <61357@nixpkgs.nixlore.dev>
+Subject: Re: Update far2l to use newer llvmPackages
+Date: Tue, 02 Jun 2020 21:10:49 +0000
+Message-ID: <61511.c637808656@nixpkgs.nixlore.dev>
+In-Reply-To: <61511@nixpkgs.nixlore.dev>
+References: <61511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61357#issuecomment-637808643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61511#issuecomment-637808656
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
