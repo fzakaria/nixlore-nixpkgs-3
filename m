@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xl2tpd: add up/down scripts for xl2tpd
-Date: Mon, 01 Jun 2020 16:08:36 +0000
-Message-ID: <17037.c636951596@nixpkgs.nixlore.dev>
-In-Reply-To: <17037@nixpkgs.nixlore.dev>
-References: <17037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd-bootchart
+Date: Tue, 02 Jun 2020 02:48:02 +0000
+Message-ID: <16902.c637237190@nixpkgs.nixlore.dev>
+In-Reply-To: <16902@nixpkgs.nixlore.dev>
+References: <16902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17037#issuecomment-636951596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16902#issuecomment-637237190
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
