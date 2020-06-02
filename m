@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: Setup.hs isn't only compiled with setup-depends
-Date: Tue, 02 Jun 2020 08:10:57 +0000
-Message-ID: <24809.c637370000@nixpkgs.nixlore.dev>
-In-Reply-To: <24809@nixpkgs.nixlore.dev>
-References: <24809@nixpkgs.nixlore.dev>
+Subject: Re: compton as a service causes gray screen of death
+Date: Tue, 02 Jun 2020 08:10:58 +0000
+Message-ID: <25054.c637370008@nixpkgs.nixlore.dev>
+In-Reply-To: <25054@nixpkgs.nixlore.dev>
+References: <25054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24809#issuecomment-637370000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25054#issuecomment-637370008
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
