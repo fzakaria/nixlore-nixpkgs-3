@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Manual Ch. 6 Package management ambiguous examples
-Date: Tue, 02 Jun 2020 19:10:56 +0000
-Message-ID: <55556.c637750700@nixpkgs.nixlore.dev>
-In-Reply-To: <55556@nixpkgs.nixlore.dev>
-References: <55556@nixpkgs.nixlore.dev>
+Subject: Re: Refactor NixOS test wiring and improve eval efficiency
+Date: Tue, 02 Jun 2020 23:10:49 +0000
+Message-ID: <55798.c637854444@nixpkgs.nixlore.dev>
+In-Reply-To: <55798@nixpkgs.nixlore.dev>
+References: <55798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55556#issuecomment-637750700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55798#issuecomment-637854444
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
