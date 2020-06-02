@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustCrate: erroneously builds binary as library
-Date: Tue, 02 Jun 2020 16:10:31 +0000
-Message-ID: <64313.c637655247@nixpkgs.nixlore.dev>
-In-Reply-To: <64313@nixpkgs.nixlore.dev>
-References: <64313@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: SVPManager
+Date: Tue, 02 Jun 2020 16:10:32 +0000
+Message-ID: <64344.c637655257@nixpkgs.nixlore.dev>
+In-Reply-To: <64344@nixpkgs.nixlore.dev>
+References: <64344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64313#issuecomment-637655247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64344#issuecomment-637655257
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
