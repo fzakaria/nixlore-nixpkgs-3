@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcjs tests not running because the compiler version check is nonsensical
-Date: Tue, 02 Jun 2020 21:10:31 +0000
-Message-ID: <61710.c637808500@nixpkgs.nixlore.dev>
-In-Reply-To: <61710@nixpkgs.nixlore.dev>
-References: <61710@nixpkgs.nixlore.dev>
+Subject: Re: LyX should support more spellcheckers
+Date: Tue, 02 Jun 2020 21:10:32 +0000
+Message-ID: <61761.c637808507@nixpkgs.nixlore.dev>
+In-Reply-To: <61761@nixpkgs.nixlore.dev>
+References: <61761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61710#issuecomment-637808500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61761#issuecomment-637808507
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
