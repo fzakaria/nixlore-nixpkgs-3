@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `ino` can't find boards.txt
-Date: Tue, 02 Jun 2020 06:10:50 +0000
-Message-ID: <26274.c637300888@nixpkgs.nixlore.dev>
-In-Reply-To: <26274@nixpkgs.nixlore.dev>
-References: <26274@nixpkgs.nixlore.dev>
+Subject: Re: Python: run tests in separate derivation
+Date: Tue, 02 Jun 2020 13:10:49 +0000
+Message-ID: <26400.c637532177@nixpkgs.nixlore.dev>
+In-Reply-To: <26400@nixpkgs.nixlore.dev>
+References: <26400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26274#issuecomment-637300888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26400#issuecomment-637532177
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
