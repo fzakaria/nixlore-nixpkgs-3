@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add updateScript passhru to packages hosted on GNOME servers
-Date: Tue, 02 Jun 2020 22:10:32 +0000
-Message-ID: <36150.c637832643@nixpkgs.nixlore.dev>
-In-Reply-To: <36150@nixpkgs.nixlore.dev>
-References: <36150@nixpkgs.nixlore.dev>
+Subject: Re: Intel i915: *ERROR* failed to enable link training
+Date: Tue, 02 Jun 2020 22:10:47 +0000
+Message-ID: <36392.c637832734@nixpkgs.nixlore.dev>
+In-Reply-To: <36392@nixpkgs.nixlore.dev>
+References: <36392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36150#issuecomment-637832643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-637832734
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
