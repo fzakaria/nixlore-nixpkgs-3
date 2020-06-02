@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.nameservers does not work with networkmanager
-Date: Tue, 02 Jun 2020 21:10:55 +0000
-Message-ID: <61230.c637808710@nixpkgs.nixlore.dev>
-In-Reply-To: <61230@nixpkgs.nixlore.dev>
-References: <61230@nixpkgs.nixlore.dev>
+Subject: Re: Run tests when hostPlatform.system == buildPlatform.system
+Date: Tue, 02 Jun 2020 21:10:56 +0000
+Message-ID: <61414.c637808721@nixpkgs.nixlore.dev>
+In-Reply-To: <61414@nixpkgs.nixlore.dev>
+References: <61414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61230#issuecomment-637808710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61414#issuecomment-637808721
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
