@@ -1,15 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shellFor with callCabal2nix puts all the package's src into the store instead of just package.yaml
-Date: Tue, 02 Jun 2020 06:40:25 +0000
-Message-ID: <86775.c637311805@nixpkgs.nixlore.dev>
-In-Reply-To: <86775@nixpkgs.nixlore.dev>
-References: <86775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
+Date: Tue, 02 Jun 2020 07:27:18 +0000
+Message-ID: <86699.c637346658@nixpkgs.nixlore.dev>
+In-Reply-To: <86699@nixpkgs.nixlore.dev>
+References: <86699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86775#issuecomment-637311805
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86699#issuecomment-637346658
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps something simple like an additional argument to callCabal2nix to turn off this behavior would be a good stopgap
+> There is one reason, why we maybe want more reproducibility than we have right now.
+
+Just to avoid misunderstandings: we **have** reproducibility. `hackage2nix` records the version of itself and of Hackage that was used to generate the `hackage-packages.nix` file. What don't have is a `--re-generate` flag to `update-nixpkgs.sh` that resets the Hackage snapshot to the version that was used to generate the current Nixpkgs checkout, so that users can easily take advantage of that information.
