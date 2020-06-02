@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "AerialX" <AerialX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Apache Flume Initial Package 1.9.0
-Date: Mon, 01 Jun 2020 23:19:48 +0000
-Message-ID: <58728.c637176205@nixpkgs.nixlore.dev>
-In-Reply-To: <58728@nixpkgs.nixlore.dev>
-References: <58728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] MSP430 debug stack
+Date: Tue, 02 Jun 2020 00:19:10 +0000
+Message-ID: <58600.c637194040@nixpkgs.nixlore.dev>
+In-Reply-To: <58600@nixpkgs.nixlore.dev>
+References: <58600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58728#issuecomment-637176205
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58600#issuecomment-637194040
+X-GitHub-Login: AerialX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+Mean bot, it still merges fine :(
