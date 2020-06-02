@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: extras_require in python packages
-Date: Tue, 02 Jun 2020 18:10:37 +0000
-Message-ID: <62833.c637717066@nixpkgs.nixlore.dev>
-In-Reply-To: <62833@nixpkgs.nixlore.dev>
-References: <62833@nixpkgs.nixlore.dev>
+Subject: Re: uvloop isn't using system libuv
+Date: Tue, 02 Jun 2020 18:10:38 +0000
+Message-ID: <62970.c637717074@nixpkgs.nixlore.dev>
+In-Reply-To: <62970@nixpkgs.nixlore.dev>
+References: <62970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62833#issuecomment-637717066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62970#issuecomment-637717074
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
