@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugtrain: init at 0.4.1
-Date: Mon, 01 Jun 2020 19:51:30 +0000
-Message-ID: <53407.c637067929@nixpkgs.nixlore.dev>
-In-Reply-To: <53407@nixpkgs.nixlore.dev>
-References: <53407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] WIP: EDK2, OVMF.fd: fixes for cross-compilation + dependencies + armv7l
+Date: Tue, 02 Jun 2020 02:47:54 +0000
+Message-ID: <53064.c637237142@nixpkgs.nixlore.dev>
+In-Reply-To: <53064@nixpkgs.nixlore.dev>
+References: <53064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53407#issuecomment-637067929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064#issuecomment-637237142
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
