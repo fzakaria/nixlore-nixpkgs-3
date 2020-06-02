@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document .override (old: ...)
-Date: Tue, 02 Jun 2020 09:10:58 +0000
-Message-ID: <66546.c637405479@nixpkgs.nixlore.dev>
-In-Reply-To: <66546@nixpkgs.nixlore.dev>
-References: <66546@nixpkgs.nixlore.dev>
+Subject: Re: System-wide gsettings override do not work in gnome3
+Date: Tue, 02 Jun 2020 09:10:59 +0000
+Message-ID: <66554.c637405497@nixpkgs.nixlore.dev>
+In-Reply-To: <66554@nixpkgs.nixlore.dev>
+References: <66554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66546#issuecomment-637405479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66554#issuecomment-637405497
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
