@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: newgrp in nix-shell gives "setgid: Operation not permitted"
-Date: Tue, 02 Jun 2020 06:10:39 +0000
-Message-ID: <20262.c637300796@nixpkgs.nixlore.dev>
-In-Reply-To: <20262@nixpkgs.nixlore.dev>
-References: <20262@nixpkgs.nixlore.dev>
+Subject: Re: zeal does not work
+Date: Tue, 02 Jun 2020 06:10:45 +0000
+Message-ID: <20368.c637300849@nixpkgs.nixlore.dev>
+In-Reply-To: <20368@nixpkgs.nixlore.dev>
+References: <20368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20262#issuecomment-637300796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20368#issuecomment-637300849
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
