@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Jack tools
-Date: Mon, 01 Jun 2020 16:08:41 +0000
-Message-ID: <48684.c636951705@nixpkgs.nixlore.dev>
-In-Reply-To: <48684@nixpkgs.nixlore.dev>
-References: <48684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homely: init at 0.15.3
+Date: Tue, 02 Jun 2020 02:48:11 +0000
+Message-ID: <49054.c637237236@nixpkgs.nixlore.dev>
+In-Reply-To: <49054@nixpkgs.nixlore.dev>
+References: <49054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48684#issuecomment-636951705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49054#issuecomment-637237236
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
