@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue installing nix on debian 9 (with solution)
-Date: Tue, 02 Jun 2020 22:10:34 +0000
-Message-ID: <61271.c637832657@nixpkgs.nixlore.dev>
-In-Reply-To: <61271@nixpkgs.nixlore.dev>
-References: <61271@nixpkgs.nixlore.dev>
+Subject: Re: kdepim-runtime and akonadi-mime have conflicting files
+Date: Tue, 02 Jun 2020 22:10:36 +0000
+Message-ID: <61278.c637832675@nixpkgs.nixlore.dev>
+In-Reply-To: <61278@nixpkgs.nixlore.dev>
+References: <61278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61271#issuecomment-637832657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61278#issuecomment-637832675
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
