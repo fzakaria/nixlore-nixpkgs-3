@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Learn from Ubuntu's AWS-optimized kernel tweaks
-Date: Tue, 02 Jun 2020 10:10:33 +0000
-Message-ID: <24674.c637438357@nixpkgs.nixlore.dev>
-In-Reply-To: <24674@nixpkgs.nixlore.dev>
-References: <24674@nixpkgs.nixlore.dev>
+Subject: Re: Including full ubuntu kmod blacklist isn't customizable
+Date: Tue, 02 Jun 2020 10:10:34 +0000
+Message-ID: <24675.c637438362@nixpkgs.nixlore.dev>
+In-Reply-To: <24675@nixpkgs.nixlore.dev>
+References: <24675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24674#issuecomment-637438357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24675#issuecomment-637438362
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
