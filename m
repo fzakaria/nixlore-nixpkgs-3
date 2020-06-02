@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Wallet not unlocked with LightDM
-Date: Tue, 02 Jun 2020 20:10:46 +0000
-Message-ID: <62045.c637779429@nixpkgs.nixlore.dev>
-In-Reply-To: <62045@nixpkgs.nixlore.dev>
-References: <62045@nixpkgs.nixlore.dev>
+Subject: Re: Cannot respond to prompt in stage1
+Date: Tue, 02 Jun 2020 20:10:48 +0000
+Message-ID: <62049.c637779444@nixpkgs.nixlore.dev>
+In-Reply-To: <62049@nixpkgs.nixlore.dev>
+References: <62049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62045#issuecomment-637779429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62049#issuecomment-637779444
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
