@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Sane cross-compiling through bootstrapping
-Date: Tue, 02 Jun 2020 05:10:34 +0000
-Message-ID: <21268.c637278127@nixpkgs.nixlore.dev>
-In-Reply-To: <21268@nixpkgs.nixlore.dev>
-References: <21268@nixpkgs.nixlore.dev>
+Subject: Re: "Git" gem type install oddness
+Date: Tue, 02 Jun 2020 07:10:41 +0000
+Message-ID: <21467.c637338277@nixpkgs.nixlore.dev>
+In-Reply-To: <21467@nixpkgs.nixlore.dev>
+References: <21467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21268#issuecomment-637278127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21467#issuecomment-637338277
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
