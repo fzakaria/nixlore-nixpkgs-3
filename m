@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox, nss: enable SSLKEYLOGFILE option
-Date: Mon, 01 Jun 2020 17:08:24 +0000
-Message-ID: <48204.c636991294@nixpkgs.nixlore.dev>
-In-Reply-To: <48204@nixpkgs.nixlore.dev>
-References: <48204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] helix-cli: init at 2018.1.1705517
+Date: Tue, 02 Jun 2020 01:47:46 +0000
+Message-ID: <48091.c637218799@nixpkgs.nixlore.dev>
+In-Reply-To: <48091@nixpkgs.nixlore.dev>
+References: <48091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48204#issuecomment-636991294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48091#issuecomment-637218799
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
