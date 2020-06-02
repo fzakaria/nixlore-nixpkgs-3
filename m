@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin packages get linked with two different copies of system framework, causing strange runtime errors
-Date: Tue, 02 Jun 2020 08:10:52 +0000
-Message-ID: <12346.c637369961@nixpkgs.nixlore.dev>
-In-Reply-To: <12346@nixpkgs.nixlore.dev>
-References: <12346@nixpkgs.nixlore.dev>
+Subject: Re: Python: reduce closure sizes by not installing tests
+Date: Tue, 02 Jun 2020 11:10:46 +0000
+Message-ID: <12379.c637466972@nixpkgs.nixlore.dev>
+In-Reply-To: <12379@nixpkgs.nixlore.dev>
+References: <12379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12346#issuecomment-637369961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12379#issuecomment-637466972
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
