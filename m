@@ -1,15 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support user-data in minimal ISO image (Was: Add cloud-init service to minimal ISO)
-Date: Tue, 26 May 2020 09:35:11 +0000
-Message-ID: <39076.c633918831@nixpkgs.nixlore.dev>
-In-Reply-To: <39076@nixpkgs.nixlore.dev>
-References: <39076@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_pypy.withPackages_can=E2=80=99t_import_packages?=
+Date: Tue, 02 Jun 2020 08:10:49 +0000
+Message-ID: <39356.c637369929@nixpkgs.nixlore.dev>
+In-Reply-To: <39356@nixpkgs.nixlore.dev>
+References: <39356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-633918831
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39356#issuecomment-637369929
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it probably shouldn't be part of the minimal installer, but it'd be nice to have that tooling available, and emit a `NixOS Server|Cloud` image with cloud-init support enabled, that could be used by cloud providers.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
