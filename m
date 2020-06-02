@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lshd service not work
-Date: Tue, 02 Jun 2020 08:10:29 +0000
-Message-ID: <25676.c637369741@nixpkgs.nixlore.dev>
-In-Reply-To: <25676@nixpkgs.nixlore.dev>
-References: <25676@nixpkgs.nixlore.dev>
+Subject: Re: cntlm.password is broken and should be removed
+Date: Tue, 02 Jun 2020 08:10:33 +0000
+Message-ID: <25635.c637369787@nixpkgs.nixlore.dev>
+In-Reply-To: <25635@nixpkgs.nixlore.dev>
+References: <25635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25676#issuecomment-637369741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25635#issuecomment-637369787
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
