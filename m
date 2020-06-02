@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] docker-containers: More container options, and tweaks to launch logic
-Date: Tue, 02 Jun 2020 01:47:49 +0000
-Message-ID: <63241.c637218815@nixpkgs.nixlore.dev>
-In-Reply-To: <63241@nixpkgs.nixlore.dev>
-References: <63241@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GitHub Semantic
+Date: Tue, 02 Jun 2020 01:48:49 +0000
+Message-ID: <63098.c637219116@nixpkgs.nixlore.dev>
+In-Reply-To: <63098@nixpkgs.nixlore.dev>
+References: <63098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63241#issuecomment-637218815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63098#issuecomment-637219116
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
