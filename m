@@ -1,24 +1,25 @@
-From: "ObserverOfTime" <ObserverOfTime@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterdiscordctl: init at 1.7.0
-Date: Tue, 02 Jun 2020 08:22:15 +0000
-Message-ID: <86943.c637376032@nixpkgs.nixlore.dev>
-In-Reply-To: <86943@nixpkgs.nixlore.dev>
-References: <86943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wayfire: init at 0.6.0
+Date: Tue, 02 Jun 2020 08:48:13 +0000
+Message-ID: <86606.c637391905@nixpkgs.nixlore.dev>
+In-Reply-To: <86606@nixpkgs.nixlore.dev>
+References: <86606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86943#issuecomment-637376032
-X-GitHub-Login: ObserverOfTime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86606#issuecomment-637391905
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made an attempt over at bb010g/betterdiscordctl#67.
+> Sorry for being slow with this.
 
-If it's merged, `patchPhase` can be replaced with:
-```
-substituteInPlace betterdiscordctl --replace "^DISABLE_UPGRADE=$" "DISABLE_UPGRADE=yes"
-substituteInPlace betterdiscordctl --replace "^nix=$" "nix=yes"
-```
-(Assuming regular expressions are supported.)
+No worries!
 
-Also, the version should be changed to `1.7.1` and the branch derivation won't be needed.
+> I tried adding that to both wf-shell and wcm, but still no icons. Any other ideas? Did it work in your PR?
+
+In my PR all icons but the one on the "Back" icon work.
+
+> Good idea. I’ll have a look at the sway wrapper and see what goodies we can steal.
+
+Sweet!
