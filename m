@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make a libpq package
-Date: Tue, 02 Jun 2020 19:10:36 +0000
-Message-ID: <61580.c637750507@nixpkgs.nixlore.dev>
-In-Reply-To: <61580@nixpkgs.nixlore.dev>
-References: <61580@nixpkgs.nixlore.dev>
+Subject: Re: passthru.updateScript is a little hard to use
+Date: Tue, 02 Jun 2020 19:10:40 +0000
+Message-ID: <61935.c637750540@nixpkgs.nixlore.dev>
+In-Reply-To: <61935@nixpkgs.nixlore.dev>
+References: <61935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61580#issuecomment-637750507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61935#issuecomment-637750540
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
