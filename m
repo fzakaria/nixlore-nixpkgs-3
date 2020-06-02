@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add modprobe.d config options for stage 1 (initrd)
-Date: Mon, 01 Jun 2020 23:19:32 +0000
-Message-ID: <64737.c637176093@nixpkgs.nixlore.dev>
-In-Reply-To: <64737@nixpkgs.nixlore.dev>
-References: <64737@nixpkgs.nixlore.dev>
+Subject: Re: environment.memoryAllocator no longer sets LD_PRELOAD. How can it now be disabled for specific commands?
+Date: Tue, 02 Jun 2020 01:48:48 +0000
+Message-ID: <65000.c637219109@nixpkgs.nixlore.dev>
+In-Reply-To: <65000@nixpkgs.nixlore.dev>
+References: <65000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64737#issuecomment-637176093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65000#issuecomment-637219109
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
