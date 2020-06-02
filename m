@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Depending on a python package without adding it to PYTHONPATH
-Date: Tue, 02 Jun 2020 10:10:38 +0000
-Message-ID: <11423.c637438414@nixpkgs.nixlore.dev>
-In-Reply-To: <11423@nixpkgs.nixlore.dev>
-References: <11423@nixpkgs.nixlore.dev>
+Subject: Re: buildPhase is not available in nix-shell for buildPythonPackage
+Date: Tue, 02 Jun 2020 10:10:50 +0000
+Message-ID: <11069.c637438496@nixpkgs.nixlore.dev>
+In-Reply-To: <11069@nixpkgs.nixlore.dev>
+References: <11069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11423#issuecomment-637438414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11069#issuecomment-637438496
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
