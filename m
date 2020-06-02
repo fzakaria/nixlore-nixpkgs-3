@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm doesn't start at boot when I enable plymouth
-Date: Tue, 02 Jun 2020 16:10:54 +0000
-Message-ID: <63818.c637655496@nixpkgs.nixlore.dev>
-In-Reply-To: <63818@nixpkgs.nixlore.dev>
-References: <63818@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit: set GIT_CONFIG_NOSYSTEM
+Date: Tue, 02 Jun 2020 16:10:56 +0000
+Message-ID: <63774.c637655517@nixpkgs.nixlore.dev>
+In-Reply-To: <63774@nixpkgs.nixlore.dev>
+References: <63774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63818#issuecomment-637655496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63774#issuecomment-637655517
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
