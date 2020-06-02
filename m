@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Brave and Chromium unresponsive : possibly graphical issue
-Date: Tue, 02 Jun 2020 06:10:29 +0000
-Message-ID: <63968.c637300732@nixpkgs.nixlore.dev>
-In-Reply-To: <63968@nixpkgs.nixlore.dev>
-References: <63968@nixpkgs.nixlore.dev>
+Subject: Re: Add luna
+Date: Tue, 02 Jun 2020 06:10:58 +0000
+Message-ID: <63895.c637300958@nixpkgs.nixlore.dev>
+In-Reply-To: <63895@nixpkgs.nixlore.dev>
+References: <63895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63968#issuecomment-637300732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63895#issuecomment-637300958
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
