@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: support phases with buildCommand?
-Date: Tue, 02 Jun 2020 06:10:33 +0000
-Message-ID: <66826.c637300753@nixpkgs.nixlore.dev>
-In-Reply-To: <66826@nixpkgs.nixlore.dev>
-References: <66826@nixpkgs.nixlore.dev>
+Subject: Re: nixos/doc: Source links are broken, pointing at "release-19.09"
+Date: Tue, 02 Jun 2020 06:10:34 +0000
+Message-ID: <66917.c637300762@nixpkgs.nixlore.dev>
+In-Reply-To: <66917@nixpkgs.nixlore.dev>
+References: <66917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66826#issuecomment-637300753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66917#issuecomment-637300762
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
