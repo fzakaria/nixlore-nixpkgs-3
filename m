@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromiumSuidSandbox does not work for (non-free) Chrome
-Date: Tue, 02 Jun 2020 08:10:53 +0000
-Message-ID: <22422.c637369970@nixpkgs.nixlore.dev>
-In-Reply-To: <22422@nixpkgs.nixlore.dev>
-References: <22422@nixpkgs.nixlore.dev>
+Subject: Re: jekyll build can't find jekyll-gist
+Date: Tue, 02 Jun 2020 10:10:49 +0000
+Message-ID: <22238.c637438488@nixpkgs.nixlore.dev>
+In-Reply-To: <22238@nixpkgs.nixlore.dev>
+References: <22238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22422#issuecomment-637369970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22238#issuecomment-637438488
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
