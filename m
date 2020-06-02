@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netcdffortran-mpi
-Date: Tue, 02 Jun 2020 07:10:36 +0000
-Message-ID: <67340.c637338220@nixpkgs.nixlore.dev>
-In-Reply-To: <67340@nixpkgs.nixlore.dev>
-References: <67340@nixpkgs.nixlore.dev>
+Subject: Re: no parallel version of netcdf4_py
+Date: Tue, 02 Jun 2020 07:10:37 +0000
+Message-ID: <67337.c637338231@nixpkgs.nixlore.dev>
+In-Reply-To: <67337@nixpkgs.nixlore.dev>
+References: <67337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67340#issuecomment-637338220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67337#issuecomment-637338231
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
