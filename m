@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/doc/manual: incompatibilities are not reflected
-Date: Tue, 02 Jun 2020 14:10:34 +0000
-Message-ID: <32156.c637568694@nixpkgs.nixlore.dev>
-In-Reply-To: <32156@nixpkgs.nixlore.dev>
-References: <32156@nixpkgs.nixlore.dev>
+Subject: Re: Bring back multiple output for binaries
+Date: Tue, 02 Jun 2020 15:10:41 +0000
+Message-ID: <32082.c637605613@nixpkgs.nixlore.dev>
+In-Reply-To: <32082@nixpkgs.nixlore.dev>
+References: <32082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32156#issuecomment-637568694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32082#issuecomment-637605613
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
