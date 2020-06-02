@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gazebo doesn't find boost
-Date: Tue, 02 Jun 2020 09:10:35 +0000
-Message-ID: <24965.c637405220@nixpkgs.nixlore.dev>
-In-Reply-To: <24965@nixpkgs.nixlore.dev>
-References: <24965@nixpkgs.nixlore.dev>
+Subject: Re: Errored new units don't appear during nixos-switch
+Date: Tue, 02 Jun 2020 09:10:36 +0000
+Message-ID: <24895.c637405233@nixpkgs.nixlore.dev>
+In-Reply-To: <24895@nixpkgs.nixlore.dev>
+References: <24895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24965#issuecomment-637405220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24895#issuecomment-637405233
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
