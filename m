@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rebuilding with ckb-next enabled breaks keyboard input
-Date: Tue, 02 Jun 2020 12:10:45 +0000
-Message-ID: <64032.c637499872@nixpkgs.nixlore.dev>
-In-Reply-To: <64032@nixpkgs.nixlore.dev>
-References: <64032@nixpkgs.nixlore.dev>
+Subject: Re: Get in contact with Valve (Steam developers)
+Date: Tue, 02 Jun 2020 14:10:46 +0000
+Message-ID: <63837.c637568819@nixpkgs.nixlore.dev>
+In-Reply-To: <63837@nixpkgs.nixlore.dev>
+References: <63837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64032#issuecomment-637499872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63837#issuecomment-637568819
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
