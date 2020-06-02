@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't figure out why nix does not try to fetch from hydra
-Date: Tue, 02 Jun 2020 21:10:40 +0000
-Message-ID: <54589.c637808578@nixpkgs.nixlore.dev>
-In-Reply-To: <54589@nixpkgs.nixlore.dev>
-References: <54589@nixpkgs.nixlore.dev>
+Subject: Re: wxPython build fails on staging
+Date: Tue, 02 Jun 2020 22:10:48 +0000
+Message-ID: <54865.c637832742@nixpkgs.nixlore.dev>
+In-Reply-To: <54865@nixpkgs.nixlore.dev>
+References: <54865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54589#issuecomment-637808578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54865#issuecomment-637832742
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
