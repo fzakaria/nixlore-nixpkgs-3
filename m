@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tinc: Service fails to restart on host configuration changes
-Date: Tue, 02 Jun 2020 11:10:57 +0000
-Message-ID: <66431.c637467088@nixpkgs.nixlore.dev>
-In-Reply-To: <66431@nixpkgs.nixlore.dev>
-References: <66431@nixpkgs.nixlore.dev>
+Subject: Re: Request to package XCSoar (open source glide computer)
+Date: Tue, 02 Jun 2020 11:10:59 +0000
+Message-ID: <66424.c637467106@nixpkgs.nixlore.dev>
+In-Reply-To: <66424@nixpkgs.nixlore.dev>
+References: <66424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66431#issuecomment-637467088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66424#issuecomment-637467106
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
