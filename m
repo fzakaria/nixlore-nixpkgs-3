@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system regularly freezing
-Date: Tue, 02 Jun 2020 09:10:44 +0000
-Message-ID: <61851.c637405328@nixpkgs.nixlore.dev>
-In-Reply-To: <61851@nixpkgs.nixlore.dev>
-References: <61851@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage fails with recent nightly Cargo
+Date: Tue, 02 Jun 2020 17:10:38 +0000
+Message-ID: <61618.c637687362@nixpkgs.nixlore.dev>
+In-Reply-To: <61618@nixpkgs.nixlore.dev>
+References: <61618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61851#issuecomment-637405328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61618#issuecomment-637687362
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
