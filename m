@@ -1,22 +1,25 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [PoC] fetchurl: use Software Heritage as a content addressable mirror
-Date: Mon, 01 Jun 2020 23:19:40 +0000
-Message-ID: <53787.c637176142@nixpkgs.nixlore.dev>
-In-Reply-To: <53787@nixpkgs.nixlore.dev>
-References: <53787@nixpkgs.nixlore.dev>
+Subject: Re: anki: impossible to install add-ons
+Date: Tue, 02 Jun 2020 15:10:33 +0000
+Message-ID: <54009.c637605509@nixpkgs.nixlore.dev>
+In-Reply-To: <54009@nixpkgs.nixlore.dev>
+References: <54009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53787#issuecomment-637176142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54009#issuecomment-637605509
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Thank you for your contributions.
+
 This has been automatically marked as stale because it has had no activity for 180 days.
+
 If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
 Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
