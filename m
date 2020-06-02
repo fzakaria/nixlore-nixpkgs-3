@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: support running the testsuite.
-Date: Mon, 01 Jun 2020 23:19:29 +0000
-Message-ID: <63808.c637176077@nixpkgs.nixlore.dev>
-In-Reply-To: <63808@nixpkgs.nixlore.dev>
-References: <63808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] new: python-modules/tinytag at 1.2.2
+Date: Tue, 02 Jun 2020 01:47:47 +0000
+Message-ID: <63661.c637218803@nixpkgs.nixlore.dev>
+In-Reply-To: <63661@nixpkgs.nixlore.dev>
+References: <63661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63808#issuecomment-637176077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63661#issuecomment-637218803
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
