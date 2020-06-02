@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BPF Compiler Collection package broken
-Date: Tue, 02 Jun 2020 16:10:48 +0000
-Message-ID: <63924.c637655439@nixpkgs.nixlore.dev>
-In-Reply-To: <63924@nixpkgs.nixlore.dev>
-References: <63924@nixpkgs.nixlore.dev>
+Subject: Re: sddm doesn't start at boot when I enable plymouth
+Date: Tue, 02 Jun 2020 16:10:54 +0000
+Message-ID: <63818.c637655496@nixpkgs.nixlore.dev>
+In-Reply-To: <63818@nixpkgs.nixlore.dev>
+References: <63818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63924#issuecomment-637655439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63818#issuecomment-637655496
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
