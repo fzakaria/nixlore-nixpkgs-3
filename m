@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blender 2.8 fails to build with cudaSupport = true;
-Date: Tue, 02 Jun 2020 05:10:55 +0000
-Message-ID: <67646.c637278327@nixpkgs.nixlore.dev>
-In-Reply-To: <67646@nixpkgs.nixlore.dev>
-References: <67646@nixpkgs.nixlore.dev>
+Subject: Re: add share path to XDG_DATA_DIRS for citrix-receiver
+Date: Tue, 02 Jun 2020 05:10:58 +0000
+Message-ID: <67689.c637278354@nixpkgs.nixlore.dev>
+In-Reply-To: <67689@nixpkgs.nixlore.dev>
+References: <67689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67646#issuecomment-637278327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67689#issuecomment-637278354
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
