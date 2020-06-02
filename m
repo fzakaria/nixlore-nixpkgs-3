@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add patool package
-Date: Tue, 02 Jun 2020 15:10:35 +0000
-Message-ID: <64778.c637605537@nixpkgs.nixlore.dev>
-In-Reply-To: <64778@nixpkgs.nixlore.dev>
-References: <64778@nixpkgs.nixlore.dev>
+Subject: Re: useradd changes to /etc/sub[ug]id don't persist past next activation
+Date: Tue, 02 Jun 2020 15:10:49 +0000
+Message-ID: <64606.c637605686@nixpkgs.nixlore.dev>
+In-Reply-To: <64606@nixpkgs.nixlore.dev>
+References: <64606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64778#issuecomment-637605537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64606#issuecomment-637605686
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
