@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell developPackage error: creating directory '/nix/var
-Date: Tue, 02 Jun 2020 12:10:52 +0000
-Message-ID: <45775.c637499937@nixpkgs.nixlore.dev>
-In-Reply-To: <45775@nixpkgs.nixlore.dev>
-References: <45775@nixpkgs.nixlore.dev>
+Subject: Re: New jupyter service
+Date: Tue, 02 Jun 2020 21:10:50 +0000
+Message-ID: <45697.c637808667@nixpkgs.nixlore.dev>
+In-Reply-To: <45697@nixpkgs.nixlore.dev>
+References: <45697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45775#issuecomment-637499937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45697#issuecomment-637808667
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
