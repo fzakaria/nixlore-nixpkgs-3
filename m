@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bzip2: 1.0.7
-Date: Tue, 02 Jun 2020 14:10:52 +0000
-Message-ID: <64817.c637568875@nixpkgs.nixlore.dev>
-In-Reply-To: <64817@nixpkgs.nixlore.dev>
-References: <64817@nixpkgs.nixlore.dev>
+Subject: Re: Linux kernel versions 4.4 and 4.10 don't build on nixos-unstable Aarch64
+Date: Tue, 02 Jun 2020 14:10:59 +0000
+Message-ID: <64916.c637568951@nixpkgs.nixlore.dev>
+In-Reply-To: <64916@nixpkgs.nixlore.dev>
+References: <64916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64817#issuecomment-637568875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64916#issuecomment-637568951
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
