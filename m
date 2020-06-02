@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kexec-tools arch purity problem
-Date: Tue, 02 Jun 2020 16:10:55 +0000
-Message-ID: <56290.c637655502@nixpkgs.nixlore.dev>
-In-Reply-To: <56290@nixpkgs.nixlore.dev>
-References: <56290@nixpkgs.nixlore.dev>
+Subject: Re: nixos: Elasticsearch command line utilities broken
+Date: Tue, 02 Jun 2020 17:10:31 +0000
+Message-ID: <56064.c637687288@nixpkgs.nixlore.dev>
+In-Reply-To: <56064@nixpkgs.nixlore.dev>
+References: <56064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56290#issuecomment-637655502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56064#issuecomment-637687288
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
