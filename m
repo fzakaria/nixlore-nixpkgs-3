@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: suitesparse: CUDA support broken
-Date: Tue, 02 Jun 2020 15:10:34 +0000
-Message-ID: <64799.c637605525@nixpkgs.nixlore.dev>
-In-Reply-To: <64799@nixpkgs.nixlore.dev>
-References: <64799@nixpkgs.nixlore.dev>
+Subject: Re: Add patool package
+Date: Tue, 02 Jun 2020 15:10:35 +0000
+Message-ID: <64778.c637605537@nixpkgs.nixlore.dev>
+In-Reply-To: <64778@nixpkgs.nixlore.dev>
+References: <64778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64799#issuecomment-637605525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64778#issuecomment-637605537
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
