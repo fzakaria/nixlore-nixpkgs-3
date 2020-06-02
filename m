@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos module for dunst
-Date: Mon, 01 Jun 2020 23:20:46 +0000
-Message-ID: <47398.c637176596@nixpkgs.nixlore.dev>
-In-Reply-To: <47398@nixpkgs.nixlore.dev>
-References: <47398@nixpkgs.nixlore.dev>
+Subject: Re: oracle-xe install error
+Date: Tue, 02 Jun 2020 02:48:57 +0000
+Message-ID: <47383.c637237476@nixpkgs.nixlore.dev>
+In-Reply-To: <47383@nixpkgs.nixlore.dev>
+References: <47383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47398#issuecomment-637176596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47383#issuecomment-637237476
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
