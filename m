@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terraform-providers: support dependencies
-Date: Tue, 02 Jun 2020 17:10:45 +0000
-Message-ID: <63510.c637687421@nixpkgs.nixlore.dev>
-In-Reply-To: <63510@nixpkgs.nixlore.dev>
-References: <63510@nixpkgs.nixlore.dev>
+Subject: Re: pam_env doens't load user's .pam_environment when home folder is encrypted with ecryptfs
+Date: Tue, 02 Jun 2020 17:10:51 +0000
+Message-ID: <63285.c637687475@nixpkgs.nixlore.dev>
+In-Reply-To: <63285@nixpkgs.nixlore.dev>
+References: <63285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63510#issuecomment-637687421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63285#issuecomment-637687475
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
