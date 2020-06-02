@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3.mutter does not compile on i686-linux
-Date: Tue, 02 Jun 2020 01:48:59 +0000
-Message-ID: <51133.c637219178@nixpkgs.nixlore.dev>
-In-Reply-To: <51133@nixpkgs.nixlore.dev>
-References: <51133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shadow: create setuid wrapper for chsh
+Date: Tue, 02 Jun 2020 02:48:03 +0000
+Message-ID: <51270.c637237194@nixpkgs.nixlore.dev>
+In-Reply-To: <51270@nixpkgs.nixlore.dev>
+References: <51270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51133#issuecomment-637219178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51270#issuecomment-637237194
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
