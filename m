@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Something happened to some part of font rendering on 17.09
-Date: Tue, 02 Jun 2020 18:10:57 +0000
-Message-ID: <31294.c637717243@nixpkgs.nixlore.dev>
-In-Reply-To: <31294@nixpkgs.nixlore.dev>
-References: <31294@nixpkgs.nixlore.dev>
+Subject: Re: tk-8.6.6: demos/hello: exec: wish8.6: not found
+Date: Tue, 02 Jun 2020 20:10:42 +0000
+Message-ID: <31311.c637779391@nixpkgs.nixlore.dev>
+In-Reply-To: <31311@nixpkgs.nixlore.dev>
+References: <31311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31294#issuecomment-637717243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31311#issuecomment-637779391
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
