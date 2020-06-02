@@ -1,15 +1,25 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: introduce mkTerraformProvider
-Date: Tue, 02 Jun 2020 14:13:52 +0000
-Message-ID: <57026.closed.1591107232@nixpkgs.nixlore.dev>
-In-Reply-To: <57026@nixpkgs.nixlore.dev>
-References: <57026@nixpkgs.nixlore.dev>
+Subject: Re: package request: VMWare Workstation
+Date: Tue, 02 Jun 2020 18:10:55 +0000
+Message-ID: <56814.c637717228@nixpkgs.nixlore.dev>
+In-Reply-To: <56814@nixpkgs.nixlore.dev>
+References: <56814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57026
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56814#issuecomment-637717228
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
