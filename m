@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unwrapped GCC is propagated to user environments
-Date: Tue, 02 Jun 2020 12:10:32 +0000
-Message-ID: <21751.c637499755@nixpkgs.nixlore.dev>
-In-Reply-To: <21751@nixpkgs.nixlore.dev>
-References: <21751@nixpkgs.nixlore.dev>
+Subject: Re: qmake fails because mkspec is unpopulated
+Date: Tue, 02 Jun 2020 12:10:33 +0000
+Message-ID: <21728.c637499764@nixpkgs.nixlore.dev>
+In-Reply-To: <21728@nixpkgs.nixlore.dev>
+References: <21728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21751#issuecomment-637499755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21728#issuecomment-637499764
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
