@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule modSha256 differs from unstable and 19.03
-Date: Tue, 02 Jun 2020 16:10:35 +0000
-Message-ID: <64346.c637655286@nixpkgs.nixlore.dev>
-In-Reply-To: <64346@nixpkgs.nixlore.dev>
-References: <64346@nixpkgs.nixlore.dev>
+Subject: Re: package request: btcpay
+Date: Tue, 02 Jun 2020 16:10:36 +0000
+Message-ID: <64330.c637655296@nixpkgs.nixlore.dev>
+In-Reply-To: <64330@nixpkgs.nixlore.dev>
+References: <64330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64346#issuecomment-637655286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64330#issuecomment-637655296
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
