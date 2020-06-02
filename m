@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt5: .qhelpgenerator-wrapped file not found
-Date: Tue, 02 Jun 2020 06:10:48 +0000
-Message-ID: <26347.c637300877@nixpkgs.nixlore.dev>
-In-Reply-To: <26347@nixpkgs.nixlore.dev>
-References: <26347@nixpkgs.nixlore.dev>
+Subject: Re: `ino` can't find boards.txt
+Date: Tue, 02 Jun 2020 06:10:50 +0000
+Message-ID: <26274.c637300888@nixpkgs.nixlore.dev>
+In-Reply-To: <26274@nixpkgs.nixlore.dev>
+References: <26274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26347#issuecomment-637300877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26274#issuecomment-637300888
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
