@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could an interrupted nixos-rebuild fail to release locks, preventing future rebuilds?
-Date: Tue, 02 Jun 2020 17:10:53 +0000
-Message-ID: <63183.c637687493@nixpkgs.nixlore.dev>
-In-Reply-To: <63183@nixpkgs.nixlore.dev>
-References: <63183@nixpkgs.nixlore.dev>
+Subject: Re: python package xgboost: libxgboost.so, 6: image not found?
+Date: Tue, 02 Jun 2020 17:10:58 +0000
+Message-ID: <63094.c637687534@nixpkgs.nixlore.dev>
+In-Reply-To: <63094@nixpkgs.nixlore.dev>
+References: <63094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63183#issuecomment-637687493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63094#issuecomment-637687534
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
