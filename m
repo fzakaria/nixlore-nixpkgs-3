@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support custom keybindings
-Date: Tue, 02 Jun 2020 09:10:55 +0000
-Message-ID: <23213.c637405450@nixpkgs.nixlore.dev>
-In-Reply-To: <23213@nixpkgs.nixlore.dev>
-References: <23213@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.fetchhg uses global /etc/mercurial/hgrc
+Date: Tue, 02 Jun 2020 10:10:52 +0000
+Message-ID: <23128.c637438514@nixpkgs.nixlore.dev>
+In-Reply-To: <23128@nixpkgs.nixlore.dev>
+References: <23128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23213#issuecomment-637405450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23128#issuecomment-637438514
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
