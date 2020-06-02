@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit no longer complains when rev/hash don't match
-Date: Tue, 02 Jun 2020 07:10:51 +0000
-Message-ID: <25755.c637338386@nixpkgs.nixlore.dev>
-In-Reply-To: <25755@nixpkgs.nixlore.dev>
-References: <25755@nixpkgs.nixlore.dev>
+Subject: Re: using namespaces/capabitilites to sandbox apps
+Date: Tue, 02 Jun 2020 07:10:54 +0000
+Message-ID: <25775.c637338417@nixpkgs.nixlore.dev>
+In-Reply-To: <25775@nixpkgs.nixlore.dev>
+References: <25775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25755#issuecomment-637338386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25775#issuecomment-637338417
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
