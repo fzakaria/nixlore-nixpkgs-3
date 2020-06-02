@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/luksroot: GPG Smartcard support does not work with nixops
-Date: Tue, 02 Jun 2020 05:11:04 +0000
-Message-ID: <67690.c637278411@nixpkgs.nixlore.dev>
-In-Reply-To: <67690@nixpkgs.nixlore.dev>
-References: <67690@nixpkgs.nixlore.dev>
+Subject: Re: services.postfix.{aliasFiles/mapFiles} fails if the file is not owned by root
+Date: Tue, 02 Jun 2020 05:11:06 +0000
+Message-ID: <67630.c637278428@nixpkgs.nixlore.dev>
+In-Reply-To: <67630@nixpkgs.nixlore.dev>
+References: <67630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67690#issuecomment-637278411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67630#issuecomment-637278428
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
