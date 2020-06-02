@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shibboleth-sp: Add Logging Configuration File Option
-Date: Mon, 01 Jun 2020 17:08:40 +0000
-Message-ID: <37708.c636991557@nixpkgs.nixlore.dev>
-In-Reply-To: <37708@nixpkgs.nixlore.dev>
-References: <37708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nixos: support MOTDs with dynamic update
+Date: Tue, 02 Jun 2020 02:47:58 +0000
+Message-ID: <37602.c637237168@nixpkgs.nixlore.dev>
+In-Reply-To: <37602@nixpkgs.nixlore.dev>
+References: <37602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37708#issuecomment-636991557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37602#issuecomment-637237168
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
