@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add common packages to Nixpkgs
-Date: Tue, 02 Jun 2020 15:10:45 +0000
-Message-ID: <60005.c637605648@nixpkgs.nixlore.dev>
-In-Reply-To: <60005@nixpkgs.nixlore.dev>
-References: <60005@nixpkgs.nixlore.dev>
+Subject: Re: Fix broken homepage URLs
+Date: Tue, 02 Jun 2020 15:10:46 +0000
+Message-ID: <60004.c637605656@nixpkgs.nixlore.dev>
+In-Reply-To: <60004@nixpkgs.nixlore.dev>
+References: <60004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60005#issuecomment-637605648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60004#issuecomment-637605656
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
