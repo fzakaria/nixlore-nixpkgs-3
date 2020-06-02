@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No haddock manpage
-Date: Tue, 02 Jun 2020 18:10:32 +0000
-Message-ID: <63026.c637717026@nixpkgs.nixlore.dev>
-In-Reply-To: <63026@nixpkgs.nixlore.dev>
-References: <63026@nixpkgs.nixlore.dev>
+Subject: Re: extras_require in python packages
+Date: Tue, 02 Jun 2020 18:10:37 +0000
+Message-ID: <62833.c637717066@nixpkgs.nixlore.dev>
+In-Reply-To: <62833@nixpkgs.nixlore.dev>
+References: <62833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63026#issuecomment-637717026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62833#issuecomment-637717066
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
