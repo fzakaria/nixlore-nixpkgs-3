@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pydot_ng tests fail
-Date: Tue, 02 Jun 2020 15:10:53 +0000
-Message-ID: <64461.c637605734@nixpkgs.nixlore.dev>
-In-Reply-To: <64461@nixpkgs.nixlore.dev>
-References: <64461@nixpkgs.nixlore.dev>
+Subject: Re: audio-recorder: Gstreamer-plugins not available
+Date: Tue, 02 Jun 2020 15:10:54 +0000
+Message-ID: <64456.c637605744@nixpkgs.nixlore.dev>
+In-Reply-To: <64456@nixpkgs.nixlore.dev>
+References: <64456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64461#issuecomment-637605734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64456#issuecomment-637605744
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
