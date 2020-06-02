@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keep LVM Cache configuration persistent between reboots
-Date: Tue, 02 Jun 2020 14:10:57 +0000
-Message-ID: <34951.c637568923@nixpkgs.nixlore.dev>
-In-Reply-To: <34951@nixpkgs.nixlore.dev>
-References: <34951@nixpkgs.nixlore.dev>
+Subject: Re: FISH segfault inside buildFHSUserEnv
+Date: Tue, 02 Jun 2020 22:10:45 +0000
+Message-ID: <34656.c637832722@nixpkgs.nixlore.dev>
+In-Reply-To: <34656@nixpkgs.nixlore.dev>
+References: <34656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34951#issuecomment-637568923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34656#issuecomment-637832722
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
