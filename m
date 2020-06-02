@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adrdox: init at v1.0.0
-Date: Tue, 02 Jun 2020 01:47:54 +0000
-Message-ID: <62739.c637218854@nixpkgs.nixlore.dev>
-In-Reply-To: <62739@nixpkgs.nixlore.dev>
-References: <62739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/undervolt: correct description of numerical input
+Date: Tue, 02 Jun 2020 01:47:56 +0000
+Message-ID: <62659.c637218860@nixpkgs.nixlore.dev>
+In-Reply-To: <62659@nixpkgs.nixlore.dev>
+References: <62659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62739#issuecomment-637218854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62659#issuecomment-637218860
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
