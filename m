@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bosatsu
-Date: Tue, 02 Jun 2020 12:10:50 +0000
-Message-ID: <66281.c637499919@nixpkgs.nixlore.dev>
-In-Reply-To: <66281@nixpkgs.nixlore.dev>
-References: <66281@nixpkgs.nixlore.dev>
+Subject: Re: Add dontUse$framework$phase to buildRustPackage and friends
+Date: Tue, 02 Jun 2020 12:10:51 +0000
+Message-ID: <66148.c637499927@nixpkgs.nixlore.dev>
+In-Reply-To: <66148@nixpkgs.nixlore.dev>
+References: <66148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66281#issuecomment-637499919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66148#issuecomment-637499927
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
