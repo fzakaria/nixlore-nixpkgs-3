@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perlPackages.ModuleBuild (a dependency of git) fails to cross-compile
-Date: Tue, 02 Jun 2020 08:10:42 +0000
-Message-ID: <66741.c637369872@nixpkgs.nixlore.dev>
-In-Reply-To: <66741@nixpkgs.nixlore.dev>
-References: <66741@nixpkgs.nixlore.dev>
+Subject: Re: Feature request (or bug?): make "enable allowUnfree" more clean about where $HOME is
+Date: Tue, 02 Jun 2020 08:10:46 +0000
+Message-ID: <66702.c637369903@nixpkgs.nixlore.dev>
+In-Reply-To: <66702@nixpkgs.nixlore.dev>
+References: <66702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66741#issuecomment-637369872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66702#issuecomment-637369903
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
