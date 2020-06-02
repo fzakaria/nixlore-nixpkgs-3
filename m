@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kwin_x11 crashes when switching virtual desktop
-Date: Tue, 02 Jun 2020 17:10:33 +0000
-Message-ID: <60312.c637687314@nixpkgs.nixlore.dev>
-In-Reply-To: <60312@nixpkgs.nixlore.dev>
-References: <60312@nixpkgs.nixlore.dev>
+Subject: Re: Running latest TextAdept gives "seg fault".
+Date: Tue, 02 Jun 2020 19:10:50 +0000
+Message-ID: <60299.c637750631@nixpkgs.nixlore.dev>
+In-Reply-To: <60299@nixpkgs.nixlore.dev>
+References: <60299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60312#issuecomment-637687314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60299#issuecomment-637750631
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
