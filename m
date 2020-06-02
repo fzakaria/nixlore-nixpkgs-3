@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mathematica: build fails when sandbox is enabled
-Date: Tue, 02 Jun 2020 11:10:35 +0000
-Message-ID: <66123.c637466850@nixpkgs.nixlore.dev>
-In-Reply-To: <66123@nixpkgs.nixlore.dev>
-References: <66123@nixpkgs.nixlore.dev>
+Subject: Re: tinc: Service fails to restart on host configuration changes
+Date: Tue, 02 Jun 2020 11:10:57 +0000
+Message-ID: <66431.c637467088@nixpkgs.nixlore.dev>
+In-Reply-To: <66431@nixpkgs.nixlore.dev>
+References: <66431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66123#issuecomment-637466850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66431#issuecomment-637467088
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
