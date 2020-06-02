@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.armv7l-hf-multiplatform.talloc fails to build on aarch64
-Date: Tue, 02 Jun 2020 06:10:36 +0000
-Message-ID: <63043.c637300777@nixpkgs.nixlore.dev>
-In-Reply-To: <63043@nixpkgs.nixlore.dev>
-References: <63043@nixpkgs.nixlore.dev>
+Subject: Re: Cassandra: Argument list too long
+Date: Tue, 02 Jun 2020 14:10:43 +0000
+Message-ID: <62765.c637568784@nixpkgs.nixlore.dev>
+In-Reply-To: <62765@nixpkgs.nixlore.dev>
+References: <62765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63043#issuecomment-637300777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62765#issuecomment-637568784
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
