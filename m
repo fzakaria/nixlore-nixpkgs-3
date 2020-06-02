@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: display-manager.service fails to start.
-Date: Tue, 02 Jun 2020 19:10:43 +0000
-Message-ID: <62383.c637750568@nixpkgs.nixlore.dev>
-In-Reply-To: <62383@nixpkgs.nixlore.dev>
-References: <62383@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config does not correctly determine current UUID
+Date: Tue, 02 Jun 2020 19:10:47 +0000
+Message-ID: <62444.c637750606@nixpkgs.nixlore.dev>
+In-Reply-To: <62444@nixpkgs.nixlore.dev>
+References: <62444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62383#issuecomment-637750568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62444#issuecomment-637750606
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
