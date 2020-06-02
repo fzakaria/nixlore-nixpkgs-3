@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Discussion] To better support polyglot packages, expose language-specific builders as bash functions
-Date: Tue, 02 Jun 2020 14:10:51 +0000
-Message-ID: <29086.c637568867@nixpkgs.nixlore.dev>
-In-Reply-To: <29086@nixpkgs.nixlore.dev>
-References: <29086@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Android_studio_can=E2=80=99t_open_docs_in_external_browser_?= =?utf-8?q?b/c_of_FHSenv?=
+Date: Tue, 02 Jun 2020 19:10:55 +0000
+Message-ID: <29513.c637750683@nixpkgs.nixlore.dev>
+In-Reply-To: <29513@nixpkgs.nixlore.dev>
+References: <29513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29086#issuecomment-637568867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29513#issuecomment-637750683
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
