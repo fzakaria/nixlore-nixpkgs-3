@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Refresh the font cache after a `nixos-rebuild switch`
-Date: Tue, 02 Jun 2020 17:10:48 +0000
-Message-ID: <57780.c637687449@nixpkgs.nixlore.dev>
-In-Reply-To: <57780@nixpkgs.nixlore.dev>
-References: <57780@nixpkgs.nixlore.dev>
+Subject: Re: update.nix: Allow creating commits
+Date: Tue, 02 Jun 2020 19:10:46 +0000
+Message-ID: <57609.c637750592@nixpkgs.nixlore.dev>
+In-Reply-To: <57609@nixpkgs.nixlore.dev>
+References: <57609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57780#issuecomment-637687449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57609#issuecomment-637750592
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
