@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jekyll build can't find jekyll-gist
-Date: Tue, 02 Jun 2020 10:10:49 +0000
-Message-ID: <22238.c637438488@nixpkgs.nixlore.dev>
-In-Reply-To: <22238@nixpkgs.nixlore.dev>
-References: <22238@nixpkgs.nixlore.dev>
+Subject: Re: systemd.services.<foo>.path and buildInput hooks?
+Date: Tue, 02 Jun 2020 10:10:53 +0000
+Message-ID: <22498.c637438525@nixpkgs.nixlore.dev>
+In-Reply-To: <22498@nixpkgs.nixlore.dev>
+References: <22498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22238#issuecomment-637438488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22498#issuecomment-637438525
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
