@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running `nixos-rebuild switch` twice can produce different results due to dependence on current system state
-Date: Tue, 02 Jun 2020 12:10:56 +0000
-Message-ID: <65803.c637499978@nixpkgs.nixlore.dev>
-In-Reply-To: <65803@nixpkgs.nixlore.dev>
-References: <65803@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config generates duplicate fileSystems entries and swapDevices
+Date: Tue, 02 Jun 2020 12:10:57 +0000
+Message-ID: <65773.c637499993@nixpkgs.nixlore.dev>
+In-Reply-To: <65773@nixpkgs.nixlore.dev>
+References: <65773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65803#issuecomment-637499978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65773#issuecomment-637499993
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
