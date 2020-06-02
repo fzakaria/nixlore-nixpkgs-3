@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Do not use appendToName in all-packages.nix
+Subject: Re: bloomrpc - A UI for working with grpc services alternative to grpcui
 Date: Tue, 02 Jun 2020 01:49:12 +0000
-Message-ID: <68519.c637219244@nixpkgs.nixlore.dev>
-In-Reply-To: <68519@nixpkgs.nixlore.dev>
-References: <68519@nixpkgs.nixlore.dev>
+Message-ID: <68526.c637219238@nixpkgs.nixlore.dev>
+In-Reply-To: <68526@nixpkgs.nixlore.dev>
+References: <68526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68519#issuecomment-637219244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68526#issuecomment-637219238
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
