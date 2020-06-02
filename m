@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: should `nixos-rebuild switch` warn instead of silently failing to replace regular files with a symlink?
-Date: Tue, 02 Jun 2020 11:10:54 +0000
-Message-ID: <22063.c637467055@nixpkgs.nixlore.dev>
-In-Reply-To: <22063@nixpkgs.nixlore.dev>
-References: <22063@nixpkgs.nixlore.dev>
+Subject: Re: Why are there two wpa_supplicant option sets?
+Date: Tue, 02 Jun 2020 20:10:37 +0000
+Message-ID: <22401.c637779351@nixpkgs.nixlore.dev>
+In-Reply-To: <22401@nixpkgs.nixlore.dev>
+References: <22401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22063#issuecomment-637467055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22401#issuecomment-637779351
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
