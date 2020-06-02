@@ -1,15 +1,15 @@
-From: "bergey" <bergey@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all firejail local includes should look in /etc/firejail
-Date: Tue, 02 Jun 2020 11:19:37 +0000
-Message-ID: <72004.closed.1591096777@nixpkgs.nixlore.dev>
-In-Reply-To: <72004@nixpkgs.nixlore.dev>
-References: <72004@nixpkgs.nixlore.dev>
+Subject: Re: Haskell: markBrokenVersion results in misleading error location message
+Date: Tue, 02 Jun 2020 12:08:00 +0000
+Message-ID: <71994.c637498400@nixpkgs.nixlore.dev>
+In-Reply-To: <71994@nixpkgs.nixlore.dev>
+References: <71994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72004
-X-GitHub-Login: bergey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71994#issuecomment-637498400
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+still important to me
