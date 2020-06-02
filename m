@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: introduce mkTerraformProvider
-Date: Tue, 02 Jun 2020 01:47:50 +0000
-Message-ID: <57026.c637218824@nixpkgs.nixlore.dev>
-In-Reply-To: <57026@nixpkgs.nixlore.dev>
-References: <57026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azure waagent: 2.0 -> 2.2.36
+Date: Tue, 02 Jun 2020 01:48:11 +0000
+Message-ID: <56986.c637218943@nixpkgs.nixlore.dev>
+In-Reply-To: <56986@nixpkgs.nixlore.dev>
+References: <56986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57026#issuecomment-637218824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56986#issuecomment-637218943
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
