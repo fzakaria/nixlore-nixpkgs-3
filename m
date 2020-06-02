@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve error message for (faulty) list in `buildInputs`
-Date: Tue, 02 Jun 2020 09:11:00 +0000
-Message-ID: <24462.c637405507@nixpkgs.nixlore.dev>
-In-Reply-To: <24462@nixpkgs.nixlore.dev>
-References: <24462@nixpkgs.nixlore.dev>
+Subject: Re: How to fix substitute stdenv command in setup.sh?
+Date: Tue, 02 Jun 2020 10:10:30 +0000
+Message-ID: <24372.c637438334@nixpkgs.nixlore.dev>
+In-Reply-To: <24372@nixpkgs.nixlore.dev>
+References: <24372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24462#issuecomment-637405507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24372#issuecomment-637438334
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
