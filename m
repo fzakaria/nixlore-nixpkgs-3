@@ -1,15 +1,17 @@
-From: "tg-x" <tg-x@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre: can't convert epub to pdf, wrong version of pqtwebengine
-Date: Tue, 02 Jun 2020 10:35:18 +0000
-Message-ID: <88800.c637449804@nixpkgs.nixlore.dev>
-In-Reply-To: <88800@nixpkgs.nixlore.dev>
-References: <88800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Declare several versions of OCamlformat
+Date: Tue, 02 Jun 2020 13:03:29 +0000
+Message-ID: <88799.r422652841@nixpkgs.nixlore.dev>
+In-Reply-To: <88799@nixpkgs.nixlore.dev>
+References: <88799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88800#issuecomment-637449804
-X-GitHub-Login: tg-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88799#pullrequestreview-422652841
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, this patch fixes the issue
+Approved.
+
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
