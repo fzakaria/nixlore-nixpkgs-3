@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: pthread/spawn.h gives unknown type name 'qos_class_t'
-Date: Tue, 02 Jun 2020 15:10:36 +0000
-Message-ID: <62555.c637605548@nixpkgs.nixlore.dev>
-In-Reply-To: <62555@nixpkgs.nixlore.dev>
-References: <62555@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs implicit global configuration file is an hidden source of non reproducibility
+Date: Tue, 02 Jun 2020 17:10:49 +0000
+Message-ID: <62513.c637687458@nixpkgs.nixlore.dev>
+In-Reply-To: <62513@nixpkgs.nixlore.dev>
+References: <62513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62555#issuecomment-637605548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62513#issuecomment-637687458
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
