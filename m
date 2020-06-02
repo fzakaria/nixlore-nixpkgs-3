@@ -1,26 +1,25 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xsession: check for env vars
-Date: Sun, 24 May 2020 09:11:16 +0000
-Message-ID: <42677.rc429615570@nixpkgs.nixlore.dev>
-In-Reply-To: <42677.patch.36f316e6bdd2@nixpkgs.nixlore.dev>
-References: <42677@nixpkgs.nixlore.dev> <42677.patch.36f316e6bdd2@nixpkgs.nixlore.dev>
+Subject: Re: bootloop after corrupt suspend without ability to rollback to prev. gen
+Date: Tue, 02 Jun 2020 19:10:49 +0000
+Message-ID: <42750.c637750622@nixpkgs.nixlore.dev>
+In-Reply-To: <42750@nixpkgs.nixlore.dev>
+References: <42750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42677#discussion_r429615570
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42750#issuecomment-637750622
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-> @@ -110,22 +115,19 @@ let
->  
->        # Speed up application start by 50-150ms according to
->        # http://kdemonkey.blogspot.nl/2008/04/magic-trick.html
-> -      rm -rf "$HOME/.compose-cache"
-> -      mkdir "$HOME/.compose-cache"
-> +      compose_cache="''${$XCOMPOSECACHE:-$HOME/.compose-cache}"
-> +      rm -rf "$compose_cache"
-> +      mkdir -p "$compose_cache"
+Thank you for your contributions.
 
-Maybe explicitly unset `compose_cache` when we're done with it?
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
