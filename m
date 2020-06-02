@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Replace `assert` with `meta.broken`
-Date: Tue, 02 Jun 2020 20:10:54 +0000
-Message-ID: <36229.c637779490@nixpkgs.nixlore.dev>
-In-Reply-To: <36229@nixpkgs.nixlore.dev>
-References: <36229@nixpkgs.nixlore.dev>
+Subject: Re: Add updateScript passhru to packages hosted on GNOME servers
+Date: Tue, 02 Jun 2020 22:10:32 +0000
+Message-ID: <36150.c637832643@nixpkgs.nixlore.dev>
+In-Reply-To: <36150@nixpkgs.nixlore.dev>
+References: <36150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36229#issuecomment-637779490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36150#issuecomment-637832643
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
