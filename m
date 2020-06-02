@@ -1,22 +1,25 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] amazon ec2 and ami fixes
-Date: Mon, 01 Jun 2020 16:08:37 +0000
-Message-ID: <19031.c636951606@nixpkgs.nixlore.dev>
-In-Reply-To: <19031@nixpkgs.nixlore.dev>
-References: <19031@nixpkgs.nixlore.dev>
+Subject: Re: Add more topic labels (was: [Nix-dev] Skillset labels)
+Date: Tue, 02 Jun 2020 07:10:56 +0000
+Message-ID: <18579.c637338434@nixpkgs.nixlore.dev>
+In-Reply-To: <18579@nixpkgs.nixlore.dev>
+References: <18579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19031#issuecomment-636951606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18579#issuecomment-637338434
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Thank you for your contributions.
+
 This has been automatically marked as stale because it has had no activity for 180 days.
+
 If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
 Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
