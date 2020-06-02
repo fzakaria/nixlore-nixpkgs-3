@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packageOverrides not applied to replaceStdenv's argument. Breaks ccacheStdenv
-Date: Tue, 02 Jun 2020 18:10:34 +0000
-Message-ID: <62121.c637717042@nixpkgs.nixlore.dev>
-In-Reply-To: <62121@nixpkgs.nixlore.dev>
-References: <62121@nixpkgs.nixlore.dev>
+Subject: Re: Document: bridged nixos-container to get IP via DHCP
+Date: Tue, 02 Jun 2020 18:10:36 +0000
+Message-ID: <62131.c637717061@nixpkgs.nixlore.dev>
+In-Reply-To: <62131@nixpkgs.nixlore.dev>
+References: <62131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62121#issuecomment-637717042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62131#issuecomment-637717061
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
