@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage fails with recent nightly Cargo
-Date: Tue, 02 Jun 2020 17:10:38 +0000
-Message-ID: <61618.c637687362@nixpkgs.nixlore.dev>
-In-Reply-To: <61618@nixpkgs.nixlore.dev>
-References: <61618@nixpkgs.nixlore.dev>
+Subject: Re: Make a libpq package
+Date: Tue, 02 Jun 2020 19:10:36 +0000
+Message-ID: <61580.c637750507@nixpkgs.nixlore.dev>
+In-Reply-To: <61580@nixpkgs.nixlore.dev>
+References: <61580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61618#issuecomment-637687362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61580#issuecomment-637750507
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
