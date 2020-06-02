@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get in contact with Valve (Steam developers)
-Date: Tue, 02 Jun 2020 14:10:46 +0000
-Message-ID: <63837.c637568819@nixpkgs.nixlore.dev>
-In-Reply-To: <63837@nixpkgs.nixlore.dev>
-References: <63837@nixpkgs.nixlore.dev>
+Subject: Re: gst-launch-1.0 prints printf usage on run
+Date: Tue, 02 Jun 2020 15:10:29 +0000
+Message-ID: <63751.c637605470@nixpkgs.nixlore.dev>
+In-Reply-To: <63751@nixpkgs.nixlore.dev>
+References: <63751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63837#issuecomment-637568819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63751#issuecomment-637605470
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
