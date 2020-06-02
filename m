@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fish shell displays ? instead of Powerline symbols
-Date: Tue, 02 Jun 2020 15:10:42 +0000
-Message-ID: <54418.c637605618@nixpkgs.nixlore.dev>
-In-Reply-To: <54418@nixpkgs.nixlore.dev>
-References: <54418@nixpkgs.nixlore.dev>
+Subject: Re: consul: cluster encryption key ends up in world-readable /nix/store
+Date: Tue, 02 Jun 2020 21:10:58 +0000
+Message-ID: <54334.c637808740@nixpkgs.nixlore.dev>
+In-Reply-To: <54334@nixpkgs.nixlore.dev>
+References: <54334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54418#issuecomment-637605618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54334#issuecomment-637808740
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
