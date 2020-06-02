@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nginx: add proxy_ssl_server_name to recommended proxy settings
-Date: Tue, 02 Jun 2020 07:10:40 +0000
-Message-ID: <67258.c637338266@nixpkgs.nixlore.dev>
-In-Reply-To: <67258@nixpkgs.nixlore.dev>
-References: <67258@nixpkgs.nixlore.dev>
+Subject: Re: viber -- wrong sha256
+Date: Tue, 02 Jun 2020 07:10:42 +0000
+Message-ID: <67185.c637338289@nixpkgs.nixlore.dev>
+In-Reply-To: <67185@nixpkgs.nixlore.dev>
+References: <67185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67258#issuecomment-637338266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67185#issuecomment-637338289
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
