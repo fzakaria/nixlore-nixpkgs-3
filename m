@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use fallback mechanism in GRUB to automatically recover unbootable system
-Date: Tue, 02 Jun 2020 06:10:41 +0000
-Message-ID: <26332.c637300805@nixpkgs.nixlore.dev>
-In-Reply-To: <26332@nixpkgs.nixlore.dev>
-References: <26332@nixpkgs.nixlore.dev>
+Subject: Re: lxc fails to start
+Date: Tue, 02 Jun 2020 06:10:43 +0000
+Message-ID: <26494.c637300829@nixpkgs.nixlore.dev>
+In-Reply-To: <26494@nixpkgs.nixlore.dev>
+References: <26494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26332#issuecomment-637300805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26494#issuecomment-637300829
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
