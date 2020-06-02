@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant: Problems connecting to WPA enterprise networks with v2.7
-Date: Tue, 02 Jun 2020 21:10:33 +0000
-Message-ID: <56955.c637808517@nixpkgs.nixlore.dev>
-In-Reply-To: <56955@nixpkgs.nixlore.dev>
-References: <56955@nixpkgs.nixlore.dev>
+Subject: Re: Provide regulatory.db info via /lib/firmware when supported
+Date: Tue, 02 Jun 2020 21:10:53 +0000
+Message-ID: <57053.c637808693@nixpkgs.nixlore.dev>
+In-Reply-To: <57053@nixpkgs.nixlore.dev>
+References: <57053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56955#issuecomment-637808517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57053#issuecomment-637808693
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
