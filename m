@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] installShellFiles: Enhance installShellCompletion
-Date: Sun, 24 May 2020 23:28:09 +0000
-Message-ID: <83630.r417401402@nixpkgs.nixlore.dev>
-In-Reply-To: <83630@nixpkgs.nixlore.dev>
-References: <83630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftshader: init at 2020-03-31
+Date: Tue, 02 Jun 2020 06:37:07 +0000
+Message-ID: <83874.c637310510@nixpkgs.nixlore.dev>
+In-Reply-To: <83874@nixpkgs.nixlore.dev>
+References: <83874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#pullrequestreview-417401402
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83874#issuecomment-637310510
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Profpatsch <Profpatsch@users.noreply.github.com>
+PIng
