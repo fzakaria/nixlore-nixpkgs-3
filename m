@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Security.framework fails to access keychain on Darwin
-Date: Tue, 02 Jun 2020 07:10:59 +0000
-Message-ID: <15889.c637338460@nixpkgs.nixlore.dev>
-In-Reply-To: <15889@nixpkgs.nixlore.dev>
-References: <15889@nixpkgs.nixlore.dev>
+Subject: Re: Cal --color doesn't show any colours
+Date: Tue, 02 Jun 2020 10:10:57 +0000
+Message-ID: <15616.c637438555@nixpkgs.nixlore.dev>
+In-Reply-To: <15616@nixpkgs.nixlore.dev>
+References: <15616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15889#issuecomment-637338460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15616#issuecomment-637438555
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
