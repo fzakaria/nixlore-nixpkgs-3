@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot run xpra using Xdummy in parallel with desktop X environment
-Date: Tue, 02 Jun 2020 14:10:48 +0000
-Message-ID: <24652.c637568841@nixpkgs.nixlore.dev>
-In-Reply-To: <24652@nixpkgs.nixlore.dev>
-References: <24652@nixpkgs.nixlore.dev>
+Subject: Re: No validation for environment.gnome3.excludePackages
+Date: Tue, 02 Jun 2020 18:10:58 +0000
+Message-ID: <24667.c637717253@nixpkgs.nixlore.dev>
+In-Reply-To: <24667@nixpkgs.nixlore.dev>
+References: <24667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24652#issuecomment-637568841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24667#issuecomment-637717253
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
