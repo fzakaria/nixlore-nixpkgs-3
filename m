@@ -1,23 +1,25 @@
-From: "liamdiprose" <liamdiprose@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide options for storing secrets outside the Nix store
-Date: Tue, 02 Jun 2020 02:49:53 +0000
-Message-ID: <24288.c637237774@nixpkgs.nixlore.dev>
-In-Reply-To: <24288@nixpkgs.nixlore.dev>
-References: <24288@nixpkgs.nixlore.dev>
+Subject: Re: Strange issue with multiple outputs on gfortran (and maybe others?) in Darwin
+Date: Tue, 02 Jun 2020 06:10:44 +0000
+Message-ID: <24197.c637300842@nixpkgs.nixlore.dev>
+In-Reply-To: <24197@nixpkgs.nixlore.dev>
+References: <24197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24288#issuecomment-637237774
-X-GitHub-Login: liamdiprose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24197#issuecomment-637300842
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**List Updates**
-These options now exist:
-- `services.grafana.database.passwordFile`
-- `services.grafana.security.secretKeyFile`
-- `services.grafana.security.adminPasswordFile`
+Thank you for your contributions.
 
-These options need an associated `passwordFile` option:
-- `services.grafana.provision.datasources.*.password`
-- `services.grafana.provision.datasources.*.basicAuthPassword`
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
