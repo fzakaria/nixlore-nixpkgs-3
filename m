@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-initrd: key sharing for encryption services
-Date: Tue, 02 Jun 2020 07:10:35 +0000
-Message-ID: <32279.c637338215@nixpkgs.nixlore.dev>
-In-Reply-To: <32279@nixpkgs.nixlore.dev>
-References: <32279@nixpkgs.nixlore.dev>
+Subject: Re: nixos/doc/manual: incompatibilities are not reflected
+Date: Tue, 02 Jun 2020 14:10:34 +0000
+Message-ID: <32156.c637568694@nixpkgs.nixlore.dev>
+In-Reply-To: <32156@nixpkgs.nixlore.dev>
+References: <32156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32279#issuecomment-637338215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32156#issuecomment-637568694
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
