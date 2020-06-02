@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No -lgfortran when gcc and gfortran are installed
-Date: Tue, 02 Jun 2020 20:10:56 +0000
-Message-ID: <61736.c637779510@nixpkgs.nixlore.dev>
-In-Reply-To: <61736@nixpkgs.nixlore.dev>
-References: <61736@nixpkgs.nixlore.dev>
+Subject: Re: Cannot respond to prompt in stage1
+Date: Tue, 02 Jun 2020 20:17:17 +0000
+Message-ID: <62049.c637782568@nixpkgs.nixlore.dev>
+In-Reply-To: <62049@nixpkgs.nixlore.dev>
+References: <62049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61736#issuecomment-637779510
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62049#issuecomment-637782568
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+still active via https://github.com/NixOS/nixpkgs/pull/89365
