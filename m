@@ -1,15 +1,15 @@
-From: "murdos" <murdos@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging for Gnome Games (libretro frontend)
-Date: Tue, 02 Jun 2020 07:14:02 +0000
-Message-ID: <68863.c637340111@nixpkgs.nixlore.dev>
-In-Reply-To: <68863@nixpkgs.nixlore.dev>
-References: <68863@nixpkgs.nixlore.dev>
+Subject: Re: nixos/taskserver: Firewall is opened on all interfaces
+Date: Tue, 02 Jun 2020 10:55:13 +0000
+Message-ID: <68839.c637458710@nixpkgs.nixlore.dev>
+In-Reply-To: <68839@nixpkgs.nixlore.dev>
+References: <68839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68863#issuecomment-637340111
-X-GitHub-Login: murdos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68839#issuecomment-637458710
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think it could be a nice addition to nixos
+Well, I never fixed it, so it's still a problem. :(
