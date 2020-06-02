@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: propagatedUserEnv could be extended to better specify how to integrate the package into the environment
-Date: Tue, 02 Jun 2020 23:10:43 +0000
-Message-ID: <60278.c637854400@nixpkgs.nixlore.dev>
-In-Reply-To: <60278@nixpkgs.nixlore.dev>
-References: <60278@nixpkgs.nixlore.dev>
+Subject: Re: libmtp error: Error getting friendlyname.
+Date: Tue, 02 Jun 2020 23:10:44 +0000
+Message-ID: <60384.c637854409@nixpkgs.nixlore.dev>
+In-Reply-To: <60384@nixpkgs.nixlore.dev>
+References: <60384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60278#issuecomment-637854400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60384#issuecomment-637854409
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
