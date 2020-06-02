@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (WIP) Package Gnome-Pie
-Date: Tue, 02 Jun 2020 13:10:29 +0000
-Message-ID: <65737.c637531971@nixpkgs.nixlore.dev>
-In-Reply-To: <65737@nixpkgs.nixlore.dev>
-References: <65737@nixpkgs.nixlore.dev>
+Subject: Re: fetchFromGitLab does not know how to unpack source
+Date: Tue, 02 Jun 2020 13:10:35 +0000
+Message-ID: <65796.c637532038@nixpkgs.nixlore.dev>
+In-Reply-To: <65796@nixpkgs.nixlore.dev>
+References: <65796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65737#issuecomment-637531971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65796#issuecomment-637532038
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
