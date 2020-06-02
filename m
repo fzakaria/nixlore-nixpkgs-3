@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cursor sporadically starts drifting on Lenovo T460 (Nub / Trackpoint issue)
-Date: Mon, 01 Jun 2020 17:09:51 +0000
-Message-ID: <54453.c636992169@nixpkgs.nixlore.dev>
-In-Reply-To: <54453@nixpkgs.nixlore.dev>
-References: <54453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Help needed] Openmodelica 1.13.0 [WIP]
+Date: Tue, 02 Jun 2020 01:48:10 +0000
+Message-ID: <54383.c637218937@nixpkgs.nixlore.dev>
+In-Reply-To: <54383@nixpkgs.nixlore.dev>
+References: <54383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54453#issuecomment-636992169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54383#issuecomment-637218937
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
