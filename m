@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Decouple GNOME Shell from gnome-session
-Date: Tue, 02 Jun 2020 05:11:20 +0000
-Message-ID: <67546.c637278565@nixpkgs.nixlore.dev>
-In-Reply-To: <67546@nixpkgs.nixlore.dev>
-References: <67546@nixpkgs.nixlore.dev>
+Subject: Re: gnome-panel should recognize installed applets
+Date: Tue, 02 Jun 2020 05:11:21 +0000
+Message-ID: <67545.c637278579@nixpkgs.nixlore.dev>
+In-Reply-To: <67545@nixpkgs.nixlore.dev>
+References: <67545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67546#issuecomment-637278565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67545#issuecomment-637278579
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
