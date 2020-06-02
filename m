@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: Make `perl-bindings` an overridable derivation
-Date: Mon, 01 Jun 2020 16:08:19 +0000
-Message-ID: <36684.c636951239@nixpkgs.nixlore.dev>
-In-Reply-To: <36684@nixpkgs.nixlore.dev>
-References: <36684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scriptcommunicator: init at 05.10
+Date: Tue, 02 Jun 2020 01:48:05 +0000
+Message-ID: <36747.c637218909@nixpkgs.nixlore.dev>
+In-Reply-To: <36747@nixpkgs.nixlore.dev>
+References: <36747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36684#issuecomment-636951239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36747#issuecomment-637218909
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
