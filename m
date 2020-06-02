@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
-Date: Mon, 01 Jun 2020 11:03:32 +0000
-Message-ID: <57554.c636787627@nixpkgs.nixlore.dev>
-In-Reply-To: <57554@nixpkgs.nixlore.dev>
-References: <57554@nixpkgs.nixlore.dev>
+Subject: Re: makeModulesClosure referencing nonsensical modules
+Date: Tue, 02 Jun 2020 01:49:03 +0000
+Message-ID: <57421.c637219197@nixpkgs.nixlore.dev>
+In-Reply-To: <57421@nixpkgs.nixlore.dev>
+References: <57421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#issuecomment-636787627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57421#issuecomment-637219197
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
