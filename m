@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/attrsets: add mapAttrsToString and mapAttrsToStringSep
-Date: Tue, 02 Jun 2020 05:10:29 +0000
-Message-ID: <57584.c637278087@nixpkgs.nixlore.dev>
-In-Reply-To: <57584@nixpkgs.nixlore.dev>
-References: <57584@nixpkgs.nixlore.dev>
+Subject: Re: Refresh the font cache after a `nixos-rebuild switch`
+Date: Tue, 02 Jun 2020 17:10:48 +0000
+Message-ID: <57780.c637687449@nixpkgs.nixlore.dev>
+In-Reply-To: <57780@nixpkgs.nixlore.dev>
+References: <57780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57584#issuecomment-637278087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57780#issuecomment-637687449
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
