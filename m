@@ -1,15 +1,22 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start 200 nixos-containers
-Date: Mon, 01 Jun 2020 21:47:35 +0000
-Message-ID: <67970.c637131458@nixpkgs.nixlore.dev>
-In-Reply-To: <67970@nixpkgs.nixlore.dev>
-References: <67970@nixpkgs.nixlore.dev>
+Subject: Re: systemd-timedated can't start because of missing /etc/localtime
+Date: Tue, 02 Jun 2020 01:49:16 +0000
+Message-ID: <67673.c637219261@nixpkgs.nixlore.dev>
+In-Reply-To: <67673@nixpkgs.nixlore.dev>
+References: <67673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67970#issuecomment-637131458
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67673#issuecomment-637219261
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still work in progress
+Thank you for your contributions.
+This has been automatically marked as stale because it has had no activity for 180 days.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+Here are suggestions that might help resolve this more quickly:
+1. Search for maintainers and people that previously touched the
+   related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
+   [irc.freenode.net](https://freenode.net).
