@@ -1,22 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "igsha" <igsha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd-bootchart
-Date: Tue, 02 Jun 2020 02:48:02 +0000
-Message-ID: <16902.c637237190@nixpkgs.nixlore.dev>
-In-Reply-To: <16902@nixpkgs.nixlore.dev>
-References: <16902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xl2tpd: add up/down scripts for xl2tpd
+Date: Tue, 02 Jun 2020 06:10:30 +0000
+Message-ID: <17037.c637300735@nixpkgs.nixlore.dev>
+In-Reply-To: <17037@nixpkgs.nixlore.dev>
+References: <17037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16902#issuecomment-637237190
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17037#issuecomment-637300735
+X-GitHub-Login: igsha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-This has been automatically marked as stale because it has had no activity for 180 days.
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+Just close it very outdated PR because I don't have xl2tpd server any more and can't test.
