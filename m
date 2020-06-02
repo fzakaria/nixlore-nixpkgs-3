@@ -1,15 +1,17 @@
-From: "simonchatts" <simonchatts@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -qa --json fails on Darwin
-Date: Tue, 02 Jun 2020 09:00:36 +0000
-Message-ID: <68206.c637399524@nixpkgs.nixlore.dev>
-In-Reply-To: <68206@nixpkgs.nixlore.dev>
-References: <68206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Multiple buildkite agent support
+Date: Tue, 02 Jun 2020 12:21:07 +0000
+Message-ID: <68378.c637505290@nixpkgs.nixlore.dev>
+In-Reply-To: <68378@nixpkgs.nixlore.dev>
+References: <68378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68206#issuecomment-637399524
-X-GitHub-Login: simonchatts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68378#issuecomment-637505290
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bug still exists with `nixpkgs-unstable`, and is important to me.
+Concluding comment because PR mentiones do not show up in notifications:
+
+This was implemented in #78373.
