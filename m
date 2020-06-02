@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boot freezes on starting udev after 18.09 => 19.03 upgrade
-Date: Tue, 02 Jun 2020 21:10:37 +0000
-Message-ID: <60158.c637808549@nixpkgs.nixlore.dev>
-In-Reply-To: <60158@nixpkgs.nixlore.dev>
-References: <60158@nixpkgs.nixlore.dev>
+Subject: Re: Refactor r-modules / rPackages / etc - hard to override
+Date: Tue, 02 Jun 2020 23:10:39 +0000
+Message-ID: <60493.c637854372@nixpkgs.nixlore.dev>
+In-Reply-To: <60493@nixpkgs.nixlore.dev>
+References: <60493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60158#issuecomment-637808549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60493#issuecomment-637854372
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
