@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot set default cpu frequency governor
-Date: Tue, 02 Jun 2020 13:10:52 +0000
-Message-ID: <64368.c637532207@nixpkgs.nixlore.dev>
-In-Reply-To: <64368@nixpkgs.nixlore.dev>
-References: <64368@nixpkgs.nixlore.dev>
+Subject: Re: pkg-config does not know any libraries.
+Date: Tue, 02 Jun 2020 14:10:54 +0000
+Message-ID: <64530.c637568900@nixpkgs.nixlore.dev>
+In-Reply-To: <64530@nixpkgs.nixlore.dev>
+References: <64530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64368#issuecomment-637532207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64530#issuecomment-637568900
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
