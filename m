@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/taskserver: Firewall is opened on all interfaces
-Date: Tue, 02 Jun 2020 01:49:00 +0000
-Message-ID: <68839.c637219183@nixpkgs.nixlore.dev>
-In-Reply-To: <68839@nixpkgs.nixlore.dev>
-References: <68839@nixpkgs.nixlore.dev>
+Subject: Re: Eddie - OpenVPN GUI for AirVPN
+Date: Tue, 02 Jun 2020 01:49:02 +0000
+Message-ID: <68890.c637219190@nixpkgs.nixlore.dev>
+In-Reply-To: <68890@nixpkgs.nixlore.dev>
+References: <68890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68839#issuecomment-637219183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68890#issuecomment-637219190
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
