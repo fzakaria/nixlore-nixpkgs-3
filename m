@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Binary cache failover stalls when DNS lookup fails (while using 'nix-env -i' to install software)
-Date: Tue, 02 Jun 2020 13:10:36 +0000
-Message-ID: <65768.c637532049@nixpkgs.nixlore.dev>
-In-Reply-To: <65768@nixpkgs.nixlore.dev>
-References: <65768@nixpkgs.nixlore.dev>
+Subject: Re: Permission denied when mounting Android device
+Date: Tue, 02 Jun 2020 13:10:38 +0000
+Message-ID: <65626.c637532069@nixpkgs.nixlore.dev>
+In-Reply-To: <65626@nixpkgs.nixlore.dev>
+References: <65626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65768#issuecomment-637532049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65626#issuecomment-637532069
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
