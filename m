@@ -1,22 +1,25 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/netdata: Add configDir option
-Date: Mon, 01 Jun 2020 23:19:49 +0000
-Message-ID: <50048.c637176211@nixpkgs.nixlore.dev>
-In-Reply-To: <50048@nixpkgs.nixlore.dev>
-References: <50048@nixpkgs.nixlore.dev>
+Subject: Re: new version of base-compat breaks cryptol build
+Date: Tue, 02 Jun 2020 05:11:02 +0000
+Message-ID: <49804.c637278392@nixpkgs.nixlore.dev>
+In-Reply-To: <49804@nixpkgs.nixlore.dev>
+References: <49804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50048#issuecomment-637176211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49804#issuecomment-637278392
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Thank you for your contributions.
+
 This has been automatically marked as stale because it has had no activity for 180 days.
+
 If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
 Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
