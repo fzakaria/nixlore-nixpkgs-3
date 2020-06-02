@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package `gitfs` doesn't work (needs to write `/var/lib/gitfs`)
-Date: Mon, 01 Jun 2020 23:20:57 +0000
-Message-ID: <68986.c637176657@nixpkgs.nixlore.dev>
-In-Reply-To: <68986@nixpkgs.nixlore.dev>
-References: <68986@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate does note set CARGO_FEATURE_<name>
+Date: Tue, 02 Jun 2020 01:48:50 +0000
+Message-ID: <68978.c637219121@nixpkgs.nixlore.dev>
+In-Reply-To: <68978@nixpkgs.nixlore.dev>
+References: <68978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68986#issuecomment-637176657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68978#issuecomment-637219121
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
