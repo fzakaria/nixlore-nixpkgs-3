@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot access qt examples
-Date: Tue, 02 Jun 2020 22:10:55 +0000
-Message-ID: <59581.c637832782@nixpkgs.nixlore.dev>
-In-Reply-To: <59581@nixpkgs.nixlore.dev>
-References: <59581@nixpkgs.nixlore.dev>
+Subject: Re: [request] sclack (CLI slack client)
+Date: Tue, 02 Jun 2020 22:10:58 +0000
+Message-ID: <59900.c637832804@nixpkgs.nixlore.dev>
+In-Reply-To: <59900@nixpkgs.nixlore.dev>
+References: <59900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59581#issuecomment-637832782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59900#issuecomment-637832804
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
