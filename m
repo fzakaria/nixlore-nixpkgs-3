@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Fix rebar3 release
-Date: Mon, 01 Jun 2020 19:51:58 +0000
-Message-ID: <57909.c637068149@nixpkgs.nixlore.dev>
-In-Reply-To: <57909@nixpkgs.nixlore.dev>
-References: <57909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdk-pixbuf: make x11 optional, disabled on darwin
+Date: Tue, 02 Jun 2020 02:47:57 +0000
+Message-ID: <57683.c637237155@nixpkgs.nixlore.dev>
+In-Reply-To: <57683@nixpkgs.nixlore.dev>
+References: <57683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57909#issuecomment-637068149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57683#issuecomment-637237155
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
