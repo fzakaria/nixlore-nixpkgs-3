@@ -1,15 +1,15 @@
-From: "wohanley" <wohanley@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goimapnotify: init at 2.0
-Date: Tue, 02 Jun 2020 04:43:57 +0000
-Message-ID: <83385.c637268547@nixpkgs.nixlore.dev>
-In-Reply-To: <83385@nixpkgs.nixlore.dev>
-References: <83385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bigbluebutton: init at 2.2.2
+Date: Tue, 02 Jun 2020 15:38:30 +0000
+Message-ID: <83072.c637633216@nixpkgs.nixlore.dev>
+In-Reply-To: <83072@nixpkgs.nixlore.dev>
+References: <83072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83385#issuecomment-637268547
-X-GitHub-Login: wohanley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83072#issuecomment-637633216
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@Rizary jitsi (jitsi desktop) is not to be confused with jitsi meet, the latter of which is more similar to bbb.
