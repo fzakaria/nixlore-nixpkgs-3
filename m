@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot open qt cretor help
-Date: Tue, 02 Jun 2020 14:10:56 +0000
-Message-ID: <59580.c637568912@nixpkgs.nixlore.dev>
-In-Reply-To: <59580@nixpkgs.nixlore.dev>
-References: <59580@nixpkgs.nixlore.dev>
+Subject: Re: Make sure unique packages have proper name
+Date: Tue, 02 Jun 2020 15:10:44 +0000
+Message-ID: <60006.c637605635@nixpkgs.nixlore.dev>
+In-Reply-To: <60006@nixpkgs.nixlore.dev>
+References: <60006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59580#issuecomment-637568912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60006#issuecomment-637605635
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
