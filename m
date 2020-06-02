@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocamlPackages_latest: core_extended and pa_test broken under both 17.03 and unstable
-Date: Tue, 02 Jun 2020 06:10:42 +0000
-Message-ID: <26143.c637300818@nixpkgs.nixlore.dev>
-In-Reply-To: <26143@nixpkgs.nixlore.dev>
-References: <26143@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs manual scope
+Date: Tue, 02 Jun 2020 06:10:53 +0000
+Message-ID: <26211.c637300916@nixpkgs.nixlore.dev>
+In-Reply-To: <26211@nixpkgs.nixlore.dev>
+References: <26211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26143#issuecomment-637300818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26211#issuecomment-637300916
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
