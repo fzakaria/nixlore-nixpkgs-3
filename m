@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [git] pick `ssh` from `$PATH` instead of hardcoding our own (less featureful) one
-Date: Tue, 02 Jun 2020 12:10:46 +0000
-Message-ID: <58132.c637499881@nixpkgs.nixlore.dev>
-In-Reply-To: <58132@nixpkgs.nixlore.dev>
-References: <58132@nixpkgs.nixlore.dev>
+Subject: Re: Firefox-bin does not detect language
+Date: Tue, 02 Jun 2020 15:10:52 +0000
+Message-ID: <58153.c637605719@nixpkgs.nixlore.dev>
+In-Reply-To: <58153@nixpkgs.nixlore.dev>
+References: <58153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58132#issuecomment-637499881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58153#issuecomment-637605719
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
