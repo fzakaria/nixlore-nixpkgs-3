@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate explicit setting of `phases = [...]`
-Date: Tue, 02 Jun 2020 13:10:58 +0000
-Message-ID: <28910.c637532265@nixpkgs.nixlore.dev>
-In-Reply-To: <28910@nixpkgs.nixlore.dev>
-References: <28910@nixpkgs.nixlore.dev>
+Subject: Re: firefox-bin.passthru.updateScript fails with sandboxing disabled
+Date: Tue, 02 Jun 2020 19:10:45 +0000
+Message-ID: <28878.c637750583@nixpkgs.nixlore.dev>
+In-Reply-To: <28878@nixpkgs.nixlore.dev>
+References: <28878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28910#issuecomment-637532265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28878#issuecomment-637750583
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
