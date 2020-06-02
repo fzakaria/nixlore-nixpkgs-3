@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: generate more symlinks for '.so'-files
-Date: Tue, 02 Jun 2020 06:10:55 +0000
-Message-ID: <26086.c637300931@nixpkgs.nixlore.dev>
-In-Reply-To: <26086@nixpkgs.nixlore.dev>
-References: <26086@nixpkgs.nixlore.dev>
+Subject: Re: LightDM logs to /var/log rather than journal
+Date: Tue, 02 Jun 2020 07:10:44 +0000
+Message-ID: <26172.c637338305@nixpkgs.nixlore.dev>
+In-Reply-To: <26172@nixpkgs.nixlore.dev>
+References: <26172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26086#issuecomment-637300931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26172#issuecomment-637338305
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
