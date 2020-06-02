@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdb: Needs codesigning to work on darwin, which clashes with immutability
-Date: Tue, 02 Jun 2020 07:10:52 +0000
-Message-ID: <17406.c637338401@nixpkgs.nixlore.dev>
-In-Reply-To: <17406@nixpkgs.nixlore.dev>
-References: <17406@nixpkgs.nixlore.dev>
+Subject: Re: Grub should check if kernel/initrd/init exist while generating the grub.cfg
+Date: Tue, 02 Jun 2020 20:10:30 +0000
+Message-ID: <17531.c637779290@nixpkgs.nixlore.dev>
+In-Reply-To: <17531@nixpkgs.nixlore.dev>
+References: <17531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17406#issuecomment-637338401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17531#issuecomment-637779290
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
