@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cbatticon has no icon
-Date: Tue, 02 Jun 2020 11:10:44 +0000
-Message-ID: <21731.c637466953@nixpkgs.nixlore.dev>
-In-Reply-To: <21731@nixpkgs.nixlore.dev>
-References: <21731@nixpkgs.nixlore.dev>
+Subject: Re: Link dynamic libraries more granularly to Java
+Date: Tue, 02 Jun 2020 11:10:45 +0000
+Message-ID: <21676.c637466961@nixpkgs.nixlore.dev>
+In-Reply-To: <21676@nixpkgs.nixlore.dev>
+References: <21676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21731#issuecomment-637466953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21676#issuecomment-637466961
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
