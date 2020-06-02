@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.nix is not building
-Date: Tue, 02 Jun 2020 21:10:54 +0000
-Message-ID: <56106.c637808702@nixpkgs.nixlore.dev>
-In-Reply-To: <56106@nixpkgs.nixlore.dev>
-References: <56106@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling haskell executables for Android
+Date: Tue, 02 Jun 2020 22:10:35 +0000
+Message-ID: <56493.c637832663@nixpkgs.nixlore.dev>
+In-Reply-To: <56493@nixpkgs.nixlore.dev>
+References: <56493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56106#issuecomment-637808702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56493#issuecomment-637832663
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
