@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gst-launch-1.0 prints printf usage on run
-Date: Tue, 02 Jun 2020 15:10:29 +0000
-Message-ID: <63751.c637605470@nixpkgs.nixlore.dev>
-In-Reply-To: <63751@nixpkgs.nixlore.dev>
-References: <63751@nixpkgs.nixlore.dev>
+Subject: Re: Generate Tags file for all Haskell Libraries in scope
+Date: Tue, 02 Jun 2020 16:10:33 +0000
+Message-ID: <63563.c637655264@nixpkgs.nixlore.dev>
+In-Reply-To: <63563@nixpkgs.nixlore.dev>
+References: <63563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63751#issuecomment-637605470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63563#issuecomment-637655264
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
