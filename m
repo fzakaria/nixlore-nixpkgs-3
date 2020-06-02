@@ -1,16 +1,25 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome Activities icons should appear on app install
-Date: Mon, 25 May 2020 07:08:26 +0000
-Message-ID: <12757.c633415914@nixpkgs.nixlore.dev>
-In-Reply-To: <12757@nixpkgs.nixlore.dev>
-References: <12757@nixpkgs.nixlore.dev>
+Subject: Re: Standard gentoo-like "use" flags across nixpkgs
+Date: Tue, 02 Jun 2020 09:10:50 +0000
+Message-ID: <12877.c637405393@nixpkgs.nixlore.dev>
+In-Reply-To: <12877@nixpkgs.nixlore.dev>
+References: <12877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12757#issuecomment-633415914
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12877#issuecomment-637405393
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One more option that @emilazy pointed out but I only now understood, is to create a separate shadow XDG directories in e.g. `/run/gnome-nix` and `~/.config/gnome-nix` which consists of real directories and symlinks to the files instead of the original store paths.
-This needs to be maintained on activation though, which makes it not work for nix-shell and nix-env.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
