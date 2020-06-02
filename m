@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging PeerTube
-Date: Tue, 02 Jun 2020 16:10:38 +0000
-Message-ID: <46987.c637655319@nixpkgs.nixlore.dev>
-In-Reply-To: <46987@nixpkgs.nixlore.dev>
-References: <46987@nixpkgs.nixlore.dev>
+Subject: Re: Test all nix expressions where applicable
+Date: Tue, 02 Jun 2020 23:10:48 +0000
+Message-ID: <46632.c637854438@nixpkgs.nixlore.dev>
+In-Reply-To: <46632@nixpkgs.nixlore.dev>
+References: <46632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46987#issuecomment-637655319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46632#issuecomment-637854438
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
