@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SwipeView module is missing from Qt 5.7.
-Date: Tue, 02 Jun 2020 11:10:39 +0000
-Message-ID: <22946.c637466896@nixpkgs.nixlore.dev>
-In-Reply-To: <22946@nixpkgs.nixlore.dev>
-References: <22946@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_haskellPackages.monky_doesn=E2=80=99t_work?=
+Date: Tue, 02 Jun 2020 11:10:40 +0000
+Message-ID: <22721.c637466908@nixpkgs.nixlore.dev>
+In-Reply-To: <22721@nixpkgs.nixlore.dev>
+References: <22721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22946#issuecomment-637466896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22721#issuecomment-637466908
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
