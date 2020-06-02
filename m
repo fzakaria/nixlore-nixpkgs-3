@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoPackage doesn't skip testdata/
-Date: Tue, 02 Jun 2020 08:10:54 +0000
-Message-ID: <25213.c637369980@nixpkgs.nixlore.dev>
-In-Reply-To: <25213@nixpkgs.nixlore.dev>
-References: <25213@nixpkgs.nixlore.dev>
+Subject: Re: guvcview: not working on Fedora 25
+Date: Tue, 02 Jun 2020 08:10:56 +0000
+Message-ID: <25108.c637369989@nixpkgs.nixlore.dev>
+In-Reply-To: <25108@nixpkgs.nixlore.dev>
+References: <25108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25213#issuecomment-637369980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25108#issuecomment-637369989
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
