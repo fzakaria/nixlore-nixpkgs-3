@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python package xgboost: libxgboost.so, 6: image not found?
-Date: Tue, 02 Jun 2020 17:10:58 +0000
-Message-ID: <63094.c637687534@nixpkgs.nixlore.dev>
-In-Reply-To: <63094@nixpkgs.nixlore.dev>
-References: <63094@nixpkgs.nixlore.dev>
+Subject: Re: locate index service don't index binaries
+Date: Tue, 02 Jun 2020 18:10:33 +0000
+Message-ID: <63086.c637717032@nixpkgs.nixlore.dev>
+In-Reply-To: <63086@nixpkgs.nixlore.dev>
+References: <63086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63094#issuecomment-637687534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63086#issuecomment-637717032
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
