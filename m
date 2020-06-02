@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Flume module
-Date: Tue, 02 Jun 2020 01:48:01 +0000
-Message-ID: <60680.c637218891@nixpkgs.nixlore.dev>
-In-Reply-To: <60680@nixpkgs.nixlore.dev>
-References: <60680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Some python libraries, mostly scrapying-related
+Date: Tue, 02 Jun 2020 01:48:07 +0000
+Message-ID: <60775.c637218924@nixpkgs.nixlore.dev>
+In-Reply-To: <60775@nixpkgs.nixlore.dev>
+References: <60775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60680#issuecomment-637218891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60775#issuecomment-637218924
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
