@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: state-1-init failure with boot.panic_on_fail can lose error messages
-Date: Tue, 02 Jun 2020 22:10:56 +0000
-Message-ID: <61007.c637832787@nixpkgs.nixlore.dev>
-In-Reply-To: <61007@nixpkgs.nixlore.dev>
-References: <61007@nixpkgs.nixlore.dev>
+Subject: Re: initrd networking not working on aarch64
+Date: Tue, 02 Jun 2020 22:10:57 +0000
+Message-ID: <60999.c637832794@nixpkgs.nixlore.dev>
+In-Reply-To: <60999@nixpkgs.nixlore.dev>
+References: <60999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61007#issuecomment-637832787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60999#issuecomment-637832794
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
