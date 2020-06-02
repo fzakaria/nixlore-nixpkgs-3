@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-ide-engine reports "can't find package database at $packageConfDir"
-Date: Tue, 02 Jun 2020 19:10:30 +0000
-Message-ID: <55539.c637750457@nixpkgs.nixlore.dev>
-In-Reply-To: <55539@nixpkgs.nixlore.dev>
-References: <55539@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.pipes-text build failure
+Date: Tue, 02 Jun 2020 19:10:31 +0000
+Message-ID: <55518.c637750461@nixpkgs.nixlore.dev>
+In-Reply-To: <55518@nixpkgs.nixlore.dev>
+References: <55518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55539#issuecomment-637750457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55518#issuecomment-637750461
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
