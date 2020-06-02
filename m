@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable more X libraries for no-x-libs options
-Date: Tue, 02 Jun 2020 05:10:31 +0000
-Message-ID: <50240.c637278112@nixpkgs.nixlore.dev>
-In-Reply-To: <50240@nixpkgs.nixlore.dev>
-References: <50240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Renames stateVersion to stateEpoch
+Date: Tue, 02 Jun 2020 05:10:33 +0000
+Message-ID: <50112.c637278120@nixpkgs.nixlore.dev>
+In-Reply-To: <50112@nixpkgs.nixlore.dev>
+References: <50112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50240#issuecomment-637278112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50112#issuecomment-637278120
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
