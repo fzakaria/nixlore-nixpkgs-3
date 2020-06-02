@@ -1,25 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.fetchhg uses global /etc/mercurial/hgrc
-Date: Tue, 02 Jun 2020 10:10:52 +0000
-Message-ID: <23128.c637438514@nixpkgs.nixlore.dev>
-In-Reply-To: <23128@nixpkgs.nixlore.dev>
-References: <23128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.timezone: set TZ to :/etc/localtime
+Date: Tue, 02 Jun 2020 10:13:34 +0000
+Message-ID: <23078.c637439716@nixpkgs.nixlore.dev>
+In-Reply-To: <23078@nixpkgs.nixlore.dev>
+References: <23078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23128#issuecomment-637438514
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23078#issuecomment-637439716
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+I think I must have force-pushed my git branch by mistake and undid @samueldr's merge conflict fixes...
 
-This has been automatically marked as stale because it has had no activity for 180 days.
+Note that while I was using these changes, I was running into a bug where Go programs couldn't parse the `TZ=:/etc/localtime` environment variable correctly and defaulted to the UTC timezone.
 
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Perhaps golang/go#27570 would fix that (but I'm not sure).
