@@ -1,16 +1,25 @@
-From: "husseinraoouf" <husseinraoouf@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.rider: debugger won't start for dotnet project
-Date: Tue, 02 Jun 2020 17:34:31 +0000
-Message-ID: <55435.c637699200@nixpkgs.nixlore.dev>
-In-Reply-To: <55435@nixpkgs.nixlore.dev>
-References: <55435@nixpkgs.nixlore.dev>
+Subject: Re: steam "browse local files" won't work
+Date: Tue, 02 Jun 2020 18:11:01 +0000
+Message-ID: <55128.c637717277@nixpkgs.nixlore.dev>
+In-Reply-To: <55128@nixpkgs.nixlore.dev>
+References: <55128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55435#issuecomment-637699200
-X-GitHub-Login: husseinraoouf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55128#issuecomment-637717277
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after some search, I now think my problem is related to https://github.com/OmniSharp/omnisharp-vscode/issues/3676
-not related to nixos
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
