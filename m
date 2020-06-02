@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to iterate on failed Haskell builds
-Date: Tue, 02 Jun 2020 14:10:41 +0000
-Message-ID: <65210.c637568760@nixpkgs.nixlore.dev>
-In-Reply-To: <65210@nixpkgs.nixlore.dev>
-References: <65210@nixpkgs.nixlore.dev>
+Subject: Re: WiFi/Internet stops working without a disconnect (networkmanager)
+Date: Tue, 02 Jun 2020 14:10:42 +0000
+Message-ID: <65220.c637568772@nixpkgs.nixlore.dev>
+In-Reply-To: <65220@nixpkgs.nixlore.dev>
+References: <65220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65210#issuecomment-637568760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65220#issuecomment-637568772
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
