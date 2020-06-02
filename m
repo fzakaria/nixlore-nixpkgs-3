@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openjdk8: 1.8.0_121-8.20.0.5 -> 1.8.0_202-8.36.0.1
-Date: Tue, 02 Jun 2020 02:48:00 +0000
-Message-ID: <58990.c637237179@nixpkgs.nixlore.dev>
-In-Reply-To: <58990@nixpkgs.nixlore.dev>
-References: <58990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam: put the whole /run/current-system/sw as well in OPAM_USER_PATH_RO
+Date: Tue, 02 Jun 2020 02:48:01 +0000
+Message-ID: <58951.c637237181@nixpkgs.nixlore.dev>
+In-Reply-To: <58951@nixpkgs.nixlore.dev>
+References: <58951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58990#issuecomment-637237179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58951#issuecomment-637237181
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
