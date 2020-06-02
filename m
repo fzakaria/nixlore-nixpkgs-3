@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [request] sclack (CLI slack client)
-Date: Tue, 02 Jun 2020 22:10:58 +0000
-Message-ID: <59900.c637832804@nixpkgs.nixlore.dev>
-In-Reply-To: <59900@nixpkgs.nixlore.dev>
-References: <59900@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Flyve MDM Dashboard
+Date: Tue, 02 Jun 2020 23:10:31 +0000
+Message-ID: <59922.c637854323@nixpkgs.nixlore.dev>
+In-Reply-To: <59922@nixpkgs.nixlore.dev>
+References: <59922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59900#issuecomment-637832804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59922#issuecomment-637854323
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
