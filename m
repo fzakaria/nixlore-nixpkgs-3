@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request - NodeBB?
-Date: Tue, 02 Jun 2020 16:10:46 +0000
-Message-ID: <63996.c637655412@nixpkgs.nixlore.dev>
-In-Reply-To: <63996@nixpkgs.nixlore.dev>
-References: <63996@nixpkgs.nixlore.dev>
+Subject: Re: BPF Compiler Collection package broken
+Date: Tue, 02 Jun 2020 16:10:48 +0000
+Message-ID: <63924.c637655439@nixpkgs.nixlore.dev>
+In-Reply-To: <63924@nixpkgs.nixlore.dev>
+References: <63924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63996#issuecomment-637655412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63924#issuecomment-637655439
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
