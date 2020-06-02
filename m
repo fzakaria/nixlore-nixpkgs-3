@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/elastic-apm-server: init
-Date: Tue, 02 Jun 2020 02:48:09 +0000
-Message-ID: <57995.c637237222@nixpkgs.nixlore.dev>
-In-Reply-To: <57995@nixpkgs.nixlore.dev>
-References: <57995@nixpkgs.nixlore.dev>
+Subject: Re: Rename gtk+ to gtk
+Date: Tue, 02 Jun 2020 02:49:09 +0000
+Message-ID: <57887.c637237558@nixpkgs.nixlore.dev>
+In-Reply-To: <57887@nixpkgs.nixlore.dev>
+References: <57887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57995#issuecomment-637237222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57887#issuecomment-637237558
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
