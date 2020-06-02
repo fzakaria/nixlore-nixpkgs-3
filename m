@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Live media on Dell XPS 15 9570. 18.09 and 19.09pre won't boot. 17.09 boots but cannot start display manager.
-Date: Tue, 02 Jun 2020 17:10:56 +0000
-Message-ID: <56514.c637687519@nixpkgs.nixlore.dev>
-In-Reply-To: <56514@nixpkgs.nixlore.dev>
-References: <56514@nixpkgs.nixlore.dev>
+Subject: Re: pkgsMusl.nix is not building
+Date: Tue, 02 Jun 2020 21:10:54 +0000
+Message-ID: <56106.c637808702@nixpkgs.nixlore.dev>
+In-Reply-To: <56106@nixpkgs.nixlore.dev>
+References: <56106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56514#issuecomment-637687519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56106#issuecomment-637808702
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
