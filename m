@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tk-8.6.6: demos/hello: exec: wish8.6: not found
-Date: Tue, 02 Jun 2020 20:10:42 +0000
-Message-ID: <31311.c637779391@nixpkgs.nixlore.dev>
-In-Reply-To: <31311@nixpkgs.nixlore.dev>
-References: <31311@nixpkgs.nixlore.dev>
+Subject: Re: jitsi issues
+Date: Tue, 02 Jun 2020 23:10:42 +0000
+Message-ID: <31069.c637854393@nixpkgs.nixlore.dev>
+In-Reply-To: <31069@nixpkgs.nixlore.dev>
+References: <31069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31311#issuecomment-637779391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31069#issuecomment-637854393
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
