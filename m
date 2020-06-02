@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc-8.6.5 fails to install on aarch64 (Ubuntu 18.04.2 LTS)
-Date: Tue, 02 Jun 2020 09:29:53 +0000
-Message-ID: <69372.closed.1591090193@nixpkgs.nixlore.dev>
-In-Reply-To: <69372@nixpkgs.nixlore.dev>
-References: <69372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kernel/modules-closure.sh v2: fix the modules closure
+Date: Tue, 02 Jun 2020 10:59:58 +0000
+Message-ID: <69511.c637460982@nixpkgs.nixlore.dev>
+In-Reply-To: <69511@nixpkgs.nixlore.dev>
+References: <69511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69372
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69511#issuecomment-637460982
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I kind of forgot about this one, although the bug still triggers. Can / should we get more testing for this?
