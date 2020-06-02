@@ -1,15 +1,25 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice spellcheck gb uk
-Date: Mon, 17 Feb 2020 14:03:50 +0000
-Message-ID: <13046.c587008578@nixpkgs.nixlore.dev>
-In-Reply-To: <13046@nixpkgs.nixlore.dev>
-References: <13046@nixpkgs.nixlore.dev>
+Subject: Re: kernel: nf_conntrack: table full, dropping packet
+Date: Tue, 02 Jun 2020 20:10:31 +0000
+Message-ID: <12987.c637779300@nixpkgs.nixlore.dev>
+In-Reply-To: <12987@nixpkgs.nixlore.dev>
+References: <12987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13046#issuecomment-587008578
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12987#issuecomment-637779300
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried to fix this in #80353, testing appreciated.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
