@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs elpy package with python dependencies
-Date: Tue, 02 Jun 2020 20:10:55 +0000
-Message-ID: <61885.c637779497@nixpkgs.nixlore.dev>
-In-Reply-To: <61885@nixpkgs.nixlore.dev>
-References: <61885@nixpkgs.nixlore.dev>
+Subject: Re: No -lgfortran when gcc and gfortran are installed
+Date: Tue, 02 Jun 2020 20:10:56 +0000
+Message-ID: <61736.c637779510@nixpkgs.nixlore.dev>
+In-Reply-To: <61736@nixpkgs.nixlore.dev>
+References: <61736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61885#issuecomment-637779497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61736#issuecomment-637779510
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
