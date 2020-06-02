@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPacakges.diagrams-{gtk,canvas} broken.
-Date: Tue, 02 Jun 2020 21:10:29 +0000
-Message-ID: <61855.c637808480@nixpkgs.nixlore.dev>
-In-Reply-To: <61855@nixpkgs.nixlore.dev>
-References: <61855@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos/doc/manual:_handle_unescaped_`<=E2=80=A6>`_in_nixos_m?= =?utf-8?q?odule_descriptions?=
+Date: Tue, 02 Jun 2020 21:10:30 +0000
+Message-ID: <61800.c637808489@nixpkgs.nixlore.dev>
+In-Reply-To: <61800@nixpkgs.nixlore.dev>
+References: <61800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61855#issuecomment-637808480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61800#issuecomment-637808489
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
