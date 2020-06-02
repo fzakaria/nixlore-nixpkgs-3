@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gimp: bad interpreter
-Date: Tue, 02 Jun 2020 22:10:51 +0000
-Message-ID: <60937.c637832756@nixpkgs.nixlore.dev>
-In-Reply-To: <60937@nixpkgs.nixlore.dev>
-References: <60937@nixpkgs.nixlore.dev>
+Subject: Re: copyKernels should be enabled with ZFS or else grub can break
+Date: Tue, 02 Jun 2020 22:10:52 +0000
+Message-ID: <60902.c637832762@nixpkgs.nixlore.dev>
+In-Reply-To: <60902@nixpkgs.nixlore.dev>
+References: <60902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60937#issuecomment-637832756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60902#issuecomment-637832762
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
