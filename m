@@ -1,22 +1,25 @@
-From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium doesn't see WideVine component needed by Netflix, even if enabled
-Date: Tue, 28 Apr 2020 02:36:37 +0000
-Message-ID: <8479.c620342035@nixpkgs.nixlore.dev>
-In-Reply-To: <8479@nixpkgs.nixlore.dev>
-References: <8479@nixpkgs.nixlore.dev>
+Subject: Re: SSL certificates: figure out how libs/apps find them by default
+Date: Tue, 02 Jun 2020 12:10:54 +0000
+Message-ID: <8247.c637499955@nixpkgs.nixlore.dev>
+In-Reply-To: <8247@nixpkgs.nixlore.dev>
+References: <8247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8479#issuecomment-620342035
-X-GitHub-Login: MasseGuillaume
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-637499955
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah actually it's an option you need to enable now:
+Thank you for your contributions.
 
-```
-nixpkgs.config = {
-    allowUnfree = true;
-    chromium.enableWideVine = true;
-};
-```
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
