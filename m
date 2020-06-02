@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VLC needs libaacs for encrypted Blu Ray
-Date: Tue, 02 Jun 2020 17:10:30 +0000
-Message-ID: <63641.c637687281@nixpkgs.nixlore.dev>
-In-Reply-To: <63641@nixpkgs.nixlore.dev>
-References: <63641@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: intel/compute-runtime
+Date: Tue, 02 Jun 2020 17:10:34 +0000
+Message-ID: <63568.c637687327@nixpkgs.nixlore.dev>
+In-Reply-To: <63568@nixpkgs.nixlore.dev>
+References: <63568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63641#issuecomment-637687281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63568#issuecomment-637687327
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
