@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JAVA_FONTS support
-Date: Tue, 02 Jun 2020 12:10:37 +0000
-Message-ID: <21463.c637499797@nixpkgs.nixlore.dev>
-In-Reply-To: <21463@nixpkgs.nixlore.dev>
-References: <21463@nixpkgs.nixlore.dev>
+Subject: Re: Riemann-tools service could use more options
+Date: Tue, 02 Jun 2020 12:10:39 +0000
+Message-ID: <21506.c637499809@nixpkgs.nixlore.dev>
+In-Reply-To: <21506@nixpkgs.nixlore.dev>
+References: <21506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21463#issuecomment-637499797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21506#issuecomment-637499809
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
