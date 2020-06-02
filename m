@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No support for canon lasor printer. (CAPT Printer Driver for Linux)
-Date: Tue, 02 Jun 2020 16:10:30 +0000
-Message-ID: <27323.c637655235@nixpkgs.nixlore.dev>
-In-Reply-To: <27323@nixpkgs.nixlore.dev>
-References: <27323@nixpkgs.nixlore.dev>
+Subject: Re: Add release test for installing NixOS without internet connection
+Date: Tue, 02 Jun 2020 20:10:53 +0000
+Message-ID: <27255.c637779483@nixpkgs.nixlore.dev>
+In-Reply-To: <27255@nixpkgs.nixlore.dev>
+References: <27255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27323#issuecomment-637655235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27255#issuecomment-637779483
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
