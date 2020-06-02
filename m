@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd user services are not stopped automatically
-Date: Tue, 02 Jun 2020 08:10:45 +0000
-Message-ID: <65462.c637369892@nixpkgs.nixlore.dev>
-In-Reply-To: <65462@nixpkgs.nixlore.dev>
-References: <65462@nixpkgs.nixlore.dev>
+Subject: Re: Python script packaged with (python3.withPackages ...) as build input not working on Darwin (shebang issue?)
+Date: Tue, 02 Jun 2020 09:10:45 +0000
+Message-ID: <65351.c637405339@nixpkgs.nixlore.dev>
+In-Reply-To: <65351@nixpkgs.nixlore.dev>
+References: <65351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65462#issuecomment-637369892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65351#issuecomment-637405339
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
