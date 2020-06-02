@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plex can't utilize hardware acceleration
-Date: Tue, 02 Jun 2020 15:10:30 +0000
-Message-ID: <64098.c637605477@nixpkgs.nixlore.dev>
-In-Reply-To: <64098@nixpkgs.nixlore.dev>
-References: <64098@nixpkgs.nixlore.dev>
+Subject: Re: Coreutils build fails with ZFS filesystem
+Date: Tue, 02 Jun 2020 15:10:31 +0000
+Message-ID: <64459.c637605485@nixpkgs.nixlore.dev>
+In-Reply-To: <64459@nixpkgs.nixlore.dev>
+References: <64459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64098#issuecomment-637605477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64459#issuecomment-637605485
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
