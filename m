@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug: Service redshift with wrong brightness
-Date: Tue, 02 Jun 2020 11:10:47 +0000
-Message-ID: <22335.c637466979@nixpkgs.nixlore.dev>
-In-Reply-To: <22335@nixpkgs.nixlore.dev>
-References: <22335@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container circumventing read-only bind mount
+Date: Tue, 02 Jun 2020 11:10:52 +0000
+Message-ID: <22170.c637467028@nixpkgs.nixlore.dev>
+In-Reply-To: <22170@nixpkgs.nixlore.dev>
+References: <22170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22335#issuecomment-637466979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22170#issuecomment-637467028
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
