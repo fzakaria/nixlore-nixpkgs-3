@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [nixos-option] show line number in definitions
-Date: Tue, 02 Jun 2020 02:49:03 +0000
-Message-ID: <68240.c637237520@nixpkgs.nixlore.dev>
-In-Reply-To: <68240@nixpkgs.nixlore.dev>
-References: <68240@nixpkgs.nixlore.dev>
+Subject: Re: [nixos-option] attribute origin per list item
+Date: Tue, 02 Jun 2020 02:49:04 +0000
+Message-ID: <68239.c637237526@nixpkgs.nixlore.dev>
+In-Reply-To: <68239@nixpkgs.nixlore.dev>
+References: <68239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68240#issuecomment-637237520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68239#issuecomment-637237526
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
