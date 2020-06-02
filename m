@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging for Gnome Games (libretro frontend)
-Date: Tue, 02 Jun 2020 01:49:06 +0000
-Message-ID: <68863.c637219214@nixpkgs.nixlore.dev>
-In-Reply-To: <68863@nixpkgs.nixlore.dev>
-References: <68863@nixpkgs.nixlore.dev>
+Subject: Re: can't install haskellPackages.keter
+Date: Tue, 02 Jun 2020 01:49:08 +0000
+Message-ID: <68629.c637219218@nixpkgs.nixlore.dev>
+In-Reply-To: <68629@nixpkgs.nixlore.dev>
+References: <68629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68863#issuecomment-637219214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68629#issuecomment-637219218
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
