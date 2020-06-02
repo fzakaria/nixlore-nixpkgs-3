@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bring back multiple output for binaries
-Date: Tue, 02 Jun 2020 15:10:41 +0000
-Message-ID: <32082.c637605613@nixpkgs.nixlore.dev>
-In-Reply-To: <32082@nixpkgs.nixlore.dev>
-References: <32082@nixpkgs.nixlore.dev>
+Subject: Re: Add Intel Parallel Studio stdenv
+Date: Tue, 02 Jun 2020 15:10:51 +0000
+Message-ID: <32434.c637605708@nixpkgs.nixlore.dev>
+In-Reply-To: <32434@nixpkgs.nixlore.dev>
+References: <32434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32082#issuecomment-637605613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32434#issuecomment-637605708
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
