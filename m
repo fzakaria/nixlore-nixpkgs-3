@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.tinyprog: init at 1.0.21
-Date: Mon, 01 Jun 2020 19:51:31 +0000
-Message-ID: <52878.c637067934@nixpkgs.nixlore.dev>
-In-Reply-To: <52878@nixpkgs.nixlore.dev>
-References: <52878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: Add options to specify trusted root certificate and enable image trust management
+Date: Tue, 02 Jun 2020 01:47:55 +0000
+Message-ID: <52593.c637218859@nixpkgs.nixlore.dev>
+In-Reply-To: <52593@nixpkgs.nixlore.dev>
+References: <52593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52878#issuecomment-637067934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52593#issuecomment-637218859
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
