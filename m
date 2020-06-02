@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update pull request template to include nix show-config for sandbox check in 18.09
-Date: Tue, 02 Jun 2020 20:10:42 +0000
-Message-ID: <36342.c637779384@nixpkgs.nixlore.dev>
-In-Reply-To: <36342@nixpkgs.nixlore.dev>
-References: <36342@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Replace `assert` with `meta.broken`
+Date: Tue, 02 Jun 2020 20:10:54 +0000
+Message-ID: <36229.c637779490@nixpkgs.nixlore.dev>
+In-Reply-To: <36229@nixpkgs.nixlore.dev>
+References: <36229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36342#issuecomment-637779384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36229#issuecomment-637779490
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
