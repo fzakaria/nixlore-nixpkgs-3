@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Manual: Add installation instructions with existing GRUB
-Date: Tue, 02 Jun 2020 20:10:29 +0000
-Message-ID: <20699.c637779278@nixpkgs.nixlore.dev>
-In-Reply-To: <20699@nixpkgs.nixlore.dev>
-References: <20699@nixpkgs.nixlore.dev>
+Subject: Re: Testing `nixos-rebuild switch`
+Date: Tue, 02 Jun 2020 20:10:47 +0000
+Message-ID: <20886.c637779435@nixpkgs.nixlore.dev>
+In-Reply-To: <20886@nixpkgs.nixlore.dev>
+References: <20886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20699#issuecomment-637779278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20886#issuecomment-637779435
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
