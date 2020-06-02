@@ -1,17 +1,22 @@
-From: "roman" <roman@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gotools package no longer installing gopls
-Date: Tue, 02 Jun 2020 18:47:47 +0000
-Message-ID: <88716.c637738966@nixpkgs.nixlore.dev>
-In-Reply-To: <88716@nixpkgs.nixlore.dev>
-References: <88716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbanish: 1.6 -> 1.7
+Date: Tue, 02 Jun 2020 19:47:10 +0000
+Message-ID: <89050.r423005634@nixpkgs.nixlore.dev>
+In-Reply-To: <89050@nixpkgs.nixlore.dev>
+References: <89050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88716#issuecomment-637738966
-X-GitHub-Login: roman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89050#pullrequestreview-423005634
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created the PR: https://github.com/NixOS/nixpkgs/pull/89372
+Approved.
 
-Apologies for the delay
+LGTM
+
+Result of nixpkgs-review pr 89050 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- xbanish
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
