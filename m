@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java packages: Use callPackages
-Date: Tue, 02 Jun 2020 11:10:32 +0000
-Message-ID: <23271.c637466808@nixpkgs.nixlore.dev>
-In-Reply-To: <23271@nixpkgs.nixlore.dev>
-References: <23271@nixpkgs.nixlore.dev>
+Subject: Re: pass: correctness issues
+Date: Tue, 02 Jun 2020 11:10:33 +0000
+Message-ID: <23223.c637466825@nixpkgs.nixlore.dev>
+In-Reply-To: <23223@nixpkgs.nixlore.dev>
+References: <23223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23271#issuecomment-637466808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23223#issuecomment-637466825
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
