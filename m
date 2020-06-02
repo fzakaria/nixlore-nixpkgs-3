@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation bug or incomplete check for python shellHook development mode
-Date: Tue, 02 Jun 2020 02:48:51 +0000
-Message-ID: <66460.c637237444@nixpkgs.nixlore.dev>
-In-Reply-To: <66460@nixpkgs.nixlore.dev>
-References: <66460@nixpkgs.nixlore.dev>
+Subject: Re: Freeze after "Starting reboot"
+Date: Tue, 02 Jun 2020 02:48:53 +0000
+Message-ID: <66367.c637237452@nixpkgs.nixlore.dev>
+In-Reply-To: <66367@nixpkgs.nixlore.dev>
+References: <66367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66460#issuecomment-637237444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66367#issuecomment-637237452
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
