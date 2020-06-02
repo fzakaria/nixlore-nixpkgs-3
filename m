@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker-machine-xhyve 0.4.0 was just released
-Date: Tue, 02 Jun 2020 21:10:45 +0000
-Message-ID: <61601.c637808621@nixpkgs.nixlore.dev>
-In-Reply-To: <61601@nixpkgs.nixlore.dev>
-References: <61601@nixpkgs.nixlore.dev>
+Subject: Re: Support Bundler 2.0 gemfile names 'gems.rb' and 'gems.locked'
+Date: Tue, 02 Jun 2020 21:10:46 +0000
+Message-ID: <61590.c637808627@nixpkgs.nixlore.dev>
+In-Reply-To: <61590@nixpkgs.nixlore.dev>
+References: <61590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61601#issuecomment-637808621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61590#issuecomment-637808627
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
