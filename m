@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package calls for the Librem 5 phone
-Date: Tue, 02 Jun 2020 12:10:49 +0000
-Message-ID: <65361.c637499903@nixpkgs.nixlore.dev>
-In-Reply-To: <65361@nixpkgs.nixlore.dev>
-References: <65361@nixpkgs.nixlore.dev>
+Subject: Re: Chicken scheme doesn't work out of the box
+Date: Tue, 02 Jun 2020 13:10:44 +0000
+Message-ID: <65270.c637532122@nixpkgs.nixlore.dev>
+In-Reply-To: <65270@nixpkgs.nixlore.dev>
+References: <65270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65361#issuecomment-637499903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65270#issuecomment-637532122
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
