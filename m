@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: External state leaking into the Nix enviornment: binfmt_misc
-Date: Tue, 02 Jun 2020 21:10:51 +0000
-Message-ID: <61537.c637808673@nixpkgs.nixlore.dev>
-In-Reply-To: <61537@nixpkgs.nixlore.dev>
-References: <61537@nixpkgs.nixlore.dev>
+Subject: Re: expose fetchcargo in rustPlatform?
+Date: Tue, 02 Jun 2020 21:10:53 +0000
+Message-ID: <61528.c637808686@nixpkgs.nixlore.dev>
+In-Reply-To: <61528@nixpkgs.nixlore.dev>
+References: <61528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61537#issuecomment-637808673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61528#issuecomment-637808686
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
