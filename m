@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot respond to prompt in stage1
-Date: Tue, 02 Jun 2020 20:10:48 +0000
-Message-ID: <62049.c637779444@nixpkgs.nixlore.dev>
-In-Reply-To: <62049@nixpkgs.nixlore.dev>
-References: <62049@nixpkgs.nixlore.dev>
+Subject: Re: Telnet server module
+Date: Tue, 02 Jun 2020 20:10:49 +0000
+Message-ID: <61968.c637779451@nixpkgs.nixlore.dev>
+In-Reply-To: <61968@nixpkgs.nixlore.dev>
+References: <61968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62049#issuecomment-637779444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61968#issuecomment-637779451
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
