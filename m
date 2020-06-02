@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: wrapPython: only inject Python code, don't wrap with makeWrapper
-Date: Mon, 01 Jun 2020 19:51:56 +0000
-Message-ID: <58174.c637068131@nixpkgs.nixlore.dev>
-In-Reply-To: <58174@nixpkgs.nixlore.dev>
-References: <58174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added thunar-nilfs2-plugin, tested on nixos x86_64
+Date: Tue, 02 Jun 2020 01:48:02 +0000
+Message-ID: <58183.c637218895@nixpkgs.nixlore.dev>
+In-Reply-To: <58183@nixpkgs.nixlore.dev>
+References: <58183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58174#issuecomment-637068131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58183#issuecomment-637218895
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
