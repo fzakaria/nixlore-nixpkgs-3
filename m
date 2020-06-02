@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Have ghcWithPackages propagate NIX_GHC_LIBDIR/ NIX_GHC_DOCDIR
-Date: Tue, 02 Jun 2020 18:10:53 +0000
-Message-ID: <50694.c637717206@nixpkgs.nixlore.dev>
-In-Reply-To: <50694@nixpkgs.nixlore.dev>
-References: <50694@nixpkgs.nixlore.dev>
+Subject: Re: gnome3 enables networkmanager, which disables useDHCP, which breaks initrd network
+Date: Tue, 02 Jun 2020 18:10:54 +0000
+Message-ID: <50832.c637717218@nixpkgs.nixlore.dev>
+In-Reply-To: <50832@nixpkgs.nixlore.dev>
+References: <50832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50694#issuecomment-637717206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50832#issuecomment-637717218
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
