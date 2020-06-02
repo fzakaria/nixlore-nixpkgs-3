@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3.gnome-boxes fails to launch vm
-Date: Tue, 02 Jun 2020 23:10:33 +0000
-Message-ID: <60908.c637854334@nixpkgs.nixlore.dev>
-In-Reply-To: <60908@nixpkgs.nixlore.dev>
-References: <60908@nixpkgs.nixlore.dev>
+Subject: Re: time-parsers 0.1.2.0 broken
+Date: Tue, 02 Jun 2020 23:10:36 +0000
+Message-ID: <60761.c637854356@nixpkgs.nixlore.dev>
+In-Reply-To: <60761@nixpkgs.nixlore.dev>
+References: <60761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60908#issuecomment-637854334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60761#issuecomment-637854356
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
