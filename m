@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nixos: support MOTDs with dynamic update
-Date: Tue, 02 Jun 2020 02:47:58 +0000
-Message-ID: <37602.c637237168@nixpkgs.nixlore.dev>
-In-Reply-To: <37602@nixpkgs.nixlore.dev>
-References: <37602@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice constant high cpu usage.
+Date: Tue, 02 Jun 2020 02:48:50 +0000
+Message-ID: <37703.c637237439@nixpkgs.nixlore.dev>
+In-Reply-To: <37703@nixpkgs.nixlore.dev>
+References: <37703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37602#issuecomment-637237168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37703#issuecomment-637237439
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
