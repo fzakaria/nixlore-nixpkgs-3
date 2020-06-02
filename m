@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "DNSSEC validation failed" when enabling resolved
-Date: Tue, 02 Jun 2020 10:10:48 +0000
-Message-ID: <66451.c637438478@nixpkgs.nixlore.dev>
-In-Reply-To: <66451@nixpkgs.nixlore.dev>
-References: <66451@nixpkgs.nixlore.dev>
+Subject: Re: mathematica: build fails when sandbox is enabled
+Date: Tue, 02 Jun 2020 11:10:35 +0000
+Message-ID: <66123.c637466850@nixpkgs.nixlore.dev>
+In-Reply-To: <66123@nixpkgs.nixlore.dev>
+References: <66123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66451#issuecomment-637438478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66123#issuecomment-637466850
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
