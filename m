@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PYTHONPATH is not available in environment when using python.buildEnv or python.withPackages
-Date: Tue, 02 Jun 2020 22:10:38 +0000
-Message-ID: <61144.c637832683@nixpkgs.nixlore.dev>
-In-Reply-To: <61144@nixpkgs.nixlore.dev>
-References: <61144@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Koka
+Date: Tue, 02 Jun 2020 22:10:39 +0000
+Message-ID: <61167.c637832689@nixpkgs.nixlore.dev>
+In-Reply-To: <61167@nixpkgs.nixlore.dev>
+References: <61167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61144#issuecomment-637832683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61167#issuecomment-637832689
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
