@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MATE Applications menu does not update after installing a package
-Date: Tue, 02 Jun 2020 21:10:38 +0000
-Message-ID: <61696.c637808562@nixpkgs.nixlore.dev>
-In-Reply-To: <61696@nixpkgs.nixlore.dev>
-References: <61696@nixpkgs.nixlore.dev>
+Subject: Re: Provide middle-ground overlay between pkgsMusl and pkgsStatic
+Date: Tue, 02 Jun 2020 21:10:42 +0000
+Message-ID: <61575.c637808596@nixpkgs.nixlore.dev>
+In-Reply-To: <61575@nixpkgs.nixlore.dev>
+References: <61575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61696#issuecomment-637808562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-637808596
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
