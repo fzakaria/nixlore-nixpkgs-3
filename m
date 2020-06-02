@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualenvwrapper wrapper in a Python environment
-Date: Tue, 02 Jun 2020 05:11:12 +0000
-Message-ID: <30586.c637278486@nixpkgs.nixlore.dev>
-In-Reply-To: <30586@nixpkgs.nixlore.dev>
-References: <30586@nixpkgs.nixlore.dev>
+Subject: Re: Exec format error when installing bumblebee
+Date: Tue, 02 Jun 2020 05:11:14 +0000
+Message-ID: <30702.c637278501@nixpkgs.nixlore.dev>
+In-Reply-To: <30702@nixpkgs.nixlore.dev>
+References: <30702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30586#issuecomment-637278486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30702#issuecomment-637278501
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
