@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Low priority][Info] Output of ps inside init scripts of zsh- zshrc
-Date: Tue, 02 Jun 2020 21:10:35 +0000
-Message-ID: <60153.c637808534@nixpkgs.nixlore.dev>
-In-Reply-To: <60153@nixpkgs.nixlore.dev>
-References: <60153@nixpkgs.nixlore.dev>
+Subject: Re: Boot freezes on starting udev after 18.09 => 19.03 upgrade
+Date: Tue, 02 Jun 2020 21:10:37 +0000
+Message-ID: <60158.c637808549@nixpkgs.nixlore.dev>
+In-Reply-To: <60158@nixpkgs.nixlore.dev>
+References: <60158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60153#issuecomment-637808534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60158#issuecomment-637808549
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
