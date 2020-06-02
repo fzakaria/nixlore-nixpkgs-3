@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sweethome3d impure? copied package don't work
-Date: Tue, 02 Jun 2020 10:10:41 +0000
-Message-ID: <66471.c637438433@nixpkgs.nixlore.dev>
-In-Reply-To: <66471@nixpkgs.nixlore.dev>
-References: <66471@nixpkgs.nixlore.dev>
+Subject: Re: "DNSSEC validation failed" when enabling resolved
+Date: Tue, 02 Jun 2020 10:10:48 +0000
+Message-ID: <66451.c637438478@nixpkgs.nixlore.dev>
+In-Reply-To: <66451@nixpkgs.nixlore.dev>
+References: <66451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66471#issuecomment-637438433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66451#issuecomment-637438478
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
