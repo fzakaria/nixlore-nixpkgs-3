@@ -1,27 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system/boot/initrd-openvpn: New openvpn options for initrd
-Date: Tue, 02 Jun 2020 10:38:09 +0000
-Message-ID: <63165.rc433781276@nixpkgs.nixlore.dev>
-In-Reply-To: <63165.patch.c684398c6afa@nixpkgs.nixlore.dev>
-References: <63165@nixpkgs.nixlore.dev> <63165.patch.c684398c6afa@nixpkgs.nixlore.dev>
+Subject: Re: Boost 1.70 cmake config broken
+Date: Tue, 02 Jun 2020 10:38:12 +0000
+Message-ID: <63104.c637451276@nixpkgs.nixlore.dev>
+In-Reply-To: <63104@nixpkgs.nixlore.dev>
+References: <63104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63165#discussion_r433781276
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63104#issuecomment-637451276
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/initrd-network-openvpn/default.nix b/nixos/tests/initrd-network-openvpn/default.nix
-> @@ -0,0 +1,150 @@
-> [...]
-> +        { ... }:
-> +        {
-> +          virtualisation.vlans = [ 2 ];
-> +        };
-> +  };
-> +
-> +
-> +  testScript =
-
-This needs to be converted to python now.
+If you run into this issue and need a quick fix, you can always symlink join `boost` with `boost.dev` to get a derivation with working CMake package config:
+```nix
+symlinkJoin {
+  name = boost.name + "+cmake";
+  paths = [ boost boost.dev ];
+}
+```
