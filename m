@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs-user doesn't cross-compile because of Python usage
-Date: Tue, 02 Jun 2020 02:48:53 +0000
-Message-ID: <68251.c637237451@nixpkgs.nixlore.dev>
-In-Reply-To: <68251@nixpkgs.nixlore.dev>
-References: <68251@nixpkgs.nixlore.dev>
+Subject: Re: locatingRules for DocBook on emacs
+Date: Tue, 02 Jun 2020 02:48:57 +0000
+Message-ID: <68236.c637237477@nixpkgs.nixlore.dev>
+In-Reply-To: <68236@nixpkgs.nixlore.dev>
+References: <68236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68251#issuecomment-637237451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68236#issuecomment-637237477
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
