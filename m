@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: EC2 instances fail to start up with no SSH key
-Date: Tue, 02 Jun 2020 09:10:33 +0000
-Message-ID: <25048.c637405198@nixpkgs.nixlore.dev>
-In-Reply-To: <25048@nixpkgs.nixlore.dev>
-References: <25048@nixpkgs.nixlore.dev>
+Subject: Re: admadl-sdk: required file ADL_SDK_6.0.zip is no longer available for download
+Date: Tue, 02 Jun 2020 09:10:34 +0000
+Message-ID: <25033.c637405210@nixpkgs.nixlore.dev>
+In-Reply-To: <25033@nixpkgs.nixlore.dev>
+References: <25033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25048#issuecomment-637405198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25033#issuecomment-637405210
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
