@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: add local path provisioner addon
-Date: Tue, 02 Jun 2020 02:48:12 +0000
-Message-ID: <58346.c637237241@nixpkgs.nixlore.dev>
-In-Reply-To: <58346@nixpkgs.nixlore.dev>
-References: <58346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: make mimeapps desktop specific
+Date: Tue, 02 Jun 2020 02:48:15 +0000
+Message-ID: <58203.c637237263@nixpkgs.nixlore.dev>
+In-Reply-To: <58203@nixpkgs.nixlore.dev>
+References: <58203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58346#issuecomment-637237241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58203#issuecomment-637237263
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
