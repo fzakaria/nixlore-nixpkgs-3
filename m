@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv, treewide: Better configure platforms
-Date: Mon, 01 Jun 2020 19:52:00 +0000
-Message-ID: <60166.c637068162@nixpkgs.nixlore.dev>
-In-Reply-To: <60166@nixpkgs.nixlore.dev>
-References: <60166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/virtualization: Options to add an extra disk in virtualbox VM
+Date: Tue, 02 Jun 2020 01:47:58 +0000
+Message-ID: <60246.c637218874@nixpkgs.nixlore.dev>
+In-Reply-To: <60246@nixpkgs.nixlore.dev>
+References: <60246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60166#issuecomment-637068162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60246#issuecomment-637218874
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
