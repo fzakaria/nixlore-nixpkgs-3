@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Cinelerra-GG Infinity
-Date: Tue, 02 Jun 2020 22:10:30 +0000
-Message-ID: <61371.c637832631@nixpkgs.nixlore.dev>
-In-Reply-To: <61371@nixpkgs.nixlore.dev>
-References: <61371@nixpkgs.nixlore.dev>
+Subject: Re: Issue installing nix on debian 9 (with solution)
+Date: Tue, 02 Jun 2020 22:10:34 +0000
+Message-ID: <61271.c637832657@nixpkgs.nixlore.dev>
+In-Reply-To: <61271@nixpkgs.nixlore.dev>
+References: <61271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61371#issuecomment-637832631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61271#issuecomment-637832657
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
