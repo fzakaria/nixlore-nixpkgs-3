@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Conflicting definitions are checked even when their use is wrapped in `mkIf false`
-Date: Tue, 02 Jun 2020 06:10:54 +0000
-Message-ID: <26187.c637300921@nixpkgs.nixlore.dev>
-In-Reply-To: <26187@nixpkgs.nixlore.dev>
-References: <26187@nixpkgs.nixlore.dev>
+Subject: Re: generate more symlinks for '.so'-files
+Date: Tue, 02 Jun 2020 06:10:55 +0000
+Message-ID: <26086.c637300931@nixpkgs.nixlore.dev>
+In-Reply-To: <26086@nixpkgs.nixlore.dev>
+References: <26086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26187#issuecomment-637300921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26086#issuecomment-637300931
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
