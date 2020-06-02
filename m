@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: put the whole /run/current-system/sw as well in OPAM_USER_PATH_RO
-Date: Tue, 02 Jun 2020 02:48:01 +0000
-Message-ID: <58951.c637237181@nixpkgs.nixlore.dev>
-In-Reply-To: <58951@nixpkgs.nixlore.dev>
-References: <58951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freediag: init at unstable-2019-02-18
+Date: Tue, 02 Jun 2020 02:48:05 +0000
+Message-ID: <58594.c637237203@nixpkgs.nixlore.dev>
+In-Reply-To: <58594@nixpkgs.nixlore.dev>
+References: <58594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58951#issuecomment-637237181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58594#issuecomment-637237203
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
