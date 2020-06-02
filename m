@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zeal does not work
-Date: Tue, 02 Jun 2020 06:10:45 +0000
-Message-ID: <20368.c637300849@nixpkgs.nixlore.dev>
-In-Reply-To: <20368@nixpkgs.nixlore.dev>
-References: <20368@nixpkgs.nixlore.dev>
+Subject: Re: emacs25Macport does not register as an OS X app on OS X
+Date: Tue, 02 Jun 2020 10:10:56 +0000
+Message-ID: <20514.c637438549@nixpkgs.nixlore.dev>
+In-Reply-To: <20514@nixpkgs.nixlore.dev>
+References: <20514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20368#issuecomment-637300849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20514#issuecomment-637438549
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
