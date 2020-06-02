@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Feature request] NixOS tests screenshot verification system
-Date: Tue, 02 Jun 2020 23:10:46 +0000
-Message-ID: <26009.c637854427@nixpkgs.nixlore.dev>
-In-Reply-To: <26009@nixpkgs.nixlore.dev>
-References: <26009@nixpkgs.nixlore.dev>
+Subject: Re: bash builtins not working
+Date: Tue, 02 Jun 2020 23:10:58 +0000
+Message-ID: <25746.c637854491@nixpkgs.nixlore.dev>
+In-Reply-To: <25746@nixpkgs.nixlore.dev>
+References: <25746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26009#issuecomment-637854427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25746#issuecomment-637854491
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
