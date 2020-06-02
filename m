@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: All boot libraries get added to pkgdb
-Date: Tue, 02 Jun 2020 22:10:33 +0000
-Message-ID: <42069.c637832649@nixpkgs.nixlore.dev>
-In-Reply-To: <42069@nixpkgs.nixlore.dev>
-References: <42069@nixpkgs.nixlore.dev>
+Subject: Re: Systemd units associated with packages don't get picked up
+Date: Tue, 02 Jun 2020 23:10:54 +0000
+Message-ID: <42434.c637854470@nixpkgs.nixlore.dev>
+In-Reply-To: <42434@nixpkgs.nixlore.dev>
+References: <42434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42069#issuecomment-637832649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42434#issuecomment-637854470
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
