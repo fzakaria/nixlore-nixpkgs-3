@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Errored new units don't appear during nixos-switch
-Date: Tue, 02 Jun 2020 09:10:36 +0000
-Message-ID: <24895.c637405233@nixpkgs.nixlore.dev>
-In-Reply-To: <24895@nixpkgs.nixlore.dev>
-References: <24895@nixpkgs.nixlore.dev>
+Subject: Re: "No layout section was found in the file: '/etc/X11/xorg.conf'" when running `aticonfig`
+Date: Tue, 02 Jun 2020 10:10:29 +0000
+Message-ID: <24873.c637438323@nixpkgs.nixlore.dev>
+In-Reply-To: <24873@nixpkgs.nixlore.dev>
+References: <24873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24895#issuecomment-637405233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24873#issuecomment-637438323
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
