@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `stack exec` fails to find installed executables (nix support enabled)
-Date: Tue, 02 Jun 2020 12:10:36 +0000
-Message-ID: <21494.c637499786@nixpkgs.nixlore.dev>
-In-Reply-To: <21494@nixpkgs.nixlore.dev>
-References: <21494@nixpkgs.nixlore.dev>
+Subject: Re: JAVA_FONTS support
+Date: Tue, 02 Jun 2020 12:10:37 +0000
+Message-ID: <21463.c637499797@nixpkgs.nixlore.dev>
+In-Reply-To: <21463@nixpkgs.nixlore.dev>
+References: <21463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21494#issuecomment-637499786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21463#issuecomment-637499797
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
