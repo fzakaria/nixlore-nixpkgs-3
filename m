@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azure waagent: 2.0 -> 2.2.36
-Date: Tue, 02 Jun 2020 01:48:11 +0000
-Message-ID: <56986.c637218943@nixpkgs.nixlore.dev>
-In-Reply-To: <56986@nixpkgs.nixlore.dev>
-References: <56986@nixpkgs.nixlore.dev>
+Subject: Re: Qt: update to 5.12.3
+Date: Tue, 02 Jun 2020 02:48:54 +0000
+Message-ID: <57042.c637237456@nixpkgs.nixlore.dev>
+In-Reply-To: <57042@nixpkgs.nixlore.dev>
+References: <57042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56986#issuecomment-637218943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57042#issuecomment-637237456
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
