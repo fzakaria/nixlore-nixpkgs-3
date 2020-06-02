@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difference between weechat and weechat-unwrapped is unclear
-Date: Tue, 02 Jun 2020 16:10:41 +0000
-Message-ID: <64158.c637655352@nixpkgs.nixlore.dev>
-In-Reply-To: <64158@nixpkgs.nixlore.dev>
-References: <64158@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Container on bridge on bond on NIC don't has networking connection
+Date: Tue, 02 Jun 2020 16:10:44 +0000
+Message-ID: <64099.c637655392@nixpkgs.nixlore.dev>
+In-Reply-To: <64099@nixpkgs.nixlore.dev>
+References: <64099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64158#issuecomment-637655352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64099#issuecomment-637655392
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
