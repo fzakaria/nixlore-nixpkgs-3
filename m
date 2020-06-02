@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Many i686 packages are not build with large file support
-Date: Tue, 02 Jun 2020 10:10:51 +0000
-Message-ID: <24016.c637438507@nixpkgs.nixlore.dev>
-In-Reply-To: <24016@nixpkgs.nixlore.dev>
-References: <24016@nixpkgs.nixlore.dev>
+Subject: Re: afpstats program incorrectly packaged
+Date: Tue, 02 Jun 2020 10:10:54 +0000
+Message-ID: <23895.c637438531@nixpkgs.nixlore.dev>
+In-Reply-To: <23895@nixpkgs.nixlore.dev>
+References: <23895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24016#issuecomment-637438507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23895#issuecomment-637438531
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
