@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Package_=E2=80=98leksah-server-0.16.3.0=E2=80=99_is_marked_?= =?utf-8?q?as_broken?=
-Date: Tue, 02 Jun 2020 07:10:38 +0000
-Message-ID: <67304.c637338240@nixpkgs.nixlore.dev>
-In-Reply-To: <67304@nixpkgs.nixlore.dev>
-References: <67304@nixpkgs.nixlore.dev>
+Subject: Re: lid close event gets handled incorrect
+Date: Tue, 02 Jun 2020 07:10:39 +0000
+Message-ID: <67295.c637338251@nixpkgs.nixlore.dev>
+In-Reply-To: <67295@nixpkgs.nixlore.dev>
+References: <67295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67304#issuecomment-637338240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67295#issuecomment-637338251
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
