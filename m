@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Quicklisp Packaging: ql-to-nix.lisp generates invalid attribute names
-Date: Tue, 02 Jun 2020 08:10:48 +0000
-Message-ID: <25074.c637369919@nixpkgs.nixlore.dev>
-In-Reply-To: <25074@nixpkgs.nixlore.dev>
-References: <25074@nixpkgs.nixlore.dev>
+Subject: Re: buildGoPackage doesn't skip testdata/
+Date: Tue, 02 Jun 2020 08:10:54 +0000
+Message-ID: <25213.c637369980@nixpkgs.nixlore.dev>
+In-Reply-To: <25213@nixpkgs.nixlore.dev>
+References: <25213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25074#issuecomment-637369919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25213#issuecomment-637369980
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
