@@ -1,17 +1,23 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GHC too big for Hydra (aarch64 ATM)
-Date: Tue, 02 Jun 2020 09:53:57 +0000
-Message-ID: <66277.c637429616@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2020 10:06:45 +0000
+Message-ID: <66277.c637436333@nixpkgs.nixlore.dev>
 In-Reply-To: <66277@nixpkgs.nixlore.dev>
 References: <66277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66277#issuecomment-637429616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66277#issuecomment-637436333
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can't patchelf+strip due to patchelf 0.9 bug, but https://github.com/NixOS/patchelf/issues/170 prevents us from upgrading to 0.10. I'd recommend just removing files from the aarch64 binary.
+Looking at the options we can only pick between:
 
-As for splitting outputs, If I'm reading [source](https://github.com/NixOS/hydra/blob/master/src/hydra-queue-runner/build-remote.cc#L406) correctly Hydra counts all outputs against the limit, which also makes quite sense. So we're back to deleting profiled builds.
+- raising the limit on hydra (we've already discussed this, it's hard to justify packages being 3GB)
+- deleting all profiled builds
+- stripping debug symbols
+
+As an user I'd rather have debug symbols, so if there's a segfault I have something useful.
+
+If I want to profile my builds, then I'll have to do some extra work.
