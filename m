@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bundlerEnv does not match bundler gem to ruby version
-Date: Tue, 02 Jun 2020 09:10:51 +0000
-Message-ID: <54303.c637405404@nixpkgs.nixlore.dev>
-In-Reply-To: <54303@nixpkgs.nixlore.dev>
-References: <54303@nixpkgs.nixlore.dev>
+Subject: Re: conda-shell: ping: socket: Operation not permitted
+Date: Tue, 02 Jun 2020 14:10:53 +0000
+Message-ID: <54401.c637568881@nixpkgs.nixlore.dev>
+In-Reply-To: <54401@nixpkgs.nixlore.dev>
+References: <54401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54303#issuecomment-637405404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54401#issuecomment-637568881
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
