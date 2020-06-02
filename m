@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Aether client
-Date: Tue, 02 Jun 2020 12:10:30 +0000
-Message-ID: <66414.c637499741@nixpkgs.nixlore.dev>
-In-Reply-To: <66414@nixpkgs.nixlore.dev>
-References: <66414@nixpkgs.nixlore.dev>
+Subject: Re: Identical outputs despite different outputHashes?
+Date: Tue, 02 Jun 2020 12:10:31 +0000
+Message-ID: <66409.c637499750@nixpkgs.nixlore.dev>
+In-Reply-To: <66409@nixpkgs.nixlore.dev>
+References: <66409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66414#issuecomment-637499741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66409#issuecomment-637499750
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
