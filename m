@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.samba.syncPasswordsByPam broken because pam_smbpass.so doesn't exist
-Date: Tue, 02 Jun 2020 08:10:44 +0000
-Message-ID: <54492.c637369887@nixpkgs.nixlore.dev>
-In-Reply-To: <54492@nixpkgs.nixlore.dev>
-References: <54492@nixpkgs.nixlore.dev>
+Subject: Re: bundlerEnv does not match bundler gem to ruby version
+Date: Tue, 02 Jun 2020 09:10:51 +0000
+Message-ID: <54303.c637405404@nixpkgs.nixlore.dev>
+In-Reply-To: <54303@nixpkgs.nixlore.dev>
+References: <54303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54492#issuecomment-637369887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54303#issuecomment-637405404
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
