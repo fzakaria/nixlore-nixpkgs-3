@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adapt the Amazon CloudWatch Monitoring Scripts for Linux to NixOS
-Date: Tue, 02 Jun 2020 15:10:55 +0000
-Message-ID: <6848.c637605758@nixpkgs.nixlore.dev>
-In-Reply-To: <6848@nixpkgs.nixlore.dev>
-References: <6848@nixpkgs.nixlore.dev>
+Subject: Re: document locale issues
+Date: Tue, 02 Jun 2020 17:10:46 +0000
+Message-ID: <6878.c637687429@nixpkgs.nixlore.dev>
+In-Reply-To: <6878@nixpkgs.nixlore.dev>
+References: <6878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6848#issuecomment-637605758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6878#issuecomment-637687429
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
