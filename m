@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: passthru.updateScript is a little hard to use
-Date: Tue, 02 Jun 2020 19:10:40 +0000
-Message-ID: <61935.c637750540@nixpkgs.nixlore.dev>
-In-Reply-To: <61935@nixpkgs.nixlore.dev>
-References: <61935@nixpkgs.nixlore.dev>
+Subject: Re: KDE Wallet not unlocked with LightDM
+Date: Tue, 02 Jun 2020 20:10:46 +0000
+Message-ID: <62045.c637779429@nixpkgs.nixlore.dev>
+In-Reply-To: <62045@nixpkgs.nixlore.dev>
+References: <62045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61935#issuecomment-637750540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62045#issuecomment-637779429
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
