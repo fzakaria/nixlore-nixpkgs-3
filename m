@@ -1,15 +1,15 @@
-From: "alter2000" <alter2000@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sourcetrail (all versions) is now FOSS
-Date: Tue, 02 Jun 2020 14:35:24 +0000
-Message-ID: <74351.c637583608@nixpkgs.nixlore.dev>
-In-Reply-To: <74351@nixpkgs.nixlore.dev>
-References: <74351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jalv: 1.6.2 -> 1.6.4
+Date: Tue, 02 Jun 2020 20:34:36 +0000
+Message-ID: <74414.c637791022@nixpkgs.nixlore.dev>
+In-Reply-To: <74414@nixpkgs.nixlore.dev>
+References: <74414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74351#issuecomment-637583608
-X-GitHub-Login: alter2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74414#issuecomment-637791022
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooh nice bot! From what I can see, it's still downloading binaries so I guess it's still unresolved. I might probably try to get to this during summer vacation I guess.
+@cillianderoiste I'm closing for now, but it'd most likely be great if the update could be submitted to nixpkgs :)
