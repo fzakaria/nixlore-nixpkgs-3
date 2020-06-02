@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rgdal and sf R packages fail to build on nixpkgs unstable
-Date: Tue, 02 Jun 2020 05:10:52 +0000
-Message-ID: <67947.c637278297@nixpkgs.nixlore.dev>
-In-Reply-To: <67947@nixpkgs.nixlore.dev>
-References: <67947@nixpkgs.nixlore.dev>
+Subject: Re: blender 2.8 fails to build with cudaSupport = true;
+Date: Tue, 02 Jun 2020 05:10:55 +0000
+Message-ID: <67646.c637278327@nixpkgs.nixlore.dev>
+In-Reply-To: <67646@nixpkgs.nixlore.dev>
+References: <67646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67947#issuecomment-637278297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67646#issuecomment-637278327
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
