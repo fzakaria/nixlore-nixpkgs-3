@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XFCE ignores choice of XMonad window manager on first attempt
-Date: Mon, 01 Jun 2020 17:09:21 +0000
-Message-ID: <18238.c636991878@nixpkgs.nixlore.dev>
-In-Reply-To: <18238@nixpkgs.nixlore.dev>
-References: <18238@nixpkgs.nixlore.dev>
+Subject: Re: Support declarative container options in imperative setup
+Date: Tue, 02 Jun 2020 02:49:16 +0000
+Message-ID: <18355.c637237595@nixpkgs.nixlore.dev>
+In-Reply-To: <18355@nixpkgs.nixlore.dev>
+References: <18355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18238#issuecomment-636991878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18355#issuecomment-637237595
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
