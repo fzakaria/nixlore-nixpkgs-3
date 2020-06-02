@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glulxe: init at 0.5.4
-Date: Tue, 02 Jun 2020 02:47:53 +0000
-Message-ID: <60302.c637237139@nixpkgs.nixlore.dev>
-In-Reply-To: <60302@nixpkgs.nixlore.dev>
-References: <60302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix the rootPartitionUUID description
+Date: Tue, 02 Jun 2020 02:47:55 +0000
+Message-ID: <60174.c637237145@nixpkgs.nixlore.dev>
+In-Reply-To: <60174@nixpkgs.nixlore.dev>
+References: <60174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60302#issuecomment-637237139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60174#issuecomment-637237145
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
