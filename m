@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: SVPManager
-Date: Tue, 02 Jun 2020 16:10:32 +0000
-Message-ID: <64344.c637655257@nixpkgs.nixlore.dev>
-In-Reply-To: <64344@nixpkgs.nixlore.dev>
-References: <64344@nixpkgs.nixlore.dev>
+Subject: Re: Clean up GitHub releases and tags
+Date: Tue, 02 Jun 2020 16:10:34 +0000
+Message-ID: <64077.c637655274@nixpkgs.nixlore.dev>
+In-Reply-To: <64077@nixpkgs.nixlore.dev>
+References: <64077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64344#issuecomment-637655257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64077#issuecomment-637655274
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
