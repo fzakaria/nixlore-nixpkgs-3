@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc manual is not available
-Date: Tue, 02 Jun 2020 08:10:51 +0000
-Message-ID: <24893.c637369954@nixpkgs.nixlore.dev>
-In-Reply-To: <24893@nixpkgs.nixlore.dev>
-References: <24893@nixpkgs.nixlore.dev>
+Subject: Re: haskell: Setup.hs isn't only compiled with setup-depends
+Date: Tue, 02 Jun 2020 08:10:57 +0000
+Message-ID: <24809.c637370000@nixpkgs.nixlore.dev>
+In-Reply-To: <24809@nixpkgs.nixlore.dev>
+References: <24809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24893#issuecomment-637369954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24809#issuecomment-637370000
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
