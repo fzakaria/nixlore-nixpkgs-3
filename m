@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terraform-provider-aws 1.60.0
-Date: Tue, 02 Jun 2020 15:10:56 +0000
-Message-ID: <58364.c637605774@nixpkgs.nixlore.dev>
-In-Reply-To: <58364@nixpkgs.nixlore.dev>
-References: <58364@nixpkgs.nixlore.dev>
+Subject: Re: Graphics not working during NixOS Install
+Date: Tue, 02 Jun 2020 16:10:59 +0000
+Message-ID: <58275.c637655560@nixpkgs.nixlore.dev>
+In-Reply-To: <58275@nixpkgs.nixlore.dev>
+References: <58275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58364#issuecomment-637605774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58275#issuecomment-637655560
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
