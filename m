@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pull-request-template: Add the link on tests documentation?
-Date: Tue, 02 Jun 2020 05:10:36 +0000
-Message-ID: <57075.c637278139@nixpkgs.nixlore.dev>
-In-Reply-To: <57075@nixpkgs.nixlore.dev>
-References: <57075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` married to NixOS
+Date: Tue, 02 Jun 2020 07:10:28 +0000
+Message-ID: <57123.c637338151@nixpkgs.nixlore.dev>
+In-Reply-To: <57123@nixpkgs.nixlore.dev>
+References: <57123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57075#issuecomment-637278139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57123#issuecomment-637338151
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
