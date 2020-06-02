@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: the bundle command doesn't work with the rake package
-Date: Tue, 02 Jun 2020 07:10:48 +0000
-Message-ID: <25623.c637338351@nixpkgs.nixlore.dev>
-In-Reply-To: <25623@nixpkgs.nixlore.dev>
-References: <25623@nixpkgs.nixlore.dev>
+Subject: Re: 3Q UN50 wireless adapter doesn't work
+Date: Tue, 02 Jun 2020 07:10:49 +0000
+Message-ID: <25963.c637338364@nixpkgs.nixlore.dev>
+In-Reply-To: <25963@nixpkgs.nixlore.dev>
+References: <25963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25623#issuecomment-637338351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25963#issuecomment-637338364
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
