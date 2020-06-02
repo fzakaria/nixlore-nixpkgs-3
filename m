@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dovecot-pigeonhole: tries to recompile sieve scripts in /nix/store
-Date: Tue, 02 Jun 2020 08:10:41 +0000
-Message-ID: <66410.c637369863@nixpkgs.nixlore.dev>
-In-Reply-To: <66410@nixpkgs.nixlore.dev>
-References: <66410@nixpkgs.nixlore.dev>
+Subject: Re: How to use pkg-config with split-outputs for static libs?
+Date: Tue, 02 Jun 2020 09:10:57 +0000
+Message-ID: <66461.c637405469@nixpkgs.nixlore.dev>
+In-Reply-To: <66461@nixpkgs.nixlore.dev>
+References: <66461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66410#issuecomment-637369863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66461#issuecomment-637405469
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
