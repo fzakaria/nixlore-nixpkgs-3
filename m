@@ -1,22 +1,25 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeconnect: [WIP/RFC] let dbus activate via systemd
-Date: Mon, 01 Jun 2020 17:08:43 +0000
-Message-ID: <19622.c636991578@nixpkgs.nixlore.dev>
-In-Reply-To: <19622@nixpkgs.nixlore.dev>
-References: <19622@nixpkgs.nixlore.dev>
+Subject: Re: Cannot make Qt 5 applications look like GTK applications
+Date: Tue, 02 Jun 2020 10:10:44 +0000
+Message-ID: <20017.c637438452@nixpkgs.nixlore.dev>
+In-Reply-To: <20017@nixpkgs.nixlore.dev>
+References: <20017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19622#issuecomment-636991578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20017#issuecomment-637438452
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Thank you for your contributions.
+
 This has been automatically marked as stale because it has had no activity for 180 days.
+
 If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
 Here are suggestions that might help resolve this more quickly:
-1. Search for maintainers and people that previously touched the
-   related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/). 3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on
-   [irc.freenode.net](https://freenode.net).
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
