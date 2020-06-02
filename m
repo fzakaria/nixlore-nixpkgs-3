@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider changing `nixpkgs-overlays` to a list of paths
-Date: Tue, 02 Jun 2020 07:10:34 +0000
-Message-ID: <27065.c637338206@nixpkgs.nixlore.dev>
-In-Reply-To: <27065@nixpkgs.nixlore.dev>
-References: <27065@nixpkgs.nixlore.dev>
+Subject: Re: No support for canon lasor printer. (CAPT Printer Driver for Linux)
+Date: Tue, 02 Jun 2020 16:10:30 +0000
+Message-ID: <27323.c637655235@nixpkgs.nixlore.dev>
+In-Reply-To: <27323@nixpkgs.nixlore.dev>
+References: <27323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27065#issuecomment-637338206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27323#issuecomment-637655235
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
