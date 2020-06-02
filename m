@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system/boot/initrd-openvpn: New openvpn options for initrd
-Date: Mon, 01 Jun 2020 23:19:23 +0000
-Message-ID: <63165.c637176033@nixpkgs.nixlore.dev>
-In-Reply-To: <63165@nixpkgs.nixlore.dev>
-References: <63165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser: remove --no-remote option
+Date: Tue, 02 Jun 2020 01:47:48 +0000
+Message-ID: <63527.c637218810@nixpkgs.nixlore.dev>
+In-Reply-To: <63527@nixpkgs.nixlore.dev>
+References: <63527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63165#issuecomment-637176033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63527#issuecomment-637218810
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
