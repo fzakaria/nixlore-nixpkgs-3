@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcos-xfce-edition: init at 8d90e10
-Date: Tue, 02 Jun 2020 02:48:04 +0000
-Message-ID: <57917.c637237197@nixpkgs.nixlore.dev>
-In-Reply-To: <57917@nixpkgs.nixlore.dev>
-References: <57917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Convert natural deduction to MathML
+Date: Tue, 02 Jun 2020 02:48:07 +0000
+Message-ID: <57595.c637237213@nixpkgs.nixlore.dev>
+In-Reply-To: <57595@nixpkgs.nixlore.dev>
+References: <57595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57917#issuecomment-637237197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57595#issuecomment-637237213
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
