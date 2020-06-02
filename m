@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: Decide and document scope of configuration
-Date: Tue, 02 Jun 2020 14:10:39 +0000
-Message-ID: <51630.c637568749@nixpkgs.nixlore.dev>
-In-Reply-To: <51630@nixpkgs.nixlore.dev>
-References: <51630@nixpkgs.nixlore.dev>
+Subject: Re: Document printing
+Date: Tue, 02 Jun 2020 19:10:57 +0000
+Message-ID: <51823.c637750705@nixpkgs.nixlore.dev>
+In-Reply-To: <51823@nixpkgs.nixlore.dev>
+References: <51823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51630#issuecomment-637568749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51823#issuecomment-637750705
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
