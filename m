@@ -1,23 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/scripts/update-python-libraries: support fetchFromGitHub
-Date: Tue, 02 Jun 2020 10:02:14 +0000
-Message-ID: <41149.rc433762868@nixpkgs.nixlore.dev>
-In-Reply-To: <41149.patch.8088ebbf735b@nixpkgs.nixlore.dev>
-References: <41149@nixpkgs.nixlore.dev> <41149.patch.8088ebbf735b@nixpkgs.nixlore.dev>
+Subject: Re: Request for Package: 'jdownloader'
+Date: Tue, 02 Jun 2020 19:10:34 +0000
+Message-ID: <41321.c637750488@nixpkgs.nixlore.dev>
+In-Reply-To: <41321@nixpkgs.nixlore.dev>
+References: <41321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41149#discussion_r433762868
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41321#issuecomment-637750488
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20811,7 +20811,7 @@ with pkgs;
->  
->    nix-pin = callPackage ../tools/package-management/nix-pin { };
->  
-> -  nix-prefetch-github = callPackage ../build-support/nix-prefetch-github {};
-> +  nix-prefetch-github = with python3.pkgs; toPythonApplication nix-prefetch-github;
+Thank you for your contributions.
 
-By the way we also have [nix-prefetch](https://github.com/msteen/nix-prefetch), which can handle a lot more.
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
