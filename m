@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perlPackages.Po4a affects g++
-Date: Tue, 02 Jun 2020 22:10:43 +0000
-Message-ID: <61035.c637832709@nixpkgs.nixlore.dev>
-In-Reply-To: <61035@nixpkgs.nixlore.dev>
-References: <61035@nixpkgs.nixlore.dev>
+Subject: Re: gimp: bad interpreter
+Date: Tue, 02 Jun 2020 22:10:51 +0000
+Message-ID: <60937.c637832756@nixpkgs.nixlore.dev>
+In-Reply-To: <60937@nixpkgs.nixlore.dev>
+References: <60937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61035#issuecomment-637832709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60937#issuecomment-637832756
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
