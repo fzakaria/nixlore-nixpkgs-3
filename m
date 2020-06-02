@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Link to libraries through absolute paths?
-Date: Tue, 02 Jun 2020 22:10:31 +0000
-Message-ID: <24844.c637832639@nixpkgs.nixlore.dev>
-In-Reply-To: <24844@nixpkgs.nixlore.dev>
-References: <24844@nixpkgs.nixlore.dev>
+Subject: Re: NixOS image generation tests
+Date: Tue, 02 Jun 2020 23:10:45 +0000
+Message-ID: <24973.c637854416@nixpkgs.nixlore.dev>
+In-Reply-To: <24973@nixpkgs.nixlore.dev>
+References: <24973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-637832639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24973#issuecomment-637854416
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
