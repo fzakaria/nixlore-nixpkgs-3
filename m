@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add luna
-Date: Tue, 02 Jun 2020 06:10:58 +0000
-Message-ID: <63895.c637300958@nixpkgs.nixlore.dev>
-In-Reply-To: <63895@nixpkgs.nixlore.dev>
-References: <63895@nixpkgs.nixlore.dev>
+Subject: Re: Rebuilding with ckb-next enabled breaks keyboard input
+Date: Tue, 02 Jun 2020 12:10:45 +0000
+Message-ID: <64032.c637499872@nixpkgs.nixlore.dev>
+In-Reply-To: <64032@nixpkgs.nixlore.dev>
+References: <64032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63895#issuecomment-637300958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64032#issuecomment-637499872
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
