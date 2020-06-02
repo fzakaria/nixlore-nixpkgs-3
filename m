@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hp-setup does not work (GPG command not found)
-Date: Tue, 02 Jun 2020 06:10:31 +0000
-Message-ID: <20892.c637300740@nixpkgs.nixlore.dev>
-In-Reply-To: <20892@nixpkgs.nixlore.dev>
-References: <20892@nixpkgs.nixlore.dev>
+Subject: Re: qtwebengine can crash with nouveau graphics card
+Date: Tue, 02 Jun 2020 08:10:32 +0000
+Message-ID: <20580.c637369774@nixpkgs.nixlore.dev>
+In-Reply-To: <20580@nixpkgs.nixlore.dev>
+References: <20580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20892#issuecomment-637300740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20580#issuecomment-637369774
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
