@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdepim-runtime and akonadi-mime have conflicting files
-Date: Tue, 02 Jun 2020 22:10:36 +0000
-Message-ID: <61278.c637832675@nixpkgs.nixlore.dev>
-In-Reply-To: <61278@nixpkgs.nixlore.dev>
-References: <61278@nixpkgs.nixlore.dev>
+Subject: Re: tomcat module doesn't expose configuration of server-wide components such as Engine or Connector
+Date: Tue, 02 Jun 2020 22:10:37 +0000
+Message-ID: <61225.c637832678@nixpkgs.nixlore.dev>
+In-Reply-To: <61225@nixpkgs.nixlore.dev>
+References: <61225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61278#issuecomment-637832675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61225#issuecomment-637832678
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
