@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When and why did NixOS stop keeping the booted-system bootable?
-Date: Tue, 02 Jun 2020 10:10:46 +0000
-Message-ID: <24158.c637438466@nixpkgs.nixlore.dev>
-In-Reply-To: <24158@nixpkgs.nixlore.dev>
-References: <24158@nixpkgs.nixlore.dev>
+Subject: Re: clang multilib? "clang -m32" on 64bit NixOS?
+Date: Tue, 02 Jun 2020 10:10:47 +0000
+Message-ID: <24136.c637438472@nixpkgs.nixlore.dev>
+In-Reply-To: <24136@nixpkgs.nixlore.dev>
+References: <24136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24158#issuecomment-637438466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24136#issuecomment-637438472
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
