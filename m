@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] la-capitaine-icon-theme: init at 0.6.1
-Date: Tue, 02 Jun 2020 05:10:30 +0000
-Message-ID: <58064.c637278097@nixpkgs.nixlore.dev>
-In-Reply-To: <58064@nixpkgs.nixlore.dev>
-References: <58064@nixpkgs.nixlore.dev>
+Subject: Re: building error with fish and bumblebee
+Date: Tue, 02 Jun 2020 05:11:15 +0000
+Message-ID: <58240.c637278509@nixpkgs.nixlore.dev>
+In-Reply-To: <58240@nixpkgs.nixlore.dev>
+References: <58240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58064#issuecomment-637278097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58240#issuecomment-637278509
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
