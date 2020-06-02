@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add dontUse$framework$phase to buildRustPackage and friends
-Date: Tue, 02 Jun 2020 12:10:51 +0000
-Message-ID: <66148.c637499927@nixpkgs.nixlore.dev>
-In-Reply-To: <66148@nixpkgs.nixlore.dev>
-References: <66148@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.mkDerivation: can't override stdenv
+Date: Tue, 02 Jun 2020 12:10:53 +0000
+Message-ID: <66267.c637499949@nixpkgs.nixlore.dev>
+In-Reply-To: <66267@nixpkgs.nixlore.dev>
+References: <66267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66148#issuecomment-637499927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66267#issuecomment-637499949
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
