@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: debian-style version comparison
-Date: Mon, 01 Jun 2020 17:08:34 +0000
-Message-ID: <45801.c636991502@nixpkgs.nixlore.dev>
-In-Reply-To: <45801@nixpkgs.nixlore.dev>
-References: <45801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Deprecate string configureFlags
+Date: Tue, 02 Jun 2020 01:47:59 +0000
+Message-ID: <45886.c637218881@nixpkgs.nixlore.dev>
+In-Reply-To: <45886@nixpkgs.nixlore.dev>
+References: <45886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45801#issuecomment-636991502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45886#issuecomment-637218881
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
