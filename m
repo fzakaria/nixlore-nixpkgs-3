@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: System-wide gsettings override do not work in gnome3
-Date: Tue, 02 Jun 2020 09:10:59 +0000
-Message-ID: <66554.c637405497@nixpkgs.nixlore.dev>
-In-Reply-To: <66554@nixpkgs.nixlore.dev>
-References: <66554@nixpkgs.nixlore.dev>
+Subject: Re: `aa-genprof` is broken
+Date: Tue, 02 Jun 2020 10:10:40 +0000
+Message-ID: <66549.c637438429@nixpkgs.nixlore.dev>
+In-Reply-To: <66549@nixpkgs.nixlore.dev>
+References: <66549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66554#issuecomment-637405497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66549#issuecomment-637438429
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
