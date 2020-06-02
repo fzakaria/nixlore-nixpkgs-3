@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Enabling plymouth hides ZFS password prompt
-Date: Tue, 02 Jun 2020 14:10:58 +0000
-Message-ID: <44965.c637568936@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2020 15:46:35 +0000
+Message-ID: <44965.c637637935@nixpkgs.nixlore.dev>
 In-Reply-To: <44965@nixpkgs.nixlore.dev>
 References: <44965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44965#issuecomment-637568936
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44965#issuecomment-637637935
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I believe https://github.com/NixOS/nixpkgs/pull/88789 will fix this once it's merged. I just rebooted my system and found that I was not using that branch, because there was no prompt and I had to blindly enter my password. However, using that branch, I was prompted for my password via plymouth as one would hope/expect.
