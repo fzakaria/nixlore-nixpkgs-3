@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv dns broken when hosts resolv.conf is a symlink
-Date: Tue, 02 Jun 2020 15:10:39 +0000
-Message-ID: <59086.c637605588@nixpkgs.nixlore.dev>
-In-Reply-To: <59086@nixpkgs.nixlore.dev>
-References: <59086@nixpkgs.nixlore.dev>
+Subject: Re: Cannot mount xfs root partition with kernel 4.19 or later
+Date: Tue, 02 Jun 2020 18:10:41 +0000
+Message-ID: <59384.c637717104@nixpkgs.nixlore.dev>
+In-Reply-To: <59384@nixpkgs.nixlore.dev>
+References: <59384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59086#issuecomment-637605588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59384#issuecomment-637717104
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
