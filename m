@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shoule NIX_ENFORCE_PURITY really silently drop ld arguments?
-Date: Tue, 02 Jun 2020 10:10:32 +0000
-Message-ID: <24660.c637438353@nixpkgs.nixlore.dev>
-In-Reply-To: <24660@nixpkgs.nixlore.dev>
-References: <24660@nixpkgs.nixlore.dev>
+Subject: Re: Learn from Ubuntu's AWS-optimized kernel tweaks
+Date: Tue, 02 Jun 2020 10:10:33 +0000
+Message-ID: <24674.c637438357@nixpkgs.nixlore.dev>
+In-Reply-To: <24674@nixpkgs.nixlore.dev>
+References: <24674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24660#issuecomment-637438353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24674#issuecomment-637438357
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
