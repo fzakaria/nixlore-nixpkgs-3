@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A way to clean up unnecessary generations as a part of nixos-rebuild should be provided
-Date: Tue, 02 Jun 2020 06:10:46 +0000
-Message-ID: <26333.c637300857@nixpkgs.nixlore.dev>
-In-Reply-To: <26333@nixpkgs.nixlore.dev>
-References: <26333@nixpkgs.nixlore.dev>
+Subject: Re: Python: support GitHub in update script
+Date: Tue, 02 Jun 2020 06:10:48 +0000
+Message-ID: <26320.c637300879@nixpkgs.nixlore.dev>
+In-Reply-To: <26320@nixpkgs.nixlore.dev>
+References: <26320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26333#issuecomment-637300857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26320#issuecomment-637300879
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
