@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android studio freezes after fresh install
-Date: Tue, 02 Jun 2020 19:10:48 +0000
-Message-ID: <62389.c637750614@nixpkgs.nixlore.dev>
-In-Reply-To: <62389@nixpkgs.nixlore.dev>
-References: <62389@nixpkgs.nixlore.dev>
+Subject: Re: NixOS tests waitForUnit does not handle oneshots
+Date: Tue, 02 Jun 2020 19:10:53 +0000
+Message-ID: <62155.c637750655@nixpkgs.nixlore.dev>
+In-Reply-To: <62155@nixpkgs.nixlore.dev>
+References: <62155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62389#issuecomment-637750614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62155#issuecomment-637750655
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
