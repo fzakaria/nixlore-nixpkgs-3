@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use GitHub for NixOS security advisories
-Date: Tue, 02 Jun 2020 14:10:35 +0000
-Message-ID: <65105.c637568702@nixpkgs.nixlore.dev>
-In-Reply-To: <65105@nixpkgs.nixlore.dev>
-References: <65105@nixpkgs.nixlore.dev>
+Subject: Re: Most icons missing in Digikam
+Date: Tue, 02 Jun 2020 14:10:36 +0000
+Message-ID: <65322.c637568714@nixpkgs.nixlore.dev>
+In-Reply-To: <65322@nixpkgs.nixlore.dev>
+References: <65322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65105#issuecomment-637568702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65322#issuecomment-637568714
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
