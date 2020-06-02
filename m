@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild overwrites existing files in /etc
-Date: Tue, 02 Jun 2020 11:10:53 +0000
-Message-ID: <22005.c637467042@nixpkgs.nixlore.dev>
-In-Reply-To: <22005@nixpkgs.nixlore.dev>
-References: <22005@nixpkgs.nixlore.dev>
+Subject: Re: dovecot-pigeonhole: crash in sieve plugin when trying to execute a program
+Date: Tue, 02 Jun 2020 11:10:55 +0000
+Message-ID: <22004.c637467061@nixpkgs.nixlore.dev>
+In-Reply-To: <22004@nixpkgs.nixlore.dev>
+References: <22004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22005#issuecomment-637467042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22004#issuecomment-637467061
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
