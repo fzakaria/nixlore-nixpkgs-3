@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List of strings in binaryCachePublicKeys borks nix.conf
-Date: Tue, 02 Jun 2020 06:10:51 +0000
-Message-ID: <25193.c637300896@nixpkgs.nixlore.dev>
-In-Reply-To: <25193@nixpkgs.nixlore.dev>
-References: <25193@nixpkgs.nixlore.dev>
+Subject: Re: Tahoe-LAFS service is missing GC parameters
+Date: Tue, 02 Jun 2020 07:10:53 +0000
+Message-ID: <25216.c637338414@nixpkgs.nixlore.dev>
+In-Reply-To: <25216@nixpkgs.nixlore.dev>
+References: <25216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25193#issuecomment-637300896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25216#issuecomment-637338414
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
