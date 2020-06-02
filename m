@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atom on Pantheon: can't delete file
-Date: Tue, 02 Jun 2020 13:10:39 +0000
-Message-ID: <60000.c637532077@nixpkgs.nixlore.dev>
-In-Reply-To: <60000@nixpkgs.nixlore.dev>
-References: <60000@nixpkgs.nixlore.dev>
+Subject: Re: Cannot open qt cretor help
+Date: Tue, 02 Jun 2020 14:10:56 +0000
+Message-ID: <59580.c637568912@nixpkgs.nixlore.dev>
+In-Reply-To: <59580@nixpkgs.nixlore.dev>
+References: <59580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60000#issuecomment-637532077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59580#issuecomment-637568912
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
