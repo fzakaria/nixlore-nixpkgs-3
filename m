@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox tries to set itself as a default browser on every run
-Date: Tue, 02 Jun 2020 09:10:53 +0000
-Message-ID: <65679.c637405427@nixpkgs.nixlore.dev>
-In-Reply-To: <65679@nixpkgs.nixlore.dev>
-References: <65679@nixpkgs.nixlore.dev>
+Subject: Re: Running `nixos-rebuild switch` twice can produce different results due to dependence on current system state
+Date: Tue, 02 Jun 2020 12:10:56 +0000
+Message-ID: <65803.c637499978@nixpkgs.nixlore.dev>
+In-Reply-To: <65803@nixpkgs.nixlore.dev>
+References: <65803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65679#issuecomment-637405427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65803#issuecomment-637499978
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
