@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Monitor EBS volumes being resized and resize filesystem and partition automatically
-Date: Tue, 02 Jun 2020 11:10:42 +0000
-Message-ID: <22800.c637466932@nixpkgs.nixlore.dev>
-In-Reply-To: <22800@nixpkgs.nixlore.dev>
-References: <22800@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs release tarball won't build with strange "llegal name" error
+Date: Tue, 02 Jun 2020 11:10:43 +0000
+Message-ID: <22788.c637466943@nixpkgs.nixlore.dev>
+In-Reply-To: <22788@nixpkgs.nixlore.dev>
+References: <22788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22800#issuecomment-637466932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22788#issuecomment-637466943
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
