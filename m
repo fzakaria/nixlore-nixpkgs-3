@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Tue, 02 Jun 2020 02:48:06 +0000
-Message-ID: <45717.c637237210@nixpkgs.nixlore.dev>
-In-Reply-To: <45717@nixpkgs.nixlore.dev>
-References: <45717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] some `recurseIntoAttrs` hackery
+Date: Tue, 02 Jun 2020 02:48:14 +0000
+Message-ID: <45841.c637237256@nixpkgs.nixlore.dev>
+In-Reply-To: <45841@nixpkgs.nixlore.dev>
+References: <45841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-637237210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45841#issuecomment-637237256
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
