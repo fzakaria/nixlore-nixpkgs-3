@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxc fails to start
-Date: Tue, 02 Jun 2020 06:10:43 +0000
-Message-ID: <26494.c637300829@nixpkgs.nixlore.dev>
-In-Reply-To: <26494@nixpkgs.nixlore.dev>
-References: <26494@nixpkgs.nixlore.dev>
+Subject: Re: A way to clean up unnecessary generations as a part of nixos-rebuild should be provided
+Date: Tue, 02 Jun 2020 06:10:46 +0000
+Message-ID: <26333.c637300857@nixpkgs.nixlore.dev>
+In-Reply-To: <26333@nixpkgs.nixlore.dev>
+References: <26333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26494#issuecomment-637300829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26333#issuecomment-637300857
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
