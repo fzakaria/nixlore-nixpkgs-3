@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: usermod does not modify ownership in /nix/var/nix/
-Date: Tue, 02 Jun 2020 11:10:31 +0000
-Message-ID: <18089.c637466798@nixpkgs.nixlore.dev>
-In-Reply-To: <18089@nixpkgs.nixlore.dev>
-References: <18089@nixpkgs.nixlore.dev>
+Subject: Re: RescueTime doesn't work due to SSL CA certificates
+Date: Tue, 02 Jun 2020 11:10:49 +0000
+Message-ID: <18314.c637467001@nixpkgs.nixlore.dev>
+In-Reply-To: <18314@nixpkgs.nixlore.dev>
+References: <18314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18089#issuecomment-637466798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18314#issuecomment-637467001
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
