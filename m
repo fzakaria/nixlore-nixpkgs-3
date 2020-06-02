@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Set TZ environment variable?
-Date: Tue, 02 Jun 2020 11:10:37 +0000
-Message-ID: <23053.c637466869@nixpkgs.nixlore.dev>
-In-Reply-To: <23053@nixpkgs.nixlore.dev>
-References: <23053@nixpkgs.nixlore.dev>
+Subject: Re: SwipeView module is missing from Qt 5.7.
+Date: Tue, 02 Jun 2020 11:10:39 +0000
+Message-ID: <22946.c637466896@nixpkgs.nixlore.dev>
+In-Reply-To: <22946@nixpkgs.nixlore.dev>
+References: <22946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23053#issuecomment-637466869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22946#issuecomment-637466896
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
