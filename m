@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: ibus-libthai
-Date: Tue, 02 Jun 2020 01:48:52 +0000
-Message-ID: <68975.c637219130@nixpkgs.nixlore.dev>
-In-Reply-To: <68975@nixpkgs.nixlore.dev>
-References: <68975@nixpkgs.nixlore.dev>
+Subject: Re: Enlightenment with Wayland support
+Date: Tue, 02 Jun 2020 01:48:54 +0000
+Message-ID: <68932.c637219144@nixpkgs.nixlore.dev>
+In-Reply-To: <68932@nixpkgs.nixlore.dev>
+References: <68932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68975#issuecomment-637219130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68932#issuecomment-637219144
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
