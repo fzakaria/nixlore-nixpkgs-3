@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide regulatory.db info via /lib/firmware when supported
-Date: Tue, 02 Jun 2020 21:10:53 +0000
-Message-ID: <57053.c637808693@nixpkgs.nixlore.dev>
-In-Reply-To: <57053@nixpkgs.nixlore.dev>
-References: <57053@nixpkgs.nixlore.dev>
+Subject: Re: whois command doesn't show up-to-date info
+Date: Tue, 02 Jun 2020 23:10:55 +0000
+Message-ID: <56796.c637854476@nixpkgs.nixlore.dev>
+In-Reply-To: <56796@nixpkgs.nixlore.dev>
+References: <56796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57053#issuecomment-637808693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56796#issuecomment-637854476
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
