@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bacula module doesn't allow Autochanger
-Date: Mon, 01 Jun 2020 19:52:59 +0000
-Message-ID: <65805.c637068625@nixpkgs.nixlore.dev>
-In-Reply-To: <65805@nixpkgs.nixlore.dev>
-References: <65805@nixpkgs.nixlore.dev>
+Subject: Re: Keyboard works in BIOS but not anywhere else
+Date: Tue, 02 Jun 2020 01:49:07 +0000
+Message-ID: <65630.c637219216@nixpkgs.nixlore.dev>
+In-Reply-To: <65630@nixpkgs.nixlore.dev>
+References: <65630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65805#issuecomment-637068625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65630#issuecomment-637219216
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
