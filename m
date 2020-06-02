@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-control-center crashes when connecting to new hidden network.
-Date: Tue, 02 Jun 2020 16:10:39 +0000
-Message-ID: <64269.c637655324@nixpkgs.nixlore.dev>
-In-Reply-To: <64269@nixpkgs.nixlore.dev>
-References: <64269@nixpkgs.nixlore.dev>
+Subject: Re: Difference between weechat and weechat-unwrapped is unclear
+Date: Tue, 02 Jun 2020 16:10:41 +0000
+Message-ID: <64158.c637655352@nixpkgs.nixlore.dev>
+In-Reply-To: <64158@nixpkgs.nixlore.dev>
+References: <64158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64269#issuecomment-637655324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64158#issuecomment-637655352
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
