@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bloomrpc - A UI for working with grpc services alternative to grpcui
-Date: Tue, 02 Jun 2020 01:49:12 +0000
-Message-ID: <68526.c637219238@nixpkgs.nixlore.dev>
-In-Reply-To: <68526@nixpkgs.nixlore.dev>
-References: <68526@nixpkgs.nixlore.dev>
+Subject: Re: nmbd and smbd pollute journalctl
+Date: Tue, 02 Jun 2020 01:49:13 +0000
+Message-ID: <68517.c637219246@nixpkgs.nixlore.dev>
+In-Reply-To: <68517@nixpkgs.nixlore.dev>
+References: <68517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68526#issuecomment-637219238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68517#issuecomment-637219246
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
