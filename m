@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of zlib.static output
-Date: Tue, 02 Jun 2020 09:10:39 +0000
-Message-ID: <66658.c637405275@nixpkgs.nixlore.dev>
-In-Reply-To: <66658@nixpkgs.nixlore.dev>
-References: <66658@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.typing-extensions fails to build
+Date: Tue, 02 Jun 2020 09:10:40 +0000
+Message-ID: <66660.c637405289@nixpkgs.nixlore.dev>
+In-Reply-To: <66660@nixpkgs.nixlore.dev>
+References: <66660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66658#issuecomment-637405275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66660#issuecomment-637405289
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
