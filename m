@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: propagatedNativeBuildInputs does not propagate
-Date: Tue, 02 Jun 2020 09:10:47 +0000
-Message-ID: <64992.c637405361@nixpkgs.nixlore.dev>
-In-Reply-To: <64992@nixpkgs.nixlore.dev>
-References: <64992@nixpkgs.nixlore.dev>
+Subject: Re: epson es-60W scanner support
+Date: Tue, 02 Jun 2020 13:10:32 +0000
+Message-ID: <64985.c637532007@nixpkgs.nixlore.dev>
+In-Reply-To: <64985@nixpkgs.nixlore.dev>
+References: <64985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64992#issuecomment-637405361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64985#issuecomment-637532007
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
