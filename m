@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kubernetes.addons.dns: Intermittent name resolution with Alpine
-Date: Tue, 02 Jun 2020 22:10:53 +0000
-Message-ID: <61023.c637832767@nixpkgs.nixlore.dev>
-In-Reply-To: <61023@nixpkgs.nixlore.dev>
-References: <61023@nixpkgs.nixlore.dev>
+Subject: Re: Trouble compiling R/Rcpp library with all debug info
+Date: Tue, 02 Jun 2020 22:10:54 +0000
+Message-ID: <60941.c637832776@nixpkgs.nixlore.dev>
+In-Reply-To: <60941@nixpkgs.nixlore.dev>
+References: <60941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61023#issuecomment-637832767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60941#issuecomment-637832776
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
