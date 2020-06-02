@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config generates duplicate fileSystems entries and swapDevices
-Date: Tue, 02 Jun 2020 12:10:57 +0000
-Message-ID: <65773.c637499993@nixpkgs.nixlore.dev>
-In-Reply-To: <65773@nixpkgs.nixlore.dev>
-References: <65773@nixpkgs.nixlore.dev>
+Subject: Re: (WIP) Package Gnome-Pie
+Date: Tue, 02 Jun 2020 13:10:29 +0000
+Message-ID: <65737.c637531971@nixpkgs.nixlore.dev>
+In-Reply-To: <65737@nixpkgs.nixlore.dev>
+References: <65737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65773#issuecomment-637499993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65737#issuecomment-637531971
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
