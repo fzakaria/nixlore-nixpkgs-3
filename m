@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: expose fetchcargo in rustPlatform?
-Date: Tue, 02 Jun 2020 21:10:53 +0000
-Message-ID: <61528.c637808686@nixpkgs.nixlore.dev>
-In-Reply-To: <61528@nixpkgs.nixlore.dev>
-References: <61528@nixpkgs.nixlore.dev>
+Subject: Re: networking.nameservers does not work with networkmanager
+Date: Tue, 02 Jun 2020 21:10:55 +0000
+Message-ID: <61230.c637808710@nixpkgs.nixlore.dev>
+In-Reply-To: <61230@nixpkgs.nixlore.dev>
+References: <61230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61528#issuecomment-637808686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61230#issuecomment-637808710
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
