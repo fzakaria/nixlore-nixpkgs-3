@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qmake fails because mkspec is unpopulated
-Date: Tue, 02 Jun 2020 12:10:33 +0000
-Message-ID: <21728.c637499764@nixpkgs.nixlore.dev>
-In-Reply-To: <21728@nixpkgs.nixlore.dev>
-References: <21728@nixpkgs.nixlore.dev>
+Subject: Re: Subsequent nixos-rebuild switch fails on wrongly modified nix.conf
+Date: Tue, 02 Jun 2020 12:10:35 +0000
+Message-ID: <21576.c637499776@nixpkgs.nixlore.dev>
+In-Reply-To: <21576@nixpkgs.nixlore.dev>
+References: <21576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21728#issuecomment-637499764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21576#issuecomment-637499776
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
