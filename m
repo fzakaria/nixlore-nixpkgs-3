@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: run tests in separate derivation
-Date: Tue, 02 Jun 2020 13:10:49 +0000
-Message-ID: <26400.c637532177@nixpkgs.nixlore.dev>
-In-Reply-To: <26400@nixpkgs.nixlore.dev>
-References: <26400@nixpkgs.nixlore.dev>
+Subject: Re: "nixos-rebuild switch" kills container networking 2
+Date: Tue, 02 Jun 2020 20:10:36 +0000
+Message-ID: <26342.c637779341@nixpkgs.nixlore.dev>
+In-Reply-To: <26342@nixpkgs.nixlore.dev>
+References: <26342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26400#issuecomment-637532177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26342#issuecomment-637779341
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
