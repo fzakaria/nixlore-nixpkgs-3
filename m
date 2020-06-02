@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tinc service: host names from /etc/hosts don't work when chroot is used
-Date: Tue, 02 Jun 2020 10:10:31 +0000
-Message-ID: <23853.c637438346@nixpkgs.nixlore.dev>
-In-Reply-To: <23853@nixpkgs.nixlore.dev>
-References: <23853@nixpkgs.nixlore.dev>
+Subject: Re: Many i686 packages are not build with large file support
+Date: Tue, 02 Jun 2020 10:10:51 +0000
+Message-ID: <24016.c637438507@nixpkgs.nixlore.dev>
+In-Reply-To: <24016@nixpkgs.nixlore.dev>
+References: <24016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23853#issuecomment-637438346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24016#issuecomment-637438507
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
