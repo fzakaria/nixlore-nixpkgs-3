@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ease the use of `perf probe`
-Date: Tue, 02 Jun 2020 07:11:00 +0000
-Message-ID: <66924.c637338470@nixpkgs.nixlore.dev>
-In-Reply-To: <66924@nixpkgs.nixlore.dev>
-References: <66924@nixpkgs.nixlore.dev>
+Subject: Re: perlPackages.ModuleBuild (a dependency of git) fails to cross-compile
+Date: Tue, 02 Jun 2020 08:10:42 +0000
+Message-ID: <66741.c637369872@nixpkgs.nixlore.dev>
+In-Reply-To: <66741@nixpkgs.nixlore.dev>
+References: <66741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66924#issuecomment-637338470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66741#issuecomment-637369872
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
