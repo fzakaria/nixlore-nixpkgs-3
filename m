@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List of all supported video drivers?
-Date: Tue, 02 Jun 2020 19:10:51 +0000
-Message-ID: <24801.c637750643@nixpkgs.nixlore.dev>
-In-Reply-To: <24801@nixpkgs.nixlore.dev>
-References: <24801@nixpkgs.nixlore.dev>
+Subject: Re: Link to libraries through absolute paths?
+Date: Tue, 02 Jun 2020 22:10:31 +0000
+Message-ID: <24844.c637832639@nixpkgs.nixlore.dev>
+In-Reply-To: <24844@nixpkgs.nixlore.dev>
+References: <24844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24801#issuecomment-637750643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-637832639
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
