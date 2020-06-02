@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: adding widevine CDM support for qutebrowser
-Date: Tue, 02 Jun 2020 08:10:43 +0000
-Message-ID: <46506.c637369879@nixpkgs.nixlore.dev>
-In-Reply-To: <46506@nixpkgs.nixlore.dev>
-References: <46506@nixpkgs.nixlore.dev>
+Subject: Re: ms-python.python vscode extension stuck on "Installing" forever
+Date: Tue, 02 Jun 2020 22:10:42 +0000
+Message-ID: <46129.c637832707@nixpkgs.nixlore.dev>
+In-Reply-To: <46129@nixpkgs.nixlore.dev>
+References: <46129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46506#issuecomment-637369879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46129#issuecomment-637832707
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
