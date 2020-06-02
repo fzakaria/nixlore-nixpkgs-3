@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libmtp error: Error getting friendlyname.
-Date: Tue, 02 Jun 2020 23:10:44 +0000
-Message-ID: <60384.c637854409@nixpkgs.nixlore.dev>
-In-Reply-To: <60384@nixpkgs.nixlore.dev>
-References: <60384@nixpkgs.nixlore.dev>
+Subject: Re: gnucash: cannot open help files
+Date: Tue, 02 Jun 2020 23:10:50 +0000
+Message-ID: <60361.c637854450@nixpkgs.nixlore.dev>
+In-Reply-To: <60361@nixpkgs.nixlore.dev>
+References: <60361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60384#issuecomment-637854409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60361#issuecomment-637854450
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
