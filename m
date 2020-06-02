@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ClassiCube
-Date: Tue, 02 Jun 2020 05:11:17 +0000
-Message-ID: <67378.c637278532@nixpkgs.nixlore.dev>
-In-Reply-To: <67378@nixpkgs.nixlore.dev>
-References: <67378@nixpkgs.nixlore.dev>
+Subject: Re: clucene_core_2 fails to cross-compile
+Date: Tue, 02 Jun 2020 05:11:18 +0000
+Message-ID: <67505.c637278542@nixpkgs.nixlore.dev>
+In-Reply-To: <67505@nixpkgs.nixlore.dev>
+References: <67505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67378#issuecomment-637278532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67505#issuecomment-637278542
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
