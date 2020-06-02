@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] all-packages.nix: cleanup, remove `res.` (next stage super)
-Date: Tue, 02 Jun 2020 01:47:53 +0000
-Message-ID: <56119.c637218852@nixpkgs.nixlore.dev>
-In-Reply-To: <56119@nixpkgs.nixlore.dev>
-References: <56119@nixpkgs.nixlore.dev>
+Subject: Re: Playonlinux complains about OpenGL and jq
+Date: Tue, 02 Jun 2020 01:48:57 +0000
+Message-ID: <56381.c637219167@nixpkgs.nixlore.dev>
+In-Reply-To: <56381@nixpkgs.nixlore.dev>
+References: <56381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56119#issuecomment-637218852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56381#issuecomment-637219167
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
