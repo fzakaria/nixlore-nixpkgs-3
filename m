@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Renaming zpool / dataset and back breaks boot under some circumstance
-Date: Tue, 02 Jun 2020 18:10:43 +0000
-Message-ID: <62908.c637717118@nixpkgs.nixlore.dev>
-In-Reply-To: <62908@nixpkgs.nixlore.dev>
-References: <62908@nixpkgs.nixlore.dev>
+Subject: Re: services.xserver.videoDrivers allows arbitrary value
+Date: Tue, 02 Jun 2020 18:10:45 +0000
+Message-ID: <62860.c637717135@nixpkgs.nixlore.dev>
+In-Reply-To: <62860@nixpkgs.nixlore.dev>
+References: <62860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62908#issuecomment-637717118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62860#issuecomment-637717135
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
