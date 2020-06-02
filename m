@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compilation of Haskell packages with custom setup program
-Date: Tue, 02 Jun 2020 14:10:37 +0000
-Message-ID: <39417.c637568725@nixpkgs.nixlore.dev>
-In-Reply-To: <39417@nixpkgs.nixlore.dev>
-References: <39417@nixpkgs.nixlore.dev>
+Subject: Re: Policy for outdated packages
+Date: Tue, 02 Jun 2020 19:10:32 +0000
+Message-ID: <39282.c637750473@nixpkgs.nixlore.dev>
+In-Reply-To: <39282@nixpkgs.nixlore.dev>
+References: <39282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39417#issuecomment-637568725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39282#issuecomment-637750473
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
