@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "gazally" <gazally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Coreutils build fails with ZFS filesystem
-Date: Tue, 02 Jun 2020 17:51:39 +0000
-Message-ID: <64459.closed.1591120299@nixpkgs.nixlore.dev>
-In-Reply-To: <64459@nixpkgs.nixlore.dev>
-References: <64459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zerotierone: Sandbox the systemd service
+Date: Tue, 02 Jun 2020 19:41:42 +0000
+Message-ID: <64384.closed.1591126902@nixpkgs.nixlore.dev>
+In-Reply-To: <64384@nixpkgs.nixlore.dev>
+References: <64384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64459
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64384
+X-GitHub-Login: gazally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
