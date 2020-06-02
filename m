@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add per-user services
-Date: Tue, 02 Jun 2020 05:11:11 +0000
-Message-ID: <26128.c637278474@nixpkgs.nixlore.dev>
-In-Reply-To: <26128@nixpkgs.nixlore.dev>
-References: <26128@nixpkgs.nixlore.dev>
+Subject: Re: ocamlPackages_latest: core_extended and pa_test broken under both 17.03 and unstable
+Date: Tue, 02 Jun 2020 06:10:42 +0000
+Message-ID: <26143.c637300818@nixpkgs.nixlore.dev>
+In-Reply-To: <26143@nixpkgs.nixlore.dev>
+References: <26143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26128#issuecomment-637278474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26143#issuecomment-637300818
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
