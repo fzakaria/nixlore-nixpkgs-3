@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for Raspberry Pi 3B+ and the latest kernel
-Date: Tue, 02 Jun 2020 05:11:08 +0000
-Message-ID: <66960.c637278450@nixpkgs.nixlore.dev>
-In-Reply-To: <66960@nixpkgs.nixlore.dev>
-References: <66960@nixpkgs.nixlore.dev>
+Subject: Re: support phases with buildCommand?
+Date: Tue, 02 Jun 2020 06:10:33 +0000
+Message-ID: <66826.c637300753@nixpkgs.nixlore.dev>
+In-Reply-To: <66826@nixpkgs.nixlore.dev>
+References: <66826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66960#issuecomment-637278450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66826#issuecomment-637300753
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
