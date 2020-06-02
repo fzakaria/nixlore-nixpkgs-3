@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nginx: Don't have restart=always by default, can cause issues with letsencrypt ratelimits
-Date: Tue, 02 Jun 2020 01:49:17 +0000
-Message-ID: <68415.c637219265@nixpkgs.nixlore.dev>
-In-Reply-To: <68415@nixpkgs.nixlore.dev>
-References: <68415@nixpkgs.nixlore.dev>
+Subject: Re: zfs-user doesn't cross-compile because of Python usage
+Date: Tue, 02 Jun 2020 02:48:53 +0000
+Message-ID: <68251.c637237451@nixpkgs.nixlore.dev>
+In-Reply-To: <68251@nixpkgs.nixlore.dev>
+References: <68251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68415#issuecomment-637219265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68251#issuecomment-637237451
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
