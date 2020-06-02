@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mlt: 6.10.0 -> 6.12.0
-Date: Tue, 02 Jun 2020 01:48:03 +0000
-Message-ID: <51370.c637218899@nixpkgs.nixlore.dev>
-In-Reply-To: <51370@nixpkgs.nixlore.dev>
-References: <51370@nixpkgs.nixlore.dev>
+Subject: Re: gnome3.mutter does not compile on i686-linux
+Date: Tue, 02 Jun 2020 01:48:59 +0000
+Message-ID: <51133.c637219178@nixpkgs.nixlore.dev>
+In-Reply-To: <51133@nixpkgs.nixlore.dev>
+References: <51133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51370#issuecomment-637218899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51133#issuecomment-637219178
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
