@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmake doesn't detect clang features on darwin
-Date: Wed, 03 Jun 2020 01:10:42 +0000
-Message-ID: <54606.c637895204@nixpkgs.nixlore.dev>
-In-Reply-To: <54606@nixpkgs.nixlore.dev>
-References: <54606@nixpkgs.nixlore.dev>
+Subject: Re: common-updater-scripts: incorrect handling of latest nix's hash mismatch messages
+Date: Wed, 03 Jun 2020 09:46:57 +0000
+Message-ID: <54962.c638087777@nixpkgs.nixlore.dev>
+In-Reply-To: <54962@nixpkgs.nixlore.dev>
+References: <54962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54606#issuecomment-637895204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54962#issuecomment-638087777
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
