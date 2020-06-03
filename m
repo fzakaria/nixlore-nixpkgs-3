@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fatal error: 'os/availability.h' file not found #include <os/availability.h>
-Date: Wed, 03 Jun 2020 00:10:30 +0000
-Message-ID: <23859.c637879245@nixpkgs.nixlore.dev>
-In-Reply-To: <23859@nixpkgs.nixlore.dev>
-References: <23859@nixpkgs.nixlore.dev>
+Subject: Re: Request: tmpOnTmpfs size option
+Date: Wed, 03 Jun 2020 00:10:51 +0000
+Message-ID: <23912.c637879343@nixpkgs.nixlore.dev>
+In-Reply-To: <23912@nixpkgs.nixlore.dev>
+References: <23912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23859#issuecomment-637879245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23912#issuecomment-637879343
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
