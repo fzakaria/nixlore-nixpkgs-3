@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Revive Coq 8.4
-Date: Wed, 03 Jun 2020 11:46:57 +0000
-Message-ID: <54556.c638144788@nixpkgs.nixlore.dev>
-In-Reply-To: <54556@nixpkgs.nixlore.dev>
-References: <54556@nixpkgs.nixlore.dev>
+Subject: Re: mediathekview depends on OracleJRE
+Date: Wed, 03 Jun 2020 11:47:00 +0000
+Message-ID: <54560.c638144813@nixpkgs.nixlore.dev>
+In-Reply-To: <54560@nixpkgs.nixlore.dev>
+References: <54560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54556#issuecomment-638144788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54560#issuecomment-638144813
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
