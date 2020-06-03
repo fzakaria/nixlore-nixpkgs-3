@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should X really be coupled so tightly with xdg?
-Date: Wed, 03 Jun 2020 05:46:44 +0000
-Message-ID: <57999.c637968697@nixpkgs.nixlore.dev>
-In-Reply-To: <57999@nixpkgs.nixlore.dev>
-References: <57999@nixpkgs.nixlore.dev>
+Subject: Re: Make redshift service independent of X
+Date: Wed, 03 Jun 2020 05:46:47 +0000
+Message-ID: <57961.c637968717@nixpkgs.nixlore.dev>
+In-Reply-To: <57961@nixpkgs.nixlore.dev>
+References: <57961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57999#issuecomment-637968697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57961#issuecomment-637968717
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
