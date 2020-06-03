@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dwarf Fortress: DFHack not launching automatically, loading to black screen
-Date: Wed, 03 Jun 2020 07:46:47 +0000
-Message-ID: <56013.c638023536@nixpkgs.nixlore.dev>
-In-Reply-To: <56013@nixpkgs.nixlore.dev>
-References: <56013@nixpkgs.nixlore.dev>
+Subject: Re: How to auto-mount drive as user, not root?
+Date: Wed, 03 Jun 2020 07:47:03 +0000
+Message-ID: <55807.c638023708@nixpkgs.nixlore.dev>
+In-Reply-To: <55807@nixpkgs.nixlore.dev>
+References: <55807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56013#issuecomment-638023536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55807#issuecomment-638023708
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
