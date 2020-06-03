@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Anbox not working : session-manager, network connectivity
-Date: Thu, 28 May 2020 06:54:50 +0000
-Message-ID: <79258.c635145439@nixpkgs.nixlore.dev>
-In-Reply-To: <79258@nixpkgs.nixlore.dev>
-References: <79258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasabiwallet: 1.1.9.2 -> 1.1.10.2
+Date: Wed, 03 Jun 2020 19:47:40 +0000
+Message-ID: <79477.c638423918@nixpkgs.nixlore.dev>
+In-Reply-To: <79477@nixpkgs.nixlore.dev>
+References: <79477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79258#issuecomment-635145439
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79477#issuecomment-638423918
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this issue resolved?
+Superseded by https://github.com/NixOS/nixpkgs/pull/89437
