@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Introduce DWARF-enabled Haskell package set
-Date: Wed, 03 Jun 2020 15:46:42 +0000
-Message-ID: <51987.c638283375@nixpkgs.nixlore.dev>
-In-Reply-To: <51987@nixpkgs.nixlore.dev>
-References: <51987@nixpkgs.nixlore.dev>
+Subject: Re: buildBazelPackage should set impureEnvVars for deps
+Date: Wed, 03 Jun 2020 15:46:47 +0000
+Message-ID: <52008.c638283431@nixpkgs.nixlore.dev>
+In-Reply-To: <52008@nixpkgs.nixlore.dev>
+References: <52008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51987#issuecomment-638283375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52008#issuecomment-638283431
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
