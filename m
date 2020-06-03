@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-upgrade.service can't exec `su`: No such file or directory
-Date: Wed, 03 Jun 2020 22:47:06 +0000
-Message-ID: <47385.c638500391@nixpkgs.nixlore.dev>
-In-Reply-To: <47385@nixpkgs.nixlore.dev>
-References: <47385@nixpkgs.nixlore.dev>
+Subject: Re: There is no package for SublimeMerge
+Date: Wed, 03 Jun 2020 22:47:07 +0000
+Message-ID: <47377.c638500398@nixpkgs.nixlore.dev>
+In-Reply-To: <47377@nixpkgs.nixlore.dev>
+References: <47377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47385#issuecomment-638500391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47377#issuecomment-638500398
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
