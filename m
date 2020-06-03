@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow passing compiler options to writeHaskell?
-Date: Wed, 03 Jun 2020 06:46:53 +0000
-Message-ID: <56000.c637993409@nixpkgs.nixlore.dev>
-In-Reply-To: <56000@nixpkgs.nixlore.dev>
-References: <56000@nixpkgs.nixlore.dev>
+Subject: Re: Why are there two attribute paths for yarn?
+Date: Wed, 03 Jun 2020 06:46:56 +0000
+Message-ID: <56038.c637993433@nixpkgs.nixlore.dev>
+In-Reply-To: <56038@nixpkgs.nixlore.dev>
+References: <56038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56000#issuecomment-637993409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56038#issuecomment-637993433
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
