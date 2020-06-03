@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: containers: reload fails with user namespace enabled
-Date: Wed, 03 Jun 2020 06:46:49 +0000
-Message-ID: <57087.c637993381@nixpkgs.nixlore.dev>
-In-Reply-To: <57087@nixpkgs.nixlore.dev>
-References: <57087@nixpkgs.nixlore.dev>
+Subject: Re: Icon cache module breaks non-theme icons
+Date: Wed, 03 Jun 2020 06:46:51 +0000
+Message-ID: <57134.c637993397@nixpkgs.nixlore.dev>
+In-Reply-To: <57134@nixpkgs.nixlore.dev>
+References: <57134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57087#issuecomment-637993381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57134#issuecomment-637993397
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
