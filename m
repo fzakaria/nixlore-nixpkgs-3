@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Refuse to install pkgs without specified license when allowUnfree = false
-Date: Wed, 03 Jun 2020 10:46:42 +0000
-Message-ID: <43231.c638115683@nixpkgs.nixlore.dev>
-In-Reply-To: <43231@nixpkgs.nixlore.dev>
-References: <43231@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate packageOverrides?
+Date: Wed, 03 Jun 2020 14:46:59 +0000
+Message-ID: <43266.c638246904@nixpkgs.nixlore.dev>
+In-Reply-To: <43266@nixpkgs.nixlore.dev>
+References: <43266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43231#issuecomment-638115683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43266#issuecomment-638246904
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
