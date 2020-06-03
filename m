@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: messed up interpreter paths in mariadb
-Date: Wed, 03 Jun 2020 09:47:05 +0000
-Message-ID: <43091.c638087837@nixpkgs.nixlore.dev>
-In-Reply-To: <43091@nixpkgs.nixlore.dev>
-References: <43091@nixpkgs.nixlore.dev>
+Subject: Re: KDE Issue with creating autostart
+Date: Wed, 03 Jun 2020 10:46:41 +0000
+Message-ID: <43108.c638115667@nixpkgs.nixlore.dev>
+In-Reply-To: <43108@nixpkgs.nixlore.dev>
+References: <43108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43091#issuecomment-638087837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43108#issuecomment-638115667
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
