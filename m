@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Just updated, display-manager crashes on boot
-Date: Tue, 02 Jun 2020 22:10:51 +0000
-Message-ID: <54088.c637832757@nixpkgs.nixlore.dev>
-In-Reply-To: <54088@nixpkgs.nixlore.dev>
-References: <54088@nixpkgs.nixlore.dev>
+Subject: Re: cannot remove '/nix/store/.../lib/libunwind-generic.a':
+Date: Wed, 03 Jun 2020 12:46:57 +0000
+Message-ID: <54176.c638174056@nixpkgs.nixlore.dev>
+In-Reply-To: <54176@nixpkgs.nixlore.dev>
+References: <54176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54088#issuecomment-637832757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54176#issuecomment-638174056
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
