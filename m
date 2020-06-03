@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnu-crypt.h missing, causes `pip install bcrypt==1.0.2` to fail
-Date: Wed, 03 Jun 2020 19:46:59 +0000
-Message-ID: <49724.c638423524@nixpkgs.nixlore.dev>
-In-Reply-To: <49724@nixpkgs.nixlore.dev>
-References: <49724@nixpkgs.nixlore.dev>
+Subject: Re: consul service: Use Type=notify
+Date: Wed, 03 Jun 2020 19:47:02 +0000
+Message-ID: <49706.c638423564@nixpkgs.nixlore.dev>
+In-Reply-To: <49706@nixpkgs.nixlore.dev>
+References: <49706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49724#issuecomment-638423524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49706#issuecomment-638423564
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
