@@ -1,25 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openjdk11: split gnome3 and gnome2 deps
-Date: Wed, 03 Jun 2020 02:10:27 +0000
-Message-ID: <73407.c637910681@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2020 07:23:00 +0000
+Message-ID: <73407.c638010220@nixpkgs.nixlore.dev>
 In-Reply-To: <73407@nixpkgs.nixlore.dev>
 References: <73407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73407#issuecomment-637910681
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73407#issuecomment-638010220
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Both gtk2/gtk3 is only a runtime dependency, not even a build dependency: https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/java-openjdk#n179
+Therefor I think we could drop gtk2. It seems to be used for themes.
