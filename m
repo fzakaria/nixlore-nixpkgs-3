@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove double wrapping from Python packaging
-Date: Wed, 03 Jun 2020 05:46:39 +0000
-Message-ID: <58130.c637968662@nixpkgs.nixlore.dev>
-In-Reply-To: <58130@nixpkgs.nixlore.dev>
-References: <58130@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fancyimpute (python)
+Date: Wed, 03 Jun 2020 05:46:40 +0000
+Message-ID: <58062.c637968671@nixpkgs.nixlore.dev>
+In-Reply-To: <58062@nixpkgs.nixlore.dev>
+References: <58062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58130#issuecomment-637968662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58062#issuecomment-637968671
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
