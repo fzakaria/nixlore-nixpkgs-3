@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Include explanation of `with pkgs;` in Section 6.1 in NixOS Manual
-Date: Wed, 03 Jun 2020 08:47:08 +0000
-Message-ID: <55787.c638055124@nixpkgs.nixlore.dev>
-In-Reply-To: <55787@nixpkgs.nixlore.dev>
-References: <55787@nixpkgs.nixlore.dev>
+Subject: Re: zoneminder is missing a number of Perl dependencies to properly support ONVIF probing
+Date: Wed, 03 Jun 2020 09:37:54 +0000
+Message-ID: <55869.c638083536@nixpkgs.nixlore.dev>
+In-Reply-To: <55869@nixpkgs.nixlore.dev>
+References: <55869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55787#issuecomment-638055124
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55869#issuecomment-638083536
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+No longer using ZM. If anybody cares enough about this issue please re-open.
