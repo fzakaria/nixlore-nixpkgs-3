@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot change 'channels(root)' using NixOps
-Date: Wed, 03 Jun 2020 10:46:44 +0000
-Message-ID: <41316.c638115696@nixpkgs.nixlore.dev>
-In-Reply-To: <41316@nixpkgs.nixlore.dev>
-References: <41316@nixpkgs.nixlore.dev>
+Subject: Re: lib: include a `pow` function
+Date: Wed, 03 Jun 2020 10:46:45 +0000
+Message-ID: <41251.c638115702@nixpkgs.nixlore.dev>
+In-Reply-To: <41251@nixpkgs.nixlore.dev>
+References: <41251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41316#issuecomment-638115696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41251#issuecomment-638115702
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
