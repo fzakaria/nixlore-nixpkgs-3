@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell or nix-build in systemd service puts processes in wrong cgroup
-Date: Wed, 03 Jun 2020 01:10:55 +0000
-Message-ID: <58913.c637895268@nixpkgs.nixlore.dev>
-In-Reply-To: <58913@nixpkgs.nixlore.dev>
-References: <58913@nixpkgs.nixlore.dev>
+Subject: Re: [buildRubyGem] [Proposal] Install just one copy for the same gem with different dependencies
+Date: Wed, 03 Jun 2020 03:10:30 +0000
+Message-ID: <58835.c637926073@nixpkgs.nixlore.dev>
+In-Reply-To: <58835@nixpkgs.nixlore.dev>
+References: <58835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58913#issuecomment-637895268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58835#issuecomment-637926073
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
