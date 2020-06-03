@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "haskellPackages.extend" and "haskellPackages.override" are incompatible
-Date: Tue, 02 Jun 2020 13:10:54 +0000
-Message-ID: <26561.c637532232@nixpkgs.nixlore.dev>
-In-Reply-To: <26561@nixpkgs.nixlore.dev>
-References: <26561@nixpkgs.nixlore.dev>
+Subject: Re: Document makeExtensible & makeOverridable
+Date: Wed, 03 Jun 2020 00:10:47 +0000
+Message-ID: <26869.c637879324@nixpkgs.nixlore.dev>
+In-Reply-To: <26869@nixpkgs.nixlore.dev>
+References: <26869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26561#issuecomment-637532232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26869#issuecomment-637879324
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
