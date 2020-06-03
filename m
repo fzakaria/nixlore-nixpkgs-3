@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Testing `nixos-rebuild switch`
-Date: Tue, 02 Jun 2020 20:10:47 +0000
-Message-ID: <20886.c637779435@nixpkgs.nixlore.dev>
-In-Reply-To: <20886@nixpkgs.nixlore.dev>
-References: <20886@nixpkgs.nixlore.dev>
+Subject: Re: Application launcher menu is not updated
+Date: Wed, 03 Jun 2020 06:46:57 +0000
+Message-ID: <20776.c637993442@nixpkgs.nixlore.dev>
+In-Reply-To: <20776@nixpkgs.nixlore.dev>
+References: <20776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20886#issuecomment-637779435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20776#issuecomment-637993442
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
