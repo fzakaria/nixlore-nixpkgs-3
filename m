@@ -1,17 +1,25 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Cockpit
-Date: Mon, 01 Jun 2020 21:27:43 +0000
-Message-ID: <38161.c637113353@nixpkgs.nixlore.dev>
-In-Reply-To: <38161@nixpkgs.nixlore.dev>
-References: <38161@nixpkgs.nixlore.dev>
+Subject: Re: Cross compiling for mingw doesn't find gcc DLLs
+Date: Wed, 03 Jun 2020 13:46:38 +0000
+Message-ID: <38451.c638208383@nixpkgs.nixlore.dev>
+In-Reply-To: <38451@nixpkgs.nixlore.dev>
+References: <38451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38161#issuecomment-637113353
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38451#issuecomment-638208383
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well as @Mic92 pointed out, there will be quite a lot of patching up paths to do, as well as the NPM packages that need installing (try yarn2nix or npm2nix for that)
+Thank you for your contributions.
 
-Seeing as it's non-trivial, it will have to be packaged by someone with real interest in getting it, and we can assist (make a draft PR and tag us on questions)
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
