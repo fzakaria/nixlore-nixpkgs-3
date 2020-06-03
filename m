@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard - waiting for DNS before trying to start the interface
-Date: Tue, 02 Jun 2020 17:10:42 +0000
-Message-ID: <30459.c637687396@nixpkgs.nixlore.dev>
-In-Reply-To: <30459@nixpkgs.nixlore.dev>
-References: <30459@nixpkgs.nixlore.dev>
+Subject: Re: ocamlPackages.csv - download link invalid (17.09)
+Date: Wed, 03 Jun 2020 00:10:42 +0000
+Message-ID: <30476.c637879293@nixpkgs.nixlore.dev>
+In-Reply-To: <30476@nixpkgs.nixlore.dev>
+References: <30476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-637687396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30476#issuecomment-637879293
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
