@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /etc/skel is not being used for createHome
-Date: Tue, 02 Jun 2020 05:10:59 +0000
-Message-ID: <33586.c637278359@nixpkgs.nixlore.dev>
-In-Reply-To: <33586@nixpkgs.nixlore.dev>
-References: <33586@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install --chroot option
+Date: Wed, 03 Jun 2020 17:47:02 +0000
+Message-ID: <34033.c638354831@nixpkgs.nixlore.dev>
+In-Reply-To: <34033@nixpkgs.nixlore.dev>
+References: <34033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33586#issuecomment-637278359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34033#issuecomment-638354831
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
