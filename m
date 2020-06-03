@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: emojione-picker
-Date: Wed, 03 Jun 2020 07:46:42 +0000
-Message-ID: <56455.c638023499@nixpkgs.nixlore.dev>
-In-Reply-To: <56455@nixpkgs.nixlore.dev>
-References: <56455@nixpkgs.nixlore.dev>
+Subject: Re: trackpoint not configured at boot
+Date: Wed, 03 Jun 2020 07:46:43 +0000
+Message-ID: <56512.c638023507@nixpkgs.nixlore.dev>
+In-Reply-To: <56512@nixpkgs.nixlore.dev>
+References: <56512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56455#issuecomment-638023499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56512#issuecomment-638023507
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
