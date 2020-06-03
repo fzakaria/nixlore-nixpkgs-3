@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cjdns should use nixpkgs's nodejs for building, rather than its own copy in source.
-Date: Wed, 03 Jun 2020 21:47:11 +0000
-Message-ID: <21421.c638478967@nixpkgs.nixlore.dev>
-In-Reply-To: <21421@nixpkgs.nixlore.dev>
-References: <21421@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: define firefox settings from about:config declaratively
+Date: Wed, 03 Jun 2020 22:47:03 +0000
+Message-ID: <21244.c638500375@nixpkgs.nixlore.dev>
+In-Reply-To: <21244@nixpkgs.nixlore.dev>
+References: <21244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21421#issuecomment-638478967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21244#issuecomment-638500375
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
