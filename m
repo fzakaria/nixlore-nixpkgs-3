@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bittorrent nixos test times out nondeterministically
-Date: Wed, 03 Jun 2020 03:10:32 +0000
-Message-ID: <58672.c637926085@nixpkgs.nixlore.dev>
-In-Reply-To: <58672@nixpkgs.nixlore.dev>
-References: <58672@nixpkgs.nixlore.dev>
+Subject: Re: swift: cannot import Foundation
+Date: Wed, 03 Jun 2020 03:10:36 +0000
+Message-ID: <58614.c637926104@nixpkgs.nixlore.dev>
+In-Reply-To: <58614@nixpkgs.nixlore.dev>
+References: <58614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58672#issuecomment-637926085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58614#issuecomment-637926104
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
