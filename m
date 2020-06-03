@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polyglot: init at 0.5.18
-Date: Tue, 02 Jun 2020 05:10:28 +0000
-Message-ID: <51985.c637278076@nixpkgs.nixlore.dev>
-In-Reply-To: <51985@nixpkgs.nixlore.dev>
-References: <51985@nixpkgs.nixlore.dev>
+Subject: Re: GitLab does not pass gitlab:check
+Date: Wed, 03 Jun 2020 14:47:08 +0000
+Message-ID: <51982.c638247015@nixpkgs.nixlore.dev>
+In-Reply-To: <51982@nixpkgs.nixlore.dev>
+References: <51982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51985#issuecomment-637278076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51982#issuecomment-638247015
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
