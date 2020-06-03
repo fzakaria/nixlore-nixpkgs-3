@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switchboard-plug-display: crashes when mirroring display
-Date: Wed, 03 Jun 2020 00:10:34 +0000
-Message-ID: <57775.c637879260@nixpkgs.nixlore.dev>
-In-Reply-To: <57775@nixpkgs.nixlore.dev>
-References: <57775@nixpkgs.nixlore.dev>
+Subject: Re: cudatoolkit not able to build on recent versions of release-19.03 and master
+Date: Wed, 03 Jun 2020 01:10:45 +0000
+Message-ID: <57939.c637895217@nixpkgs.nixlore.dev>
+In-Reply-To: <57939@nixpkgs.nixlore.dev>
+References: <57939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57775#issuecomment-637879260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57939#issuecomment-637895217
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
