@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: Incorrect file system settings when using btrfs subvolumes
-Date: Wed, 03 Jun 2020 09:46:58 +0000
-Message-ID: <53177.c638087787@nixpkgs.nixlore.dev>
-In-Reply-To: <53177@nixpkgs.nixlore.dev>
-References: <53177@nixpkgs.nixlore.dev>
+Subject: Re: gnome3 loses contents of "default" profile again
+Date: Wed, 03 Jun 2020 13:46:44 +0000
+Message-ID: <53448.c638208452@nixpkgs.nixlore.dev>
+In-Reply-To: <53448@nixpkgs.nixlore.dev>
+References: <53448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53177#issuecomment-638087787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53448#issuecomment-638208452
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
