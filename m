@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failing due to use of github's unstable archives
-Date: Wed, 03 Jun 2020 14:46:58 +0000
-Message-ID: <32780.c638246882@nixpkgs.nixlore.dev>
-In-Reply-To: <32780@nixpkgs.nixlore.dev>
-References: <32780@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: respect discard, noatime for filesystems
+Date: Wed, 03 Jun 2020 16:46:55 +0000
+Message-ID: <33028.c638319152@nixpkgs.nixlore.dev>
+In-Reply-To: <33028@nixpkgs.nixlore.dev>
+References: <33028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32780#issuecomment-638246882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33028#issuecomment-638319152
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
