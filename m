@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pharo window freezes on startup
-Date: Wed, 03 Jun 2020 16:47:03 +0000
-Message-ID: <49375.c638319236@nixpkgs.nixlore.dev>
-In-Reply-To: <49375@nixpkgs.nixlore.dev>
-References: <49375@nixpkgs.nixlore.dev>
+Subject: Re: Use nvidia_x11 from different channel on 1809
+Date: Wed, 03 Jun 2020 17:47:08 +0000
+Message-ID: <49139.c638354960@nixpkgs.nixlore.dev>
+In-Reply-To: <49139@nixpkgs.nixlore.dev>
+References: <49139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49375#issuecomment-638319236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49139#issuecomment-638354960
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
