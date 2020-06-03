@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: termtosvg does not work in nix-shell
-Date: Wed, 03 Jun 2020 08:46:56 +0000
-Message-ID: <55921.c638054995@nixpkgs.nixlore.dev>
-In-Reply-To: <55921@nixpkgs.nixlore.dev>
-References: <55921@nixpkgs.nixlore.dev>
+Subject: Re: Should Lektor be packaged as Python application?
+Date: Wed, 03 Jun 2020 08:46:58 +0000
+Message-ID: <55820.c638055019@nixpkgs.nixlore.dev>
+In-Reply-To: <55820@nixpkgs.nixlore.dev>
+References: <55820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55921#issuecomment-638054995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55820#issuecomment-638055019
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
