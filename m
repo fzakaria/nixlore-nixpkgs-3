@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: icestudio packaging tracking issue (WIP)
-Date: Wed, 03 Jun 2020 03:10:51 +0000
-Message-ID: <58256.c637926192@nixpkgs.nixlore.dev>
-In-Reply-To: <58256@nixpkgs.nixlore.dev>
-References: <58256@nixpkgs.nixlore.dev>
+Subject: Re: package request: gamehub
+Date: Wed, 03 Jun 2020 03:10:53 +0000
+Message-ID: <58189.c637926208@nixpkgs.nixlore.dev>
+In-Reply-To: <58189@nixpkgs.nixlore.dev>
+References: <58189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58256#issuecomment-637926192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58189#issuecomment-637926208
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
