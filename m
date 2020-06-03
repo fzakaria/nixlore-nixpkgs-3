@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incompatibility between nixpkgs.pkgs option and files from nixos-generate-config
-Date: Wed, 03 Jun 2020 20:46:47 +0000
-Message-ID: <49424.c638452602@nixpkgs.nixlore.dev>
-In-Reply-To: <49424@nixpkgs.nixlore.dev>
-References: <49424@nixpkgs.nixlore.dev>
+Subject: Re: restartIfChanged in systemd.user.services does not cause a daemon reload
+Date: Wed, 03 Jun 2020 20:46:48 +0000
+Message-ID: <49382.c638452614@nixpkgs.nixlore.dev>
+In-Reply-To: <49382@nixpkgs.nixlore.dev>
+References: <49382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49424#issuecomment-638452602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49382#issuecomment-638452614
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
