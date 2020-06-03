@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: generics-sop doesn't build on ghc86
-Date: Wed, 03 Jun 2020 08:46:39 +0000
-Message-ID: <56142.c638054825@nixpkgs.nixlore.dev>
-In-Reply-To: <56142@nixpkgs.nixlore.dev>
-References: <56142@nixpkgs.nixlore.dev>
+Subject: Re: Darwin: add support for `C.UTF-8`
+Date: Wed, 03 Jun 2020 08:46:40 +0000
+Message-ID: <56128.c638054836@nixpkgs.nixlore.dev>
+In-Reply-To: <56128@nixpkgs.nixlore.dev>
+References: <56128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56142#issuecomment-638054825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56128#issuecomment-638054836
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
