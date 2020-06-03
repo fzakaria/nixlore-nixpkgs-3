@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Feature request] Customize grub theme
-Date: Wed, 03 Jun 2020 12:46:48 +0000
-Message-ID: <54373.c638173978@nixpkgs.nixlore.dev>
-In-Reply-To: <54373@nixpkgs.nixlore.dev>
-References: <54373@nixpkgs.nixlore.dev>
+Subject: Re: tome4 1.5.10 fails to build
+Date: Wed, 03 Jun 2020 12:46:49 +0000
+Message-ID: <54351.c638173988@nixpkgs.nixlore.dev>
+In-Reply-To: <54351@nixpkgs.nixlore.dev>
+References: <54351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54373#issuecomment-638173978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54351#issuecomment-638173988
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
