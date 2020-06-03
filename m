@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider lld as linker on ELF (Linux)
-Date: Wed, 03 Jun 2020 06:46:42 +0000
-Message-ID: <27951.c637993319@nixpkgs.nixlore.dev>
-In-Reply-To: <27951@nixpkgs.nixlore.dev>
-References: <27951@nixpkgs.nixlore.dev>
+Subject: Re: Chromium: Custom certificates
+Date: Wed, 03 Jun 2020 09:46:46 +0000
+Message-ID: <27800.c638087672@nixpkgs.nixlore.dev>
+In-Reply-To: <27800@nixpkgs.nixlore.dev>
+References: <27800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27951#issuecomment-637993319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27800#issuecomment-638087672
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
