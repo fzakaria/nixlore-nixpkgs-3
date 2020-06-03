@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging up libpostal
-Date: Tue, 02 Jun 2020 11:10:58 +0000
-Message-ID: <38024.c637467094@nixpkgs.nixlore.dev>
-In-Reply-To: <38024@nixpkgs.nixlore.dev>
-References: <38024@nixpkgs.nixlore.dev>
+Subject: Re: Firefox configuration problem
+Date: Wed, 03 Jun 2020 06:46:47 +0000
+Message-ID: <37898.c637993367@nixpkgs.nixlore.dev>
+In-Reply-To: <37898@nixpkgs.nixlore.dev>
+References: <37898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38024#issuecomment-637467094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37898#issuecomment-637993367
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
