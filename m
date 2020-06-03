@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia 1.0.1 PyPlot module compile fails: UndefVarError: v not defined
-Date: Wed, 03 Jun 2020 16:46:52 +0000
-Message-ID: <50415.c638319118@nixpkgs.nixlore.dev>
-In-Reply-To: <50415@nixpkgs.nixlore.dev>
-References: <50415@nixpkgs.nixlore.dev>
+Subject: Re: Tarsnap systemd service requires a read key in addition to a write key
+Date: Wed, 03 Jun 2020 17:46:58 +0000
+Message-ID: <50510.c638354753@nixpkgs.nixlore.dev>
+In-Reply-To: <50510@nixpkgs.nixlore.dev>
+References: <50510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50415#issuecomment-638319118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50510#issuecomment-638354753
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
