@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build for toolchains for CloudABI / WASI
-Date: Wed, 03 Jun 2020 01:10:33 +0000
-Message-ID: <59285.c637895150@nixpkgs.nixlore.dev>
-In-Reply-To: <59285@nixpkgs.nixlore.dev>
-References: <59285@nixpkgs.nixlore.dev>
+Subject: Re: glibc.static breaks gcc
+Date: Wed, 03 Jun 2020 01:10:36 +0000
+Message-ID: <59267.c637895171@nixpkgs.nixlore.dev>
+In-Reply-To: <59267@nixpkgs.nixlore.dev>
+References: <59267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59285#issuecomment-637895150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59267#issuecomment-637895171
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
