@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upstream `pkgs/servers/mail/opensmtpd/proc_path.diff`
-Date: Wed, 03 Jun 2020 12:47:01 +0000
-Message-ID: <54045.c638174100@nixpkgs.nixlore.dev>
-In-Reply-To: <54045@nixpkgs.nixlore.dev>
-References: <54045@nixpkgs.nixlore.dev>
+Subject: Re: Pandoc-crossref can't be built, since it requires pandoc < 2.5, and nixpkgs pandoc is 2.5
+Date: Wed, 03 Jun 2020 12:47:03 +0000
+Message-ID: <53998.c638174122@nixpkgs.nixlore.dev>
+In-Reply-To: <53998@nixpkgs.nixlore.dev>
+References: <53998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54045#issuecomment-638174100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53998#issuecomment-638174122
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
