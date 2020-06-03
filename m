@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: live kernel patching using kexec
-Date: Wed, 03 Jun 2020 08:46:54 +0000
-Message-ID: <10726.c638054969@nixpkgs.nixlore.dev>
-In-Reply-To: <10726@nixpkgs.nixlore.dev>
-References: <10726@nixpkgs.nixlore.dev>
+Subject: Re: gstreamer: Plugins are not found
+Date: Wed, 03 Jun 2020 12:46:53 +0000
+Message-ID: <10559.c638174015@nixpkgs.nixlore.dev>
+In-Reply-To: <10559@nixpkgs.nixlore.dev>
+References: <10559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10726#issuecomment-638054969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10559#issuecomment-638174015
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
