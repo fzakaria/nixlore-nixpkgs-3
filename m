@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE / KOrganizer Dependencies Missing
-Date: Wed, 03 Jun 2020 07:47:01 +0000
-Message-ID: <38887.c638023685@nixpkgs.nixlore.dev>
-In-Reply-To: <38887@nixpkgs.nixlore.dev>
-References: <38887@nixpkgs.nixlore.dev>
+Subject: Re: OpenRA 20180307 fails to run mods on Gentoo Linux
+Date: Wed, 03 Jun 2020 08:46:43 +0000
+Message-ID: <38925.c638054865@nixpkgs.nixlore.dev>
+In-Reply-To: <38925@nixpkgs.nixlore.dev>
+References: <38925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38887#issuecomment-638023685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38925#issuecomment-638054865
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
