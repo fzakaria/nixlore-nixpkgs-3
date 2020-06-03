@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Machine Learning Weights
-Date: Wed, 03 Jun 2020 17:47:03 +0000
-Message-ID: <46922.c638354853@nixpkgs.nixlore.dev>
-In-Reply-To: <46922@nixpkgs.nixlore.dev>
-References: <46922@nixpkgs.nixlore.dev>
+Subject: Re: how to create nixos-container vlan for clustering test
+Date: Wed, 03 Jun 2020 20:46:53 +0000
+Message-ID: <46786.c638452653@nixpkgs.nixlore.dev>
+In-Reply-To: <46786@nixpkgs.nixlore.dev>
+References: <46786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46922#issuecomment-638354853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46786#issuecomment-638452653
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
