@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install libgcc on OSX
-Date: Wed, 03 Jun 2020 10:46:58 +0000
-Message-ID: <55197.c638115805@nixpkgs.nixlore.dev>
-In-Reply-To: <55197@nixpkgs.nixlore.dev>
-References: <55197@nixpkgs.nixlore.dev>
+Subject: Re: nix search runs out of memory on VirtualBox ova
+Date: Wed, 03 Jun 2020 10:46:59 +0000
+Message-ID: <55278.c638115814@nixpkgs.nixlore.dev>
+In-Reply-To: <55278@nixpkgs.nixlore.dev>
+References: <55278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55197#issuecomment-638115805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55278#issuecomment-638115814
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
