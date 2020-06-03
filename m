@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim_configurable starts XQuartz on startup on darwin
-Date: Wed, 03 Jun 2020 06:46:39 +0000
-Message-ID: <45883.c637993291@nixpkgs.nixlore.dev>
-In-Reply-To: <45883@nixpkgs.nixlore.dev>
-References: <45883@nixpkgs.nixlore.dev>
+Subject: Re: Binary cache for interpreted languages packages
+Date: Wed, 03 Jun 2020 07:47:05 +0000
+Message-ID: <45849.c638023724@nixpkgs.nixlore.dev>
+In-Reply-To: <45849@nixpkgs.nixlore.dev>
+References: <45849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45883#issuecomment-637993291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45849#issuecomment-638023724
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
