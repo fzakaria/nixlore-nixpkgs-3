@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: parallels-guest.nix is broken
-Date: Tue, 02 Jun 2020 13:10:42 +0000
-Message-ID: <31882.c637532104@nixpkgs.nixlore.dev>
-In-Reply-To: <31882@nixpkgs.nixlore.dev>
-References: <31882@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: mysql ensureUsers should allow hostname
+Date: Wed, 03 Jun 2020 10:46:48 +0000
+Message-ID: <31592.c638115731@nixpkgs.nixlore.dev>
+In-Reply-To: <31592@nixpkgs.nixlore.dev>
+References: <31592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31882#issuecomment-637532104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31592#issuecomment-638115731
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
