@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FR: Nextcloud: add more configurable options
-Date: Wed, 03 Jun 2020 14:46:53 +0000
-Message-ID: <52764.c638246837@nixpkgs.nixlore.dev>
-In-Reply-To: <52764@nixpkgs.nixlore.dev>
-References: <52764@nixpkgs.nixlore.dev>
+Subject: Re: GitLab does not include Rails console (gitlab-rails)
+Date: Wed, 03 Jun 2020 14:46:55 +0000
+Message-ID: <52656.c638246858@nixpkgs.nixlore.dev>
+In-Reply-To: <52656@nixpkgs.nixlore.dev>
+References: <52656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52764#issuecomment-638246837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52656#issuecomment-638246858
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
