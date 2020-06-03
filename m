@@ -1,15 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome: can't edit user profile
-Date: Thu, 16 Apr 2020 08:23:59 +0000
-Message-ID: <10025.c614494558@nixpkgs.nixlore.dev>
-In-Reply-To: <10025@nixpkgs.nixlore.dev>
-References: <10025@nixpkgs.nixlore.dev>
+Subject: Re: Valid profile names for nixos-rebuild?
+Date: Wed, 03 Jun 2020 13:46:39 +0000
+Message-ID: <9800.c638208398@nixpkgs.nixlore.dev>
+In-Reply-To: <9800@nixpkgs.nixlore.dev>
+References: <9800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10025#issuecomment-614494558
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9800#issuecomment-638208398
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@austinbutler Thanks, completely forgot about this one. Opened https://github.com/NixOS/nixpkgs/issues/85357
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
