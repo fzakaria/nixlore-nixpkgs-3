@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: warn if new release is out
-Date: Wed, 03 Jun 2020 21:47:08 +0000
-Message-ID: <20182.c638478939@nixpkgs.nixlore.dev>
-In-Reply-To: <20182@nixpkgs.nixlore.dev>
-References: <20182@nixpkgs.nixlore.dev>
+Subject: Re: Document what .cc means
+Date: Wed, 03 Jun 2020 22:46:42 +0000
+Message-ID: <20270.c638500246@nixpkgs.nixlore.dev>
+In-Reply-To: <20270@nixpkgs.nixlore.dev>
+References: <20270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20182#issuecomment-638478939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20270#issuecomment-638500246
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
