@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $time or $SOURCE_DATE_EPOCH is not set in a docker context
-Date: Wed, 03 Jun 2020 21:46:59 +0000
-Message-ID: <48271.c638478874@nixpkgs.nixlore.dev>
-In-Reply-To: <48271@nixpkgs.nixlore.dev>
-References: <48271@nixpkgs.nixlore.dev>
+Subject: Re: It doesn't seem to be documented that arguments of stdenv.mkDerivation are passed to build scripts as Bash variables
+Date: Wed, 03 Jun 2020 21:47:01 +0000
+Message-ID: <48178.c638478886@nixpkgs.nixlore.dev>
+In-Reply-To: <48178@nixpkgs.nixlore.dev>
+References: <48178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48271#issuecomment-638478874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48178#issuecomment-638478886
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
