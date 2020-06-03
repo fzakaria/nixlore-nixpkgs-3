@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broadcom STA driver scan always returns 0 wireless networks
-Date: Wed, 03 Jun 2020 13:46:44 +0000
-Message-ID: <39151.c638208458@nixpkgs.nixlore.dev>
-In-Reply-To: <39151@nixpkgs.nixlore.dev>
-References: <39151@nixpkgs.nixlore.dev>
+Subject: Re: Can't use Haskell stack to create a new project on Ubuntu
+Date: Wed, 03 Jun 2020 19:46:51 +0000
+Message-ID: <39296.c638423463@nixpkgs.nixlore.dev>
+In-Reply-To: <39296@nixpkgs.nixlore.dev>
+References: <39296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39151#issuecomment-638208458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39296#issuecomment-638423463
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
