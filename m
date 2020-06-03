@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lot of applications marked "linux-only" are also compatible with darwin
-Date: Wed, 03 Jun 2020 08:47:00 +0000
-Message-ID: <55770.c638055041@nixpkgs.nixlore.dev>
-In-Reply-To: <55770@nixpkgs.nixlore.dev>
-References: <55770@nixpkgs.nixlore.dev>
+Subject: Re: Implement permittedUnfreePackages
+Date: Wed, 03 Jun 2020 08:47:01 +0000
+Message-ID: <55674.c638055053@nixpkgs.nixlore.dev>
+In-Reply-To: <55674@nixpkgs.nixlore.dev>
+References: <55674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55770#issuecomment-638055041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55674#issuecomment-638055053
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
