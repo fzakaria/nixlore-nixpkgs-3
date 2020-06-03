@@ -1,25 +1,18 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "praduca" <praduca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pharo VM is old
-Date: Wed, 03 Jun 2020 00:10:45 +0000
-Message-ID: <24616.c637879309@nixpkgs.nixlore.dev>
-In-Reply-To: <24616@nixpkgs.nixlore.dev>
-References: <24616@nixpkgs.nixlore.dev>
+Subject: Re: Gparted reports incorrect partition schemes when zfs is present
+Date: Wed, 03 Jun 2020 01:43:17 +0000
+Message-ID: <24912.c637903690@nixpkgs.nixlore.dev>
+In-Reply-To: <24912@nixpkgs.nixlore.dev>
+References: <24912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24616#issuecomment-637879309
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24912#issuecomment-637903690
+X-GitHub-Login: praduca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Man...
+The ticket on gparted (mentioned by @bergey ) was closed with label "not gnome"...
+I wil try to reproduce (i dont have the pool anymore, and upgraded nixos)
+if incapable of reproducing, i will close this.
