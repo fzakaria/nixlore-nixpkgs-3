@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd units associated with packages don't get picked up
-Date: Tue, 02 Jun 2020 23:10:54 +0000
-Message-ID: <42434.c637854470@nixpkgs.nixlore.dev>
-In-Reply-To: <42434@nixpkgs.nixlore.dev>
-References: <42434@nixpkgs.nixlore.dev>
+Subject: Re: Correctly importing ZFS pools, and nixos-generate-config perl-ness
+Date: Wed, 03 Jun 2020 11:46:58 +0000
+Message-ID: <42178.c638144797@nixpkgs.nixlore.dev>
+In-Reply-To: <42178@nixpkgs.nixlore.dev>
+References: <42178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42434#issuecomment-637854470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42178#issuecomment-638144797
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
