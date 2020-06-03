@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ldconfig misbehaviour in stackage nightly
+Subject: =?utf-8?q?Re:_Plasma_does_not_support_PulseAudio=E2=80=99s_module-gsettin?= =?utf-8?q?gs?=
 Date: Wed, 03 Jun 2020 22:46:53 +0000
-Message-ID: <47865.c638500319@nixpkgs.nixlore.dev>
-In-Reply-To: <47865@nixpkgs.nixlore.dev>
-References: <47865@nixpkgs.nixlore.dev>
+Message-ID: <47938.c638500316@nixpkgs.nixlore.dev>
+In-Reply-To: <47938@nixpkgs.nixlore.dev>
+References: <47938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47865#issuecomment-638500319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47938#issuecomment-638500316
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
