@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: borgbackup in a container fails with 226/NAMESPACE
-Date: Wed, 03 Jun 2020 05:47:07 +0000
-Message-ID: <57502.c637968865@nixpkgs.nixlore.dev>
-In-Reply-To: <57502@nixpkgs.nixlore.dev>
-References: <57502@nixpkgs.nixlore.dev>
+Subject: Re: Usability(?)/interfaces: setting a phase should not clear calls to pre- and post- hooks
+Date: Wed, 03 Jun 2020 06:46:44 +0000
+Message-ID: <57323.c637993329@nixpkgs.nixlore.dev>
+In-Reply-To: <57323@nixpkgs.nixlore.dev>
+References: <57323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57502#issuecomment-637968865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57323#issuecomment-637993329
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
