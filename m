@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitHub unstable archive tracking issue
-Date: Tue, 02 Jun 2020 23:10:38 +0000
-Message-ID: <32997.c637854367@nixpkgs.nixlore.dev>
-In-Reply-To: <32997@nixpkgs.nixlore.dev>
-References: <32997@nixpkgs.nixlore.dev>
+Subject: Re: fcron fails to start
+Date: Wed, 03 Jun 2020 00:10:40 +0000
+Message-ID: <32882.c637879286@nixpkgs.nixlore.dev>
+In-Reply-To: <32882@nixpkgs.nixlore.dev>
+References: <32882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32997#issuecomment-637854367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32882#issuecomment-637879286
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
