@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Usability(?)/interfaces: setting a phase should not clear calls to pre- and post- hooks
-Date: Wed, 03 Jun 2020 06:46:44 +0000
-Message-ID: <57323.c637993329@nixpkgs.nixlore.dev>
-In-Reply-To: <57323@nixpkgs.nixlore.dev>
-References: <57323@nixpkgs.nixlore.dev>
+Subject: Re: fromXML builtin?
+Date: Wed, 03 Jun 2020 06:46:45 +0000
+Message-ID: <57239.c637993346@nixpkgs.nixlore.dev>
+In-Reply-To: <57239@nixpkgs.nixlore.dev>
+References: <57239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57323#issuecomment-637993329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57239#issuecomment-637993346
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
