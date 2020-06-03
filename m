@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cantarell-fonts build broken (GNOME 3 dependency)
-Date: Wed, 03 Jun 2020 17:46:52 +0000
-Message-ID: <50855.c638354626@nixpkgs.nixlore.dev>
-In-Reply-To: <50855@nixpkgs.nixlore.dev>
-References: <50855@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud add `extraTrustedProxies` and/or `extraConfig` option
+Date: Wed, 03 Jun 2020 17:46:53 +0000
+Message-ID: <50838.c638354645@nixpkgs.nixlore.dev>
+In-Reply-To: <50838@nixpkgs.nixlore.dev>
+References: <50838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50855#issuecomment-638354626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50838#issuecomment-638354645
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
