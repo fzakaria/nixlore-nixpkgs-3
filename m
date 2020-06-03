@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcron fails to start
-Date: Wed, 03 Jun 2020 00:10:40 +0000
-Message-ID: <32882.c637879286@nixpkgs.nixlore.dev>
-In-Reply-To: <32882@nixpkgs.nixlore.dev>
-References: <32882@nixpkgs.nixlore.dev>
+Subject: Re: Move extensions to separate output
+Date: Wed, 03 Jun 2020 13:47:06 +0000
+Message-ID: <32817.c638208733@nixpkgs.nixlore.dev>
+In-Reply-To: <32817@nixpkgs.nixlore.dev>
+References: <32817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32882#issuecomment-637879286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32817#issuecomment-638208733
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
