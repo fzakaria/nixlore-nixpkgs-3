@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[New_Package_Request]_Fn_Project_=E2=80=93_for_Linux_et_al.?=
-Date: Wed, 03 Jun 2020 11:46:40 +0000
-Message-ID: <55102.c638144642@nixpkgs.nixlore.dev>
-In-Reply-To: <55102@nixpkgs.nixlore.dev>
-References: <55102@nixpkgs.nixlore.dev>
+Subject: Re: valgrind doesn't work on non-NixOS
+Date: Wed, 03 Jun 2020 11:46:41 +0000
+Message-ID: <55096.c638144648@nixpkgs.nixlore.dev>
+In-Reply-To: <55096@nixpkgs.nixlore.dev>
+References: <55096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55102#issuecomment-638144642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55096#issuecomment-638144648
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
