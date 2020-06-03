@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overriding gtk2hs-buildtools through overrides is not complete
-Date: Wed, 03 Jun 2020 14:46:42 +0000
-Message-ID: <48891.c638246713@nixpkgs.nixlore.dev>
-In-Reply-To: <48891@nixpkgs.nixlore.dev>
-References: <48891@nixpkgs.nixlore.dev>
+Subject: Re: cups pppd file contains invalid path to samsung printer driver after garbage collection
+Date: Wed, 03 Jun 2020 20:46:51 +0000
+Message-ID: <48701.c638452638@nixpkgs.nixlore.dev>
+In-Reply-To: <48701@nixpkgs.nixlore.dev>
+References: <48701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48891#issuecomment-638246713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48701#issuecomment-638452638
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
