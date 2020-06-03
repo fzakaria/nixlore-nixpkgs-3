@@ -1,24 +1,25 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabled Virtual Keyboard at login is stuck afterward
-Date: Wed, 03 Jun 2020 08:15:21 +0000
-Message-ID: <55423.c638038841@nixpkgs.nixlore.dev>
-In-Reply-To: <55423@nixpkgs.nixlore.dev>
-References: <55423@nixpkgs.nixlore.dev>
+Subject: Re: Manual > Sec 11.6 Networking needs clarification
+Date: Wed, 03 Jun 2020 08:47:06 +0000
+Message-ID: <55503.c638055107@nixpkgs.nixlore.dev>
+In-Reply-To: <55503@nixpkgs.nixlore.dev>
+References: <55503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55423#issuecomment-638038841
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55503#issuecomment-638055107
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still relevant. Disabling my fix still opens up the keyboard by default.
-                                                                                         
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.19, NixOS, 20.03.1950.48723f48ab9 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"home-manager-20.03, nixos-20.03.1950.48723f48ab9, nixos-unstable-20.09pre226586.571212eb839, nur"`
- - channels(richard): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
