@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support generating DSA-like DH parameters
-Date: Wed, 03 Jun 2020 15:47:06 +0000
-Message-ID: <51617.c638283634@nixpkgs.nixlore.dev>
-In-Reply-To: <51617@nixpkgs.nixlore.dev>
-References: <51617@nixpkgs.nixlore.dev>
+Subject: Re: makeFontsCache & makeFontsConf don't cross compile
+Date: Wed, 03 Jun 2020 16:46:39 +0000
+Message-ID: <51563.c638318977@nixpkgs.nixlore.dev>
+In-Reply-To: <51563@nixpkgs.nixlore.dev>
+References: <51563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51617#issuecomment-638283634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51563#issuecomment-638318977
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
