@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is there any option to fix CVE-2017-12629 without upgrading the elastic search in my project
-Date: Wed, 03 Jun 2020 20:46:46 +0000
-Message-ID: <49435.c638452587@nixpkgs.nixlore.dev>
-In-Reply-To: <49435@nixpkgs.nixlore.dev>
-References: <49435@nixpkgs.nixlore.dev>
+Subject: Re: Incompatibility between nixpkgs.pkgs option and files from nixos-generate-config
+Date: Wed, 03 Jun 2020 20:46:47 +0000
+Message-ID: <49424.c638452602@nixpkgs.nixlore.dev>
+In-Reply-To: <49424@nixpkgs.nixlore.dev>
+References: <49424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49435#issuecomment-638452587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49424#issuecomment-638452602
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
