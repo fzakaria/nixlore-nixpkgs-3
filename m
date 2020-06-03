@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildBazelPackage should set impureEnvVars for deps
-Date: Wed, 03 Jun 2020 15:46:47 +0000
-Message-ID: <52008.c638283431@nixpkgs.nixlore.dev>
-In-Reply-To: <52008@nixpkgs.nixlore.dev>
-References: <52008@nixpkgs.nixlore.dev>
+Subject: Re: GitLab does not pass gitlab:check
+Date: Wed, 03 Jun 2020 19:54:44 +0000
+Message-ID: <51982.c638427546@nixpkgs.nixlore.dev>
+In-Reply-To: <51982@nixpkgs.nixlore.dev>
+References: <51982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52008#issuecomment-638283431
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51982#issuecomment-638427546
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+Gitlab probably doesn't officially support NixOS, even if we would pass this check.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+If you really want to go down that path, best way forward might be to reach out to them, and see what their requirements for getting support on NixOS would be - there's not much we can change downstream at this time.
