@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discussion: libcryptui
-Date: Tue, 02 Jun 2020 18:10:59 +0000
-Message-ID: <23752.c637717264@nixpkgs.nixlore.dev>
-In-Reply-To: <23752@nixpkgs.nixlore.dev>
-References: <23752@nixpkgs.nixlore.dev>
+Subject: Re: fatal error: 'os/availability.h' file not found #include <os/availability.h>
+Date: Wed, 03 Jun 2020 00:10:30 +0000
+Message-ID: <23859.c637879245@nixpkgs.nixlore.dev>
+In-Reply-To: <23859@nixpkgs.nixlore.dev>
+References: <23859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23752#issuecomment-637717264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23859#issuecomment-637879245
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
