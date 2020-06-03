@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Plasma widget installer needs GPG
-Date: Tue, 02 Jun 2020 08:10:30 +0000
-Message-ID: <10979.c637369750@nixpkgs.nixlore.dev>
-In-Reply-To: <10979@nixpkgs.nixlore.dev>
-References: <10979@nixpkgs.nixlore.dev>
+Subject: Re: live kernel patching using kexec
+Date: Wed, 03 Jun 2020 08:46:54 +0000
+Message-ID: <10726.c638054969@nixpkgs.nixlore.dev>
+In-Reply-To: <10726@nixpkgs.nixlore.dev>
+References: <10726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10979#issuecomment-637369750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10726#issuecomment-638054969
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
