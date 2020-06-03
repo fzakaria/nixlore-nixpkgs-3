@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Peek potentially missing some dependencies
-Date: Wed, 03 Jun 2020 06:47:09 +0000
-Message-ID: <39832.c637993544@nixpkgs.nixlore.dev>
-In-Reply-To: <39832@nixpkgs.nixlore.dev>
-References: <39832@nixpkgs.nixlore.dev>
+Subject: Re: Unable to add local modifications to firejail profiles without modifying the derivation
+Date: Wed, 03 Jun 2020 10:47:05 +0000
+Message-ID: <39757.c638115857@nixpkgs.nixlore.dev>
+In-Reply-To: <39757@nixpkgs.nixlore.dev>
+References: <39757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39832#issuecomment-637993544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39757#issuecomment-638115857
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
