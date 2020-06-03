@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma5 lockscreen: impossible to enter password in certain circumstances
-Date: Wed, 03 Jun 2020 10:46:44 +0000
-Message-ID: <41586.c638115691@nixpkgs.nixlore.dev>
-In-Reply-To: <41586@nixpkgs.nixlore.dev>
-References: <41586@nixpkgs.nixlore.dev>
+Subject: Re: vim_configurable: custom buildInputs not on PATH
+Date: Wed, 03 Jun 2020 13:47:05 +0000
+Message-ID: <41613.c638208720@nixpkgs.nixlore.dev>
+In-Reply-To: <41613@nixpkgs.nixlore.dev>
+References: <41613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41586#issuecomment-638115691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41613#issuecomment-638208720
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
