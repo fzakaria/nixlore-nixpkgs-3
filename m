@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sumologic terraform provider
-Date: Wed, 03 Jun 2020 22:46:55 +0000
-Message-ID: <45699.c638500323@nixpkgs.nixlore.dev>
-In-Reply-To: <45699@nixpkgs.nixlore.dev>
-References: <45699@nixpkgs.nixlore.dev>
+Subject: Re: overrideDerivation doesn't propagate passthru which was added by `extendDerivation`
+Date: Wed, 03 Jun 2020 23:47:01 +0000
+Message-ID: <45933.c638518466@nixpkgs.nixlore.dev>
+In-Reply-To: <45933@nixpkgs.nixlore.dev>
+References: <45933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45699#issuecomment-638500323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45933#issuecomment-638518466
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
