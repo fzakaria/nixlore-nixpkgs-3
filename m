@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default grub2 installer doesn't install correctly on macbook pro
-Date: Wed, 03 Jun 2020 12:46:43 +0000
-Message-ID: <54372.c638173938@nixpkgs.nixlore.dev>
-In-Reply-To: <54372@nixpkgs.nixlore.dev>
-References: <54372@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vpn-gate
+Date: Wed, 03 Jun 2020 12:46:44 +0000
+Message-ID: <54397.c638173948@nixpkgs.nixlore.dev>
+In-Reply-To: <54397@nixpkgs.nixlore.dev>
+References: <54397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54372#issuecomment-638173938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54397#issuecomment-638173948
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
