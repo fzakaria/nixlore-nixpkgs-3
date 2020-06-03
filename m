@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Documentation] Accepted values for `system`
-Date: Wed, 03 Jun 2020 08:47:05 +0000
-Message-ID: <55785.c638055100@nixpkgs.nixlore.dev>
-In-Reply-To: <55785@nixpkgs.nixlore.dev>
-References: <55785@nixpkgs.nixlore.dev>
+Subject: Re: Include explanation of `with pkgs;` in Section 6.1 in NixOS Manual
+Date: Wed, 03 Jun 2020 08:47:08 +0000
+Message-ID: <55787.c638055124@nixpkgs.nixlore.dev>
+In-Reply-To: <55787@nixpkgs.nixlore.dev>
+References: <55787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55785#issuecomment-638055100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55787#issuecomment-638055124
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
