@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: generate updateMicrocode
-Date: Wed, 03 Jun 2020 19:47:05 +0000
-Message-ID: <33018.c638423605@nixpkgs.nixlore.dev>
-In-Reply-To: <33018@nixpkgs.nixlore.dev>
-References: <33018@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Google's Xi-editor
+Date: Wed, 03 Jun 2020 21:46:43 +0000
+Message-ID: <32713.c638478761@nixpkgs.nixlore.dev>
+In-Reply-To: <32713@nixpkgs.nixlore.dev>
+References: <32713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33018#issuecomment-638423605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32713#issuecomment-638478761
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
