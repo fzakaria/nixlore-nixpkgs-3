@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vulkan-validation-layers FTBFS
-Date: Wed, 03 Jun 2020 17:46:49 +0000
-Message-ID: <50909.c638354563@nixpkgs.nixlore.dev>
-In-Reply-To: <50909@nixpkgs.nixlore.dev>
-References: <50909@nixpkgs.nixlore.dev>
+Subject: Re: cantarell-fonts build broken (GNOME 3 dependency)
+Date: Wed, 03 Jun 2020 17:46:52 +0000
+Message-ID: <50855.c638354626@nixpkgs.nixlore.dev>
+In-Reply-To: <50855@nixpkgs.nixlore.dev>
+References: <50855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50909#issuecomment-638354563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50855#issuecomment-638354626
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
