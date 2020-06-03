@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapGAppsHook gives unexpected GDK_PIXBUF_MODULE_FILE
-Date: Wed, 03 Jun 2020 20:46:44 +0000
-Message-ID: <49132.c638452573@nixpkgs.nixlore.dev>
-In-Reply-To: <49132@nixpkgs.nixlore.dev>
-References: <49132@nixpkgs.nixlore.dev>
+Subject: Re: service.nextcloud.config.adminpassFile doesn't accept space-separated passwords
+Date: Wed, 03 Jun 2020 20:46:45 +0000
+Message-ID: <49487.c638452581@nixpkgs.nixlore.dev>
+In-Reply-To: <49487@nixpkgs.nixlore.dev>
+References: <49487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49132#issuecomment-638452573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49487#issuecomment-638452581
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
