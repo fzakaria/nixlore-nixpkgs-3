@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: immutable user creation yields bad ownership
-Date: Wed, 03 Jun 2020 15:46:38 +0000
-Message-ID: <51685.c638283326@nixpkgs.nixlore.dev>
-In-Reply-To: <51685@nixpkgs.nixlore.dev>
-References: <51685@nixpkgs.nixlore.dev>
+Subject: Re: GHC & LLVM versions
+Date: Wed, 03 Jun 2020 15:46:43 +0000
+Message-ID: <51952.c638283384@nixpkgs.nixlore.dev>
+In-Reply-To: <51952@nixpkgs.nixlore.dev>
+References: <51952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51685#issuecomment-638283326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51952#issuecomment-638283384
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
