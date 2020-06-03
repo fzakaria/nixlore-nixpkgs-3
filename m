@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge profiles/graphical.nix & installer/cd-dvd/installation-cd-graphical-base.nix
-Date: Wed, 03 Jun 2020 16:46:45 +0000
-Message-ID: <47256.c638319026@nixpkgs.nixlore.dev>
-In-Reply-To: <47256@nixpkgs.nixlore.dev>
-References: <47256@nixpkgs.nixlore.dev>
+Subject: Re: Graphical ISOs and OVAs are too large
+Date: Wed, 03 Jun 2020 19:46:55 +0000
+Message-ID: <47292.c638423492@nixpkgs.nixlore.dev>
+In-Reply-To: <47292@nixpkgs.nixlore.dev>
+References: <47292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47256#issuecomment-638319026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47292#issuecomment-638423492
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
