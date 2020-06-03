@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error when search in `haskell.packages.ghc861`
-Date: Wed, 03 Jun 2020 22:46:48 +0000
-Message-ID: <48117.c638500277@nixpkgs.nixlore.dev>
-In-Reply-To: <48117@nixpkgs.nixlore.dev>
-References: <48117@nixpkgs.nixlore.dev>
+Subject: Re: manual: talks about a missing environment.systemPackages option
+Date: Wed, 03 Jun 2020 22:46:50 +0000
+Message-ID: <48072.c638500295@nixpkgs.nixlore.dev>
+In-Reply-To: <48072@nixpkgs.nixlore.dev>
+References: <48072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48117#issuecomment-638500277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48072#issuecomment-638500295
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
