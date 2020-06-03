@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Paprefs does not work
-Date: Wed, 03 Jun 2020 17:46:43 +0000
-Message-ID: <47947.c638354442@nixpkgs.nixlore.dev>
-In-Reply-To: <47947@nixpkgs.nixlore.dev>
-References: <47947@nixpkgs.nixlore.dev>
+Subject: Re: Opera crashes when saving an image
+Date: Wed, 03 Jun 2020 17:46:46 +0000
+Message-ID: <47968.c638354506@nixpkgs.nixlore.dev>
+In-Reply-To: <47968@nixpkgs.nixlore.dev>
+References: <47968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47947#issuecomment-638354442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47968#issuecomment-638354506
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
