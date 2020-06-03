@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jetbrains editors SIGABRTing on master
-Date: Wed, 03 Jun 2020 03:10:40 +0000
-Message-ID: <52302.c637926122@nixpkgs.nixlore.dev>
-In-Reply-To: <52302@nixpkgs.nixlore.dev>
-References: <52302@nixpkgs.nixlore.dev>
+Subject: Re: go: built-in cross compile not working for non-simple cases
+Date: Wed, 03 Jun 2020 07:46:49 +0000
+Message-ID: <52260.c638023555@nixpkgs.nixlore.dev>
+In-Reply-To: <52260@nixpkgs.nixlore.dev>
+References: <52260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52302#issuecomment-637926122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52260#issuecomment-638023555
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
