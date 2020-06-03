@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg does not have fallback non-graphical pinentry on macOS
-Date: Wed, 03 Jun 2020 12:46:50 +0000
-Message-ID: <40528.c638173995@nixpkgs.nixlore.dev>
-In-Reply-To: <40528@nixpkgs.nixlore.dev>
-References: <40528@nixpkgs.nixlore.dev>
+Subject: Re: Completely freezes when shutting down / rebooting / logging out
+Date: Wed, 03 Jun 2020 12:46:51 +0000
+Message-ID: <40388.c638174000@nixpkgs.nixlore.dev>
+In-Reply-To: <40388@nixpkgs.nixlore.dev>
+References: <40388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40528#issuecomment-638173995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40388#issuecomment-638174000
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
