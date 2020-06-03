@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: conda error: install method not compatible
-Date: Wed, 03 Jun 2020 07:46:57 +0000
-Message-ID: <56283.c638023635@nixpkgs.nixlore.dev>
-In-Reply-To: <56283@nixpkgs.nixlore.dev>
-References: <56283@nixpkgs.nixlore.dev>
+Subject: Re: Cannot cross-build Haskell-OpenGL for Android
+Date: Wed, 03 Jun 2020 07:46:58 +0000
+Message-ID: <56121.c638023647@nixpkgs.nixlore.dev>
+In-Reply-To: <56121@nixpkgs.nixlore.dev>
+References: <56121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56283#issuecomment-638023635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56121#issuecomment-638023647
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
