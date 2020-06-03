@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropbox requires firefox in nixpkgs
-Date: Wed, 03 Jun 2020 14:46:46 +0000
-Message-ID: <53004.c638246757@nixpkgs.nixlore.dev>
-In-Reply-To: <53004@nixpkgs.nixlore.dev>
-References: <53004@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: Kernel module `hid_cherry` for Cherry keyboards not detected
+Date: Wed, 03 Jun 2020 14:46:47 +0000
+Message-ID: <52962.c638246765@nixpkgs.nixlore.dev>
+In-Reply-To: <52962@nixpkgs.nixlore.dev>
+References: <52962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53004#issuecomment-638246757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52962#issuecomment-638246765
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
