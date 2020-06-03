@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of bootstrap-tools for compatible architectures
-Date: Wed, 03 Jun 2020 14:46:54 +0000
-Message-ID: <51185.c638246845@nixpkgs.nixlore.dev>
-In-Reply-To: <51185@nixpkgs.nixlore.dev>
-References: <51185@nixpkgs.nixlore.dev>
+Subject: Re: scilab-bin plot() function fails with Java Exception
+Date: Wed, 03 Jun 2020 16:46:38 +0000
+Message-ID: <51173.c638318969@nixpkgs.nixlore.dev>
+In-Reply-To: <51173@nixpkgs.nixlore.dev>
+References: <51173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51185#issuecomment-638246845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51173#issuecomment-638318969
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
