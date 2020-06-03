@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for Package: 'jdownloader'
-Date: Tue, 02 Jun 2020 19:10:34 +0000
-Message-ID: <41321.c637750488@nixpkgs.nixlore.dev>
-In-Reply-To: <41321@nixpkgs.nixlore.dev>
-References: <41321@nixpkgs.nixlore.dev>
+Subject: Re: plasma5: all menus gone after upgrade
+Date: Wed, 03 Jun 2020 07:46:39 +0000
+Message-ID: <41416.c638023468@nixpkgs.nixlore.dev>
+In-Reply-To: <41416@nixpkgs.nixlore.dev>
+References: <41416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41321#issuecomment-637750488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41416#issuecomment-638023468
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
