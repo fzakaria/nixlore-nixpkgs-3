@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx service recommendedTlsSettings leads to B grade on SSL test
-Date: Tue, 02 Jun 2020 20:10:33 +0000
-Message-ID: <28493.c637779313@nixpkgs.nixlore.dev>
-In-Reply-To: <28493@nixpkgs.nixlore.dev>
-References: <28493@nixpkgs.nixlore.dev>
+Subject: Re: NixOS silently doesn't generate Device sections if videoDriver is not recognized
+Date: Wed, 03 Jun 2020 05:46:46 +0000
+Message-ID: <28235.c637968711@nixpkgs.nixlore.dev>
+In-Reply-To: <28235@nixpkgs.nixlore.dev>
+References: <28235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28493#issuecomment-637779313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28235#issuecomment-637968711
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
