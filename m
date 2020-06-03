@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: 1.21.0 -> 2.4.0
-Date: Tue, 02 Jun 2020 20:21:14 +0000
-Message-ID: <88456.c637784561@nixpkgs.nixlore.dev>
-In-Reply-To: <88456@nixpkgs.nixlore.dev>
-References: <88456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [20.03] Backport LLVM big-parallel and ghostscript patch
+Date: Wed, 03 Jun 2020 10:54:04 +0000
+Message-ID: <88169.c638119152@nixpkgs.nixlore.dev>
+In-Reply-To: <88169@nixpkgs.nixlore.dev>
+References: <88169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88456#issuecomment-637784561
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88169#issuecomment-638119152
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no, looks like i forgot to merge
+Hmm, looks like the builds for release-20.03 work on hydra now. So maybe we don't need the backport. Closing this for now.
