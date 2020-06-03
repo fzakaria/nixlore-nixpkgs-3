@@ -1,15 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromecast doesn't work with NixOS firewall enabled
-Date: Tue, 05 May 2020 19:30:20 +0000
-Message-ID: <49630.c624260237@nixpkgs.nixlore.dev>
-In-Reply-To: <49630@nixpkgs.nixlore.dev>
-References: <49630@nixpkgs.nixlore.dev>
+Subject: Re: Python package set: normalize all attribute names
+Date: Wed, 03 Jun 2020 00:10:59 +0000
+Message-ID: <49691.c637879383@nixpkgs.nixlore.dev>
+In-Reply-To: <49691@nixpkgs.nixlore.dev>
+References: <49691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49630#issuecomment-624260237
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49691#issuecomment-637879383
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think documenting how to get it to work, and eventually adding it to the chromium module seems to be the way forward here. @colemickens, WDYT?
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
