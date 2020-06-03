@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Manual > Sec 11.6 Networking needs clarification
-Date: Wed, 03 Jun 2020 08:47:06 +0000
-Message-ID: <55503.c638055107@nixpkgs.nixlore.dev>
-In-Reply-To: <55503@nixpkgs.nixlore.dev>
-References: <55503@nixpkgs.nixlore.dev>
+Subject: Re: `ocropus-ltrain` fails with `ImportError: No module named clstm`
+Date: Wed, 03 Jun 2020 09:47:00 +0000
+Message-ID: <55537.c638087796@nixpkgs.nixlore.dev>
+In-Reply-To: <55537@nixpkgs.nixlore.dev>
+References: <55537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55503#issuecomment-638055107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55537#issuecomment-638087796
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
