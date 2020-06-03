@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Request]: Package and provide service definition for plume
-Date: Wed, 03 Jun 2020 05:46:59 +0000
-Message-ID: <57754.c637968809@nixpkgs.nixlore.dev>
-In-Reply-To: <57754@nixpkgs.nixlore.dev>
-References: <57754@nixpkgs.nixlore.dev>
+Subject: Re: Make wrapGAppsHook & co. idempotent
+Date: Wed, 03 Jun 2020 05:47:00 +0000
+Message-ID: <57638.c637968817@nixpkgs.nixlore.dev>
+In-Reply-To: <57638@nixpkgs.nixlore.dev>
+References: <57638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57754#issuecomment-637968809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57638#issuecomment-637968817
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
