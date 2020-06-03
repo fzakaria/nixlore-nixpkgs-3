@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Valid profile names for nixos-rebuild?
-Date: Wed, 03 Jun 2020 13:46:39 +0000
-Message-ID: <9800.c638208398@nixpkgs.nixlore.dev>
-In-Reply-To: <9800@nixpkgs.nixlore.dev>
-References: <9800@nixpkgs.nixlore.dev>
+Subject: Re: Installing NixOS in a container with a non-NixOS host is painful
+Date: Wed, 03 Jun 2020 21:47:05 +0000
+Message-ID: <9884.c638478918@nixpkgs.nixlore.dev>
+In-Reply-To: <9884@nixpkgs.nixlore.dev>
+References: <9884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9800#issuecomment-638208398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9884#issuecomment-638478918
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
