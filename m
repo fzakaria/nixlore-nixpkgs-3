@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ttyrec: open(fd, O_RDWR): Bad address
-Date: Wed, 03 Jun 2020 14:47:03 +0000
-Message-ID: <52491.c638246953@nixpkgs.nixlore.dev>
-In-Reply-To: <52491@nixpkgs.nixlore.dev>
-References: <52491@nixpkgs.nixlore.dev>
+Subject: Re: bash.bashrc
+Date: Wed, 03 Jun 2020 14:47:05 +0000
+Message-ID: <52431.c638246976@nixpkgs.nixlore.dev>
+In-Reply-To: <52431@nixpkgs.nixlore.dev>
+References: <52431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52491#issuecomment-638246953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52431#issuecomment-638246976
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
