@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spotify "login with facebook" unresponsive
-Date: Wed, 03 Jun 2020 05:46:56 +0000
-Message-ID: <47885.c637968791@nixpkgs.nixlore.dev>
-In-Reply-To: <47885@nixpkgs.nixlore.dev>
-References: <47885@nixpkgs.nixlore.dev>
+Subject: Re: Customising path to executable in .desktop file
+Date: Wed, 03 Jun 2020 09:47:06 +0000
+Message-ID: <47685.c638087845@nixpkgs.nixlore.dev>
+In-Reply-To: <47685@nixpkgs.nixlore.dev>
+References: <47685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47885#issuecomment-637968791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47685#issuecomment-638087845
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
