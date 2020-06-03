@@ -1,19 +1,25 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add more topic labels (was: [Nix-dev] Skillset labels)
-Date: Tue, 02 Jun 2020 10:11:41 +0000
-Message-ID: <18579.c637438885@nixpkgs.nixlore.dev>
-In-Reply-To: <18579@nixpkgs.nixlore.dev>
-References: <18579@nixpkgs.nixlore.dev>
+Subject: Re: Trackpoint stops working sporadically on Lenovo X1 Carbon
+Date: Wed, 03 Jun 2020 17:46:57 +0000
+Message-ID: <19022.c638354731@nixpkgs.nixlore.dev>
+In-Reply-To: <19022@nixpkgs.nixlore.dev>
+References: <19022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18579#issuecomment-637438885
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19022#issuecomment-638354731
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still a good idea?
+Thank you for your contributions.
 
-If yes, we should make an RFC - if no, we can close.
+This has been automatically marked as stale because it has had no activity for 180 days.
 
-I'm OK to close, not sure any more if these extra skill labels will make any difference in participation and managing the labels takes extra time and knowledge
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
