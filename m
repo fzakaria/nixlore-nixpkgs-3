@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: munin-node service: apc_nis plugin is enabled and throws errors
-Date: Wed, 03 Jun 2020 01:10:45 +0000
-Message-ID: <23049.c637895221@nixpkgs.nixlore.dev>
-In-Reply-To: <23049@nixpkgs.nixlore.dev>
-References: <23049@nixpkgs.nixlore.dev>
+Subject: Re: Mask `hostname`, `whoami` and `date` in builds
+Date: Wed, 03 Jun 2020 05:46:49 +0000
+Message-ID: <22849.c637968736@nixpkgs.nixlore.dev>
+In-Reply-To: <22849@nixpkgs.nixlore.dev>
+References: <22849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23049#issuecomment-637895221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22849#issuecomment-637968736
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
