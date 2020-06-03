@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-chrome installation fails with return code 404
-Date: Wed, 03 Jun 2020 13:46:46 +0000
-Message-ID: <53649.c638208479@nixpkgs.nixlore.dev>
-In-Reply-To: <53649@nixpkgs.nixlore.dev>
-References: <53649@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.aeson fails to configure on ghc < 8.6
+Date: Wed, 03 Jun 2020 13:46:47 +0000
+Message-ID: <53620.c638208496@nixpkgs.nixlore.dev>
+In-Reply-To: <53620@nixpkgs.nixlore.dev>
+References: <53620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53649#issuecomment-638208479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53620#issuecomment-638208496
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
