@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenVPN service does not reconnect from suspend
-Date: Wed, 03 Jun 2020 14:47:02 +0000
-Message-ID: <52528.c638246939@nixpkgs.nixlore.dev>
-In-Reply-To: <52528@nixpkgs.nixlore.dev>
-References: <52528@nixpkgs.nixlore.dev>
+Subject: Re: ttyrec: open(fd, O_RDWR): Bad address
+Date: Wed, 03 Jun 2020 14:47:03 +0000
+Message-ID: <52491.c638246953@nixpkgs.nixlore.dev>
+In-Reply-To: <52491@nixpkgs.nixlore.dev>
+References: <52491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52528#issuecomment-638246939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52491#issuecomment-638246953
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
