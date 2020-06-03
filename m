@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wxmac fails to build due to missing CF functions
-Date: Wed, 03 Jun 2020 21:47:06 +0000
-Message-ID: <48065.c638478925@nixpkgs.nixlore.dev>
-In-Reply-To: <48065@nixpkgs.nixlore.dev>
-References: <48065@nixpkgs.nixlore.dev>
+Subject: Re: aarch64 sd image build failing on hydra
+Date: Wed, 03 Jun 2020 21:47:07 +0000
+Message-ID: <48167.c638478930@nixpkgs.nixlore.dev>
+In-Reply-To: <48167@nixpkgs.nixlore.dev>
+References: <48167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48065#issuecomment-638478925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48167#issuecomment-638478930
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
