@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Package request]: lintian
-Date: Wed, 03 Jun 2020 03:10:29 +0000
-Message-ID: <58529.c637926070@nixpkgs.nixlore.dev>
-In-Reply-To: <58529@nixpkgs.nixlore.dev>
-References: <58529@nixpkgs.nixlore.dev>
+Subject: Re: StarUML: Update to StarUML 3
+Date: Wed, 03 Jun 2020 03:10:35 +0000
+Message-ID: <58123.c637926099@nixpkgs.nixlore.dev>
+In-Reply-To: <58123@nixpkgs.nixlore.dev>
+References: <58123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58529#issuecomment-637926070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58123#issuecomment-637926099
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
