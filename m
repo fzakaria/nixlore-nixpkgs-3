@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Compass is missing ruby dependency
-Date: Wed, 03 Jun 2020 15:47:05 +0000
-Message-ID: <38688.c638283617@nixpkgs.nixlore.dev>
-In-Reply-To: <38688@nixpkgs.nixlore.dev>
-References: <38688@nixpkgs.nixlore.dev>
+Subject: Re: PATH should prioritize user defined packages
+Date: Wed, 03 Jun 2020 19:47:08 +0000
+Message-ID: <38657.c638423622@nixpkgs.nixlore.dev>
+In-Reply-To: <38657@nixpkgs.nixlore.dev>
+References: <38657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38688#issuecomment-638283617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38657#issuecomment-638423622
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
