@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sharp audio spikes after nix-channel update to 18.09
-Date: Wed, 03 Jun 2020 08:46:55 +0000
-Message-ID: <55914.c638054987@nixpkgs.nixlore.dev>
-In-Reply-To: <55914@nixpkgs.nixlore.dev>
-References: <55914@nixpkgs.nixlore.dev>
+Subject: Re: termtosvg does not work in nix-shell
+Date: Wed, 03 Jun 2020 08:46:56 +0000
+Message-ID: <55921.c638054995@nixpkgs.nixlore.dev>
+In-Reply-To: <55921@nixpkgs.nixlore.dev>
+References: <55921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55914#issuecomment-638054987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55921#issuecomment-638054995
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
