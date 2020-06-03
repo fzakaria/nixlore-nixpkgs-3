@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create compilation database for C/C++ packages
-Date: Wed, 03 Jun 2020 12:46:40 +0000
-Message-ID: <53832.c638173913@nixpkgs.nixlore.dev>
-In-Reply-To: <53832@nixpkgs.nixlore.dev>
-References: <53832@nixpkgs.nixlore.dev>
+Subject: Re: findutils locate is installed by default
+Date: Wed, 03 Jun 2020 12:46:54 +0000
+Message-ID: <53925.c638174021@nixpkgs.nixlore.dev>
+In-Reply-To: <53925@nixpkgs.nixlore.dev>
+References: <53925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53832#issuecomment-638173913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53925#issuecomment-638174021
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
