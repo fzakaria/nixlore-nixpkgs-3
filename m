@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [nixpkgs-manual] wrapProgram needs clarification about required build input
-Date: Wed, 03 Jun 2020 05:46:53 +0000
-Message-ID: <57792.c637968764@nixpkgs.nixlore.dev>
-In-Reply-To: <57792@nixpkgs.nixlore.dev>
-References: <57792@nixpkgs.nixlore.dev>
+Subject: Re: emacs: too many subdirs included in load-path
+Date: Wed, 03 Jun 2020 05:46:54 +0000
+Message-ID: <57622.c637968770@nixpkgs.nixlore.dev>
+In-Reply-To: <57622@nixpkgs.nixlore.dev>
+References: <57622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57792#issuecomment-637968764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57622#issuecomment-637968770
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
