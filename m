@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enhance separate-debug-info.sh to be compatible compatible with clang
-Date: Wed, 03 Jun 2020 09:46:38 +0000
-Message-ID: <22840.c638087608@nixpkgs.nixlore.dev>
-In-Reply-To: <22840@nixpkgs.nixlore.dev>
-References: <22840@nixpkgs.nixlore.dev>
+Subject: Re: JRE font letter missing problem on linux (not nixos)
+Date: Wed, 03 Jun 2020 12:46:42 +0000
+Message-ID: <22719.c638173935@nixpkgs.nixlore.dev>
+In-Reply-To: <22719@nixpkgs.nixlore.dev>
+References: <22719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22840#issuecomment-638087608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22719#issuecomment-638173935
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
