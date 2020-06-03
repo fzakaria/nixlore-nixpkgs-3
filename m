@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromBitbucket: url split in two when there is a space in rev
-Date: Wed, 03 Jun 2020 03:10:57 +0000
-Message-ID: <29733.c637926228@nixpkgs.nixlore.dev>
-In-Reply-To: <29733@nixpkgs.nixlore.dev>
-References: <29733@nixpkgs.nixlore.dev>
+Subject: Re: PyCharm Python debugger CPython extension fails on NixOS
+Date: Wed, 03 Jun 2020 06:47:00 +0000
+Message-ID: <29807.c637993461@nixpkgs.nixlore.dev>
+In-Reply-To: <29807@nixpkgs.nixlore.dev>
+References: <29807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29733#issuecomment-637926228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29807#issuecomment-637993461
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
