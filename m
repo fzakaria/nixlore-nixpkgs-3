@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxappearance unable to save gtk2 settings
-Date: Wed, 03 Jun 2020 11:46:46 +0000
-Message-ID: <26909.c638144699@nixpkgs.nixlore.dev>
-In-Reply-To: <26909@nixpkgs.nixlore.dev>
-References: <26909@nixpkgs.nixlore.dev>
+Subject: Re: tmux server exits when display-manager.service restarts
+Date: Wed, 03 Jun 2020 14:46:56 +0000
+Message-ID: <26687.c638246865@nixpkgs.nixlore.dev>
+In-Reply-To: <26687@nixpkgs.nixlore.dev>
+References: <26687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26909#issuecomment-638144699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26687#issuecomment-638246865
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
