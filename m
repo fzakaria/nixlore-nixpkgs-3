@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightdm/plasma5: after suspend no username and password field is shown
-Date: Wed, 03 Jun 2020 11:46:55 +0000
-Message-ID: <54636.c638144772@nixpkgs.nixlore.dev>
-In-Reply-To: <54636@nixpkgs.nixlore.dev>
-References: <54636@nixpkgs.nixlore.dev>
+Subject: Re: zoneminder: declarative camera support
+Date: Wed, 03 Jun 2020 11:46:56 +0000
+Message-ID: <54631.c638144779@nixpkgs.nixlore.dev>
+In-Reply-To: <54631@nixpkgs.nixlore.dev>
+References: <54631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54636#issuecomment-638144772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54631#issuecomment-638144779
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
