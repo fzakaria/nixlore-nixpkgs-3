@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tt-rss: make code immutable
-Date: Wed, 03 Jun 2020 10:54:10 +0000
-Message-ID: <55300.c638119201@nixpkgs.nixlore.dev>
-In-Reply-To: <55300@nixpkgs.nixlore.dev>
-References: <55300@nixpkgs.nixlore.dev>
+Subject: Re: issues with (neo)vim wrapper: skips parts of vim's initialization phase
+Date: Wed, 03 Jun 2020 10:58:07 +0000
+Message-ID: <55376.c638121016@nixpkgs.nixlore.dev>
+In-Reply-To: <55376@nixpkgs.nixlore.dev>
+References: <55376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55300#issuecomment-638119201
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55376#issuecomment-638121016
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would say this issue is still relevant... to the point where if it isn't fixed we should consider removing `tt-rss` and letting the user manually install it themselves.
+still a concern, go away damn bot
