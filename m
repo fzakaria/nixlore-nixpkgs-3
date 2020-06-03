@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: audit.log rotation
-Date: Wed, 03 Jun 2020 10:46:38 +0000
-Message-ID: <44059.c638115651@nixpkgs.nixlore.dev>
-In-Reply-To: <44059@nixpkgs.nixlore.dev>
-References: <44059@nixpkgs.nixlore.dev>
+Subject: Re: konsole: segfault
+Date: Wed, 03 Jun 2020 10:46:39 +0000
+Message-ID: <44388.c638115657@nixpkgs.nixlore.dev>
+In-Reply-To: <44388@nixpkgs.nixlore.dev>
+References: <44388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44059#issuecomment-638115651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44388#issuecomment-638115657
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
