@@ -1,15 +1,17 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ntopng: 2.0 -> 3.8
-Date: Tue, 02 Jun 2020 21:30:40 +0000
-Message-ID: <72862.c637817420@nixpkgs.nixlore.dev>
-In-Reply-To: <72862@nixpkgs.nixlore.dev>
-References: <72862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sclack: init at unstable-2019-07-15
+Date: Wed, 03 Jun 2020 05:34:04 +0000
+Message-ID: <72994.c637964414@nixpkgs.nixlore.dev>
+In-Reply-To: <72994@nixpkgs.nixlore.dev>
+References: <72994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72862#issuecomment-637817420
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72994#issuecomment-637964414
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look into this again sooner or later. Also, version 4.0 has been released, which may be even better to integrate.
+Curious what others think, but I could add the config option to the accepted arguments, that might be enough to get this on linux, at least. 
+
+If that’s enough to get this merged, then this shouldn’t be too much work.
