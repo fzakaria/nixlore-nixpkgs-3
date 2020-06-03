@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails because of empty sandbox path
-Date: Wed, 03 Jun 2020 19:46:44 +0000
-Message-ID: <50167.c638423402@nixpkgs.nixlore.dev>
-In-Reply-To: <50167@nixpkgs.nixlore.dev>
-References: <50167@nixpkgs.nixlore.dev>
+Subject: Re: pam_mount and systemd-user - (pam_mount.c:477): warning: could not obtain password interactively
+Date: Wed, 03 Jun 2020 20:02:41 +0000
+Message-ID: <50447.c638431576@nixpkgs.nixlore.dev>
+In-Reply-To: <50447@nixpkgs.nixlore.dev>
+References: <50447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50167#issuecomment-638423402
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50447#issuecomment-638431576
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+@voobscout can you provide some more info, as requested in https://github.com/NixOS/nixpkgs/issues/50447#issuecomment-462713434 ?
