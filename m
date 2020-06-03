@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dnsmasq service fails to start (is not allowed to own the service "uk.org.thekelleys.dnsmasq")
-Date: Tue, 02 Jun 2020 20:10:57 +0000
-Message-ID: <27504.c637779516@nixpkgs.nixlore.dev>
-In-Reply-To: <27504@nixpkgs.nixlore.dev>
-References: <27504@nixpkgs.nixlore.dev>
+Subject: Re: Tinc -netdev systemd service can fail with ioctl(TUNSETIFF): Device or resource busy
+Date: Wed, 03 Jun 2020 05:46:51 +0000
+Message-ID: <27070.c637968754@nixpkgs.nixlore.dev>
+In-Reply-To: <27070@nixpkgs.nixlore.dev>
+References: <27070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27504#issuecomment-637779516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27070#issuecomment-637968754
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
