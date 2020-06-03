@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install packages with non-root user
-Date: Wed, 03 Jun 2020 14:46:49 +0000
-Message-ID: <52938.c638246783@nixpkgs.nixlore.dev>
-In-Reply-To: <52938@nixpkgs.nixlore.dev>
-References: <52938@nixpkgs.nixlore.dev>
+Subject: Re: FR: Nextcloud: add more configurable options
+Date: Wed, 03 Jun 2020 14:46:53 +0000
+Message-ID: <52764.c638246837@nixpkgs.nixlore.dev>
+In-Reply-To: <52764@nixpkgs.nixlore.dev>
+References: <52764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52938#issuecomment-638246783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52764#issuecomment-638246837
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
