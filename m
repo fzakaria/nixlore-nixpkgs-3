@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel driver: Atomic update failure on pipe A
-Date: Wed, 03 Jun 2020 00:10:54 +0000
-Message-ID: <36172.c637879359@nixpkgs.nixlore.dev>
-In-Reply-To: <36172@nixpkgs.nixlore.dev>
-References: <36172@nixpkgs.nixlore.dev>
+Subject: Re: Cross Compiling Haskell to Windows
+Date: Wed, 03 Jun 2020 05:46:57 +0000
+Message-ID: <36200.c637968800@nixpkgs.nixlore.dev>
+In-Reply-To: <36200@nixpkgs.nixlore.dev>
+References: <36200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36172#issuecomment-637879359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36200#issuecomment-637968800
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
