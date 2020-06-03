@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segfault in Setup when building Haskell packages
-Date: Wed, 03 Jun 2020 01:10:43 +0000
-Message-ID: <52439.c637895210@nixpkgs.nixlore.dev>
-In-Reply-To: <52439@nixpkgs.nixlore.dev>
-References: <52439@nixpkgs.nixlore.dev>
+Subject: Re: Jetbrains editors SIGABRTing on master
+Date: Wed, 03 Jun 2020 03:10:40 +0000
+Message-ID: <52302.c637926122@nixpkgs.nixlore.dev>
+In-Reply-To: <52302@nixpkgs.nixlore.dev>
+References: <52302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52439#issuecomment-637895210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52302#issuecomment-637926122
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
