@@ -1,27 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsf2flac: init at 0.1Rev54
-Date: Wed, 03 Jun 2020 07:45:10 +0000
-Message-ID: <74845.rc434371987@nixpkgs.nixlore.dev>
-In-Reply-To: <74845.patch.d557de50338e@nixpkgs.nixlore.dev>
-References: <74845@nixpkgs.nixlore.dev> <74845.patch.d557de50338e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Clojure's_maven_cache_.m2_folder_is_under_$HOME/=E2=80=99?= =?utf-8?q?=3F=E2=80=99_folder?=
+Date: Wed, 03 Jun 2020 07:46:38 +0000
+Message-ID: <75011.c638023458@nixpkgs.nixlore.dev>
+In-Reply-To: <75011@nixpkgs.nixlore.dev>
+References: <75011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74845#discussion_r434371987
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75011#issuecomment-638023458
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/dsf2flac/default.nix b/pkgs/applications/audio/dsf2flac/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, fetchFromGitHub, autoreconfHook, boost, flac, id3lib, pkg-config
-> +, taglib, zlib }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "dsf2flac";
-> +  version = "0.1Rev54";
+Thank you for your contributions.
 
-sorry, just noticed this. When not grabbing from an official release, you should use the format "unstable-YYYY-MM-DD". where the date is of the commit.
-```suggestion
-  version = "unstable-2018-01-01";
-```
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
