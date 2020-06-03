@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "tolbrino" <tolbrino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mediathekview depends on OracleJRE
-Date: Wed, 03 Jun 2020 11:47:00 +0000
-Message-ID: <54560.c638144813@nixpkgs.nixlore.dev>
-In-Reply-To: <54560@nixpkgs.nixlore.dev>
-References: <54560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam-packages: add erlang_nox
+Date: Wed, 03 Jun 2020 12:21:48 +0000
+Message-ID: <54928.c638161324@nixpkgs.nixlore.dev>
+In-Reply-To: <54928@nixpkgs.nixlore.dev>
+References: <54928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54560#issuecomment-638144813
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54928#issuecomment-638161324
+X-GitHub-Login: tolbrino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+> Yeah I use this too, but adding erlang_nox will make hydra build beam packages with erlang_nox and produce pre-build packages right ? (I'm not sure about this thinking )
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+In that case this PR should also make the other variants (e.g. `_javac`) and these variants for all available versions of Erlang/OTP available.
