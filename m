@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: micro: -version commit hash missing
-Date: Wed, 03 Jun 2020 12:46:58 +0000
-Message-ID: <54192.c638174069@nixpkgs.nixlore.dev>
-In-Reply-To: <54192@nixpkgs.nixlore.dev>
-References: <54192@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice-base: ODBC is broken
+Date: Wed, 03 Jun 2020 12:46:59 +0000
+Message-ID: <54100.c638174075@nixpkgs.nixlore.dev>
+In-Reply-To: <54100@nixpkgs.nixlore.dev>
+References: <54100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54192#issuecomment-638174069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54100#issuecomment-638174075
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
