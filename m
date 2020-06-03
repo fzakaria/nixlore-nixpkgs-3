@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix.nixPath documentation needs to be better
-Date: Wed, 03 Jun 2020 09:46:43 +0000
-Message-ID: <46480.c638087651@nixpkgs.nixlore.dev>
-In-Reply-To: <46480@nixpkgs.nixlore.dev>
-References: <46480@nixpkgs.nixlore.dev>
+Subject: Re: fonts.fontconfig.confPackages does not work for individual fonts
+Date: Wed, 03 Jun 2020 09:46:49 +0000
+Message-ID: <46323.c638087708@nixpkgs.nixlore.dev>
+In-Reply-To: <46323@nixpkgs.nixlore.dev>
+References: <46323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46480#issuecomment-638087651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46323#issuecomment-638087708
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
