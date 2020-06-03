@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bomi player broken
-Date: Wed, 03 Jun 2020 05:47:05 +0000
-Message-ID: <57532.c637968852@nixpkgs.nixlore.dev>
-In-Reply-To: <57532@nixpkgs.nixlore.dev>
-References: <57532@nixpkgs.nixlore.dev>
+Subject: Re: borgbackup in a container fails with 226/NAMESPACE
+Date: Wed, 03 Jun 2020 05:47:07 +0000
+Message-ID: <57502.c637968865@nixpkgs.nixlore.dev>
+In-Reply-To: <57502@nixpkgs.nixlore.dev>
+References: <57502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57532#issuecomment-637968852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57502#issuecomment-637968865
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
