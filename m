@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 lock of no return
-Date: Wed, 03 Jun 2020 17:47:00 +0000
-Message-ID: <50322.c638354797@nixpkgs.nixlore.dev>
-In-Reply-To: <50322@nixpkgs.nixlore.dev>
-References: <50322@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: make upgrades more robust
+Date: Wed, 03 Jun 2020 17:47:04 +0000
+Message-ID: <50251.c638354876@nixpkgs.nixlore.dev>
+In-Reply-To: <50251@nixpkgs.nixlore.dev>
+References: <50251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50322#issuecomment-638354797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50251#issuecomment-638354876
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
