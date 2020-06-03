@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox takes 30+ seconds to start if networking.hostName is not in DNS resolution
-Date: Wed, 03 Jun 2020 08:46:46 +0000
-Message-ID: <45671.c638054904@nixpkgs.nixlore.dev>
-In-Reply-To: <45671@nixpkgs.nixlore.dev>
-References: <45671@nixpkgs.nixlore.dev>
+Subject: Re: open-vm-tools doesn't enable display autoscaling on Wayland
+Date: Wed, 03 Jun 2020 09:47:07 +0000
+Message-ID: <45751.c638087850@nixpkgs.nixlore.dev>
+In-Reply-To: <45751@nixpkgs.nixlore.dev>
+References: <45751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45671#issuecomment-638054904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45751#issuecomment-638087850
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
