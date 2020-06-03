@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config can write incorrect unionfs
-Date: Wed, 03 Jun 2020 17:46:42 +0000
-Message-ID: <50848.c638354424@nixpkgs.nixlore.dev>
-In-Reply-To: <50848@nixpkgs.nixlore.dev>
-References: <50848@nixpkgs.nixlore.dev>
+Subject: Re: KVM, libvirt, VirtManager ES1370 audio broken
+Date: Wed, 03 Jun 2020 17:46:44 +0000
+Message-ID: <50888.c638354465@nixpkgs.nixlore.dev>
+In-Reply-To: <50888@nixpkgs.nixlore.dev>
+References: <50888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50848#issuecomment-638354424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50888#issuecomment-638354465
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
