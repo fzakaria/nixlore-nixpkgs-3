@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: bazel-deps 2019-02-01 is broken
-Date: Wed, 03 Jun 2020 01:10:56 +0000
-Message-ID: <56389.c637895277@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2020 01:30:06 +0000
+Message-ID: <56389.c637900305@nixpkgs.nixlore.dev>
 In-Reply-To: <56389@nixpkgs.nixlore.dev>
 References: <56389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56389#issuecomment-637895277
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56389#issuecomment-637900305
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+`bazel-deps` was removed in https://github.com/NixOS/nixpkgs/pull/68469.
