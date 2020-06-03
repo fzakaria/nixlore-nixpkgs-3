@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mysql-workbench complains about missing org.freedesktop.secrets service
-Date: Wed, 03 Jun 2020 00:10:43 +0000
-Message-ID: <59833.c637879297@nixpkgs.nixlore.dev>
-In-Reply-To: <59833@nixpkgs.nixlore.dev>
-References: <59833@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gam
+Date: Wed, 03 Jun 2020 00:10:46 +0000
+Message-ID: <59781.c637879313@nixpkgs.nixlore.dev>
+In-Reply-To: <59781@nixpkgs.nixlore.dev>
+References: <59781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59833#issuecomment-637879297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59781#issuecomment-637879313
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
