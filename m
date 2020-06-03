@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Binary cache for interpreted languages packages
-Date: Wed, 03 Jun 2020 07:47:05 +0000
-Message-ID: <45849.c638023724@nixpkgs.nixlore.dev>
-In-Reply-To: <45849@nixpkgs.nixlore.dev>
-References: <45849@nixpkgs.nixlore.dev>
+Subject: Re: Firefox takes 30+ seconds to start if networking.hostName is not in DNS resolution
+Date: Wed, 03 Jun 2020 08:46:46 +0000
+Message-ID: <45671.c638054904@nixpkgs.nixlore.dev>
+In-Reply-To: <45671@nixpkgs.nixlore.dev>
+References: <45671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45849#issuecomment-638023724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45671#issuecomment-638054904
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
