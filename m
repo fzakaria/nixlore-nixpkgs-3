@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to add local modifications to firejail profiles without modifying the derivation
-Date: Wed, 03 Jun 2020 10:47:05 +0000
-Message-ID: <39757.c638115857@nixpkgs.nixlore.dev>
-In-Reply-To: <39757@nixpkgs.nixlore.dev>
-References: <39757@nixpkgs.nixlore.dev>
+Subject: Re: Factorio throws up an error when migrating old save files.
+Date: Wed, 03 Jun 2020 11:46:49 +0000
+Message-ID: <39807.c638144723@nixpkgs.nixlore.dev>
+In-Reply-To: <39807@nixpkgs.nixlore.dev>
+References: <39807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39757#issuecomment-638115857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39807#issuecomment-638144723
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
