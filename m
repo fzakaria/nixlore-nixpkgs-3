@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teamviewer portable should be as a new package
-Date: Wed, 03 Jun 2020 19:47:06 +0000
-Message-ID: <26137.c638423613@nixpkgs.nixlore.dev>
-In-Reply-To: <26137@nixpkgs.nixlore.dev>
-References: <26137@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.llvm-hs doesn't pick up llvm-hs-pure dependency
+Date: Wed, 03 Jun 2020 23:46:43 +0000
+Message-ID: <26226.c638518364@nixpkgs.nixlore.dev>
+In-Reply-To: <26226@nixpkgs.nixlore.dev>
+References: <26226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26137#issuecomment-638423613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26226#issuecomment-638518364
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
