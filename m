@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIX_PATH is polluted when setting nix.nixPath
-Date: Wed, 03 Jun 2020 10:47:00 +0000
-Message-ID: <55273.c638115824@nixpkgs.nixlore.dev>
-In-Reply-To: <55273@nixpkgs.nixlore.dev>
-References: <55273@nixpkgs.nixlore.dev>
+Subject: Re: Files with names matching "nix-shell*" with shebangs exhibit unexpected behaviour
+Date: Wed, 03 Jun 2020 10:47:02 +0000
+Message-ID: <55239.c638115836@nixpkgs.nixlore.dev>
+In-Reply-To: <55239@nixpkgs.nixlore.dev>
+References: <55239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55273#issuecomment-638115824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55239#issuecomment-638115836
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
