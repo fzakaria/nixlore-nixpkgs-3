@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] webbrowser: init at 29.0.0rc1
-Date: Wed, 03 Jun 2020 02:19:24 +0000
-Message-ID: <88012.rc434271937@nixpkgs.nixlore.dev>
-In-Reply-To: <88012.rc433515142@nixpkgs.nixlore.dev>
-References: <88012@nixpkgs.nixlore.dev> <88012.rc433515142@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2020 02:23:44 +0000
+Message-ID: <88012.rc434272864@nixpkgs.nixlore.dev>
+In-Reply-To: <88012.patch.aeaa93c7e705@nixpkgs.nixlore.dev>
+References: <88012@nixpkgs.nixlore.dev> <88012.patch.aeaa93c7e705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88012#discussion_r434271937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88012#discussion_r434272864
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/browsers/webbrowser/default.nix b/pkgs/applications/networking/browsers/webbrowser/default.nix
 > @@ -0,0 +1,108 @@
-> +{ stdenv, lib, fetchgit, makeDesktopItem, pkgconfig, makeWrapper
-> +# Build
-> +, python2, autoconf213, yasm, perl, ccache
-> +, unzip, gnome2, gnum4
+> [...]
+> +    chmod 644 $MOZCONFIG
 > +
-> +# Runtime
+> +    substituteInPlace $MOZCONFIG \
+> +      --replace "mk_add_options PYTHON=/usr/bin/python2" "mk_add_options PYTHON=${python2}/bin/python2" \
+> +      --replace "mk_add_options AUTOCONF=/usr/bin/autoconf-2.13" "mk_add_options AUTOCONF=${autoconf213}/bin/autoconf" \
+> +      --replace 'mk_add_options MOZ_OBJDIR=$HOME/build/wbobjects/' "" \
+> +      --replace "ac_add_options --x-libraries=/usr/lib64" "ac_add_options --x-libraries=${lib.makeLibraryPath [ xorg.libX11 ]}" \
+> +      --replace "_BUILD_64=1" "_BUILD_64=${lib.optionalString stdenv.hostPlatform.is64bit "1"}"
 
-It isn't necessary at all. 
-By just reading the source code we can know what is needed at runtime and at build time. This isn't something mysterious, that can't be immediately grasped by reading the code. This is just gratuitous smog.
+A small doubt:
 
-If I want to know what are the runtime or build time dependencies, I can just look at buildInputs and nativeBuildInputs instead.
-
-This type of comment has the same explanatory effect as this:
-
-```python
-# adds one unit to variable X
-X = X+1
-```
-Or
-```C++
-/*Calculates delta for a quadratic equation*/
-delta = b*b-4*a*c
-```
+If the platform is not 64 bits, this variable is set to 0 or just to "" (empty string)?
