@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia 1.0 fails to build
-Date: Wed, 03 Jun 2020 01:10:35 +0000
-Message-ID: <54634.c637895163@nixpkgs.nixlore.dev>
-In-Reply-To: <54634@nixpkgs.nixlore.dev>
-References: <54634@nixpkgs.nixlore.dev>
+Subject: Re: cmake doesn't detect clang features on darwin
+Date: Wed, 03 Jun 2020 01:10:42 +0000
+Message-ID: <54606.c637895204@nixpkgs.nixlore.dev>
+In-Reply-To: <54606@nixpkgs.nixlore.dev>
+References: <54606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54634#issuecomment-637895163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54606#issuecomment-637895204
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
