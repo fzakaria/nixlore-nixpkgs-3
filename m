@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Improve organization of PHP ecosystem
-Date: Wed, 03 Jun 2020 08:46:52 +0000
-Message-ID: <24432.c638054952@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2020 08:50:50 +0000
+Message-ID: <24432.c638057368@nixpkgs.nixlore.dev>
 In-Reply-To: <24432@nixpkgs.nixlore.dev>
 References: <24432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-638054952
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-638057368
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+Thanks stale-bot, I think this is pretty much done in unstable.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+We even have docs now: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/php.section.md
