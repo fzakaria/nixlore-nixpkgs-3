@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: remmina not usable as SSH client
-Date: Wed, 03 Jun 2020 15:46:54 +0000
-Message-ID: <51897.c638283499@nixpkgs.nixlore.dev>
-In-Reply-To: <51897@nixpkgs.nixlore.dev>
-References: <51897@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.web-browser-in-haskell needs webkit
+Date: Wed, 03 Jun 2020 15:46:55 +0000
+Message-ID: <51857.c638283505@nixpkgs.nixlore.dev>
+In-Reply-To: <51857@nixpkgs.nixlore.dev>
+References: <51857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51897#issuecomment-638283499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51857#issuecomment-638283505
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
