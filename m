@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: release.nix breaks option example values in options.json
-Date: Wed, 03 Jun 2020 20:47:03 +0000
-Message-ID: <48745.c638452733@nixpkgs.nixlore.dev>
-In-Reply-To: <48745@nixpkgs.nixlore.dev>
-References: <48745@nixpkgs.nixlore.dev>
+Subject: Re: Unable to override "disabled" attribute with overridePythonAttrs
+Date: Wed, 03 Jun 2020 20:47:04 +0000
+Message-ID: <48663.c638452743@nixpkgs.nixlore.dev>
+In-Reply-To: <48663@nixpkgs.nixlore.dev>
+References: <48663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48745#issuecomment-638452733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48663#issuecomment-638452743
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
