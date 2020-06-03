@@ -1,17 +1,25 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ship usual Python packages with QGIS
-Date: Tue, 02 Jun 2020 23:17:03 +0000
-Message-ID: <59842.c637856279@nixpkgs.nixlore.dev>
-In-Reply-To: <59842@nixpkgs.nixlore.dev>
-References: <59842@nixpkgs.nixlore.dev>
+Subject: Re: KDE display resolution only 640x480 with DVI-to-VGA adapter
+Date: Wed, 03 Jun 2020 00:10:29 +0000
+Message-ID: <60054.c637879236@nixpkgs.nixlore.dev>
+In-Reply-To: <60054@nixpkgs.nixlore.dev>
+References: <60054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59842#issuecomment-637856279
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60054#issuecomment-637879236
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me".
+Thank you for your contributions.
 
-still important to me :hugs:
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
