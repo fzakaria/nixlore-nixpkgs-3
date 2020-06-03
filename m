@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XDG Configuration / Declarative Mime Types
-Date: Tue, 02 Jun 2020 18:11:00 +0000
-Message-ID: <18422.c637717267@nixpkgs.nixlore.dev>
-In-Reply-To: <18422@nixpkgs.nixlore.dev>
-References: <18422@nixpkgs.nixlore.dev>
+Subject: Re: keyfinder has no binaries
+Date: Wed, 03 Jun 2020 12:47:02 +0000
+Message-ID: <18475.c638174113@nixpkgs.nixlore.dev>
+In-Reply-To: <18475@nixpkgs.nixlore.dev>
+References: <18475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18422#issuecomment-637717267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18475#issuecomment-638174113
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
