@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 device notifier with FAT32 usb stick
-Date: Wed, 03 Jun 2020 11:46:45 +0000
-Message-ID: <54992.c638144685@nixpkgs.nixlore.dev>
-In-Reply-To: <54992@nixpkgs.nixlore.dev>
-References: <54992@nixpkgs.nixlore.dev>
+Subject: Re: cuneiform broken on aarch64-linux due to incomplete RUNPATH
+Date: Wed, 03 Jun 2020 11:46:50 +0000
+Message-ID: <54793.c638144732@nixpkgs.nixlore.dev>
+In-Reply-To: <54793@nixpkgs.nixlore.dev>
+References: <54793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54992#issuecomment-638144685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54793#issuecomment-638144732
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
