@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tt-rss: make code immutable
-Date: Wed, 03 Jun 2020 10:46:57 +0000
-Message-ID: <55300.c638115802@nixpkgs.nixlore.dev>
-In-Reply-To: <55300@nixpkgs.nixlore.dev>
-References: <55300@nixpkgs.nixlore.dev>
+Subject: Re: Can't install libgcc on OSX
+Date: Wed, 03 Jun 2020 10:46:58 +0000
+Message-ID: <55197.c638115805@nixpkgs.nixlore.dev>
+In-Reply-To: <55197@nixpkgs.nixlore.dev>
+References: <55197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55300#issuecomment-638115802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55197#issuecomment-638115805
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
