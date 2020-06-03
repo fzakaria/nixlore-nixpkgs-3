@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: heavy screen flickering in recording
-Date: Wed, 03 Jun 2020 09:46:47 +0000
-Message-ID: <43434.c638087682@nixpkgs.nixlore.dev>
-In-Reply-To: <43434@nixpkgs.nixlore.dev>
-References: <43434@nixpkgs.nixlore.dev>
+Subject: Re: messed up interpreter paths in mariadb
+Date: Wed, 03 Jun 2020 09:47:05 +0000
+Message-ID: <43091.c638087837@nixpkgs.nixlore.dev>
+In-Reply-To: <43091@nixpkgs.nixlore.dev>
+References: <43091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43434#issuecomment-638087682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43091#issuecomment-638087837
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
