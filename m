@@ -1,19 +1,25 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve organization of PHP ecosystem
-Date: Wed, 03 Jun 2020 08:53:01 +0000
-Message-ID: <24432.c638058710@nixpkgs.nixlore.dev>
-In-Reply-To: <24432@nixpkgs.nixlore.dev>
-References: <24432@nixpkgs.nixlore.dev>
+Subject: Re: Postgresql shouldn't remove static libraries
+Date: Wed, 03 Jun 2020 13:46:51 +0000
+Message-ID: <24494.c638208536@nixpkgs.nixlore.dev>
+In-Reply-To: <24494@nixpkgs.nixlore.dev>
+References: <24494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-638058710
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24494#issuecomment-638208536
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have some further work that we want to do though, such as making it easier to package composer packages etc.
+Thank you for your contributions.
 
-But I think we have done a lot of the ground work around how we manage extensions and configuration of the interpreter itself.
+This has been automatically marked as stale because it has had no activity for 180 days.
 
-We also separated interactive tools from extensions.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
