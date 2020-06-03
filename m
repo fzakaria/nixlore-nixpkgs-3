@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrk: Segmentation fault
-Date: Wed, 03 Jun 2020 16:46:49 +0000
-Message-ID: <44827.c638319082@nixpkgs.nixlore.dev>
-In-Reply-To: <44827@nixpkgs.nixlore.dev>
-References: <44827@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild build-vm-with-bootloader fails to build
+Date: Wed, 03 Jun 2020 20:04:55 +0000
+Message-ID: <44918.c638432614@nixpkgs.nixlore.dev>
+In-Reply-To: <44918@nixpkgs.nixlore.dev>
+References: <44918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44827#issuecomment-638319082
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44918#issuecomment-638432614
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I could boot a vm built with `nixos-rebuild build-vm-with-bootloader` on top of nixpkgs-unstable 135073a87b7e2c631739f4ffa016e1859b1a425e
