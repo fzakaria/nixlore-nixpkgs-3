@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to override "disabled" attribute with overridePythonAttrs
-Date: Wed, 03 Jun 2020 20:47:04 +0000
-Message-ID: <48663.c638452743@nixpkgs.nixlore.dev>
-In-Reply-To: <48663@nixpkgs.nixlore.dev>
-References: <48663@nixpkgs.nixlore.dev>
+Subject: Re: okular crashes when opening file, because of SVG icon and librsvg-2 has undefined symbol cairo_tag_end
+Date: Wed, 03 Jun 2020 20:47:06 +0000
+Message-ID: <48707.c638452749@nixpkgs.nixlore.dev>
+In-Reply-To: <48707@nixpkgs.nixlore.dev>
+References: <48707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48663#issuecomment-638452743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48707#issuecomment-638452749
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
