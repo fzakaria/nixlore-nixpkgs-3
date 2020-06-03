@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add an errata section?
-Date: Tue, 02 Jun 2020 20:10:35 +0000
-Message-ID: <25300.c637779334@nixpkgs.nixlore.dev>
-In-Reply-To: <25300@nixpkgs.nixlore.dev>
-References: <25300@nixpkgs.nixlore.dev>
+Subject: Re: kodi dont react to xbox controller after update to 17.03
+Date: Wed, 03 Jun 2020 07:47:02 +0000
+Message-ID: <25490.c638023697@nixpkgs.nixlore.dev>
+In-Reply-To: <25490@nixpkgs.nixlore.dev>
+References: <25490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25300#issuecomment-637779334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25490#issuecomment-638023697
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
