@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab-rake is broken as non-root
-Date: Wed, 03 Jun 2020 12:46:39 +0000
-Message-ID: <54490.c638173908@nixpkgs.nixlore.dev>
-In-Reply-To: <54490@nixpkgs.nixlore.dev>
-References: <54490@nixpkgs.nixlore.dev>
+Subject: Re: libinput.horizontalscrolling has incorrect description
+Date: Wed, 03 Jun 2020 12:46:41 +0000
+Message-ID: <54449.c638173924@nixpkgs.nixlore.dev>
+In-Reply-To: <54449@nixpkgs.nixlore.dev>
+References: <54449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54490#issuecomment-638173908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54449#issuecomment-638173924
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
