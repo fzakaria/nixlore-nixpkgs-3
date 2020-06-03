@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing documentation of fetchpatch
-Date: Wed, 03 Jun 2020 21:46:48 +0000
-Message-ID: <48569.c638478792@nixpkgs.nixlore.dev>
-In-Reply-To: <48569@nixpkgs.nixlore.dev>
-References: <48569@nixpkgs.nixlore.dev>
+Subject: Re: Build linuxPackages_testing on Hydra
+Date: Wed, 03 Jun 2020 22:17:02 +0000
+Message-ID: <48800.c638490102@nixpkgs.nixlore.dev>
+In-Reply-To: <48800@nixpkgs.nixlore.dev>
+References: <48800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48569#issuecomment-638478792
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48800#issuecomment-638490102
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+no longer directly useful to me, but i'd still like to see it happen
