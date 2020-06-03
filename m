@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libwacom udev rules missing
-Date: Wed, 03 Jun 2020 14:47:05 +0000
-Message-ID: <52490.c638246969@nixpkgs.nixlore.dev>
-In-Reply-To: <52490@nixpkgs.nixlore.dev>
-References: <52490@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ballerina
+Date: Wed, 03 Jun 2020 14:47:07 +0000
+Message-ID: <52264.c638246999@nixpkgs.nixlore.dev>
+In-Reply-To: <52264@nixpkgs.nixlore.dev>
+References: <52264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52490#issuecomment-638246969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52264#issuecomment-638246999
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
