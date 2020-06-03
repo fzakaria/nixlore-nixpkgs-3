@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prune unused/unneeded/old versions of llvm
-Date: Wed, 03 Jun 2020 07:46:50 +0000
-Message-ID: <44372.c638023563@nixpkgs.nixlore.dev>
-In-Reply-To: <44372@nixpkgs.nixlore.dev>
-References: <44372@nixpkgs.nixlore.dev>
+Subject: Re: Non-idempotent behaviour when overriding a package
+Date: Wed, 03 Jun 2020 09:46:42 +0000
+Message-ID: <44309.c638087641@nixpkgs.nixlore.dev>
+In-Reply-To: <44309@nixpkgs.nixlore.dev>
+References: <44309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44372#issuecomment-638023563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44309#issuecomment-638087641
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
