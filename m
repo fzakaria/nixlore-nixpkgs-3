@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Implement permittedUnfreePackages
-Date: Wed, 03 Jun 2020 08:47:01 +0000
-Message-ID: <55674.c638055053@nixpkgs.nixlore.dev>
-In-Reply-To: <55674@nixpkgs.nixlore.dev>
-References: <55674@nixpkgs.nixlore.dev>
+Subject: Re: Idea: Package search tree
+Date: Wed, 03 Jun 2020 08:47:04 +0000
+Message-ID: <55805.c638055094@nixpkgs.nixlore.dev>
+In-Reply-To: <55805@nixpkgs.nixlore.dev>
+References: <55805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55674#issuecomment-638055053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55805#issuecomment-638055094
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
