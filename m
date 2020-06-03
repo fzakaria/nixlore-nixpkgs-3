@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: languagetool: desn't work with language other than english.
-Date: Tue, 02 Jun 2020 23:10:35 +0000
-Message-ID: <21283.c637854349@nixpkgs.nixlore.dev>
-In-Reply-To: <21283@nixpkgs.nixlore.dev>
-References: <21283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/88] [WIP] NixOS integration of nixpart
+Date: Wed, 03 Jun 2020 01:37:51 +0000
+Message-ID: <21403.c637902277@nixpkgs.nixlore.dev>
+In-Reply-To: <21403@nixpkgs.nixlore.dev>
+References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21283#issuecomment-637854349
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403#issuecomment-637902277
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+still important to me
