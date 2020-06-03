@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium: Custom certificates
-Date: Wed, 03 Jun 2020 09:46:46 +0000
-Message-ID: <27800.c638087672@nixpkgs.nixlore.dev>
-In-Reply-To: <27800@nixpkgs.nixlore.dev>
-References: <27800@nixpkgs.nixlore.dev>
+Subject: Re: ecryptfs: mount: No such file or directory
+Date: Wed, 03 Jun 2020 11:46:54 +0000
+Message-ID: <27574.c638144763@nixpkgs.nixlore.dev>
+In-Reply-To: <27574@nixpkgs.nixlore.dev>
+References: <27574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27800#issuecomment-638087672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27574#issuecomment-638144763
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
