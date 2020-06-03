@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tarsnap systemd service requires a read key in addition to a write key
-Date: Wed, 03 Jun 2020 17:46:58 +0000
-Message-ID: <50510.c638354753@nixpkgs.nixlore.dev>
-In-Reply-To: <50510@nixpkgs.nixlore.dev>
-References: <50510@nixpkgs.nixlore.dev>
+Subject: Re: Tarsnap service cannot archive computed paths
+Date: Wed, 03 Jun 2020 17:46:59 +0000
+Message-ID: <50502.c638354769@nixpkgs.nixlore.dev>
+In-Reply-To: <50502@nixpkgs.nixlore.dev>
+References: <50502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50510#issuecomment-638354753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50502#issuecomment-638354769
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
