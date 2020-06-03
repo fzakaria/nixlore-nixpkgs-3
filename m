@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: valgrind doesn't work on non-NixOS
-Date: Wed, 03 Jun 2020 11:46:41 +0000
-Message-ID: <55096.c638144648@nixpkgs.nixlore.dev>
-In-Reply-To: <55096@nixpkgs.nixlore.dev>
-References: <55096@nixpkgs.nixlore.dev>
+Subject: Re: Documentation incorrect for services.dovecot2.createMailUser
+Date: Wed, 03 Jun 2020 11:46:43 +0000
+Message-ID: <55059.c638144667@nixpkgs.nixlore.dev>
+In-Reply-To: <55059@nixpkgs.nixlore.dev>
+References: <55059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55096#issuecomment-638144648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55059#issuecomment-638144667
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
