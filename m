@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MariaDB/MySQL `mysqldumpslow` command needs shebang fixes
-Date: Wed, 03 Jun 2020 06:46:59 +0000
-Message-ID: <57030.c637993452@nixpkgs.nixlore.dev>
-In-Reply-To: <57030@nixpkgs.nixlore.dev>
-References: <57030@nixpkgs.nixlore.dev>
+Subject: Re: Cups detects only unusable printers with KDE apps, while firefox finds usable printers.
+Date: Wed, 03 Jun 2020 06:47:03 +0000
+Message-ID: <56976.c637993494@nixpkgs.nixlore.dev>
+In-Reply-To: <56976@nixpkgs.nixlore.dev>
+References: <56976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57030#issuecomment-637993452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56976#issuecomment-637993494
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
