@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-container destroy gives incorrect error if not running with super user privileges
-Date: Wed, 03 Jun 2020 05:47:04 +0000
-Message-ID: <40709.c637968843@nixpkgs.nixlore.dev>
-In-Reply-To: <40709@nixpkgs.nixlore.dev>
-References: <40709@nixpkgs.nixlore.dev>
+Subject: Re: Can't disable NixOS service modem-manager
+Date: Wed, 03 Jun 2020 11:47:05 +0000
+Message-ID: <41055.c638144854@nixpkgs.nixlore.dev>
+In-Reply-To: <41055@nixpkgs.nixlore.dev>
+References: <41055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40709#issuecomment-637968843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41055#issuecomment-638144854
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
