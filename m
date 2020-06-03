@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.web-browser-in-haskell needs webkit
-Date: Wed, 03 Jun 2020 15:46:55 +0000
-Message-ID: <51857.c638283505@nixpkgs.nixlore.dev>
-In-Reply-To: <51857@nixpkgs.nixlore.dev>
-References: <51857@nixpkgs.nixlore.dev>
+Subject: Re: stack repl can't input chinese in nixos system without --no-nix-pure
+Date: Wed, 03 Jun 2020 15:46:56 +0000
+Message-ID: <51818.c638283518@nixpkgs.nixlore.dev>
+In-Reply-To: <51818@nixpkgs.nixlore.dev>
+References: <51818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51857#issuecomment-638283505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51818#issuecomment-638283518
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
