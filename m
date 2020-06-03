@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pandoc-crossref can't be built, since it requires pandoc < 2.5, and nixpkgs pandoc is 2.5
-Date: Wed, 03 Jun 2020 12:47:03 +0000
-Message-ID: <53998.c638174122@nixpkgs.nixlore.dev>
-In-Reply-To: <53998@nixpkgs.nixlore.dev>
-References: <53998@nixpkgs.nixlore.dev>
+Subject: Re: garbage-collected kernels outdate bootloader entries
+Date: Wed, 03 Jun 2020 12:47:06 +0000
+Message-ID: <53982.c638174132@nixpkgs.nixlore.dev>
+In-Reply-To: <53982@nixpkgs.nixlore.dev>
+References: <53982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53998#issuecomment-638174122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53982#issuecomment-638174132
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
