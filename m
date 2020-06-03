@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swift: cannot import Foundation
-Date: Wed, 03 Jun 2020 03:10:36 +0000
-Message-ID: <58614.c637926104@nixpkgs.nixlore.dev>
-In-Reply-To: <58614@nixpkgs.nixlore.dev>
-References: <58614@nixpkgs.nixlore.dev>
+Subject: Re: Installing with more than one nixos channel fails
+Date: Wed, 03 Jun 2020 03:10:38 +0000
+Message-ID: <58585.c637926112@nixpkgs.nixlore.dev>
+In-Reply-To: <58585@nixpkgs.nixlore.dev>
+References: <58585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58614#issuecomment-637926104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58585#issuecomment-637926112
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
