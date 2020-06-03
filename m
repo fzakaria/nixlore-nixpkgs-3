@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kalarm cannot set alarms
-Date: Wed, 03 Jun 2020 15:46:53 +0000
-Message-ID: <51903.c638283492@nixpkgs.nixlore.dev>
-In-Reply-To: <51903@nixpkgs.nixlore.dev>
-References: <51903@nixpkgs.nixlore.dev>
+Subject: Re: remmina not usable as SSH client
+Date: Wed, 03 Jun 2020 15:46:54 +0000
+Message-ID: <51897.c638283499@nixpkgs.nixlore.dev>
+In-Reply-To: <51897@nixpkgs.nixlore.dev>
+References: <51897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51903#issuecomment-638283492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51897#issuecomment-638283499
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
