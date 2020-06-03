@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build=host=x86 target=arm python
-Date: Wed, 03 Jun 2020 16:46:40 +0000
-Message-ID: <51295.c638318985@nixpkgs.nixlore.dev>
-In-Reply-To: <51295@nixpkgs.nixlore.dev>
-References: <51295@nixpkgs.nixlore.dev>
+Subject: Re: Remove perl dependency in activation scripts
+Date: Wed, 03 Jun 2020 16:46:41 +0000
+Message-ID: <51198.c638318992@nixpkgs.nixlore.dev>
+In-Reply-To: <51198@nixpkgs.nixlore.dev>
+References: <51198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51295#issuecomment-638318985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51198#issuecomment-638318992
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
