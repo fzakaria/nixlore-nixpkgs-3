@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jackett is broken: Incorrect Mono Version
-Date: Wed, 03 Jun 2020 23:46:57 +0000
-Message-ID: <46371.c638518444@nixpkgs.nixlore.dev>
-In-Reply-To: <46371@nixpkgs.nixlore.dev>
-References: <46371@nixpkgs.nixlore.dev>
+Subject: Re: Gitit is broken again on 18.09
+Date: Wed, 03 Jun 2020 23:46:58 +0000
+Message-ID: <46421.c638518449@nixpkgs.nixlore.dev>
+In-Reply-To: <46421@nixpkgs.nixlore.dev>
+References: <46421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46371#issuecomment-638518444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46421#issuecomment-638518449
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
