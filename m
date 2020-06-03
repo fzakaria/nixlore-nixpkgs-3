@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: new version of base-compat breaks cryptol build
-Date: Tue, 02 Jun 2020 05:11:02 +0000
-Message-ID: <49804.c637278392@nixpkgs.nixlore.dev>
-In-Reply-To: <49804@nixpkgs.nixlore.dev>
-References: <49804@nixpkgs.nixlore.dev>
+Subject: Re: ati_unfree + linux 4.9.x + GNOME3 = Unable to run X server
+Date: Wed, 03 Jun 2020 00:10:31 +0000
+Message-ID: <49726.c637879249@nixpkgs.nixlore.dev>
+In-Reply-To: <49726@nixpkgs.nixlore.dev>
+References: <49726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49804#issuecomment-637278392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49726#issuecomment-637879249
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
