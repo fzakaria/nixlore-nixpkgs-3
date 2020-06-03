@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nextcloud add `extraTrustedProxies` and/or `extraConfig` option
-Date: Wed, 03 Jun 2020 17:46:53 +0000
-Message-ID: <50838.c638354645@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2020 20:01:05 +0000
+Message-ID: <50838.c638430800@nixpkgs.nixlore.dev>
 In-Reply-To: <50838@nixpkgs.nixlore.dev>
 References: <50838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50838#issuecomment-638354645
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50838#issuecomment-638430800
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+This has already been implemented in #77480, closing here :tada:
