@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python package set: normalize all attribute names
-Date: Wed, 03 Jun 2020 00:10:59 +0000
-Message-ID: <49691.c637879383@nixpkgs.nixlore.dev>
-In-Reply-To: <49691@nixpkgs.nixlore.dev>
-References: <49691@nixpkgs.nixlore.dev>
+Subject: Re: gnu-crypt.h missing, causes `pip install bcrypt==1.0.2` to fail
+Date: Wed, 03 Jun 2020 19:46:59 +0000
+Message-ID: <49724.c638423524@nixpkgs.nixlore.dev>
+In-Reply-To: <49724@nixpkgs.nixlore.dev>
+References: <49724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49691#issuecomment-637879383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49724#issuecomment-638423524
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
