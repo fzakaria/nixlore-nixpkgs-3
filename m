@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installer tests don't show segfaults since the transition to nix 2.0 and nixos-enter
-Date: Wed, 03 Jun 2020 23:46:48 +0000
-Message-ID: <46763.c638518396@nixpkgs.nixlore.dev>
-In-Reply-To: <46763@nixpkgs.nixlore.dev>
-References: <46763@nixpkgs.nixlore.dev>
+Subject: Re: datadog 6: Sending flares does not work
+Date: Wed, 03 Jun 2020 23:46:50 +0000
+Message-ID: <46776.c638518408@nixpkgs.nixlore.dev>
+In-Reply-To: <46776@nixpkgs.nixlore.dev>
+References: <46776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46763#issuecomment-638518396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46776#issuecomment-638518408
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
