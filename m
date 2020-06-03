@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for documentation on requireFile
-Date: Wed, 03 Jun 2020 19:47:02 +0000
-Message-ID: <31178.c638423571@nixpkgs.nixlore.dev>
-In-Reply-To: <31178@nixpkgs.nixlore.dev>
-References: <31178@nixpkgs.nixlore.dev>
+Subject: Re: xkbvalidate does not consult the services.xserver.xkbDir option
+Date: Wed, 03 Jun 2020 22:46:59 +0000
+Message-ID: <31138.c638500350@nixpkgs.nixlore.dev>
+In-Reply-To: <31138@nixpkgs.nixlore.dev>
+References: <31138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31178#issuecomment-638423571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31138#issuecomment-638500350
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
