@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: datadog module version 6: Configuration of modules is not idempotent
-Date: Wed, 03 Jun 2020 23:46:56 +0000
-Message-ID: <46470.c638518437@nixpkgs.nixlore.dev>
-In-Reply-To: <46470@nixpkgs.nixlore.dev>
-References: <46470@nixpkgs.nixlore.dev>
+Subject: Re: Jackett is broken: Incorrect Mono Version
+Date: Wed, 03 Jun 2020 23:46:57 +0000
+Message-ID: <46371.c638518444@nixpkgs.nixlore.dev>
+In-Reply-To: <46371@nixpkgs.nixlore.dev>
+References: <46371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46470#issuecomment-638518437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46371#issuecomment-638518444
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
