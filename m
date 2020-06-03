@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Starting display-manager.service of graphical installer causes soft-lock
-Date: Wed, 03 Jun 2020 10:46:56 +0000
-Message-ID: <55255.c638115795@nixpkgs.nixlore.dev>
-In-Reply-To: <55255@nixpkgs.nixlore.dev>
-References: <55255@nixpkgs.nixlore.dev>
+Subject: Re: tt-rss: make code immutable
+Date: Wed, 03 Jun 2020 10:46:57 +0000
+Message-ID: <55300.c638115802@nixpkgs.nixlore.dev>
+In-Reply-To: <55300@nixpkgs.nixlore.dev>
+References: <55300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55255#issuecomment-638115795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55300#issuecomment-638115802
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
