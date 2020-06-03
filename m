@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gparted unable to locate theme engine adwaita
-Date: Wed, 03 Jun 2020 07:47:04 +0000
-Message-ID: <55811.c638023715@nixpkgs.nixlore.dev>
-In-Reply-To: <55811@nixpkgs.nixlore.dev>
-References: <55811@nixpkgs.nixlore.dev>
+Subject: Re: "src" does not accept option path variables as a parameter
+Date: Wed, 03 Jun 2020 07:47:07 +0000
+Message-ID: <56023.c638023753@nixpkgs.nixlore.dev>
+In-Reply-To: <56023@nixpkgs.nixlore.dev>
+References: <56023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55811#issuecomment-638023715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56023#issuecomment-638023753
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
