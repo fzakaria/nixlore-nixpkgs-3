@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Description of localSystem is not helpful
-Date: Wed, 03 Jun 2020 15:46:58 +0000
-Message-ID: <49510.c638283534@nixpkgs.nixlore.dev>
-In-Reply-To: <49510@nixpkgs.nixlore.dev>
-References: <49510@nixpkgs.nixlore.dev>
+Subject: Re: Pharo window freezes on startup
+Date: Wed, 03 Jun 2020 16:47:03 +0000
+Message-ID: <49375.c638319236@nixpkgs.nixlore.dev>
+In-Reply-To: <49375@nixpkgs.nixlore.dev>
+References: <49375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49510#issuecomment-638283534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49375#issuecomment-638319236
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
