@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: platformio needs some cleanup
-Date: Wed, 03 Jun 2020 12:47:04 +0000
-Message-ID: <38571.c638174124@nixpkgs.nixlore.dev>
-In-Reply-To: <38571@nixpkgs.nixlore.dev>
-References: <38571@nixpkgs.nixlore.dev>
+Subject: Re: Compass is missing ruby dependency
+Date: Wed, 03 Jun 2020 15:47:05 +0000
+Message-ID: <38688.c638283617@nixpkgs.nixlore.dev>
+In-Reply-To: <38688@nixpkgs.nixlore.dev>
+References: <38688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38571#issuecomment-638174124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38688#issuecomment-638283617
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
