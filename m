@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: datadog 6: Sending flares does not work
-Date: Wed, 03 Jun 2020 23:46:50 +0000
-Message-ID: <46776.c638518408@nixpkgs.nixlore.dev>
-In-Reply-To: <46776@nixpkgs.nixlore.dev>
-References: <46776@nixpkgs.nixlore.dev>
+Subject: Re: datadog 6: logging agent
+Date: Wed, 03 Jun 2020 23:46:51 +0000
+Message-ID: <46660.c638518421@nixpkgs.nixlore.dev>
+In-Reply-To: <46660@nixpkgs.nixlore.dev>
+References: <46660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46776#issuecomment-638518408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46660#issuecomment-638518421
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
