@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vmTools.runInLinuxImage doesn't work with keepBuildTree and directory src
+Subject: Re: nixos/nspawn: Do not use makeUnit to create systemd.nspawn files, causes it to have bogus configuration options
 Date: Wed, 03 Jun 2020 17:46:40 +0000
-Message-ID: <51062.c638354372@nixpkgs.nixlore.dev>
-In-Reply-To: <51062@nixpkgs.nixlore.dev>
-References: <51062@nixpkgs.nixlore.dev>
+Message-ID: <51076.c638354363@nixpkgs.nixlore.dev>
+In-Reply-To: <51076@nixpkgs.nixlore.dev>
+References: <51076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51062#issuecomment-638354372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51076#issuecomment-638354363
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
