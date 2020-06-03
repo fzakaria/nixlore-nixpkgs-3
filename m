@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: compass can't find adaptor for it's own mixins
-Date: Wed, 03 Jun 2020 15:47:05 +0000
-Message-ID: <15676.c638283619@nixpkgs.nixlore.dev>
-In-Reply-To: <15676@nixpkgs.nixlore.dev>
-References: <15676@nixpkgs.nixlore.dev>
+Subject: Re: When enable private network, NixOS container fail to start if hostname too long
+Date: Wed, 03 Jun 2020 21:46:46 +0000
+Message-ID: <15682.c638478777@nixpkgs.nixlore.dev>
+In-Reply-To: <15682@nixpkgs.nixlore.dev>
+References: <15682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15676#issuecomment-638283619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15682#issuecomment-638478777
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
