@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fonts.fontconfig.confPackages does not work for individual fonts
-Date: Wed, 03 Jun 2020 09:46:49 +0000
-Message-ID: <46323.c638087708@nixpkgs.nixlore.dev>
-In-Reply-To: <46323@nixpkgs.nixlore.dev>
-References: <46323@nixpkgs.nixlore.dev>
+Subject: Re: Wrapper's handling of @ for response files isn't sound
+Date: Wed, 03 Jun 2020 23:46:41 +0000
+Message-ID: <46434.c638518353@nixpkgs.nixlore.dev>
+In-Reply-To: <46434@nixpkgs.nixlore.dev>
+References: <46434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46323#issuecomment-638087708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46434#issuecomment-638518353
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
