@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OSX: fixDarwinDylibNames should be part of stdenv builder
-Date: Tue, 02 Jun 2020 14:10:32 +0000
-Message-ID: <21624.c637568667@nixpkgs.nixlore.dev>
-In-Reply-To: <21624@nixpkgs.nixlore.dev>
-References: <21624@nixpkgs.nixlore.dev>
+Subject: Re: Binaries are not stripped
+Date: Wed, 03 Jun 2020 01:10:38 +0000
+Message-ID: <21667.c637895187@nixpkgs.nixlore.dev>
+In-Reply-To: <21667@nixpkgs.nixlore.dev>
+References: <21667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21624#issuecomment-637568667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21667#issuecomment-637895187
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
