@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python37Packages.yapf fails on Darwin (nixpkgs-18.09-darwin)
-Date: Wed, 03 Jun 2020 09:46:39 +0000
-Message-ID: <55752.c638087619@nixpkgs.nixlore.dev>
-In-Reply-To: <55752@nixpkgs.nixlore.dev>
-References: <55752@nixpkgs.nixlore.dev>
+Subject: Re: Updating deis to teamhephy's fork
+Date: Wed, 03 Jun 2020 09:46:45 +0000
+Message-ID: <55709.c638087661@nixpkgs.nixlore.dev>
+In-Reply-To: <55709@nixpkgs.nixlore.dev>
+References: <55709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55752#issuecomment-638087619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55709#issuecomment-638087661
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
