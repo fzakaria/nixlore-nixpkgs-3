@@ -1,15 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSL certificates: figure out how libs/apps find them by default
-Date: Wed, 03 Jun 2020 06:51:03 +0000
-Message-ID: <8247.c637995354@nixpkgs.nixlore.dev>
-In-Reply-To: <8247@nixpkgs.nixlore.dev>
-References: <8247@nixpkgs.nixlore.dev>
+Subject: Re: We need different flavors of qemu
+Date: Wed, 03 Jun 2020 21:47:10 +0000
+Message-ID: <8210.c638478958@nixpkgs.nixlore.dev>
+In-Reply-To: <8210@nixpkgs.nixlore.dev>
+References: <8210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-637995354
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8210#issuecomment-638478958
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, still important to me. If anyone could figure out how to make browsers use the system store I would happily open a PR.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
