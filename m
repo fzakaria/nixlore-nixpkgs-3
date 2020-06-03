@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS image generation tests
-Date: Tue, 02 Jun 2020 23:10:45 +0000
-Message-ID: <24973.c637854416@nixpkgs.nixlore.dev>
-In-Reply-To: <24973@nixpkgs.nixlore.dev>
-References: <24973@nixpkgs.nixlore.dev>
+Subject: Re: Pharo VM is old
+Date: Wed, 03 Jun 2020 00:10:45 +0000
+Message-ID: <24616.c637879309@nixpkgs.nixlore.dev>
+In-Reply-To: <24616@nixpkgs.nixlore.dev>
+References: <24616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24973#issuecomment-637854416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24616#issuecomment-637879309
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
