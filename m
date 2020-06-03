@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add nautilus-dropbox nixpkg
-Date: Wed, 03 Jun 2020 20:46:55 +0000
-Message-ID: <49053.c638452667@nixpkgs.nixlore.dev>
-In-Reply-To: <49053@nixpkgs.nixlore.dev>
-References: <49053@nixpkgs.nixlore.dev>
+Subject: Re: Httpbin problem with static directory
+Date: Wed, 03 Jun 2020 20:47:00 +0000
+Message-ID: <48853.c638452707@nixpkgs.nixlore.dev>
+In-Reply-To: <48853@nixpkgs.nixlore.dev>
+References: <48853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49053#issuecomment-638452667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48853#issuecomment-638452707
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
