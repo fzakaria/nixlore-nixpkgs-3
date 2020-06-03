@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Updating deis to teamhephy's fork
-Date: Wed, 03 Jun 2020 09:46:45 +0000
-Message-ID: <55709.c638087661@nixpkgs.nixlore.dev>
-In-Reply-To: <55709@nixpkgs.nixlore.dev>
-References: <55709@nixpkgs.nixlore.dev>
+Subject: Re: No UI icons in GnuCash 3.4
+Date: Wed, 03 Jun 2020 09:46:48 +0000
+Message-ID: <55565.c638087695@nixpkgs.nixlore.dev>
+In-Reply-To: <55565@nixpkgs.nixlore.dev>
+References: <55565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55709#issuecomment-638087661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55565#issuecomment-638087695
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
