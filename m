@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cura needs LC_NUMERIC=C
-Date: Wed, 03 Jun 2020 13:46:56 +0000
-Message-ID: <53524.c638208594@nixpkgs.nixlore.dev>
-In-Reply-To: <53524@nixpkgs.nixlore.dev>
-References: <53524@nixpkgs.nixlore.dev>
+Subject: Re: groff PDF driver is broken
+Date: Wed, 03 Jun 2020 13:46:58 +0000
+Message-ID: <53056.c638208621@nixpkgs.nixlore.dev>
+In-Reply-To: <53056@nixpkgs.nixlore.dev>
+References: <53056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53524#issuecomment-638208594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53056#issuecomment-638208621
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
