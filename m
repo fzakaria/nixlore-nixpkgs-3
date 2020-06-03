@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 loses contents of "default" profile again
-Date: Wed, 03 Jun 2020 13:46:44 +0000
-Message-ID: <53448.c638208452@nixpkgs.nixlore.dev>
-In-Reply-To: <53448@nixpkgs.nixlore.dev>
-References: <53448@nixpkgs.nixlore.dev>
+Subject: Re: Cura needs LC_NUMERIC=C
+Date: Wed, 03 Jun 2020 13:46:56 +0000
+Message-ID: <53524.c638208594@nixpkgs.nixlore.dev>
+In-Reply-To: <53524@nixpkgs.nixlore.dev>
+References: <53524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53448#issuecomment-638208452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53524#issuecomment-638208594
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
