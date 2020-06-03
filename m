@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please add netgen package
-Date: Wed, 03 Jun 2020 20:46:39 +0000
-Message-ID: <49532.c638452532@nixpkgs.nixlore.dev>
-In-Reply-To: <49532@nixpkgs.nixlore.dev>
-References: <49532@nixpkgs.nixlore.dev>
+Subject: Re: samsung printer driver fails with "Unable to execute pdftocairo for form flattening!"
+Date: Wed, 03 Jun 2020 20:46:40 +0000
+Message-ID: <49380.c638452539@nixpkgs.nixlore.dev>
+In-Reply-To: <49380@nixpkgs.nixlore.dev>
+References: <49380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49532#issuecomment-638452532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49380#issuecomment-638452539
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
