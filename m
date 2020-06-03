@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document what .cc means
-Date: Wed, 03 Jun 2020 22:46:42 +0000
-Message-ID: <20270.c638500246@nixpkgs.nixlore.dev>
-In-Reply-To: <20270@nixpkgs.nixlore.dev>
-References: <20270@nixpkgs.nixlore.dev>
+Subject: Re: [Package request] unigine
+Date: Wed, 03 Jun 2020 22:46:43 +0000
+Message-ID: <20547.c638500250@nixpkgs.nixlore.dev>
+In-Reply-To: <20547@nixpkgs.nixlore.dev>
+References: <20547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20270#issuecomment-638500246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20547#issuecomment-638500250
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
