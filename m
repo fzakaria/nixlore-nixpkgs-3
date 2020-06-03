@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package Frege (WIP)
-Date: Wed, 03 Jun 2020 03:10:42 +0000
-Message-ID: <58510.c637926129@nixpkgs.nixlore.dev>
-In-Reply-To: <58510@nixpkgs.nixlore.dev>
-References: <58510@nixpkgs.nixlore.dev>
+Subject: Re: 19.03 XMonad and Plasma5 when launched from SDDM results in both launching even when only select XMonad
+Date: Wed, 03 Jun 2020 03:10:46 +0000
+Message-ID: <58473.c637926161@nixpkgs.nixlore.dev>
+In-Reply-To: <58473@nixpkgs.nixlore.dev>
+References: <58473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58510#issuecomment-637926129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58473#issuecomment-637926161
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
