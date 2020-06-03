@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Curated package collections, called "channels"
-Date: Wed, 03 Jun 2020 00:10:45 +0000
-Message-ID: <55924.c637879308@nixpkgs.nixlore.dev>
-In-Reply-To: <55924@nixpkgs.nixlore.dev>
-References: <55924@nixpkgs.nixlore.dev>
+Subject: Re: Wireguard module issue / upgrade 18.09 -> 19.03
+Date: Wed, 03 Jun 2020 00:10:56 +0000
+Message-ID: <56040.c637879371@nixpkgs.nixlore.dev>
+In-Reply-To: <56040@nixpkgs.nixlore.dev>
+References: <56040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55924#issuecomment-637879308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56040#issuecomment-637879371
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
