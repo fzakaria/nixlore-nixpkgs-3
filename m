@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add option enableOnBoot for virtualisation.libvirtd (like virtualisation.docker)
-Date: Wed, 03 Jun 2020 06:46:46 +0000
-Message-ID: <48910.c637993358@nixpkgs.nixlore.dev>
-In-Reply-To: <48910@nixpkgs.nixlore.dev>
-References: <48910@nixpkgs.nixlore.dev>
+Subject: Re: Can't use yarn pkg on Mojave/XCode10
+Date: Wed, 03 Jun 2020 12:46:52 +0000
+Message-ID: <48705.c638174010@nixpkgs.nixlore.dev>
+In-Reply-To: <48705@nixpkgs.nixlore.dev>
+References: <48705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48910#issuecomment-637993358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48705#issuecomment-638174010
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
