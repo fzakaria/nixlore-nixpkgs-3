@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Placeholder for sha256s to avoid length check
-Date: Wed, 03 Jun 2020 10:46:40 +0000
-Message-ID: <42736.c638115659@nixpkgs.nixlore.dev>
-In-Reply-To: <42736@nixpkgs.nixlore.dev>
-References: <42736@nixpkgs.nixlore.dev>
+Subject: Re: How to use boost with python 3?
+Date: Wed, 03 Jun 2020 19:47:00 +0000
+Message-ID: <42791.c638423553@nixpkgs.nixlore.dev>
+In-Reply-To: <42791@nixpkgs.nixlore.dev>
+References: <42791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42736#issuecomment-638115659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42791#issuecomment-638423553
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
