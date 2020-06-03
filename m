@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google Chrome missing glyphs
-Date: Wed, 03 Jun 2020 05:47:01 +0000
-Message-ID: <57643.c637968826@nixpkgs.nixlore.dev>
-In-Reply-To: <57643@nixpkgs.nixlore.dev>
-References: <57643@nixpkgs.nixlore.dev>
+Subject: Re: Request to add options for configuring the IO scheduler for NixOS
+Date: Wed, 03 Jun 2020 05:47:03 +0000
+Message-ID: <57577.c637968837@nixpkgs.nixlore.dev>
+In-Reply-To: <57577@nixpkgs.nixlore.dev>
+References: <57577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57643#issuecomment-637968826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57577#issuecomment-637968837
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
