@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: programs.gnupg.agent.enable = true generates warnings when .gnupg does not exist
-Date: Wed, 03 Jun 2020 06:47:04 +0000
-Message-ID: <29331.c637993503@nixpkgs.nixlore.dev>
-In-Reply-To: <29331@nixpkgs.nixlore.dev>
-References: <29331@nixpkgs.nixlore.dev>
+Subject: Re: Top-level nixpkgs-headless package set
+Date: Wed, 03 Jun 2020 08:46:41 +0000
+Message-ID: <29135.c638054844@nixpkgs.nixlore.dev>
+In-Reply-To: <29135@nixpkgs.nixlore.dev>
+References: <29135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29331#issuecomment-637993503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29135#issuecomment-638054844
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
