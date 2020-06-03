@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_latest doesn't work with nvidia driver
-Date: Wed, 03 Jun 2020 13:47:02 +0000
-Message-ID: <52947.c638208681@nixpkgs.nixlore.dev>
-In-Reply-To: <52947@nixpkgs.nixlore.dev>
-References: <52947@nixpkgs.nixlore.dev>
+Subject: Re: Can't compile go project with cgo
+Date: Wed, 03 Jun 2020 13:47:03 +0000
+Message-ID: <52706.c638208693@nixpkgs.nixlore.dev>
+In-Reply-To: <52706@nixpkgs.nixlore.dev>
+References: <52706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52947#issuecomment-638208681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52706#issuecomment-638208693
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
