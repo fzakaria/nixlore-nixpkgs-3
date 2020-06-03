@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix copy x` works, `nix copy x --no-recursive` does not
-Date: Wed, 03 Jun 2020 16:46:43 +0000
-Message-ID: <51271.c638319002@nixpkgs.nixlore.dev>
-In-Reply-To: <51271@nixpkgs.nixlore.dev>
-References: <51271@nixpkgs.nixlore.dev>
+Subject: Re: mumble: Failed to execute lsb_release
+Date: Wed, 03 Jun 2020 16:46:47 +0000
+Message-ID: <51321.c638319053@nixpkgs.nixlore.dev>
+In-Reply-To: <51321@nixpkgs.nixlore.dev>
+References: <51321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51271#issuecomment-638319002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51321#issuecomment-638319053
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
