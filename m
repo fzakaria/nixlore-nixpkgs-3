@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services: Switch to Type=exec wherever possible with systemd 240
-Date: Wed, 03 Jun 2020 09:46:55 +0000
-Message-ID: <51332.c638087762@nixpkgs.nixlore.dev>
-In-Reply-To: <51332@nixpkgs.nixlore.dev>
-References: <51332@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 18.09 font rendering issue in KDE Plasma 5 panel
+Date: Wed, 03 Jun 2020 09:47:04 +0000
+Message-ID: <51088.c638087829@nixpkgs.nixlore.dev>
+In-Reply-To: <51088@nixpkgs.nixlore.dev>
+References: <51088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51332#issuecomment-638087762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51088#issuecomment-638087829
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
