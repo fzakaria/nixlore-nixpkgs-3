@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudatoolkit not able to build on recent versions of release-19.03 and master
-Date: Wed, 03 Jun 2020 01:10:45 +0000
-Message-ID: <57939.c637895217@nixpkgs.nixlore.dev>
-In-Reply-To: <57939@nixpkgs.nixlore.dev>
-References: <57939@nixpkgs.nixlore.dev>
+Subject: Re: Should X really be coupled so tightly with xdg?
+Date: Wed, 03 Jun 2020 05:46:44 +0000
+Message-ID: <57999.c637968697@nixpkgs.nixlore.dev>
+In-Reply-To: <57999@nixpkgs.nixlore.dev>
+References: <57999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57939#issuecomment-637895217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57999#issuecomment-637968697
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
