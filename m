@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: overrideDerivation doesn't propagate passthru which was added by `extendDerivation`
-Date: Wed, 03 Jun 2020 23:47:01 +0000
-Message-ID: <45933.c638518466@nixpkgs.nixlore.dev>
-In-Reply-To: <45933@nixpkgs.nixlore.dev>
-References: <45933@nixpkgs.nixlore.dev>
+Subject: Re: bond device with wlp3s0 and enp0s25 breaks networking when rfkill on wireless is active
+Date: Wed, 03 Jun 2020 23:47:06 +0000
+Message-ID: <45738.c638518494@nixpkgs.nixlore.dev>
+In-Reply-To: <45738@nixpkgs.nixlore.dev>
+References: <45738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45933#issuecomment-638518466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45738#issuecomment-638518494
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
