@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install OVMF with SeaBIOS CSM
-Date: Wed, 03 Jun 2020 00:10:36 +0000
-Message-ID: <59881.c637879265@nixpkgs.nixlore.dev>
-In-Reply-To: <59881@nixpkgs.nixlore.dev>
-References: <59881@nixpkgs.nixlore.dev>
+Subject: Re: concatImapStrings(Sep) should be renamed to concatImap1Strings(Sep)
+Date: Wed, 03 Jun 2020 00:10:38 +0000
+Message-ID: <59886.c637879278@nixpkgs.nixlore.dev>
+In-Reply-To: <59886@nixpkgs.nixlore.dev>
+References: <59886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59881#issuecomment-637879265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59886#issuecomment-637879278
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
