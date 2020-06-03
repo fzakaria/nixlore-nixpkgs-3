@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Printing with java applications does not work (cups)
-Date: Tue, 02 Jun 2020 16:10:49 +0000
-Message-ID: <17876.c637655448@nixpkgs.nixlore.dev>
-In-Reply-To: <17876@nixpkgs.nixlore.dev>
-References: <17876@nixpkgs.nixlore.dev>
+Subject: Re: glibc can't be built on darwin
+Date: Wed, 03 Jun 2020 16:46:46 +0000
+Message-ID: <18048.c638319044@nixpkgs.nixlore.dev>
+In-Reply-To: <18048@nixpkgs.nixlore.dev>
+References: <18048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17876#issuecomment-637655448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18048#issuecomment-638319044
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
