@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package at tries to call non-existing mail command
-Date: Wed, 03 Jun 2020 19:46:39 +0000
-Message-ID: <50317.c638423354@nixpkgs.nixlore.dev>
-In-Reply-To: <50317@nixpkgs.nixlore.dev>
-References: <50317@nixpkgs.nixlore.dev>
+Subject: Re: firefox-bin DRM module failure
+Date: Wed, 03 Jun 2020 19:46:40 +0000
+Message-ID: <50315.c638423365@nixpkgs.nixlore.dev>
+In-Reply-To: <50315@nixpkgs.nixlore.dev>
+References: <50315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50317#issuecomment-638423354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50315#issuecomment-638423365
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
