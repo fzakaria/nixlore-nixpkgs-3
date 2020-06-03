@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: konsole: segfault
-Date: Wed, 03 Jun 2020 10:46:39 +0000
-Message-ID: <44388.c638115657@nixpkgs.nixlore.dev>
-In-Reply-To: <44388@nixpkgs.nixlore.dev>
-References: <44388@nixpkgs.nixlore.dev>
+Subject: Re: Plasma5 Present windows feature is broken
+Date: Wed, 03 Jun 2020 11:46:42 +0000
+Message-ID: <44542.c638144657@nixpkgs.nixlore.dev>
+In-Reply-To: <44542@nixpkgs.nixlore.dev>
+References: <44542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44388#issuecomment-638115657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44542#issuecomment-638144657
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
