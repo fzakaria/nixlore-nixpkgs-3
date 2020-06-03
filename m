@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cross-compiling native gcc for AArch64 fails with "unable to emulate HF" error
-Date: Wed, 03 Jun 2020 17:46:50 +0000
-Message-ID: <35106.c638354585@nixpkgs.nixlore.dev>
-In-Reply-To: <35106@nixpkgs.nixlore.dev>
-References: <35106@nixpkgs.nixlore.dev>
+Subject: Re: Rock64 SD image support
+Date: Wed, 03 Jun 2020 17:46:56 +0000
+Message-ID: <35166.c638354713@nixpkgs.nixlore.dev>
+In-Reply-To: <35166@nixpkgs.nixlore.dev>
+References: <35166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35106#issuecomment-638354585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35166#issuecomment-638354713
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
