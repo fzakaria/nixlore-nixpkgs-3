@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bpython depends on which
-Date: Wed, 03 Jun 2020 05:47:02 +0000
-Message-ID: <56941.c637968830@nixpkgs.nixlore.dev>
-In-Reply-To: <56941@nixpkgs.nixlore.dev>
-References: <56941@nixpkgs.nixlore.dev>
+Subject: Re: nix-env -iA nixos.python36Packages.cozy fails to install
+Date: Wed, 03 Jun 2020 05:47:08 +0000
+Message-ID: <57028.c637968868@nixpkgs.nixlore.dev>
+In-Reply-To: <57028@nixpkgs.nixlore.dev>
+References: <57028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56941#issuecomment-637968830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57028#issuecomment-637968868
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
