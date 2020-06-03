@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ALSA restore udev rule not working
-Date: Wed, 03 Jun 2020 12:46:47 +0000
-Message-ID: <54387.c638173972@nixpkgs.nixlore.dev>
-In-Reply-To: <54387@nixpkgs.nixlore.dev>
-References: <54387@nixpkgs.nixlore.dev>
+Subject: Re: [Feature request] Customize grub theme
+Date: Wed, 03 Jun 2020 12:46:48 +0000
+Message-ID: <54373.c638173978@nixpkgs.nixlore.dev>
+In-Reply-To: <54373@nixpkgs.nixlore.dev>
+References: <54373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54387#issuecomment-638173972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54373#issuecomment-638173978
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
