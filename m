@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: In firefox-devedition-bin, no-auto-update policy doesn't appear
-Date: Wed, 03 Jun 2020 11:47:08 +0000
-Message-ID: <54477.c638144878@nixpkgs.nixlore.dev>
-In-Reply-To: <54477@nixpkgs.nixlore.dev>
-References: <54477@nixpkgs.nixlore.dev>
+Subject: Re: enable i3pystatus tests
+Date: Wed, 03 Jun 2020 11:47:09 +0000
+Message-ID: <54409.c638144890@nixpkgs.nixlore.dev>
+In-Reply-To: <54409@nixpkgs.nixlore.dev>
+References: <54409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54477#issuecomment-638144878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54409#issuecomment-638144890
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
