@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing WiFi driver while installing NixOS 16.03 on my Mac Mini 7,1
-Date: Wed, 03 Jun 2020 07:46:51 +0000
-Message-ID: <15162.c638023577@nixpkgs.nixlore.dev>
-In-Reply-To: <15162@nixpkgs.nixlore.dev>
-References: <15162@nixpkgs.nixlore.dev>
+Subject: Re: `/etc/resolv.conf` generation broken in systemd containers
+Date: Wed, 03 Jun 2020 20:47:05 +0000
+Message-ID: <15164.c638452747@nixpkgs.nixlore.dev>
+In-Reply-To: <15164@nixpkgs.nixlore.dev>
+References: <15164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15162#issuecomment-638023577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15164#issuecomment-638452747
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
