@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Group management is broken
-Date: Wed, 03 Jun 2020 09:47:01 +0000
-Message-ID: <46966.c638087808@nixpkgs.nixlore.dev>
-In-Reply-To: <46966@nixpkgs.nixlore.dev>
-References: <46966@nixpkgs.nixlore.dev>
+Subject: Re: SDDM Autologin issues after update
+Date: Wed, 03 Jun 2020 11:46:59 +0000
+Message-ID: <46912.c638144808@nixpkgs.nixlore.dev>
+In-Reply-To: <46912@nixpkgs.nixlore.dev>
+References: <46912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46966#issuecomment-638087808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46912#issuecomment-638144808
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
