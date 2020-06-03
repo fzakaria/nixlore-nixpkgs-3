@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromBitbucket: allow `leaveDotGit = true;` as in fetchFromGitHub
-Date: Wed, 03 Jun 2020 21:46:49 +0000
-Message-ID: <48535.c638478795@nixpkgs.nixlore.dev>
-In-Reply-To: <48535@nixpkgs.nixlore.dev>
-References: <48535@nixpkgs.nixlore.dev>
+Subject: Re: Module request for private cache proxy
+Date: Wed, 03 Jun 2020 21:46:51 +0000
+Message-ID: <48454.c638478812@nixpkgs.nixlore.dev>
+In-Reply-To: <48454@nixpkgs.nixlore.dev>
+References: <48454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48535#issuecomment-638478795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48454#issuecomment-638478812
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
