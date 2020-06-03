@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed test with llvm build on aarch64
-Date: Wed, 03 Jun 2020 15:46:49 +0000
-Message-ID: <51968.c638283447@nixpkgs.nixlore.dev>
-In-Reply-To: <51968@nixpkgs.nixlore.dev>
-References: <51968@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.attr.out contains no libraries
+Date: Wed, 03 Jun 2020 15:46:50 +0000
+Message-ID: <51923.c638283463@nixpkgs.nixlore.dev>
+In-Reply-To: <51923@nixpkgs.nixlore.dev>
+References: <51923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51968#issuecomment-638283447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51923#issuecomment-638283463
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
