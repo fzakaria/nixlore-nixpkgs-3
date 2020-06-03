@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teamviewer 13 doesn't accept connections on NixOS on 18.09 with KDE Plasma/sddm while logged in
-Date: Wed, 03 Jun 2020 16:46:48 +0000
-Message-ID: <51320.c638319071@nixpkgs.nixlore.dev>
-In-Reply-To: <51320@nixpkgs.nixlore.dev>
-References: <51320@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.dmenu fails to build
+Date: Wed, 03 Jun 2020 16:46:50 +0000
+Message-ID: <51351.c638319100@nixpkgs.nixlore.dev>
+In-Reply-To: <51351@nixpkgs.nixlore.dev>
+References: <51351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51320#issuecomment-638319071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51351#issuecomment-638319100
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
