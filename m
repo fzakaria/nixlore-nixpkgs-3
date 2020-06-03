@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why are there two attribute paths for yarn?
-Date: Wed, 03 Jun 2020 06:46:56 +0000
-Message-ID: <56038.c637993433@nixpkgs.nixlore.dev>
-In-Reply-To: <56038@nixpkgs.nixlore.dev>
-References: <56038@nixpkgs.nixlore.dev>
+Subject: Re: Dwarf Fortress: DFHack not launching automatically, loading to black screen
+Date: Wed, 03 Jun 2020 07:46:47 +0000
+Message-ID: <56013.c638023536@nixpkgs.nixlore.dev>
+In-Reply-To: <56013@nixpkgs.nixlore.dev>
+References: <56013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56038#issuecomment-637993433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56013#issuecomment-638023536
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
