@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't use yarn pkg on Mojave/XCode10
-Date: Wed, 03 Jun 2020 12:46:52 +0000
-Message-ID: <48705.c638174010@nixpkgs.nixlore.dev>
-In-Reply-To: <48705@nixpkgs.nixlore.dev>
-References: <48705@nixpkgs.nixlore.dev>
+Subject: Re: Overriding gtk2hs-buildtools through overrides is not complete
+Date: Wed, 03 Jun 2020 14:46:42 +0000
+Message-ID: <48891.c638246713@nixpkgs.nixlore.dev>
+In-Reply-To: <48891@nixpkgs.nixlore.dev>
+References: <48891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48705#issuecomment-638174010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48891#issuecomment-638246713
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
