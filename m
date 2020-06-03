@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ati_unfree + linux 4.9.x + GNOME3 = Unable to run X server
-Date: Wed, 03 Jun 2020 00:10:31 +0000
-Message-ID: <49726.c637879249@nixpkgs.nixlore.dev>
-In-Reply-To: <49726@nixpkgs.nixlore.dev>
-References: <49726@nixpkgs.nixlore.dev>
+Subject: Re: Unable to start docker service on nix vagrant VM
+Date: Wed, 03 Jun 2020 19:46:41 +0000
+Message-ID: <49904.c638423371@nixpkgs.nixlore.dev>
+In-Reply-To: <49904@nixpkgs.nixlore.dev>
+References: <49904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49726#issuecomment-637879249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49904#issuecomment-638423371
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
