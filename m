@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hpack-convert 1.0.1 build fails (Haskell tooling)
-Date: Wed, 03 Jun 2020 13:46:49 +0000
-Message-ID: <53715.c638208518@nixpkgs.nixlore.dev>
-In-Reply-To: <53715@nixpkgs.nixlore.dev>
-References: <53715@nixpkgs.nixlore.dev>
+Subject: Re: haskell.packages.ghcjs710 imports non-existent .nix file
+Date: Wed, 03 Jun 2020 13:46:51 +0000
+Message-ID: <53625.c638208529@nixpkgs.nixlore.dev>
+In-Reply-To: <53625@nixpkgs.nixlore.dev>
+References: <53625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53715#issuecomment-638208518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53625#issuecomment-638208529
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
