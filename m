@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ecryptfs: mount: No such file or directory
-Date: Wed, 03 Jun 2020 11:46:54 +0000
-Message-ID: <27574.c638144763@nixpkgs.nixlore.dev>
-In-Reply-To: <27574@nixpkgs.nixlore.dev>
-References: <27574@nixpkgs.nixlore.dev>
+Subject: Re: Support configuring NTP from DHCP
+Date: Wed, 03 Jun 2020 22:47:08 +0000
+Message-ID: <27874.c638500406@nixpkgs.nixlore.dev>
+In-Reply-To: <27874@nixpkgs.nixlore.dev>
+References: <27874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27574#issuecomment-638144763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27874#issuecomment-638500406
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
