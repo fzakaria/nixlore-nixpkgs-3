@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difficult to override the `Cabal` version used for setup.hs
-Date: Wed, 03 Jun 2020 23:47:05 +0000
-Message-ID: <46166.c638518485@nixpkgs.nixlore.dev>
-In-Reply-To: <46166@nixpkgs.nixlore.dev>
-References: <46166@nixpkgs.nixlore.dev>
+Subject: Re: Disable parallel building for backpack packages
+Date: Wed, 03 Jun 2020 23:47:07 +0000
+Message-ID: <46164.c638518500@nixpkgs.nixlore.dev>
+In-Reply-To: <46164@nixpkgs.nixlore.dev>
+References: <46164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46166#issuecomment-638518485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46164#issuecomment-638518500
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
