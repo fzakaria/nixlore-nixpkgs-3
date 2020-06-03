@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 enables networkmanager, which disables useDHCP, which breaks initrd network
-Date: Tue, 02 Jun 2020 18:10:54 +0000
-Message-ID: <50832.c637717218@nixpkgs.nixlore.dev>
-In-Reply-To: <50832@nixpkgs.nixlore.dev>
-References: <50832@nixpkgs.nixlore.dev>
+Subject: Re: gperf crosscompiling fails (bash: ar: command not found)
+Date: Wed, 03 Jun 2020 16:46:58 +0000
+Message-ID: <50749.c638319175@nixpkgs.nixlore.dev>
+In-Reply-To: <50749@nixpkgs.nixlore.dev>
+References: <50749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50832#issuecomment-637717218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50749#issuecomment-638319175
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
