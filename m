@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opening a shell with a python library should display a big warning
-Date: Wed, 03 Jun 2020 19:47:03 +0000
-Message-ID: <49396.c638423586@nixpkgs.nixlore.dev>
-In-Reply-To: <49396@nixpkgs.nixlore.dev>
-References: <49396@nixpkgs.nixlore.dev>
+Subject: Re: Please add netgen package
+Date: Wed, 03 Jun 2020 20:46:39 +0000
+Message-ID: <49532.c638452532@nixpkgs.nixlore.dev>
+In-Reply-To: <49532@nixpkgs.nixlore.dev>
+References: <49532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49396#issuecomment-638423586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49532#issuecomment-638452532
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
