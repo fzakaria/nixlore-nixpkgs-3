@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enhancement: Add HiDPI support to gohufont
-Date: Wed, 03 Jun 2020 03:10:39 +0000
-Message-ID: <35003.c637926117@nixpkgs.nixlore.dev>
-In-Reply-To: <35003@nixpkgs.nixlore.dev>
-References: <35003@nixpkgs.nixlore.dev>
+Subject: Re: "Safe" auto-upgrades
+Date: Wed, 03 Jun 2020 05:46:43 +0000
+Message-ID: <34902.c637968690@nixpkgs.nixlore.dev>
+In-Reply-To: <34902@nixpkgs.nixlore.dev>
+References: <34902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35003#issuecomment-637926117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34902#issuecomment-637968690
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
