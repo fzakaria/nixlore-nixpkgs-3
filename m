@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cpupower commands in powerUpCommands do not find modprobe
-Date: Wed, 03 Jun 2020 22:47:02 +0000
-Message-ID: <47523.c638500368@nixpkgs.nixlore.dev>
-In-Reply-To: <47523@nixpkgs.nixlore.dev>
-References: <47523@nixpkgs.nixlore.dev>
+Subject: Re: Adobe Blank selected over sensible fallback fonts
+Date: Wed, 03 Jun 2020 22:47:05 +0000
+Message-ID: <47213.c638500383@nixpkgs.nixlore.dev>
+In-Reply-To: <47213@nixpkgs.nixlore.dev>
+References: <47213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47523#issuecomment-638500368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47213#issuecomment-638500383
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
