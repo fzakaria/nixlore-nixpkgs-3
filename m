@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: support fuse mounts
-Date: Tue, 02 Jun 2020 20:10:52 +0000
-Message-ID: <14624.c637779472@nixpkgs.nixlore.dev>
-In-Reply-To: <14624@nixpkgs.nixlore.dev>
-References: <14624@nixpkgs.nixlore.dev>
+Subject: Re: Secure NFS configuration
+Date: Wed, 03 Jun 2020 21:46:50 +0000
+Message-ID: <14785.c638478805@nixpkgs.nixlore.dev>
+In-Reply-To: <14785@nixpkgs.nixlore.dev>
+References: <14785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14624#issuecomment-637779472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14785#issuecomment-638478805
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
