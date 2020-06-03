@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Icon cache module breaks non-theme icons
-Date: Wed, 03 Jun 2020 06:46:51 +0000
-Message-ID: <57134.c637993397@nixpkgs.nixlore.dev>
-In-Reply-To: <57134@nixpkgs.nixlore.dev>
-References: <57134@nixpkgs.nixlore.dev>
+Subject: Re: `dockerTool.buildImage`: parent image symlinked directory could be ignored
+Date: Wed, 03 Jun 2020 06:46:55 +0000
+Message-ID: <57073.c637993426@nixpkgs.nixlore.dev>
+In-Reply-To: <57073@nixpkgs.nixlore.dev>
+References: <57073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57134#issuecomment-637993397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57073#issuecomment-637993426
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
