@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cloud-init doesn't seem to contain valid user data (obj.pkl)
-Date: Wed, 03 Jun 2020 17:47:07 +0000
-Message-ID: <50366.c638354939@nixpkgs.nixlore.dev>
-In-Reply-To: <50366@nixpkgs.nixlore.dev>
-References: <50366@nixpkgs.nixlore.dev>
+Subject: Re: Package at tries to call non-existing mail command
+Date: Wed, 03 Jun 2020 19:46:39 +0000
+Message-ID: <50317.c638423354@nixpkgs.nixlore.dev>
+In-Reply-To: <50317@nixpkgs.nixlore.dev>
+References: <50317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50366#issuecomment-638354939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50317#issuecomment-638423354
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
