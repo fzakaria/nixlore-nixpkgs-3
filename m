@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Possible to add check for nix.conf validity before switching configuration?
-Date: Tue, 02 Jun 2020 19:10:54 +0000
-Message-ID: <29592.c637750669@nixpkgs.nixlore.dev>
-In-Reply-To: <29592@nixpkgs.nixlore.dev>
-References: <29592@nixpkgs.nixlore.dev>
+Subject: Re: fetchFromBitbucket: url split in two when there is a space in rev
+Date: Wed, 03 Jun 2020 03:10:57 +0000
+Message-ID: <29733.c637926228@nixpkgs.nixlore.dev>
+In-Reply-To: <29733@nixpkgs.nixlore.dev>
+References: <29733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29592#issuecomment-637750669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29733#issuecomment-637926228
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
