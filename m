@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Binaries are not stripped
-Date: Wed, 03 Jun 2020 01:10:38 +0000
-Message-ID: <21667.c637895187@nixpkgs.nixlore.dev>
-In-Reply-To: <21667@nixpkgs.nixlore.dev>
-References: <21667@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell --pure: non-POSIX locales do not work (by default)
+Date: Wed, 03 Jun 2020 03:10:37 +0000
+Message-ID: <21820.c637926108@nixpkgs.nixlore.dev>
+In-Reply-To: <21820@nixpkgs.nixlore.dev>
+References: <21820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21667#issuecomment-637895187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21820#issuecomment-637926108
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
