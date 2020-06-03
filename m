@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pywal requires python2 for gtk
-Date: Wed, 03 Jun 2020 19:46:47 +0000
-Message-ID: <49890.c638423432@nixpkgs.nixlore.dev>
-In-Reply-To: <49890@nixpkgs.nixlore.dev>
-References: <49890@nixpkgs.nixlore.dev>
+Subject: Re: Properly document nixos-config in nixos-rebuild manpage
+Date: Wed, 03 Jun 2020 19:46:48 +0000
+Message-ID: <49899.c638423437@nixpkgs.nixlore.dev>
+In-Reply-To: <49899@nixpkgs.nixlore.dev>
+References: <49899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49890#issuecomment-638423432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49899#issuecomment-638423437
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
