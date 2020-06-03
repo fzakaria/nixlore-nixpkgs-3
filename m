@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Google's Xi-editor
-Date: Wed, 03 Jun 2020 21:46:43 +0000
-Message-ID: <32713.c638478761@nixpkgs.nixlore.dev>
-In-Reply-To: <32713@nixpkgs.nixlore.dev>
-References: <32713@nixpkgs.nixlore.dev>
+Subject: Re: Horizontal lines displayed in Konsole
+Date: Wed, 03 Jun 2020 23:46:59 +0000
+Message-ID: <32889.c638518454@nixpkgs.nixlore.dev>
+In-Reply-To: <32889@nixpkgs.nixlore.dev>
+References: <32889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32713#issuecomment-638478761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32889#issuecomment-638518454
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
