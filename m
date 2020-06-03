@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make redshift service independent of X
-Date: Wed, 03 Jun 2020 05:46:47 +0000
-Message-ID: <57961.c637968717@nixpkgs.nixlore.dev>
-In-Reply-To: <57961@nixpkgs.nixlore.dev>
-References: <57961@nixpkgs.nixlore.dev>
+Subject: Re: Trouble building eclipse 3.5.2 in old nixpkgs from 2010 (aside: referencing "expired" binary caches)
+Date: Wed, 03 Jun 2020 05:46:50 +0000
+Message-ID: <57666.c637968746@nixpkgs.nixlore.dev>
+In-Reply-To: <57666@nixpkgs.nixlore.dev>
+References: <57666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57961#issuecomment-637968717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57666#issuecomment-637968746
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
