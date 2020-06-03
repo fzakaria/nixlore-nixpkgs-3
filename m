@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wxPython build fails on staging
-Date: Tue, 02 Jun 2020 22:10:48 +0000
-Message-ID: <54865.c637832742@nixpkgs.nixlore.dev>
-In-Reply-To: <54865@nixpkgs.nixlore.dev>
-References: <54865@nixpkgs.nixlore.dev>
+Subject: Re: Julia 1.0 fails to build
+Date: Wed, 03 Jun 2020 01:10:35 +0000
+Message-ID: <54634.c637895163@nixpkgs.nixlore.dev>
+In-Reply-To: <54634@nixpkgs.nixlore.dev>
+References: <54634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54865#issuecomment-637832742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54634#issuecomment-637895163
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
