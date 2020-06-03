@@ -1,15 +1,25 @@
-From: "alexbakker" <alexbakker@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirtd: impossible to add hooks
-Date: Wed, 03 Jun 2020 16:48:13 +0000
-Message-ID: <51152.c638319872@nixpkgs.nixlore.dev>
-In-Reply-To: <51152@nixpkgs.nixlore.dev>
-References: <51152@nixpkgs.nixlore.dev>
+Subject: Re: vmTools.runInLinuxImage doesn't work with keepBuildTree and directory src
+Date: Wed, 03 Jun 2020 17:46:40 +0000
+Message-ID: <51062.c638354372@nixpkgs.nixlore.dev>
+In-Reply-To: <51062@nixpkgs.nixlore.dev>
+References: <51062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51152#issuecomment-638319872
-X-GitHub-Login: alexbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51062#issuecomment-638354372
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still important to me.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
