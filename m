@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.attr.out contains no libraries
-Date: Wed, 03 Jun 2020 15:46:50 +0000
-Message-ID: <51923.c638283463@nixpkgs.nixlore.dev>
-In-Reply-To: <51923@nixpkgs.nixlore.dev>
-References: <51923@nixpkgs.nixlore.dev>
+Subject: Re: Can't build pkgsStatic.mariadb.connector-c
+Date: Wed, 03 Jun 2020 15:46:51 +0000
+Message-ID: <51885.c638283474@nixpkgs.nixlore.dev>
+In-Reply-To: <51885@nixpkgs.nixlore.dev>
+References: <51885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51923#issuecomment-638283463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51885#issuecomment-638283474
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
