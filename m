@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DEs probably shouldn't link `/share`
-Date: Wed, 03 Jun 2020 01:10:46 +0000
-Message-ID: <47173.c637895226@nixpkgs.nixlore.dev>
-In-Reply-To: <47173@nixpkgs.nixlore.dev>
-References: <47173@nixpkgs.nixlore.dev>
+Subject: Re: terminator terminal application breaks $PATH in nix
+Date: Wed, 03 Jun 2020 03:10:58 +0000
+Message-ID: <47290.c637926232@nixpkgs.nixlore.dev>
+In-Reply-To: <47290@nixpkgs.nixlore.dev>
+References: <47290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47173#issuecomment-637895226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47290#issuecomment-637926232
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
