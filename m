@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Has mismatch for noto-fonts-2017-10-24-phase3-second-cleanup on nixpkgs version 18.09
-Date: Wed, 03 Jun 2020 14:47:06 +0000
-Message-ID: <52155.c638246985@nixpkgs.nixlore.dev>
-In-Reply-To: <52155@nixpkgs.nixlore.dev>
-References: <52155@nixpkgs.nixlore.dev>
+Subject: Re: Nonsensical infinite loop when tracing runCommand result
+Date: Wed, 03 Jun 2020 15:46:45 +0000
+Message-ID: <52170.c638283405@nixpkgs.nixlore.dev>
+In-Reply-To: <52170@nixpkgs.nixlore.dev>
+References: <52170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52155#issuecomment-638246985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52170#issuecomment-638283405
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
