@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gitit is broken again on 18.09
-Date: Wed, 03 Jun 2020 23:46:58 +0000
-Message-ID: <46421.c638518449@nixpkgs.nixlore.dev>
-In-Reply-To: <46421@nixpkgs.nixlore.dev>
-References: <46421@nixpkgs.nixlore.dev>
+Subject: Re: Nesting callPackages twice seems to break overrides
+Date: Wed, 03 Jun 2020 23:47:00 +0000
+Message-ID: <46431.c638518461@nixpkgs.nixlore.dev>
+In-Reply-To: <46431@nixpkgs.nixlore.dev>
+References: <46431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46421#issuecomment-638518449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46431#issuecomment-638518461
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
