@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xmonad: Cannot use xmonad-contrib on NixOS.
-Date: Wed, 03 Jun 2020 13:46:40 +0000
-Message-ID: <22381.c638208410@nixpkgs.nixlore.dev>
-In-Reply-To: <22381@nixpkgs.nixlore.dev>
-References: <22381@nixpkgs.nixlore.dev>
+Subject: Re: caddy: WARNING: File descriptor limit 1024 is too low for production servers. At least 8192 is recommended. Fix with "ulimit -n 8192".
+Date: Wed, 03 Jun 2020 14:46:50 +0000
+Message-ID: <22454.c638246795@nixpkgs.nixlore.dev>
+In-Reply-To: <22454@nixpkgs.nixlore.dev>
+References: <22454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22381#issuecomment-638208410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22454#issuecomment-638246795
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
