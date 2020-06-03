@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postgresql shouldn't remove static libraries
-Date: Wed, 03 Jun 2020 13:46:51 +0000
-Message-ID: <24494.c638208536@nixpkgs.nixlore.dev>
-In-Reply-To: <24494@nixpkgs.nixlore.dev>
-References: <24494@nixpkgs.nixlore.dev>
+Subject: Re: build-support: need a "fetch from git-repo"
+Date: Wed, 03 Jun 2020 20:53:59 +0000
+Message-ID: <24228.c638455857@nixpkgs.nixlore.dev>
+In-Reply-To: <24228@nixpkgs.nixlore.dev>
+References: <24228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24494#issuecomment-638208536
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24228#issuecomment-638455857
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Not sure about the current build support.
