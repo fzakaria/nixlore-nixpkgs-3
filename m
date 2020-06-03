@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opera crashes when saving an image
-Date: Wed, 03 Jun 2020 17:46:46 +0000
-Message-ID: <47968.c638354506@nixpkgs.nixlore.dev>
-In-Reply-To: <47968@nixpkgs.nixlore.dev>
-References: <47968@nixpkgs.nixlore.dev>
+Subject: Re: Mixing per interface TCP firewall rules with global UDP rules fails
+Date: Wed, 03 Jun 2020 17:46:55 +0000
+Message-ID: <47580.c638354683@nixpkgs.nixlore.dev>
+In-Reply-To: <47580@nixpkgs.nixlore.dev>
+References: <47580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47968#issuecomment-638354506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47580#issuecomment-638354683
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
