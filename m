@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why are there two wpa_supplicant option sets?
-Date: Tue, 02 Jun 2020 20:10:37 +0000
-Message-ID: <22401.c637779351@nixpkgs.nixlore.dev>
-In-Reply-To: <22401@nixpkgs.nixlore.dev>
-References: <22401@nixpkgs.nixlore.dev>
+Subject: Re: Ring-gtk: cmake can't find libebook from evolution-data-server-3.20.5
+Date: Wed, 03 Jun 2020 00:10:52 +0000
+Message-ID: <22188.c637879349@nixpkgs.nixlore.dev>
+In-Reply-To: <22188@nixpkgs.nixlore.dev>
+References: <22188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22401#issuecomment-637779351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22188#issuecomment-637879349
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
