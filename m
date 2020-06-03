@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: borgbackup configuration creates borg-repo before filesystems are mounted
-Date: Wed, 03 Jun 2020 11:46:51 +0000
-Message-ID: <54747.c638144735@nixpkgs.nixlore.dev>
-In-Reply-To: <54747@nixpkgs.nixlore.dev>
-References: <54747@nixpkgs.nixlore.dev>
+Subject: Re: lightdm/plasma5: after suspend no username and password field is shown
+Date: Wed, 03 Jun 2020 11:46:55 +0000
+Message-ID: <54636.c638144772@nixpkgs.nixlore.dev>
+In-Reply-To: <54636@nixpkgs.nixlore.dev>
+References: <54636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54747#issuecomment-638144735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54636#issuecomment-638144772
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
