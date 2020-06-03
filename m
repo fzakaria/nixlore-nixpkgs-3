@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabled Virtual Keyboard at login is stuck afterward
-Date: Wed, 03 Jun 2020 03:10:44 +0000
-Message-ID: <55423.c637926146@nixpkgs.nixlore.dev>
-In-Reply-To: <55423@nixpkgs.nixlore.dev>
-References: <55423@nixpkgs.nixlore.dev>
+Subject: Re: When installing Plasma/KDE, user-manager and accountsservice are not installed, therefore the user manager in settings does not work
+Date: Wed, 03 Jun 2020 03:10:49 +0000
+Message-ID: <55083.c637926179@nixpkgs.nixlore.dev>
+In-Reply-To: <55083@nixpkgs.nixlore.dev>
+References: <55083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55423#issuecomment-637926146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55083#issuecomment-637926179
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
