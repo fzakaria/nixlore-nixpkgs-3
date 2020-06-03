@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elasticsearch6 fails to build with can't find libz.so.1
-Date: Wed, 03 Jun 2020 08:46:44 +0000
-Message-ID: <56055.c638054876@nixpkgs.nixlore.dev>
-In-Reply-To: <56055@nixpkgs.nixlore.dev>
-References: <56055@nixpkgs.nixlore.dev>
+Subject: Re: notify-osd cannot send message
+Date: Wed, 03 Jun 2020 08:46:45 +0000
+Message-ID: <55817.c638054891@nixpkgs.nixlore.dev>
+In-Reply-To: <55817@nixpkgs.nixlore.dev>
+References: <55817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56055#issuecomment-638054876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55817#issuecomment-638054891
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
