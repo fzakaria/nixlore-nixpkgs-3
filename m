@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable oracle server jre and other oracle java binaries for nix
-Date: Wed, 03 Jun 2020 10:46:47 +0000
-Message-ID: <34131.c638115724@nixpkgs.nixlore.dev>
-In-Reply-To: <34131@nixpkgs.nixlore.dev>
-References: <34131@nixpkgs.nixlore.dev>
+Subject: Re: Vim-plugins: vim-ensime python dependencies not available
+Date: Wed, 03 Jun 2020 14:46:39 +0000
+Message-ID: <34340.c638246682@nixpkgs.nixlore.dev>
+In-Reply-To: <34340@nixpkgs.nixlore.dev>
+References: <34340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34131#issuecomment-638115724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34340#issuecomment-638246682
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
