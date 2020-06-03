@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [buildRubyGem] [Proposal] Install just one copy for the same gem with different dependencies
-Date: Wed, 03 Jun 2020 03:10:30 +0000
-Message-ID: <58835.c637926073@nixpkgs.nixlore.dev>
-In-Reply-To: <58835@nixpkgs.nixlore.dev>
-References: <58835@nixpkgs.nixlore.dev>
+Subject: Re: package request: gallium nine standalone
+Date: Wed, 03 Jun 2020 03:10:31 +0000
+Message-ID: <58701.c637926079@nixpkgs.nixlore.dev>
+In-Reply-To: <58701@nixpkgs.nixlore.dev>
+References: <58701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58835#issuecomment-637926073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58701#issuecomment-637926079
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
