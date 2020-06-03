@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bump default LLVM to 6 (or maybe even 7?)
-Date: Wed, 03 Jun 2020 23:46:49 +0000
-Message-ID: <46326.c638518402@nixpkgs.nixlore.dev>
-In-Reply-To: <46326@nixpkgs.nixlore.dev>
-References: <46326@nixpkgs.nixlore.dev>
+Subject: Re: building stackage-curator fails
+Date: Wed, 03 Jun 2020 23:46:55 +0000
+Message-ID: <46478.c638518434@nixpkgs.nixlore.dev>
+In-Reply-To: <46478@nixpkgs.nixlore.dev>
+References: <46478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46326#issuecomment-638518402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46478#issuecomment-638518434
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
