@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security.wrappers should check if file exists
-Date: Wed, 03 Jun 2020 22:46:57 +0000
-Message-ID: <47839.c638500340@nixpkgs.nixlore.dev>
-In-Reply-To: <47839@nixpkgs.nixlore.dev>
-References: <47839@nixpkgs.nixlore.dev>
+Subject: Re: khelpcenter doesn't execute on a non-KDE system
+Date: Wed, 03 Jun 2020 22:47:00 +0000
+Message-ID: <47698.c638500358@nixpkgs.nixlore.dev>
+In-Reply-To: <47698@nixpkgs.nixlore.dev>
+References: <47698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47839#issuecomment-638500340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47698#issuecomment-638500358
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
