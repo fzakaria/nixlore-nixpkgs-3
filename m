@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cups tries to use executables from /opt/OpenPrinting-Lexmark
-Date: Wed, 03 Jun 2020 10:46:54 +0000
-Message-ID: <55185.c638115779@nixpkgs.nixlore.dev>
-In-Reply-To: <55185@nixpkgs.nixlore.dev>
-References: <55185@nixpkgs.nixlore.dev>
+Subject: Re: issues with (neo)vim wrapper: skips parts of vim's initialization phase
+Date: Wed, 03 Jun 2020 10:46:55 +0000
+Message-ID: <55376.c638115789@nixpkgs.nixlore.dev>
+In-Reply-To: <55376@nixpkgs.nixlore.dev>
+References: <55376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55185#issuecomment-638115779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55376#issuecomment-638115789
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
