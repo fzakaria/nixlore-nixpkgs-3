@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Font settings on Plasma5 have no effect
-Date: Wed, 03 Jun 2020 08:46:58 +0000
-Message-ID: <55829.c638055012@nixpkgs.nixlore.dev>
-In-Reply-To: <55829@nixpkgs.nixlore.dev>
-References: <55829@nixpkgs.nixlore.dev>
+Subject: Re: zoneminder is missing a number of Perl dependencies to properly support ONVIF probing
+Date: Wed, 03 Jun 2020 08:46:59 +0000
+Message-ID: <55869.c638055031@nixpkgs.nixlore.dev>
+In-Reply-To: <55869@nixpkgs.nixlore.dev>
+References: <55869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55829#issuecomment-638055012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55869#issuecomment-638055031
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
