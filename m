@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitLab does not pass gitlab:check
-Date: Wed, 03 Jun 2020 14:47:08 +0000
-Message-ID: <51982.c638247015@nixpkgs.nixlore.dev>
-In-Reply-To: <51982@nixpkgs.nixlore.dev>
-References: <51982@nixpkgs.nixlore.dev>
+Subject: Re: dwarf-fortress-full, nixos.qt5.full, and qtquickcontrols conflict
+Date: Wed, 03 Jun 2020 15:46:41 +0000
+Message-ID: <51989.c638283348@nixpkgs.nixlore.dev>
+In-Reply-To: <51989@nixpkgs.nixlore.dev>
+References: <51989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51982#issuecomment-638247015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51989#issuecomment-638283348
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
