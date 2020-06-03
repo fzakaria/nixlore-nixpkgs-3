@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken cmake file with Qt5.10 full
-Date: Tue, 02 Jun 2020 16:10:51 +0000
-Message-ID: <40706.c637655471@nixpkgs.nixlore.dev>
-In-Reply-To: <40706@nixpkgs.nixlore.dev>
-References: <40706@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container destroy gives incorrect error if not running with super user privileges
+Date: Wed, 03 Jun 2020 05:47:04 +0000
+Message-ID: <40709.c637968843@nixpkgs.nixlore.dev>
+In-Reply-To: <40709@nixpkgs.nixlore.dev>
+References: <40709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40706#issuecomment-637655471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40709#issuecomment-637968843
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
