@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64ex: init at unstable-2020-06-19
-Date: Wed, 03 Jun 2020 11:41:55 +0000
-Message-ID: <88821.c638142494@nixpkgs.nixlore.dev>
-In-Reply-To: <88821@nixpkgs.nixlore.dev>
-References: <88821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add keysmith
+Date: Wed, 03 Jun 2020 14:09:36 +0000
+Message-ID: <88614.c638222996@nixpkgs.nixlore.dev>
+In-Reply-To: <88614@nixpkgs.nixlore.dev>
+References: <88614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88821#issuecomment-638142494
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88614#issuecomment-638222996
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added darwin support, as i realized upstream has this. I do not own a Darwin machine to test, but in theory this should work.
+Rebased to new branch, moved to https://github.com/NixOS/nixpkgs/pull/89413
