@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't disable NixOS service modem-manager
-Date: Wed, 03 Jun 2020 11:47:05 +0000
-Message-ID: <41055.c638144854@nixpkgs.nixlore.dev>
-In-Reply-To: <41055@nixpkgs.nixlore.dev>
-References: <41055@nixpkgs.nixlore.dev>
+Subject: Re: boot.initrd.network.enable: udhcpc does only three retries, logic finicky
+Date: Wed, 03 Jun 2020 15:47:04 +0000
+Message-ID: <41012.c638283604@nixpkgs.nixlore.dev>
+In-Reply-To: <41012@nixpkgs.nixlore.dev>
+References: <41012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41055#issuecomment-638144854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41012#issuecomment-638283604
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
