@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dell XPS 13 models need blacklisted Nouveau
-Date: Wed, 03 Jun 2020 23:46:51 +0000
-Message-ID: <46686.c638518415@nixpkgs.nixlore.dev>
-In-Reply-To: <46686@nixpkgs.nixlore.dev>
-References: <46686@nixpkgs.nixlore.dev>
+Subject: Re: top-level/aliases.nix warning about alias use broken
+Date: Wed, 03 Jun 2020 23:46:53 +0000
+Message-ID: <46639.c638518425@nixpkgs.nixlore.dev>
+In-Reply-To: <46639@nixpkgs.nixlore.dev>
+References: <46639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46686#issuecomment-638518415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46639#issuecomment-638518425
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
