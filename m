@@ -1,15 +1,25 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: enable i3pystatus tests
-Date: Wed, 03 Jun 2020 12:02:10 +0000
-Message-ID: <54409.closed.1591185730@nixpkgs.nixlore.dev>
-In-Reply-To: <54409@nixpkgs.nixlore.dev>
-References: <54409@nixpkgs.nixlore.dev>
+Subject: Re: gitlab-rake is broken as non-root
+Date: Wed, 03 Jun 2020 12:46:39 +0000
+Message-ID: <54490.c638173908@nixpkgs.nixlore.dev>
+In-Reply-To: <54490@nixpkgs.nixlore.dev>
+References: <54490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54409
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54490#issuecomment-638173908
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
