@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ihaskell can't find ghc-pkg
-Date: Tue, 02 Jun 2020 23:10:57 +0000
-Message-ID: <47135.c637854485@nixpkgs.nixlore.dev>
-In-Reply-To: <47135@nixpkgs.nixlore.dev>
-References: <47135@nixpkgs.nixlore.dev>
+Subject: Re: DEs probably shouldn't link `/share`
+Date: Wed, 03 Jun 2020 01:10:46 +0000
+Message-ID: <47173.c637895226@nixpkgs.nixlore.dev>
+In-Reply-To: <47173@nixpkgs.nixlore.dev>
+References: <47173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47135#issuecomment-637854485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47173#issuecomment-637895226
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
