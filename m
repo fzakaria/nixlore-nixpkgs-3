@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rstudioWrapper not exporting environment variables in nix-shell
-Date: Wed, 03 Jun 2020 11:46:44 +0000
-Message-ID: <54872.c638144671@nixpkgs.nixlore.dev>
-In-Reply-To: <54872@nixpkgs.nixlore.dev>
-References: <54872@nixpkgs.nixlore.dev>
+Subject: Re: Plasma5 device notifier with FAT32 usb stick
+Date: Wed, 03 Jun 2020 11:46:45 +0000
+Message-ID: <54992.c638144685@nixpkgs.nixlore.dev>
+In-Reply-To: <54992@nixpkgs.nixlore.dev>
+References: <54992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54872#issuecomment-638144671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54992#issuecomment-638144685
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
