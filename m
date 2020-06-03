@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox.unwrapped.updateScript seems to fail
+Subject: Re: `nixos-rebuild build-vm` should use `allowSubstitutes = false` to avoid hitting cache.nixos.org
 Date: Wed, 03 Jun 2020 19:46:46 +0000
-Message-ID: <49920.c638423420@nixpkgs.nixlore.dev>
-In-Reply-To: <49920@nixpkgs.nixlore.dev>
-References: <49920@nixpkgs.nixlore.dev>
+Message-ID: <50039.c638423409@nixpkgs.nixlore.dev>
+In-Reply-To: <50039@nixpkgs.nixlore.dev>
+References: <50039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49920#issuecomment-638423420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50039#issuecomment-638423409
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
