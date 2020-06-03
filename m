@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell package hnetcdf problem to install
-Date: Wed, 03 Jun 2020 22:46:52 +0000
-Message-ID: <47876.c638500308@nixpkgs.nixlore.dev>
-In-Reply-To: <47876@nixpkgs.nixlore.dev>
-References: <47876@nixpkgs.nixlore.dev>
+Subject: Re: ldconfig misbehaviour in stackage nightly
+Date: Wed, 03 Jun 2020 22:46:53 +0000
+Message-ID: <47865.c638500319@nixpkgs.nixlore.dev>
+In-Reply-To: <47865@nixpkgs.nixlore.dev>
+References: <47865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47876#issuecomment-638500308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47865#issuecomment-638500319
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
