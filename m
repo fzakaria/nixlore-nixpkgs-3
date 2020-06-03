@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tarsnap service cannot archive computed paths
-Date: Wed, 03 Jun 2020 17:46:59 +0000
-Message-ID: <50502.c638354769@nixpkgs.nixlore.dev>
-In-Reply-To: <50502@nixpkgs.nixlore.dev>
-References: <50502@nixpkgs.nixlore.dev>
+Subject: Re: Plasma5 lock of no return
+Date: Wed, 03 Jun 2020 17:47:00 +0000
+Message-ID: <50322.c638354797@nixpkgs.nixlore.dev>
+In-Reply-To: <50322@nixpkgs.nixlore.dev>
+References: <50322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50502#issuecomment-638354769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50322#issuecomment-638354797
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
