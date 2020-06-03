@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: define firefox settings from about:config declaratively
-Date: Wed, 03 Jun 2020 22:47:03 +0000
-Message-ID: <21244.c638500375@nixpkgs.nixlore.dev>
-In-Reply-To: <21244@nixpkgs.nixlore.dev>
-References: <21244@nixpkgs.nixlore.dev>
+Subject: Re: `intero` is broken: `stack` cannot run `intero`
+Date: Wed, 03 Jun 2020 23:46:54 +0000
+Message-ID: <21495.c638518432@nixpkgs.nixlore.dev>
+In-Reply-To: <21495@nixpkgs.nixlore.dev>
+References: <21495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21244#issuecomment-638500375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21495#issuecomment-638518432
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
