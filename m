@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pam_mount and systemd-user - (pam_mount.c:477): warning: could not obtain password interactively
-Date: Wed, 03 Jun 2020 09:46:52 +0000
-Message-ID: <50447.c638087731@nixpkgs.nixlore.dev>
-In-Reply-To: <50447@nixpkgs.nixlore.dev>
-References: <50447@nixpkgs.nixlore.dev>
+Subject: Re: (Very slow boot with multiple non-root LVM vols) stage-1-init.sh haphazardly executes vgchange
+Date: Wed, 03 Jun 2020 16:46:42 +0000
+Message-ID: <50346.c638318998@nixpkgs.nixlore.dev>
+In-Reply-To: <50346@nixpkgs.nixlore.dev>
+References: <50346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50447#issuecomment-638087731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50346#issuecomment-638318998
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
