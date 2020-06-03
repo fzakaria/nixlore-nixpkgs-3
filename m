@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cups detects only unusable printers with KDE apps, while firefox finds usable printers.
+Subject: Re: System rebuild leads to X server freeze due to deletion of xorg.conf
 Date: Wed, 03 Jun 2020 06:47:03 +0000
-Message-ID: <56976.c637993494@nixpkgs.nixlore.dev>
-In-Reply-To: <56976@nixpkgs.nixlore.dev>
-References: <56976@nixpkgs.nixlore.dev>
+Message-ID: <57014.c637993483@nixpkgs.nixlore.dev>
+In-Reply-To: <57014@nixpkgs.nixlore.dev>
+References: <57014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56976#issuecomment-637993494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57014#issuecomment-637993483
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
