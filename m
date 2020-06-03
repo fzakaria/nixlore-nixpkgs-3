@@ -1,17 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sclack: init at unstable-2019-07-15
-Date: Wed, 03 Jun 2020 05:34:04 +0000
-Message-ID: <72994.c637964414@nixpkgs.nixlore.dev>
-In-Reply-To: <72994@nixpkgs.nixlore.dev>
-References: <72994@nixpkgs.nixlore.dev>
+Subject: Re: keepassxc: aborting with `libgcc_s.so.1 must be installed for pthread_cancel to work`
+Date: Wed, 03 Jun 2020 14:35:38 +0000
+Message-ID: <72818.c638239836@nixpkgs.nixlore.dev>
+In-Reply-To: <72818@nixpkgs.nixlore.dev>
+References: <72818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72994#issuecomment-637964414
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72818#issuecomment-638239836
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Curious what others think, but I could add the config option to the accepted arguments, that might be enough to get this on linux, at least. 
-
-If that’s enough to get this merged, then this shouldn’t be too much work.
+`keepassxc-2.5.4` works fine.
