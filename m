@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cabal-helper not building in 18.09
-Date: Wed, 03 Jun 2020 12:46:57 +0000
-Message-ID: <54230.c638174048@nixpkgs.nixlore.dev>
-In-Reply-To: <54230@nixpkgs.nixlore.dev>
-References: <54230@nixpkgs.nixlore.dev>
+Subject: Re: micro: -version commit hash missing
+Date: Wed, 03 Jun 2020 12:46:58 +0000
+Message-ID: <54192.c638174069@nixpkgs.nixlore.dev>
+In-Reply-To: <54192@nixpkgs.nixlore.dev>
+References: <54192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54230#issuecomment-638174048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54192#issuecomment-638174069
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
