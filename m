@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cloud-utils includes qemu; package qemu-utils?
-Date: Wed, 03 Jun 2020 00:10:47 +0000
-Message-ID: <58469.c637879317@nixpkgs.nixlore.dev>
-In-Reply-To: <58469@nixpkgs.nixlore.dev>
-References: <58469@nixpkgs.nixlore.dev>
+Subject: Re: Jekyll: "jekyll new" does not work
+Date: Wed, 03 Jun 2020 01:10:32 +0000
+Message-ID: <58126.c637895142@nixpkgs.nixlore.dev>
+In-Reply-To: <58126@nixpkgs.nixlore.dev>
+References: <58126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58469#issuecomment-637879317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58126#issuecomment-637895142
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
