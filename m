@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: consul: cluster encryption key ends up in world-readable /nix/store
-Date: Tue, 02 Jun 2020 21:10:58 +0000
-Message-ID: <54334.c637808740@nixpkgs.nixlore.dev>
-In-Reply-To: <54334@nixpkgs.nixlore.dev>
-References: <54334@nixpkgs.nixlore.dev>
+Subject: Re: Instructions on ZFS fail on NixOS unstable
+Date: Wed, 03 Jun 2020 11:47:06 +0000
+Message-ID: <54521.c638144860@nixpkgs.nixlore.dev>
+In-Reply-To: <54521@nixpkgs.nixlore.dev>
+References: <54521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54334#issuecomment-637808740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54521#issuecomment-638144860
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
