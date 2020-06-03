@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix upgrade-nix downgrades nix
-Date: Wed, 03 Jun 2020 10:46:50 +0000
-Message-ID: <55360.c638115752@nixpkgs.nixlore.dev>
-In-Reply-To: <55360@nixpkgs.nixlore.dev>
-References: <55360@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi3 Aarch64: Inconsistent uboot binary names
+Date: Wed, 03 Jun 2020 10:46:52 +0000
+Message-ID: <55112.c638115768@nixpkgs.nixlore.dev>
+In-Reply-To: <55112@nixpkgs.nixlore.dev>
+References: <55112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55360#issuecomment-638115752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55112#issuecomment-638115768
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
