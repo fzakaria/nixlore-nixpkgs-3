@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack depends on wget
-Date: Wed, 03 Jun 2020 03:10:48 +0000
-Message-ID: <58274.c637926173@nixpkgs.nixlore.dev>
-In-Reply-To: <58274@nixpkgs.nixlore.dev>
-References: <58274@nixpkgs.nixlore.dev>
+Subject: Re: nix-info: multi-user? "no" when run as root
+Date: Wed, 03 Jun 2020 03:10:50 +0000
+Message-ID: <58254.c637926186@nixpkgs.nixlore.dev>
+In-Reply-To: <58254@nixpkgs.nixlore.dev>
+References: <58254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58274#issuecomment-637926173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58254#issuecomment-637926186
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
