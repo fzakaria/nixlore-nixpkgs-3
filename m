@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use .tbd files for pure Darwin builds even against impure runtimes
-Date: Wed, 03 Jun 2020 11:46:47 +0000
-Message-ID: <19906.c638144703@nixpkgs.nixlore.dev>
-In-Reply-To: <19906@nixpkgs.nixlore.dev>
-References: <19906@nixpkgs.nixlore.dev>
+Subject: Re: ocaml build system is not documented in nixpgs manual
+Date: Wed, 03 Jun 2020 15:47:07 +0000
+Message-ID: <19716.c638283646@nixpkgs.nixlore.dev>
+In-Reply-To: <19716@nixpkgs.nixlore.dev>
+References: <19716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19906#issuecomment-638144703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19716#issuecomment-638283646
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
