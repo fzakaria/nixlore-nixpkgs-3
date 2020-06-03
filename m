@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zeromq4-haskell fails tests, fails to install on 18.09
-Date: Wed, 03 Jun 2020 12:47:06 +0000
-Message-ID: <48296.c638174144@nixpkgs.nixlore.dev>
-In-Reply-To: <48296@nixpkgs.nixlore.dev>
-References: <48296@nixpkgs.nixlore.dev>
+Subject: Re: libinput binaries are non-functional (missing python/evdev?)
+Date: Wed, 03 Jun 2020 16:46:53 +0000
+Message-ID: <48252.c638319131@nixpkgs.nixlore.dev>
+In-Reply-To: <48252@nixpkgs.nixlore.dev>
+References: <48252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48296#issuecomment-638174144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48252#issuecomment-638319131
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
