@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry pi 3: change governor and dynamic cpu frequence scaling
-Date: Tue, 02 Jun 2020 20:10:50 +0000
-Message-ID: <43450.c637779458@nixpkgs.nixlore.dev>
-In-Reply-To: <43450@nixpkgs.nixlore.dev>
-References: <43450@nixpkgs.nixlore.dev>
+Subject: Re: heavy screen flickering in recording
+Date: Wed, 03 Jun 2020 09:46:47 +0000
+Message-ID: <43434.c638087682@nixpkgs.nixlore.dev>
+In-Reply-To: <43434@nixpkgs.nixlore.dev>
+References: <43434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43450#issuecomment-637779458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43434#issuecomment-638087682
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
