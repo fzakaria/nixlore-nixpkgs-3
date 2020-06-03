@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ring-gtk: cmake can't find libebook from evolution-data-server-3.20.5
-Date: Wed, 03 Jun 2020 00:10:52 +0000
-Message-ID: <22188.c637879349@nixpkgs.nixlore.dev>
-In-Reply-To: <22188@nixpkgs.nixlore.dev>
-References: <22188@nixpkgs.nixlore.dev>
+Subject: Re: uptimed: No database
+Date: Wed, 03 Jun 2020 06:46:50 +0000
+Message-ID: <22437.c637993389@nixpkgs.nixlore.dev>
+In-Reply-To: <22437@nixpkgs.nixlore.dev>
+References: <22437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22188#issuecomment-637879349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22437#issuecomment-637993389
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
