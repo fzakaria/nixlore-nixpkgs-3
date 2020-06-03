@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: how to create nixos-container vlan for clustering test
-Date: Wed, 03 Jun 2020 20:46:53 +0000
-Message-ID: <46786.c638452653@nixpkgs.nixlore.dev>
-In-Reply-To: <46786@nixpkgs.nixlore.dev>
-References: <46786@nixpkgs.nixlore.dev>
+Subject: Re: Can we get rid of qt4?
+Date: Wed, 03 Jun 2020 21:46:58 +0000
+Message-ID: <46719.c638478869@nixpkgs.nixlore.dev>
+In-Reply-To: <46719@nixpkgs.nixlore.dev>
+References: <46719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46786#issuecomment-638452653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46719#issuecomment-638478869
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
