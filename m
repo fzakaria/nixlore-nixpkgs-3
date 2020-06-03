@@ -1,15 +1,15 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tintin: 2.02.02 -> 2.02.03
-Date: Wed, 03 Jun 2020 00:12:29 +0000
-Message-ID: <89039.merged.1591143149@nixpkgs.nixlore.dev>
-In-Reply-To: <89039@nixpkgs.nixlore.dev>
-References: <89039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cwm: 6.6 -> 6.7
+Date: Wed, 03 Jun 2020 00:13:51 +0000
+Message-ID: <88866.c637880170@nixpkgs.nixlore.dev>
+In-Reply-To: <88866@nixpkgs.nixlore.dev>
+References: <88866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88866#issuecomment-637880170
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1273be0e766053a4ca05fb5a68b704d98242185d.
+[Changelog](https://github.com/leahneukirchen/cwm/commit/9fb725f417a5cee1be4a768c94e49c4f0ce65dcf) looks good and the bot has built all packages that depend on this.
