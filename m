@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixops: remove pinned azure-mgmt-* libraries
-Date: Wed, 03 Jun 2020 00:10:40 +0000
-Message-ID: <59868.c637879283@nixpkgs.nixlore.dev>
-In-Reply-To: <59868@nixpkgs.nixlore.dev>
-References: <59868@nixpkgs.nixlore.dev>
+Subject: Re: mysql-workbench complains about missing org.freedesktop.secrets service
+Date: Wed, 03 Jun 2020 00:10:43 +0000
+Message-ID: <59833.c637879297@nixpkgs.nixlore.dev>
+In-Reply-To: <59833@nixpkgs.nixlore.dev>
+References: <59833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59868#issuecomment-637879283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59833#issuecomment-637879297
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
