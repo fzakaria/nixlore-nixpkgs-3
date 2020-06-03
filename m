@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-bin DRM module failure
-Date: Wed, 03 Jun 2020 19:46:40 +0000
-Message-ID: <50315.c638423365@nixpkgs.nixlore.dev>
-In-Reply-To: <50315@nixpkgs.nixlore.dev>
-References: <50315@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails because of empty sandbox path
+Date: Wed, 03 Jun 2020 19:46:44 +0000
+Message-ID: <50167.c638423402@nixpkgs.nixlore.dev>
+In-Reply-To: <50167@nixpkgs.nixlore.dev>
+References: <50167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50315#issuecomment-638423365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50167#issuecomment-638423402
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
