@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: provide cabal bash autocompletion
-Date: Tue, 02 Jun 2020 23:10:52 +0000
-Message-ID: <51203.c637854460@nixpkgs.nixlore.dev>
-In-Reply-To: <51203@nixpkgs.nixlore.dev>
-References: <51203@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of manually setting --enable/disable-static/shared flags
+Date: Wed, 03 Jun 2020 00:10:55 +0000
+Message-ID: <51540.c637879366@nixpkgs.nixlore.dev>
+In-Reply-To: <51540@nixpkgs.nixlore.dev>
+References: <51540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51203#issuecomment-637854460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51540#issuecomment-637879366
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
