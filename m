@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: too many subdirs included in load-path
-Date: Wed, 03 Jun 2020 05:46:54 +0000
-Message-ID: <57622.c637968770@nixpkgs.nixlore.dev>
-In-Reply-To: <57622@nixpkgs.nixlore.dev>
-References: <57622@nixpkgs.nixlore.dev>
+Subject: Re: perl in current-system by default
+Date: Wed, 03 Jun 2020 05:46:55 +0000
+Message-ID: <57804.c637968781@nixpkgs.nixlore.dev>
+In-Reply-To: <57804@nixpkgs.nixlore.dev>
+References: <57804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57622#issuecomment-637968770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57804#issuecomment-637968781
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
