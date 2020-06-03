@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terminator terminal application breaks $PATH in nix
-Date: Wed, 03 Jun 2020 03:10:58 +0000
-Message-ID: <47290.c637926232@nixpkgs.nixlore.dev>
-In-Reply-To: <47290@nixpkgs.nixlore.dev>
-References: <47290@nixpkgs.nixlore.dev>
+Subject: Re: ihaskell can't find ghc-pkg
+Date: Wed, 03 Jun 2020 07:37:16 +0000
+Message-ID: <47135.c638018478@nixpkgs.nixlore.dev>
+In-Reply-To: <47135@nixpkgs.nixlore.dev>
+References: <47135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47290#issuecomment-637926232
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47135#issuecomment-638018478
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+will reopen if the need arises
