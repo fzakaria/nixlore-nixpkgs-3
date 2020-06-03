@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing CUDA .pc files
-Date: Wed, 03 Jun 2020 12:46:45 +0000
-Message-ID: <54395.c638173953@nixpkgs.nixlore.dev>
-In-Reply-To: <54395@nixpkgs.nixlore.dev>
-References: <54395@nixpkgs.nixlore.dev>
+Subject: Re: nondeterministic behaviour of nixos containers
+Date: Wed, 03 Jun 2020 12:46:46 +0000
+Message-ID: <54389.c638173963@nixpkgs.nixlore.dev>
+In-Reply-To: <54389@nixpkgs.nixlore.dev>
+References: <54389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54395#issuecomment-638173953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54389#issuecomment-638173963
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
