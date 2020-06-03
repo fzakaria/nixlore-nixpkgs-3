@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nouveau needs video decode firmwares from the nvidia driver
-Date: Wed, 03 Jun 2020 14:46:52 +0000
-Message-ID: <51944.c638246818@nixpkgs.nixlore.dev>
-In-Reply-To: <51944@nixpkgs.nixlore.dev>
-References: <51944@nixpkgs.nixlore.dev>
+Subject: Re: immutable user creation yields bad ownership
+Date: Wed, 03 Jun 2020 15:46:38 +0000
+Message-ID: <51685.c638283326@nixpkgs.nixlore.dev>
+In-Reply-To: <51685@nixpkgs.nixlore.dev>
+References: <51685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51944#issuecomment-638246818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51685#issuecomment-638283326
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
