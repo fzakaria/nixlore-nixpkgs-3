@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodi dont react to xbox controller after update to 17.03
-Date: Wed, 03 Jun 2020 07:47:02 +0000
-Message-ID: <25490.c638023697@nixpkgs.nixlore.dev>
-In-Reply-To: <25490@nixpkgs.nixlore.dev>
-References: <25490@nixpkgs.nixlore.dev>
+Subject: Re: Add an errata section?
+Date: Wed, 03 Jun 2020 13:44:52 +0000
+Message-ID: <25300.c638207130@nixpkgs.nixlore.dev>
+In-Reply-To: <25300@nixpkgs.nixlore.dev>
+References: <25300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25490#issuecomment-638023697
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25300#issuecomment-638207130
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+still important to me
