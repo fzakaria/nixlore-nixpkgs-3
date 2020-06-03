@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: make upgrades more robust
-Date: Wed, 03 Jun 2020 17:47:04 +0000
-Message-ID: <50251.c638354876@nixpkgs.nixlore.dev>
-In-Reply-To: <50251@nixpkgs.nixlore.dev>
-References: <50251@nixpkgs.nixlore.dev>
+Subject: Re: firefox enable content sandbox
+Date: Wed, 03 Jun 2020 17:47:05 +0000
+Message-ID: <50428.c638354903@nixpkgs.nixlore.dev>
+In-Reply-To: <50428@nixpkgs.nixlore.dev>
+References: <50428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50251#issuecomment-638354876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50428#issuecomment-638354903
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
