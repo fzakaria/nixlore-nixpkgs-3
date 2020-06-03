@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `ocropus-ltrain` fails with `ImportError: No module named clstm`
-Date: Wed, 03 Jun 2020 09:47:00 +0000
-Message-ID: <55537.c638087796@nixpkgs.nixlore.dev>
-In-Reply-To: <55537@nixpkgs.nixlore.dev>
-References: <55537@nixpkgs.nixlore.dev>
+Subject: Re: No browser to view Manual
+Date: Wed, 03 Jun 2020 09:47:02 +0000
+Message-ID: <55504.c638087817@nixpkgs.nixlore.dev>
+In-Reply-To: <55504@nixpkgs.nixlore.dev>
+References: <55504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55537#issuecomment-638087796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55504#issuecomment-638087817
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
