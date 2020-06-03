@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Okular: Unable to open (Drawing|Annotating)Tools XML
-Date: Wed, 03 Jun 2020 07:46:55 +0000
-Message-ID: <34837.c638023615@nixpkgs.nixlore.dev>
-In-Reply-To: <34837@nixpkgs.nixlore.dev>
-References: <34837@nixpkgs.nixlore.dev>
+Subject: Re: ZFS umount errors during shutdown
+Date: Wed, 03 Jun 2020 09:46:57 +0000
+Message-ID: <34616.c638087778@nixpkgs.nixlore.dev>
+In-Reply-To: <34616@nixpkgs.nixlore.dev>
+References: <34616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34837#issuecomment-638023615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34616#issuecomment-638087778
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
