@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: respect discard, noatime for filesystems
-Date: Wed, 03 Jun 2020 16:46:55 +0000
-Message-ID: <33028.c638319152@nixpkgs.nixlore.dev>
-In-Reply-To: <33028@nixpkgs.nixlore.dev>
-References: <33028@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: generate updateMicrocode
+Date: Wed, 03 Jun 2020 19:47:05 +0000
+Message-ID: <33018.c638423605@nixpkgs.nixlore.dev>
+In-Reply-To: <33018@nixpkgs.nixlore.dev>
+References: <33018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33028#issuecomment-638319152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33018#issuecomment-638423605
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
