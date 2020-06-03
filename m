@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uwsgi service does not include systemd_logger
-Date: Wed, 03 Jun 2020 15:47:04 +0000
-Message-ID: <51596.c638283601@nixpkgs.nixlore.dev>
-In-Reply-To: <51596@nixpkgs.nixlore.dev>
-References: <51596@nixpkgs.nixlore.dev>
+Subject: Re: Support generating DSA-like DH parameters
+Date: Wed, 03 Jun 2020 15:47:06 +0000
+Message-ID: <51617.c638283634@nixpkgs.nixlore.dev>
+In-Reply-To: <51617@nixpkgs.nixlore.dev>
+References: <51617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51596#issuecomment-638283601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51617#issuecomment-638283634
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
