@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting buildMachines without distributedBuilds = true should throw an error
-Date: Wed, 03 Jun 2020 06:47:08 +0000
-Message-ID: <56593.c637993540@nixpkgs.nixlore.dev>
-In-Reply-To: <56593@nixpkgs.nixlore.dev>
-References: <56593@nixpkgs.nixlore.dev>
+Subject: Re: Slack app exits with warnings immediately after running.
+Date: Wed, 03 Jun 2020 07:46:40 +0000
+Message-ID: <56563.c638023475@nixpkgs.nixlore.dev>
+In-Reply-To: <56563@nixpkgs.nixlore.dev>
+References: <56563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56593#issuecomment-637993540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56563#issuecomment-638023475
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
