@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: concatImapStrings(Sep) should be renamed to concatImap1Strings(Sep)
-Date: Wed, 03 Jun 2020 00:10:38 +0000
-Message-ID: <59886.c637879278@nixpkgs.nixlore.dev>
-In-Reply-To: <59886@nixpkgs.nixlore.dev>
-References: <59886@nixpkgs.nixlore.dev>
+Subject: Re: nixops: remove pinned azure-mgmt-* libraries
+Date: Wed, 03 Jun 2020 00:10:40 +0000
+Message-ID: <59868.c637879283@nixpkgs.nixlore.dev>
+In-Reply-To: <59868@nixpkgs.nixlore.dev>
+References: <59868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59886#issuecomment-637879278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59868#issuecomment-637879283
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
