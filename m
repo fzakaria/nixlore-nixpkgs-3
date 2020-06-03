@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsclient does not work in Nix shells due to changed TMPDIR
-Date: Wed, 03 Jun 2020 10:47:05 +0000
-Message-ID: <55201.c638115853@nixpkgs.nixlore.dev>
-In-Reply-To: <55201@nixpkgs.nixlore.dev>
-References: <55201@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[New_Package_Request]_Micronaut_CLI_=E2=80=93_for_Linux_et_?= =?utf-8?q?al.?=
+Date: Wed, 03 Jun 2020 10:47:07 +0000
+Message-ID: <55103.c638115877@nixpkgs.nixlore.dev>
+In-Reply-To: <55103@nixpkgs.nixlore.dev>
+References: <55103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55201#issuecomment-638115853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55103#issuecomment-638115877
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
