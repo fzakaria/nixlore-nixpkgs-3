@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation incorrect for services.dovecot2.createMailUser
-Date: Wed, 03 Jun 2020 11:46:43 +0000
-Message-ID: <55059.c638144667@nixpkgs.nixlore.dev>
-In-Reply-To: <55059@nixpkgs.nixlore.dev>
-References: <55059@nixpkgs.nixlore.dev>
+Subject: Re: nix upgrade-nix downgrades nix
+Date: Wed, 03 Jun 2020 12:52:52 +0000
+Message-ID: <55360.c638176932@nixpkgs.nixlore.dev>
+In-Reply-To: <55360@nixpkgs.nixlore.dev>
+References: <55360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55059#issuecomment-638144667
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55360#issuecomment-638176932
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+The versions involved in the original issue (which, if I remember correctly, was particularly annoying because 2.2 had a nasty bug which 2.2.1 fixed) are history now.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+It looks like the install script will currently install Nix 2.3.5, and `nix upgrade-nix` keeps the same version. I don't know whether the versions are likely to get out of sync again in the future, but I guess we can close this.
