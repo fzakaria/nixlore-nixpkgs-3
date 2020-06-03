@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell Package Chart-diagrams-1.9 Does Not Build
-Date: Tue, 02 Jun 2020 20:10:58 +0000
-Message-ID: <49406.c637779523@nixpkgs.nixlore.dev>
-In-Reply-To: <49406@nixpkgs.nixlore.dev>
-References: <49406@nixpkgs.nixlore.dev>
+Subject: Re: Description of localSystem is not helpful
+Date: Wed, 03 Jun 2020 15:46:58 +0000
+Message-ID: <49510.c638283534@nixpkgs.nixlore.dev>
+In-Reply-To: <49510@nixpkgs.nixlore.dev>
+References: <49510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49406#issuecomment-637779523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49510#issuecomment-638283534
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
