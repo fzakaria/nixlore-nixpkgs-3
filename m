@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notify-osd cannot send message
-Date: Wed, 03 Jun 2020 08:46:45 +0000
-Message-ID: <55817.c638054891@nixpkgs.nixlore.dev>
-In-Reply-To: <55817@nixpkgs.nixlore.dev>
-References: <55817@nixpkgs.nixlore.dev>
+Subject: Re: Config generator templates - user, server, etc profiles
+Date: Wed, 03 Jun 2020 08:46:48 +0000
+Message-ID: <55919.c638054922@nixpkgs.nixlore.dev>
+In-Reply-To: <55919@nixpkgs.nixlore.dev>
+References: <55919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55817#issuecomment-638054891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55919#issuecomment-638054922
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
