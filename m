@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to start display-server at the start of installation
-Date: Wed, 03 Jun 2020 13:46:42 +0000
-Message-ID: <53804.c638208435@nixpkgs.nixlore.dev>
-In-Reply-To: <53804@nixpkgs.nixlore.dev>
-References: <53804@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome installation fails with return code 404
+Date: Wed, 03 Jun 2020 13:46:46 +0000
+Message-ID: <53649.c638208479@nixpkgs.nixlore.dev>
+In-Reply-To: <53649@nixpkgs.nixlore.dev>
+References: <53649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53804#issuecomment-638208435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53649#issuecomment-638208479
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
