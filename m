@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: go: built-in cross compile not working for non-simple cases
-Date: Wed, 03 Jun 2020 07:46:49 +0000
-Message-ID: <52260.c638023555@nixpkgs.nixlore.dev>
-In-Reply-To: <52260@nixpkgs.nixlore.dev>
-References: <52260@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs overlays must be a list
+Date: Wed, 03 Jun 2020 14:46:58 +0000
+Message-ID: <52497.c638246892@nixpkgs.nixlore.dev>
+In-Reply-To: <52497@nixpkgs.nixlore.dev>
+References: <52497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52260#issuecomment-638023555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52497#issuecomment-638246892
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
