@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change journalbeat and heartbeat to use attrs for their extraConfig?
-Date: Wed, 03 Jun 2020 07:46:48 +0000
-Message-ID: <56394.c638023546@nixpkgs.nixlore.dev>
-In-Reply-To: <56394@nixpkgs.nixlore.dev>
-References: <56394@nixpkgs.nixlore.dev>
+Subject: Re: fresh install of salt doesn't correctly execute.
+Date: Wed, 03 Jun 2020 07:46:53 +0000
+Message-ID: <56380.c638023594@nixpkgs.nixlore.dev>
+In-Reply-To: <56380@nixpkgs.nixlore.dev>
+References: <56380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56394#issuecomment-638023546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56380#issuecomment-638023594
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
