@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapProgram & friends depend on linux kernel shebang feature
-Date: Tue, 02 Jun 2020 13:10:56 +0000
-Message-ID: <11133.c637532246@nixpkgs.nixlore.dev>
-In-Reply-To: <11133@nixpkgs.nixlore.dev>
-References: <11133@nixpkgs.nixlore.dev>
+Subject: Re: We have two maven builders!
+Date: Wed, 03 Jun 2020 09:46:50 +0000
+Message-ID: <11546.c638087715@nixpkgs.nixlore.dev>
+In-Reply-To: <11546@nixpkgs.nixlore.dev>
+References: <11546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11133#issuecomment-637532246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11546#issuecomment-638087715
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
