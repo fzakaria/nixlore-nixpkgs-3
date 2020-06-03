@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add option to automatically update the nix search cache
-Date: Wed, 03 Jun 2020 21:46:53 +0000
-Message-ID: <47225.c638478824@nixpkgs.nixlore.dev>
-In-Reply-To: <47225@nixpkgs.nixlore.dev>
-References: <47225@nixpkgs.nixlore.dev>
+Subject: Re: Shotcut does not find LADSPA plugins
+Date: Wed, 03 Jun 2020 22:46:49 +0000
+Message-ID: <47440.c638500283@nixpkgs.nixlore.dev>
+In-Reply-To: <47440@nixpkgs.nixlore.dev>
+References: <47440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47225#issuecomment-638478824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47440#issuecomment-638500283
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
