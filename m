@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs overlays must be a list
-Date: Wed, 03 Jun 2020 14:46:58 +0000
-Message-ID: <52497.c638246892@nixpkgs.nixlore.dev>
-In-Reply-To: <52497@nixpkgs.nixlore.dev>
-References: <52497@nixpkgs.nixlore.dev>
+Subject: Re: Authentication required to suspend
+Date: Wed, 03 Jun 2020 14:47:01 +0000
+Message-ID: <52526.c638246933@nixpkgs.nixlore.dev>
+In-Reply-To: <52526@nixpkgs.nixlore.dev>
+References: <52526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52497#issuecomment-638246892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52526#issuecomment-638246933
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
