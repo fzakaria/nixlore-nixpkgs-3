@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dxx-rebirth fails to build on arm
-Date: Wed, 03 Jun 2020 01:10:39 +0000
-Message-ID: <59208.c637895193@nixpkgs.nixlore.dev>
-In-Reply-To: <59208@nixpkgs.nixlore.dev>
-References: <59208@nixpkgs.nixlore.dev>
+Subject: Re: brackets needs update
+Date: Wed, 03 Jun 2020 01:10:40 +0000
+Message-ID: <59196.c637895196@nixpkgs.nixlore.dev>
+In-Reply-To: <59196@nixpkgs.nixlore.dev>
+References: <59196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59208#issuecomment-637895193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59196#issuecomment-637895196
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
