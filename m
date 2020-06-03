@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib.mkMerge composes in reverse order
-Date: Wed, 03 Jun 2020 07:46:45 +0000
-Message-ID: <56449.c638023519@nixpkgs.nixlore.dev>
-In-Reply-To: <56449@nixpkgs.nixlore.dev>
-References: <56449@nixpkgs.nixlore.dev>
+Subject: Re: Package request: graphiql
+Date: Wed, 03 Jun 2020 07:46:46 +0000
+Message-ID: <56404.c638023527@nixpkgs.nixlore.dev>
+In-Reply-To: <56404@nixpkgs.nixlore.dev>
+References: <56404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56449#issuecomment-638023519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56404#issuecomment-638023527
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
