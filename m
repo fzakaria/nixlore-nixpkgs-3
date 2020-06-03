@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard configuration does not survive upgrade from 18.03 to 18.09
-Date: Wed, 03 Jun 2020 15:47:01 +0000
-Message-ID: <51773.c638283570@nixpkgs.nixlore.dev>
-In-Reply-To: <51773@nixpkgs.nixlore.dev>
-References: <51773@nixpkgs.nixlore.dev>
+Subject: Re: sbcl sb-concurrency tests sometimes fail
+Date: Wed, 03 Jun 2020 15:47:02 +0000
+Message-ID: <51645.c638283587@nixpkgs.nixlore.dev>
+In-Reply-To: <51645@nixpkgs.nixlore.dev>
+References: <51645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51773#issuecomment-638283570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51645#issuecomment-638283587
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
