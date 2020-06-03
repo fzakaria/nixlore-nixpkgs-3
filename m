@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epson-alc1100 uses http CDN URL for src
-Date: Wed, 03 Jun 2020 08:46:50 +0000
-Message-ID: <55986.c638054938@nixpkgs.nixlore.dev>
-In-Reply-To: <55986@nixpkgs.nixlore.dev>
-References: <55986@nixpkgs.nixlore.dev>
+Subject: Re: Behavior of broken Sage package is confusing.
+Date: Wed, 03 Jun 2020 08:46:53 +0000
+Message-ID: <55648.c638054962@nixpkgs.nixlore.dev>
+In-Reply-To: <55648@nixpkgs.nixlore.dev>
+References: <55648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55986#issuecomment-638054938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55648#issuecomment-638054962
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
