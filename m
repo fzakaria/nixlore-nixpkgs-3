@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: fancyimpute (python)
-Date: Wed, 03 Jun 2020 05:46:40 +0000
-Message-ID: <58062.c637968671@nixpkgs.nixlore.dev>
-In-Reply-To: <58062@nixpkgs.nixlore.dev>
-References: <58062@nixpkgs.nixlore.dev>
+Subject: Re: setAttrByPath should take a set as an argument
+Date: Wed, 03 Jun 2020 05:46:41 +0000
+Message-ID: <58133.c637968677@nixpkgs.nixlore.dev>
+In-Reply-To: <58133@nixpkgs.nixlore.dev>
+References: <58133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58062#issuecomment-637968671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58133#issuecomment-637968677
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
