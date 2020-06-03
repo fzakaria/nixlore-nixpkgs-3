@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of manually setting --enable/disable-static/shared flags
-Date: Wed, 03 Jun 2020 00:23:58 +0000
-Message-ID: <51540.c637883290@nixpkgs.nixlore.dev>
-In-Reply-To: <51540@nixpkgs.nixlore.dev>
-References: <51540@nixpkgs.nixlore.dev>
+Subject: Re: provide cabal bash autocompletion
+Date: Wed, 03 Jun 2020 07:53:31 +0000
+Message-ID: <51203.c638027198@nixpkgs.nixlore.dev>
+In-Reply-To: <51203@nixpkgs.nixlore.dev>
+References: <51203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51540#issuecomment-637883290
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51203#issuecomment-638027198
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me
+still interested
