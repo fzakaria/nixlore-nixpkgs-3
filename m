@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix.conf: create function for creating this file
-Date: Wed, 03 Jun 2020 19:46:53 +0000
-Message-ID: <35662.c638423479@nixpkgs.nixlore.dev>
-In-Reply-To: <35662@nixpkgs.nixlore.dev>
-References: <35662@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Terraforming
+Date: Wed, 03 Jun 2020 20:46:58 +0000
+Message-ID: <35673.c638452694@nixpkgs.nixlore.dev>
+In-Reply-To: <35673@nixpkgs.nixlore.dev>
+References: <35673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35662#issuecomment-638423479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35673#issuecomment-638452694
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
