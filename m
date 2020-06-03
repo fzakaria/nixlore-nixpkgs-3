@@ -1,17 +1,15 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR23: init at 23.0.2
-Date: Wed, 03 Jun 2020 14:56:55 +0000
-Message-ID: <87738.r423640282@nixpkgs.nixlore.dev>
-In-Reply-To: <87738@nixpkgs.nixlore.dev>
-References: <87738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.elpi: 1.10.2 -> 1.11.0
+Date: Wed, 03 Jun 2020 15:42:11 +0000
+Message-ID: <87711.c638280586@nixpkgs.nixlore.dev>
+In-Reply-To: <87711@nixpkgs.nixlore.dev>
+References: <87711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87738#pullrequestreview-423640282
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87711#issuecomment-638280586
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gleber <gleber@users.noreply.github.com>
+@GrahamcOfBorg build ocamlPackage.elpi coqPackages_8_11.coq-elpi coqPackages_8_11.hierarchy-builder
