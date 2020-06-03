@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please package CudaText
-Date: Wed, 03 Jun 2020 07:46:54 +0000
-Message-ID: <56339.c638023603@nixpkgs.nixlore.dev>
-In-Reply-To: <56339@nixpkgs.nixlore.dev>
-References: <56339@nixpkgs.nixlore.dev>
+Subject: Re: Cannot cross-build perl for Android
+Date: Wed, 03 Jun 2020 07:46:56 +0000
+Message-ID: <56274.c638023627@nixpkgs.nixlore.dev>
+In-Reply-To: <56274@nixpkgs.nixlore.dev>
+References: <56274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56339#issuecomment-638023603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56274#issuecomment-638023627
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
