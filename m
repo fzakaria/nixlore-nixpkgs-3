@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R modules confuses nativeBuildInputs with buildInputs
-Date: Wed, 03 Jun 2020 23:46:47 +0000
-Message-ID: <46819.c638518390@nixpkgs.nixlore.dev>
-In-Reply-To: <46819@nixpkgs.nixlore.dev>
-References: <46819@nixpkgs.nixlore.dev>
+Subject: Re: Installer tests don't show segfaults since the transition to nix 2.0 and nixos-enter
+Date: Wed, 03 Jun 2020 23:46:48 +0000
+Message-ID: <46763.c638518396@nixpkgs.nixlore.dev>
+In-Reply-To: <46763@nixpkgs.nixlore.dev>
+References: <46763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46819#issuecomment-638518390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46763#issuecomment-638518396
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
