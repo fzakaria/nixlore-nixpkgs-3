@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdk-pixbuf depends on shared-mime-info
-Date: Wed, 03 Jun 2020 06:46:52 +0000
-Message-ID: <39493.c637993402@nixpkgs.nixlore.dev>
-In-Reply-To: <39493@nixpkgs.nixlore.dev>
-References: <39493@nixpkgs.nixlore.dev>
+Subject: Re: Broadcom STA driver scan always returns 0 wireless networks
+Date: Wed, 03 Jun 2020 13:46:44 +0000
+Message-ID: <39151.c638208458@nixpkgs.nixlore.dev>
+In-Reply-To: <39151@nixpkgs.nixlore.dev>
+References: <39151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39493#issuecomment-637993402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39151#issuecomment-638208458
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
