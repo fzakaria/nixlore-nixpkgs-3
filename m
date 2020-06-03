@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trying to package Manager.io
-Date: Wed, 03 Jun 2020 13:46:41 +0000
-Message-ID: <30926.c638208422@nixpkgs.nixlore.dev>
-In-Reply-To: <30926@nixpkgs.nixlore.dev>
-References: <30926@nixpkgs.nixlore.dev>
+Subject: Re: hmatrix: broken libgfortran linkage
+Date: Wed, 03 Jun 2020 17:46:41 +0000
+Message-ID: <30867.c638354397@nixpkgs.nixlore.dev>
+In-Reply-To: <30867@nixpkgs.nixlore.dev>
+References: <30867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30926#issuecomment-638208422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30867#issuecomment-638354397
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
