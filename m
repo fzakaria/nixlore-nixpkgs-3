@@ -1,17 +1,25 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: using namespaces/capabitilites to sandbox apps
-Date: Wed, 03 Jun 2020 14:15:29 +0000
-Message-ID: <25775.c638226885@nixpkgs.nixlore.dev>
-In-Reply-To: <25775@nixpkgs.nixlore.dev>
-References: <25775@nixpkgs.nixlore.dev>
+Subject: Re: Completion support in nix-shell
+Date: Wed, 03 Jun 2020 19:46:58 +0000
+Message-ID: <26031.c638423518@nixpkgs.nixlore.dev>
+In-Reply-To: <26031@nixpkgs.nixlore.dev>
+References: <26031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25775#issuecomment-638226885
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26031#issuecomment-638423518
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using `firejail` but mostly I change the `~/.local/share/applications/*.desktop` to inject firejail.
+Thank you for your contributions.
 
-Firejail is good but not perfect imho.
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
