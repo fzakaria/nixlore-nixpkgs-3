@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pantsbuild.pants-1.7.0 raise exception "invalid ELF header"
-Date: Wed, 03 Jun 2020 21:46:56 +0000
-Message-ID: <48300.c638478851@nixpkgs.nixlore.dev>
-In-Reply-To: <48300@nixpkgs.nixlore.dev>
-References: <48300@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use avr-gcc
+Date: Wed, 03 Jun 2020 21:46:57 +0000
+Message-ID: <48205.c638478860@nixpkgs.nixlore.dev>
+In-Reply-To: <48205@nixpkgs.nixlore.dev>
+References: <48205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48300#issuecomment-638478851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48205#issuecomment-638478860
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
