@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `nix-env -i` to install (Python) libraries should generate a warning message.
-Date: Tue, 02 Jun 2020 12:10:34 +0000
-Message-ID: <19692.c637499770@nixpkgs.nixlore.dev>
-In-Reply-To: <19692@nixpkgs.nixlore.dev>
-References: <19692@nixpkgs.nixlore.dev>
+Subject: Re: Use .tbd files for pure Darwin builds even against impure runtimes
+Date: Wed, 03 Jun 2020 11:46:47 +0000
+Message-ID: <19906.c638144703@nixpkgs.nixlore.dev>
+In-Reply-To: <19906@nixpkgs.nixlore.dev>
+References: <19906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19692#issuecomment-637499770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19906#issuecomment-638144703
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
