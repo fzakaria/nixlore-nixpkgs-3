@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building stackage-curator fails
-Date: Wed, 03 Jun 2020 23:46:55 +0000
-Message-ID: <46478.c638518434@nixpkgs.nixlore.dev>
-In-Reply-To: <46478@nixpkgs.nixlore.dev>
-References: <46478@nixpkgs.nixlore.dev>
+Subject: Re: datadog module version 6: Configuration of modules is not idempotent
+Date: Wed, 03 Jun 2020 23:46:56 +0000
+Message-ID: <46470.c638518437@nixpkgs.nixlore.dev>
+In-Reply-To: <46470@nixpkgs.nixlore.dev>
+References: <46470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46478#issuecomment-638518434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46470#issuecomment-638518437
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
