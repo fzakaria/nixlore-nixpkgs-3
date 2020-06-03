@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.importify broken
-Date: Wed, 03 Jun 2020 17:46:45 +0000
-Message-ID: <41751.c638354483@nixpkgs.nixlore.dev>
-In-Reply-To: <41751@nixpkgs.nixlore.dev>
-References: <41751@nixpkgs.nixlore.dev>
+Subject: Re: NixOS AMI executes user data on restart
+Date: Wed, 03 Jun 2020 20:46:49 +0000
+Message-ID: <41826.c638452619@nixpkgs.nixlore.dev>
+In-Reply-To: <41826@nixpkgs.nixlore.dev>
+References: <41826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41751#issuecomment-638354483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41826#issuecomment-638452619
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
