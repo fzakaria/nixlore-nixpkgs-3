@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc can fail to find header files (and libraries?) when building packages
-Date: Tue, 02 Jun 2020 20:10:32 +0000
-Message-ID: <8676.c637779305@nixpkgs.nixlore.dev>
-In-Reply-To: <8676@nixpkgs.nixlore.dev>
-References: <8676@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-power-man crash on resume from suspend
+Date: Wed, 03 Jun 2020 17:46:48 +0000
+Message-ID: <8595.c638354546@nixpkgs.nixlore.dev>
+In-Reply-To: <8595@nixpkgs.nixlore.dev>
+References: <8595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8676#issuecomment-637779305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8595#issuecomment-638354546
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
