@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: remove -msse2 flag from haskell vector for current GHC head onwards
-Date: Tue, 02 Jun 2020 23:10:56 +0000
-Message-ID: <59291.c637854479@nixpkgs.nixlore.dev>
-In-Reply-To: <59291@nixpkgs.nixlore.dev>
-References: <59291@nixpkgs.nixlore.dev>
+Subject: Re: Cannot use Stack and libsodium
+Date: Wed, 03 Jun 2020 00:10:50 +0000
+Message-ID: <59374.c637879337@nixpkgs.nixlore.dev>
+In-Reply-To: <59374@nixpkgs.nixlore.dev>
+References: <59374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59291#issuecomment-637854479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59374#issuecomment-637879337
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
