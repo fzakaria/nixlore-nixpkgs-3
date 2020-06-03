@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.aeson fails to configure on ghc < 8.6
-Date: Wed, 03 Jun 2020 13:46:47 +0000
-Message-ID: <53620.c638208496@nixpkgs.nixlore.dev>
-In-Reply-To: <53620@nixpkgs.nixlore.dev>
-References: <53620@nixpkgs.nixlore.dev>
+Subject: Re: hpack-convert 1.0.1 build fails (Haskell tooling)
+Date: Wed, 03 Jun 2020 13:46:49 +0000
+Message-ID: <53715.c638208518@nixpkgs.nixlore.dev>
+In-Reply-To: <53715@nixpkgs.nixlore.dev>
+References: <53715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53620#issuecomment-638208496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53715#issuecomment-638208518
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
