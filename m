@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BundlerEnv UTF-8 encoding
-Date: Wed, 03 Jun 2020 03:10:43 +0000
-Message-ID: <29385.c637926139@nixpkgs.nixlore.dev>
-In-Reply-To: <29385@nixpkgs.nixlore.dev>
-References: <29385@nixpkgs.nixlore.dev>
+Subject: Re: programs.gnupg.agent.enable = true generates warnings when .gnupg does not exist
+Date: Wed, 03 Jun 2020 06:47:04 +0000
+Message-ID: <29331.c637993503@nixpkgs.nixlore.dev>
+In-Reply-To: <29331@nixpkgs.nixlore.dev>
+References: <29331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29385#issuecomment-637926139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29331#issuecomment-637993503
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
