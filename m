@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: graphiql
-Date: Wed, 03 Jun 2020 07:46:46 +0000
-Message-ID: <56404.c638023527@nixpkgs.nixlore.dev>
-In-Reply-To: <56404@nixpkgs.nixlore.dev>
-References: <56404@nixpkgs.nixlore.dev>
+Subject: Re: Change journalbeat and heartbeat to use attrs for their extraConfig?
+Date: Wed, 03 Jun 2020 07:46:48 +0000
+Message-ID: <56394.c638023546@nixpkgs.nixlore.dev>
+In-Reply-To: <56394@nixpkgs.nixlore.dev>
+References: <56394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56404#issuecomment-638023527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56394#issuecomment-638023546
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
