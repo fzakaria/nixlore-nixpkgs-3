@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brackets needs update
-Date: Wed, 03 Jun 2020 01:10:40 +0000
-Message-ID: <59196.c637895196@nixpkgs.nixlore.dev>
-In-Reply-To: <59196@nixpkgs.nixlore.dev>
-References: <59196@nixpkgs.nixlore.dev>
+Subject: Re: dxx-rebirth fails to build on arm
+Date: Wed, 03 Jun 2020 02:20:34 +0000
+Message-ID: <59208.c637913300@nixpkgs.nixlore.dev>
+In-Reply-To: <59208@nixpkgs.nixlore.dev>
+References: <59208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59196#issuecomment-637895196
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59208#issuecomment-637913300
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Without access to ARM hardware, this is going to be tricky to fix.
