@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use ql2nix in nixpkgs
-Date: Wed, 03 Jun 2020 00:10:32 +0000
-Message-ID: <60003.c637879254@nixpkgs.nixlore.dev>
-In-Reply-To: <60003@nixpkgs.nixlore.dev>
-References: <60003@nixpkgs.nixlore.dev>
+Subject: Re: Filtering src recursively when creating a derivation
+Date: Wed, 03 Jun 2020 00:10:35 +0000
+Message-ID: <59928.c637879262@nixpkgs.nixlore.dev>
+In-Reply-To: <59928@nixpkgs.nixlore.dev>
+References: <59928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60003#issuecomment-637879254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59928#issuecomment-637879262
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
