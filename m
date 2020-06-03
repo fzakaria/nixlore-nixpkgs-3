@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross Compiling Haskell to Windows
-Date: Wed, 03 Jun 2020 05:46:57 +0000
-Message-ID: <36200.c637968800@nixpkgs.nixlore.dev>
-In-Reply-To: <36200@nixpkgs.nixlore.dev>
-References: <36200@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gitlab: Reply by email
+Date: Wed, 03 Jun 2020 09:46:51 +0000
+Message-ID: <36125.c638087724@nixpkgs.nixlore.dev>
+In-Reply-To: <36125@nixpkgs.nixlore.dev>
+References: <36125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36200#issuecomment-637968800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36125#issuecomment-638087724
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
