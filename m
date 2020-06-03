@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document printing
-Date: Tue, 02 Jun 2020 19:10:57 +0000
-Message-ID: <51823.c637750705@nixpkgs.nixlore.dev>
-In-Reply-To: <51823@nixpkgs.nixlore.dev>
-References: <51823@nixpkgs.nixlore.dev>
+Subject: Re: nouveau needs video decode firmwares from the nvidia driver
+Date: Wed, 03 Jun 2020 14:46:52 +0000
+Message-ID: <51944.c638246818@nixpkgs.nixlore.dev>
+In-Reply-To: <51944@nixpkgs.nixlore.dev>
+References: <51944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51823#issuecomment-637750705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51944#issuecomment-638246818
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
