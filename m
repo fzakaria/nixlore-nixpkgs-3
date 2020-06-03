@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of llvm-manpages, clang-manpages
-Date: Wed, 03 Jun 2020 06:46:48 +0000
-Message-ID: <57172.c637993373@nixpkgs.nixlore.dev>
-In-Reply-To: <57172@nixpkgs.nixlore.dev>
-References: <57172@nixpkgs.nixlore.dev>
+Subject: Re: containers: reload fails with user namespace enabled
+Date: Wed, 03 Jun 2020 06:46:49 +0000
+Message-ID: <57087.c637993381@nixpkgs.nixlore.dev>
+In-Reply-To: <57087@nixpkgs.nixlore.dev>
+References: <57087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57172#issuecomment-637993373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57087#issuecomment-637993381
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
