@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inconsistent handling of JAVA_HOME across our various java expressions
-Date: Tue, 02 Jun 2020 11:10:30 +0000
-Message-ID: <23557.c637466789@nixpkgs.nixlore.dev>
-In-Reply-To: <23557@nixpkgs.nixlore.dev>
-References: <23557@nixpkgs.nixlore.dev>
+Subject: Re: Set man page path correctly
+Date: Wed, 03 Jun 2020 13:46:56 +0000
+Message-ID: <23601.c638208583@nixpkgs.nixlore.dev>
+In-Reply-To: <23601@nixpkgs.nixlore.dev>
+References: <23601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23557#issuecomment-637466789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23601#issuecomment-638208583
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
