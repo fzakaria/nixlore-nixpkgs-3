@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: System rebuild leads to X server freeze due to deletion of xorg.conf
-Date: Wed, 03 Jun 2020 06:47:03 +0000
-Message-ID: <57014.c637993483@nixpkgs.nixlore.dev>
-In-Reply-To: <57014@nixpkgs.nixlore.dev>
-References: <57014@nixpkgs.nixlore.dev>
+Subject: Re: Setting buildMachines without distributedBuilds = true should throw an error
+Date: Wed, 03 Jun 2020 06:47:08 +0000
+Message-ID: <56593.c637993540@nixpkgs.nixlore.dev>
+In-Reply-To: <56593@nixpkgs.nixlore.dev>
+References: <56593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57014#issuecomment-637993483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56593#issuecomment-637993540
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
