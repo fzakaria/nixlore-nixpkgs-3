@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fromXML builtin?
+Subject: Re: Running heavy tests that want servers in checkPhase
 Date: Wed, 03 Jun 2020 06:46:45 +0000
-Message-ID: <57239.c637993346@nixpkgs.nixlore.dev>
-In-Reply-To: <57239@nixpkgs.nixlore.dev>
-References: <57239@nixpkgs.nixlore.dev>
+Message-ID: <57250.c637993341@nixpkgs.nixlore.dev>
+In-Reply-To: <57250@nixpkgs.nixlore.dev>
+References: <57250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57239#issuecomment-637993346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57250#issuecomment-637993341
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
