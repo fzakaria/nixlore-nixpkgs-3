@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.network.enable: udhcpc does only three retries, logic finicky
-Date: Wed, 03 Jun 2020 15:47:04 +0000
-Message-ID: <41012.c638283604@nixpkgs.nixlore.dev>
-In-Reply-To: <41012@nixpkgs.nixlore.dev>
-References: <41012@nixpkgs.nixlore.dev>
+Subject: Re: Atom: Failed to spawn command
+Date: Wed, 03 Jun 2020 16:46:44 +0000
+Message-ID: <40715.c638319009@nixpkgs.nixlore.dev>
+In-Reply-To: <40715@nixpkgs.nixlore.dev>
+References: <40715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41012#issuecomment-638283604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40715#issuecomment-638319009
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
