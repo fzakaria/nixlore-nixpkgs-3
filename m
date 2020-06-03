@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: gamehub
-Date: Wed, 03 Jun 2020 03:10:53 +0000
-Message-ID: <58189.c637926208@nixpkgs.nixlore.dev>
-In-Reply-To: <58189@nixpkgs.nixlore.dev>
-References: <58189@nixpkgs.nixlore.dev>
+Subject: Re: Installation over serial via syslinux is unecessarily fiddly
+Date: Wed, 03 Jun 2020 03:10:55 +0000
+Message-ID: <58198.c637926217@nixpkgs.nixlore.dev>
+In-Reply-To: <58198@nixpkgs.nixlore.dev>
+References: <58198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58189#issuecomment-637926208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58198#issuecomment-637926217
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
