@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Properly document nixos-config in nixos-rebuild manpage
-Date: Wed, 03 Jun 2020 19:46:48 +0000
-Message-ID: <49899.c638423437@nixpkgs.nixlore.dev>
-In-Reply-To: <49899@nixpkgs.nixlore.dev>
-References: <49899@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.{system,localSystem,crossSystem} *values* are useless
+Date: Wed, 03 Jun 2020 19:46:50 +0000
+Message-ID: <49765.c638423455@nixpkgs.nixlore.dev>
+In-Reply-To: <49765@nixpkgs.nixlore.dev>
+References: <49765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49899#issuecomment-638423437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49765#issuecomment-638423455
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
