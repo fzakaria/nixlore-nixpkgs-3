@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: datadog 6: logging agent
+Subject: Re: Dell XPS 13 models need blacklisted Nouveau
 Date: Wed, 03 Jun 2020 23:46:51 +0000
-Message-ID: <46660.c638518421@nixpkgs.nixlore.dev>
-In-Reply-To: <46660@nixpkgs.nixlore.dev>
-References: <46660@nixpkgs.nixlore.dev>
+Message-ID: <46686.c638518415@nixpkgs.nixlore.dev>
+In-Reply-To: <46686@nixpkgs.nixlore.dev>
+References: <46686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46660#issuecomment-638518421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46686#issuecomment-638518415
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
