@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: service.nextcloud.config.adminpassFile doesn't accept space-separated passwords
-Date: Wed, 03 Jun 2020 20:46:45 +0000
-Message-ID: <49487.c638452581@nixpkgs.nixlore.dev>
-In-Reply-To: <49487@nixpkgs.nixlore.dev>
-References: <49487@nixpkgs.nixlore.dev>
+Subject: Re: Is there any option to fix CVE-2017-12629 without upgrading the elastic search in my project
+Date: Wed, 03 Jun 2020 20:46:46 +0000
+Message-ID: <49435.c638452587@nixpkgs.nixlore.dev>
+In-Reply-To: <49435@nixpkgs.nixlore.dev>
+References: <49435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49487#issuecomment-638452581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49435#issuecomment-638452587
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
