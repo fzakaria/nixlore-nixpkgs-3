@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Brother HL-L2390 prints as if set to A4 when set to letter
-Date: Wed, 03 Jun 2020 11:46:52 +0000
-Message-ID: <53027.c638144741@nixpkgs.nixlore.dev>
-In-Reply-To: <53027@nixpkgs.nixlore.dev>
-References: <53027@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_latest doesn't work with nvidia driver
+Date: Wed, 03 Jun 2020 13:47:02 +0000
+Message-ID: <52947.c638208681@nixpkgs.nixlore.dev>
+In-Reply-To: <52947@nixpkgs.nixlore.dev>
+References: <52947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53027#issuecomment-638144741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52947#issuecomment-638208681
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
