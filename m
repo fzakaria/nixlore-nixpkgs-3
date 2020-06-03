@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build linuxPackages_testing on Hydra
-Date: Wed, 03 Jun 2020 20:47:02 +0000
-Message-ID: <48800.c638452726@nixpkgs.nixlore.dev>
-In-Reply-To: <48800@nixpkgs.nixlore.dev>
-References: <48800@nixpkgs.nixlore.dev>
+Subject: Re: release.nix breaks option example values in options.json
+Date: Wed, 03 Jun 2020 20:47:03 +0000
+Message-ID: <48745.c638452733@nixpkgs.nixlore.dev>
+In-Reply-To: <48745@nixpkgs.nixlore.dev>
+References: <48745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48800#issuecomment-638452726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48745#issuecomment-638452733
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
