@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to override package used by module?
-Date: Wed, 03 Jun 2020 10:46:49 +0000
-Message-ID: <55366.c638115744@nixpkgs.nixlore.dev>
-In-Reply-To: <55366@nixpkgs.nixlore.dev>
-References: <55366@nixpkgs.nixlore.dev>
+Subject: Re: nix upgrade-nix downgrades nix
+Date: Wed, 03 Jun 2020 10:46:50 +0000
+Message-ID: <55360.c638115752@nixpkgs.nixlore.dev>
+In-Reply-To: <55360@nixpkgs.nixlore.dev>
+References: <55360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55366#issuecomment-638115744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55360#issuecomment-638115752
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
