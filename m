@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jigpu" <jigpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ballerina
-Date: Wed, 03 Jun 2020 14:47:07 +0000
-Message-ID: <52264.c638246999@nixpkgs.nixlore.dev>
-In-Reply-To: <52264@nixpkgs.nixlore.dev>
-References: <52264@nixpkgs.nixlore.dev>
+Subject: Re: libwacom udev rules missing
+Date: Wed, 03 Jun 2020 15:06:52 +0000
+Message-ID: <52490.c638258685@nixpkgs.nixlore.dev>
+In-Reply-To: <52490@nixpkgs.nixlore.dev>
+References: <52490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52264#issuecomment-638246999
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52490#issuecomment-638258685
+X-GitHub-Login: jigpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+@jtojnar the udev rules are now automatically generated as part of the install process. Can you check if `65-libwacom.conf` gets properly installed as part of the current NixOS package?
