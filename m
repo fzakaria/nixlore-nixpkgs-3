@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: nofail option breaks remounting changed filesystems
-Date: Wed, 03 Jun 2020 01:10:41 +0000
-Message-ID: <31260.c637895198@nixpkgs.nixlore.dev>
-In-Reply-To: <31260@nixpkgs.nixlore.dev>
-References: <31260@nixpkgs.nixlore.dev>
+Subject: Re: Request for documentation on requireFile
+Date: Wed, 03 Jun 2020 19:47:02 +0000
+Message-ID: <31178.c638423571@nixpkgs.nixlore.dev>
+In-Reply-To: <31178@nixpkgs.nixlore.dev>
+References: <31178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31260#issuecomment-637895198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31178#issuecomment-638423571
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
