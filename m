@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrapper's handling of @ for response files isn't sound
-Date: Wed, 03 Jun 2020 23:46:41 +0000
-Message-ID: <46434.c638518353@nixpkgs.nixlore.dev>
-In-Reply-To: <46434@nixpkgs.nixlore.dev>
-References: <46434@nixpkgs.nixlore.dev>
+Subject: Re: Bump default LLVM to 6 (or maybe even 7?)
+Date: Wed, 03 Jun 2020 23:46:49 +0000
+Message-ID: <46326.c638518402@nixpkgs.nixlore.dev>
+In-Reply-To: <46326@nixpkgs.nixlore.dev>
+References: <46326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46434#issuecomment-638518353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46326#issuecomment-638518402
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
