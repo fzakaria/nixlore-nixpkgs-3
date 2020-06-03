@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: noOverflow: An effort to fight integer overflow for security and correctness
+Subject: Re: Wireguard configuration does not survive upgrade from 18.03 to 18.09
 Date: Wed, 03 Jun 2020 15:47:01 +0000
-Message-ID: <51649.c638283568@nixpkgs.nixlore.dev>
-In-Reply-To: <51649@nixpkgs.nixlore.dev>
-References: <51649@nixpkgs.nixlore.dev>
+Message-ID: <51773.c638283570@nixpkgs.nixlore.dev>
+In-Reply-To: <51773@nixpkgs.nixlore.dev>
+References: <51773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51649#issuecomment-638283568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51773#issuecomment-638283570
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
