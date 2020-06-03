@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AWS stage-1 xen modprobe errors
-Date: Wed, 03 Jun 2020 23:46:44 +0000
-Message-ID: <46881.c638518373@nixpkgs.nixlore.dev>
-In-Reply-To: <46881@nixpkgs.nixlore.dev>
-References: <46881@nixpkgs.nixlore.dev>
+Subject: Re: `javax.smartcardio` in zulu broken due to hardcoded libpcsclite.so path
+Date: Wed, 03 Jun 2020 23:46:45 +0000
+Message-ID: <46840.c638518378@nixpkgs.nixlore.dev>
+In-Reply-To: <46840@nixpkgs.nixlore.dev>
+References: <46840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46881#issuecomment-638518373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46840#issuecomment-638518378
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
