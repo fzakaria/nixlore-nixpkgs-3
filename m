@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we get rid of qt4?
-Date: Wed, 03 Jun 2020 21:46:58 +0000
-Message-ID: <46719.c638478869@nixpkgs.nixlore.dev>
-In-Reply-To: <46719@nixpkgs.nixlore.dev>
-References: <46719@nixpkgs.nixlore.dev>
+Subject: Re: firefox cannot find opengl when installed with nix-env
+Date: Wed, 03 Jun 2020 23:46:42 +0000
+Message-ID: <46939.c638518360@nixpkgs.nixlore.dev>
+In-Reply-To: <46939@nixpkgs.nixlore.dev>
+References: <46939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46719#issuecomment-638478869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46939#issuecomment-638518360
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
