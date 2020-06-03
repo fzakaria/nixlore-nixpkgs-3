@@ -1,31 +1,25 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: devmon as distributed with udevil 0.4.4 is broken
-Date: Sun, 10 May 2020 02:11:40 +0000
-Message-ID: <35650.c626261796@nixpkgs.nixlore.dev>
-In-Reply-To: <35650@nixpkgs.nixlore.dev>
-References: <35650@nixpkgs.nixlore.dev>
+Subject: Re: nix.conf: create function for creating this file
+Date: Wed, 03 Jun 2020 19:46:53 +0000
+Message-ID: <35662.c638423479@nixpkgs.nixlore.dev>
+In-Reply-To: <35662@nixpkgs.nixlore.dev>
+References: <35662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35650#issuecomment-626261796
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35662#issuecomment-638423479
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. install udevil
-2. look at <storepath>/lib/systemd/system/devmon.service
-```ini
-[Unit]
-Description=devmon Service
+Thank you for your contributions.
 
-[Service]
-Type=simple
-User=%i
-# Set DISPLAY for popup dialogs
-Environment=DISPLAY=:0
-EnvironmentFile=/etc/conf.d/devmon
-ExecStart=/usr/bin/devmon $ARGS 
+This has been automatically marked as stale because it has had no activity for 180 days.
 
-[Install]
-WantedBy=multi-user.target
-```
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
