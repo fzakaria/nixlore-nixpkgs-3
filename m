@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add container-user option for nixos-container run
-Date: Wed, 03 Jun 2020 16:46:57 +0000
-Message-ID: <51246.c638319168@nixpkgs.nixlore.dev>
-In-Reply-To: <51246@nixpkgs.nixlore.dev>
-References: <51246@nixpkgs.nixlore.dev>
+Subject: Re: boot-clj (pkgs.boot) tries to download JAR at runtime, cannot be used by builder
+Date: Wed, 03 Jun 2020 16:46:59 +0000
+Message-ID: <51200.c638319187@nixpkgs.nixlore.dev>
+In-Reply-To: <51200@nixpkgs.nixlore.dev>
+References: <51200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51246#issuecomment-638319168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51200#issuecomment-638319187
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
