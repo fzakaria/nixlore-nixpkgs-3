@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to package nvidia-docker tool for portable distribution
-Date: Wed, 03 Jun 2020 03:10:54 +0000
-Message-ID: <27999.c637926212@nixpkgs.nixlore.dev>
-In-Reply-To: <27999@nixpkgs.nixlore.dev>
-References: <27999@nixpkgs.nixlore.dev>
+Subject: Re: No "buildTarget" for buildPhase
+Date: Wed, 03 Jun 2020 03:10:56 +0000
+Message-ID: <28047.c637926221@nixpkgs.nixlore.dev>
+In-Reply-To: <28047@nixpkgs.nixlore.dev>
+References: <28047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27999#issuecomment-637926212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28047#issuecomment-637926221
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
