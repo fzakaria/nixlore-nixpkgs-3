@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: veonim
-Date: Wed, 03 Jun 2020 12:46:55 +0000
-Message-ID: <51322.c638174032@nixpkgs.nixlore.dev>
-In-Reply-To: <51322@nixpkgs.nixlore.dev>
-References: <51322@nixpkgs.nixlore.dev>
+Subject: Re: gv can't find display on macOS
+Date: Wed, 03 Jun 2020 13:46:52 +0000
+Message-ID: <51189.c638208546@nixpkgs.nixlore.dev>
+In-Reply-To: <51189@nixpkgs.nixlore.dev>
+References: <51189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51322#issuecomment-638174032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51189#issuecomment-638208546
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
