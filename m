@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cups pppd file contains invalid path to samsung printer driver after garbage collection
-Date: Wed, 03 Jun 2020 20:46:51 +0000
-Message-ID: <48701.c638452638@nixpkgs.nixlore.dev>
-In-Reply-To: <48701@nixpkgs.nixlore.dev>
-References: <48701@nixpkgs.nixlore.dev>
+Subject: Re: add nautilus-dropbox nixpkg
+Date: Wed, 03 Jun 2020 20:46:55 +0000
+Message-ID: <49053.c638452667@nixpkgs.nixlore.dev>
+In-Reply-To: <49053@nixpkgs.nixlore.dev>
+References: <49053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48701#issuecomment-638452638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49053#issuecomment-638452667
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
