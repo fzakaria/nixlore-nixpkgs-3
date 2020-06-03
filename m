@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New AWS images
-Date: Wed, 03 Jun 2020 23:46:46 +0000
-Message-ID: <46820.c638518382@nixpkgs.nixlore.dev>
-In-Reply-To: <46820@nixpkgs.nixlore.dev>
-References: <46820@nixpkgs.nixlore.dev>
+Subject: Re: R modules confuses nativeBuildInputs with buildInputs
+Date: Wed, 03 Jun 2020 23:46:47 +0000
+Message-ID: <46819.c638518390@nixpkgs.nixlore.dev>
+In-Reply-To: <46819@nixpkgs.nixlore.dev>
+References: <46819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46820#issuecomment-638518382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46819#issuecomment-638518390
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
