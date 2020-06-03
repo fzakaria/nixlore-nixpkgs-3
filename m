@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python buildout is broken after change to use wheels internally
-Date: Tue, 02 Jun 2020 11:10:48 +0000
-Message-ID: <12141.c637466994@nixpkgs.nixlore.dev>
-In-Reply-To: <12141@nixpkgs.nixlore.dev>
-References: <12141@nixpkgs.nixlore.dev>
+Subject: Re: xen dom0 doesn't build with efi
+Date: Wed, 03 Jun 2020 11:47:01 +0000
+Message-ID: <12225.c638144825@nixpkgs.nixlore.dev>
+In-Reply-To: <12225@nixpkgs.nixlore.dev>
+References: <12225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12141#issuecomment-637466994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12225#issuecomment-638144825
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
