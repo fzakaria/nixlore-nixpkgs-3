@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl in current-system by default
-Date: Wed, 03 Jun 2020 05:46:55 +0000
-Message-ID: <57804.c637968781@nixpkgs.nixlore.dev>
-In-Reply-To: <57804@nixpkgs.nixlore.dev>
-References: <57804@nixpkgs.nixlore.dev>
+Subject: Re: ghidra: "Problem launching decompiler"
+Date: Wed, 03 Jun 2020 05:46:58 +0000
+Message-ID: <57769.c637968802@nixpkgs.nixlore.dev>
+In-Reply-To: <57769@nixpkgs.nixlore.dev>
+References: <57769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57804#issuecomment-637968781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57769#issuecomment-637968802
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
