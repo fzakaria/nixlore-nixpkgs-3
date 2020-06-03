@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: share initrd artifacts between generations
-Date: Wed, 03 Jun 2020 19:46:43 +0000
-Message-ID: <49982.c638423382@nixpkgs.nixlore.dev>
-In-Reply-To: <49982@nixpkgs.nixlore.dev>
-References: <49982@nixpkgs.nixlore.dev>
+Subject: Re: firefox.unwrapped.updateScript seems to fail
+Date: Wed, 03 Jun 2020 19:46:46 +0000
+Message-ID: <49920.c638423420@nixpkgs.nixlore.dev>
+In-Reply-To: <49920@nixpkgs.nixlore.dev>
+References: <49920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49982#issuecomment-638423382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49920#issuecomment-638423420
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
