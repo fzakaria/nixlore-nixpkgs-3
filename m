@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.{system,localSystem,crossSystem} *values* are useless
-Date: Wed, 03 Jun 2020 19:46:50 +0000
-Message-ID: <49765.c638423455@nixpkgs.nixlore.dev>
-In-Reply-To: <49765@nixpkgs.nixlore.dev>
-References: <49765@nixpkgs.nixlore.dev>
+Subject: Re: Haskell generic bash completions break cross-compilation
+Date: Wed, 03 Jun 2020 19:46:55 +0000
+Message-ID: <49748.c638423501@nixpkgs.nixlore.dev>
+In-Reply-To: <49748@nixpkgs.nixlore.dev>
+References: <49748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49765#issuecomment-638423455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49748#issuecomment-638423501
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
