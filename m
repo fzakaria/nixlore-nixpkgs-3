@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Files: can't show audio/video informations
-Date: Wed, 03 Jun 2020 01:10:53 +0000
-Message-ID: <53631.c637895256@nixpkgs.nixlore.dev>
-In-Reply-To: <53631@nixpkgs.nixlore.dev>
-References: <53631@nixpkgs.nixlore.dev>
+Subject: Re: cryptsetup open --type=tcrypt no longer works (regression)
+Date: Wed, 03 Jun 2020 03:10:42 +0000
+Message-ID: <54019.c637926133@nixpkgs.nixlore.dev>
+In-Reply-To: <54019@nixpkgs.nixlore.dev>
+References: <54019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53631#issuecomment-637895256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54019#issuecomment-637926133
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
