@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build working standalone executables using racket
-Date: Tue, 02 Jun 2020 22:10:46 +0000
-Message-ID: <11698.c637832726@nixpkgs.nixlore.dev>
-In-Reply-To: <11698@nixpkgs.nixlore.dev>
-References: <11698@nixpkgs.nixlore.dev>
+Subject: Re: If you call wrapProgram twice on the same program, it breaks
+Date: Wed, 03 Jun 2020 01:10:57 +0000
+Message-ID: <11586.c637895280@nixpkgs.nixlore.dev>
+In-Reply-To: <11586@nixpkgs.nixlore.dev>
+References: <11586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11698#issuecomment-637832726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11586#issuecomment-637895280
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
