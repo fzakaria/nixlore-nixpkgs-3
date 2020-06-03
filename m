@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot cross-build Haskell-SDL for Android
+Subject: Re: lib.mkMerge composes in reverse order
 Date: Wed, 03 Jun 2020 07:46:45 +0000
-Message-ID: <56120.c638023516@nixpkgs.nixlore.dev>
-In-Reply-To: <56120@nixpkgs.nixlore.dev>
-References: <56120@nixpkgs.nixlore.dev>
+Message-ID: <56449.c638023519@nixpkgs.nixlore.dev>
+In-Reply-To: <56449@nixpkgs.nixlore.dev>
+References: <56449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56120#issuecomment-638023516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56449#issuecomment-638023519
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
