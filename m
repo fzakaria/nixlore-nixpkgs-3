@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: gallium nine standalone
-Date: Wed, 03 Jun 2020 03:10:31 +0000
-Message-ID: <58701.c637926079@nixpkgs.nixlore.dev>
-In-Reply-To: <58701@nixpkgs.nixlore.dev>
-References: <58701@nixpkgs.nixlore.dev>
+Subject: Re: bittorrent nixos test times out nondeterministically
+Date: Wed, 03 Jun 2020 03:10:32 +0000
+Message-ID: <58672.c637926085@nixpkgs.nixlore.dev>
+In-Reply-To: <58672@nixpkgs.nixlore.dev>
+References: <58672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58701#issuecomment-637926079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58672#issuecomment-637926085
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
