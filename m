@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nice to have: spectre checker as a module
-Date: Wed, 03 Jun 2020 09:46:42 +0000
-Message-ID: <40515.c638087634@nixpkgs.nixlore.dev>
-In-Reply-To: <40515@nixpkgs.nixlore.dev>
-References: <40515@nixpkgs.nixlore.dev>
+Subject: Re: modprobe can't load module: modules.dep missing on linuxManualConfig
+Date: Wed, 03 Jun 2020 11:46:53 +0000
+Message-ID: <40485.c638144753@nixpkgs.nixlore.dev>
+In-Reply-To: <40485@nixpkgs.nixlore.dev>
+References: <40485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40515#issuecomment-638087634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40485#issuecomment-638144753
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
