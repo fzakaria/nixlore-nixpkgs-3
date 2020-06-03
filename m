@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchzip should be able to unzip password-protected files
-Date: Wed, 03 Jun 2020 09:46:53 +0000
-Message-ID: <55631.c638087744@nixpkgs.nixlore.dev>
-In-Reply-To: <55631@nixpkgs.nixlore.dev>
-References: <55631@nixpkgs.nixlore.dev>
+Subject: Re: extraGroups list does not create groups
+Date: Wed, 03 Jun 2020 09:46:54 +0000
+Message-ID: <55557.c638087756@nixpkgs.nixlore.dev>
+In-Reply-To: <55557@nixpkgs.nixlore.dev>
+References: <55557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55631#issuecomment-638087744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55557#issuecomment-638087756
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
