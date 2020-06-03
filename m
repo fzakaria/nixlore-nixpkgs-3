@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphical ISOs and OVAs are too large
-Date: Wed, 03 Jun 2020 19:46:55 +0000
-Message-ID: <47292.c638423492@nixpkgs.nixlore.dev>
-In-Reply-To: <47292@nixpkgs.nixlore.dev>
-References: <47292@nixpkgs.nixlore.dev>
+Subject: Re: Add option to automatically update the nix search cache
+Date: Wed, 03 Jun 2020 21:46:53 +0000
+Message-ID: <47225.c638478824@nixpkgs.nixlore.dev>
+In-Reply-To: <47225@nixpkgs.nixlore.dev>
+References: <47225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47292#issuecomment-638423492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47225#issuecomment-638478824
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
