@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Intel i915: *ERROR* failed to enable link training
-Date: Tue, 02 Jun 2020 22:10:47 +0000
-Message-ID: <36392.c637832734@nixpkgs.nixlore.dev>
-In-Reply-To: <36392@nixpkgs.nixlore.dev>
-References: <36392@nixpkgs.nixlore.dev>
+Subject: Re: intel driver: Atomic update failure on pipe A
+Date: Wed, 03 Jun 2020 00:10:54 +0000
+Message-ID: <36172.c637879359@nixpkgs.nixlore.dev>
+In-Reply-To: <36172@nixpkgs.nixlore.dev>
+References: <36172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-637832734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36172#issuecomment-637879359
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
