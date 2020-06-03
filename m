@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VM tests: make it possible to set the timeout
-Date: Tue, 02 Jun 2020 23:10:47 +0000
-Message-ID: <35484.c637854433@nixpkgs.nixlore.dev>
-In-Reply-To: <35484@nixpkgs.nixlore.dev>
-References: <35484@nixpkgs.nixlore.dev>
+Subject: Re: Cross glibc retains references to static gcc
+Date: Wed, 03 Jun 2020 13:46:53 +0000
+Message-ID: <35251.c638208559@nixpkgs.nixlore.dev>
+In-Reply-To: <35251@nixpkgs.nixlore.dev>
+References: <35251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35484#issuecomment-637854433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35251#issuecomment-638208559
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
