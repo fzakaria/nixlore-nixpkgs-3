@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PAM-LDAP login does not permit `passwd`
-Date: Wed, 03 Jun 2020 20:46:52 +0000
-Message-ID: <49161.c638452647@nixpkgs.nixlore.dev>
-In-Reply-To: <49161@nixpkgs.nixlore.dev>
-References: <49161@nixpkgs.nixlore.dev>
+Subject: Re: elasticsearch ES_HOME variable missing and runtime /nix/store access
+Date: Wed, 03 Jun 2020 20:46:54 +0000
+Message-ID: <49102.c638452659@nixpkgs.nixlore.dev>
+In-Reply-To: <49102@nixpkgs.nixlore.dev>
+References: <49102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49161#issuecomment-638452647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49102#issuecomment-638452659
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
