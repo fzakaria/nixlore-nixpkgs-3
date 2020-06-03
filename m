@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Activity Watch installation
-Date: Wed, 03 Jun 2020 01:10:50 +0000
-Message-ID: <59026.c637895246@nixpkgs.nixlore.dev>
-In-Reply-To: <59026@nixpkgs.nixlore.dev>
-References: <59026@nixpkgs.nixlore.dev>
+Subject: Re: eventstore: support on Darwin
+Date: Wed, 03 Jun 2020 01:10:51 +0000
+Message-ID: <59015.c637895250@nixpkgs.nixlore.dev>
+In-Reply-To: <59015@nixpkgs.nixlore.dev>
+References: <59015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59026#issuecomment-637895246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59015#issuecomment-637895250
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
