@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cuneiform broken on aarch64-linux due to incomplete RUNPATH
-Date: Wed, 03 Jun 2020 11:46:50 +0000
-Message-ID: <54793.c638144732@nixpkgs.nixlore.dev>
-In-Reply-To: <54793@nixpkgs.nixlore.dev>
-References: <54793@nixpkgs.nixlore.dev>
+Subject: Re: borgbackup configuration creates borg-repo before filesystems are mounted
+Date: Wed, 03 Jun 2020 11:46:51 +0000
+Message-ID: <54747.c638144735@nixpkgs.nixlore.dev>
+In-Reply-To: <54747@nixpkgs.nixlore.dev>
+References: <54747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54793#issuecomment-638144732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54747#issuecomment-638144735
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
