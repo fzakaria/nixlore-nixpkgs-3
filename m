@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Synergy has no encryption plugin
-Date: Tue, 02 Jun 2020 10:10:58 +0000
-Message-ID: <16277.c637438560@nixpkgs.nixlore.dev>
-In-Reply-To: <16277@nixpkgs.nixlore.dev>
-References: <16277@nixpkgs.nixlore.dev>
+Subject: Re: Error description is printed 3 times during nixos-rebuild
+Date: Wed, 03 Jun 2020 20:46:56 +0000
+Message-ID: <16453.c638452675@nixpkgs.nixlore.dev>
+In-Reply-To: <16453@nixpkgs.nixlore.dev>
+References: <16453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16277#issuecomment-637438560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16453#issuecomment-638452675
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
