@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/security/pam_mount.nix
-Date: Wed, 03 Jun 2020 17:47:06 +0000
-Message-ID: <50400.c638354919@nixpkgs.nixlore.dev>
-In-Reply-To: <50400@nixpkgs.nixlore.dev>
-References: <50400@nixpkgs.nixlore.dev>
+Subject: Re: cloud-init doesn't seem to contain valid user data (obj.pkl)
+Date: Wed, 03 Jun 2020 17:47:07 +0000
+Message-ID: <50366.c638354939@nixpkgs.nixlore.dev>
+In-Reply-To: <50366@nixpkgs.nixlore.dev>
+References: <50366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50400#issuecomment-638354919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50366#issuecomment-638354939
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
