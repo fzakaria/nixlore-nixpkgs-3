@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gitlab: Reply by email
-Date: Wed, 03 Jun 2020 09:46:51 +0000
-Message-ID: <36125.c638087724@nixpkgs.nixlore.dev>
-In-Reply-To: <36125@nixpkgs.nixlore.dev>
-References: <36125@nixpkgs.nixlore.dev>
+Subject: Re: Document what callPackage does and its preconditions
+Date: Wed, 03 Jun 2020 13:47:01 +0000
+Message-ID: <36354.c638208672@nixpkgs.nixlore.dev>
+In-Reply-To: <36354@nixpkgs.nixlore.dev>
+References: <36354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36125#issuecomment-638087724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36354#issuecomment-638208672
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
