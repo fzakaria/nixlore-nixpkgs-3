@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocaml build system is not documented in nixpgs manual
-Date: Wed, 03 Jun 2020 15:47:07 +0000
-Message-ID: <19716.c638283646@nixpkgs.nixlore.dev>
-In-Reply-To: <19716@nixpkgs.nixlore.dev>
-References: <19716@nixpkgs.nixlore.dev>
+Subject: Re: Synaptics touchpad enabled even though I explicitly configured it not to be
+Date: Wed, 03 Jun 2020 16:47:01 +0000
+Message-ID: <19560.c638319208@nixpkgs.nixlore.dev>
+In-Reply-To: <19560@nixpkgs.nixlore.dev>
+References: <19560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19716#issuecomment-638283646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19560#issuecomment-638319208
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
