@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: automatically download virtualbox oracle extpack if allowUnfree = true
-Date: Wed, 03 Jun 2020 21:46:42 +0000
-Message-ID: <34796.c638478754@nixpkgs.nixlore.dev>
-In-Reply-To: <34796@nixpkgs.nixlore.dev>
-References: <34796@nixpkgs.nixlore.dev>
+Subject: Re: rssh: chroot() failed, 2: Operation not permitted
+Date: Wed, 03 Jun 2020 21:47:00 +0000
+Message-ID: <34654.c638478876@nixpkgs.nixlore.dev>
+In-Reply-To: <34654@nixpkgs.nixlore.dev>
+References: <34654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34796#issuecomment-638478754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34654#issuecomment-638478876
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
