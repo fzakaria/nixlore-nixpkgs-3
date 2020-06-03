@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tiny Mouse Cursor in with HiDPI screen in clion/intellij/...
-Date: Wed, 03 Jun 2020 11:47:02 +0000
-Message-ID: <45942.c638144835@nixpkgs.nixlore.dev>
-In-Reply-To: <45942@nixpkgs.nixlore.dev>
-References: <45942@nixpkgs.nixlore.dev>
+Subject: Re: Sumologic terraform provider
+Date: Wed, 03 Jun 2020 22:46:55 +0000
+Message-ID: <45699.c638500323@nixpkgs.nixlore.dev>
+In-Reply-To: <45699@nixpkgs.nixlore.dev>
+References: <45699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45942#issuecomment-638144835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45699#issuecomment-638500323
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
