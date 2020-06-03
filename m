@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong `self` and `pkgs` names in `all-packages.nix`
-Date: Wed, 03 Jun 2020 15:47:02 +0000
-Message-ID: <34881.c638283580@nixpkgs.nixlore.dev>
-In-Reply-To: <34881@nixpkgs.nixlore.dev>
-References: <34881@nixpkgs.nixlore.dev>
+Subject: Re: automatically download virtualbox oracle extpack if allowUnfree = true
+Date: Wed, 03 Jun 2020 21:46:42 +0000
+Message-ID: <34796.c638478754@nixpkgs.nixlore.dev>
+In-Reply-To: <34796@nixpkgs.nixlore.dev>
+References: <34796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34881#issuecomment-638283580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34796#issuecomment-638478754
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
