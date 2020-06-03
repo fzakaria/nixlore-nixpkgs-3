@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: restartIfChanged in systemd.user.services does not cause a daemon reload
-Date: Wed, 03 Jun 2020 20:46:48 +0000
-Message-ID: <49382.c638452614@nixpkgs.nixlore.dev>
-In-Reply-To: <49382@nixpkgs.nixlore.dev>
-References: <49382@nixpkgs.nixlore.dev>
+Subject: Re: PAM-LDAP login does not permit `passwd`
+Date: Wed, 03 Jun 2020 20:46:52 +0000
+Message-ID: <49161.c638452647@nixpkgs.nixlore.dev>
+In-Reply-To: <49161@nixpkgs.nixlore.dev>
+References: <49161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49382#issuecomment-638452614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49161#issuecomment-638452647
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
