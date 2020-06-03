@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Issue with creating autostart
-Date: Wed, 03 Jun 2020 10:46:41 +0000
-Message-ID: <43108.c638115667@nixpkgs.nixlore.dev>
-In-Reply-To: <43108@nixpkgs.nixlore.dev>
-References: <43108@nixpkgs.nixlore.dev>
+Subject: Re: Refuse to install pkgs without specified license when allowUnfree = false
+Date: Wed, 03 Jun 2020 10:46:42 +0000
+Message-ID: <43231.c638115683@nixpkgs.nixlore.dev>
+In-Reply-To: <43231@nixpkgs.nixlore.dev>
+References: <43231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43108#issuecomment-638115667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43231#issuecomment-638115683
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
