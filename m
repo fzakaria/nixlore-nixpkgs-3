@@ -1,15 +1,25 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchpatch doesn't notice changes to other arguments
-Date: Tue, 02 Jun 2020 21:56:14 +0000
-Message-ID: <48567.c637827385@nixpkgs.nixlore.dev>
-In-Reply-To: <48567@nixpkgs.nixlore.dev>
-References: <48567@nixpkgs.nixlore.dev>
+Subject: Re: add option enableOnBoot for virtualisation.libvirtd (like virtualisation.docker)
+Date: Wed, 03 Jun 2020 06:46:46 +0000
+Message-ID: <48910.c637993358@nixpkgs.nixlore.dev>
+In-Reply-To: <48910@nixpkgs.nixlore.dev>
+References: <48910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48567#issuecomment-637827385
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48910#issuecomment-637993358
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is still important
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
