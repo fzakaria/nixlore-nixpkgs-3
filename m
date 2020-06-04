@@ -1,25 +1,28 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aspell cannot find installed dictionaries when using nix-shell
-Date: Thu, 04 Jun 2020 13:56:50 +0000
-Message-ID: <34308.c638865886@nixpkgs.nixlore.dev>
-In-Reply-To: <34308@nixpkgs.nixlore.dev>
-References: <34308@nixpkgs.nixlore.dev>
+Subject: Re: ncurses recursive symlink
+Date: Thu, 04 Jun 2020 15:15:56 +0000
+Message-ID: <34472.c638917189@nixpkgs.nixlore.dev>
+In-Reply-To: <34472@nixpkgs.nixlore.dev>
+References: <34472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34308#issuecomment-638865886
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34472#issuecomment-638917189
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+If I understand the origin issue was that nix-env wasn't able to properly combine the include symlinks for multiple ncurses
 
-This has been automatically marked as stale because it has had no activity for 180 days.
+```
+$ ls -l /nix/store/*ncurses*-dev/include 
+/nix/store/wa4p4xm8b6m3hdypp7z2mwwcqk6a2f58-ncurses-6.1-20190112-dev/include:
+...
+lrwxrwxrwx 1 root root     1 Dec 31  1969 ncurses -> .
+lrwxrwxrwx 1 root root     8 Dec 31  1969 ncurses.h -> curses.h
+lrwxrwxrwx 1 root root     1 Dec 31  1969 ncursesw -> .
+```
 
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+and a solution was to instead (of symlinking _ncurses_ and _ncursesw_ to _._) make _ncurses_ and _ncursesw_ directories that contained symlinks back to all the individual header files (as is done in fedora and such).
 
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+As per mboisson's comment, it seems this was fixed in 17.09 though, so I think we might as well close it as 16.09 is truly old now.
