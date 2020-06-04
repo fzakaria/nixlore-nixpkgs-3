@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssh: MACs or Ciphers can't get overwritten (on 18.03)
-Date: Thu, 04 Jun 2020 03:46:48 +0000
-Message-ID: <43294.c638585173@nixpkgs.nixlore.dev>
-In-Reply-To: <43294@nixpkgs.nixlore.dev>
-References: <43294@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice ignores /etc/libreoffice/sofficerc
+Date: Thu, 04 Jun 2020 03:46:51 +0000
+Message-ID: <43099.c638585193@nixpkgs.nixlore.dev>
+In-Reply-To: <43099@nixpkgs.nixlore.dev>
+References: <43099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43294#issuecomment-638585173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43099#issuecomment-638585193
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
