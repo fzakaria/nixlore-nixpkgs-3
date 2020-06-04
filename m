@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xterm and konsole not working (possibly related to neo2 keyboard layout)
-Date: Thu, 04 Jun 2020 22:33:09 +0000
-Message-ID: <38785.c639152542@nixpkgs.nixlore.dev>
-In-Reply-To: <38785@nixpkgs.nixlore.dev>
-References: <38785@nixpkgs.nixlore.dev>
+Subject: Re: Package request: aws-cfn-template-flip
+Date: Thu, 04 Jun 2020 22:33:13 +0000
+Message-ID: <38990.c639152568@nixpkgs.nixlore.dev>
+In-Reply-To: <38990@nixpkgs.nixlore.dev>
+References: <38990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38785#issuecomment-639152542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38990#issuecomment-639152568
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
