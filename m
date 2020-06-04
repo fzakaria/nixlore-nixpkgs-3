@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [replace] doesn't replace in rustBuildPackage
-Date: Thu, 04 Jun 2020 01:46:55 +0000
-Message-ID: <22177.c638552005@nixpkgs.nixlore.dev>
-In-Reply-To: <22177@nixpkgs.nixlore.dev>
-References: <22177@nixpkgs.nixlore.dev>
+Subject: Re: WWAN interface changes name and stops working after suspend
+Date: Thu, 04 Jun 2020 11:36:58 +0000
+Message-ID: <22533.c638793899@nixpkgs.nixlore.dev>
+In-Reply-To: <22533@nixpkgs.nixlore.dev>
+References: <22533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22177#issuecomment-638552005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22533#issuecomment-638793899
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
