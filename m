@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use 0.7 version of stackage2nix
-Date: Thu, 04 Jun 2020 11:37:03 +0000
-Message-ID: <41391.c638793937@nixpkgs.nixlore.dev>
-In-Reply-To: <41391@nixpkgs.nixlore.dev>
-References: <41391@nixpkgs.nixlore.dev>
+Subject: Re: Add an option to set GRUB keyboard layout
+Date: Thu, 04 Jun 2020 11:37:10 +0000
+Message-ID: <41247.c638793984@nixpkgs.nixlore.dev>
+In-Reply-To: <41247@nixpkgs.nixlore.dev>
+References: <41247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41391#issuecomment-638793937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41247#issuecomment-638793984
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
