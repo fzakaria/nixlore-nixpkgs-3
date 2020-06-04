@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS zsh configuration clobbers $PATH in /etc/profile by default
-Date: Thu, 04 Jun 2020 01:46:50 +0000
-Message-ID: <41290.c638551977@nixpkgs.nixlore.dev>
-In-Reply-To: <41290@nixpkgs.nixlore.dev>
-References: <41290@nixpkgs.nixlore.dev>
+Subject: Re: Failing nixos.tests.keymap.dvp test blocks channel update
+Date: Thu, 04 Jun 2020 11:36:55 +0000
+Message-ID: <41538.c638793878@nixpkgs.nixlore.dev>
+In-Reply-To: <41538@nixpkgs.nixlore.dev>
+References: <41538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41290#issuecomment-638551977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41538#issuecomment-638793878
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
