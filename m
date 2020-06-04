@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtile: locale.Error: unsupported locale setting
-Date: Thu, 04 Jun 2020 01:46:42 +0000
-Message-ID: <41784.c638551943@nixpkgs.nixlore.dev>
-In-Reply-To: <41784@nixpkgs.nixlore.dev>
-References: <41784@nixpkgs.nixlore.dev>
+Subject: Re: haskell-modules/lib: doJailbreak mangles `license-files` field
+Date: Thu, 04 Jun 2020 03:46:47 +0000
+Message-ID: <41857.c638585164@nixpkgs.nixlore.dev>
+In-Reply-To: <41857@nixpkgs.nixlore.dev>
+References: <41857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41784#issuecomment-638551943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41857#issuecomment-638585164
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
