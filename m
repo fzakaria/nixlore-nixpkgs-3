@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fixing ue4 package
-Date: Wed, 03 Jun 2020 20:46:57 +0000
-Message-ID: <17162.c638452684@nixpkgs.nixlore.dev>
-In-Reply-To: <17162@nixpkgs.nixlore.dev>
-References: <17162@nixpkgs.nixlore.dev>
+Subject: Re: po-mode for Emacs is not installed with gettext
+Date: Thu, 04 Jun 2020 03:46:50 +0000
+Message-ID: <17466.c638585186@nixpkgs.nixlore.dev>
+In-Reply-To: <17466@nixpkgs.nixlore.dev>
+References: <17466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17162#issuecomment-638452684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17466#issuecomment-638585186
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
