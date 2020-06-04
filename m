@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zswap: loading modules to late
-Date: Thu, 04 Jun 2020 01:46:52 +0000
-Message-ID: <44901.c638551987@nixpkgs.nixlore.dev>
-In-Reply-To: <44901@nixpkgs.nixlore.dev>
-References: <44901@nixpkgs.nixlore.dev>
+Subject: Re: blockhash: doesn't build on darwin
+Date: Thu, 04 Jun 2020 01:46:53 +0000
+Message-ID: <44851.c638551993@nixpkgs.nixlore.dev>
+In-Reply-To: <44851@nixpkgs.nixlore.dev>
+References: <44851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44901#issuecomment-638551987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44851#issuecomment-638551993
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
