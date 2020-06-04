@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Test suite of Hasktags fails with GHC 8.4.2 and so I can't install it
-Date: Thu, 04 Jun 2020 01:46:44 +0000
-Message-ID: <41079.c638551950@nixpkgs.nixlore.dev>
-In-Reply-To: <41079@nixpkgs.nixlore.dev>
-References: <41079@nixpkgs.nixlore.dev>
+Subject: Re: Linking frameworks on macOS fails in sandboxed mode
+Date: Thu, 04 Jun 2020 11:37:05 +0000
+Message-ID: <41099.c638793950@nixpkgs.nixlore.dev>
+In-Reply-To: <41099@nixpkgs.nixlore.dev>
+References: <41099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41079#issuecomment-638551950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41099#issuecomment-638793950
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
