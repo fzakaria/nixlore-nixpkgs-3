@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: liferea: settings not saved
-Date: Thu, 04 Jun 2020 19:43:15 +0000
-Message-ID: <39650.c639075997@nixpkgs.nixlore.dev>
-In-Reply-To: <39650@nixpkgs.nixlore.dev>
-References: <39650@nixpkgs.nixlore.dev>
+Subject: Re: EC2 instance root partition should fill all the available space
+Date: Thu, 04 Jun 2020 19:43:17 +0000
+Message-ID: <39589.c639076030@nixpkgs.nixlore.dev>
+In-Reply-To: <39589@nixpkgs.nixlore.dev>
+References: <39589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39650#issuecomment-639075997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39589#issuecomment-639076030
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
