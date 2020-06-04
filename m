@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot render: echo "\ue0b0 \ue0a0"
-Date: Thu, 04 Jun 2020 08:37:25 +0000
-Message-ID: <18167.c638701633@nixpkgs.nixlore.dev>
-In-Reply-To: <18167@nixpkgs.nixlore.dev>
-References: <18167@nixpkgs.nixlore.dev>
+Subject: Re: Move key-binder, bars, compositors and alike out of window-managers
+Date: Thu, 04 Jun 2020 08:37:26 +0000
+Message-ID: <18180.c638701652@nixpkgs.nixlore.dev>
+In-Reply-To: <18180@nixpkgs.nixlore.dev>
+References: <18180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18167#issuecomment-638701633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18180#issuecomment-638701652
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
