@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Transparent VM-based cross-platform evaluation of nixpkgs
-Date: Thu, 04 Jun 2020 00:46:45 +0000
-Message-ID: <12039.c638534158@nixpkgs.nixlore.dev>
-In-Reply-To: <12039@nixpkgs.nixlore.dev>
-References: <12039@nixpkgs.nixlore.dev>
+Subject: Re: for nixos-rebuild, old value of firewall.extraStopCommands should be used.
+Date: Thu, 04 Jun 2020 09:37:14 +0000
+Message-ID: <11966.c638738547@nixpkgs.nixlore.dev>
+In-Reply-To: <11966@nixpkgs.nixlore.dev>
+References: <11966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12039#issuecomment-638534158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11966#issuecomment-638738547
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
