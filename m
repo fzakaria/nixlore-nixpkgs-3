@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt510 binaries broken on 18.03 on non-NixOS
-Date: Thu, 04 Jun 2020 13:56:47 +0000
-Message-ID: <38832.c638865857@nixpkgs.nixlore.dev>
-In-Reply-To: <38832@nixpkgs.nixlore.dev>
-References: <38832@nixpkgs.nixlore.dev>
+Subject: Re: Package for azure-storage-fuse
+Date: Thu, 04 Jun 2020 22:33:06 +0000
+Message-ID: <39050.c639152526@nixpkgs.nixlore.dev>
+In-Reply-To: <39050@nixpkgs.nixlore.dev>
+References: <39050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38832#issuecomment-638865857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39050#issuecomment-639152526
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
