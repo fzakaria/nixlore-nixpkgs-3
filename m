@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc can't be built on darwin
-Date: Wed, 03 Jun 2020 16:46:46 +0000
-Message-ID: <18048.c638319044@nixpkgs.nixlore.dev>
-In-Reply-To: <18048@nixpkgs.nixlore.dev>
-References: <18048@nixpkgs.nixlore.dev>
+Subject: Re: etcdctl fails to add user
+Date: Thu, 04 Jun 2020 08:37:22 +0000
+Message-ID: <17872.c638701596@nixpkgs.nixlore.dev>
+In-Reply-To: <17872@nixpkgs.nixlore.dev>
+References: <17872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18048#issuecomment-638319044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17872#issuecomment-638701596
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
