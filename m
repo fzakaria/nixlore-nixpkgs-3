@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcWithPackages: haddock should use NIX_GHC_LIBDIR by default
-Date: Thu, 04 Jun 2020 13:56:58 +0000
-Message-ID: <40377.c638865980@nixpkgs.nixlore.dev>
-In-Reply-To: <40377@nixpkgs.nixlore.dev>
-References: <40377@nixpkgs.nixlore.dev>
+Subject: Re: virtual folders doesn't work on mate desktop
+Date: Thu, 04 Jun 2020 17:28:00 +0000
+Message-ID: <40331.c638996304@nixpkgs.nixlore.dev>
+In-Reply-To: <40331@nixpkgs.nixlore.dev>
+References: <40331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40377#issuecomment-638865980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40331#issuecomment-638996304
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
