@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request documentation of official support policy and release lifetime documentation
-Date: Thu, 04 Jun 2020 22:33:29 +0000
-Message-ID: <38631.c639152681@nixpkgs.nixlore.dev>
-In-Reply-To: <38631@nixpkgs.nixlore.dev>
-References: <38631@nixpkgs.nixlore.dev>
+Subject: Re: fetchzip does not set ownership / permissions on $out
+Date: Thu, 04 Jun 2020 22:33:31 +0000
+Message-ID: <38649.c639152700@nixpkgs.nixlore.dev>
+In-Reply-To: <38649@nixpkgs.nixlore.dev>
+References: <38649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38631#issuecomment-639152681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38649#issuecomment-639152700
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
