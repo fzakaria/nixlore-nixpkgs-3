@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build of bootstrap-stage0-binutils-wrapper, required for more or less every other package, fails due to failure to chmod things
-Date: Thu, 04 Jun 2020 11:37:02 +0000
-Message-ID: <41341.c638793934@nixpkgs.nixlore.dev>
-In-Reply-To: <41341@nixpkgs.nixlore.dev>
-References: <41341@nixpkgs.nixlore.dev>
+Subject: Re: Use 0.7 version of stackage2nix
+Date: Thu, 04 Jun 2020 11:37:03 +0000
+Message-ID: <41391.c638793937@nixpkgs.nixlore.dev>
+In-Reply-To: <41391@nixpkgs.nixlore.dev>
+References: <41391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41341#issuecomment-638793934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41391#issuecomment-638793937
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
