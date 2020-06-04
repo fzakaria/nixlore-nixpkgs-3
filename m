@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make shell-conduit depend on PATH
-Date: Thu, 04 Jun 2020 09:37:15 +0000
-Message-ID: <7305.c638738555@nixpkgs.nixlore.dev>
-In-Reply-To: <7305@nixpkgs.nixlore.dev>
-References: <7305@nixpkgs.nixlore.dev>
+Subject: Re: Make `ec2.metadata = true` by default
+Date: Thu, 04 Jun 2020 09:37:16 +0000
+Message-ID: <7115.c638738571@nixpkgs.nixlore.dev>
+In-Reply-To: <7115@nixpkgs.nixlore.dev>
+References: <7115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7305#issuecomment-638738555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7115#issuecomment-638738571
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
