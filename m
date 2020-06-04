@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild build-vm-with-bootloader fails
-Date: Thu, 04 Jun 2020 02:46:51 +0000
-Message-ID: <8666.c638569321@nixpkgs.nixlore.dev>
-In-Reply-To: <8666@nixpkgs.nixlore.dev>
-References: <8666@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container: wrong message for --show-trace
+Date: Thu, 04 Jun 2020 09:37:15 +0000
+Message-ID: <8970.c638738558@nixpkgs.nixlore.dev>
+In-Reply-To: <8970@nixpkgs.nixlore.dev>
+References: <8970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8666#issuecomment-638569321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8970#issuecomment-638738558
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
