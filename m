@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pypyPackages scripts are missing PYTHONPATH entries
-Date: Thu, 04 Jun 2020 09:36:55 +0000
-Message-ID: <15297.c638738374@nixpkgs.nixlore.dev>
-In-Reply-To: <15297@nixpkgs.nixlore.dev>
-References: <15297@nixpkgs.nixlore.dev>
+Subject: Re: fpm package does not depend on rpm
+Date: Thu, 04 Jun 2020 09:37:07 +0000
+Message-ID: <15177.c638738490@nixpkgs.nixlore.dev>
+In-Reply-To: <15177@nixpkgs.nixlore.dev>
+References: <15177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15297#issuecomment-638738374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15177#issuecomment-638738490
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
