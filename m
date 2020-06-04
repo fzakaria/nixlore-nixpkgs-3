@@ -1,15 +1,18 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 9.5.21 -> 9.5.22, 9.6.17 -> 9.6.18, 10.12 -> 10.13, 11.7 -> 11.8, 12.2 -> 12.3
-Date: Thu, 04 Jun 2020 01:39:09 +0000
-Message-ID: <87954.merged.1591234749@nixpkgs.nixlore.dev>
-In-Reply-To: <87954@nixpkgs.nixlore.dev>
-References: <87954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openorienteering-mapper: 0.9.2 -> 0.9.3
+Date: Thu, 04 Jun 2020 03:42:46 +0000
+Message-ID: <87950.c638584197@nixpkgs.nixlore.dev>
+In-Reply-To: <87950@nixpkgs.nixlore.dev>
+References: <87950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87954
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87950#issuecomment-638584197
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 818fa358c83864c654f5e4c4d842915e7eb30237.
+Result of `nixpkgs-review pr 87950` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- openorienteering-mapper
