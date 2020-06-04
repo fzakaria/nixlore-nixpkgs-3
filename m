@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Two users with shared home dir should not be allowed
-Date: Thu, 04 Jun 2020 23:33:32 +0000
-Message-ID: <37695.c639171062@nixpkgs.nixlore.dev>
-In-Reply-To: <37695@nixpkgs.nixlore.dev>
-References: <37695@nixpkgs.nixlore.dev>
+Subject: Re: spideroak-7.0.1 no longer builds
+Date: Thu, 04 Jun 2020 23:33:33 +0000
+Message-ID: <37629.c639171068@nixpkgs.nixlore.dev>
+In-Reply-To: <37629@nixpkgs.nixlore.dev>
+References: <37629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37695#issuecomment-639171062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37629#issuecomment-639171068
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
