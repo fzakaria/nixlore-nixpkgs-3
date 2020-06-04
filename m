@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screen tearing with DRI3 enabled on Intel
-Date: Wed, 03 Jun 2020 22:47:01 +0000
-Message-ID: <19231.c638500363@nixpkgs.nixlore.dev>
-In-Reply-To: <19231@nixpkgs.nixlore.dev>
-References: <19231@nixpkgs.nixlore.dev>
+Subject: Re: K3b doesn't work
+Date: Thu, 04 Jun 2020 02:46:46 +0000
+Message-ID: <19154.c638569284@nixpkgs.nixlore.dev>
+In-Reply-To: <19154@nixpkgs.nixlore.dev>
+References: <19154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19231#issuecomment-638500363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-638569284
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
