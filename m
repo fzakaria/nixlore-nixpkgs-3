@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packageOverrides cannot override findutils.
-Date: Thu, 04 Jun 2020 01:46:59 +0000
-Message-ID: <44810.c638552023@nixpkgs.nixlore.dev>
-In-Reply-To: <44810@nixpkgs.nixlore.dev>
-References: <44810@nixpkgs.nixlore.dev>
+Subject: Re: fetchurl throws implementation cannot deal with > 32-bit integers
+Date: Thu, 04 Jun 2020 01:47:00 +0000
+Message-ID: <44717.c638552028@nixpkgs.nixlore.dev>
+In-Reply-To: <44717@nixpkgs.nixlore.dev>
+References: <44717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44810#issuecomment-638552023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44717#issuecomment-638552028
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
