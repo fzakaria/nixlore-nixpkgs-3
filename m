@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchzip does not set ownership / permissions on $out
-Date: Thu, 04 Jun 2020 22:33:31 +0000
-Message-ID: <38649.c639152700@nixpkgs.nixlore.dev>
-In-Reply-To: <38649@nixpkgs.nixlore.dev>
-References: <38649@nixpkgs.nixlore.dev>
+Subject: Re: Google compute image build generating empty tarball on btrfs root fs
+Date: Thu, 04 Jun 2020 22:33:32 +0000
+Message-ID: <38608.c639152708@nixpkgs.nixlore.dev>
+In-Reply-To: <38608@nixpkgs.nixlore.dev>
+References: <38608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38649#issuecomment-639152700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38608#issuecomment-639152708
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
