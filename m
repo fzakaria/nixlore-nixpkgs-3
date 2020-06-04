@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Refactor Eclipse
-Date: Thu, 04 Jun 2020 10:37:03 +0000
-Message-ID: <38972.c638768022@nixpkgs.nixlore.dev>
-In-Reply-To: <38972@nixpkgs.nixlore.dev>
-References: <38972@nixpkgs.nixlore.dev>
+Subject: Re: plasma-workspace: pinned apps to taskmanager, when launched, have an additional launcher
+Date: Thu, 04 Jun 2020 10:37:12 +0000
+Message-ID: <38987.c638768091@nixpkgs.nixlore.dev>
+In-Reply-To: <38987@nixpkgs.nixlore.dev>
+References: <38987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38972#issuecomment-638768022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38987#issuecomment-638768091
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
