@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapCC should use buildPackages
-Date: Thu, 04 Jun 2020 05:56:57 +0000
-Message-ID: <42601.c638619488@nixpkgs.nixlore.dev>
-In-Reply-To: <42601@nixpkgs.nixlore.dev>
-References: <42601@nixpkgs.nixlore.dev>
+Subject: Re: Cannot log in using gdm to a GNOME3 session
+Date: Thu, 04 Jun 2020 05:56:58 +0000
+Message-ID: <42600.c638619492@nixpkgs.nixlore.dev>
+In-Reply-To: <42600@nixpkgs.nixlore.dev>
+References: <42600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42601#issuecomment-638619488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42600#issuecomment-638619492
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
