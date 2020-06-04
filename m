@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Cross Compiling Haskell Packages] Split `Setup` into a separate derivation.
-Date: Thu, 04 Jun 2020 23:33:26 +0000
-Message-ID: <37691.c639171018@nixpkgs.nixlore.dev>
-In-Reply-To: <37691@nixpkgs.nixlore.dev>
-References: <37691@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.tomahawk.x86_64-linux broken with qtkeychain 0.8.0
+Date: Thu, 04 Jun 2020 23:33:29 +0000
+Message-ID: <37746.c639171046@nixpkgs.nixlore.dev>
+In-Reply-To: <37746@nixpkgs.nixlore.dev>
+References: <37746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37691#issuecomment-639171018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37746#issuecomment-639171046
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
