@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shutter: can't export screenshots
-Date: Thu, 04 Jun 2020 13:56:36 +0000
-Message-ID: <39103.c638865709@nixpkgs.nixlore.dev>
-In-Reply-To: <39103@nixpkgs.nixlore.dev>
-References: <39103@nixpkgs.nixlore.dev>
+Subject: Re: mxnet lies about its version
+Date: Thu, 04 Jun 2020 13:56:40 +0000
+Message-ID: <39235.c638865767@nixpkgs.nixlore.dev>
+In-Reply-To: <39235@nixpkgs.nixlore.dev>
+References: <39235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39103#issuecomment-638865709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39235#issuecomment-638865767
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
