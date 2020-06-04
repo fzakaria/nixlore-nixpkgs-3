@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (18.03 & master) amarok-kf5 is broken.
-Date: Thu, 04 Jun 2020 10:37:23 +0000
-Message-ID: <38026.c638768199@nixpkgs.nixlore.dev>
-In-Reply-To: <38026@nixpkgs.nixlore.dev>
-References: <38026@nixpkgs.nixlore.dev>
+Subject: Re: terminus not found by fontconfig in 18.03
+Date: Thu, 04 Jun 2020 13:56:33 +0000
+Message-ID: <38017.c638865670@nixpkgs.nixlore.dev>
+In-Reply-To: <38017@nixpkgs.nixlore.dev>
+References: <38017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38026#issuecomment-638768199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38017#issuecomment-638865670
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
