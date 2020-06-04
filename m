@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using nerd-fonts to patch arbitrary fonts
-Date: Thu, 04 Jun 2020 02:46:41 +0000
-Message-ID: <44329.c638569256@nixpkgs.nixlore.dev>
-In-Reply-To: <44329@nixpkgs.nixlore.dev>
-References: <44329@nixpkgs.nixlore.dev>
+Subject: Re: GHCJS has a runtime dependency on GHC
+Date: Thu, 04 Jun 2020 02:46:42 +0000
+Message-ID: <44157.c638569259@nixpkgs.nixlore.dev>
+In-Reply-To: <44157@nixpkgs.nixlore.dev>
+References: <44157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44329#issuecomment-638569256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44157#issuecomment-638569259
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
