@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_IPFS:_cannot_change_owner_and_permissions_of_=E2=80=98/ipns?= =?utf-8?q?=E2=80=99?=
-Date: Thu, 04 Jun 2020 03:46:54 +0000
-Message-ID: <42672.c638585208@nixpkgs.nixlore.dev>
-In-Reply-To: <42672@nixpkgs.nixlore.dev>
-References: <42672@nixpkgs.nixlore.dev>
+Subject: Re: R example fails with ld: library not found for -liconv
+Date: Thu, 04 Jun 2020 03:46:55 +0000
+Message-ID: <42902.c638585212@nixpkgs.nixlore.dev>
+In-Reply-To: <42902@nixpkgs.nixlore.dev>
+References: <42902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42672#issuecomment-638585208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42902#issuecomment-638585212
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
