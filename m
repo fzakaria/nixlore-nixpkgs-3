@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systematize the error-prone stdenv bootstrapping dance
-Date: Thu, 04 Jun 2020 05:57:04 +0000
-Message-ID: <11486.c638619525@nixpkgs.nixlore.dev>
-In-Reply-To: <11486@nixpkgs.nixlore.dev>
-References: <11486@nixpkgs.nixlore.dev>
+Subject: Re: it seems jack1 cannot be used
+Date: Thu, 04 Jun 2020 05:57:09 +0000
+Message-ID: <11079.c638619551@nixpkgs.nixlore.dev>
+In-Reply-To: <11079@nixpkgs.nixlore.dev>
+References: <11079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11486#issuecomment-638619525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11079#issuecomment-638619551
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
