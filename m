@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: System switching overwrites user-set autorepeat
-Date: Thu, 04 Jun 2020 08:37:03 +0000
-Message-ID: <9364.c638701360@nixpkgs.nixlore.dev>
-In-Reply-To: <9364@nixpkgs.nixlore.dev>
-References: <9364@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: Add a better description to enable options.
+Date: Thu, 04 Jun 2020 19:43:24 +0000
+Message-ID: <9306.c639076094@nixpkgs.nixlore.dev>
+In-Reply-To: <9306@nixpkgs.nixlore.dev>
+References: <9306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9364#issuecomment-638701360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9306#issuecomment-639076094
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
