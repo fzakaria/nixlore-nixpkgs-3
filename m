@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bundlerEnv doesn't behave like most builders
-Date: Thu, 04 Jun 2020 09:36:53 +0000
-Message-ID: <16125.c638738352@nixpkgs.nixlore.dev>
-In-Reply-To: <16125@nixpkgs.nixlore.dev>
-References: <16125@nixpkgs.nixlore.dev>
+Subject: Re: build-support/release/functions.sh not all jar files have a manifest
+Date: Thu, 04 Jun 2020 09:36:54 +0000
+Message-ID: <16409.c638738361@nixpkgs.nixlore.dev>
+In-Reply-To: <16409@nixpkgs.nixlore.dev>
+References: <16409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16125#issuecomment-638738352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16409#issuecomment-638738361
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
