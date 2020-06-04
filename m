@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bumblebee: uses packages from wrong kernel?
-Date: Thu, 04 Jun 2020 22:33:16 +0000
-Message-ID: <35157.c639152592@nixpkgs.nixlore.dev>
-In-Reply-To: <35157@nixpkgs.nixlore.dev>
-References: <35157@nixpkgs.nixlore.dev>
+Subject: Re: does not have a valid signature for path
+Date: Thu, 04 Jun 2020 23:33:21 +0000
+Message-ID: <35509.c639170993@nixpkgs.nixlore.dev>
+In-Reply-To: <35509@nixpkgs.nixlore.dev>
+References: <35509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35157#issuecomment-639152592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35509#issuecomment-639170993
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
