@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get IntelliJ Idea suite of programs running on Darwin
-Date: Thu, 04 Jun 2020 11:37:09 +0000
-Message-ID: <24296.c638793976@nixpkgs.nixlore.dev>
-In-Reply-To: <24296@nixpkgs.nixlore.dev>
-References: <24296@nixpkgs.nixlore.dev>
+Subject: Re: nix-prefetch-url --unpack needs unzip or it fails
+Date: Thu, 04 Jun 2020 17:28:08 +0000
+Message-ID: <24213.c638996377@nixpkgs.nixlore.dev>
+In-Reply-To: <24213@nixpkgs.nixlore.dev>
+References: <24213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24296#issuecomment-638793976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24213#issuecomment-638996377
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
