@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: khelpcenter doesn't execute on a non-KDE system
-Date: Wed, 03 Jun 2020 22:47:00 +0000
-Message-ID: <47698.c638500358@nixpkgs.nixlore.dev>
-In-Reply-To: <47698@nixpkgs.nixlore.dev>
-References: <47698@nixpkgs.nixlore.dev>
+Subject: Re: security.wrappers should check if file exists
+Date: Thu, 04 Jun 2020 05:23:37 +0000
+Message-ID: <47839.c638609647@nixpkgs.nixlore.dev>
+In-Reply-To: <47839@nixpkgs.nixlore.dev>
+References: <47839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47698#issuecomment-638500358
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47839#issuecomment-638609647
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I'll get around to it.
