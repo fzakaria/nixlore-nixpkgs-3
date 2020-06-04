@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dia: hard to read captions using defaults
-Date: Thu, 04 Jun 2020 03:47:02 +0000
-Message-ID: <42906.c638585249@nixpkgs.nixlore.dev>
-In-Reply-To: <42906@nixpkgs.nixlore.dev>
-References: <42906@nixpkgs.nixlore.dev>
+Subject: Re: sbt-with-scala-native sets a version that isn't used
+Date: Thu, 04 Jun 2020 03:47:03 +0000
+Message-ID: <42895.c638585256@nixpkgs.nixlore.dev>
+In-Reply-To: <42895@nixpkgs.nixlore.dev>
+References: <42895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42906#issuecomment-638585249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42895#issuecomment-638585256
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
