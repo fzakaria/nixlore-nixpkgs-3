@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Teteros" <Teteros@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: When a local kernel build is needed, there needs to be a way to only build modules that are actually used.
-Date: Thu, 04 Jun 2020 08:37:27 +0000
-Message-ID: <17949.c638701673@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2020 17:00:07 +0000
+Message-ID: <17949.c638982239@nixpkgs.nixlore.dev>
 In-Reply-To: <17949@nixpkgs.nixlore.dev>
 References: <17949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17949#issuecomment-638701673
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17949#issuecomment-638982239
+X-GitHub-Login: Teteros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+Having an equivalent to what [modprobed-db](https://wiki.archlinux.org/index.php/Modprobed-db) does on Arch would save a lot of compile time so +1 to this.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Think as is you still have to figure out all modules you use by hand and pass them to `extraConfig` which is cumbersome and hard to maintain.
