@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to start xpra with `xpra start`
-Date: Thu, 04 Jun 2020 13:56:46 +0000
-Message-ID: <30822.c638865845@nixpkgs.nixlore.dev>
-In-Reply-To: <30822@nixpkgs.nixlore.dev>
-References: <30822@nixpkgs.nixlore.dev>
+Subject: Re: Names of Language Specific Packages (such as nodePackages)
+Date: Thu, 04 Jun 2020 19:43:33 +0000
+Message-ID: <30785.c639076164@nixpkgs.nixlore.dev>
+In-Reply-To: <30785@nixpkgs.nixlore.dev>
+References: <30785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30822#issuecomment-638865845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30785#issuecomment-639076164
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
