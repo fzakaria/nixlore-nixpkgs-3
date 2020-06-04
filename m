@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS manual should always use correct NixOS version
-Date: Thu, 04 Jun 2020 09:37:03 +0000
-Message-ID: <14946.c638738457@nixpkgs.nixlore.dev>
-In-Reply-To: <14946@nixpkgs.nixlore.dev>
-References: <14946@nixpkgs.nixlore.dev>
+Subject: Re: mysql: mysql postStart fails if initialScript and/or initialDatabases take too long
+Date: Thu, 04 Jun 2020 09:37:05 +0000
+Message-ID: <14730.c638738473@nixpkgs.nixlore.dev>
+In-Reply-To: <14730@nixpkgs.nixlore.dev>
+References: <14730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14946#issuecomment-638738457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14730#issuecomment-638738473
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
