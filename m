@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install --chroot option
-Date: Wed, 03 Jun 2020 17:47:02 +0000
-Message-ID: <34033.c638354831@nixpkgs.nixlore.dev>
-In-Reply-To: <34033@nixpkgs.nixlore.dev>
-References: <34033@nixpkgs.nixlore.dev>
+Subject: Re: Cannot boot with LVM + LUKS
+Date: Thu, 04 Jun 2020 10:37:14 +0000
+Message-ID: <33565.c638768114@nixpkgs.nixlore.dev>
+In-Reply-To: <33565@nixpkgs.nixlore.dev>
+References: <33565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34033#issuecomment-638354831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33565#issuecomment-638768114
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
