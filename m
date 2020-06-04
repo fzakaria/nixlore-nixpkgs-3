@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disable parallel building for backpack packages
-Date: Wed, 03 Jun 2020 23:47:07 +0000
-Message-ID: <46164.c638518500@nixpkgs.nixlore.dev>
-In-Reply-To: <46164@nixpkgs.nixlore.dev>
-References: <46164@nixpkgs.nixlore.dev>
+Subject: Re: Cannot copy a file with mode 0444 in runInLinuxVM
+Date: Thu, 04 Jun 2020 00:46:39 +0000
+Message-ID: <46094.c638534122@nixpkgs.nixlore.dev>
+In-Reply-To: <46094@nixpkgs.nixlore.dev>
+References: <46094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46164#issuecomment-638518500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46094#issuecomment-638534122
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
