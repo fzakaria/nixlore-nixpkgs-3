@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VisualVM has font issues
-Date: Thu, 04 Jun 2020 22:33:27 +0000
-Message-ID: <38793.c639152674@nixpkgs.nixlore.dev>
-In-Reply-To: <38793@nixpkgs.nixlore.dev>
-References: <38793@nixpkgs.nixlore.dev>
+Subject: Re: Request documentation of official support policy and release lifetime documentation
+Date: Thu, 04 Jun 2020 22:33:29 +0000
+Message-ID: <38631.c639152681@nixpkgs.nixlore.dev>
+In-Reply-To: <38631@nixpkgs.nixlore.dev>
+References: <38631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38793#issuecomment-639152674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38631#issuecomment-639152681
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
