@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `/etc/resolv.conf` generation broken in systemd containers
-Date: Wed, 03 Jun 2020 20:47:05 +0000
-Message-ID: <15164.c638452747@nixpkgs.nixlore.dev>
-In-Reply-To: <15164@nixpkgs.nixlore.dev>
-References: <15164@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.stack doesn't properly have network access (when run inside Docker)
+Date: Thu, 04 Jun 2020 00:46:58 +0000
+Message-ID: <15168.c638534227@nixpkgs.nixlore.dev>
+In-Reply-To: <15168@nixpkgs.nixlore.dev>
+References: <15168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15164#issuecomment-638452747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15168#issuecomment-638534227
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
