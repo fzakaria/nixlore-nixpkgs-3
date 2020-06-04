@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xalan-c: executable not added to PATH
-Date: Wed, 03 Jun 2020 22:46:45 +0000
-Message-ID: <18300.c638500259@nixpkgs.nixlore.dev>
-In-Reply-To: <18300@nixpkgs.nixlore.dev>
-References: <18300@nixpkgs.nixlore.dev>
+Subject: Re: Remove myEnvFun
+Date: Thu, 04 Jun 2020 02:46:57 +0000
+Message-ID: <18315.c638569356@nixpkgs.nixlore.dev>
+In-Reply-To: <18315@nixpkgs.nixlore.dev>
+References: <18315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18300#issuecomment-638500259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18315#issuecomment-638569356
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
