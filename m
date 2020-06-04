@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS is unable to boot when a disk fails to mount
-Date: Thu, 04 Jun 2020 02:46:47 +0000
-Message-ID: <32588.c638569292@nixpkgs.nixlore.dev>
-In-Reply-To: <32588@nixpkgs.nixlore.dev>
-References: <32588@nixpkgs.nixlore.dev>
+Subject: Re: bootstrap-tools needs to be updated
+Date: Thu, 04 Jun 2020 03:47:00 +0000
+Message-ID: <32782.c638585238@nixpkgs.nixlore.dev>
+In-Reply-To: <32782@nixpkgs.nixlore.dev>
+References: <32782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32588#issuecomment-638569292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32782#issuecomment-638585238
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
