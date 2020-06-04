@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -qaP lists package that doesn't appear in <nixpkgs>
-Date: Thu, 04 Jun 2020 03:46:57 +0000
-Message-ID: <40865.c638585226@nixpkgs.nixlore.dev>
-In-Reply-To: <40865@nixpkgs.nixlore.dev>
-References: <40865@nixpkgs.nixlore.dev>
+Subject: Re: dd-agent doesn't allow many config options
+Date: Thu, 04 Jun 2020 10:37:20 +0000
+Message-ID: <40980.c638768166@nixpkgs.nixlore.dev>
+In-Reply-To: <40980@nixpkgs.nixlore.dev>
+References: <40980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40865#issuecomment-638585226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40980#issuecomment-638768166
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
