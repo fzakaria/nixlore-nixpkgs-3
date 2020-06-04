@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-info "breaks" on missing NIX_PATH entries
-Date: Thu, 04 Jun 2020 00:46:48 +0000
-Message-ID: <45588.c638534174@nixpkgs.nixlore.dev>
-In-Reply-To: <45588@nixpkgs.nixlore.dev>
-References: <45588@nixpkgs.nixlore.dev>
+Subject: Re: Calf package does not set `LV2_PATH`
+Date: Thu, 04 Jun 2020 00:46:50 +0000
+Message-ID: <45663.c638534180@nixpkgs.nixlore.dev>
+In-Reply-To: <45663@nixpkgs.nixlore.dev>
+References: <45663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45588#issuecomment-638534174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45663#issuecomment-638534180
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
