@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add systemd unit boundBy option
-Date: Thu, 04 Jun 2020 02:46:50 +0000
-Message-ID: <43600.c638569313@nixpkgs.nixlore.dev>
-In-Reply-To: <43600@nixpkgs.nixlore.dev>
-References: <43600@nixpkgs.nixlore.dev>
+Subject: Re: notmuch and bindings to ruby
+Date: Thu, 04 Jun 2020 02:46:55 +0000
+Message-ID: <43965.c638569346@nixpkgs.nixlore.dev>
+In-Reply-To: <43965@nixpkgs.nixlore.dev>
+References: <43965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43600#issuecomment-638569313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43965#issuecomment-638569346
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
