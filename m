@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: busybox in bootstrap-tools doesn't work in WSL
-Date: Wed, 03 Jun 2020 20:46:43 +0000
-Message-ID: <24954.c638452563@nixpkgs.nixlore.dev>
-In-Reply-To: <24954@nixpkgs.nixlore.dev>
-References: <24954@nixpkgs.nixlore.dev>
+Subject: Re: document distributed builds and add test case
+Date: Thu, 04 Jun 2020 11:37:17 +0000
+Message-ID: <24914.c638794032@nixpkgs.nixlore.dev>
+In-Reply-To: <24914@nixpkgs.nixlore.dev>
+References: <24914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24954#issuecomment-638452563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24914#issuecomment-638794032
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
