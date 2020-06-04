@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A way to build updated VMs for other distros
-Date: Thu, 04 Jun 2020 09:37:00 +0000
-Message-ID: <12807.c638738423@nixpkgs.nixlore.dev>
-In-Reply-To: <12807@nixpkgs.nixlore.dev>
-References: <12807@nixpkgs.nixlore.dev>
+Subject: Re: Document conventions around environment.systemPackages
+Date: Thu, 04 Jun 2020 09:37:08 +0000
+Message-ID: <12575.c638738499@nixpkgs.nixlore.dev>
+In-Reply-To: <12575@nixpkgs.nixlore.dev>
+References: <12575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12807#issuecomment-638738423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12575#issuecomment-638738499
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
