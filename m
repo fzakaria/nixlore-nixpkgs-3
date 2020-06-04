@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc842 needs update to criterion_1_4_1_0
-Date: Thu, 04 Jun 2020 11:37:22 +0000
-Message-ID: <41053.c638794072@nixpkgs.nixlore.dev>
-In-Reply-To: <41053@nixpkgs.nixlore.dev>
-References: <41053@nixpkgs.nixlore.dev>
+Subject: Re: dd-agent doesn't allow many config options
+Date: Thu, 04 Jun 2020 12:29:04 +0000
+Message-ID: <40980.c638816721@nixpkgs.nixlore.dev>
+In-Reply-To: <40980@nixpkgs.nixlore.dev>
+References: <40980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41053#issuecomment-638794072
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40980#issuecomment-638816721
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Fixed in #40399.
