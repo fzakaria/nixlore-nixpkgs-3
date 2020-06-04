@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meson does not set rpath for non-pkg-config dependencies
-Date: Thu, 04 Jun 2020 03:46:44 +0000
-Message-ID: <43546.c638585156@nixpkgs.nixlore.dev>
-In-Reply-To: <43546@nixpkgs.nixlore.dev>
-References: <43546@nixpkgs.nixlore.dev>
+Subject: Re: openssh: MACs or Ciphers can't get overwritten (on 18.03)
+Date: Thu, 04 Jun 2020 03:46:48 +0000
+Message-ID: <43294.c638585173@nixpkgs.nixlore.dev>
+In-Reply-To: <43294@nixpkgs.nixlore.dev>
+References: <43294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43546#issuecomment-638585156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43294#issuecomment-638585173
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
