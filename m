@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: module openvpn: Document @-symbol usage in ExecStart
-Date: Thu, 04 Jun 2020 01:47:08 +0000
-Message-ID: <44374.c638552069@nixpkgs.nixlore.dev>
-In-Reply-To: <44374@nixpkgs.nixlore.dev>
-References: <44374@nixpkgs.nixlore.dev>
+Subject: Re: [bug]datadog v5: custom checks not idempotent
+Date: Thu, 04 Jun 2020 02:46:39 +0000
+Message-ID: <44362.c638569241@nixpkgs.nixlore.dev>
+In-Reply-To: <44362@nixpkgs.nixlore.dev>
+References: <44362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44374#issuecomment-638552069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44362#issuecomment-638569241
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
