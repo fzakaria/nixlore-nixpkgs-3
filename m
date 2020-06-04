@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.gi-gtk doesn't seem to build documentation for the generated bindings
-Date: Thu, 04 Jun 2020 02:47:04 +0000
-Message-ID: <43640.c638569389@nixpkgs.nixlore.dev>
-In-Reply-To: <43640@nixpkgs.nixlore.dev>
-References: <43640@nixpkgs.nixlore.dev>
+Subject: Re: <nixpkgs-overlays> fails when it points to a file.
+Date: Thu, 04 Jun 2020 02:47:05 +0000
+Message-ID: <43636.c638569397@nixpkgs.nixlore.dev>
+In-Reply-To: <43636@nixpkgs.nixlore.dev>
+References: <43636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43640#issuecomment-638569389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43636#issuecomment-638569397
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
