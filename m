@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Calf package does not set `LV2_PATH`
-Date: Thu, 04 Jun 2020 00:46:50 +0000
-Message-ID: <45663.c638534180@nixpkgs.nixlore.dev>
-In-Reply-To: <45663@nixpkgs.nixlore.dev>
-References: <45663@nixpkgs.nixlore.dev>
+Subject: Re: Use nix 2.0 commands in nixos-rebuild
+Date: Thu, 04 Jun 2020 00:46:51 +0000
+Message-ID: <45595.c638534187@nixpkgs.nixlore.dev>
+In-Reply-To: <45595@nixpkgs.nixlore.dev>
+References: <45595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45663#issuecomment-638534180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45595#issuecomment-638534187
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
