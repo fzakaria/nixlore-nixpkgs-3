@@ -1,25 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rssh: chroot() failed, 2: Operation not permitted
-Date: Wed, 03 Jun 2020 21:47:00 +0000
-Message-ID: <34654.c638478876@nixpkgs.nixlore.dev>
-In-Reply-To: <34654@nixpkgs.nixlore.dev>
-References: <34654@nixpkgs.nixlore.dev>
+Subject: Re: automatically download virtualbox oracle extpack if allowUnfree = true
+Date: Thu, 04 Jun 2020 01:19:45 +0000
+Message-ID: <34796.c638543853@nixpkgs.nixlore.dev>
+In-Reply-To: <34796@nixpkgs.nixlore.dev>
+References: <34796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34654#issuecomment-638478876
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34796#issuecomment-638543853
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+This PR was originally about updating the virtualbox derivation so the extpack could be downloaded automatically.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
+This was implemented in #44896.
 
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+flokli was also [talking](https://github.com/NixOS/nixpkgs/issues/34796#issuecomment-406372825) about modifying the virtualbox derivation so that it doesn't have to be rebuilt when you enable the extpack.  This hasn't been implemented yet.
