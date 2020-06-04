@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `writeTextFile` fails when building for a different platform
-Date: Thu, 04 Jun 2020 19:43:14 +0000
-Message-ID: <39664.c639075991@nixpkgs.nixlore.dev>
-In-Reply-To: <39664@nixpkgs.nixlore.dev>
-References: <39664@nixpkgs.nixlore.dev>
+Subject: Re: liferea: settings not saved
+Date: Thu, 04 Jun 2020 19:43:15 +0000
+Message-ID: <39650.c639075997@nixpkgs.nixlore.dev>
+In-Reply-To: <39650@nixpkgs.nixlore.dev>
+References: <39650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39664#issuecomment-639075991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39650#issuecomment-639075997
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
