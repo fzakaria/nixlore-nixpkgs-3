@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Terraforming
-Date: Wed, 03 Jun 2020 20:46:58 +0000
-Message-ID: <35673.c638452694@nixpkgs.nixlore.dev>
-In-Reply-To: <35673@nixpkgs.nixlore.dev>
-References: <35673@nixpkgs.nixlore.dev>
+Subject: Re: gpsd 3.17
+Date: Thu, 04 Jun 2020 05:56:48 +0000
+Message-ID: <35604.c638619427@nixpkgs.nixlore.dev>
+In-Reply-To: <35604@nixpkgs.nixlore.dev>
+References: <35604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35673#issuecomment-638452694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35604#issuecomment-638619427
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
