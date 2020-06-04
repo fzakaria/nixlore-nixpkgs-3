@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jre requiring X11 on OSX
-Date: Thu, 04 Jun 2020 09:36:58 +0000
-Message-ID: <14163.c638738410@nixpkgs.nixlore.dev>
-In-Reply-To: <14163@nixpkgs.nixlore.dev>
-References: <14163@nixpkgs.nixlore.dev>
+Subject: Re: Unexpected binary substitution of a leaf package with binary caches disabled
+Date: Thu, 04 Jun 2020 09:37:02 +0000
+Message-ID: <14201.c638738443@nixpkgs.nixlore.dev>
+In-Reply-To: <14201@nixpkgs.nixlore.dev>
+References: <14201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14163#issuecomment-638738410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14201#issuecomment-638738443
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
