@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Autoconf/m4 dependency error when using local nixpkgs
-Date: Wed, 03 Jun 2020 19:46:49 +0000
-Message-ID: <40782.c638423449@nixpkgs.nixlore.dev>
-In-Reply-To: <40782@nixpkgs.nixlore.dev>
-References: <40782@nixpkgs.nixlore.dev>
+Subject: Re: (Important) ib-tws: out of date
+Date: Thu, 04 Jun 2020 02:46:54 +0000
+Message-ID: <40784.c638569339@nixpkgs.nixlore.dev>
+In-Reply-To: <40784@nixpkgs.nixlore.dev>
+References: <40784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40782#issuecomment-638423449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40784#issuecomment-638569339
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
