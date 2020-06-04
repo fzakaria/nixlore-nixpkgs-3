@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document makeWrapper's --prefix
-Date: Thu, 04 Jun 2020 00:46:56 +0000
-Message-ID: <26999.c638534210@nixpkgs.nixlore.dev>
-In-Reply-To: <26999@nixpkgs.nixlore.dev>
-References: <26999@nixpkgs.nixlore.dev>
+Subject: Re: nix-prefetch-git doesn't provide correct hash if submodules are in use
+Date: Thu, 04 Jun 2020 01:46:47 +0000
+Message-ID: <27033.c638551963@nixpkgs.nixlore.dev>
+In-Reply-To: <27033@nixpkgs.nixlore.dev>
+References: <27033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26999#issuecomment-638534210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27033#issuecomment-638551963
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
