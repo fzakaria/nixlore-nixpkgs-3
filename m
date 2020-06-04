@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kalarm cannot play an mp3 file
-Date: Thu, 04 Jun 2020 01:46:43 +0000
-Message-ID: <43727.c638551946@nixpkgs.nixlore.dev>
-In-Reply-To: <43727@nixpkgs.nixlore.dev>
-References: <43727@nixpkgs.nixlore.dev>
+Subject: Re: Add missing version numbers
+Date: Thu, 04 Jun 2020 01:46:56 +0000
+Message-ID: <43717.c638552008@nixpkgs.nixlore.dev>
+In-Reply-To: <43717@nixpkgs.nixlore.dev>
+References: <43717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43727#issuecomment-638551946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43717#issuecomment-638552008
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
