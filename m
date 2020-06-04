@@ -1,29 +1,25 @@
-From: "dukc" <dukc@users.noreply.github.com>
+From: "david-sawatzke" <david-sawatzke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start FreeCAD on Debian
-Date: Wed, 03 Jun 2020 21:22:21 +0000
-Message-ID: <73725.c638469142@nixpkgs.nixlore.dev>
-In-Reply-To: <73725@nixpkgs.nixlore.dev>
-References: <73725@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mu editor
+Date: Thu, 04 Jun 2020 23:53:08 +0000
+Message-ID: <73975.c639178216@nixpkgs.nixlore.dev>
+In-Reply-To: <73975@nixpkgs.nixlore.dev>
+References: <73975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73725#issuecomment-638469142
-X-GitHub-Login: dukc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73975#issuecomment-639178216
+X-GitHub-Login: david-sawatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> More or less as expected, you have a newer and more advanced system `fonts.conf` than our Fontconfig packages knows how to handle.
-> 
-> You could try setting `$FONTCONFIG_FILE` to point to the output of building something like
-> 
-> ```
-> makeFontsConf {
->       fontDirectories = [
->         carlito dejavu_fonts
->         freefont_ttf xorg.fontmiscmisc
->         liberation_ttf_v1liberation_ttf_v2
->       ];
->     }
-> ```
+I've continued @das-g work at https://github.com/david-sawatzke/nixpkgs/tree/mu-editor-init, with some copy-pasta for pyqtchart, but it seems the python qscintilla package contains PyQt5?
+```
+pythonCatchConflictsPhase
+Found duplicated packages in closure for dependency 'PyQt5':
+  PyQt5 5.14.2 (/nix/store/viyh6yf9gjs4a55kyainh3d3vash3k0w-python3.7-PyQt5-5.14.2/lib/python3.7/site-packages)
+  PyQt5 5.14.2 (/nix/store/bs29a9abcdkrk9damk8dac9zniagvljh-python3.7-qscintilla-2.11.2/lib/python3.7/site-packages)
+```
+If that's fixed mu *may* even work, but I wouldn't count on it and it needs some cleanup work.
+@lsix Is there a reason python3Packages.qscintilla-qt5 include PyQt5? 
 
-I am also having the problem this issue is about. Can somebody provide a complete `.nix` file that'll execute the above command, along with the `nix-env` invocation for it? For a beginner like me it'll take trial and error to figure it out otherwise.
+It seems the PyQt5 tree is mirrored with `lndir` for qscintilla-qt5
