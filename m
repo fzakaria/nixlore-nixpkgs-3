@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building a go package with local imports
-Date: Thu, 04 Jun 2020 13:56:38 +0000
-Message-ID: <40756.c638865742@nixpkgs.nixlore.dev>
-In-Reply-To: <40756@nixpkgs.nixlore.dev>
-References: <40756@nixpkgs.nixlore.dev>
+Subject: Re: lolcat clashes with travis
+Date: Thu, 04 Jun 2020 13:56:41 +0000
+Message-ID: <40674.c638865779@nixpkgs.nixlore.dev>
+In-Reply-To: <40674@nixpkgs.nixlore.dev>
+References: <40674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40756#issuecomment-638865742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40674#issuecomment-638865779
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
