@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx module: recommendedProxySettings has no rationale in source code
-Date: Thu, 04 Jun 2020 01:46:58 +0000
-Message-ID: <44816.c638552019@nixpkgs.nixlore.dev>
-In-Reply-To: <44816@nixpkgs.nixlore.dev>
-References: <44816@nixpkgs.nixlore.dev>
+Subject: Re: packageOverrides cannot override findutils.
+Date: Thu, 04 Jun 2020 01:46:59 +0000
+Message-ID: <44810.c638552023@nixpkgs.nixlore.dev>
+In-Reply-To: <44810@nixpkgs.nixlore.dev>
+References: <44810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44816#issuecomment-638552019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44810#issuecomment-638552023
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
