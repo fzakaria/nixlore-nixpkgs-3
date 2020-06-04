@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: base-noprelude needs to track the version of base
-Date: Thu, 04 Jun 2020 17:28:24 +0000
-Message-ID: <39741.c638996517@nixpkgs.nixlore.dev>
-In-Reply-To: <39741@nixpkgs.nixlore.dev>
-References: <39741@nixpkgs.nixlore.dev>
+Subject: Re: Revisit how vm-tools load modules
+Date: Thu, 04 Jun 2020 17:28:25 +0000
+Message-ID: <39967.c638996527@nixpkgs.nixlore.dev>
+In-Reply-To: <39967@nixpkgs.nixlore.dev>
+References: <39967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39741#issuecomment-638996517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39967#issuecomment-638996527
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
