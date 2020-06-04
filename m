@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-modules/lib: doJailbreak mangles `license-files` field
-Date: Thu, 04 Jun 2020 03:46:47 +0000
-Message-ID: <41857.c638585164@nixpkgs.nixlore.dev>
-In-Reply-To: <41857@nixpkgs.nixlore.dev>
-References: <41857@nixpkgs.nixlore.dev>
+Subject: Re: No way to pass cabal2nix arguments to callCabal2nix
+Date: Thu, 04 Jun 2020 03:47:05 +0000
+Message-ID: <42051.c638585261@nixpkgs.nixlore.dev>
+In-Reply-To: <42051@nixpkgs.nixlore.dev>
+References: <42051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41857#issuecomment-638585164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42051#issuecomment-638585261
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
