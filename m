@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Secure NFS configuration
-Date: Wed, 03 Jun 2020 21:46:50 +0000
-Message-ID: <14785.c638478805@nixpkgs.nixlore.dev>
-In-Reply-To: <14785@nixpkgs.nixlore.dev>
-References: <14785@nixpkgs.nixlore.dev>
+Subject: Re: A sensible config.cache in our stdenv to speed up autoconf builds?
+Date: Thu, 04 Jun 2020 05:57:08 +0000
+Message-ID: <14586.c638619546@nixpkgs.nixlore.dev>
+In-Reply-To: <14586@nixpkgs.nixlore.dev>
+References: <14586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14785#issuecomment-638478805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14586#issuecomment-638619546
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
