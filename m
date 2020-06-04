@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Horizontal lines displayed in Konsole
-Date: Wed, 03 Jun 2020 23:46:59 +0000
-Message-ID: <32889.c638518454@nixpkgs.nixlore.dev>
-In-Reply-To: <32889@nixpkgs.nixlore.dev>
-References: <32889@nixpkgs.nixlore.dev>
+Subject: Re: GHCJS: no Cabal in the global package database
+Date: Thu, 04 Jun 2020 00:47:02 +0000
+Message-ID: <32847.c638534245@nixpkgs.nixlore.dev>
+In-Reply-To: <32847@nixpkgs.nixlore.dev>
+References: <32847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32889#issuecomment-638518454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32847#issuecomment-638534245
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
