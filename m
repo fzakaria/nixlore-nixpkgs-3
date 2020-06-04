@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multimc does not create a system menu entry/.desktop file
-Date: Thu, 04 Jun 2020 03:47:06 +0000
-Message-ID: <42784.c638585268@nixpkgs.nixlore.dev>
-In-Reply-To: <42784@nixpkgs.nixlore.dev>
-References: <42784@nixpkgs.nixlore.dev>
+Subject: Re: [Feature Request] more helpful *Phase function in nix-shell?
+Date: Thu, 04 Jun 2020 03:47:07 +0000
+Message-ID: <42835.c638585270@nixpkgs.nixlore.dev>
+In-Reply-To: <42835@nixpkgs.nixlore.dev>
+References: <42835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42784#issuecomment-638585268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42835#issuecomment-638585270
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
