@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsPackagesNg doesn't seem to install bin folder
-Date: Thu, 04 Jun 2020 03:46:40 +0000
-Message-ID: <43521.c638585141@nixpkgs.nixlore.dev>
-In-Reply-To: <43521@nixpkgs.nixlore.dev>
-References: <43521@nixpkgs.nixlore.dev>
+Subject: Re: Meson does not set rpath for non-pkg-config dependencies
+Date: Thu, 04 Jun 2020 03:46:44 +0000
+Message-ID: <43546.c638585156@nixpkgs.nixlore.dev>
+In-Reply-To: <43546@nixpkgs.nixlore.dev>
+References: <43546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43521#issuecomment-638585141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43546#issuecomment-638585156
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
