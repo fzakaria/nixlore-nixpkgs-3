@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stack (haskell tool) docker fails on nixos
-Date: Thu, 04 Jun 2020 00:47:06 +0000
-Message-ID: <44120.c638534264@nixpkgs.nixlore.dev>
-In-Reply-To: <44120@nixpkgs.nixlore.dev>
-References: <44120@nixpkgs.nixlore.dev>
+Subject: Re: virtual interface inside container is not created
+Date: Thu, 04 Jun 2020 01:47:04 +0000
+Message-ID: <44545.c638552050@nixpkgs.nixlore.dev>
+In-Reply-To: <44545@nixpkgs.nixlore.dev>
+References: <44545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44120#issuecomment-638534264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44545#issuecomment-638552050
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
