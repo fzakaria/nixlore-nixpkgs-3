@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't use Haskell stack to create a new project on Ubuntu
-Date: Wed, 03 Jun 2020 19:46:51 +0000
-Message-ID: <39296.c638423463@nixpkgs.nixlore.dev>
-In-Reply-To: <39296@nixpkgs.nixlore.dev>
-References: <39296@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-*-plugin icon-theme.cache problems
+Date: Thu, 04 Jun 2020 02:46:49 +0000
+Message-ID: <39057.c638569310@nixpkgs.nixlore.dev>
+In-Reply-To: <39057@nixpkgs.nixlore.dev>
+References: <39057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39296#issuecomment-638423463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39057#issuecomment-638569310
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
