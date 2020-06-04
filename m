@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK/QT themes section of manual is out of date
-Date: Wed, 03 Jun 2020 17:46:47 +0000
-Message-ID: <36771.c638354527@nixpkgs.nixlore.dev>
-In-Reply-To: <36771@nixpkgs.nixlore.dev>
-References: <36771@nixpkgs.nixlore.dev>
+Subject: Re: NixOS module renames break expected failure upon setting nonexistent options
+Date: Thu, 04 Jun 2020 00:46:47 +0000
+Message-ID: <36590.c638534168@nixpkgs.nixlore.dev>
+In-Reply-To: <36590@nixpkgs.nixlore.dev>
+References: <36590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36771#issuecomment-638354527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36590#issuecomment-638534168
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
