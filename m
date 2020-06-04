@@ -1,25 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.xorg should use newScope
-Date: Thu, 04 Jun 2020 11:37:17 +0000
-Message-ID: <41154.c638794028@nixpkgs.nixlore.dev>
-In-Reply-To: <41154@nixpkgs.nixlore.dev>
-References: <41154@nixpkgs.nixlore.dev>
+Subject: Re: Add an option to set GRUB keyboard layout
+Date: Thu, 04 Jun 2020 11:45:54 +0000
+Message-ID: <41247.c638797562@nixpkgs.nixlore.dev>
+In-Reply-To: <41247@nixpkgs.nixlore.dev>
+References: <41247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41154#issuecomment-638794028
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41247#issuecomment-638797562
+X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I'd still love this feature.
+I'll try to come up with a solution now that my nix-fu is a bit better.
