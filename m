@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.category fails to build
-Date: Thu, 04 Jun 2020 01:46:46 +0000
-Message-ID: <44565.c638551957@nixpkgs.nixlore.dev>
-In-Reply-To: <44565@nixpkgs.nixlore.dev>
-References: <44565@nixpkgs.nixlore.dev>
+Subject: Re: zswap: loading modules to late
+Date: Thu, 04 Jun 2020 01:46:52 +0000
+Message-ID: <44901.c638551987@nixpkgs.nixlore.dev>
+In-Reply-To: <44901@nixpkgs.nixlore.dev>
+References: <44901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44565#issuecomment-638551957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44901#issuecomment-638551987
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
