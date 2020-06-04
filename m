@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/firewall: incorrect reverse path filter rules for macvlan interfaces
-Date: Thu, 04 Jun 2020 00:46:42 +0000
-Message-ID: <45944.c638534144@nixpkgs.nixlore.dev>
-In-Reply-To: <45944@nixpkgs.nixlore.dev>
-References: <45944@nixpkgs.nixlore.dev>
+Subject: Re: nix-info "breaks" on missing NIX_PATH entries
+Date: Thu, 04 Jun 2020 00:46:48 +0000
+Message-ID: <45588.c638534174@nixpkgs.nixlore.dev>
+In-Reply-To: <45588@nixpkgs.nixlore.dev>
+References: <45588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45944#issuecomment-638534144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45588#issuecomment-638534174
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
