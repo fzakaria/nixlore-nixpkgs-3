@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Job nixpkgs:trunk:haskellPackages.async_2_2_1.x86_64-linux doesn't exist.
-Date: Thu, 04 Jun 2020 11:36:57 +0000
-Message-ID: <41524.c638793888@nixpkgs.nixlore.dev>
-In-Reply-To: <41524@nixpkgs.nixlore.dev>
-References: <41524@nixpkgs.nixlore.dev>
+Subject: Re: i965: Failed to submit batchbuffer: Input/output error
+Date: Thu, 04 Jun 2020 11:36:59 +0000
+Message-ID: <41428.c638793907@nixpkgs.nixlore.dev>
+In-Reply-To: <41428@nixpkgs.nixlore.dev>
+References: <41428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41524#issuecomment-638793888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41428#issuecomment-638793907
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
