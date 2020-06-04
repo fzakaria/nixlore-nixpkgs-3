@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker doesn't use apparmor when enabled
-Date: Thu, 04 Jun 2020 02:46:58 +0000
-Message-ID: <22953.c638569360@nixpkgs.nixlore.dev>
-In-Reply-To: <22953@nixpkgs.nixlore.dev>
-References: <22953@nixpkgs.nixlore.dev>
+Subject: Re: Inconsistent and sprawly NixOS image/system builder scripts
+Date: Thu, 04 Jun 2020 03:46:53 +0000
+Message-ID: <23052.c638585204@nixpkgs.nixlore.dev>
+In-Reply-To: <23052@nixpkgs.nixlore.dev>
+References: <23052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22953#issuecomment-638569360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23052#issuecomment-638585204
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
