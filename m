@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HAProxy and Lua integration not working quite right
-Date: Wed, 03 Jun 2020 23:46:40 +0000
-Message-ID: <29624.c638518343@nixpkgs.nixlore.dev>
-In-Reply-To: <29624@nixpkgs.nixlore.dev>
-References: <29624@nixpkgs.nixlore.dev>
+Subject: Re: hdf5 pulls in gcc-wrapper
+Date: Thu, 04 Jun 2020 01:46:39 +0000
+Message-ID: <29889.c638551928@nixpkgs.nixlore.dev>
+In-Reply-To: <29889@nixpkgs.nixlore.dev>
+References: <29889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29624#issuecomment-638518343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29889#issuecomment-638551928
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
