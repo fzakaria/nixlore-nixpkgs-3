@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nikola copy read-only files from nix-store and fails then overwriting them
-Date: Thu, 04 Jun 2020 02:47:02 +0000
-Message-ID: <43685.c638569378@nixpkgs.nixlore.dev>
-In-Reply-To: <43685@nixpkgs.nixlore.dev>
-References: <43685@nixpkgs.nixlore.dev>
+Subject: Re: create nixos-container run on redhat 6?
+Date: Thu, 04 Jun 2020 02:47:03 +0000
+Message-ID: <43671.c638569382@nixpkgs.nixlore.dev>
+In-Reply-To: <43671@nixpkgs.nixlore.dev>
+References: <43671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43685#issuecomment-638569378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43671#issuecomment-638569382
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
