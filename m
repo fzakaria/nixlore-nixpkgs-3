@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Compile kernel modules with the same hardening settings as the kernel
-Date: Thu, 04 Jun 2020 05:56:56 +0000
-Message-ID: <42607.c638619482@nixpkgs.nixlore.dev>
-In-Reply-To: <42607@nixpkgs.nixlore.dev>
-References: <42607@nixpkgs.nixlore.dev>
+Subject: Re: wrapCC should use buildPackages
+Date: Thu, 04 Jun 2020 05:56:57 +0000
+Message-ID: <42601.c638619488@nixpkgs.nixlore.dev>
+In-Reply-To: <42601@nixpkgs.nixlore.dev>
+References: <42601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42607#issuecomment-638619482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42601#issuecomment-638619488
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
