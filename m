@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: passwd doesn't set the password in the installer.
-Date: Tue, 02 Jun 2020 07:10:58 +0000
-Message-ID: <7489.c637338450@nixpkgs.nixlore.dev>
-In-Reply-To: <7489@nixpkgs.nixlore.dev>
-References: <7489@nixpkgs.nixlore.dev>
+Subject: Re: A mechanism to run containers on different "channels" from their hosts
+Date: Thu, 04 Jun 2020 08:37:24 +0000
+Message-ID: <7467.c638701620@nixpkgs.nixlore.dev>
+In-Reply-To: <7467@nixpkgs.nixlore.dev>
+References: <7467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7489#issuecomment-637338450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7467#issuecomment-638701620
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
