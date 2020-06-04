@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building Go 1.6 packages depends on Go 1.7
-Date: Thu, 04 Jun 2020 08:37:20 +0000
-Message-ID: <18224.c638701569@nixpkgs.nixlore.dev>
-In-Reply-To: <18224@nixpkgs.nixlore.dev>
-References: <18224@nixpkgs.nixlore.dev>
+Subject: Re: cannot render: echo "\ue0b0 \ue0a0"
+Date: Thu, 04 Jun 2020 08:37:25 +0000
+Message-ID: <18167.c638701633@nixpkgs.nixlore.dev>
+In-Reply-To: <18167@nixpkgs.nixlore.dev>
+References: <18167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18224#issuecomment-638701569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18167#issuecomment-638701633
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
