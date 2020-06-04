@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tt-rss: Postgres database connection fails
-Date: Thu, 04 Jun 2020 13:56:54 +0000
-Message-ID: <40437.c638865938@nixpkgs.nixlore.dev>
-In-Reply-To: <40437@nixpkgs.nixlore.dev>
-References: <40437@nixpkgs.nixlore.dev>
+Subject: Re: X fails when using networkmanager or pulseaudio
+Date: Thu, 04 Jun 2020 13:56:55 +0000
+Message-ID: <40389.c638865945@nixpkgs.nixlore.dev>
+In-Reply-To: <40389@nixpkgs.nixlore.dev>
+References: <40389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40437#issuecomment-638865938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40389#issuecomment-638865945
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
