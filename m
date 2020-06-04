@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-*-plugin icon-theme.cache problems
-Date: Thu, 04 Jun 2020 02:46:49 +0000
-Message-ID: <39057.c638569310@nixpkgs.nixlore.dev>
-In-Reply-To: <39057@nixpkgs.nixlore.dev>
-References: <39057@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell: no longer parses a `.drv` file
+Date: Thu, 04 Jun 2020 11:37:14 +0000
+Message-ID: <39319.c638794008@nixpkgs.nixlore.dev>
+In-Reply-To: <39319@nixpkgs.nixlore.dev>
+References: <39319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39057#issuecomment-638569310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39319#issuecomment-638794008
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
