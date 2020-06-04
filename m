@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: generic-haskell-builder: Overridden Cabal package to be used by Setup.hs is ignored
-Date: Tue, 02 Jun 2020 20:10:40 +0000
-Message-ID: <43849.c637779375@nixpkgs.nixlore.dev>
-In-Reply-To: <43849@nixpkgs.nixlore.dev>
-References: <43849@nixpkgs.nixlore.dev>
+Subject: Re: kalarm cannot play an mp3 file
+Date: Thu, 04 Jun 2020 01:46:43 +0000
+Message-ID: <43727.c638551946@nixpkgs.nixlore.dev>
+In-Reply-To: <43727@nixpkgs.nixlore.dev>
+References: <43727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43849#issuecomment-637779375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43727#issuecomment-638551946
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
