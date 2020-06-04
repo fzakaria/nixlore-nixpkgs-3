@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disabling x11-ssh-askpass while still using Xserver
-Date: Thu, 04 Jun 2020 19:43:26 +0000
-Message-ID: <25290.c639076114@nixpkgs.nixlore.dev>
-In-Reply-To: <25290@nixpkgs.nixlore.dev>
-References: <25290@nixpkgs.nixlore.dev>
+Subject: Re: Add channel-critical tests for all display managers
+Date: Thu, 04 Jun 2020 23:33:18 +0000
+Message-ID: <25131.c639170979@nixpkgs.nixlore.dev>
+In-Reply-To: <25131@nixpkgs.nixlore.dev>
+References: <25131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25290#issuecomment-639076114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25131#issuecomment-639170979
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
