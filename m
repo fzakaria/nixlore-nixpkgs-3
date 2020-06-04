@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add speechd module
-Date: Thu, 04 Jun 2020 19:43:21 +0000
-Message-ID: <39500.c639076067@nixpkgs.nixlore.dev>
-In-Reply-To: <39500@nixpkgs.nixlore.dev>
-References: <39500@nixpkgs.nixlore.dev>
+Subject: Re: (really) Package ibtool
+Date: Thu, 04 Jun 2020 19:43:24 +0000
+Message-ID: <39433.c639076092@nixpkgs.nixlore.dev>
+In-Reply-To: <39433@nixpkgs.nixlore.dev>
+References: <39433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39500#issuecomment-639076067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39433#issuecomment-639076092
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
