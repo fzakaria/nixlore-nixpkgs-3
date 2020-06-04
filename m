@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't run second Xorg session: Error compiling keymap (server-1)
-Date: Thu, 04 Jun 2020 10:37:09 +0000
-Message-ID: <16472.c638768069@nixpkgs.nixlore.dev>
-In-Reply-To: <16472@nixpkgs.nixlore.dev>
-References: <16472@nixpkgs.nixlore.dev>
+Subject: Re: OCaml findlib doesn't install topfind
+Date: Thu, 04 Jun 2020 22:33:26 +0000
+Message-ID: <16085.c639152668@nixpkgs.nixlore.dev>
+In-Reply-To: <16085@nixpkgs.nixlore.dev>
+References: <16085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16472#issuecomment-638768069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16085#issuecomment-639152668
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
