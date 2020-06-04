@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: EmojiOne color font appears black and white in IBus emoji chooser
-Date: Thu, 04 Jun 2020 03:46:43 +0000
-Message-ID: <38413.c638585152@nixpkgs.nixlore.dev>
-In-Reply-To: <38413@nixpkgs.nixlore.dev>
-References: <38413@nixpkgs.nixlore.dev>
+Subject: Re: Remove enchant1
+Date: Thu, 04 Jun 2020 22:33:17 +0000
+Message-ID: <38506.c639152602@nixpkgs.nixlore.dev>
+In-Reply-To: <38506@nixpkgs.nixlore.dev>
+References: <38506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38413#issuecomment-638585152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38506#issuecomment-639152602
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
