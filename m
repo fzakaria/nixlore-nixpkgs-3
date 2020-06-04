@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Package request] unigine
-Date: Wed, 03 Jun 2020 22:46:43 +0000
-Message-ID: <20547.c638500250@nixpkgs.nixlore.dev>
-In-Reply-To: <20547@nixpkgs.nixlore.dev>
-References: <20547@nixpkgs.nixlore.dev>
+Subject: Re: nodejs/iojs fails to build with libreSSL
+Date: Thu, 04 Jun 2020 05:56:47 +0000
+Message-ID: <20499.c638619420@nixpkgs.nixlore.dev>
+In-Reply-To: <20499@nixpkgs.nixlore.dev>
+References: <20499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20547#issuecomment-638500250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20499#issuecomment-638619420
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
