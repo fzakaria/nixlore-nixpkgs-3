@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove duplicate references in all-packages.nix
-Date: Thu, 04 Jun 2020 11:37:08 +0000
-Message-ID: <39840.c638793969@nixpkgs.nixlore.dev>
-In-Reply-To: <39840@nixpkgs.nixlore.dev>
-References: <39840@nixpkgs.nixlore.dev>
+Subject: Re: Radeon graphics ring stalled issue
+Date: Thu, 04 Jun 2020 13:56:37 +0000
+Message-ID: <39573.c638865725@nixpkgs.nixlore.dev>
+In-Reply-To: <39573@nixpkgs.nixlore.dev>
+References: <39573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39840#issuecomment-638793969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39573#issuecomment-638865725
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
