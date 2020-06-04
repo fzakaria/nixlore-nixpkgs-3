@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS and changing nameservers in configuration.nix
-Date: Thu, 04 Jun 2020 08:37:29 +0000
-Message-ID: <6830.c638701698@nixpkgs.nixlore.dev>
-In-Reply-To: <6830@nixpkgs.nixlore.dev>
-References: <6830@nixpkgs.nixlore.dev>
+Subject: Re: Handle Hydra evaluation errors gracefully
+Date: Thu, 04 Jun 2020 09:37:19 +0000
+Message-ID: <6561.c638738604@nixpkgs.nixlore.dev>
+In-Reply-To: <6561@nixpkgs.nixlore.dev>
+References: <6561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6830#issuecomment-638701698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6561#issuecomment-638738604
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
