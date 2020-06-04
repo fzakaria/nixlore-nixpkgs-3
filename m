@@ -1,15 +1,15 @@
-From: "WSLUser" <WSLUser@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS in Windows Store for Windows Subsystem for Linux (WSL)
-Date: Wed, 03 Jun 2020 21:25:22 +0000
-Message-ID: <30391.c638470445@nixpkgs.nixlore.dev>
-In-Reply-To: <30391@nixpkgs.nixlore.dev>
-References: <30391@nixpkgs.nixlore.dev>
+Subject: Re: Wireguard - waiting for DNS before trying to start the interface
+Date: Thu, 04 Jun 2020 04:56:08 +0000
+Message-ID: <30459.c638602101@nixpkgs.nixlore.dev>
+In-Reply-To: <30459@nixpkgs.nixlore.dev>
+References: <30459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30391#issuecomment-638470445
-X-GitHub-Login: WSLUser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-638602101
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the very least, an offline msix could be provided (that's still signed) to make usable outside of Store. The wsl --import option is great but an offline msix would be even greater.
+Still important to me
