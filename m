@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Set man page path correctly
-Date: Wed, 03 Jun 2020 13:46:56 +0000
-Message-ID: <23601.c638208583@nixpkgs.nixlore.dev>
-In-Reply-To: <23601@nixpkgs.nixlore.dev>
-References: <23601@nixpkgs.nixlore.dev>
+Subject: Re: Haskell documentation suggestions
+Date: Thu, 04 Jun 2020 00:47:01 +0000
+Message-ID: <23645.c638534239@nixpkgs.nixlore.dev>
+In-Reply-To: <23645@nixpkgs.nixlore.dev>
+References: <23645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23601#issuecomment-638208583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23645#issuecomment-638534239
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
