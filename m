@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the tool "nixos-typecheck" that can check an option declaration to:
-Date: Tue, 02 Jun 2020 05:10:32 +0000
-Message-ID: <13607.c637278115@nixpkgs.nixlore.dev>
-In-Reply-To: <13607@nixpkgs.nixlore.dev>
-References: <13607@nixpkgs.nixlore.dev>
+Subject: Re: s3cmd: module python-magic is not available
+Date: Thu, 04 Jun 2020 10:37:06 +0000
+Message-ID: <13612.c638768042@nixpkgs.nixlore.dev>
+In-Reply-To: <13612@nixpkgs.nixlore.dev>
+References: <13612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13607#issuecomment-637278115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13612#issuecomment-638768042
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
