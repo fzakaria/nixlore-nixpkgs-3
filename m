@@ -1,15 +1,25 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.importify broken
-Date: Thu, 04 Jun 2020 05:03:45 +0000
-Message-ID: <41751.c638604243@nixpkgs.nixlore.dev>
-In-Reply-To: <41751@nixpkgs.nixlore.dev>
-References: <41751@nixpkgs.nixlore.dev>
+Subject: Re: xmr-stak service is broken
+Date: Thu, 04 Jun 2020 10:37:11 +0000
+Message-ID: <41775.c638768089@nixpkgs.nixlore.dev>
+In-Reply-To: <41775@nixpkgs.nixlore.dev>
+References: <41775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41751#issuecomment-638604243
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41775#issuecomment-638768089
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would still care for an explanation on how to deal with such situations
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
