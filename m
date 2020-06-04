@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build fails due to unpack-bootstrap-tools.sh:unxz for arbitrary package
+Subject: Re: Add polkit.packages
 Date: Thu, 04 Jun 2020 08:37:14 +0000
-Message-ID: <19202.c638701480@nixpkgs.nixlore.dev>
-In-Reply-To: <19202@nixpkgs.nixlore.dev>
-References: <19202@nixpkgs.nixlore.dev>
+Message-ID: <19256.c638701479@nixpkgs.nixlore.dev>
+In-Reply-To: <19256@nixpkgs.nixlore.dev>
+References: <19256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19202#issuecomment-638701480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19256#issuecomment-638701479
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
