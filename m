@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XFCE: "Lock screen" not working
-Date: Thu, 04 Jun 2020 22:33:28 +0000
-Message-ID: <38493.c639152679@nixpkgs.nixlore.dev>
-In-Reply-To: <38493@nixpkgs.nixlore.dev>
-References: <38493@nixpkgs.nixlore.dev>
+Subject: Re: amd legacy catalyst-hd234k
+Date: Thu, 04 Jun 2020 22:33:34 +0000
+Message-ID: <38460.c639152719@nixpkgs.nixlore.dev>
+In-Reply-To: <38460@nixpkgs.nixlore.dev>
+References: <38460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38493#issuecomment-639152679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38460#issuecomment-639152719
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
