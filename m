@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Laptop suspends again incorrectly after opening the lid
-Date: Thu, 04 Jun 2020 08:37:14 +0000
-Message-ID: <18981.c638701490@nixpkgs.nixlore.dev>
-In-Reply-To: <18981@nixpkgs.nixlore.dev>
-References: <18981@nixpkgs.nixlore.dev>
+Subject: Re: Enable JNI for secp256k1
+Date: Thu, 04 Jun 2020 08:37:19 +0000
+Message-ID: <18638.c638701552@nixpkgs.nixlore.dev>
+In-Reply-To: <18638@nixpkgs.nixlore.dev>
+References: <18638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18981#issuecomment-638701490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18638#issuecomment-638701552
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
