@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl throws implementation cannot deal with > 32-bit integers
-Date: Thu, 04 Jun 2020 01:47:00 +0000
-Message-ID: <44717.c638552028@nixpkgs.nixlore.dev>
-In-Reply-To: <44717@nixpkgs.nixlore.dev>
-References: <44717@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild test (and switch) causes pam_mount to remount
+Date: Thu, 04 Jun 2020 05:24:41 +0000
+Message-ID: <44586.c638609927@nixpkgs.nixlore.dev>
+In-Reply-To: <44586@nixpkgs.nixlore.dev>
+References: <44586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44717#issuecomment-638552028
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44586#issuecomment-638609927
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I've just patched it out locally, but this needs to be fixed properly.
