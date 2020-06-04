@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python{2,3}.pkgs.gobject3 with GTK3 - not found?
-Date: Thu, 04 Jun 2020 11:37:07 +0000
-Message-ID: <39637.c638793963@nixpkgs.nixlore.dev>
-In-Reply-To: <39637@nixpkgs.nixlore.dev>
-References: <39637@nixpkgs.nixlore.dev>
+Subject: Re: Remove duplicate references in all-packages.nix
+Date: Thu, 04 Jun 2020 11:37:08 +0000
+Message-ID: <39840.c638793969@nixpkgs.nixlore.dev>
+In-Reply-To: <39840@nixpkgs.nixlore.dev>
+References: <39840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39637#issuecomment-638793963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39840#issuecomment-638793969
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
