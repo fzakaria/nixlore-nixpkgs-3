@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS cloud images should not include references to regulatory.db
-Date: Thu, 04 Jun 2020 19:43:28 +0000
-Message-ID: <39107.c639076132@nixpkgs.nixlore.dev>
-In-Reply-To: <39107@nixpkgs.nixlore.dev>
-References: <39107@nixpkgs.nixlore.dev>
+Subject: Re: [request] aarch64 ILP32 support
+Date: Thu, 04 Jun 2020 19:43:32 +0000
+Message-ID: <39108.c639076156@nixpkgs.nixlore.dev>
+In-Reply-To: <39108@nixpkgs.nixlore.dev>
+References: <39108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39107#issuecomment-639076132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39108#issuecomment-639076156
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
