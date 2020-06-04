@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Eclipse configure a default browser
-Date: Thu, 04 Jun 2020 02:47:00 +0000
-Message-ID: <43724.c638569371@nixpkgs.nixlore.dev>
-In-Reply-To: <43724@nixpkgs.nixlore.dev>
-References: <43724@nixpkgs.nixlore.dev>
+Subject: Re: Xfce with I3 doesn't display properly
+Date: Thu, 04 Jun 2020 02:47:01 +0000
+Message-ID: <43714.c638569375@nixpkgs.nixlore.dev>
+In-Reply-To: <43714@nixpkgs.nixlore.dev>
+References: <43714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43724#issuecomment-638569371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43714#issuecomment-638569375
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
