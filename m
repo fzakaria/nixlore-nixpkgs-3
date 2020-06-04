@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add missing version numbers
-Date: Thu, 04 Jun 2020 01:46:56 +0000
-Message-ID: <43717.c638552008@nixpkgs.nixlore.dev>
-In-Reply-To: <43717@nixpkgs.nixlore.dev>
-References: <43717@nixpkgs.nixlore.dev>
+Subject: Re: add systemd unit boundBy option
+Date: Thu, 04 Jun 2020 02:46:50 +0000
+Message-ID: <43600.c638569313@nixpkgs.nixlore.dev>
+In-Reply-To: <43600@nixpkgs.nixlore.dev>
+References: <43600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43717#issuecomment-638552008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43600#issuecomment-638569313
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
