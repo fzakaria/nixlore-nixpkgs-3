@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i965: Failed to submit batchbuffer: Input/output error
-Date: Thu, 04 Jun 2020 11:36:59 +0000
-Message-ID: <41428.c638793907@nixpkgs.nixlore.dev>
-In-Reply-To: <41428@nixpkgs.nixlore.dev>
-References: <41428@nixpkgs.nixlore.dev>
+Subject: Re: terminus_font is not correctly installed
+Date: Thu, 04 Jun 2020 11:37:01 +0000
+Message-ID: <41423.c638793923@nixpkgs.nixlore.dev>
+In-Reply-To: <41423@nixpkgs.nixlore.dev>
+References: <41423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41428#issuecomment-638793907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41423#issuecomment-638793923
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
