@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add channel-critical tests for all display managers
-Date: Thu, 04 Jun 2020 23:33:18 +0000
-Message-ID: <25131.c639170979@nixpkgs.nixlore.dev>
-In-Reply-To: <25131@nixpkgs.nixlore.dev>
-References: <25131@nixpkgs.nixlore.dev>
+Subject: Re: Fix CoreCLR
+Date: Thu, 04 Jun 2020 23:33:28 +0000
+Message-ID: <25498.c639171036@nixpkgs.nixlore.dev>
+In-Reply-To: <25498@nixpkgs.nixlore.dev>
+References: <25498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25131#issuecomment-639170979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25498#issuecomment-639171036
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
