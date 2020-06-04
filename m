@@ -1,15 +1,25 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell uses hobbled bash in user PATH
-Date: Thu, 04 Jun 2020 20:01:52 +0000
-Message-ID: <26427.c639085448@nixpkgs.nixlore.dev>
-In-Reply-To: <26427@nixpkgs.nixlore.dev>
-References: <26427@nixpkgs.nixlore.dev>
+Subject: Re: grub2: os-prober not installed
+Date: Thu, 04 Jun 2020 22:33:12 +0000
+Message-ID: <26377.c639152564@nixpkgs.nixlore.dev>
+In-Reply-To: <26377@nixpkgs.nixlore.dev>
+References: <26377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26427#issuecomment-639085448
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26377#issuecomment-639152564
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still important to me. `nix-shell` is currently quite painful to use as a development environment, despite this being the recommended workflow under NixOS.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
