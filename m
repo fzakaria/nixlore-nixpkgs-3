@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mysql.initialScript appears to be broken
-Date: Wed, 03 Jun 2020 17:47:01 +0000
-Message-ID: <5227.c638354815@nixpkgs.nixlore.dev>
-In-Reply-To: <5227@nixpkgs.nixlore.dev>
-References: <5227@nixpkgs.nixlore.dev>
+Subject: Re: Run patchShebangs function also in patchPhase
+Date: Thu, 04 Jun 2020 02:46:43 +0000
+Message-ID: <5368.c638569264@nixpkgs.nixlore.dev>
+In-Reply-To: <5368@nixpkgs.nixlore.dev>
+References: <5368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5227#issuecomment-638354815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5368#issuecomment-638569264
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
