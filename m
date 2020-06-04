@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improving unixtools
-Date: Thu, 04 Jun 2020 17:28:06 +0000
-Message-ID: <40162.c638996359@nixpkgs.nixlore.dev>
-In-Reply-To: <40162@nixpkgs.nixlore.dev>
-References: <40162@nixpkgs.nixlore.dev>
+Subject: Re: busybox fsck breaks NixOS's fsck handling logic
+Date: Thu, 04 Jun 2020 17:28:10 +0000
+Message-ID: <40174.c638996388@nixpkgs.nixlore.dev>
+In-Reply-To: <40174@nixpkgs.nixlore.dev>
+References: <40174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40162#issuecomment-638996359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40174#issuecomment-638996388
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
