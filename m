@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub2: os-prober not installed
-Date: Thu, 04 Jun 2020 22:33:12 +0000
-Message-ID: <26377.c639152564@nixpkgs.nixlore.dev>
-In-Reply-To: <26377@nixpkgs.nixlore.dev>
-References: <26377@nixpkgs.nixlore.dev>
+Subject: Re: Setting `environment.noXlibs = true` causes openjdk to rebuild
+Date: Thu, 04 Jun 2020 23:33:31 +0000
+Message-ID: <26523.c639171058@nixpkgs.nixlore.dev>
+In-Reply-To: <26523@nixpkgs.nixlore.dev>
+References: <26523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26377#issuecomment-639152564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26523#issuecomment-639171058
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
