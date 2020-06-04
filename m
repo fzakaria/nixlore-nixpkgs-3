@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing OpenJDK pulls in X11 libraries even on servers
-Date: Thu, 04 Jun 2020 09:37:10 +0000
-Message-ID: <14345.c638738518@nixpkgs.nixlore.dev>
-In-Reply-To: <14345@nixpkgs.nixlore.dev>
-References: <14345@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage does not execute unpackPhase
+Date: Thu, 04 Jun 2020 09:37:12 +0000
+Message-ID: <14076.c638738532@nixpkgs.nixlore.dev>
+In-Reply-To: <14076@nixpkgs.nixlore.dev>
+References: <14076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14345#issuecomment-638738518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14076#issuecomment-638738532
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
