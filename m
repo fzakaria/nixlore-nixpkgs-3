@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs defaultLocale is not set by NixOS defaultLocale.
-Date: Thu, 04 Jun 2020 19:43:07 +0000
-Message-ID: <39610.c639075933@nixpkgs.nixlore.dev>
-In-Reply-To: <39610@nixpkgs.nixlore.dev>
-References: <39610@nixpkgs.nixlore.dev>
+Subject: Re: datadog 5: dd-agent.service runs without enough privileges to get disk metrics
+Date: Thu, 04 Jun 2020 19:43:09 +0000
+Message-ID: <39811.c639075946@nixpkgs.nixlore.dev>
+In-Reply-To: <39811@nixpkgs.nixlore.dev>
+References: <39811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39610#issuecomment-639075933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39811#issuecomment-639075946
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
