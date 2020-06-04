@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hoogle itself cannot be built using `ghcWithHoogle`
-Date: Thu, 04 Jun 2020 00:47:05 +0000
-Message-ID: <41279.c638534262@nixpkgs.nixlore.dev>
-In-Reply-To: <41279@nixpkgs.nixlore.dev>
-References: <41279@nixpkgs.nixlore.dev>
+Subject: Re: NixOS zsh configuration clobbers $PATH in /etc/profile by default
+Date: Thu, 04 Jun 2020 01:46:50 +0000
+Message-ID: <41290.c638551977@nixpkgs.nixlore.dev>
+In-Reply-To: <41290@nixpkgs.nixlore.dev>
+References: <41290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41279#issuecomment-638534262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41290#issuecomment-638551977
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
