@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider striping and omitting DWARF in Go packages
-Date: Thu, 04 Jun 2020 09:37:08 +0000
-Message-ID: <14791.c638738498@nixpkgs.nixlore.dev>
-In-Reply-To: <14791@nixpkgs.nixlore.dev>
-References: <14791@nixpkgs.nixlore.dev>
+Subject: Re: tightvnc fails to build on OS X
+Date: Thu, 04 Jun 2020 09:37:20 +0000
+Message-ID: <14809.c638738613@nixpkgs.nixlore.dev>
+In-Reply-To: <14809@nixpkgs.nixlore.dev>
+References: <14809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14791#issuecomment-638738498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14809#issuecomment-638738613
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
