@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Completion support in nix-shell
-Date: Wed, 03 Jun 2020 19:46:58 +0000
-Message-ID: <26031.c638423518@nixpkgs.nixlore.dev>
-In-Reply-To: <26031@nixpkgs.nixlore.dev>
-References: <26031@nixpkgs.nixlore.dev>
+Subject: Re: unable to install pyside with nix on osx sierra
+Date: Thu, 04 Jun 2020 03:46:49 +0000
+Message-ID: <25619.c638585179@nixpkgs.nixlore.dev>
+In-Reply-To: <25619@nixpkgs.nixlore.dev>
+References: <25619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26031#issuecomment-638423518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25619#issuecomment-638585179
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
