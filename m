@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add useful error message when /nix/var/nix/binary-cache-v3.sqlite is corrupted
-Date: Thu, 04 Jun 2020 10:36:52 +0000
-Message-ID: <3958.c638767917@nixpkgs.nixlore.dev>
-In-Reply-To: <3958@nixpkgs.nixlore.dev>
-References: <3958@nixpkgs.nixlore.dev>
+Subject: Re: Provide inline edit links in the documentation
+Date: Thu, 04 Jun 2020 10:37:01 +0000
+Message-ID: <3798.c638767993@nixpkgs.nixlore.dev>
+In-Reply-To: <3798@nixpkgs.nixlore.dev>
+References: <3798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3958#issuecomment-638767917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3798#issuecomment-638767993
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
