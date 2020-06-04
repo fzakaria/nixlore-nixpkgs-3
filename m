@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos 18.03 error: cannot add path '/nix/store/...-users-groups.json' because it lacks a valid signature
-Date: Thu, 04 Jun 2020 22:33:15 +0000
-Message-ID: <38975.c639152587@nixpkgs.nixlore.dev>
-In-Reply-To: <38975@nixpkgs.nixlore.dev>
-References: <38975@nixpkgs.nixlore.dev>
+Subject: Re: latte-dock: customizations are not preserved after process ends
+Date: Thu, 04 Jun 2020 22:33:20 +0000
+Message-ID: <38938.c639152624@nixpkgs.nixlore.dev>
+In-Reply-To: <38938@nixpkgs.nixlore.dev>
+References: <38938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38975#issuecomment-639152587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38938#issuecomment-639152624
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
