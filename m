@@ -1,15 +1,17 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "seb314" <seb314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m4b-tool: init at 0.4.2
-Date: Thu, 04 Jun 2020 11:03:11 +0000
-Message-ID: <87957.c638779550@nixpkgs.nixlore.dev>
-In-Reply-To: <87957@nixpkgs.nixlore.dev>
-References: <87957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jamulus: init at 3.5.3
+Date: Thu, 04 Jun 2020 14:10:00 +0000
+Message-ID: <87914.c638873878@nixpkgs.nixlore.dev>
+In-Reply-To: <87914@nixpkgs.nixlore.dev>
+References: <87914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87957#issuecomment-638779550
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87914#issuecomment-638873878
+X-GitHub-Login: seb314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be rebased on master, and you should be able to drop the commit for the lib and for addition of the maintainer entry :)
+> Thanks.
+
+Thanks for the guidance!
