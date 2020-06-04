@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: runInLinuxVM fails if preVM creates $out as a regular file
-Date: Thu, 04 Jun 2020 13:56:56 +0000
-Message-ID: <40383.c638865955@nixpkgs.nixlore.dev>
-In-Reply-To: <40383@nixpkgs.nixlore.dev>
-References: <40383@nixpkgs.nixlore.dev>
+Subject: Re: ghcWithPackages: haddock should use NIX_GHC_LIBDIR by default
+Date: Thu, 04 Jun 2020 13:56:58 +0000
+Message-ID: <40377.c638865980@nixpkgs.nixlore.dev>
+In-Reply-To: <40377@nixpkgs.nixlore.dev>
+References: <40377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40383#issuecomment-638865955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40377#issuecomment-638865980
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
