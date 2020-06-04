@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libGL not working on non-NixOS (without setting up)
-Date: Sat, 09 May 2020 22:26:29 +0000
-Message-ID: <9415.c626243485@nixpkgs.nixlore.dev>
-In-Reply-To: <9415@nixpkgs.nixlore.dev>
-References: <9415@nixpkgs.nixlore.dev>
+Subject: Re: System switching overwrites user-set autorepeat
+Date: Thu, 04 Jun 2020 08:37:03 +0000
+Message-ID: <9364.c638701360@nixpkgs.nixlore.dev>
+In-Reply-To: <9364@nixpkgs.nixlore.dev>
+References: <9364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-626243485
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9364#issuecomment-638701360
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thank you for your contributions.
 
-https://discourse.nixos.org/t/nixgl-needs-you-for-testing/6921/7
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
