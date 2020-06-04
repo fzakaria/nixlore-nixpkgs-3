@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: container DNS config broken on update
-Date: Wed, 03 Jun 2020 16:47:06 +0000
-Message-ID: <45450.c638319265@nixpkgs.nixlore.dev>
-In-Reply-To: <45450@nixpkgs.nixlore.dev>
-References: <45450@nixpkgs.nixlore.dev>
+Subject: Re: Wrong user groups when using lightdm
+Date: Thu, 04 Jun 2020 00:46:57 +0000
+Message-ID: <45485.c638534216@nixpkgs.nixlore.dev>
+In-Reply-To: <45485@nixpkgs.nixlore.dev>
+References: <45485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45450#issuecomment-638319265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45485#issuecomment-638534216
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
