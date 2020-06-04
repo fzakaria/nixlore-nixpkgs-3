@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jekyll does not include redcarpet
-Date: Thu, 04 Jun 2020 05:57:13 +0000
-Message-ID: <20617.c638619578@nixpkgs.nixlore.dev>
-In-Reply-To: <20617@nixpkgs.nixlore.dev>
-References: <20617@nixpkgs.nixlore.dev>
+Subject: Re: R has a large number of superfluous dependencies.
+Date: Thu, 04 Jun 2020 05:57:15 +0000
+Message-ID: <20695.c638619593@nixpkgs.nixlore.dev>
+In-Reply-To: <20695@nixpkgs.nixlore.dev>
+References: <20695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20617#issuecomment-638619578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20695#issuecomment-638619593
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
