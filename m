@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add an option to set GRUB keyboard layout
-Date: Thu, 04 Jun 2020 11:37:10 +0000
-Message-ID: <41247.c638793984@nixpkgs.nixlore.dev>
-In-Reply-To: <41247@nixpkgs.nixlore.dev>
-References: <41247@nixpkgs.nixlore.dev>
+Subject: Re: Whitespace in environment.etc target crashes nixos
+Date: Thu, 04 Jun 2020 11:37:11 +0000
+Message-ID: <41241.c638793985@nixpkgs.nixlore.dev>
+In-Reply-To: <41241@nixpkgs.nixlore.dev>
+References: <41241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41247#issuecomment-638793984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41241#issuecomment-638793985
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
