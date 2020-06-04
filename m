@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fan on Thinkpad x270 often locks at maximum speed after resume from suspend
-Date: Thu, 04 Jun 2020 02:47:08 +0000
-Message-ID: <43517.c638569411@nixpkgs.nixlore.dev>
-In-Reply-To: <43517@nixpkgs.nixlore.dev>
-References: <43517@nixpkgs.nixlore.dev>
+Subject: Re: emacsPackagesNg doesn't seem to install bin folder
+Date: Thu, 04 Jun 2020 03:46:40 +0000
+Message-ID: <43521.c638585141@nixpkgs.nixlore.dev>
+In-Reply-To: <43521@nixpkgs.nixlore.dev>
+References: <43521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43517#issuecomment-638569411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43521#issuecomment-638585141
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
