@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linking frameworks on macOS fails in sandboxed mode
-Date: Thu, 04 Jun 2020 11:37:05 +0000
-Message-ID: <41099.c638793950@nixpkgs.nixlore.dev>
-In-Reply-To: <41099@nixpkgs.nixlore.dev>
-References: <41099@nixpkgs.nixlore.dev>
+Subject: Re: chromium: speechSynthesis does not work
+Date: Thu, 04 Jun 2020 13:56:31 +0000
+Message-ID: <41074.c638865654@nixpkgs.nixlore.dev>
+In-Reply-To: <41074@nixpkgs.nixlore.dev>
+References: <41074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41099#issuecomment-638793950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41074#issuecomment-638865654
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
