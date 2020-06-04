@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X fails when using networkmanager or pulseaudio
-Date: Thu, 04 Jun 2020 13:56:55 +0000
-Message-ID: <40389.c638865945@nixpkgs.nixlore.dev>
-In-Reply-To: <40389@nixpkgs.nixlore.dev>
-References: <40389@nixpkgs.nixlore.dev>
+Subject: Re: runInLinuxVM fails if preVM creates $out as a regular file
+Date: Thu, 04 Jun 2020 13:56:56 +0000
+Message-ID: <40383.c638865955@nixpkgs.nixlore.dev>
+In-Reply-To: <40383@nixpkgs.nixlore.dev>
+References: <40383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40389#issuecomment-638865945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40383#issuecomment-638865955
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
