@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-minimal-17.09 fails to boot from USB
-Date: Thu, 04 Jun 2020 01:46:54 +0000
-Message-ID: <38116.c638552001@nixpkgs.nixlore.dev>
-In-Reply-To: <38116@nixpkgs.nixlore.dev>
-References: <38116@nixpkgs.nixlore.dev>
+Subject: Re: EmojiOne color font appears black and white in IBus emoji chooser
+Date: Thu, 04 Jun 2020 03:46:43 +0000
+Message-ID: <38413.c638585152@nixpkgs.nixlore.dev>
+In-Reply-To: <38413@nixpkgs.nixlore.dev>
+References: <38413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38116#issuecomment-638552001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38413#issuecomment-638585152
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
