@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin stdenv bloat
-Date: Wed, 03 Jun 2020 23:47:08 +0000
-Message-ID: <9655.c638518502@nixpkgs.nixlore.dev>
-In-Reply-To: <9655@nixpkgs.nixlore.dev>
-References: <9655@nixpkgs.nixlore.dev>
+Subject: Re: Konqueror location bar does not work
+Date: Thu, 04 Jun 2020 08:37:36 +0000
+Message-ID: <9645.c638701858@nixpkgs.nixlore.dev>
+In-Reply-To: <9645@nixpkgs.nixlore.dev>
+References: <9645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9655#issuecomment-638518502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9645#issuecomment-638701858
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
