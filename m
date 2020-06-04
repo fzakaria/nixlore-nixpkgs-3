@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplipWithPlugin: ppdc not found
-Date: Thu, 04 Jun 2020 01:47:06 +0000
-Message-ID: <44230.c638552059@nixpkgs.nixlore.dev>
-In-Reply-To: <44230@nixpkgs.nixlore.dev>
-References: <44230@nixpkgs.nixlore.dev>
+Subject: Re: auto-optimise-store causes make-disk-image.nix to fail
+Date: Thu, 04 Jun 2020 01:47:07 +0000
+Message-ID: <44375.c638552064@nixpkgs.nixlore.dev>
+In-Reply-To: <44375@nixpkgs.nixlore.dev>
+References: <44375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44230#issuecomment-638552059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44375#issuecomment-638552064
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
