@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spideroak-7.0.1 no longer builds
-Date: Thu, 04 Jun 2020 23:33:33 +0000
-Message-ID: <37629.c639171068@nixpkgs.nixlore.dev>
-In-Reply-To: <37629@nixpkgs.nixlore.dev>
-References: <37629@nixpkgs.nixlore.dev>
+Subject: Re: Tensorflow (python 2.7) breaks at runtime if listed after protobuf in buildInputs
+Date: Thu, 04 Jun 2020 23:33:34 +0000
+Message-ID: <37609.c639171074@nixpkgs.nixlore.dev>
+In-Reply-To: <37609@nixpkgs.nixlore.dev>
+References: <37609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37629#issuecomment-639171068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37609#issuecomment-639171074
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
