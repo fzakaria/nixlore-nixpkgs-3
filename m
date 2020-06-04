@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vagrant broken in a new WiFi network
-Date: Thu, 04 Jun 2020 02:46:48 +0000
-Message-ID: <44223.c638569300@nixpkgs.nixlore.dev>
-In-Reply-To: <44223@nixpkgs.nixlore.dev>
-References: <44223@nixpkgs.nixlore.dev>
+Subject: Re: [fatal urgent buggy] nix openjdk 8 can't run on Linux 2.6.32-431.el6.x86_64
+Date: Thu, 04 Jun 2020 02:46:53 +0000
+Message-ID: <44070.c638569334@nixpkgs.nixlore.dev>
+In-Reply-To: <44070@nixpkgs.nixlore.dev>
+References: <44070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44223#issuecomment-638569300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44070#issuecomment-638569334
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
