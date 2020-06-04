@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Useless warnings like File format not recognized
-Date: Thu, 04 Jun 2020 08:37:29 +0000
-Message-ID: <7166.c638701716@nixpkgs.nixlore.dev>
-In-Reply-To: <7166@nixpkgs.nixlore.dev>
-References: <7166@nixpkgs.nixlore.dev>
+Subject: Re: Java and Java applications fail due to flaky java agents in JAVA_TOOL_OPTIONS
+Date: Thu, 04 Jun 2020 08:37:30 +0000
+Message-ID: <7082.c638701731@nixpkgs.nixlore.dev>
+In-Reply-To: <7082@nixpkgs.nixlore.dev>
+References: <7082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7166#issuecomment-638701716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7082#issuecomment-638701731
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
