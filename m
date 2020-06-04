@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Many fetch options don't support proxies
-Date: Thu, 04 Jun 2020 08:37:14 +0000
-Message-ID: <19473.c638701485@nixpkgs.nixlore.dev>
-In-Reply-To: <19473@nixpkgs.nixlore.dev>
-References: <19473@nixpkgs.nixlore.dev>
+Subject: Re: Clang link time optimization not working on OSX
+Date: Thu, 04 Jun 2020 08:37:17 +0000
+Message-ID: <19098.c638701529@nixpkgs.nixlore.dev>
+In-Reply-To: <19098@nixpkgs.nixlore.dev>
+References: <19098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19473#issuecomment-638701485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19098#issuecomment-638701529
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
