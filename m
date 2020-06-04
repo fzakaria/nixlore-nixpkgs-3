@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bad test for stage-2 existence in stage-1 init script?
-Date: Thu, 04 Jun 2020 08:37:28 +0000
-Message-ID: <16870.c638701684@nixpkgs.nixlore.dev>
-In-Reply-To: <16870@nixpkgs.nixlore.dev>
-References: <16870@nixpkgs.nixlore.dev>
+Subject: Re: Unable to set locale for ssh session
+Date: Thu, 04 Jun 2020 08:37:37 +0000
+Message-ID: <16721.c638701870@nixpkgs.nixlore.dev>
+In-Reply-To: <16721@nixpkgs.nixlore.dev>
+References: <16721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16870#issuecomment-638701684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16721#issuecomment-638701870
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
