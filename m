@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtual folders doesn't work on mate desktop
-Date: Thu, 04 Jun 2020 17:28:00 +0000
-Message-ID: <40331.c638996304@nixpkgs.nixlore.dev>
-In-Reply-To: <40331@nixpkgs.nixlore.dev>
-References: <40331@nixpkgs.nixlore.dev>
+Subject: Re: profiteur: fails to build (missing dependency)
+Date: Thu, 04 Jun 2020 17:28:03 +0000
+Message-ID: <40288.c638996331@nixpkgs.nixlore.dev>
+In-Reply-To: <40288@nixpkgs.nixlore.dev>
+References: <40288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40331#issuecomment-638996304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40288#issuecomment-638996331
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
