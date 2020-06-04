@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [bug]datadog v5: custom checks not idempotent
-Date: Thu, 04 Jun 2020 02:46:39 +0000
-Message-ID: <44362.c638569241@nixpkgs.nixlore.dev>
-In-Reply-To: <44362@nixpkgs.nixlore.dev>
-References: <44362@nixpkgs.nixlore.dev>
+Subject: Re: Error when printing to canon printer
+Date: Thu, 04 Jun 2020 02:46:40 +0000
+Message-ID: <44330.c638569247@nixpkgs.nixlore.dev>
+In-Reply-To: <44330@nixpkgs.nixlore.dev>
+References: <44330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44362#issuecomment-638569241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44330#issuecomment-638569247
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
