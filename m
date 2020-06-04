@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amd legacy catalyst-hd234k
-Date: Thu, 04 Jun 2020 22:33:34 +0000
-Message-ID: <38460.c639152719@nixpkgs.nixlore.dev>
-In-Reply-To: <38460@nixpkgs.nixlore.dev>
-References: <38460@nixpkgs.nixlore.dev>
+Subject: Re: keepalived NixOS module bug
+Date: Thu, 04 Jun 2020 23:33:14 +0000
+Message-ID: <38391.c639170959@nixpkgs.nixlore.dev>
+In-Reply-To: <38391@nixpkgs.nixlore.dev>
+References: <38391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38460#issuecomment-639152719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38391#issuecomment-639170959
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
