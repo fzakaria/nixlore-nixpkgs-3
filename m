@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Testing package documentation needs elaboration.
-Date: Thu, 04 Jun 2020 05:56:51 +0000
-Message-ID: <18193.c638619448@nixpkgs.nixlore.dev>
-In-Reply-To: <18193@nixpkgs.nixlore.dev>
-References: <18193@nixpkgs.nixlore.dev>
+Subject: Re: Machine-dependent testing in NixOS
+Date: Thu, 04 Jun 2020 08:37:17 +0000
+Message-ID: <18344.c638701531@nixpkgs.nixlore.dev>
+In-Reply-To: <18344@nixpkgs.nixlore.dev>
+References: <18344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18193#issuecomment-638619448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18344#issuecomment-638701531
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
