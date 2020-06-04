@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AppCenter for Pantheon desktop with our Flatpak backend
-Date: Mon, 01 Jun 2020 23:03:14 +0000
-Message-ID: <70214.c637170643@nixpkgs.nixlore.dev>
-In-Reply-To: <70214@nixpkgs.nixlore.dev>
-References: <70214@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: lua-5.3.5: 1 advisory
+Date: Thu, 04 Jun 2020 07:42:36 +0000
+Message-ID: <70111.closed.1591256556@nixpkgs.nixlore.dev>
+In-Reply-To: <70111@nixpkgs.nixlore.dev>
+References: <70111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70214#issuecomment-637170643
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70111
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would still be nice
+Closed.
