@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Theano with CUDA support broken
-Date: Thu, 04 Jun 2020 22:33:08 +0000
-Message-ID: <38850.c639152538@nixpkgs.nixlore.dev>
-In-Reply-To: <38850@nixpkgs.nixlore.dev>
-References: <38850@nixpkgs.nixlore.dev>
+Subject: Re: xterm and konsole not working (possibly related to neo2 keyboard layout)
+Date: Thu, 04 Jun 2020 22:33:09 +0000
+Message-ID: <38785.c639152542@nixpkgs.nixlore.dev>
+In-Reply-To: <38785@nixpkgs.nixlore.dev>
+References: <38785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38850#issuecomment-639152538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38785#issuecomment-639152542
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
