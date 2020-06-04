@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: realpath called with unchecked arguments nullifies Docker image building support on NixOS
-Date: Thu, 04 Jun 2020 05:57:01 +0000
-Message-ID: <21100.c638619514@nixpkgs.nixlore.dev>
-In-Reply-To: <21100@nixpkgs.nixlore.dev>
-References: <21100@nixpkgs.nixlore.dev>
+Subject: Re: Warnings in update-users-groups.pl
+Date: Thu, 04 Jun 2020 05:57:07 +0000
+Message-ID: <21330.c638619543@nixpkgs.nixlore.dev>
+In-Reply-To: <21330@nixpkgs.nixlore.dev>
+References: <21330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21100#issuecomment-638619514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21330#issuecomment-638619543
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
