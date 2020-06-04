@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang-analyzer is stuck at 3.4
-Date: Wed, 03 Jun 2020 22:46:46 +0000
-Message-ID: <15898.c638500265@nixpkgs.nixlore.dev>
-In-Reply-To: <15898@nixpkgs.nixlore.dev>
-References: <15898@nixpkgs.nixlore.dev>
+Subject: Re: Cryptic error message from freebsd trivial-bootstrap.sh
+Date: Thu, 04 Jun 2020 09:37:01 +0000
+Message-ID: <15683.c638738432@nixpkgs.nixlore.dev>
+In-Reply-To: <15683@nixpkgs.nixlore.dev>
+References: <15683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15898#issuecomment-638500265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15683#issuecomment-638738432
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
