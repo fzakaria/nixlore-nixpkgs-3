@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qtile missing optional python modules
-Date: Wed, 03 Jun 2020 10:47:06 +0000
-Message-ID: <45039.c638115867@nixpkgs.nixlore.dev>
-In-Reply-To: <45039@nixpkgs.nixlore.dev>
-References: <45039@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.lib.cleanSourceFilter doesn't clean .git file (for sub-modules)
+Date: Thu, 04 Jun 2020 01:46:48 +0000
+Message-ID: <45027.c638551964@nixpkgs.nixlore.dev>
+In-Reply-To: <45027@nixpkgs.nixlore.dev>
+References: <45027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45039#issuecomment-638115867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45027#issuecomment-638551964
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
