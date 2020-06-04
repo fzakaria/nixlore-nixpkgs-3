@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radeon graphics ring stalled issue
-Date: Thu, 04 Jun 2020 13:56:37 +0000
-Message-ID: <39573.c638865725@nixpkgs.nixlore.dev>
-In-Reply-To: <39573@nixpkgs.nixlore.dev>
-References: <39573@nixpkgs.nixlore.dev>
+Subject: Re: spamassassin service fails
+Date: Thu, 04 Jun 2020 17:28:15 +0000
+Message-ID: <39842.c638996429@nixpkgs.nixlore.dev>
+In-Reply-To: <39842@nixpkgs.nixlore.dev>
+References: <39842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39573#issuecomment-638865725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39842#issuecomment-638996429
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
