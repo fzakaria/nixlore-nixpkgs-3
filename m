@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide a way to localize the NixOS manual
-Date: Thu, 04 Jun 2020 10:36:53 +0000
-Message-ID: <13153.c638767928@nixpkgs.nixlore.dev>
-In-Reply-To: <13153@nixpkgs.nixlore.dev>
-References: <13153@nixpkgs.nixlore.dev>
+Subject: Re: Minitube's play control icons are missing
+Date: Thu, 04 Jun 2020 10:36:54 +0000
+Message-ID: <13159.c638767935@nixpkgs.nixlore.dev>
+In-Reply-To: <13159@nixpkgs.nixlore.dev>
+References: <13159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13153#issuecomment-638767928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13159#issuecomment-638767935
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
