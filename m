@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Headphone audio doesn't work anymore
-Date: Wed, 03 Jun 2020 21:46:47 +0000
-Message-ID: <34460.c638478784@nixpkgs.nixlore.dev>
-In-Reply-To: <34460@nixpkgs.nixlore.dev>
-References: <34460@nixpkgs.nixlore.dev>
+Subject: Re: aspell cannot find installed dictionaries when using nix-shell
+Date: Thu, 04 Jun 2020 13:56:50 +0000
+Message-ID: <34308.c638865886@nixpkgs.nixlore.dev>
+In-Reply-To: <34308@nixpkgs.nixlore.dev>
+References: <34308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34460#issuecomment-638478784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34308#issuecomment-638865886
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
