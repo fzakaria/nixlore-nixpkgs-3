@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sdistTarball requires all dependencies to be built, but this is not necessary
-Date: Thu, 04 Jun 2020 01:46:49 +0000
-Message-ID: <45020.c638551971@nixpkgs.nixlore.dev>
-In-Reply-To: <45020@nixpkgs.nixlore.dev>
-References: <45020@nixpkgs.nixlore.dev>
+Subject: Re: Strange behaviour of pkgs.vimb
+Date: Thu, 04 Jun 2020 01:46:51 +0000
+Message-ID: <44982.c638551982@nixpkgs.nixlore.dev>
+In-Reply-To: <44982@nixpkgs.nixlore.dev>
+References: <44982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45020#issuecomment-638551971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44982#issuecomment-638551982
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
