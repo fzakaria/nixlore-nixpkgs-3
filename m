@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bond device with wlp3s0 and enp0s25 breaks networking when rfkill on wireless is active
-Date: Wed, 03 Jun 2020 23:47:06 +0000
-Message-ID: <45738.c638518494@nixpkgs.nixlore.dev>
-In-Reply-To: <45738@nixpkgs.nixlore.dev>
-References: <45738@nixpkgs.nixlore.dev>
+Subject: Re: Haskell packages two-step checkout and build workflow.
+Date: Thu, 04 Jun 2020 00:46:40 +0000
+Message-ID: <45864.c638534127@nixpkgs.nixlore.dev>
+In-Reply-To: <45864@nixpkgs.nixlore.dev>
+References: <45864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45738#issuecomment-638518494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45864#issuecomment-638534127
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
