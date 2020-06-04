@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: option proposal: programs.defaultBrowser = "${pkgs.firefox}/bin/firefox";
-Date: Thu, 04 Jun 2020 02:46:56 +0000
-Message-ID: <43733.c638569351@nixpkgs.nixlore.dev>
-In-Reply-To: <43733@nixpkgs.nixlore.dev>
-References: <43733@nixpkgs.nixlore.dev>
+Subject: Re: manual: "python modules using pip in a virtualenv" example don't work
+Date: Thu, 04 Jun 2020 02:46:59 +0000
+Message-ID: <43737.c638569370@nixpkgs.nixlore.dev>
+In-Reply-To: <43737@nixpkgs.nixlore.dev>
+References: <43737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43733#issuecomment-638569351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43737#issuecomment-638569370
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
