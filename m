@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepassxc: aborting with `libgcc_s.so.1 must be installed for pthread_cancel to work`
-Date: Wed, 03 Jun 2020 14:35:38 +0000
-Message-ID: <72818.closed.1591194938@nixpkgs.nixlore.dev>
-In-Reply-To: <72818@nixpkgs.nixlore.dev>
-References: <72818@nixpkgs.nixlore.dev>
+Subject: Re: pymc3 does not run under nixos
+Date: Thu, 04 Jun 2020 15:19:21 +0000
+Message-ID: <73051.c638919710@nixpkgs.nixlore.dev>
+In-Reply-To: <73051@nixpkgs.nixlore.dev>
+References: <73051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72818
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73051#issuecomment-638919710
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Just a note that the MacOS issues with Theano was resolved in #76327, so, if that was the only issue, this should be working now.
