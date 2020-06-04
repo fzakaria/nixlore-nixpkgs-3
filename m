@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fetchgit` with `leaveDotGit = true` is still not completely deterministic
-Date: Thu, 04 Jun 2020 00:47:08 +0000
-Message-ID: <8567.c638534270@nixpkgs.nixlore.dev>
-In-Reply-To: <8567@nixpkgs.nixlore.dev>
-References: <8567@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild build-vm-with-bootloader fails
+Date: Thu, 04 Jun 2020 02:46:51 +0000
+Message-ID: <8666.c638569321@nixpkgs.nixlore.dev>
+In-Reply-To: <8666@nixpkgs.nixlore.dev>
+References: <8666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-638534270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8666#issuecomment-638569321
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
