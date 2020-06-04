@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Expose more features in the dnscrypt-proxy module
-Date: Thu, 04 Jun 2020 13:56:32 +0000
-Message-ID: <41022.c638865665@nixpkgs.nixlore.dev>
-In-Reply-To: <41022@nixpkgs.nixlore.dev>
-References: <41022@nixpkgs.nixlore.dev>
+Subject: Re: Adding a deprecated notice to libgnome-keyring-X to the "Long description"
+Date: Thu, 04 Jun 2020 13:56:35 +0000
+Message-ID: <40764.c638865695@nixpkgs.nixlore.dev>
+In-Reply-To: <40764@nixpkgs.nixlore.dev>
+References: <40764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41022#issuecomment-638865665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40764#issuecomment-638865695
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
