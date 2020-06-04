@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to install pyside with nix on osx sierra
-Date: Thu, 04 Jun 2020 03:46:49 +0000
-Message-ID: <25619.c638585179@nixpkgs.nixlore.dev>
-In-Reply-To: <25619@nixpkgs.nixlore.dev>
-References: <25619@nixpkgs.nixlore.dev>
+Subject: Re: Cannot create unprivileged LXC containers - Required cgroups aren't set up
+Date: Thu, 04 Jun 2020 11:37:24 +0000
+Message-ID: <25754.c638794085@nixpkgs.nixlore.dev>
+In-Reply-To: <25754@nixpkgs.nixlore.dev>
+References: <25754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25619#issuecomment-638585179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25754#issuecomment-638794085
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
