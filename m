@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHCJS: no Cabal in the global package database
-Date: Thu, 04 Jun 2020 00:47:02 +0000
-Message-ID: <32847.c638534245@nixpkgs.nixlore.dev>
-In-Reply-To: <32847@nixpkgs.nixlore.dev>
-References: <32847@nixpkgs.nixlore.dev>
+Subject: Re: NixOS is unable to boot when a disk fails to mount
+Date: Thu, 04 Jun 2020 02:46:47 +0000
+Message-ID: <32588.c638569292@nixpkgs.nixlore.dev>
+In-Reply-To: <32588@nixpkgs.nixlore.dev>
+References: <32588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32847#issuecomment-638534245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32588#issuecomment-638569292
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
