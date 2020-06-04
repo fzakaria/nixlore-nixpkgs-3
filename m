@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation about single-user mode and read-only /nix/store
-Date: Thu, 04 Jun 2020 08:37:21 +0000
-Message-ID: <2126.c638701580@nixpkgs.nixlore.dev>
-In-Reply-To: <2126@nixpkgs.nixlore.dev>
-References: <2126@nixpkgs.nixlore.dev>
+Subject: Re: ccacheStdenv does not pass libc tests
+Date: Thu, 04 Jun 2020 10:36:58 +0000
+Message-ID: <2387.c638767969@nixpkgs.nixlore.dev>
+In-Reply-To: <2387@nixpkgs.nixlore.dev>
+References: <2387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2126#issuecomment-638701580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2387#issuecomment-638767969
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
