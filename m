@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild test (and switch) causes pam_mount to remount
-Date: Wed, 03 Jun 2020 22:46:56 +0000
-Message-ID: <44586.c638500331@nixpkgs.nixlore.dev>
-In-Reply-To: <44586@nixpkgs.nixlore.dev>
-References: <44586@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.category fails to build
+Date: Thu, 04 Jun 2020 01:46:46 +0000
+Message-ID: <44565.c638551957@nixpkgs.nixlore.dev>
+In-Reply-To: <44565@nixpkgs.nixlore.dev>
+References: <44565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44586#issuecomment-638500331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44565#issuecomment-638551957
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
