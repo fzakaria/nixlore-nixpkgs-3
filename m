@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: How long is "one line"?
-Date: Thu, 04 Jun 2020 11:37:00 +0000
-Message-ID: <31728.c638793913@nixpkgs.nixlore.dev>
-In-Reply-To: <31728@nixpkgs.nixlore.dev>
-References: <31728@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Noto fonts for KDE Plasma
+Date: Thu, 04 Jun 2020 11:37:15 +0000
+Message-ID: <31971.c638794017@nixpkgs.nixlore.dev>
+In-Reply-To: <31971@nixpkgs.nixlore.dev>
+References: <31971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31728#issuecomment-638793913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31971#issuecomment-638794017
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
