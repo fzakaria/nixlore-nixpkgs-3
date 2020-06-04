@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Plugin/Firmware Discoverability
-Date: Thu, 04 Jun 2020 01:46:45 +0000
-Message-ID: <45269.c638551953@nixpkgs.nixlore.dev>
-In-Reply-To: <45269@nixpkgs.nixlore.dev>
-References: <45269@nixpkgs.nixlore.dev>
+Subject: Re: Theano stopped working: attempts to use a wrapped linker at runtime
+Date: Thu, 04 Jun 2020 14:55:45 +0000
+Message-ID: <45463.c638903611@nixpkgs.nixlore.dev>
+In-Reply-To: <45463@nixpkgs.nixlore.dev>
+References: <45463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45269#issuecomment-638551953
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45463#issuecomment-638903611
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I'm going to close this one as per ilya-kolpakov's update to the initial comment that the issue is not occurring anymore. Thanks everyone for all the input.
