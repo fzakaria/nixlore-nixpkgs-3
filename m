@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: <nixpkgs-overlays> fails when it points to a file.
-Date: Thu, 04 Jun 2020 02:47:05 +0000
-Message-ID: <43636.c638569397@nixpkgs.nixlore.dev>
-In-Reply-To: <43636@nixpkgs.nixlore.dev>
-References: <43636@nixpkgs.nixlore.dev>
+Subject: Re: Go will include windows-only files when compiling
+Date: Thu, 04 Jun 2020 02:47:06 +0000
+Message-ID: <43593.c638569402@nixpkgs.nixlore.dev>
+In-Reply-To: <43593@nixpkgs.nixlore.dev>
+References: <43593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43636#issuecomment-638569397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43593#issuecomment-638569402
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
