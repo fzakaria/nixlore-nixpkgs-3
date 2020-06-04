@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding a deprecated notice to libgnome-keyring-X to the "Long description"
-Date: Thu, 04 Jun 2020 13:56:35 +0000
-Message-ID: <40764.c638865695@nixpkgs.nixlore.dev>
-In-Reply-To: <40764@nixpkgs.nixlore.dev>
-References: <40764@nixpkgs.nixlore.dev>
+Subject: Re: Building a go package with local imports
+Date: Thu, 04 Jun 2020 13:56:38 +0000
+Message-ID: <40756.c638865742@nixpkgs.nixlore.dev>
+In-Reply-To: <40756@nixpkgs.nixlore.dev>
+References: <40756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40764#issuecomment-638865695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40756#issuecomment-638865742
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
