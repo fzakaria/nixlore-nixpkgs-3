@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Moving Linux Kernels out of all-packages.nix
-Date: Wed, 03 Jun 2020 11:46:48 +0000
-Message-ID: <40190.c638144713@nixpkgs.nixlore.dev>
-In-Reply-To: <40190@nixpkgs.nixlore.dev>
-References: <40190@nixpkgs.nixlore.dev>
+Subject: Re: Doesn't work autologin with Gnome 3
+Date: Thu, 04 Jun 2020 13:56:51 +0000
+Message-ID: <40178.c638865901@nixpkgs.nixlore.dev>
+In-Reply-To: <40178@nixpkgs.nixlore.dev>
+References: <40178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40190#issuecomment-638144713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40178#issuecomment-638865901
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
