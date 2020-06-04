@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot create unprivileged LXC containers - Required cgroups aren't set up
-Date: Thu, 04 Jun 2020 11:37:24 +0000
-Message-ID: <25754.c638794085@nixpkgs.nixlore.dev>
-In-Reply-To: <25754@nixpkgs.nixlore.dev>
-References: <25754@nixpkgs.nixlore.dev>
+Subject: Re: libc should just be another library
+Date: Thu, 04 Jun 2020 13:56:44 +0000
+Message-ID: <26004.c638865814@nixpkgs.nixlore.dev>
+In-Reply-To: <26004@nixpkgs.nixlore.dev>
+References: <26004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25754#issuecomment-638794085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26004#issuecomment-638865814
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
