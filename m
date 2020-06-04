@@ -1,15 +1,15 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iosevka, iosevka-bin: 2.3.3 -> 3.2.2
-Date: Thu, 04 Jun 2020 02:49:30 +0000
-Message-ID: <88533.c638570030@nixpkgs.nixlore.dev>
-In-Reply-To: <88533@nixpkgs.nixlore.dev>
-References: <88533@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: zip-3.0: 1 advisory
+Date: Thu, 04 Jun 2020 08:16:13 +0000
+Message-ID: <88417.c638688131@nixpkgs.nixlore.dev>
+In-Reply-To: <88417@nixpkgs.nixlore.dev>
+References: <88417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88533#issuecomment-638570030
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88417#issuecomment-638688131
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to master to remove node conflict.
+@wamserma @puzzlewolf Yes, will discuss the thing about permanent whitelists in Discourse. I think we should try to filter as much noise as possible so that the remaining roundup issues are actionable.
