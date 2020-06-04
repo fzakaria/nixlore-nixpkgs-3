@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `config.xserver.config` is combined with other options in the wrong order
-Date: Thu, 04 Jun 2020 09:37:18 +0000
-Message-ID: <14470.c638738586@nixpkgs.nixlore.dev>
-In-Reply-To: <14470@nixpkgs.nixlore.dev>
-References: <14470@nixpkgs.nixlore.dev>
+Subject: Re: gnucash: reports are displayed as HTML text rather than being rendered
+Date: Thu, 04 Jun 2020 19:43:29 +0000
+Message-ID: <14105.c639076137@nixpkgs.nixlore.dev>
+In-Reply-To: <14105@nixpkgs.nixlore.dev>
+References: <14105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14470#issuecomment-638738586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14105#issuecomment-639076137
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
