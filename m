@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mongolite rPackage
-Date: Thu, 04 Jun 2020 00:46:54 +0000
-Message-ID: <45611.c638534201@nixpkgs.nixlore.dev>
-In-Reply-To: <45611@nixpkgs.nixlore.dev>
-References: <45611@nixpkgs.nixlore.dev>
+Subject: Re: nix-info may misreport multi-userness
+Date: Thu, 04 Jun 2020 00:46:55 +0000
+Message-ID: <45591.c638534205@nixpkgs.nixlore.dev>
+In-Reply-To: <45591@nixpkgs.nixlore.dev>
+References: <45591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45611#issuecomment-638534201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45591#issuecomment-638534205
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
