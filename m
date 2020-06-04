@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mariadb uses incorrect relative path in mysql_install_db
-Date: Wed, 03 Jun 2020 10:47:01 +0000
-Message-ID: <20585.c638115830@nixpkgs.nixlore.dev>
-In-Reply-To: <20585@nixpkgs.nixlore.dev>
-References: <20585@nixpkgs.nixlore.dev>
+Subject: Re: Haskell sparkle package fails to build with Gradle error
+Date: Thu, 04 Jun 2020 00:46:58 +0000
+Message-ID: <20802.c638534230@nixpkgs.nixlore.dev>
+In-Reply-To: <20802@nixpkgs.nixlore.dev>
+References: <20802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20585#issuecomment-638115830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20802#issuecomment-638534230
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
