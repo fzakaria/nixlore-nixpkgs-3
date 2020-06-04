@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: po-mode for Emacs is not installed with gettext
-Date: Thu, 04 Jun 2020 03:46:50 +0000
-Message-ID: <17466.c638585186@nixpkgs.nixlore.dev>
-In-Reply-To: <17466@nixpkgs.nixlore.dev>
-References: <17466@nixpkgs.nixlore.dev>
+Subject: Re: Manual page validation & generation is getting too slow
+Date: Thu, 04 Jun 2020 08:37:28 +0000
+Message-ID: <17261.c638701696@nixpkgs.nixlore.dev>
+In-Reply-To: <17261@nixpkgs.nixlore.dev>
+References: <17261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17466#issuecomment-638585186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17261#issuecomment-638701696
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
