@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice ignores /etc/libreoffice/sofficerc
-Date: Thu, 04 Jun 2020 03:46:51 +0000
-Message-ID: <43099.c638585193@nixpkgs.nixlore.dev>
-In-Reply-To: <43099@nixpkgs.nixlore.dev>
-References: <43099@nixpkgs.nixlore.dev>
+Subject: Re: wrong XDG_RUNTIME_DIR inside tmux
+Date: Thu, 04 Jun 2020 03:46:52 +0000
+Message-ID: <43254.c638585197@nixpkgs.nixlore.dev>
+In-Reply-To: <43254@nixpkgs.nixlore.dev>
+References: <43254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43099#issuecomment-638585193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43254#issuecomment-638585197
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
