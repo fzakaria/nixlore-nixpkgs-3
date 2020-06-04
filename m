@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: strip: File format not recognized
-Date: Thu, 04 Jun 2020 09:36:59 +0000
-Message-ID: <14842.c638738416@nixpkgs.nixlore.dev>
-In-Reply-To: <14842@nixpkgs.nixlore.dev>
-References: <14842@nixpkgs.nixlore.dev>
+Subject: Re: NixOS manual should always use correct NixOS version
+Date: Thu, 04 Jun 2020 09:37:03 +0000
+Message-ID: <14946.c638738457@nixpkgs.nixlore.dev>
+In-Reply-To: <14946@nixpkgs.nixlore.dev>
+References: <14946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14842#issuecomment-638738416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14946#issuecomment-638738457
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
