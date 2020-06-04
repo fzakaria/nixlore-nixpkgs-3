@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: copilot-theorem fail to build
-Date: Thu, 04 Jun 2020 00:47:07 +0000
-Message-ID: <45501.c638534267@nixpkgs.nixlore.dev>
-In-Reply-To: <45501@nixpkgs.nixlore.dev>
-References: <45501@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/testing/minimal-kernel does not build
+Date: Thu, 04 Jun 2020 01:46:41 +0000
+Message-ID: <45427.c638551939@nixpkgs.nixlore.dev>
+In-Reply-To: <45427@nixpkgs.nixlore.dev>
+References: <45427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45501#issuecomment-638534267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45427#issuecomment-638551939
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
