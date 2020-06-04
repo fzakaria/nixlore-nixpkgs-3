@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Factorio throws up an error when migrating old save files.
-Date: Wed, 03 Jun 2020 11:46:49 +0000
-Message-ID: <39807.c638144723@nixpkgs.nixlore.dev>
-In-Reply-To: <39807@nixpkgs.nixlore.dev>
-References: <39807@nixpkgs.nixlore.dev>
+Subject: Re: (nixos-install & nixos-enter) Chroot cannot resolve dns names
+Date: Thu, 04 Jun 2020 05:57:11 +0000
+Message-ID: <39665.c638619564@nixpkgs.nixlore.dev>
+In-Reply-To: <39665@nixpkgs.nixlore.dev>
+References: <39665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39807#issuecomment-638144723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39665#issuecomment-638619564
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
