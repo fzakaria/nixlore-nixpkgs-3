@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-panel searches wrong directories for plugins
-Date: Thu, 04 Jun 2020 17:28:21 +0000
-Message-ID: <39068.c638996484@nixpkgs.nixlore.dev>
-In-Reply-To: <39068@nixpkgs.nixlore.dev>
-References: <39068@nixpkgs.nixlore.dev>
+Subject: Re: gnome.tracker-miners: GStreamer extractor doesn't work
+Date: Thu, 04 Jun 2020 19:43:18 +0000
+Message-ID: <39545.c639076039@nixpkgs.nixlore.dev>
+In-Reply-To: <39545@nixpkgs.nixlore.dev>
+References: <39545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39068#issuecomment-638996484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39545#issuecomment-639076039
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
