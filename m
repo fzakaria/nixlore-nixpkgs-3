@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jekyll doesn't seem to work
-Date: Thu, 04 Jun 2020 10:37:04 +0000
-Message-ID: <42116.c638768029@nixpkgs.nixlore.dev>
-In-Reply-To: <42116@nixpkgs.nixlore.dev>
-References: <42116@nixpkgs.nixlore.dev>
+Subject: Re: Confusing prompt when sourcing env-vars
+Date: Thu, 04 Jun 2020 10:37:05 +0000
+Message-ID: <42331.c638768036@nixpkgs.nixlore.dev>
+In-Reply-To: <42331@nixpkgs.nixlore.dev>
+References: <42331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42116#issuecomment-638768029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42331#issuecomment-638768036
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
