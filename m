@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incredibly ugly font rendering in NixOS when anti-aliasing is disabled
-Date: Thu, 04 Jun 2020 10:37:13 +0000
-Message-ID: <30085.c638768098@nixpkgs.nixlore.dev>
-In-Reply-To: <30085@nixpkgs.nixlore.dev>
-References: <30085@nixpkgs.nixlore.dev>
+Subject: Re: haskell: buildTools no longer included in env
+Date: Thu, 04 Jun 2020 22:33:18 +0000
+Message-ID: <30114.c639152609@nixpkgs.nixlore.dev>
+In-Reply-To: <30114@nixpkgs.nixlore.dev>
+References: <30114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30085#issuecomment-638768098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30114#issuecomment-639152609
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
