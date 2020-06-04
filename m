@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When to rebase, and when not to?
-Date: Wed, 03 Jun 2020 20:46:59 +0000
-Message-ID: <27298.c638452702@nixpkgs.nixlore.dev>
-In-Reply-To: <27298@nixpkgs.nixlore.dev>
-References: <27298@nixpkgs.nixlore.dev>
+Subject: Re: debootstrap --foreign does not produce compatible results
+Date: Thu, 04 Jun 2020 03:47:08 +0000
+Message-ID: <27396.c638585278@nixpkgs.nixlore.dev>
+In-Reply-To: <27396@nixpkgs.nixlore.dev>
+References: <27396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27298#issuecomment-638452702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27396#issuecomment-638585278
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
