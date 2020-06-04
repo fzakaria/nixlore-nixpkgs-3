@@ -1,15 +1,25 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X won't start with Nvidia or Nouveau drivers on GTX 860M
-Date: Thu, 28 Nov 2019 09:48:59 +0000
-Message-ID: <7696.c559421544@nixpkgs.nixlore.dev>
-In-Reply-To: <7696@nixpkgs.nixlore.dev>
-References: <7696@nixpkgs.nixlore.dev>
+Subject: Re: openvpn service waits a long time and fails
+Date: Thu, 04 Jun 2020 09:36:56 +0000
+Message-ID: <7703.c638738385@nixpkgs.nixlore.dev>
+In-Reply-To: <7703@nixpkgs.nixlore.dev>
+References: <7703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7696#issuecomment-559421544
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7703#issuecomment-638738385
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I had the same issue on my Thinkpad P1 Gen 2 laptop, I had to add `"intel"` to my `videoDrivers` section, the wiki has also been updated.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
