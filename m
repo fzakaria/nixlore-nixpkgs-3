@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should nixos-rebuild switch --upgrade update all channels?
-Date: Wed, 03 Jun 2020 17:46:54 +0000
-Message-ID: <44360.c638354666@nixpkgs.nixlore.dev>
-In-Reply-To: <44360@nixpkgs.nixlore.dev>
-References: <44360@nixpkgs.nixlore.dev>
+Subject: Re: stack (haskell tool) docker fails on nixos
+Date: Thu, 04 Jun 2020 00:47:06 +0000
+Message-ID: <44120.c638534264@nixpkgs.nixlore.dev>
+In-Reply-To: <44120@nixpkgs.nixlore.dev>
+References: <44120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44360#issuecomment-638354666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44120#issuecomment-638534264
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
