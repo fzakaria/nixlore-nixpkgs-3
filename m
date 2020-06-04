@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rhythmbox crashes and missing plugins
-Date: Thu, 04 Jun 2020 19:43:30 +0000
-Message-ID: <31155.c639076146@nixpkgs.nixlore.dev>
-In-Reply-To: <31155@nixpkgs.nixlore.dev>
-References: <31155@nixpkgs.nixlore.dev>
+Subject: Re: AMDGPU driver doesn't work on Pitcairn GPU. [6.topic: nixos]
+Date: Thu, 04 Jun 2020 23:33:27 +0000
+Message-ID: <31301.c639171031@nixpkgs.nixlore.dev>
+In-Reply-To: <31301@nixpkgs.nixlore.dev>
+References: <31301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31155#issuecomment-639076146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31301#issuecomment-639171031
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
