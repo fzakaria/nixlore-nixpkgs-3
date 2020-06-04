@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terminus not found by fontconfig in 18.03
-Date: Thu, 04 Jun 2020 13:56:33 +0000
-Message-ID: <38017.c638865670@nixpkgs.nixlore.dev>
-In-Reply-To: <38017@nixpkgs.nixlore.dev>
-References: <38017@nixpkgs.nixlore.dev>
+Subject: Re: qt-mod build fails on darwin
+Date: Thu, 04 Jun 2020 13:56:34 +0000
+Message-ID: <37777.c638865680@nixpkgs.nixlore.dev>
+In-Reply-To: <37777@nixpkgs.nixlore.dev>
+References: <37777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38017#issuecomment-638865670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37777#issuecomment-638865680
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
