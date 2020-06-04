@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: reduce rebuild impact [plan]
-Date: Thu, 04 Jun 2020 01:46:57 +0000
-Message-ID: <44831.c638552016@nixpkgs.nixlore.dev>
-In-Reply-To: <44831@nixpkgs.nixlore.dev>
-References: <44831@nixpkgs.nixlore.dev>
+Subject: Re: nginx module: recommendedProxySettings has no rationale in source code
+Date: Thu, 04 Jun 2020 01:46:58 +0000
+Message-ID: <44816.c638552019@nixpkgs.nixlore.dev>
+In-Reply-To: <44816@nixpkgs.nixlore.dev>
+References: <44816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44831#issuecomment-638552016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44816#issuecomment-638552019
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
