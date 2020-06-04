@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support configuring NTP from DHCP
-Date: Wed, 03 Jun 2020 22:47:08 +0000
-Message-ID: <27874.c638500406@nixpkgs.nixlore.dev>
-In-Reply-To: <27874@nixpkgs.nixlore.dev>
-References: <27874@nixpkgs.nixlore.dev>
+Subject: Re: Bad gtk theme on Xfce4
+Date: Thu, 04 Jun 2020 03:46:41 +0000
+Message-ID: <28000.c638585144@nixpkgs.nixlore.dev>
+In-Reply-To: <28000@nixpkgs.nixlore.dev>
+References: <28000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27874#issuecomment-638500406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28000#issuecomment-638585144
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
