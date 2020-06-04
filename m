@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lolcat clashes with travis
-Date: Thu, 04 Jun 2020 13:56:41 +0000
-Message-ID: <40674.c638865779@nixpkgs.nixlore.dev>
-In-Reply-To: <40674@nixpkgs.nixlore.dev>
-References: <40674@nixpkgs.nixlore.dev>
+Subject: Re: Pencil crashes on launch
+Date: Thu, 04 Jun 2020 13:56:42 +0000
+Message-ID: <40675.c638865790@nixpkgs.nixlore.dev>
+In-Reply-To: <40675@nixpkgs.nixlore.dev>
+References: <40675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40674#issuecomment-638865779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40675#issuecomment-638865790
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
