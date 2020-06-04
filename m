@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg has two different implementations
-Date: Thu, 04 Jun 2020 17:28:02 +0000
-Message-ID: <15930.c638996320@nixpkgs.nixlore.dev>
-In-Reply-To: <15930@nixpkgs.nixlore.dev>
-References: <15930@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Generating AppStream Metadata
+Date: Thu, 04 Jun 2020 17:28:04 +0000
+Message-ID: <15932.c638996335@nixpkgs.nixlore.dev>
+In-Reply-To: <15932@nixpkgs.nixlore.dev>
+References: <15932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15930#issuecomment-638996320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15932#issuecomment-638996335
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
