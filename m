@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: datadog 5: dd-agent.service runs without enough privileges to get disk metrics
-Date: Thu, 04 Jun 2020 19:43:09 +0000
-Message-ID: <39811.c639075946@nixpkgs.nixlore.dev>
-In-Reply-To: <39811@nixpkgs.nixlore.dev>
-References: <39811@nixpkgs.nixlore.dev>
+Subject: Re: Use `dump-emacs' in emacsWithPackages wrapper
+Date: Thu, 04 Jun 2020 19:43:11 +0000
+Message-ID: <39775.c639075965@nixpkgs.nixlore.dev>
+In-Reply-To: <39775@nixpkgs.nixlore.dev>
+References: <39775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39811#issuecomment-639075946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39775#issuecomment-639075965
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
