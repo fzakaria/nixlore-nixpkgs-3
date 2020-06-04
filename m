@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: etherape crashes on start
-Date: Thu, 04 Jun 2020 19:43:27 +0000
-Message-ID: <18129.c639076120@nixpkgs.nixlore.dev>
-In-Reply-To: <18129@nixpkgs.nixlore.dev>
-References: <18129@nixpkgs.nixlore.dev>
+Subject: Re: ttyrec fails to start: Out of pty's
+Date: Thu, 04 Jun 2020 23:33:15 +0000
+Message-ID: <18460.c639170962@nixpkgs.nixlore.dev>
+In-Reply-To: <18460@nixpkgs.nixlore.dev>
+References: <18460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18129#issuecomment-639076120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18460#issuecomment-639170962
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
