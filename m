@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/{firewall,nat}: Standardize around an iptables-restore / nftables solution
-Date: Tue, 02 Jun 2020 08:10:31 +0000
-Message-ID: <4155.c637369763@nixpkgs.nixlore.dev>
-In-Reply-To: <4155@nixpkgs.nixlore.dev>
-References: <4155@nixpkgs.nixlore.dev>
+Subject: Re: libdbus calls the wrong dbus-launch binary (was gnome-keyring-daemon[1898]: couldn't connect to dbus session bus)
+Date: Thu, 04 Jun 2020 10:37:00 +0000
+Message-ID: <4414.c638767983@nixpkgs.nixlore.dev>
+In-Reply-To: <4414@nixpkgs.nixlore.dev>
+References: <4414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4155#issuecomment-637369763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4414#issuecomment-638767983
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
