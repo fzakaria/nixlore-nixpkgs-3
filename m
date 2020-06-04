@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Machine-dependent testing in NixOS
-Date: Thu, 04 Jun 2020 08:37:17 +0000
-Message-ID: <18344.c638701531@nixpkgs.nixlore.dev>
-In-Reply-To: <18344@nixpkgs.nixlore.dev>
-References: <18344@nixpkgs.nixlore.dev>
+Subject: Re: Building Go 1.6 packages depends on Go 1.7
+Date: Thu, 04 Jun 2020 08:37:20 +0000
+Message-ID: <18224.c638701569@nixpkgs.nixlore.dev>
+In-Reply-To: <18224@nixpkgs.nixlore.dev>
+References: <18224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18344#issuecomment-638701531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18224#issuecomment-638701569
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
