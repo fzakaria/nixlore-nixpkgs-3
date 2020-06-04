@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide official NixOS docker image to bootstrap install from other distributions
-Date: Thu, 04 Jun 2020 23:33:36 +0000
-Message-ID: <37485.c639171087@nixpkgs.nixlore.dev>
-In-Reply-To: <37485@nixpkgs.nixlore.dev>
-References: <37485@nixpkgs.nixlore.dev>
+Subject: Re: Restore ability to build Nix from a git checkout
+Date: Thu, 04 Jun 2020 23:33:37 +0000
+Message-ID: <37201.c639171091@nixpkgs.nixlore.dev>
+In-Reply-To: <37201@nixpkgs.nixlore.dev>
+References: <37201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37485#issuecomment-639171087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37201#issuecomment-639171091
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
