@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/duplicity: missing python-swiftclient dependancy
-Date: Thu, 04 Jun 2020 11:37:21 +0000
-Message-ID: <41052.c638794061@nixpkgs.nixlore.dev>
-In-Reply-To: <41052@nixpkgs.nixlore.dev>
-References: <41052@nixpkgs.nixlore.dev>
+Subject: Re: ghc842 needs update to criterion_1_4_1_0
+Date: Thu, 04 Jun 2020 11:37:22 +0000
+Message-ID: <41053.c638794072@nixpkgs.nixlore.dev>
+In-Reply-To: <41053@nixpkgs.nixlore.dev>
+References: <41053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41052#issuecomment-638794061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41053#issuecomment-638794072
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
