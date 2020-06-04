@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: realpath called with unchecked arguments nullifies Docker image building support on NixOS
-Date: Thu, 04 Jun 2020 10:14:16 +0000
-Message-ID: <21100.closed.1591265656@nixpkgs.nixlore.dev>
-In-Reply-To: <21100@nixpkgs.nixlore.dev>
-References: <21100@nixpkgs.nixlore.dev>
+Subject: Re: Packagekit not compiling with Nix-backend enabled
+Date: Thu, 04 Jun 2020 11:28:24 +0000
+Message-ID: <21230.c638790352@nixpkgs.nixlore.dev>
+In-Reply-To: <21230@nixpkgs.nixlore.dev>
+References: <21230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21100
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21230#issuecomment-638790352
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-var-nix-opt-nix-usr-local-nix/7101/57
