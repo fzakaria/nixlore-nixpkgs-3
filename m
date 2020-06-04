@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch restarted X server
-Date: Thu, 04 Jun 2020 13:57:01 +0000
-Message-ID: <40218.c638866006@nixpkgs.nixlore.dev>
-In-Reply-To: <40218@nixpkgs.nixlore.dev>
-References: <40218@nixpkgs.nixlore.dev>
+Subject: Re: Click doesn't like locale of Python 3, preventing pipenv from working
+Date: Thu, 04 Jun 2020 17:28:05 +0000
+Message-ID: <40146.c638996344@nixpkgs.nixlore.dev>
+In-Reply-To: <40146@nixpkgs.nixlore.dev>
+References: <40146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40218#issuecomment-638866006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40146#issuecomment-638996344
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
