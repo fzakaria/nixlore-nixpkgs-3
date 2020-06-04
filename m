@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xmr-stak service is broken
-Date: Thu, 04 Jun 2020 10:37:11 +0000
-Message-ID: <41775.c638768089@nixpkgs.nixlore.dev>
-In-Reply-To: <41775@nixpkgs.nixlore.dev>
-References: <41775@nixpkgs.nixlore.dev>
+Subject: Re: rsparkling - h2o: rWrapper.override 'Couldn't resolve host name'
+Date: Thu, 04 Jun 2020 10:37:15 +0000
+Message-ID: <41879.c638768120@nixpkgs.nixlore.dev>
+In-Reply-To: <41879@nixpkgs.nixlore.dev>
+References: <41879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41775#issuecomment-638768089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41879#issuecomment-638768120
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
