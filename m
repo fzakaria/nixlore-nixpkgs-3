@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: create nixos-container run on redhat 6?
-Date: Thu, 04 Jun 2020 02:47:03 +0000
-Message-ID: <43671.c638569382@nixpkgs.nixlore.dev>
-In-Reply-To: <43671@nixpkgs.nixlore.dev>
-References: <43671@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.gi-gtk doesn't seem to build documentation for the generated bindings
+Date: Thu, 04 Jun 2020 02:47:04 +0000
+Message-ID: <43640.c638569389@nixpkgs.nixlore.dev>
+In-Reply-To: <43640@nixpkgs.nixlore.dev>
+References: <43640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43671#issuecomment-638569382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43640#issuecomment-638569389
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
