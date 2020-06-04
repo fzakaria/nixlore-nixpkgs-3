@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meson support for clang broken
-Date: Thu, 04 Jun 2020 11:37:06 +0000
-Message-ID: <39936.c638793955@nixpkgs.nixlore.dev>
-In-Reply-To: <39936@nixpkgs.nixlore.dev>
-References: <39936@nixpkgs.nixlore.dev>
+Subject: Re: python{2,3}.pkgs.gobject3 with GTK3 - not found?
+Date: Thu, 04 Jun 2020 11:37:07 +0000
+Message-ID: <39637.c638793963@nixpkgs.nixlore.dev>
+In-Reply-To: <39637@nixpkgs.nixlore.dev>
+References: <39637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39936#issuecomment-638793955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39637#issuecomment-638793963
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
