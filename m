@@ -1,15 +1,25 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard - waiting for DNS before trying to start the interface
-Date: Thu, 04 Jun 2020 04:56:08 +0000
-Message-ID: <30459.c638602101@nixpkgs.nixlore.dev>
-In-Reply-To: <30459@nixpkgs.nixlore.dev>
-References: <30459@nixpkgs.nixlore.dev>
+Subject: Re: Darwin's locale
+Date: Thu, 04 Jun 2020 17:28:07 +0000
+Message-ID: <30441.c638996366@nixpkgs.nixlore.dev>
+In-Reply-To: <30441@nixpkgs.nixlore.dev>
+References: <30441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-638602101
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30441#issuecomment-638996366
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important to me
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
