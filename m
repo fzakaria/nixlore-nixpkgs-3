@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R example fails with ld: library not found for -liconv
-Date: Thu, 04 Jun 2020 03:46:55 +0000
-Message-ID: <42902.c638585212@nixpkgs.nixlore.dev>
-In-Reply-To: <42902@nixpkgs.nixlore.dev>
-References: <42902@nixpkgs.nixlore.dev>
+Subject: Re: Linking problem when trying to install blas-hs Haskell package
+Date: Thu, 04 Jun 2020 03:46:58 +0000
+Message-ID: <42780.c638585231@nixpkgs.nixlore.dev>
+In-Reply-To: <42780@nixpkgs.nixlore.dev>
+References: <42780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42902#issuecomment-638585212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42780#issuecomment-638585231
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
