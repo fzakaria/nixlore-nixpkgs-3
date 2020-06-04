@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gsmartcontrol and ario collide
-Date: Thu, 04 Jun 2020 23:33:22 +0000
-Message-ID: <37981.c639170996@nixpkgs.nixlore.dev>
-In-Reply-To: <37981@nixpkgs.nixlore.dev>
-References: <37981@nixpkgs.nixlore.dev>
+Subject: Re: HTML Reports Still Broken For Gnucash26
+Date: Thu, 04 Jun 2020 23:33:24 +0000
+Message-ID: <37962.c639171010@nixpkgs.nixlore.dev>
+In-Reply-To: <37962@nixpkgs.nixlore.dev>
+References: <37962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37981#issuecomment-639170996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37962#issuecomment-639171010
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
