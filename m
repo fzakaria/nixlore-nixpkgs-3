@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: manual: "python modules using pip in a virtualenv" example don't work
-Date: Thu, 04 Jun 2020 02:46:59 +0000
-Message-ID: <43737.c638569370@nixpkgs.nixlore.dev>
-In-Reply-To: <43737@nixpkgs.nixlore.dev>
-References: <43737@nixpkgs.nixlore.dev>
+Subject: Re: Eclipse configure a default browser
+Date: Thu, 04 Jun 2020 02:47:00 +0000
+Message-ID: <43724.c638569371@nixpkgs.nixlore.dev>
+In-Reply-To: <43724@nixpkgs.nixlore.dev>
+References: <43724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43737#issuecomment-638569370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43724#issuecomment-638569371
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
