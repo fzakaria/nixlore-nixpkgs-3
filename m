@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dd-agent doesn't allow many config options
-Date: Thu, 04 Jun 2020 10:37:20 +0000
-Message-ID: <40980.c638768166@nixpkgs.nixlore.dev>
-In-Reply-To: <40980@nixpkgs.nixlore.dev>
-References: <40980@nixpkgs.nixlore.dev>
+Subject: Re: Provide XFCE module for xfce-keyboard-shortcuts.xml
+Date: Thu, 04 Jun 2020 11:37:20 +0000
+Message-ID: <41025.c638794052@nixpkgs.nixlore.dev>
+In-Reply-To: <41025@nixpkgs.nixlore.dev>
+References: <41025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40980#issuecomment-638768166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41025#issuecomment-638794052
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
