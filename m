@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ati_unfree: doesn't work with some display managers
-Date: Wed, 03 Jun 2020 00:10:33 +0000
-Message-ID: <15988.c637879257@nixpkgs.nixlore.dev>
-In-Reply-To: <15988@nixpkgs.nixlore.dev>
-References: <15988@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-install` doesn't work within a `nix-shell`
+Date: Thu, 04 Jun 2020 09:36:52 +0000
+Message-ID: <16015.c638738346@nixpkgs.nixlore.dev>
+In-Reply-To: <16015@nixpkgs.nixlore.dev>
+References: <16015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15988#issuecomment-637879257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16015#issuecomment-638738346
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
