@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: staruml: unable to load old files, broken devtools, locale warnings
-Date: Thu, 04 Jun 2020 11:37:18 +0000
-Message-ID: <40585.c638794039@nixpkgs.nixlore.dev>
-In-Reply-To: <40585@nixpkgs.nixlore.dev>
-References: <40585@nixpkgs.nixlore.dev>
+Subject: Re: proposal/idea: setup-hook that scans for "unexpected" NT_GNU_ABI_TAG values
+Date: Thu, 04 Jun 2020 13:56:45 +0000
+Message-ID: <40578.c638865827@nixpkgs.nixlore.dev>
+In-Reply-To: <40578@nixpkgs.nixlore.dev>
+References: <40578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40585#issuecomment-638794039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40578#issuecomment-638865827
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
