@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-generate-config` generates duplicate `boot.initrd.luks.devices...` entries which causes installation to fail
-Date: Thu, 04 Jun 2020 01:46:40 +0000
-Message-ID: <38564.c638551933@nixpkgs.nixlore.dev>
-In-Reply-To: <38564@nixpkgs.nixlore.dev>
-References: <38564@nixpkgs.nixlore.dev>
+Subject: Re: Refactor Eclipse
+Date: Thu, 04 Jun 2020 10:37:03 +0000
+Message-ID: <38972.c638768022@nixpkgs.nixlore.dev>
+In-Reply-To: <38972@nixpkgs.nixlore.dev>
+References: <38972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38564#issuecomment-638551933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38972#issuecomment-638768022
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
