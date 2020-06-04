@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: poor quality of aria2 package
-Date: Thu, 04 Jun 2020 19:43:25 +0000
-Message-ID: <34241.c639076103@nixpkgs.nixlore.dev>
-In-Reply-To: <34241@nixpkgs.nixlore.dev>
-References: <34241@nixpkgs.nixlore.dev>
+Subject: Re: Package dbeaver using source build
+Date: Thu, 04 Jun 2020 19:43:34 +0000
+Message-ID: <34182.c639076176@nixpkgs.nixlore.dev>
+In-Reply-To: <34182@nixpkgs.nixlore.dev>
+References: <34182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34241#issuecomment-639076103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34182#issuecomment-639076176
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
