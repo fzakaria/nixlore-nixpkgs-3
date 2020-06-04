@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ibus no longer works in firefox or chromium with gnome 3.28
-Date: Thu, 04 Jun 2020 05:57:05 +0000
-Message-ID: <37853.c638619532@nixpkgs.nixlore.dev>
-In-Reply-To: <37853@nixpkgs.nixlore.dev>
-References: <37853@nixpkgs.nixlore.dev>
+Subject: Re: (18.03 & master) amarok-kf5 is broken.
+Date: Thu, 04 Jun 2020 10:37:23 +0000
+Message-ID: <38026.c638768199@nixpkgs.nixlore.dev>
+In-Reply-To: <38026@nixpkgs.nixlore.dev>
+References: <38026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37853#issuecomment-638619532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38026#issuecomment-638768199
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
