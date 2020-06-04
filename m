@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure image needs to configure `sudo` to be password-less
-Date: Thu, 04 Jun 2020 19:43:19 +0000
-Message-ID: <39523.c639076050@nixpkgs.nixlore.dev>
-In-Reply-To: <39523@nixpkgs.nixlore.dev>
-References: <39523@nixpkgs.nixlore.dev>
+Subject: Re: Build Qt with accessibility support
+Date: Thu, 04 Jun 2020 19:43:20 +0000
+Message-ID: <39499.c639076058@nixpkgs.nixlore.dev>
+In-Reply-To: <39499@nixpkgs.nixlore.dev>
+References: <39499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39523#issuecomment-639076050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39499#issuecomment-639076058
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
