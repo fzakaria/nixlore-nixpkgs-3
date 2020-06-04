@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security-wrappers: default owner/group
-Date: Tue, 02 Jun 2020 20:10:34 +0000
-Message-ID: <23217.c637779326@nixpkgs.nixlore.dev>
-In-Reply-To: <23217@nixpkgs.nixlore.dev>
-References: <23217@nixpkgs.nixlore.dev>
+Subject: Re: Use disable-default-paths for hmatrix Haskell package once that flag has landed
+Date: Thu, 04 Jun 2020 00:47:00 +0000
+Message-ID: <23453.c638534235@nixpkgs.nixlore.dev>
+In-Reply-To: <23453@nixpkgs.nixlore.dev>
+References: <23453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23217#issuecomment-637779326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23453#issuecomment-638534235
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
