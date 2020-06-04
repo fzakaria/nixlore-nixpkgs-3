@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `intero` is broken: `stack` cannot run `intero`
-Date: Wed, 03 Jun 2020 23:46:54 +0000
-Message-ID: <21495.c638518432@nixpkgs.nixlore.dev>
-In-Reply-To: <21495@nixpkgs.nixlore.dev>
-References: <21495@nixpkgs.nixlore.dev>
+Subject: Re: realpath called with unchecked arguments nullifies Docker image building support on NixOS
+Date: Thu, 04 Jun 2020 05:57:01 +0000
+Message-ID: <21100.c638619514@nixpkgs.nixlore.dev>
+In-Reply-To: <21100@nixpkgs.nixlore.dev>
+References: <21100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21495#issuecomment-638518432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21100#issuecomment-638619514
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
