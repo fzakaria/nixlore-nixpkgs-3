@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xkbvalidate does not consult the services.xserver.xkbDir option
-Date: Wed, 03 Jun 2020 22:46:59 +0000
-Message-ID: <31138.c638500350@nixpkgs.nixlore.dev>
-In-Reply-To: <31138@nixpkgs.nixlore.dev>
-References: <31138@nixpkgs.nixlore.dev>
+Subject: Re: pam_mount and pam_systemd modules are ordered incorrectly in pam.d service files.
+Date: Thu, 04 Jun 2020 01:47:02 +0000
+Message-ID: <31113.c638552039@nixpkgs.nixlore.dev>
+In-Reply-To: <31113@nixpkgs.nixlore.dev>
+References: <31113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31138#issuecomment-638500350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31113#issuecomment-638552039
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
