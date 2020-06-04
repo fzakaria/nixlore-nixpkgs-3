@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "rileyinman" <rileyinman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-progs: 5.6 -> 5.6.1
-Date: Wed, 03 Jun 2020 20:58:19 +0000
-Message-ID: <88266.merged.1591217899@nixpkgs.nixlore.dev>
-In-Reply-To: <88266@nixpkgs.nixlore.dev>
-References: <88266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iosevka, iosevka-bin: 2.3.3 -> 3.2.2
+Date: Thu, 04 Jun 2020 02:49:30 +0000
+Message-ID: <88533.c638570030@nixpkgs.nixlore.dev>
+In-Reply-To: <88533@nixpkgs.nixlore.dev>
+References: <88533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88266
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88533#issuecomment-638570030
+X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as da33b3e00a13bb41314e1c4cfdcc1c830a6a5fc6.
+Rebased to master to remove node conflict.
