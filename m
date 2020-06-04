@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (nixos-install & nixos-enter) Chroot cannot resolve dns names
-Date: Thu, 04 Jun 2020 05:57:11 +0000
-Message-ID: <39665.c638619564@nixpkgs.nixlore.dev>
-In-Reply-To: <39665@nixpkgs.nixlore.dev>
-References: <39665@nixpkgs.nixlore.dev>
+Subject: Re: meson support for clang broken
+Date: Thu, 04 Jun 2020 11:37:06 +0000
+Message-ID: <39936.c638793955@nixpkgs.nixlore.dev>
+In-Reply-To: <39936@nixpkgs.nixlore.dev>
+References: <39936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39665#issuecomment-638619564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39936#issuecomment-638793955
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
