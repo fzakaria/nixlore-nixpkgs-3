@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pulp node package breaks with error about asyncWrite.
-Date: Wed, 03 Jun 2020 22:46:58 +0000
-Message-ID: <40406.c638500344@nixpkgs.nixlore.dev>
-In-Reply-To: <40406@nixpkgs.nixlore.dev>
-References: <40406@nixpkgs.nixlore.dev>
+Subject: Re: Release Notes for 18.03 do not tell how to upgrade
+Date: Thu, 04 Jun 2020 02:46:52 +0000
+Message-ID: <40351.c638569330@nixpkgs.nixlore.dev>
+In-Reply-To: <40351@nixpkgs.nixlore.dev>
+References: <40351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40406#issuecomment-638500344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40351#issuecomment-638569330
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
