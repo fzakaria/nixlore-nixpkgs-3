@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document conventions around environment.systemPackages
-Date: Thu, 04 Jun 2020 09:37:08 +0000
-Message-ID: <12575.c638738499@nixpkgs.nixlore.dev>
-In-Reply-To: <12575@nixpkgs.nixlore.dev>
-References: <12575@nixpkgs.nixlore.dev>
+Subject: Re: systemd: Move lib/udev/hwdb.d to a separate output
+Date: Thu, 04 Jun 2020 10:37:00 +0000
+Message-ID: <12799.c638767988@nixpkgs.nixlore.dev>
+In-Reply-To: <12799@nixpkgs.nixlore.dev>
+References: <12799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12575#issuecomment-638738499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12799#issuecomment-638767988
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
