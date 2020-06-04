@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use `dump-emacs' in emacsWithPackages wrapper
-Date: Thu, 04 Jun 2020 19:43:11 +0000
-Message-ID: <39775.c639075965@nixpkgs.nixlore.dev>
-In-Reply-To: <39775@nixpkgs.nixlore.dev>
-References: <39775@nixpkgs.nixlore.dev>
+Subject: Re: `writeTextFile` fails when building for a different platform
+Date: Thu, 04 Jun 2020 19:43:14 +0000
+Message-ID: <39664.c639075991@nixpkgs.nixlore.dev>
+In-Reply-To: <39664@nixpkgs.nixlore.dev>
+References: <39664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39775#issuecomment-639075965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39664#issuecomment-639075991
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
