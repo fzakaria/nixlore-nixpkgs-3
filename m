@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove myEnvFun
-Date: Thu, 04 Jun 2020 02:46:57 +0000
-Message-ID: <18315.c638569356@nixpkgs.nixlore.dev>
-In-Reply-To: <18315@nixpkgs.nixlore.dev>
-References: <18315@nixpkgs.nixlore.dev>
+Subject: Re: Testing package documentation needs elaboration.
+Date: Thu, 04 Jun 2020 05:56:51 +0000
+Message-ID: <18193.c638619448@nixpkgs.nixlore.dev>
+In-Reply-To: <18193@nixpkgs.nixlore.dev>
+References: <18193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18315#issuecomment-638569356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18193#issuecomment-638619448
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
