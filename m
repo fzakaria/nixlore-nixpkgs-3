@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: etcdctl fails to add user
-Date: Thu, 04 Jun 2020 08:37:22 +0000
-Message-ID: <17872.c638701596@nixpkgs.nixlore.dev>
-In-Reply-To: <17872@nixpkgs.nixlore.dev>
-References: <17872@nixpkgs.nixlore.dev>
+Subject: Re: KMPlayer doesn't install: Unknown CMake command "check_include_files"
+Date: Thu, 04 Jun 2020 08:37:27 +0000
+Message-ID: <17760.c638701676@nixpkgs.nixlore.dev>
+In-Reply-To: <17760@nixpkgs.nixlore.dev>
+References: <17760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17872#issuecomment-638701596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17760#issuecomment-638701676
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
