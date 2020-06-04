@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Confusing prompt when sourcing env-vars
-Date: Thu, 04 Jun 2020 10:37:05 +0000
-Message-ID: <42331.c638768036@nixpkgs.nixlore.dev>
-In-Reply-To: <42331@nixpkgs.nixlore.dev>
-References: <42331@nixpkgs.nixlore.dev>
+Subject: Re: cutegram missing QtQuick
+Date: Thu, 04 Jun 2020 10:37:10 +0000
+Message-ID: <42096.c638768074@nixpkgs.nixlore.dev>
+In-Reply-To: <42096@nixpkgs.nixlore.dev>
+References: <42096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42331#issuecomment-638768036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42096#issuecomment-638768074
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
