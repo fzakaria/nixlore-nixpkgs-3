@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt-mod build fails on darwin
-Date: Thu, 04 Jun 2020 13:56:34 +0000
-Message-ID: <37777.c638865680@nixpkgs.nixlore.dev>
-In-Reply-To: <37777@nixpkgs.nixlore.dev>
-References: <37777@nixpkgs.nixlore.dev>
+Subject: Re: nox-review broken with nix-shell --pure
+Date: Thu, 04 Jun 2020 22:33:33 +0000
+Message-ID: <37970.c639152713@nixpkgs.nixlore.dev>
+In-Reply-To: <37970@nixpkgs.nixlore.dev>
+References: <37970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37777#issuecomment-638865680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37970#issuecomment-639152713
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
