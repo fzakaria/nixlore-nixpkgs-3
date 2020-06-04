@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dnsmasq service does not check errors in custom configuration (extraConfig)
-Date: Thu, 04 Jun 2020 11:37:13 +0000
-Message-ID: <41225.c638793997@nixpkgs.nixlore.dev>
-In-Reply-To: <41225@nixpkgs.nixlore.dev>
-References: <41225@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.xorg should use newScope
+Date: Thu, 04 Jun 2020 11:37:17 +0000
+Message-ID: <41154.c638794028@nixpkgs.nixlore.dev>
+In-Reply-To: <41154@nixpkgs.nixlore.dev>
+References: <41154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41225#issuecomment-638793997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41154#issuecomment-638794028
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
