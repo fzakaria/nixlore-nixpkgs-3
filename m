@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use F2FS instead of ext4 in SD card images
-Date: Wed, 03 Jun 2020 14:46:43 +0000
-Message-ID: <42242.c638246722@nixpkgs.nixlore.dev>
-In-Reply-To: <42242@nixpkgs.nixlore.dev>
-References: <42242@nixpkgs.nixlore.dev>
+Subject: Re: [callCabal2nix] copyFile: does not exist (No such file or directory) due to symlink file.
+Date: Thu, 04 Jun 2020 03:47:04 +0000
+Message-ID: <42550.c638585258@nixpkgs.nixlore.dev>
+In-Reply-To: <42550@nixpkgs.nixlore.dev>
+References: <42550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42242#issuecomment-638246722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42550#issuecomment-638585258
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
