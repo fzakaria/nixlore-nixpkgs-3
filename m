@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs doesn't follow Xresources settings on nixos-unstable
-Date: Wed, 03 Jun 2020 07:47:00 +0000
-Message-ID: <28221.c638023670@nixpkgs.nixlore.dev>
-In-Reply-To: <28221@nixpkgs.nixlore.dev>
-References: <28221@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot sets efivar LoaderEntryDefault, which overrides default in /boot/loader/loader.conf
+Date: Thu, 04 Jun 2020 01:47:03 +0000
+Message-ID: <28445.c638552041@nixpkgs.nixlore.dev>
+In-Reply-To: <28445@nixpkgs.nixlore.dev>
+References: <28445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28221#issuecomment-638023670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28445#issuecomment-638552041
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
