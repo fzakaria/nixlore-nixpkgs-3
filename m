@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mysql: mysql postStart fails if initialScript and/or initialDatabases take too long
-Date: Thu, 04 Jun 2020 09:37:05 +0000
-Message-ID: <14730.c638738473@nixpkgs.nixlore.dev>
-In-Reply-To: <14730@nixpkgs.nixlore.dev>
-References: <14730@nixpkgs.nixlore.dev>
+Subject: Re: Consider striping and omitting DWARF in Go packages
+Date: Thu, 04 Jun 2020 09:37:08 +0000
+Message-ID: <14791.c638738498@nixpkgs.nixlore.dev>
+In-Reply-To: <14791@nixpkgs.nixlore.dev>
+References: <14791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14730#issuecomment-638738473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14791#issuecomment-638738498
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
