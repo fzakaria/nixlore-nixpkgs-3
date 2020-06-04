@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tightvnc fails to build on OS X
-Date: Thu, 04 Jun 2020 09:37:20 +0000
-Message-ID: <14809.c638738613@nixpkgs.nixlore.dev>
-In-Reply-To: <14809@nixpkgs.nixlore.dev>
-References: <14809@nixpkgs.nixlore.dev>
+Subject: Re: /tmp tmpfs is using the systemd upstream mount.
+Date: Thu, 04 Jun 2020 17:28:22 +0000
+Message-ID: <14777.c638996491@nixpkgs.nixlore.dev>
+In-Reply-To: <14777@nixpkgs.nixlore.dev>
+References: <14777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14809#issuecomment-638738613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14777#issuecomment-638996491
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
