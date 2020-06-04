@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Printer driver for Canon MG5650 missing
-Date: Wed, 03 Jun 2020 22:46:47 +0000
-Message-ID: <14214.c638500271@nixpkgs.nixlore.dev>
-In-Reply-To: <14214@nixpkgs.nixlore.dev>
-References: <14214@nixpkgs.nixlore.dev>
+Subject: Re: jre requiring X11 on OSX
+Date: Thu, 04 Jun 2020 09:36:58 +0000
+Message-ID: <14163.c638738410@nixpkgs.nixlore.dev>
+In-Reply-To: <14163@nixpkgs.nixlore.dev>
+References: <14163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14214#issuecomment-638500271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14163#issuecomment-638738410
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
