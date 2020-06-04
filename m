@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: latte-dock: customizations are not preserved after process ends
-Date: Thu, 04 Jun 2020 22:33:20 +0000
-Message-ID: <38938.c639152624@nixpkgs.nixlore.dev>
-In-Reply-To: <38938@nixpkgs.nixlore.dev>
-References: <38938@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with "No such file or directory"
+Date: Thu, 04 Jun 2020 22:33:21 +0000
+Message-ID: <38928.c639152632@nixpkgs.nixlore.dev>
+In-Reply-To: <38928@nixpkgs.nixlore.dev>
+References: <38928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38938#issuecomment-639152624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38928#issuecomment-639152632
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
