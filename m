@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libtoxcore-0.1.11 fails to build (dependency for toxvpn-2018-04-17)
-Date: Thu, 04 Jun 2020 05:56:54 +0000
-Message-ID: <42431.c638619471@nixpkgs.nixlore.dev>
-In-Reply-To: <42431@nixpkgs.nixlore.dev>
-References: <42431@nixpkgs.nixlore.dev>
+Subject: Re: Package `portier-broker`
+Date: Thu, 04 Jun 2020 05:57:03 +0000
+Message-ID: <42510.c638619523@nixpkgs.nixlore.dev>
+In-Reply-To: <42510@nixpkgs.nixlore.dev>
+References: <42510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42431#issuecomment-638619471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42510#issuecomment-638619523
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
