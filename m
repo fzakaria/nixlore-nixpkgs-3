@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't change config to reflect new boot device
-Date: Thu, 04 Jun 2020 03:46:59 +0000
-Message-ID: <12789.c638585233@nixpkgs.nixlore.dev>
-In-Reply-To: <12789@nixpkgs.nixlore.dev>
-References: <12789@nixpkgs.nixlore.dev>
+Subject: Re: Declarative configuration of initrd networking
+Date: Thu, 04 Jun 2020 08:37:36 +0000
+Message-ID: <12800.c638701855@nixpkgs.nixlore.dev>
+In-Reply-To: <12800@nixpkgs.nixlore.dev>
+References: <12800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12789#issuecomment-638585233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12800#issuecomment-638701855
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
