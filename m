@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rsparkling - h2o: rWrapper.override 'Couldn't resolve host name'
-Date: Thu, 04 Jun 2020 10:37:15 +0000
-Message-ID: <41879.c638768120@nixpkgs.nixlore.dev>
-In-Reply-To: <41879@nixpkgs.nixlore.dev>
-References: <41879@nixpkgs.nixlore.dev>
+Subject: Re: fetchurl: quoted arguments in curlOpts don't work
+Date: Thu, 04 Jun 2020 10:37:21 +0000
+Message-ID: <41820.c638768187@nixpkgs.nixlore.dev>
+In-Reply-To: <41820@nixpkgs.nixlore.dev>
+References: <41820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41879#issuecomment-638768120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41820#issuecomment-638768187
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
