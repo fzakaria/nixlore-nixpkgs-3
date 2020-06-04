@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Figure out and clean up fsck and auto-resizing options
-Date: Thu, 04 Jun 2020 17:28:26 +0000
-Message-ID: <39934.c638996535@nixpkgs.nixlore.dev>
-In-Reply-To: <39934@nixpkgs.nixlore.dev>
-References: <39934@nixpkgs.nixlore.dev>
+Subject: Re: package request: eureka
+Date: Thu, 04 Jun 2020 17:28:27 +0000
+Message-ID: <39719.c638996546@nixpkgs.nixlore.dev>
+In-Reply-To: <39719@nixpkgs.nixlore.dev>
+References: <39719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39934#issuecomment-638996535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39719#issuecomment-638996546
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
