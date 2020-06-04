@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gwenview segfaults when viewing images
-Date: Thu, 04 Jun 2020 17:28:23 +0000
-Message-ID: <39802.c638996508@nixpkgs.nixlore.dev>
-In-Reply-To: <39802@nixpkgs.nixlore.dev>
-References: <39802@nixpkgs.nixlore.dev>
+Subject: Re: base-noprelude needs to track the version of base
+Date: Thu, 04 Jun 2020 17:28:24 +0000
+Message-ID: <39741.c638996517@nixpkgs.nixlore.dev>
+In-Reply-To: <39741@nixpkgs.nixlore.dev>
+References: <39741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39802#issuecomment-638996508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39741#issuecomment-638996517
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
