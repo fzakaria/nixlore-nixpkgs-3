@@ -1,15 +1,25 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim_configurable doesn't have ``view``
-Date: Wed, 03 Jun 2020 13:51:55 +0000
-Message-ID: <11442.closed.1591192315@nixpkgs.nixlore.dev>
-In-Reply-To: <11442@nixpkgs.nixlore.dev>
-References: <11442@nixpkgs.nixlore.dev>
+Subject: Re: Systematize the error-prone stdenv bootstrapping dance
+Date: Thu, 04 Jun 2020 05:57:04 +0000
+Message-ID: <11486.c638619525@nixpkgs.nixlore.dev>
+In-Reply-To: <11486@nixpkgs.nixlore.dev>
+References: <11486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11442
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11486#issuecomment-638619525
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
