@@ -1,15 +1,25 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: generate updateMicrocode
-Date: Thu, 04 Jun 2020 13:26:09 +0000
-Message-ID: <33018.c638845849@nixpkgs.nixlore.dev>
-In-Reply-To: <33018@nixpkgs.nixlore.dev>
-References: <33018@nixpkgs.nixlore.dev>
+Subject: Re: Python: PYTHONNOUSERSITE propagates from Python binaries to whatever they run
+Date: Thu, 04 Jun 2020 17:28:01 +0000
+Message-ID: <32915.c638996313@nixpkgs.nixlore.dev>
+In-Reply-To: <32915@nixpkgs.nixlore.dev>
+References: <32915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33018#issuecomment-638845849
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32915#issuecomment-638996313
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still think this should be done, as new users probably don't know this option exists at all and that you have to enable it by yourself in NixOS. With concerns on, this should at least be generated as commented out, with a hint "while you will probably want this, note that it is unfree software".
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
