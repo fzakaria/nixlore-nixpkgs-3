@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong user groups when using lightdm
-Date: Thu, 04 Jun 2020 00:46:57 +0000
-Message-ID: <45485.c638534216@nixpkgs.nixlore.dev>
-In-Reply-To: <45485@nixpkgs.nixlore.dev>
-References: <45485@nixpkgs.nixlore.dev>
+Subject: Re: copilot-theorem fail to build
+Date: Thu, 04 Jun 2020 00:47:07 +0000
+Message-ID: <45501.c638534267@nixpkgs.nixlore.dev>
+In-Reply-To: <45501@nixpkgs.nixlore.dev>
+References: <45501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45485#issuecomment-638534216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45501#issuecomment-638534267
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
