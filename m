@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cide fails execute
-Date: Thu, 04 Jun 2020 09:37:04 +0000
-Message-ID: <13553.c638738463@nixpkgs.nixlore.dev>
-In-Reply-To: <13553@nixpkgs.nixlore.dev>
-References: <13553@nixpkgs.nixlore.dev>
+Subject: Re: NixOS-only packages in nixpkgs
+Date: Thu, 04 Jun 2020 09:37:17 +0000
+Message-ID: <13402.c638738579@nixpkgs.nixlore.dev>
+In-Reply-To: <13402@nixpkgs.nixlore.dev>
+References: <13402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13553#issuecomment-638738463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13402#issuecomment-638738579
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
