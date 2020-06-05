@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Handling hunter package manager
-Date: Fri, 05 Jun 2020 11:19:21 +0000
-Message-ID: <27431.c639420260@nixpkgs.nixlore.dev>
-In-Reply-To: <27431@nixpkgs.nixlore.dev>
-References: <27431@nixpkgs.nixlore.dev>
+Subject: Re: [printing] Add PPD driver for Dell-MFP-Laser-3115cn
+Date: Fri, 05 Jun 2020 11:19:23 +0000
+Message-ID: <27204.c639420278@nixpkgs.nixlore.dev>
+In-Reply-To: <27204@nixpkgs.nixlore.dev>
+References: <27204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27431#issuecomment-639420260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27204#issuecomment-639420278
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
