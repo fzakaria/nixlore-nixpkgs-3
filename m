@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa-noglu-17.1.8-drivers: segfault in i915_dri.so
-Date: Fri, 05 Jun 2020 08:19:29 +0000
-Message-ID: <30758.c639332281@nixpkgs.nixlore.dev>
-In-Reply-To: <30758@nixpkgs.nixlore.dev>
-References: <30758@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch/test not always respecting systemd conflicts
+Date: Fri, 05 Jun 2020 08:19:40 +0000
+Message-ID: <30972.c639332376@nixpkgs.nixlore.dev>
+In-Reply-To: <30972@nixpkgs.nixlore.dev>
+References: <30972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30758#issuecomment-639332281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30972#issuecomment-639332376
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
