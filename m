@@ -1,27 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
-Date: Fri, 05 Jun 2020 07:28:29 +0000
-Message-ID: <89034.rc435738148@nixpkgs.nixlore.dev>
-In-Reply-To: <89034.rc435563552@nixpkgs.nixlore.dev>
-References: <89034@nixpkgs.nixlore.dev> <89034.rc435563552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] convos: init at 4.22
+Date: Fri, 05 Jun 2020 11:09:30 +0000
+Message-ID: <88940.c639415157@nixpkgs.nixlore.dev>
+In-Reply-To: <88940@nixpkgs.nixlore.dev>
+References: <88940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r435738148
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88940#issuecomment-639415157
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nassl/default.nix b/pkgs/development/python-modules/nassl/default.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +      };
-> +      configureFlags = oldAttrs.configureFlags ++ nasslOpensslFlagsCommon;
-> +      patches = [ ];
-> +      buildInputs = oldAttrs.buildInputs ++ [ zlibStatic ];
-> +      # openssl_1_0_2 needs `withDocs = false`
-> +      outputs = lib.remove "doc" oldAttrs.outputs;
-> +    }
-> +  );
-
-Sure! Here you go: https://github.com/nabla-c0d3/nassl/issues/64
+Updating convos to 4.18
