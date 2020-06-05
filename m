@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/mysql: enable sandbox mode
-Date: Fri, 05 Jun 2020 11:41:34 +0000
-Message-ID: <87833.rc435865394@nixpkgs.nixlore.dev>
-In-Reply-To: <87833.patch.df7e52814d8d@nixpkgs.nixlore.dev>
-References: <87833@nixpkgs.nixlore.dev> <87833.patch.df7e52814d8d@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2020 11:44:37 +0000
+Message-ID: <87833.rc435866690@nixpkgs.nixlore.dev>
+In-Reply-To: <87833.rc435865394@nixpkgs.nixlore.dev>
+References: <87833@nixpkgs.nixlore.dev> <87833.rc435865394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#discussion_r435865394
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#discussion_r435866690
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +<programlisting>
 > +systemd.services.nysql.serviceConfig.ProtectHome = "read-only";
 
-```suggestion
-systemd.services.mysql.serviceConfig.ProtectHome = "read-only";
-```
+Fixed, thanks
