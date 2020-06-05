@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python keyring library fails to build on Darwin
+Subject: Re: Maildir option not taken into account in postfix
 Date: Fri, 05 Jun 2020 11:19:33 +0000
-Message-ID: <27681.c639420361@nixpkgs.nixlore.dev>
-In-Reply-To: <27681@nixpkgs.nixlore.dev>
-References: <27681@nixpkgs.nixlore.dev>
+Message-ID: <27689.c639420363@nixpkgs.nixlore.dev>
+In-Reply-To: <27689@nixpkgs.nixlore.dev>
+References: <27689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27681#issuecomment-639420361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27689#issuecomment-639420363
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
