@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC on ARM platforms
-Date: Fri, 05 Jun 2020 04:19:58 +0000
-Message-ID: <33353.c639249007@nixpkgs.nixlore.dev>
-In-Reply-To: <33353@nixpkgs.nixlore.dev>
-References: <33353@nixpkgs.nixlore.dev>
+Subject: Re: Enhancement: declaratively specify gcroots in NixOS
+Date: Fri, 05 Jun 2020 05:19:25 +0000
+Message-ID: <33486.c639264759@nixpkgs.nixlore.dev>
+In-Reply-To: <33486@nixpkgs.nixlore.dev>
+References: <33486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33353#issuecomment-639249007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33486#issuecomment-639264759
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
