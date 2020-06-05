@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package dbeaver using source build
-Date: Thu, 04 Jun 2020 19:43:34 +0000
-Message-ID: <34182.c639076176@nixpkgs.nixlore.dev>
-In-Reply-To: <34182@nixpkgs.nixlore.dev>
-References: <34182@nixpkgs.nixlore.dev>
+Subject: Re: stdenv fixupPhase breaks packages for which $out isn't a directory
+Date: Fri, 05 Jun 2020 02:19:48 +0000
+Message-ID: <34366.c639218291@nixpkgs.nixlore.dev>
+In-Reply-To: <34366@nixpkgs.nixlore.dev>
+References: <34366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34182#issuecomment-639076176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34366#issuecomment-639218291
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
