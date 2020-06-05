@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: Bump monodevelop to 7.3.3.17
-Date: Fri, 05 Jun 2020 03:19:32 +0000
-Message-ID: <35211.c639234201@nixpkgs.nixlore.dev>
-In-Reply-To: <35211@nixpkgs.nixlore.dev>
-References: <35211@nixpkgs.nixlore.dev>
+Subject: Re: CUPS Segfaults on Raspberry Pi 3 on Start
+Date: Fri, 05 Jun 2020 03:19:35 +0000
+Message-ID: <35156.c639234216@nixpkgs.nixlore.dev>
+In-Reply-To: <35156@nixpkgs.nixlore.dev>
+References: <35156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35211#issuecomment-639234201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35156#issuecomment-639234216
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
