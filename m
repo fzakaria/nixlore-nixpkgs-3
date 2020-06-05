@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Fable compiler
-Date: Fri, 05 Jun 2020 03:19:44 +0000
-Message-ID: <32779.c639234264@nixpkgs.nixlore.dev>
-In-Reply-To: <32779@nixpkgs.nixlore.dev>
-References: <32779@nixpkgs.nixlore.dev>
+Subject: Re: nixos installer relies on /dev/disk/by-partlabel but does not generate unique id
+Date: Fri, 05 Jun 2020 04:19:43 +0000
+Message-ID: <32706.c639248930@nixpkgs.nixlore.dev>
+In-Reply-To: <32706@nixpkgs.nixlore.dev>
+References: <32706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32779#issuecomment-639234264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32706#issuecomment-639248930
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
