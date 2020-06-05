@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KWin cannot find installed scripts
-Date: Fri, 05 Jun 2020 09:19:42 +0000
-Message-ID: <22886.c639362479@nixpkgs.nixlore.dev>
-In-Reply-To: <22886@nixpkgs.nixlore.dev>
-References: <22886@nixpkgs.nixlore.dev>
+Subject: Re: How to turn of stripping globally
+Date: Fri, 05 Jun 2020 10:19:34 +0000
+Message-ID: <22799.c639390344@nixpkgs.nixlore.dev>
+In-Reply-To: <22799@nixpkgs.nixlore.dev>
+References: <22799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22886#issuecomment-639362479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22799#issuecomment-639390344
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
