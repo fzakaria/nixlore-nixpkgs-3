@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Machine does not finish shutdown using `shutdown`
-Date: Fri, 05 Jun 2020 03:19:24 +0000
-Message-ID: <34476.c639234167@nixpkgs.nixlore.dev>
-In-Reply-To: <34476@nixpkgs.nixlore.dev>
-References: <34476@nixpkgs.nixlore.dev>
+Subject: Re: graphics-drawingcombinators doesn't build
+Date: Fri, 05 Jun 2020 03:19:30 +0000
+Message-ID: <34394.c639234194@nixpkgs.nixlore.dev>
+In-Reply-To: <34394@nixpkgs.nixlore.dev>
+References: <34394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34476#issuecomment-639234167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34394#issuecomment-639234194
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
