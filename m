@@ -1,25 +1,18 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.dnsExtensionMechanism = true as default breaks my DNS queries in 17.03
-Date: Fri, 05 Jun 2020 09:19:41 +0000
-Message-ID: <24433.c639362461@nixpkgs.nixlore.dev>
-In-Reply-To: <24433@nixpkgs.nixlore.dev>
-References: <24433@nixpkgs.nixlore.dev>
+Subject: Re: stage-1-init.sh/luksroot.nix: LUKS-encrypted LVM-LVs not working (LUKS on top of LVM)
+Date: Fri, 05 Jun 2020 12:32:44 +0000
+Message-ID: <24289.c639453594@nixpkgs.nixlore.dev>
+In-Reply-To: <24289@nixpkgs.nixlore.dev>
+References: <24289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24433#issuecomment-639362461
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24289#issuecomment-639453594
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+IIRC shortly after creating this issue I dropped that setup and encrypted the whole VG (instead of only certain LVs) which worked without any issues.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I'll close this issue because I don't know if this problem still exists and I don't have time (/ enough interest) to do something about it (sorry).
+(But I can re-open it if someone is willing to work on it.)
