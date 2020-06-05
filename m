@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clangStdenv doesn't seem to work
-Date: Thu, 04 Jun 2020 23:33:12 +0000
-Message-ID: <20963.c639170943@nixpkgs.nixlore.dev>
-In-Reply-To: <20963@nixpkgs.nixlore.dev>
-References: <20963@nixpkgs.nixlore.dev>
+Subject: Re: dnsmasq fails to restart during nixos-rebuild switch
+Date: Fri, 05 Jun 2020 05:19:23 +0000
+Message-ID: <20863.c639264753@nixpkgs.nixlore.dev>
+In-Reply-To: <20863@nixpkgs.nixlore.dev>
+References: <20863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20963#issuecomment-639170943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20863#issuecomment-639264753
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
