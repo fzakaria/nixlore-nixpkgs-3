@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Martians don't just exist in Google
-Date: Fri, 05 Jun 2020 02:19:36 +0000
-Message-ID: <36646.c639218231@nixpkgs.nixlore.dev>
-In-Reply-To: <36646@nixpkgs.nixlore.dev>
-References: <36646@nixpkgs.nixlore.dev>
+Subject: Re: ceph-mgr dashboard module is missing one or more python dependencies and fails to run
+Date: Fri, 05 Jun 2020 06:19:47 +0000
+Message-ID: <36622.c639282779@nixpkgs.nixlore.dev>
+In-Reply-To: <36622@nixpkgs.nixlore.dev>
+References: <36622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36646#issuecomment-639218231
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36622#issuecomment-639282779
+X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Iirc this was merged and resolved the 27th of March when @Mic92 merged my commit, so I'm closing this issue so that stalebot is happy
