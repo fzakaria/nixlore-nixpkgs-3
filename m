@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Option to unsubscribe from Hydra Build Daemon emails
-Date: Fri, 05 Jun 2020 02:19:33 +0000
-Message-ID: <36811.c639218223@nixpkgs.nixlore.dev>
-In-Reply-To: <36811@nixpkgs.nixlore.dev>
-References: <36811@nixpkgs.nixlore.dev>
+Subject: Re: ceph-mgr dashboard module is missing one or more python dependencies and fails to run
+Date: Fri, 05 Jun 2020 02:19:35 +0000
+Message-ID: <36622.c639218228@nixpkgs.nixlore.dev>
+In-Reply-To: <36622@nixpkgs.nixlore.dev>
+References: <36622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36811#issuecomment-639218223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36622#issuecomment-639218228
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
