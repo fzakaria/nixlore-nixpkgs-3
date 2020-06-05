@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy on checks/logic in stdenv.mkDerivation
-Date: Fri, 05 Jun 2020 09:19:45 +0000
-Message-ID: <29847.c639362509@nixpkgs.nixlore.dev>
-In-Reply-To: <29847@nixpkgs.nixlore.dev>
-References: <29847@nixpkgs.nixlore.dev>
+Subject: Re: nginx basicAuth should let users input hashes as passwords
+Date: Fri, 05 Jun 2020 09:19:49 +0000
+Message-ID: <29771.c639362534@nixpkgs.nixlore.dev>
+In-Reply-To: <29771@nixpkgs.nixlore.dev>
+References: <29771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29847#issuecomment-639362509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29771#issuecomment-639362534
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
