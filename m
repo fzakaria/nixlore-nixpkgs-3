@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam games like Stardew Valley fail to start when time.timeZone is not set
-Date: Fri, 05 Jun 2020 06:19:20 +0000
-Message-ID: <31393.c639282596@nixpkgs.nixlore.dev>
-In-Reply-To: <31393@nixpkgs.nixlore.dev>
-References: <31393@nixpkgs.nixlore.dev>
+Subject: Re: opensubdiv doesn't compile
+Date: Fri, 05 Jun 2020 06:19:33 +0000
+Message-ID: <31426.c639282679@nixpkgs.nixlore.dev>
+In-Reply-To: <31426@nixpkgs.nixlore.dev>
+References: <31426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31393#issuecomment-639282596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31426#issuecomment-639282679
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
