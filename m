@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable JNI for secp256k1
-Date: Thu, 04 Jun 2020 08:37:19 +0000
-Message-ID: <18638.c638701552@nixpkgs.nixlore.dev>
-In-Reply-To: <18638@nixpkgs.nixlore.dev>
-References: <18638@nixpkgs.nixlore.dev>
+Subject: Re: Documentation on XFCE panel plugins
+Date: Fri, 05 Jun 2020 06:19:36 +0000
+Message-ID: <18724.c639282698@nixpkgs.nixlore.dev>
+In-Reply-To: <18724@nixpkgs.nixlore.dev>
+References: <18724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18638#issuecomment-638701552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18724#issuecomment-639282698
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
