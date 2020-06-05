@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ruby gems pull in gcc as runtime dependency
-Date: Fri, 05 Jun 2020 10:19:44 +0000
-Message-ID: <28283.c639390438@nixpkgs.nixlore.dev>
-In-Reply-To: <28283@nixpkgs.nixlore.dev>
-References: <28283@nixpkgs.nixlore.dev>
+Subject: Re: feature request: a way to put a build in a GRUB submenu without making it the default
+Date: Fri, 05 Jun 2020 10:19:47 +0000
+Message-ID: <28262.c639390458@nixpkgs.nixlore.dev>
+In-Reply-To: <28262@nixpkgs.nixlore.dev>
+References: <28262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28283#issuecomment-639390438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28262#issuecomment-639390458
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
