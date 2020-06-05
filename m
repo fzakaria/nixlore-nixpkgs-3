@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: newlines broken in docker interactive output
-Date: Fri, 05 Jun 2020 11:19:42 +0000
-Message-ID: <27360.c639420441@nixpkgs.nixlore.dev>
-In-Reply-To: <27360@nixpkgs.nixlore.dev>
-References: <27360@nixpkgs.nixlore.dev>
+Subject: Re: Use systemd automounts to support a client using NFS over wifi
+Date: Fri, 05 Jun 2020 11:19:44 +0000
+Message-ID: <27219.c639420450@nixpkgs.nixlore.dev>
+In-Reply-To: <27219@nixpkgs.nixlore.dev>
+References: <27219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27360#issuecomment-639420441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27219#issuecomment-639420450
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
