@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: naming and configuration of packages
-Date: Fri, 05 Jun 2020 07:19:45 +0000
-Message-ID: <31599.c639304988@nixpkgs.nixlore.dev>
-In-Reply-To: <31599@nixpkgs.nixlore.dev>
-References: <31599@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild build-vm: log journal to terminal
+Date: Fri, 05 Jun 2020 07:19:46 +0000
+Message-ID: <31563.c639304998@nixpkgs.nixlore.dev>
+In-Reply-To: <31563@nixpkgs.nixlore.dev>
+References: <31563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31599#issuecomment-639304988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31563#issuecomment-639304998
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
