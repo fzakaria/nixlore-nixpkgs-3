@@ -1,21 +1,25 @@
-From: "countoren" <countoren@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Users can't run "nix-collect-garbage -d" any more
-Date: Mon, 25 May 2020 22:50:44 +0000
-Message-ID: <6244.c633735791@nixpkgs.nixlore.dev>
-In-Reply-To: <6244@nixpkgs.nixlore.dev>
-References: <6244@nixpkgs.nixlore.dev>
+Subject: Re: Python: bluetooth support is missing
+Date: Fri, 05 Jun 2020 07:19:39 +0000
+Message-ID: <6414.c639304948@nixpkgs.nixlore.dev>
+In-Reply-To: <6414@nixpkgs.nixlore.dev>
+References: <6414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6244#issuecomment-633735791
-X-GitHub-Login: countoren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6414#issuecomment-639304948
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a [PR](https://github.com/NixOS/nixpkgs/pull/76427) base on this [project](https://github.com/countoren/VSCodeEnv) related to this issue. 
-This package brings a wrapper over vscode that is built to run in a nix-shell of a project. 
-It uses a unique data-dir per project, so everything is compartmentalized.
-It gives the ability to:
+Thank you for your contributions.
 
-- set settings (which disable auto-updates).
-- declaratively define extensions and mutable extensions(that won't live in the nix store).
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
