@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix git subcommands reach out to $PATH with great impurity!
-Date: Fri, 05 Jun 2020 10:19:23 +0000
-Message-ID: <28986.c639390268@nixpkgs.nixlore.dev>
-In-Reply-To: <28986@nixpkgs.nixlore.dev>
-References: <28986@nixpkgs.nixlore.dev>
+Subject: Re: policykit is effectively broken for programs outside the global environment
+Date: Fri, 05 Jun 2020 10:19:29 +0000
+Message-ID: <29048.c639390311@nixpkgs.nixlore.dev>
+In-Reply-To: <29048@nixpkgs.nixlore.dev>
+References: <29048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28986#issuecomment-639390268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29048#issuecomment-639390311
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
