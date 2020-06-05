@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fixed-output syntax for NIX_PATH entries
-Date: Fri, 05 Jun 2020 07:19:31 +0000
-Message-ID: <31939.c639304878@nixpkgs.nixlore.dev>
-In-Reply-To: <31939@nixpkgs.nixlore.dev>
-References: <31939@nixpkgs.nixlore.dev>
+Subject: Re: Darwin CF framework shenanigans don't help with python and interpreters
+Date: Fri, 05 Jun 2020 07:19:33 +0000
+Message-ID: <31865.c639304892@nixpkgs.nixlore.dev>
+In-Reply-To: <31865@nixpkgs.nixlore.dev>
+References: <31865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31939#issuecomment-639304878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31865#issuecomment-639304892
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
