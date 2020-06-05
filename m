@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeFontsCache & makeFontsConf don't cross compile
-Date: Wed, 03 Jun 2020 16:46:39 +0000
-Message-ID: <51563.c638318977@nixpkgs.nixlore.dev>
-In-Reply-To: <51563@nixpkgs.nixlore.dev>
-References: <51563@nixpkgs.nixlore.dev>
+Subject: Re: Support generating DSA-like DH parameters
+Date: Fri, 05 Jun 2020 06:52:28 +0000
+Message-ID: <51617.c639294210@nixpkgs.nixlore.dev>
+In-Reply-To: <51617@nixpkgs.nixlore.dev>
+References: <51617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51563#issuecomment-638318977
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51617#issuecomment-639294210
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+According to https://www.openssl.org/news/secadv/20160128.txt this option should be only used for certain ciphers as the name suggests and is not safe in general.
