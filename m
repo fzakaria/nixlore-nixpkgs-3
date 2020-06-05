@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VBoxManage should be suid when hardening is enabled
-Date: Fri, 05 Jun 2020 04:19:43 +0000
-Message-ID: <12005.c639248935@nixpkgs.nixlore.dev>
-In-Reply-To: <12005@nixpkgs.nixlore.dev>
-References: <12005@nixpkgs.nixlore.dev>
+Subject: Re: BEAM packages support umbrella tracking issue (Erlang, Elixir, LFE, etc.)
+Date: Fri, 05 Jun 2020 09:19:50 +0000
+Message-ID: <11748.c639362543@nixpkgs.nixlore.dev>
+In-Reply-To: <11748@nixpkgs.nixlore.dev>
+References: <11748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12005#issuecomment-639248935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11748#issuecomment-639362543
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
