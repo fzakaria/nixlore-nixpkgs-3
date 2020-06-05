@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [printing] Add PPD driver for Dell-MFP-Laser-3115cn
-Date: Fri, 05 Jun 2020 11:19:23 +0000
-Message-ID: <27204.c639420278@nixpkgs.nixlore.dev>
-In-Reply-To: <27204@nixpkgs.nixlore.dev>
-References: <27204@nixpkgs.nixlore.dev>
+Subject: Re: opendkim: unix domain sockets
+Date: Fri, 05 Jun 2020 11:19:35 +0000
+Message-ID: <27260.c639420379@nixpkgs.nixlore.dev>
+In-Reply-To: <27260@nixpkgs.nixlore.dev>
+References: <27260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27204#issuecomment-639420278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27260#issuecomment-639420379
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
