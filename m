@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell breaks if bash is in scope
-Date: Thu, 04 Jun 2020 17:28:17 +0000
-Message-ID: <29960.c638996448@nixpkgs.nixlore.dev>
-In-Reply-To: <29960@nixpkgs.nixlore.dev>
-References: <29960@nixpkgs.nixlore.dev>
+Subject: Re: clang: wrong asan dlib reference on darwin
+Date: Fri, 05 Jun 2020 03:19:45 +0000
+Message-ID: <29611.c639234270@nixpkgs.nixlore.dev>
+In-Reply-To: <29611@nixpkgs.nixlore.dev>
+References: <29611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29960#issuecomment-638996448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29611#issuecomment-639234270
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
