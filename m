@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avoid kernel sources reference in a kernel module closure
-Date: Fri, 05 Jun 2020 04:19:46 +0000
-Message-ID: <34006.c639248949@nixpkgs.nixlore.dev>
-In-Reply-To: <34006@nixpkgs.nixlore.dev>
-References: <34006@nixpkgs.nixlore.dev>
+Subject: Re: Can't get rid of `eurosign`
+Date: Fri, 05 Jun 2020 04:19:47 +0000
+Message-ID: <33847.c639248957@nixpkgs.nixlore.dev>
+In-Reply-To: <33847@nixpkgs.nixlore.dev>
+References: <33847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34006#issuecomment-639248949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33847#issuecomment-639248957
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
