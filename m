@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sane config dir saved in environment variable, requiring logout/login on switch
+Subject: Re: update-users-groups.pl fails if /var/lib/nixos/*-map malformed
 Date: Fri, 05 Jun 2020 12:19:33 +0000
-Message-ID: <26727.c639447115@nixpkgs.nixlore.dev>
-In-Reply-To: <26727@nixpkgs.nixlore.dev>
-References: <26727@nixpkgs.nixlore.dev>
+Message-ID: <26788.c639447103@nixpkgs.nixlore.dev>
+In-Reply-To: <26788@nixpkgs.nixlore.dev>
+References: <26788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26727#issuecomment-639447115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26788#issuecomment-639447103
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
