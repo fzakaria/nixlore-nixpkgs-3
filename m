@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Does stdenv need to be a derivation?
-Date: Fri, 05 Jun 2020 11:19:49 +0000
-Message-ID: <27178.c639420495@nixpkgs.nixlore.dev>
-In-Reply-To: <27178@nixpkgs.nixlore.dev>
-References: <27178@nixpkgs.nixlore.dev>
+Subject: Re: nfs4_getfacl and friends
+Date: Fri, 05 Jun 2020 12:19:24 +0000
+Message-ID: <27173.c639447037@nixpkgs.nixlore.dev>
+In-Reply-To: <27173@nixpkgs.nixlore.dev>
+References: <27173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27178#issuecomment-639420495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27173#issuecomment-639447037
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
