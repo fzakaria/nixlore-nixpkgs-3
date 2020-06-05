@@ -1,31 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.pillow: 6.2.1 -> 7.1.2
-Date: Fri, 05 Jun 2020 21:51:08 +0000
-Message-ID: <77714.c639842009@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2020 22:10:40 +0000
+Message-ID: <77714.c639858239@nixpkgs.nixlore.dev>
 In-Reply-To: <77714@nixpkgs.nixlore.dev>
 References: <77714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77714#issuecomment-639842009
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77714#issuecomment-639858239
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jonringer
-> This is from a few weeks ago, but it seems to mostly still apply.
-> Many of these errors indeed seem unrelated to pillow.
-> Results from building individual packages
-> 
-> The only packages I couldn't verify were those depending on tensorflow, specifically pytorch.
-> The errors that I found did not seem to relate to pillow, as far as I could tell.
-> 
-> If somebody can verify the errors I saw with the tensorflow packages, I think that should cover everything after considering the unrelated errors noted for other python packages.
-> 
-> I'm not sure why these packages would have failed to build in @jonringer's `nixpkgs-review` execution, however.
+Thanks @jonringer.
 
-I'm testing my new 3990X server a built.
+This PR has been driving my anxiety with all the failures for the past few months.
 
-Some packages such as `bash-completion` will fail when giving it `NIX_BUILD_CORES=128`, but runs fine when lower.
+Happy to take a look at things that do end up breaking in master.
 
-I think this PR is fine as is. We'll just deal with breakages on master
+It looks like the [CVEs](https://www.cvedetails.com/vulnerability-list.php?vendor_id=10210&product_id=27460&version_id=0&page=1&hasexp=0&opdos=0&opec=0&opov=0&opcsrf=0&opgpriv=0&opsqli=0&opxss=0&opdirt=0&opmemc=0&ophttprs=0&opbyp=0&opfileinc=0&opginf=0&cvssscoremin=0&cvssscoremax=0&year=0&month=0&cweid=0&order=1&trc=14&sha=1dac7f5ca8bbc4244149334d7c6162dff314f353) only affect <6.2.0, so this can probably wait until 20.09, unless there’s any other reason we should backport.
+
+Thanks guys!
