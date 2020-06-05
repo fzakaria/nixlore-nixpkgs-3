@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing nix fails with perl local::lib
-Date: Fri, 05 Jun 2020 04:19:35 +0000
-Message-ID: <34251.c639248888@nixpkgs.nixlore.dev>
-In-Reply-To: <34251@nixpkgs.nixlore.dev>
-References: <34251@nixpkgs.nixlore.dev>
+Subject: Re: nix-build of a Docker image misplaces env symlink
+Date: Fri, 05 Jun 2020 04:19:36 +0000
+Message-ID: <34240.c639248895@nixpkgs.nixlore.dev>
+In-Reply-To: <34240@nixpkgs.nixlore.dev>
+References: <34240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34251#issuecomment-639248888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34240#issuecomment-639248895
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
