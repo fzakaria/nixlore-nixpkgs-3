@@ -1,15 +1,15 @@
-From: "jeschmidt" <jeschmidt@users.noreply.github.com>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation incorrect for services.dovecot2.createMailUser
-Date: Wed, 03 Jun 2020 18:23:09 +0000
-Message-ID: <55059.c638377332@nixpkgs.nixlore.dev>
-In-Reply-To: <55059@nixpkgs.nixlore.dev>
-References: <55059@nixpkgs.nixlore.dev>
+Subject: Re: emacsclient does not work in Nix shells due to changed TMPDIR
+Date: Fri, 05 Jun 2020 08:29:51 +0000
+Message-ID: <55201.c639337728@nixpkgs.nixlore.dev>
+In-Reply-To: <55201@nixpkgs.nixlore.dev>
+References: <55201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55059#issuecomment-638377332
-X-GitHub-Login: jeschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55201#issuecomment-639337728
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I double checked and the documentation issue still exists.  It's not affecting me as I understand the implementation.  I filed the ticket to improve the documentation for future users who might otherwise be confused.
+I still use the workaround from my first post, and it still feels hacky to define it this way.
