@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lightdm does not "remember" user session
-Date: Fri, 05 Jun 2020 05:19:31 +0000
-Message-ID: <10349.c639264799@nixpkgs.nixlore.dev>
-In-Reply-To: <10349@nixpkgs.nixlore.dev>
-References: <10349@nixpkgs.nixlore.dev>
+Subject: Re: subtitleeditor produces an error upon an attempt to edit a subtitle
+Date: Fri, 05 Jun 2020 15:36:15 +0000
+Message-ID: <10357.closed.1591371375@nixpkgs.nixlore.dev>
+In-Reply-To: <10357@nixpkgs.nixlore.dev>
+References: <10357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10349#issuecomment-639264799
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10357
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Closed.
