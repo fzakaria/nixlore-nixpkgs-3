@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keynav package: grid is visible only for every other key click
-Date: Fri, 05 Jun 2020 09:19:39 +0000
-Message-ID: <30160.c639362447@nixpkgs.nixlore.dev>
-In-Reply-To: <30160@nixpkgs.nixlore.dev>
-References: <30160@nixpkgs.nixlore.dev>
+Subject: Re: Go builders build in parallel even if you don't ask for parallel builds
+Date: Fri, 05 Jun 2020 09:19:40 +0000
+Message-ID: <30140.c639362459@nixpkgs.nixlore.dev>
+In-Reply-To: <30140@nixpkgs.nixlore.dev>
+References: <30140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30160#issuecomment-639362447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30140#issuecomment-639362459
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
