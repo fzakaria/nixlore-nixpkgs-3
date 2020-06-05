@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: closure size: network-manager module pulls in nm-applet
-Date: Fri, 05 Jun 2020 09:19:27 +0000
-Message-ID: <24860.c639362333@nixpkgs.nixlore.dev>
-In-Reply-To: <24860@nixpkgs.nixlore.dev>
-References: <24860@nixpkgs.nixlore.dev>
+Subject: Re: <nixpkgs-overlays> unusable in NixOS but still causes errors
+Date: Fri, 05 Jun 2020 11:19:41 +0000
+Message-ID: <24907.c639420431@nixpkgs.nixlore.dev>
+In-Reply-To: <24907@nixpkgs.nixlore.dev>
+References: <24907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24860#issuecomment-639362333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24907#issuecomment-639420431
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
