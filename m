@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.loader.grub.configurationName unused?
-Date: Fri, 05 Jun 2020 05:19:21 +0000
-Message-ID: <15416.c639264747@nixpkgs.nixlore.dev>
-In-Reply-To: <15416@nixpkgs.nixlore.dev>
-References: <15416@nixpkgs.nixlore.dev>
+Subject: Re: fetchzip doesn't like tarballs containing read-only directories
+Date: Fri, 05 Jun 2020 06:19:25 +0000
+Message-ID: <15527.c639282619@nixpkgs.nixlore.dev>
+In-Reply-To: <15527@nixpkgs.nixlore.dev>
+References: <15527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15416#issuecomment-639264747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15527#issuecomment-639282619
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
