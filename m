@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch/test not always respecting systemd conflicts
-Date: Fri, 05 Jun 2020 08:19:40 +0000
-Message-ID: <30972.c639332376@nixpkgs.nixlore.dev>
-In-Reply-To: <30972@nixpkgs.nixlore.dev>
-References: <30972@nixpkgs.nixlore.dev>
+Subject: Re: haskell: nix-shell and nix-build yield different libraries using the same default.nix
+Date: Fri, 05 Jun 2020 08:19:42 +0000
+Message-ID: <30757.c639332380@nixpkgs.nixlore.dev>
+In-Reply-To: <30757@nixpkgs.nixlore.dev>
+References: <30757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30972#issuecomment-639332376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30757#issuecomment-639332380
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
