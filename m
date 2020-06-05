@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate cgmanager and switch to pam module for lxcfs
-Date: Fri, 05 Jun 2020 08:19:35 +0000
-Message-ID: <30023.c639332328@nixpkgs.nixlore.dev>
-In-Reply-To: <30023@nixpkgs.nixlore.dev>
-References: <30023@nixpkgs.nixlore.dev>
+Subject: Re: Can't override stdenv phases with empty strings
+Date: Fri, 05 Jun 2020 08:19:37 +0000
+Message-ID: <29583.c639332341@nixpkgs.nixlore.dev>
+In-Reply-To: <29583@nixpkgs.nixlore.dev>
+References: <29583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30023#issuecomment-639332328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29583#issuecomment-639332341
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
