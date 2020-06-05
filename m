@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing oraclejdk is worse than on Debian
-Date: Thu, 04 Jun 2020 19:43:10 +0000
-Message-ID: <13978.c639075959@nixpkgs.nixlore.dev>
-In-Reply-To: <13978@nixpkgs.nixlore.dev>
-References: <13978@nixpkgs.nixlore.dev>
+Subject: Re: Documentation is misleading w.r.t. `propagatedBuildInputs`
+Date: Fri, 05 Jun 2020 06:19:34 +0000
+Message-ID: <13686.c639282687@nixpkgs.nixlore.dev>
+In-Reply-To: <13686@nixpkgs.nixlore.dev>
+References: <13686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13978#issuecomment-639075959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13686#issuecomment-639282687
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
