@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Salt-master: external_auth with pam authentication fails
-Date: Fri, 05 Jun 2020 07:19:49 +0000
-Message-ID: <31330.c639305019@nixpkgs.nixlore.dev>
-In-Reply-To: <31330@nixpkgs.nixlore.dev>
-References: <31330@nixpkgs.nixlore.dev>
+Subject: Re: Add zfs-import.target for all zfs mounts in fileSystems
+Date: Fri, 05 Jun 2020 08:19:20 +0000
+Message-ID: <31350.c639332199@nixpkgs.nixlore.dev>
+In-Reply-To: <31350@nixpkgs.nixlore.dev>
+References: <31350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31330#issuecomment-639305019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31350#issuecomment-639332199
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
