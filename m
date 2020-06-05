@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve handling of rubbish in ghcWithPackages
-Date: Fri, 05 Jun 2020 05:19:38 +0000
-Message-ID: <30304.c639264844@nixpkgs.nixlore.dev>
-In-Reply-To: <30304@nixpkgs.nixlore.dev>
-References: <30304@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install and absolute paths in configuration.nix
+Date: Fri, 05 Jun 2020 09:19:37 +0000
+Message-ID: <30213.c639362426@nixpkgs.nixlore.dev>
+In-Reply-To: <30213@nixpkgs.nixlore.dev>
+References: <30213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30304#issuecomment-639264844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30213#issuecomment-639362426
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
