@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix copy in runInLinuxVM is very slow
-Date: Fri, 05 Jun 2020 04:19:53 +0000
-Message-ID: <33779.c639248992@nixpkgs.nixlore.dev>
-In-Reply-To: <33779@nixpkgs.nixlore.dev>
-References: <33779@nixpkgs.nixlore.dev>
+Subject: Re: guile package does not provide libguile headers
+Date: Fri, 05 Jun 2020 04:19:55 +0000
+Message-ID: <33761.c639249002@nixpkgs.nixlore.dev>
+In-Reply-To: <33761@nixpkgs.nixlore.dev>
+References: <33761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33779#issuecomment-639248992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33761#issuecomment-639249002
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
