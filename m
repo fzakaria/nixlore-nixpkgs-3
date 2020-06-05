@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git credential-osxkeychain does not appear to work [ darwin ]
-Date: Thu, 04 Jun 2020 23:33:20 +0000
-Message-ID: <36223.c639170991@nixpkgs.nixlore.dev>
-In-Reply-To: <36223@nixpkgs.nixlore.dev>
-References: <36223@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages mismatch
+Date: Fri, 05 Jun 2020 02:19:40 +0000
+Message-ID: <36318.c639218254@nixpkgs.nixlore.dev>
+In-Reply-To: <36318@nixpkgs.nixlore.dev>
+References: <36318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36223#issuecomment-639170991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36318#issuecomment-639218254
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
