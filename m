@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: EFI installation using rEFInd
-Date: Fri, 05 Jun 2020 10:19:38 +0000
-Message-ID: <28642.c639390386@nixpkgs.nixlore.dev>
-In-Reply-To: <28642@nixpkgs.nixlore.dev>
-References: <28642@nixpkgs.nixlore.dev>
+Subject: Re: Add some `lib` helpers
+Date: Fri, 05 Jun 2020 10:19:41 +0000
+Message-ID: <28574.c639390416@nixpkgs.nixlore.dev>
+In-Reply-To: <28574@nixpkgs.nixlore.dev>
+References: <28574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28642#issuecomment-639390386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28574#issuecomment-639390416
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
