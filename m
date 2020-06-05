@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stage-1-init.sh/luksroot.nix: LUKS-encrypted LVM-LVs not working (LUKS on top of LVM)
-Date: Fri, 05 Jun 2020 09:19:36 +0000
-Message-ID: <24289.c639362416@nixpkgs.nixlore.dev>
-In-Reply-To: <24289@nixpkgs.nixlore.dev>
-References: <24289@nixpkgs.nixlore.dev>
+Subject: Re: networking.dnsExtensionMechanism = true as default breaks my DNS queries in 17.03
+Date: Fri, 05 Jun 2020 09:19:41 +0000
+Message-ID: <24433.c639362461@nixpkgs.nixlore.dev>
+In-Reply-To: <24433@nixpkgs.nixlore.dev>
+References: <24433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24289#issuecomment-639362416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24433#issuecomment-639362461
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
