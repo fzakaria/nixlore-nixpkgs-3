@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replaceDependency clobbers/ignores derivation attrs
-Date: Fri, 05 Jun 2020 03:19:43 +0000
-Message-ID: <34884.c639234257@nixpkgs.nixlore.dev>
-In-Reply-To: <34884@nixpkgs.nixlore.dev>
-References: <34884@nixpkgs.nixlore.dev>
+Subject: Re: Coq native_compute not working under NixOS
+Date: Fri, 05 Jun 2020 03:19:46 +0000
+Message-ID: <34657.c639234277@nixpkgs.nixlore.dev>
+In-Reply-To: <34657@nixpkgs.nixlore.dev>
+References: <34657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34884#issuecomment-639234257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34657#issuecomment-639234277
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
