@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /tmp tmpfs is using the systemd upstream mount.
-Date: Thu, 04 Jun 2020 17:28:22 +0000
-Message-ID: <14777.c638996491@nixpkgs.nixlore.dev>
-In-Reply-To: <14777@nixpkgs.nixlore.dev>
-References: <14777@nixpkgs.nixlore.dev>
+Subject: Re: Add some simple package checks
+Date: Fri, 05 Jun 2020 09:19:46 +0000
+Message-ID: <15004.c639362518@nixpkgs.nixlore.dev>
+In-Reply-To: <15004@nixpkgs.nixlore.dev>
+References: <15004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14777#issuecomment-638996491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15004#issuecomment-639362518
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
