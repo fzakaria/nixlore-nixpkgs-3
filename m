@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ansible: Module maven_artifact.py missing dependency
-Date: Fri, 05 Jun 2020 07:19:36 +0000
-Message-ID: <25869.c639304922@nixpkgs.nixlore.dev>
-In-Reply-To: <25869@nixpkgs.nixlore.dev>
-References: <25869@nixpkgs.nixlore.dev>
+Subject: Re: An easy way to reset any mutable state in a declarative container
+Date: Fri, 05 Jun 2020 10:19:46 +0000
+Message-ID: <26029.c639390450@nixpkgs.nixlore.dev>
+In-Reply-To: <26029@nixpkgs.nixlore.dev>
+References: <26029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25869#issuecomment-639304922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26029#issuecomment-639390450
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
