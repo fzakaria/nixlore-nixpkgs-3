@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Patch guile-config to know where header files are
-Date: Fri, 05 Jun 2020 07:19:23 +0000
-Message-ID: <32115.c639304812@nixpkgs.nixlore.dev>
-In-Reply-To: <32115@nixpkgs.nixlore.dev>
-References: <32115@nixpkgs.nixlore.dev>
+Subject: Re: nikola don't build on darwin
+Date: Fri, 05 Jun 2020 07:19:24 +0000
+Message-ID: <32087.c639304819@nixpkgs.nixlore.dev>
+In-Reply-To: <32087@nixpkgs.nixlore.dev>
+References: <32087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32115#issuecomment-639304812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32087#issuecomment-639304819
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
