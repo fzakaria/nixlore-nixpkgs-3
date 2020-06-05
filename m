@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Strange aws-sdk-cpp rpath-fu leads to huge Nix closures
-Date: Fri, 05 Jun 2020 02:19:25 +0000
-Message-ID: <27348.c639218187@nixpkgs.nixlore.dev>
-In-Reply-To: <27348@nixpkgs.nixlore.dev>
-References: <27348@nixpkgs.nixlore.dev>
+Subject: Re: xfce4 nm-connection-editor's WPA2 wifi passwords do not persist through reboots
+Date: Fri, 05 Jun 2020 06:19:40 +0000
+Message-ID: <27208.c639282721@nixpkgs.nixlore.dev>
+In-Reply-To: <27208@nixpkgs.nixlore.dev>
+References: <27208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27348#issuecomment-639218187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27208#issuecomment-639282721
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
