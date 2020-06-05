@@ -1,25 +1,51 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "x3rAx" <x3rAx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchzip doesn't like tarballs containing read-only directories
-Date: Fri, 05 Jun 2020 06:19:25 +0000
-Message-ID: <15527.c639282619@nixpkgs.nixlore.dev>
-In-Reply-To: <15527@nixpkgs.nixlore.dev>
-References: <15527@nixpkgs.nixlore.dev>
+Subject: Re: boot.loader.grub.configurationName unused?
+Date: Fri, 05 Jun 2020 07:02:56 +0000
+Message-ID: <15416.c639298270@nixpkgs.nixlore.dev>
+In-Reply-To: <15416@nixpkgs.nixlore.dev>
+References: <15416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15527#issuecomment-639282619
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15416#issuecomment-639298270
+X-GitHub-Login: x3rAx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+This still does not work. In my Grub boot menu the entries are still named "*NixOS* - Default" and so on instead of "*Kirbix* - Default".
 
-This has been automatically marked as stale because it has had no activity for 180 days.
+This is my boot loader config:
 
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+```nix
+{ config, pkgs, ... }:
 
-Here are suggestions that might help resolve this more quickly:
+{
+  # [...] #
 
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+  boot.loader = {
+    timeout = 1;
+    efi = {
+      canTouchEfiVariables = true;
+      efiSysMountPoint = "/boot/efi";
+    };
+    grub = {
+      enable = true;
+      version = 2;
+      device = "nodev";
+      efiSupport = true;
+      efiInstallAsRemovable = false;
+      memtest86.enable = true;
+      backgroundColor = "#000000";
+      splashImage = ./res/nixos-boot-background-scaled.png;
+      configurationName = "Kirbix";
+      # Get gfxmodes from the grub cli with `videoinfo`
+      gfxmodeEfi = "1280x1024";
+      enableCryptodisk = true;
+      extraInitrd = /boot/initrd.keys.gz;
+    };
+  };
+    
+  # [...] #
+ 
+}
+```
