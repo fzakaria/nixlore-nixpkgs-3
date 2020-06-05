@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Interface unreachable after adding IPv6 address
-Date: Fri, 05 Jun 2020 08:19:28 +0000
-Message-ID: <25455.c639332272@nixpkgs.nixlore.dev>
-In-Reply-To: <25455@nixpkgs.nixlore.dev>
-References: <25455@nixpkgs.nixlore.dev>
+Subject: Re: Add some documentation on finding/getting an editor after installation
+Date: Fri, 05 Jun 2020 09:19:44 +0000
+Message-ID: <25376.c639362497@nixpkgs.nixlore.dev>
+In-Reply-To: <25376@nixpkgs.nixlore.dev>
+References: <25376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25455#issuecomment-639332272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25376#issuecomment-639362497
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
