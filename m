@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk2-x11 ignores system-wide configuration
-Date: Fri, 05 Jun 2020 07:19:43 +0000
-Message-ID: <31702.c639304978@nixpkgs.nixlore.dev>
-In-Reply-To: <31702@nixpkgs.nixlore.dev>
-References: <31702@nixpkgs.nixlore.dev>
+Subject: Re: stdenv enhancement: option to package source into ./src
+Date: Fri, 05 Jun 2020 07:19:44 +0000
+Message-ID: <31689.c639304984@nixpkgs.nixlore.dev>
+In-Reply-To: <31689@nixpkgs.nixlore.dev>
+References: <31689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31702#issuecomment-639304978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31689#issuecomment-639304984
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
