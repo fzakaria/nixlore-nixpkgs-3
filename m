@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teensyduino: "processing/app/Base.class" wrong size, unsupported Arduino version. Does not match Arduino 1.8.2
-Date: Fri, 05 Jun 2020 05:19:27 +0000
-Message-ID: <33147.c639264776@nixpkgs.nixlore.dev>
-In-Reply-To: <33147@nixpkgs.nixlore.dev>
-References: <33147@nixpkgs.nixlore.dev>
+Subject: Re: bashburn write problem
+Date: Fri, 05 Jun 2020 05:19:28 +0000
+Message-ID: <33464.c639264779@nixpkgs.nixlore.dev>
+In-Reply-To: <33464@nixpkgs.nixlore.dev>
+References: <33464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33147#issuecomment-639264776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33464#issuecomment-639264779
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
