@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesonConfigurePhase fails when build file exists
-Date: Fri, 05 Jun 2020 05:19:34 +0000
-Message-ID: <33195.c639264819@nixpkgs.nixlore.dev>
-In-Reply-To: <33195@nixpkgs.nixlore.dev>
-References: <33195@nixpkgs.nixlore.dev>
+Subject: Re: Don't rely on PIDs in nixos-container, use machinectl IDs instead
+Date: Fri, 05 Jun 2020 05:19:40 +0000
+Message-ID: <33171.c639264858@nixpkgs.nixlore.dev>
+In-Reply-To: <33171@nixpkgs.nixlore.dev>
+References: <33171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33195#issuecomment-639264819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33171#issuecomment-639264858
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
