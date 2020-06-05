@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: It would be nice if fetchpatch had an "invert" parameter
-Date: Fri, 05 Jun 2020 06:19:26 +0000
-Message-ID: <17350.c639282627@nixpkgs.nixlore.dev>
-In-Reply-To: <17350@nixpkgs.nixlore.dev>
-References: <17350@nixpkgs.nixlore.dev>
+Subject: Re: Xfce: dragging .desktop entries from applications menu to desktop results in "Untrusted application launcher" error
+Date: Fri, 05 Jun 2020 06:19:40 +0000
+Message-ID: <17399.c639282728@nixpkgs.nixlore.dev>
+In-Reply-To: <17399@nixpkgs.nixlore.dev>
+References: <17399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17350#issuecomment-639282627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17399#issuecomment-639282728
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
