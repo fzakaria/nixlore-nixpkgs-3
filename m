@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: PYTHONNOUSERSITE propagates from Python binaries to whatever they run
-Date: Thu, 04 Jun 2020 17:28:01 +0000
-Message-ID: <32915.c638996313@nixpkgs.nixlore.dev>
-In-Reply-To: <32915@nixpkgs.nixlore.dev>
-References: <32915@nixpkgs.nixlore.dev>
+Subject: Re: How to use buildRustCrate?
+Date: Fri, 05 Jun 2020 02:19:37 +0000
+Message-ID: <32720.c639218244@nixpkgs.nixlore.dev>
+In-Reply-To: <32720@nixpkgs.nixlore.dev>
+References: <32720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32915#issuecomment-638996313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32720#issuecomment-639218244
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
