@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Networking NAT is not working with firewall enabled
-Date: Fri, 05 Jun 2020 05:19:42 +0000
-Message-ID: <33030.c639264875@nixpkgs.nixlore.dev>
-In-Reply-To: <33030@nixpkgs.nixlore.dev>
-References: <33030@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: enable tp_smapi for old ThinkPads
+Date: Fri, 05 Jun 2020 05:19:43 +0000
+Message-ID: <33026.c639264882@nixpkgs.nixlore.dev>
+In-Reply-To: <33026@nixpkgs.nixlore.dev>
+References: <33026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33030#issuecomment-639264875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33026#issuecomment-639264882
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
