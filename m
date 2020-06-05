@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for Zulu on AArch64
-Date: Thu, 04 Jun 2020 23:33:23 +0000
-Message-ID: <28977.c639171003@nixpkgs.nixlore.dev>
-In-Reply-To: <28977@nixpkgs.nixlore.dev>
-References: <28977@nixpkgs.nixlore.dev>
+Subject: Re: Nix git subcommands reach out to $PATH with great impurity!
+Date: Fri, 05 Jun 2020 10:19:23 +0000
+Message-ID: <28986.c639390268@nixpkgs.nixlore.dev>
+In-Reply-To: <28986@nixpkgs.nixlore.dev>
+References: <28986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28977#issuecomment-639171003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28986#issuecomment-639390268
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
