@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtdeclarative: qmlplugindump does not work in derivation
+Subject: Re: Martians don't just exist in Google
 Date: Fri, 05 Jun 2020 02:19:36 +0000
-Message-ID: <36635.c639218238@nixpkgs.nixlore.dev>
-In-Reply-To: <36635@nixpkgs.nixlore.dev>
-References: <36635@nixpkgs.nixlore.dev>
+Message-ID: <36646.c639218231@nixpkgs.nixlore.dev>
+In-Reply-To: <36646@nixpkgs.nixlore.dev>
+References: <36646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36635#issuecomment-639218238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36646#issuecomment-639218231
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
