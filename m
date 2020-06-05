@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt*: Failing builds with nix-build, success in nix-shell
-Date: Fri, 05 Jun 2020 02:19:23 +0000
-Message-ID: <36903.c639218175@nixpkgs.nixlore.dev>
-In-Reply-To: <36903@nixpkgs.nixlore.dev>
-References: <36903@nixpkgs.nixlore.dev>
+Subject: Re: kscreen: dual screen connected via HDMI
+Date: Fri, 05 Jun 2020 02:19:26 +0000
+Message-ID: <36998.c639218192@nixpkgs.nixlore.dev>
+In-Reply-To: <36998@nixpkgs.nixlore.dev>
+References: <36998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36903#issuecomment-639218175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36998#issuecomment-639218192
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
