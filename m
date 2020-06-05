@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Record failures in published channels?
-Date: Fri, 05 Jun 2020 11:19:28 +0000
-Message-ID: <27904.c639420316@nixpkgs.nixlore.dev>
-In-Reply-To: <27904@nixpkgs.nixlore.dev>
-References: <27904@nixpkgs.nixlore.dev>
+Subject: Re: mpi4py fails test suite
+Date: Fri, 05 Jun 2020 11:19:29 +0000
+Message-ID: <27854.c639420324@nixpkgs.nixlore.dev>
+In-Reply-To: <27854@nixpkgs.nixlore.dev>
+References: <27854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27904#issuecomment-639420316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27854#issuecomment-639420324
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
