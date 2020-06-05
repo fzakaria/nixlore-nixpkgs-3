@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting -u in stdenv to catch invalid variables
-Date: Fri, 05 Jun 2020 05:19:25 +0000
-Message-ID: <29296.c639264764@nixpkgs.nixlore.dev>
-In-Reply-To: <29296@nixpkgs.nixlore.dev>
-References: <29296@nixpkgs.nixlore.dev>
+Subject: Re: Aspell returns an empty dictionary list
+Date: Fri, 05 Jun 2020 05:19:39 +0000
+Message-ID: <29492.c639264849@nixpkgs.nixlore.dev>
+In-Reply-To: <29492@nixpkgs.nixlore.dev>
+References: <29492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29296#issuecomment-639264764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29492#issuecomment-639264849
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
