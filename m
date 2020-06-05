@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vmTools can't build CentOS RPMs of current Nix for want of sufficiently recent GCC
-Date: Fri, 05 Jun 2020 06:19:30 +0000
-Message-ID: <32900.c639282646@nixpkgs.nixlore.dev>
-In-Reply-To: <32900@nixpkgs.nixlore.dev>
-References: <32900@nixpkgs.nixlore.dev>
+Subject: Re: Xfce: Unable to start notification daemon: Another notification xndaemon is already running
+Date: Fri, 05 Jun 2020 06:19:31 +0000
+Message-ID: <32911.c639282659@nixpkgs.nixlore.dev>
+In-Reply-To: <32911@nixpkgs.nixlore.dev>
+References: <32911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32900#issuecomment-639282646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32911#issuecomment-639282659
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
