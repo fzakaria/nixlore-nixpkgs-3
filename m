@@ -1,25 +1,28 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Xpra: 3.0.9 -> 4.0.2
-Date: Fri, 05 Jun 2020 19:16:45 +0000
-Message-ID: <88526.r425560737@nixpkgs.nixlore.dev>
-In-Reply-To: <88526@nixpkgs.nixlore.dev>
-References: <88526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: rewrite in Rust
+Date: Fri, 05 Jun 2020 19:23:00 +0000
+Message-ID: <88517.rc436119204@nixpkgs.nixlore.dev>
+In-Reply-To: <88517.rc435849231@nixpkgs.nixlore.dev>
+References: <88517@nixpkgs.nixlore.dev> <88517.rc435849231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88526#pullrequestreview-425560737
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88517#discussion_r436119204
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/command-not-found/default.nix b/nixos/modules/programs/command-not-found/default.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    strip $out/bin/command-not-found
+> +  '';
+> +
+> +  buildInputs = [ sqlite ];
+> +  nativeBuildInputs = [ pkg-config ];
+> +  cargoSha256 = "13q61bb4b1q40g424pbssyp3ln79q1a33vmyz9s9wlqnac34cibd";
 
-- [x] Ensure that the package versioning fits the guidelines.
-- [x] Ensure that the commit text fits the guidelines.
-- [x] Ensure that the package maintainers are notified.
-- [x] Ensure that the meta field information is correct. (Still GPL-2+)
-- [x] Ensure that the code contains no typos.
-- [x] Building the package locally. (NixOS 20.03, x86_64)
-- [x] Function test on my usual workflow: Xpra-over-ssh into a nixos-container.
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+I've made an issue to track this #89563
+Please comment or edit if you have anything to add. I haven't been packaging rust (or anything for that matter) using nix for very long so not many issues or alternatives pop to mind. :slightly_smiling_face:
