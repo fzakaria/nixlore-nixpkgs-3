@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchpatch: ignores file renames
-Date: Fri, 05 Jun 2020 06:19:27 +0000
-Message-ID: <32084.c639282634@nixpkgs.nixlore.dev>
-In-Reply-To: <32084@nixpkgs.nixlore.dev>
-References: <32084@nixpkgs.nixlore.dev>
+Subject: Re: Background command gets appended to custom Xsession with no option to disable it
+Date: Fri, 05 Jun 2020 06:19:41 +0000
+Message-ID: <32548.c639282737@nixpkgs.nixlore.dev>
+In-Reply-To: <32548@nixpkgs.nixlore.dev>
+References: <32548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32084#issuecomment-639282634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32548#issuecomment-639282737
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
