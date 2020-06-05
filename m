@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bashburn write problem
-Date: Fri, 05 Jun 2020 05:19:28 +0000
-Message-ID: <33464.c639264779@nixpkgs.nixlore.dev>
-In-Reply-To: <33464@nixpkgs.nixlore.dev>
-References: <33464@nixpkgs.nixlore.dev>
+Subject: Re: Enhancement: types.url / types.uri
+Date: Fri, 05 Jun 2020 05:19:29 +0000
+Message-ID: <33503.c639264784@nixpkgs.nixlore.dev>
+In-Reply-To: <33503@nixpkgs.nixlore.dev>
+References: <33503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33464#issuecomment-639264779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33503#issuecomment-639264784
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
