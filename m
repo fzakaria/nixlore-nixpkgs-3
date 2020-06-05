@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin CF framework shenanigans don't help with python and interpreters
-Date: Fri, 05 Jun 2020 07:19:33 +0000
-Message-ID: <31865.c639304892@nixpkgs.nixlore.dev>
-In-Reply-To: <31865@nixpkgs.nixlore.dev>
-References: <31865@nixpkgs.nixlore.dev>
+Subject: Re: oauth2_proxy should not require adminEmail and serviceAccountJSON
+Date: Fri, 05 Jun 2020 07:19:35 +0000
+Message-ID: <31883.c639304908@nixpkgs.nixlore.dev>
+In-Reply-To: <31883@nixpkgs.nixlore.dev>
+References: <31883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31865#issuecomment-639304892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31883#issuecomment-639304908
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
