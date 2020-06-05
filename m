@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcWithHoogle broken in master
-Date: Fri, 05 Jun 2020 11:19:26 +0000
-Message-ID: <27953.c639420294@nixpkgs.nixlore.dev>
-In-Reply-To: <27953@nixpkgs.nixlore.dev>
-References: <27953@nixpkgs.nixlore.dev>
+Subject: Re: Record failures in published channels?
+Date: Fri, 05 Jun 2020 11:19:28 +0000
+Message-ID: <27904.c639420316@nixpkgs.nixlore.dev>
+In-Reply-To: <27904@nixpkgs.nixlore.dev>
+References: <27904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27953#issuecomment-639420294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27904#issuecomment-639420316
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
