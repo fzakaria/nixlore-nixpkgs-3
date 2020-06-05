@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: policykit is effectively broken for programs outside the global environment
-Date: Fri, 05 Jun 2020 10:19:29 +0000
-Message-ID: <29048.c639390311@nixpkgs.nixlore.dev>
-In-Reply-To: <29048@nixpkgs.nixlore.dev>
-References: <29048@nixpkgs.nixlore.dev>
+Subject: Re: building GHC with nix-shell errors on macOS 10.12
+Date: Fri, 05 Jun 2020 10:19:30 +0000
+Message-ID: <28997.c639390317@nixpkgs.nixlore.dev>
+In-Reply-To: <28997@nixpkgs.nixlore.dev>
+References: <28997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29048#issuecomment-639390311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28997#issuecomment-639390317
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
