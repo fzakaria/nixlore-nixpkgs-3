@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-install cannot run unattended because interactive passwd
-Date: Fri, 05 Jun 2020 03:19:34 +0000
-Message-ID: <14312.c639234208@nixpkgs.nixlore.dev>
-In-Reply-To: <14312@nixpkgs.nixlore.dev>
-References: <14312@nixpkgs.nixlore.dev>
+Subject: Re: How to do NFSv4 with restricted exports?
+Date: Fri, 05 Jun 2020 07:19:42 +0000
+Message-ID: <14090.c639304968@nixpkgs.nixlore.dev>
+In-Reply-To: <14090@nixpkgs.nixlore.dev>
+References: <14090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14312#issuecomment-639234208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14090#issuecomment-639304968
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
