@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Possible to exclude some package from environment.systemPackages?
-Date: Fri, 05 Jun 2020 06:19:42 +0000
-Message-ID: <32405.c639282745@nixpkgs.nixlore.dev>
-In-Reply-To: <32405@nixpkgs.nixlore.dev>
-References: <32405@nixpkgs.nixlore.dev>
+Subject: Re: Support for 2D monitor layouts
+Date: Fri, 05 Jun 2020 06:19:44 +0000
+Message-ID: <32514.c639282757@nixpkgs.nixlore.dev>
+In-Reply-To: <32514@nixpkgs.nixlore.dev>
+References: <32514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32405#issuecomment-639282745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32514#issuecomment-639282757
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
