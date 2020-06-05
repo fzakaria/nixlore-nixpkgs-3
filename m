@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Curl fails with a connection error when running nixos-install
-Date: Fri, 05 Jun 2020 10:19:28 +0000
-Message-ID: <27581.c639390303@nixpkgs.nixlore.dev>
-In-Reply-To: <27581@nixpkgs.nixlore.dev>
-References: <27581@nixpkgs.nixlore.dev>
+Subject: Re: where to put a disk image registry?
+Date: Fri, 05 Jun 2020 11:19:20 +0000
+Message-ID: <28030.c639420254@nixpkgs.nixlore.dev>
+In-Reply-To: <28030@nixpkgs.nixlore.dev>
+References: <28030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27581#issuecomment-639390303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28030#issuecomment-639420254
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
