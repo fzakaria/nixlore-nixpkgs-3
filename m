@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Minecraft: manual configuration needed
-Date: Fri, 05 Jun 2020 04:19:44 +0000
-Message-ID: <30592.c639248941@nixpkgs.nixlore.dev>
-In-Reply-To: <30592@nixpkgs.nixlore.dev>
-References: <30592@nixpkgs.nixlore.dev>
+Subject: Re: python2nix: old/wrong/missing dependency?
+Date: Fri, 05 Jun 2020 07:19:37 +0000
+Message-ID: <30887.c639304931@nixpkgs.nixlore.dev>
+In-Reply-To: <30887@nixpkgs.nixlore.dev>
+References: <30887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30592#issuecomment-639248941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30887#issuecomment-639304931
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
