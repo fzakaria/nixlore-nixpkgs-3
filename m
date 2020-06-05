@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/mysql: enable sandbox mode
-Date: Fri, 05 Jun 2020 11:23:20 +0000
-Message-ID: <87833.rc435857586@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2020 11:34:31 +0000
+Message-ID: <87833.rc435862331@nixpkgs.nixlore.dev>
 In-Reply-To: <87833.rc435847939@nixpkgs.nixlore.dev>
 References: <87833@nixpkgs.nixlore.dev> <87833.rc435847939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#discussion_r435857586
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#discussion_r435862331
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -                if [ -f /tmp/mysql_init ]
 > +                if [ -f ${cfg.dataDir}/mysql_init ]
 
-I'll ask the same question here I asked below then: what option is causing the service to have no access to `/tmp` (where `/tmp` is actually a `systemd` managed private `/tmp`)?
+When initialization a new database, the mysql service restarted. Systemd deletes folder `/tmp/systemd-private-...-mysql.service-...1/tmp` and created new folder `/tmp/systemd-private-...-mysql.service-...2/tmp` without file `mysql_init`.
+Error reading `/tmp/mysql_init` and the new database is not initialized
