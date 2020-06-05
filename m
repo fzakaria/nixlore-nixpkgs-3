@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: module system: No shorthand imports syntax in submodules
-Date: Tue, 02 Jun 2020 07:10:32 +0000
-Message-ID: <70638.c637338187@nixpkgs.nixlore.dev>
-In-Reply-To: <70638@nixpkgs.nixlore.dev>
-References: <70638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torchtext: init at 0.4.0
+Date: Fri, 05 Jun 2020 17:19:19 +0000
+Message-ID: <70655.c639645384@nixpkgs.nixlore.dev>
+In-Reply-To: <70655@nixpkgs.nixlore.dev>
+References: <70655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70638#issuecomment-637338187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70655#issuecomment-639645384
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
