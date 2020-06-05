@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patchShebangs doesn't patch files with dos newlines
-Date: Thu, 04 Jun 2020 02:46:45 +0000
-Message-ID: <8317.c638569275@nixpkgs.nixlore.dev>
-In-Reply-To: <8317@nixpkgs.nixlore.dev>
-References: <8317@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild should use nix.* options when building nixpkgs
+Date: Fri, 05 Jun 2020 11:19:36 +0000
+Message-ID: <8160.c639420396@nixpkgs.nixlore.dev>
+In-Reply-To: <8160@nixpkgs.nixlore.dev>
+References: <8160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8317#issuecomment-638569275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8160#issuecomment-639420396
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
