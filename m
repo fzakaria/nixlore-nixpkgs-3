@@ -1,25 +1,24 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update-users-groups.pl fails if /var/lib/nixos/*-map malformed
-Date: Fri, 05 Jun 2020 12:19:33 +0000
-Message-ID: <26788.c639447103@nixpkgs.nixlore.dev>
-In-Reply-To: <26788@nixpkgs.nixlore.dev>
-References: <26788@nixpkgs.nixlore.dev>
+Subject: Re: Sane config dir saved in environment variable, requiring logout/login on switch
+Date: Fri, 05 Jun 2020 15:11:50 +0000
+Message-ID: <26727.c639556084@nixpkgs.nixlore.dev>
+In-Reply-To: <26727@nixpkgs.nixlore.dev>
+References: <26727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26788#issuecomment-639447103
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26727#issuecomment-639556084
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+I don’t think this has been changed. I disabled the sane config in my system, because it also injects `LD_LIBRARY_PATH`, which affects the search path and startup time of *every single binary*.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
+```
+  env = {
+    SANE_CONFIG_DIR = config.hardware.sane.configDir;
+    LD_LIBRARY_PATH = [ "${saneConfig}/lib/sane" ];
+  };
+```
 
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+This is everything but … sane. :drum:
