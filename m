@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Guided installer
-Date: Thu, 04 Jun 2020 23:33:17 +0000
-Message-ID: <15573.c639170975@nixpkgs.nixlore.dev>
-In-Reply-To: <15573@nixpkgs.nixlore.dev>
-References: <15573@nixpkgs.nixlore.dev>
+Subject: Re: integer-simple 0.1.1.1 fails to build under GHC 7.10.3
+Date: Fri, 05 Jun 2020 06:19:23 +0000
+Message-ID: <15725.c639282608@nixpkgs.nixlore.dev>
+In-Reply-To: <15725@nixpkgs.nixlore.dev>
+References: <15725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15573#issuecomment-639170975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15725#issuecomment-639282608
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
