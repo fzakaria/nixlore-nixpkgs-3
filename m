@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: m4 doesn't work under WSL
-Date: Fri, 05 Jun 2020 05:19:35 +0000
-Message-ID: <28365.c639264825@nixpkgs.nixlore.dev>
-In-Reply-To: <28365@nixpkgs.nixlore.dev>
-References: <28365@nixpkgs.nixlore.dev>
+Subject: Re: avarice missing libbfd dependency.
+Date: Fri, 05 Jun 2020 10:19:42 +0000
+Message-ID: <28422.c639390424@nixpkgs.nixlore.dev>
+In-Reply-To: <28422@nixpkgs.nixlore.dev>
+References: <28422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28365#issuecomment-639264825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28422#issuecomment-639390424
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
