@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable gpg-agent replacement for ssh-agent
-Date: Fri, 05 Jun 2020 04:19:50 +0000
-Message-ID: <24613.c639248972@nixpkgs.nixlore.dev>
-In-Reply-To: <24613@nixpkgs.nixlore.dev>
-References: <24613@nixpkgs.nixlore.dev>
+Subject: Re: fetchzip relies on file extension in URL which breaks with URL downloaders
+Date: Fri, 05 Jun 2020 06:19:24 +0000
+Message-ID: <24831.c639282614@nixpkgs.nixlore.dev>
+In-Reply-To: <24831@nixpkgs.nixlore.dev>
+References: <24831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24613#issuecomment-639248972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24831#issuecomment-639282614
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
