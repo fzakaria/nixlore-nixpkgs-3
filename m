@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xfce: dragging .desktop entries from applications menu to desktop results in "Untrusted application launcher" error
-Date: Fri, 05 Jun 2020 06:19:40 +0000
-Message-ID: <17399.c639282728@nixpkgs.nixlore.dev>
-In-Reply-To: <17399@nixpkgs.nixlore.dev>
-References: <17399@nixpkgs.nixlore.dev>
+Subject: Re: SANE module should allow editing backend configs
+Date: Fri, 05 Jun 2020 10:19:45 +0000
+Message-ID: <17411.c639390443@nixpkgs.nixlore.dev>
+In-Reply-To: <17411@nixpkgs.nixlore.dev>
+References: <17411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17399#issuecomment-639282728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17411#issuecomment-639390443
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
