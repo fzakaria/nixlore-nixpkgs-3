@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-trollius status
-Date: Fri, 05 Jun 2020 10:19:25 +0000
-Message-ID: <29208.c639390286@nixpkgs.nixlore.dev>
-In-Reply-To: <29208@nixpkgs.nixlore.dev>
-References: <29208@nixpkgs.nixlore.dev>
+Subject: Re: services.dictd: can't install Mueller english-russian dictionary on unstable
+Date: Fri, 05 Jun 2020 10:19:26 +0000
+Message-ID: <29149.c639390294@nixpkgs.nixlore.dev>
+In-Reply-To: <29149@nixpkgs.nixlore.dev>
+References: <29149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29208#issuecomment-639390286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29149#issuecomment-639390294
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
