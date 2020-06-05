@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use prebuilt GHC to compile hscolor
-Date: Fri, 05 Jun 2020 05:19:44 +0000
-Message-ID: <32609.c639264889@nixpkgs.nixlore.dev>
-In-Reply-To: <32609@nixpkgs.nixlore.dev>
-References: <32609@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: enable hdapsd for laptops with a HDD?
+Date: Fri, 05 Jun 2020 05:19:46 +0000
+Message-ID: <33033.c639264906@nixpkgs.nixlore.dev>
+In-Reply-To: <33033@nixpkgs.nixlore.dev>
+References: <33033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32609#issuecomment-639264889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33033#issuecomment-639264906
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
