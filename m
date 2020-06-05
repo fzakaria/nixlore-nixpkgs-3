@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BashOnWindows needs patch for lndir
-Date: Fri, 05 Jun 2020 05:19:38 +0000
-Message-ID: <27808.c639264839@nixpkgs.nixlore.dev>
-In-Reply-To: <27808@nixpkgs.nixlore.dev>
-References: <27808@nixpkgs.nixlore.dev>
+Subject: Re: telegraf example doesn't generate correct toml file
+Date: Fri, 05 Jun 2020 09:19:48 +0000
+Message-ID: <27827.c639362529@nixpkgs.nixlore.dev>
+In-Reply-To: <27827@nixpkgs.nixlore.dev>
+References: <27827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27808#issuecomment-639264839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27827#issuecomment-639362529
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
