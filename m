@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't override stdenv phases with empty strings
-Date: Fri, 05 Jun 2020 08:19:37 +0000
-Message-ID: <29583.c639332341@nixpkgs.nixlore.dev>
-In-Reply-To: <29583@nixpkgs.nixlore.dev>
-References: <29583@nixpkgs.nixlore.dev>
+Subject: Re: documentation error in "14.4. Manual CA management"
+Date: Fri, 05 Jun 2020 08:19:45 +0000
+Message-ID: <29993.c639332410@nixpkgs.nixlore.dev>
+In-Reply-To: <29993@nixpkgs.nixlore.dev>
+References: <29993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29583#issuecomment-639332341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29993#issuecomment-639332410
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
