@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OCaml findlib doesn't install topfind
-Date: Thu, 04 Jun 2020 22:33:26 +0000
-Message-ID: <16085.c639152668@nixpkgs.nixlore.dev>
-In-Reply-To: <16085@nixpkgs.nixlore.dev>
-References: <16085@nixpkgs.nixlore.dev>
+Subject: Re: mkDerivation without an "out" output not possible
+Date: Fri, 05 Jun 2020 02:19:43 +0000
+Message-ID: <16182.c639218268@nixpkgs.nixlore.dev>
+In-Reply-To: <16182@nixpkgs.nixlore.dev>
+References: <16182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16085#issuecomment-639152668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16182#issuecomment-639218268
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
