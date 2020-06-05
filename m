@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing a device specified in a fileSystem entry will crash the system
-Date: Fri, 05 Jun 2020 08:19:26 +0000
-Message-ID: <20353.c639332252@nixpkgs.nixlore.dev>
-In-Reply-To: <20353@nixpkgs.nixlore.dev>
-References: <20353@nixpkgs.nixlore.dev>
+Subject: Re: xwayland: symlink causes nixos-rebuild to fail
+Date: Fri, 05 Jun 2020 08:19:35 +0000
+Message-ID: <20235.c639332335@nixpkgs.nixlore.dev>
+In-Reply-To: <20235@nixpkgs.nixlore.dev>
+References: <20235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20353#issuecomment-639332252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20235#issuecomment-639332335
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
