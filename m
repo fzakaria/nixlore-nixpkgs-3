@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bumblebee not working with Steam?
-Date: Fri, 05 Jun 2020 06:19:22 +0000
-Message-ID: <32550.c639282601@nixpkgs.nixlore.dev>
-In-Reply-To: <32550@nixpkgs.nixlore.dev>
-References: <32550@nixpkgs.nixlore.dev>
+Subject: Re: fetchpatch: ignores file renames
+Date: Fri, 05 Jun 2020 06:19:27 +0000
+Message-ID: <32084.c639282634@nixpkgs.nixlore.dev>
+In-Reply-To: <32084@nixpkgs.nixlore.dev>
+References: <32084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32550#issuecomment-639282601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32084#issuecomment-639282634
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
