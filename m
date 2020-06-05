@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting `environment.noXlibs = true` causes openjdk to rebuild
-Date: Thu, 04 Jun 2020 23:33:31 +0000
-Message-ID: <26523.c639171058@nixpkgs.nixlore.dev>
-In-Reply-To: <26523@nixpkgs.nixlore.dev>
-References: <26523@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage: no matching package named `env_logger`
+Date: Fri, 05 Jun 2020 03:19:31 +0000
+Message-ID: <26555.c639234197@nixpkgs.nixlore.dev>
+In-Reply-To: <26555@nixpkgs.nixlore.dev>
+References: <26555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26523#issuecomment-639171058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26555#issuecomment-639234197
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
