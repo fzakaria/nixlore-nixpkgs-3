@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nginx module should allow config passed in as path
-Date: Fri, 05 Jun 2020 09:19:31 +0000
-Message-ID: <30475.c639362371@nixpkgs.nixlore.dev>
-In-Reply-To: <30475@nixpkgs.nixlore.dev>
-References: <30475@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: Add config options to configure allowed commands in sudoers
+Date: Fri, 05 Jun 2020 09:19:32 +0000
+Message-ID: <30456.c639362383@nixpkgs.nixlore.dev>
+In-Reply-To: <30456@nixpkgs.nixlore.dev>
+References: <30456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30475#issuecomment-639362371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30456#issuecomment-639362383
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
