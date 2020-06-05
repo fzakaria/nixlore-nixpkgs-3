@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: httpie: support additional auth plugins
-Date: Fri, 05 Jun 2020 04:19:33 +0000
-Message-ID: <34412.c639248875@nixpkgs.nixlore.dev>
-In-Reply-To: <34412@nixpkgs.nixlore.dev>
-References: <34412@nixpkgs.nixlore.dev>
+Subject: Re: urlview not working on OSX
+Date: Fri, 05 Jun 2020 04:19:34 +0000
+Message-ID: <34210.c639248884@nixpkgs.nixlore.dev>
+In-Reply-To: <34210@nixpkgs.nixlore.dev>
+References: <34210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34412#issuecomment-639248875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34210#issuecomment-639248884
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
