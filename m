@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Option `nix.useSandbox` not fully explained
-Date: Fri, 05 Jun 2020 05:19:32 +0000
-Message-ID: <33261.c639264805@nixpkgs.nixlore.dev>
-In-Reply-To: <33261@nixpkgs.nixlore.dev>
-References: <33261@nixpkgs.nixlore.dev>
+Subject: Re: mesonConfigurePhase fails when build file exists
+Date: Fri, 05 Jun 2020 05:19:34 +0000
+Message-ID: <33195.c639264819@nixpkgs.nixlore.dev>
+In-Reply-To: <33195@nixpkgs.nixlore.dev>
+References: <33195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33261#issuecomment-639264805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33195#issuecomment-639264819
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
