@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: where to put a disk image registry?
-Date: Fri, 05 Jun 2020 11:19:20 +0000
-Message-ID: <28030.c639420254@nixpkgs.nixlore.dev>
-In-Reply-To: <28030@nixpkgs.nixlore.dev>
-References: <28030@nixpkgs.nixlore.dev>
+Subject: Re: whiskermenu installed but not available on panel preferences
+Date: Fri, 05 Jun 2020 11:19:22 +0000
+Message-ID: <28002.c639420270@nixpkgs.nixlore.dev>
+In-Reply-To: <28002@nixpkgs.nixlore.dev>
+References: <28002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28030#issuecomment-639420254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28002#issuecomment-639420270
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
