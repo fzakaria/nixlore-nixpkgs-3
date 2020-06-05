@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add IP address calculation function
-Date: Fri, 05 Jun 2020 02:19:44 +0000
-Message-ID: <36299.c639218272@nixpkgs.nixlore.dev>
-In-Reply-To: <36299@nixpkgs.nixlore.dev>
-References: <36299@nixpkgs.nixlore.dev>
+Subject: Re: Weird draw artifacts with Nouveau and Plasma
+Date: Fri, 05 Jun 2020 02:19:46 +0000
+Message-ID: <36314.c639218282@nixpkgs.nixlore.dev>
+In-Reply-To: <36314@nixpkgs.nixlore.dev>
+References: <36314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36299#issuecomment-639218272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36314#issuecomment-639218282
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
