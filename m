@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gssapiauthentication on git package
-Date: Fri, 05 Jun 2020 04:19:31 +0000
-Message-ID: <30739.c639248863@nixpkgs.nixlore.dev>
-In-Reply-To: <30739@nixpkgs.nixlore.dev>
-References: <30739@nixpkgs.nixlore.dev>
+Subject: Re: nix-env silently collides propagated-user-env-packages
+Date: Fri, 05 Jun 2020 04:19:32 +0000
+Message-ID: <30775.c639248869@nixpkgs.nixlore.dev>
+In-Reply-To: <30775@nixpkgs.nixlore.dev>
+References: <30775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30739#issuecomment-639248863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30775#issuecomment-639248869
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
