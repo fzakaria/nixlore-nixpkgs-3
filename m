@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Booting into profile with amdgpu-pro shows only black screen
-Date: Fri, 05 Jun 2020 06:19:49 +0000
-Message-ID: <32306.c639282798@nixpkgs.nixlore.dev>
-In-Reply-To: <32306@nixpkgs.nixlore.dev>
-References: <32306@nixpkgs.nixlore.dev>
+Subject: Re: Do not include helper packages in GNOME closures
+Date: Fri, 05 Jun 2020 07:19:20 +0000
+Message-ID: <32293.c639304788@nixpkgs.nixlore.dev>
+In-Reply-To: <32293@nixpkgs.nixlore.dev>
+References: <32293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32306#issuecomment-639282798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32293#issuecomment-639304788
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
