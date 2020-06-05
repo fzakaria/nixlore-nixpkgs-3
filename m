@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oauth2_proxy should not require adminEmail and serviceAccountJSON
-Date: Fri, 05 Jun 2020 07:19:35 +0000
-Message-ID: <31883.c639304908@nixpkgs.nixlore.dev>
-In-Reply-To: <31883@nixpkgs.nixlore.dev>
-References: <31883@nixpkgs.nixlore.dev>
+Subject: Re: bowtie2 segfaults while building indices
+Date: Fri, 05 Jun 2020 07:19:38 +0000
+Message-ID: <31773.c639304939@nixpkgs.nixlore.dev>
+In-Reply-To: <31773@nixpkgs.nixlore.dev>
+References: <31773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31883#issuecomment-639304908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31773#issuecomment-639304939
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
