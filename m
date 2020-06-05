@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zram-reloader.service broken by security.lockKernelModules
-Date: Fri, 05 Jun 2020 05:19:26 +0000
-Message-ID: <26686.c639264774@nixpkgs.nixlore.dev>
-In-Reply-To: <26686@nixpkgs.nixlore.dev>
-References: <26686@nixpkgs.nixlore.dev>
+Subject: Re: nix-copy-closure has a hidden dependency on ssh
+Date: Fri, 05 Jun 2020 10:19:50 +0000
+Message-ID: <26973.c639390480@nixpkgs.nixlore.dev>
+In-Reply-To: <26973@nixpkgs.nixlore.dev>
+References: <26973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26686#issuecomment-639264774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26973#issuecomment-639390480
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
