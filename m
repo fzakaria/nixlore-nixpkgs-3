@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tests/riak.nix fails on master, 17.09 & 17.03
-Date: Fri, 05 Jun 2020 06:19:46 +0000
-Message-ID: <32453.c639282772@nixpkgs.nixlore.dev>
-In-Reply-To: <32453@nixpkgs.nixlore.dev>
-References: <32453@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade to 17.09 fails because of broken package guile-xcb
+Date: Fri, 05 Jun 2020 06:19:48 +0000
+Message-ID: <32077.c639282782@nixpkgs.nixlore.dev>
+In-Reply-To: <32077@nixpkgs.nixlore.dev>
+References: <32077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32453#issuecomment-639282772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32077#issuecomment-639282782
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
