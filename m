@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE wayland: screen does not turn off when specified in Energy Savings
-Date: Fri, 05 Jun 2020 08:19:24 +0000
-Message-ID: <31278.c639332231@nixpkgs.nixlore.dev>
-In-Reply-To: <31278@nixpkgs.nixlore.dev>
-References: <31278@nixpkgs.nixlore.dev>
+Subject: Re: zfs-import services do not wait for LUKS devices to be opened (need a cryptsetup.target)
+Date: Fri, 05 Jun 2020 08:19:28 +0000
+Message-ID: <31258.c639332262@nixpkgs.nixlore.dev>
+In-Reply-To: <31258@nixpkgs.nixlore.dev>
+References: <31258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31278#issuecomment-639332231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31258#issuecomment-639332262
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
