@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clean language-specific package-maintainer-oriented interfaces on top of cross-compilation-aware core build infrastructure
-Date: Fri, 05 Jun 2020 02:19:51 +0000
-Message-ID: <36218.c639218305@nixpkgs.nixlore.dev>
-In-Reply-To: <36218@nixpkgs.nixlore.dev>
-References: <36218@nixpkgs.nixlore.dev>
+Subject: Re: Clean, generic, language-agnostic cross-compilation-aware core build infrastructure
+Date: Fri, 05 Jun 2020 03:19:21 +0000
+Message-ID: <36217.c639234148@nixpkgs.nixlore.dev>
+In-Reply-To: <36217@nixpkgs.nixlore.dev>
+References: <36217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36218#issuecomment-639218305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36217#issuecomment-639234148
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
