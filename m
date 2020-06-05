@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tmux (and possibly others): missing man-pages when installed via nix-shell
-Date: Fri, 05 Jun 2020 07:19:40 +0000
-Message-ID: <25483.c639304953@nixpkgs.nixlore.dev>
-In-Reply-To: <25483@nixpkgs.nixlore.dev>
-References: <25483@nixpkgs.nixlore.dev>
+Subject: Re: Interface unreachable after adding IPv6 address
+Date: Fri, 05 Jun 2020 08:19:28 +0000
+Message-ID: <25455.c639332272@nixpkgs.nixlore.dev>
+In-Reply-To: <25455@nixpkgs.nixlore.dev>
+References: <25455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25483#issuecomment-639304953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25455#issuecomment-639332272
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
