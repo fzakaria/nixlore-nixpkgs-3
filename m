@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Corruption of user profile by one of nix standard tools
-Date: Fri, 05 Jun 2020 02:19:27 +0000
-Message-ID: <36989.c639218197@nixpkgs.nixlore.dev>
-In-Reply-To: <36989@nixpkgs.nixlore.dev>
-References: <36989@nixpkgs.nixlore.dev>
+Subject: Re: Use https:// instead of svn:// or git:// when possible
+Date: Fri, 05 Jun 2020 02:19:31 +0000
+Message-ID: <36908.c639218216@nixpkgs.nixlore.dev>
+In-Reply-To: <36908@nixpkgs.nixlore.dev>
+References: <36908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36989#issuecomment-639218197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36908#issuecomment-639218216
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
