@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: idea.* should use bundled JRE and not system JRE
-Date: Thu, 04 Jun 2020 19:43:06 +0000
-Message-ID: <23115.c639075925@nixpkgs.nixlore.dev>
-In-Reply-To: <23115@nixpkgs.nixlore.dev>
-References: <23115@nixpkgs.nixlore.dev>
+Subject: Re: How to mount a USB-connected Android device
+Date: Fri, 05 Jun 2020 02:02:06 +0000
+Message-ID: <23186.c639213489@nixpkgs.nixlore.dev>
+In-Reply-To: <23186@nixpkgs.nixlore.dev>
+References: <23186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23115#issuecomment-639075925
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23186#issuecomment-639213489
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Nowadays this seems to Just Work™ in KDE. Not sure about other DEs, and I think it might be using ADB (which would reduce its usefulness for most people).
