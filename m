@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: mysqlBackup / postgresqlBackup filename patterns
-Date: Fri, 05 Jun 2020 11:19:41 +0000
-Message-ID: <27267.c639420422@nixpkgs.nixlore.dev>
-In-Reply-To: <27267@nixpkgs.nixlore.dev>
-References: <27267@nixpkgs.nixlore.dev>
+Subject: Re: newlines broken in docker interactive output
+Date: Fri, 05 Jun 2020 11:19:42 +0000
+Message-ID: <27360.c639420441@nixpkgs.nixlore.dev>
+In-Reply-To: <27360@nixpkgs.nixlore.dev>
+References: <27360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27267#issuecomment-639420422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27360#issuecomment-639420441
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
