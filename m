@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: attrsOf.check = isAttrs
-Date: Fri, 05 Jun 2020 04:19:49 +0000
-Message-ID: <33969.c639248968@nixpkgs.nixlore.dev>
-In-Reply-To: <33969@nixpkgs.nixlore.dev>
-References: <33969@nixpkgs.nixlore.dev>
+Subject: Re: slock: add configuration-hint to the description
+Date: Fri, 05 Jun 2020 04:19:51 +0000
+Message-ID: <33912.c639248976@nixpkgs.nixlore.dev>
+In-Reply-To: <33912@nixpkgs.nixlore.dev>
+References: <33912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33969#issuecomment-639248968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33912#issuecomment-639248976
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
