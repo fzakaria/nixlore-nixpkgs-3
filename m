@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: request: kiwix service?
-Date: Fri, 05 Jun 2020 03:19:37 +0000
-Message-ID: <35009.c639234226@nixpkgs.nixlore.dev>
-In-Reply-To: <35009@nixpkgs.nixlore.dev>
-References: <35009@nixpkgs.nixlore.dev>
+Subject: Re: Vault does not honour macOS keychain certificate authorisations
+Date: Fri, 05 Jun 2020 03:19:39 +0000
+Message-ID: <34934.c639234234@nixpkgs.nixlore.dev>
+In-Reply-To: <34934@nixpkgs.nixlore.dev>
+References: <34934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35009#issuecomment-639234226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34934#issuecomment-639234234
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
