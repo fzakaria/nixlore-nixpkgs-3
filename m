@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchbower: ability to fetch local package
-Date: Thu, 04 Jun 2020 23:33:40 +0000
-Message-ID: <19644.c639171110@nixpkgs.nixlore.dev>
-In-Reply-To: <19644@nixpkgs.nixlore.dev>
-References: <19644@nixpkgs.nixlore.dev>
+Subject: Re: kdeDerivation / kdeApp should be documented in the manual
+Date: Fri, 05 Jun 2020 12:19:35 +0000
+Message-ID: <19793.c639447119@nixpkgs.nixlore.dev>
+In-Reply-To: <19793@nixpkgs.nixlore.dev>
+References: <19793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19644#issuecomment-639171110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19793#issuecomment-639447119
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
