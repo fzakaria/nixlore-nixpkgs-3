@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs does not find my home directory on non-nixos (solution: install nscd)
-Date: Wed, 03 Jun 2020 03:10:52 +0000
-Message-ID: <12335.c637926200@nixpkgs.nixlore.dev>
-In-Reply-To: <12335@nixpkgs.nixlore.dev>
-References: <12335@nixpkgs.nixlore.dev>
+Subject: Re: chromedriver can't find Chromium
+Date: Fri, 05 Jun 2020 03:19:38 +0000
+Message-ID: <12505.c639234231@nixpkgs.nixlore.dev>
+In-Reply-To: <12505@nixpkgs.nixlore.dev>
+References: <12505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12335#issuecomment-637926200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12505#issuecomment-639234231
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
