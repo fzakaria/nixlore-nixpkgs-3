@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QEMU guest agent not available in OpenStack Nova image
-Date: Fri, 05 Jun 2020 03:19:26 +0000
-Message-ID: <34722.c639234170@nixpkgs.nixlore.dev>
-In-Reply-To: <34722@nixpkgs.nixlore.dev>
-References: <34722@nixpkgs.nixlore.dev>
+Subject: Re: kde-open5 outputs an error
+Date: Fri, 05 Jun 2020 03:19:27 +0000
+Message-ID: <34964.c639234182@nixpkgs.nixlore.dev>
+In-Reply-To: <34964@nixpkgs.nixlore.dev>
+References: <34964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34722#issuecomment-639234170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34964#issuecomment-639234182
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
