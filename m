@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ttyrec fails to start: Out of pty's
-Date: Thu, 04 Jun 2020 23:33:15 +0000
-Message-ID: <18460.c639170962@nixpkgs.nixlore.dev>
-In-Reply-To: <18460@nixpkgs.nixlore.dev>
-References: <18460@nixpkgs.nixlore.dev>
+Subject: Re: services.xserver.resolutions does not apply in qemu VMs
+Date: Fri, 05 Jun 2020 10:19:43 +0000
+Message-ID: <18523.c639390434@nixpkgs.nixlore.dev>
+In-Reply-To: <18523@nixpkgs.nixlore.dev>
+References: <18523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18460#issuecomment-639170962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18523#issuecomment-639390434
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
