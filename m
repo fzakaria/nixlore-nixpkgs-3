@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: whiskermenu installed but not available on panel preferences
-Date: Fri, 05 Jun 2020 11:19:22 +0000
-Message-ID: <28002.c639420270@nixpkgs.nixlore.dev>
-In-Reply-To: <28002@nixpkgs.nixlore.dev>
-References: <28002@nixpkgs.nixlore.dev>
+Subject: Re: KDE: Cannot print test page from System Settings
+Date: Fri, 05 Jun 2020 11:19:24 +0000
+Message-ID: <27819.c639420286@nixpkgs.nixlore.dev>
+In-Reply-To: <27819@nixpkgs.nixlore.dev>
+References: <27819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28002#issuecomment-639420270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27819#issuecomment-639420286
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
