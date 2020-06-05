@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: subtitleeditor produces an error upon an attempt to edit a subtitle
-Date: Thu, 04 Jun 2020 09:37:16 +0000
-Message-ID: <10357.c638738564@nixpkgs.nixlore.dev>
-In-Reply-To: <10357@nixpkgs.nixlore.dev>
-References: <10357@nixpkgs.nixlore.dev>
+Subject: Re: Lightdm does not "remember" user session
+Date: Fri, 05 Jun 2020 05:19:31 +0000
+Message-ID: <10349.c639264799@nixpkgs.nixlore.dev>
+In-Reply-To: <10349@nixpkgs.nixlore.dev>
+References: <10349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10357#issuecomment-638738564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10349#issuecomment-639264799
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
