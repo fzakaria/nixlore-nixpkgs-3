@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mention nix.* config options in manual
+Subject: Re: CUPS printing from the Internet not supported
 Date: Fri, 05 Jun 2020 12:19:26 +0000
-Message-ID: <27078.c639447055@nixpkgs.nixlore.dev>
-In-Reply-To: <27078@nixpkgs.nixlore.dev>
-References: <27078@nixpkgs.nixlore.dev>
+Message-ID: <27139.c639447049@nixpkgs.nixlore.dev>
+In-Reply-To: <27139@nixpkgs.nixlore.dev>
+References: <27139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27078#issuecomment-639447055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27139#issuecomment-639447049
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
