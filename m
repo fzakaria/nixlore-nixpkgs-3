@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIXPKGS_CONFIG should be documented, and maybe come from NIX_PATH
-Date: Fri, 05 Jun 2020 10:19:49 +0000
-Message-ID: <28085.c639390468@nixpkgs.nixlore.dev>
-In-Reply-To: <28085@nixpkgs.nixlore.dev>
-References: <28085@nixpkgs.nixlore.dev>
+Subject: Re: substituteAll should fail if you pass in uppercase variables
+Date: Fri, 05 Jun 2020 10:19:51 +0000
+Message-ID: <28086.c639390489@nixpkgs.nixlore.dev>
+In-Reply-To: <28086@nixpkgs.nixlore.dev>
+References: <28086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28085#issuecomment-639390468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28086#issuecomment-639390489
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
