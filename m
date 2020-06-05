@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LightDM: no way to define icon fallback
-Date: Fri, 05 Jun 2020 09:19:27 +0000
-Message-ID: <30694.c639362342@nixpkgs.nixlore.dev>
-In-Reply-To: <30694@nixpkgs.nixlore.dev>
-References: <30694@nixpkgs.nixlore.dev>
+Subject: Re: wine: raw sockets capabilities for wine-preloader
+Date: Fri, 05 Jun 2020 09:19:29 +0000
+Message-ID: <30604.c639362352@nixpkgs.nixlore.dev>
+In-Reply-To: <30604@nixpkgs.nixlore.dev>
+References: <30604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30694#issuecomment-639362342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30604#issuecomment-639362352
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
