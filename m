@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support progress reporting in default stdenv builder
-Date: Fri, 05 Jun 2020 10:19:36 +0000
-Message-ID: <28720.c639390361@nixpkgs.nixlore.dev>
-In-Reply-To: <28720@nixpkgs.nixlore.dev>
-References: <28720@nixpkgs.nixlore.dev>
+Subject: Re: EFI installation using rEFInd
+Date: Fri, 05 Jun 2020 10:19:38 +0000
+Message-ID: <28642.c639390386@nixpkgs.nixlore.dev>
+In-Reply-To: <28642@nixpkgs.nixlore.dev>
+References: <28642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28720#issuecomment-639390361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28642#issuecomment-639390386
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
