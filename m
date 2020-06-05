@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emscripten package should have a setup hook to set EMSCRIPTEN_ROOT_PATH and EMSCRIPTEN
-Date: Fri, 05 Jun 2020 10:19:32 +0000
-Message-ID: <28929.c639390329@nixpkgs.nixlore.dev>
-In-Reply-To: <28929@nixpkgs.nixlore.dev>
-References: <28929@nixpkgs.nixlore.dev>
+Subject: Re: Installing CoreCLR using script
+Date: Fri, 05 Jun 2020 10:19:35 +0000
+Message-ID: <28784.c639390353@nixpkgs.nixlore.dev>
+In-Reply-To: <28784@nixpkgs.nixlore.dev>
+References: <28784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28929#issuecomment-639390329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28784#issuecomment-639390353
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
