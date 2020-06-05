@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uwsgi could use a minimum working example in the docs
-Date: Thu, 04 Jun 2020 19:43:31 +0000
-Message-ID: <26861.c639076151@nixpkgs.nixlore.dev>
-In-Reply-To: <26861@nixpkgs.nixlore.dev>
-References: <26861@nixpkgs.nixlore.dev>
+Subject: Re: zram-reloader.service broken by security.lockKernelModules
+Date: Fri, 05 Jun 2020 05:19:26 +0000
+Message-ID: <26686.c639264774@nixpkgs.nixlore.dev>
+In-Reply-To: <26686@nixpkgs.nixlore.dev>
+References: <26686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26861#issuecomment-639076151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26686#issuecomment-639264774
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
