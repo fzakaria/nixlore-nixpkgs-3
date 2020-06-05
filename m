@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: enable mba6x_bl for MacBookAir 6,x models
-Date: Fri, 05 Jun 2020 05:19:47 +0000
-Message-ID: <33027.c639264918@nixpkgs.nixlore.dev>
-In-Reply-To: <33027@nixpkgs.nixlore.dev>
-References: <33027@nixpkgs.nixlore.dev>
+Subject: Re: vmTools can't build CentOS RPMs of current Nix for want of sufficiently recent GCC
+Date: Fri, 05 Jun 2020 06:19:30 +0000
+Message-ID: <32900.c639282646@nixpkgs.nixlore.dev>
+In-Reply-To: <32900@nixpkgs.nixlore.dev>
+References: <32900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33027#issuecomment-639264918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32900#issuecomment-639282646
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
