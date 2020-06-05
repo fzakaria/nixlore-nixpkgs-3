@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No way to define the broadcast address for statically configured interfaces
-Date: Thu, 04 Jun 2020 13:56:57 +0000
-Message-ID: <34026.c638865968@nixpkgs.nixlore.dev>
-In-Reply-To: <34026@nixpkgs.nixlore.dev>
-References: <34026@nixpkgs.nixlore.dev>
+Subject: Re: plasma5: Empty panel displayed
+Date: Fri, 05 Jun 2020 04:19:25 +0000
+Message-ID: <34051.c639248845@nixpkgs.nixlore.dev>
+In-Reply-To: <34051@nixpkgs.nixlore.dev>
+References: <34051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34026#issuecomment-638865968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34051#issuecomment-639248845
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
