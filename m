@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplipWithPlugin: various commands broken by .py wrapping
-Date: Fri, 05 Jun 2020 08:19:39 +0000
-Message-ID: <24263.c639332368@nixpkgs.nixlore.dev>
-In-Reply-To: <24263@nixpkgs.nixlore.dev>
-References: <24263@nixpkgs.nixlore.dev>
+Subject: Re: stage-1-init.sh/luksroot.nix: LUKS-encrypted LVM-LVs not working (LUKS on top of LVM)
+Date: Fri, 05 Jun 2020 09:19:36 +0000
+Message-ID: <24289.c639362416@nixpkgs.nixlore.dev>
+In-Reply-To: <24289@nixpkgs.nixlore.dev>
+References: <24289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24263#issuecomment-639332368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24289#issuecomment-639362416
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
