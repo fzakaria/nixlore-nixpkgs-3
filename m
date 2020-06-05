@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to turn of stripping globally
-Date: Fri, 05 Jun 2020 10:19:34 +0000
-Message-ID: <22799.c639390344@nixpkgs.nixlore.dev>
-In-Reply-To: <22799@nixpkgs.nixlore.dev>
-References: <22799@nixpkgs.nixlore.dev>
+Subject: Re: Systemd `graphical-session.target` does nothing
+Date: Fri, 05 Jun 2020 10:19:40 +0000
+Message-ID: <22671.c639390405@nixpkgs.nixlore.dev>
+In-Reply-To: <22671@nixpkgs.nixlore.dev>
+References: <22671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22799#issuecomment-639390344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22671#issuecomment-639390405
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
