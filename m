@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs-import services do not wait for LUKS devices to be opened (need a cryptsetup.target)
-Date: Fri, 05 Jun 2020 08:19:28 +0000
-Message-ID: <31258.c639332262@nixpkgs.nixlore.dev>
-In-Reply-To: <31258@nixpkgs.nixlore.dev>
-References: <31258@nixpkgs.nixlore.dev>
+Subject: Re: Enhancement: nix-prefetch-git with multiple refs
+Date: Fri, 05 Jun 2020 08:19:30 +0000
+Message-ID: <31200.c639332288@nixpkgs.nixlore.dev>
+In-Reply-To: <31200@nixpkgs.nixlore.dev>
+References: <31200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31258#issuecomment-639332262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31200#issuecomment-639332288
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
