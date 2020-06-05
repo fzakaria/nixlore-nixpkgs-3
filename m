@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to do NFSv4 with restricted exports?
-Date: Fri, 05 Jun 2020 07:19:42 +0000
-Message-ID: <14090.c639304968@nixpkgs.nixlore.dev>
-In-Reply-To: <14090@nixpkgs.nixlore.dev>
-References: <14090@nixpkgs.nixlore.dev>
+Subject: Re: Automate rustRegistry updates
+Date: Fri, 05 Jun 2020 11:19:26 +0000
+Message-ID: <14469.c639420300@nixpkgs.nixlore.dev>
+In-Reply-To: <14469@nixpkgs.nixlore.dev>
+References: <14469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14090#issuecomment-639304968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14469#issuecomment-639420300
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
