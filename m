@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avarice missing libbfd dependency.
-Date: Fri, 05 Jun 2020 10:19:42 +0000
-Message-ID: <28422.c639390424@nixpkgs.nixlore.dev>
-In-Reply-To: <28422@nixpkgs.nixlore.dev>
-References: <28422@nixpkgs.nixlore.dev>
+Subject: Re: Ruby gems pull in gcc as runtime dependency
+Date: Fri, 05 Jun 2020 10:19:44 +0000
+Message-ID: <28283.c639390438@nixpkgs.nixlore.dev>
+In-Reply-To: <28283@nixpkgs.nixlore.dev>
+References: <28283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28422#issuecomment-639390424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28283#issuecomment-639390438
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
