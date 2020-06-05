@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autossh: systemd service doesn't get ssh agent socket path
-Date: Fri, 05 Jun 2020 02:19:24 +0000
-Message-ID: <17901.c639218182@nixpkgs.nixlore.dev>
-In-Reply-To: <17901@nixpkgs.nixlore.dev>
-References: <17901@nixpkgs.nixlore.dev>
+Subject: Re: armv5tel-linux bootstrap tarball SIGILLs
+Date: Fri, 05 Jun 2020 02:19:39 +0000
+Message-ID: <17988.c639218250@nixpkgs.nixlore.dev>
+In-Reply-To: <17988@nixpkgs.nixlore.dev>
+References: <17988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17901#issuecomment-639218182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17988#issuecomment-639218250
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
