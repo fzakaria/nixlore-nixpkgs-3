@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add some simple package checks
-Date: Fri, 05 Jun 2020 09:19:46 +0000
-Message-ID: <15004.c639362518@nixpkgs.nixlore.dev>
-In-Reply-To: <15004@nixpkgs.nixlore.dev>
-References: <15004@nixpkgs.nixlore.dev>
+Subject: Re: A simple command to wrap any folder as a nix channel
+Date: Fri, 05 Jun 2020 11:19:27 +0000
+Message-ID: <14698.c639420307@nixpkgs.nixlore.dev>
+In-Reply-To: <14698@nixpkgs.nixlore.dev>
+References: <14698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15004#issuecomment-639362518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14698#issuecomment-639420307
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
