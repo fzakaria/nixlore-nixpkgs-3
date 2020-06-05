@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opendkim: unix domain sockets
-Date: Fri, 05 Jun 2020 11:19:35 +0000
-Message-ID: <27260.c639420379@nixpkgs.nixlore.dev>
-In-Reply-To: <27260@nixpkgs.nixlore.dev>
-References: <27260@nixpkgs.nixlore.dev>
+Subject: Re: Announce NFS shares via Avahi
+Date: Fri, 05 Jun 2020 11:19:39 +0000
+Message-ID: <27217.c639420418@nixpkgs.nixlore.dev>
+In-Reply-To: <27217@nixpkgs.nixlore.dev>
+References: <27217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27260#issuecomment-639420379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27217#issuecomment-639420418
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
