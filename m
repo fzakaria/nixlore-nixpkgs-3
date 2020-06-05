@@ -1,25 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Standardize all-packages.nix arguments and stdenv attributes
-Date: Fri, 05 Jun 2020 05:19:23 +0000
-Message-ID: <10874.c639264755@nixpkgs.nixlore.dev>
-In-Reply-To: <10874@nixpkgs.nixlore.dev>
-References: <10874@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect Home Directory Permissions
+Date: Fri, 05 Jun 2020 06:23:18 +0000
+Message-ID: <10888.c639283965@nixpkgs.nixlore.dev>
+In-Reply-To: <10888@nixpkgs.nixlore.dev>
+References: <10888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10874#issuecomment-639264755
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10888#issuecomment-639283965
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Please use tmpfiles rules to manually fix this usecase: https://github.com/NixOS/nixpkgs/pull/50857#issuecomment-440728087
+This is a special case and I don't see a good generic default.
