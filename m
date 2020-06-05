@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xen: use system ipxe instead of internal one
-Date: Fri, 05 Jun 2020 12:19:30 +0000
-Message-ID: <26899.c639447077@nixpkgs.nixlore.dev>
-In-Reply-To: <26899@nixpkgs.nixlore.dev>
-References: <26899@nixpkgs.nixlore.dev>
+Subject: Re: doc: Add TODO element
+Date: Fri, 05 Jun 2020 12:19:31 +0000
+Message-ID: <26833.c639447089@nixpkgs.nixlore.dev>
+In-Reply-To: <26833@nixpkgs.nixlore.dev>
+References: <26833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26899#issuecomment-639447077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26833#issuecomment-639447089
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
