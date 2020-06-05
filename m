@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE5 system settings: failing to contact global shortcuts daemon
-Date: Fri, 05 Jun 2020 08:19:25 +0000
-Message-ID: <29259.c639332243@nixpkgs.nixlore.dev>
-In-Reply-To: <29259@nixpkgs.nixlore.dev>
-References: <29259@nixpkgs.nixlore.dev>
+Subject: Re: Document docbook schema settings for different editors
+Date: Fri, 05 Jun 2020 08:19:33 +0000
+Message-ID: <29324.c639332314@nixpkgs.nixlore.dev>
+In-Reply-To: <29324@nixpkgs.nixlore.dev>
+References: <29324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29259#issuecomment-639332243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29324#issuecomment-639332314
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
