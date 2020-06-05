@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avr/pgmspace.h: No such file or directory
-Date: Thu, 04 Jun 2020 23:33:39 +0000
-Message-ID: <30249.c639171101@nixpkgs.nixlore.dev>
-In-Reply-To: <30249@nixpkgs.nixlore.dev>
-References: <30249@nixpkgs.nixlore.dev>
+Subject: Re: Improve handling of rubbish in ghcWithPackages
+Date: Fri, 05 Jun 2020 05:19:38 +0000
+Message-ID: <30304.c639264844@nixpkgs.nixlore.dev>
+In-Reply-To: <30304@nixpkgs.nixlore.dev>
+References: <30304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30249#issuecomment-639171101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30304#issuecomment-639264844
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
