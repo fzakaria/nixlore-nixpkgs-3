@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpsd 3.17
-Date: Thu, 04 Jun 2020 05:56:48 +0000
-Message-ID: <35604.c638619427@nixpkgs.nixlore.dev>
-In-Reply-To: <35604@nixpkgs.nixlore.dev>
-References: <35604@nixpkgs.nixlore.dev>
+Subject: Re: systemd-gpt-auto-generator fails when switching configurations
+Date: Fri, 05 Jun 2020 02:19:47 +0000
+Message-ID: <35681.c639218286@nixpkgs.nixlore.dev>
+In-Reply-To: <35681@nixpkgs.nixlore.dev>
+References: <35681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35604#issuecomment-638619427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35681#issuecomment-639218286
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
