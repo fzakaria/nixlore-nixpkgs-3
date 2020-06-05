@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling virtualbox guest addition breaks multi-monitor setup
-Date: Fri, 05 Jun 2020 03:19:48 +0000
-Message-ID: <34660.c639234289@nixpkgs.nixlore.dev>
-In-Reply-To: <34660@nixpkgs.nixlore.dev>
-References: <34660@nixpkgs.nixlore.dev>
+Subject: Re: One-Click Installation bad link in documentation
+Date: Fri, 05 Jun 2020 03:19:50 +0000
+Message-ID: <34745.c639234301@nixpkgs.nixlore.dev>
+In-Reply-To: <34745@nixpkgs.nixlore.dev>
+References: <34745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34660#issuecomment-639234289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34745#issuecomment-639234301
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
