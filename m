@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chez: run tests during checkPhase
-Date: Fri, 05 Jun 2020 08:19:43 +0000
-Message-ID: <30944.c639332388@nixpkgs.nixlore.dev>
-In-Reply-To: <30944@nixpkgs.nixlore.dev>
-References: <30944@nixpkgs.nixlore.dev>
+Subject: Re: [NixOS] Missing after= and requires=/wants= in some systemd units
+Date: Fri, 05 Jun 2020 08:19:47 +0000
+Message-ID: <30903.c639332430@nixpkgs.nixlore.dev>
+In-Reply-To: <30903@nixpkgs.nixlore.dev>
+References: <30903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30944#issuecomment-639332388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30903#issuecomment-639332430
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
