@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma display manager in configuration.nix crashes some applications
-Date: Fri, 05 Jun 2020 11:19:44 +0000
-Message-ID: <26837.c639420462@nixpkgs.nixlore.dev>
-In-Reply-To: <26837@nixpkgs.nixlore.dev>
-References: <26837@nixpkgs.nixlore.dev>
+Subject: Re: manual: navigation sidebar
+Date: Fri, 05 Jun 2020 12:19:28 +0000
+Message-ID: <26932.c639447068@nixpkgs.nixlore.dev>
+In-Reply-To: <26932@nixpkgs.nixlore.dev>
+References: <26932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26837#issuecomment-639420462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26932#issuecomment-639447068
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
