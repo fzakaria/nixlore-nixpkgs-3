@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hide boot messages when plymouth is enabled
-Date: Fri, 05 Jun 2020 04:19:54 +0000
-Message-ID: <32556.c639248996@nixpkgs.nixlore.dev>
-In-Reply-To: <32556@nixpkgs.nixlore.dev>
-References: <32556@nixpkgs.nixlore.dev>
+Subject: Re: Networking NAT is not working with firewall enabled
+Date: Fri, 05 Jun 2020 05:19:42 +0000
+Message-ID: <33030.c639264875@nixpkgs.nixlore.dev>
+In-Reply-To: <33030@nixpkgs.nixlore.dev>
+References: <33030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32556#issuecomment-639248996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33030#issuecomment-639264875
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
