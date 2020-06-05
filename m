@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "setzer22" <setzer22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bidirectional container access
-Date: Thu, 04 Jun 2020 22:33:30 +0000
-Message-ID: <16754.c639152689@nixpkgs.nixlore.dev>
-In-Reply-To: <16754@nixpkgs.nixlore.dev>
-References: <16754@nixpkgs.nixlore.dev>
+Subject: Re: Nixos graphical install ISO results in black screen on vmware workstation
+Date: Fri, 05 Jun 2020 07:22:18 +0000
+Message-ID: <16569.c639306077@nixpkgs.nixlore.dev>
+In-Reply-To: <16569@nixpkgs.nixlore.dev>
+References: <16569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16754#issuecomment-639152689
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16569#issuecomment-639306077
+X-GitHub-Login: setzer22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+@Lykathia  Thanks for reporting this! I actually experienced your same issue, but I'd forgotten I posted this here. 
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+My VM had also been assigned to little RAM for the KDE desktop to load. After assigning it more memory I was able to install NixOS under a VMWare just fine :sweat_smile: I also used it quite a bit with no noticeable issues, so I think this could me barked as solved.
