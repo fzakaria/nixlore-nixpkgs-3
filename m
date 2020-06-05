@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Figure out what to do with our uses of builtins.match before Nix 1.12 is released
-Date: Fri, 05 Jun 2020 08:19:31 +0000
-Message-ID: <28718.c639332297@nixpkgs.nixlore.dev>
-In-Reply-To: <28718@nixpkgs.nixlore.dev>
-References: <28718@nixpkgs.nixlore.dev>
+Subject: Re: Emscripten package should have a setup hook to set EMSCRIPTEN_ROOT_PATH and EMSCRIPTEN
+Date: Fri, 05 Jun 2020 10:19:32 +0000
+Message-ID: <28929.c639390329@nixpkgs.nixlore.dev>
+In-Reply-To: <28929@nixpkgs.nixlore.dev>
+References: <28929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28718#issuecomment-639332297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28929#issuecomment-639390329
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
