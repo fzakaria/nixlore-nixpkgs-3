@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vault does not honour macOS keychain certificate authorisations
-Date: Fri, 05 Jun 2020 03:19:39 +0000
-Message-ID: <34934.c639234234@nixpkgs.nixlore.dev>
-In-Reply-To: <34934@nixpkgs.nixlore.dev>
-References: <34934@nixpkgs.nixlore.dev>
+Subject: Re: nginx HTTP/2 http2_max_requests = 1000 default results in downloads breaking
+Date: Fri, 05 Jun 2020 03:19:40 +0000
+Message-ID: <34970.c639234240@nixpkgs.nixlore.dev>
+In-Reply-To: <34970@nixpkgs.nixlore.dev>
+References: <34970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34934#issuecomment-639234234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34970#issuecomment-639234240
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
