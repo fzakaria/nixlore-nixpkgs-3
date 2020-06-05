@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.pullImage does not handle proxies correctly
-Date: Fri, 05 Jun 2020 10:19:48 +0000
-Message-ID: <28118.c639390461@nixpkgs.nixlore.dev>
-In-Reply-To: <28118@nixpkgs.nixlore.dev>
-References: <28118@nixpkgs.nixlore.dev>
+Subject: Re: NIXPKGS_CONFIG should be documented, and maybe come from NIX_PATH
+Date: Fri, 05 Jun 2020 10:19:49 +0000
+Message-ID: <28085.c639390468@nixpkgs.nixlore.dev>
+In-Reply-To: <28085@nixpkgs.nixlore.dev>
+References: <28085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28118#issuecomment-639390461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28085#issuecomment-639390468
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
