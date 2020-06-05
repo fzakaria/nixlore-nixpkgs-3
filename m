@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beep: can not open device
-Date: Fri, 05 Jun 2020 03:19:22 +0000
-Message-ID: <31112.c639234159@nixpkgs.nixlore.dev>
-In-Reply-To: <31112@nixpkgs.nixlore.dev>
-References: <31112@nixpkgs.nixlore.dev>
+Subject: Re: Steam games like Stardew Valley fail to start when time.timeZone is not set
+Date: Fri, 05 Jun 2020 06:19:20 +0000
+Message-ID: <31393.c639282596@nixpkgs.nixlore.dev>
+In-Reply-To: <31393@nixpkgs.nixlore.dev>
+References: <31393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31112#issuecomment-639234159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31393#issuecomment-639282596
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
