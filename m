@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: An easy way to reset any mutable state in a declarative container
-Date: Fri, 05 Jun 2020 10:19:46 +0000
-Message-ID: <26029.c639390450@nixpkgs.nixlore.dev>
-In-Reply-To: <26029@nixpkgs.nixlore.dev>
-References: <26029@nixpkgs.nixlore.dev>
+Subject: Re: [nixos] Stage 1 error : could not insert 'crc32c_intel': No such device
+Date: Fri, 05 Jun 2020 11:19:38 +0000
+Message-ID: <25734.c639420411@nixpkgs.nixlore.dev>
+In-Reply-To: <25734@nixpkgs.nixlore.dev>
+References: <25734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26029#issuecomment-639390450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25734#issuecomment-639420411
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
