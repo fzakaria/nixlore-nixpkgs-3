@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromedriver can't find Chromium
-Date: Fri, 05 Jun 2020 03:19:38 +0000
-Message-ID: <12505.c639234231@nixpkgs.nixlore.dev>
-In-Reply-To: <12505@nixpkgs.nixlore.dev>
-References: <12505@nixpkgs.nixlore.dev>
+Subject: Re: The generic Haskell builder should call test suites directly instead of relying on "cabal test"
+Date: Fri, 05 Jun 2020 07:19:22 +0000
+Message-ID: <12468.c639304805@nixpkgs.nixlore.dev>
+In-Reply-To: <12468@nixpkgs.nixlore.dev>
+References: <12468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12505#issuecomment-639234231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12468#issuecomment-639304805
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
