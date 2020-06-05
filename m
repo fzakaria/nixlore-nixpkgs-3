@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell: overrideScope loses previously applied overrides
-Date: Fri, 05 Jun 2020 12:19:31 +0000
-Message-ID: <26852.c639447080@nixpkgs.nixlore.dev>
-In-Reply-To: <26852@nixpkgs.nixlore.dev>
-References: <26852@nixpkgs.nixlore.dev>
+Subject: Re: Sane config dir saved in environment variable, requiring logout/login on switch
+Date: Fri, 05 Jun 2020 12:19:33 +0000
+Message-ID: <26727.c639447115@nixpkgs.nixlore.dev>
+In-Reply-To: <26727@nixpkgs.nixlore.dev>
+References: <26727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26852#issuecomment-639447080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26727#issuecomment-639447115
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
