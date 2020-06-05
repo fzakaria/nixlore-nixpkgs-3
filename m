@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: evolution-ews missing, needed for exchange support
-Date: Thu, 04 Jun 2020 22:33:11 +0000
-Message-ID: <12847.c639152559@nixpkgs.nixlore.dev>
-In-Reply-To: <12847@nixpkgs.nixlore.dev>
-References: <12847@nixpkgs.nixlore.dev>
+Subject: Re: Simple change to `mkDerivation` to make it hard to accidentally get a huge closure
+Date: Fri, 05 Jun 2020 09:19:47 +0000
+Message-ID: <12898.c639362522@nixpkgs.nixlore.dev>
+In-Reply-To: <12898@nixpkgs.nixlore.dev>
+References: <12898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12847#issuecomment-639152559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12898#issuecomment-639362522
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
