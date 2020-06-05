@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install pythonPackages.credstash from nixos-unstable
-Date: Fri, 05 Jun 2020 02:19:41 +0000
-Message-ID: <36355.c639218258@nixpkgs.nixlore.dev>
-In-Reply-To: <36355@nixpkgs.nixlore.dev>
-References: <36355@nixpkgs.nixlore.dev>
+Subject: Re: Add IP address calculation function
+Date: Fri, 05 Jun 2020 02:19:44 +0000
+Message-ID: <36299.c639218272@nixpkgs.nixlore.dev>
+In-Reply-To: <36299@nixpkgs.nixlore.dev>
+References: <36299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36355#issuecomment-639218258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36299#issuecomment-639218272
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
