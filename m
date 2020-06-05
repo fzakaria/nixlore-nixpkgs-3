@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemctl --user does not work
-Date: Fri, 05 Jun 2020 04:19:43 +0000
-Message-ID: <33451.c639248929@nixpkgs.nixlore.dev>
-In-Reply-To: <33451@nixpkgs.nixlore.dev>
-References: <33451@nixpkgs.nixlore.dev>
+Subject: Re: GHC on ARM platforms
+Date: Fri, 05 Jun 2020 04:19:58 +0000
+Message-ID: <33353.c639249007@nixpkgs.nixlore.dev>
+In-Reply-To: <33353@nixpkgs.nixlore.dev>
+References: <33353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33451#issuecomment-639248929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33353#issuecomment-639249007
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
