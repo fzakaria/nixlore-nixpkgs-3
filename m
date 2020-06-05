@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage: no matching package named `env_logger`
-Date: Fri, 05 Jun 2020 03:19:31 +0000
-Message-ID: <26555.c639234197@nixpkgs.nixlore.dev>
-In-Reply-To: <26555@nixpkgs.nixlore.dev>
-References: <26555@nixpkgs.nixlore.dev>
+Subject: Re: symlinkJoin doesn't work on WSL
+Date: Fri, 05 Jun 2020 05:19:36 +0000
+Message-ID: <26506.c639264833@nixpkgs.nixlore.dev>
+In-Reply-To: <26506@nixpkgs.nixlore.dev>
+References: <26506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26555#issuecomment-639234197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26506#issuecomment-639264833
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
