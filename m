@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing CoreCLR using script
-Date: Fri, 05 Jun 2020 10:19:35 +0000
-Message-ID: <28784.c639390353@nixpkgs.nixlore.dev>
-In-Reply-To: <28784@nixpkgs.nixlore.dev>
-References: <28784@nixpkgs.nixlore.dev>
+Subject: Re: Support progress reporting in default stdenv builder
+Date: Fri, 05 Jun 2020 10:19:36 +0000
+Message-ID: <28720.c639390361@nixpkgs.nixlore.dev>
+In-Reply-To: <28720@nixpkgs.nixlore.dev>
+References: <28720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28784#issuecomment-639390353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28720#issuecomment-639390361
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
