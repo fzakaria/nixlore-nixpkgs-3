@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to use buildRustCrate?
-Date: Fri, 05 Jun 2020 02:19:37 +0000
-Message-ID: <32720.c639218244@nixpkgs.nixlore.dev>
-In-Reply-To: <32720@nixpkgs.nixlore.dev>
-References: <32720@nixpkgs.nixlore.dev>
+Subject: Re: Plasma: libQt5Qml segfault at startup
+Date: Fri, 05 Jun 2020 03:19:34 +0000
+Message-ID: <32577.c639234210@nixpkgs.nixlore.dev>
+In-Reply-To: <32577@nixpkgs.nixlore.dev>
+References: <32577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32720#issuecomment-639218244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32577#issuecomment-639234210
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
