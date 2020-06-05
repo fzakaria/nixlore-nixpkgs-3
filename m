@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkDerivation without an "out" output not possible
-Date: Fri, 05 Jun 2020 02:19:43 +0000
-Message-ID: <16182.c639218268@nixpkgs.nixlore.dev>
-In-Reply-To: <16182@nixpkgs.nixlore.dev>
-References: <16182@nixpkgs.nixlore.dev>
+Subject: Re: Script to convert a single user nix installation to a multi user one
+Date: Fri, 05 Jun 2020 07:19:27 +0000
+Message-ID: <16142.c639304847@nixpkgs.nixlore.dev>
+In-Reply-To: <16142@nixpkgs.nixlore.dev>
+References: <16142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16182#issuecomment-639218268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16142#issuecomment-639304847
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
