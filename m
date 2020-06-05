@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BEAM packages support umbrella tracking issue (Erlang, Elixir, LFE, etc.)
-Date: Fri, 05 Jun 2020 09:19:50 +0000
-Message-ID: <11748.c639362543@nixpkgs.nixlore.dev>
-In-Reply-To: <11748@nixpkgs.nixlore.dev>
-References: <11748@nixpkgs.nixlore.dev>
+Subject: Re: system-config-printer needs pysmb to add Windows network printer
+Date: Fri, 05 Jun 2020 10:19:37 +0000
+Message-ID: <11716.c639390375@nixpkgs.nixlore.dev>
+In-Reply-To: <11716@nixpkgs.nixlore.dev>
+References: <11716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11748#issuecomment-639362543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11716#issuecomment-639390375
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
