@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: racket on darwin: gracket does not work
-Date: Fri, 05 Jun 2020 02:19:38 +0000
-Message-ID: <35452.c639218248@nixpkgs.nixlore.dev>
-In-Reply-To: <35452@nixpkgs.nixlore.dev>
-References: <35452@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: Bump monodevelop to 7.3.3.17
+Date: Fri, 05 Jun 2020 03:19:32 +0000
+Message-ID: <35211.c639234201@nixpkgs.nixlore.dev>
+In-Reply-To: <35211@nixpkgs.nixlore.dev>
+References: <35211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35452#issuecomment-639218248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35211#issuecomment-639234201
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
