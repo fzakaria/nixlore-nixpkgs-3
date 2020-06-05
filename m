@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam doesn't use KDE cursor
-Date: Fri, 05 Jun 2020 05:19:50 +0000
-Message-ID: <25444.c639264942@nixpkgs.nixlore.dev>
-In-Reply-To: <25444@nixpkgs.nixlore.dev>
-References: <25444@nixpkgs.nixlore.dev>
+Subject: Re: tmux (and possibly others): missing man-pages when installed via nix-shell
+Date: Fri, 05 Jun 2020 07:19:40 +0000
+Message-ID: <25483.c639304953@nixpkgs.nixlore.dev>
+In-Reply-To: <25483@nixpkgs.nixlore.dev>
+References: <25483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25444#issuecomment-639264942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25483#issuecomment-639304953
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
