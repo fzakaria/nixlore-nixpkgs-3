@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to mount nfs shares as user in dolphin using KDE
-Date: Fri, 05 Jun 2020 02:19:28 +0000
-Message-ID: <24913.c639218205@nixpkgs.nixlore.dev>
-In-Reply-To: <24913@nixpkgs.nixlore.dev>
-References: <24913@nixpkgs.nixlore.dev>
+Subject: Re: Enable gpg-agent replacement for ssh-agent
+Date: Fri, 05 Jun 2020 04:19:50 +0000
+Message-ID: <24613.c639248972@nixpkgs.nixlore.dev>
+In-Reply-To: <24613@nixpkgs.nixlore.dev>
+References: <24613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24913#issuecomment-639218205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24613#issuecomment-639248972
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
