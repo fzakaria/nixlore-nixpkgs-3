@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: strip embedded file name
-Date: Fri, 05 Jun 2020 07:19:29 +0000
-Message-ID: <31080.c639304855@nixpkgs.nixlore.dev>
-In-Reply-To: <31080@nixpkgs.nixlore.dev>
-References: <31080@nixpkgs.nixlore.dev>
+Subject: Re: atd not starting
+Date: Fri, 05 Jun 2020 07:19:33 +0000
+Message-ID: <31485.c639304885@nixpkgs.nixlore.dev>
+In-Reply-To: <31485@nixpkgs.nixlore.dev>
+References: <31485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31080#issuecomment-639304855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31485#issuecomment-639304885
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
