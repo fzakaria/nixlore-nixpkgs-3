@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: symlinkJoin doesn't work on WSL
-Date: Fri, 05 Jun 2020 05:19:36 +0000
-Message-ID: <26506.c639264833@nixpkgs.nixlore.dev>
-In-Reply-To: <26506@nixpkgs.nixlore.dev>
-References: <26506@nixpkgs.nixlore.dev>
+Subject: Re: apparmor aa-complain
+Date: Fri, 05 Jun 2020 11:19:45 +0000
+Message-ID: <26463.c639420467@nixpkgs.nixlore.dev>
+In-Reply-To: <26463@nixpkgs.nixlore.dev>
+References: <26463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26506#issuecomment-639264833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26463#issuecomment-639420467
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
