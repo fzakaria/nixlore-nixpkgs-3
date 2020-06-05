@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux headers with hard-coded version
-Date: Fri, 05 Jun 2020 02:19:46 +0000
-Message-ID: <36319.c639218278@nixpkgs.nixlore.dev>
-In-Reply-To: <36319@nixpkgs.nixlore.dev>
-References: <36319@nixpkgs.nixlore.dev>
+Subject: Re: Clean language-specific package-maintainer-oriented interfaces on top of cross-compilation-aware core build infrastructure
+Date: Fri, 05 Jun 2020 02:19:51 +0000
+Message-ID: <36218.c639218305@nixpkgs.nixlore.dev>
+In-Reply-To: <36218@nixpkgs.nixlore.dev>
+References: <36218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36319#issuecomment-639218278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36218#issuecomment-639218305
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
