@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enhancement: types.url / types.uri
-Date: Fri, 05 Jun 2020 05:19:29 +0000
-Message-ID: <33503.c639264784@nixpkgs.nixlore.dev>
-In-Reply-To: <33503@nixpkgs.nixlore.dev>
-References: <33503@nixpkgs.nixlore.dev>
+Subject: Re: GSettings schema of installed software not available to gsettings program or dconf-editor
+Date: Fri, 05 Jun 2020 05:19:30 +0000
+Message-ID: <33277.c639264793@nixpkgs.nixlore.dev>
+In-Reply-To: <33277@nixpkgs.nixlore.dev>
+References: <33277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33503#issuecomment-639264784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33277#issuecomment-639264793
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
