@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: enable hdapsd for laptops with a HDD?
-Date: Fri, 05 Jun 2020 05:19:46 +0000
-Message-ID: <33033.c639264906@nixpkgs.nixlore.dev>
-In-Reply-To: <33033@nixpkgs.nixlore.dev>
-References: <33033@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: enable mba6x_bl for MacBookAir 6,x models
+Date: Fri, 05 Jun 2020 05:19:47 +0000
+Message-ID: <33027.c639264918@nixpkgs.nixlore.dev>
+In-Reply-To: <33027@nixpkgs.nixlore.dev>
+References: <33027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33033#issuecomment-639264906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33027#issuecomment-639264918
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
