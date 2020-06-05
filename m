@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix-shell -p sl` does not work when `su`-ing into a non-login shell. (`Can't locate utf8.pm`)
-Date: Fri, 05 Jun 2020 11:19:47 +0000
-Message-ID: <27238.c639420483@nixpkgs.nixlore.dev>
-In-Reply-To: <27238@nixpkgs.nixlore.dev>
-References: <27238@nixpkgs.nixlore.dev>
+Subject: Re: Pass an IP address as kernel parameter?
+Date: Fri, 05 Jun 2020 11:19:48 +0000
+Message-ID: <27166.c639420488@nixpkgs.nixlore.dev>
+In-Reply-To: <27166@nixpkgs.nixlore.dev>
+References: <27166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27238#issuecomment-639420483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27166#issuecomment-639420488
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
