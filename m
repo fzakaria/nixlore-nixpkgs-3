@@ -1,17 +1,15 @@
-From: "DeltaEvo" <DeltaEvo@users.noreply.github.com>
+From: "tolbrino" <tolbrino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beam-packages: add erlang_nox
-Date: Thu, 04 Jun 2020 15:19:34 +0000
-Message-ID: <54928.c638919892@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2020 06:36:30 +0000
+Message-ID: <54928.c639288430@nixpkgs.nixlore.dev>
 In-Reply-To: <54928@nixpkgs.nixlore.dev>
 References: <54928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54928#issuecomment-638919892
-X-GitHub-Login: DeltaEvo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54928#issuecomment-639288430
+X-GitHub-Login: tolbrino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  In that case this PR should also make the other variants (e.g. _javac) and these variants for all available versions of Erlang/OTP available.
-
-I can add them, but I don't know much about these version, maybe if another user need them it will make a pull request ? the nox version is very handy for a server for example when you don't want that your erlang application pull all theses dependencies
+There is not much to know about. Just like the `_nox` variant they simply disable certain features. So its a mere copy and paste for all of these. I think if anything it really should be done for all or none.
