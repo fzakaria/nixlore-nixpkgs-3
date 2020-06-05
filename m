@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: do not map `install_requires` to `propagatedBuildInputs`
-Date: Fri, 05 Jun 2020 09:19:22 +0000
-Message-ID: <30804.c639362294@nixpkgs.nixlore.dev>
-In-Reply-To: <30804@nixpkgs.nixlore.dev>
-References: <30804@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mysql: Import tzdata to MySQL database
+Date: Fri, 05 Jun 2020 09:19:23 +0000
+Message-ID: <30727.c639362301@nixpkgs.nixlore.dev>
+In-Reply-To: <30727@nixpkgs.nixlore.dev>
+References: <30727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30804#issuecomment-639362294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30727#issuecomment-639362301
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
