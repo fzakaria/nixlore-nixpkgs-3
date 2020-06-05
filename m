@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netplan: init at 0.98+git20191004
-Date: Wed, 03 Jun 2020 21:46:37 +0000
-Message-ID: <74062.c638478723@nixpkgs.nixlore.dev>
-In-Reply-To: <74062@nixpkgs.nixlore.dev>
-References: <74062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [19.09] openvswitch: 2.5.6 -> 2.5.9 and backports
+Date: Fri, 05 Jun 2020 21:19:19 +0000
+Message-ID: <74256.c639825245@nixpkgs.nixlore.dev>
+In-Reply-To: <74256@nixpkgs.nixlore.dev>
+References: <74256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74062#issuecomment-638478723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74256#issuecomment-639825245
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
