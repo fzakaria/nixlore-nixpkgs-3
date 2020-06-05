@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use https:// instead of svn:// or git:// when possible
-Date: Fri, 05 Jun 2020 02:19:31 +0000
-Message-ID: <36908.c639218216@nixpkgs.nixlore.dev>
-In-Reply-To: <36908@nixpkgs.nixlore.dev>
-References: <36908@nixpkgs.nixlore.dev>
+Subject: Re: Proposal: Allow NixOS to use alternate profile paths.
+Date: Fri, 05 Jun 2020 02:19:32 +0000
+Message-ID: <36840.c639218220@nixpkgs.nixlore.dev>
+In-Reply-To: <36840@nixpkgs.nixlore.dev>
+References: <36840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36908#issuecomment-639218216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36840#issuecomment-639218220
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
