@@ -1,15 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: too many subdirs included in load-path
-Date: Wed, 03 Jun 2020 14:20:59 +0000
-Message-ID: <57622.closed.1591194059@nixpkgs.nixlore.dev>
-In-Reply-To: <57622@nixpkgs.nixlore.dev>
-References: <57622@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice 6.2 supports qt5/kde
+Date: Fri, 05 Jun 2020 09:35:04 +0000
+Message-ID: <57846.c639370043@nixpkgs.nixlore.dev>
+In-Reply-To: <57846@nixpkgs.nixlore.dev>
+References: <57846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57622
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57846#issuecomment-639370043
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed with the introduction of `libreoffice-qt`.
