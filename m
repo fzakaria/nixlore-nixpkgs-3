@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_kobodeluxe_=E2=80=93_cannot_save_player_profile_and_savegam?= =?utf-8?q?es?=
-Date: Fri, 05 Jun 2020 10:19:24 +0000
-Message-ID: <29111.c639390279@nixpkgs.nixlore.dev>
-In-Reply-To: <29111@nixpkgs.nixlore.dev>
-References: <29111@nixpkgs.nixlore.dev>
+Subject: Re: python-trollius status
+Date: Fri, 05 Jun 2020 10:19:25 +0000
+Message-ID: <29208.c639390286@nixpkgs.nixlore.dev>
+In-Reply-To: <29208@nixpkgs.nixlore.dev>
+References: <29208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29111#issuecomment-639390279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29208#issuecomment-639390286
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
