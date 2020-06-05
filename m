@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-prefetch-git should use git's --recursive for --fetch-submodules
-Date: Fri, 05 Jun 2020 06:19:45 +0000
-Message-ID: <32456.c639282767@nixpkgs.nixlore.dev>
-In-Reply-To: <32456@nixpkgs.nixlore.dev>
-References: <32456@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests/riak.nix fails on master, 17.09 & 17.03
+Date: Fri, 05 Jun 2020 06:19:46 +0000
+Message-ID: <32453.c639282772@nixpkgs.nixlore.dev>
+In-Reply-To: <32453@nixpkgs.nixlore.dev>
+References: <32453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32456#issuecomment-639282767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32453#issuecomment-639282772
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
