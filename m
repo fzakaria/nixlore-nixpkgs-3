@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mono on OSX Sierra: Can't find custom attr constructor image
-Date: Fri, 05 Jun 2020 09:19:26 +0000
-Message-ID: <30676.c639362321@nixpkgs.nixlore.dev>
-In-Reply-To: <30676@nixpkgs.nixlore.dev>
-References: <30676@nixpkgs.nixlore.dev>
+Subject: Re: LightDM: no way to define icon fallback
+Date: Fri, 05 Jun 2020 09:19:27 +0000
+Message-ID: <30694.c639362342@nixpkgs.nixlore.dev>
+In-Reply-To: <30694@nixpkgs.nixlore.dev>
+References: <30694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30676#issuecomment-639362321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30694#issuecomment-639362342
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
