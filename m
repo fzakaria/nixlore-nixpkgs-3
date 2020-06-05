@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages mismatch
-Date: Fri, 05 Jun 2020 02:19:40 +0000
-Message-ID: <36318.c639218254@nixpkgs.nixlore.dev>
-In-Reply-To: <36318@nixpkgs.nixlore.dev>
-References: <36318@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install pythonPackages.credstash from nixos-unstable
+Date: Fri, 05 Jun 2020 02:19:41 +0000
+Message-ID: <36355.c639218258@nixpkgs.nixlore.dev>
+In-Reply-To: <36355@nixpkgs.nixlore.dev>
+References: <36355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36318#issuecomment-639218254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36355#issuecomment-639218258
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
