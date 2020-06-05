@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't get rid of `eurosign`
-Date: Fri, 05 Jun 2020 04:19:47 +0000
-Message-ID: <33847.c639248957@nixpkgs.nixlore.dev>
-In-Reply-To: <33847@nixpkgs.nixlore.dev>
-References: <33847@nixpkgs.nixlore.dev>
+Subject: Re: attrsOf.check = isAttrs
+Date: Fri, 05 Jun 2020 04:19:49 +0000
+Message-ID: <33969.c639248968@nixpkgs.nixlore.dev>
+In-Reply-To: <33969@nixpkgs.nixlore.dev>
+References: <33969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33847#issuecomment-639248957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33969#issuecomment-639248968
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
