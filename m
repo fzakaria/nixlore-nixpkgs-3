@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Configure Global Cursor Theme - Breeze, Paper, etc...
-Date: Fri, 05 Jun 2020 07:19:25 +0000
-Message-ID: <22652.c639304831@nixpkgs.nixlore.dev>
-In-Reply-To: <22652@nixpkgs.nixlore.dev>
-References: <22652@nixpkgs.nixlore.dev>
+Subject: Re: services.emacs.enable = true is underspecified
+Date: Fri, 05 Jun 2020 08:19:37 +0000
+Message-ID: <22734.c639332345@nixpkgs.nixlore.dev>
+In-Reply-To: <22734@nixpkgs.nixlore.dev>
+References: <22734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22652#issuecomment-639304831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22734#issuecomment-639332345
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
