@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Complete build on "wide" public cloud?
-Date: Fri, 05 Jun 2020 04:19:38 +0000
-Message-ID: <30525.c639248907@nixpkgs.nixlore.dev>
-In-Reply-To: <30525@nixpkgs.nixlore.dev>
-References: <30525@nixpkgs.nixlore.dev>
+Subject: Re: langAda does not work with recent GCC versions
+Date: Fri, 05 Jun 2020 05:19:33 +0000
+Message-ID: <30500.c639264807@nixpkgs.nixlore.dev>
+In-Reply-To: <30500@nixpkgs.nixlore.dev>
+References: <30500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30525#issuecomment-639248907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30500#issuecomment-639264807
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
