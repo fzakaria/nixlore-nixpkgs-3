@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add EmojiTwo (fork of now-proprietary EmojiOne)
-Date: Thu, 04 Jun 2020 03:46:42 +0000
-Message-ID: <28369.c638585148@nixpkgs.nixlore.dev>
-In-Reply-To: <28369@nixpkgs.nixlore.dev>
-References: <28369@nixpkgs.nixlore.dev>
+Subject: Re: m4 doesn't work under WSL
+Date: Fri, 05 Jun 2020 05:19:35 +0000
+Message-ID: <28365.c639264825@nixpkgs.nixlore.dev>
+In-Reply-To: <28365@nixpkgs.nixlore.dev>
+References: <28365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28369#issuecomment-638585148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28365#issuecomment-639264825
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
