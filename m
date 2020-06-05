@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepalived: Add -D flag to keepalived module
-Date: Fri, 05 Jun 2020 04:19:37 +0000
-Message-ID: <34234.c639248901@nixpkgs.nixlore.dev>
-In-Reply-To: <34234@nixpkgs.nixlore.dev>
-References: <34234@nixpkgs.nixlore.dev>
+Subject: Re: keepalived module completeness
+Date: Fri, 05 Jun 2020 04:19:39 +0000
+Message-ID: <34145.c639248912@nixpkgs.nixlore.dev>
+In-Reply-To: <34145@nixpkgs.nixlore.dev>
+References: <34145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34234#issuecomment-639248901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34145#issuecomment-639248912
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
