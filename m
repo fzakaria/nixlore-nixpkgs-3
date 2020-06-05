@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add zfs-import.target for all zfs mounts in fileSystems
-Date: Fri, 05 Jun 2020 08:19:20 +0000
-Message-ID: <31350.c639332199@nixpkgs.nixlore.dev>
-In-Reply-To: <31350@nixpkgs.nixlore.dev>
-References: <31350@nixpkgs.nixlore.dev>
+Subject: Re: Cleanup: shell initialization
+Date: Fri, 05 Jun 2020 08:19:22 +0000
+Message-ID: <31322.c639332214@nixpkgs.nixlore.dev>
+In-Reply-To: <31322@nixpkgs.nixlore.dev>
+References: <31322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31350#issuecomment-639332199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31322#issuecomment-639332214
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
