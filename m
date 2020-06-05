@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xfce: Unable to start notification daemon: Another notification xndaemon is already running
+Subject: Re: gnuplot: mistting lua/tikz terminal
 Date: Fri, 05 Jun 2020 06:19:31 +0000
-Message-ID: <32911.c639282659@nixpkgs.nixlore.dev>
-In-Reply-To: <32911@nixpkgs.nixlore.dev>
-References: <32911@nixpkgs.nixlore.dev>
+Message-ID: <32941.c639282654@nixpkgs.nixlore.dev>
+In-Reply-To: <32941@nixpkgs.nixlore.dev>
+References: <32941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32911#issuecomment-639282659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32941#issuecomment-639282654
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
