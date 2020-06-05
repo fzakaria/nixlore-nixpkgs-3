@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proposal: Allow NixOS to use alternate profile paths.
-Date: Fri, 05 Jun 2020 02:19:32 +0000
-Message-ID: <36840.c639218220@nixpkgs.nixlore.dev>
-In-Reply-To: <36840@nixpkgs.nixlore.dev>
-References: <36840@nixpkgs.nixlore.dev>
+Subject: Re: Option to unsubscribe from Hydra Build Daemon emails
+Date: Fri, 05 Jun 2020 02:19:33 +0000
+Message-ID: <36811.c639218223@nixpkgs.nixlore.dev>
+In-Reply-To: <36811@nixpkgs.nixlore.dev>
+References: <36811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36840#issuecomment-639218220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36811#issuecomment-639218223
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
