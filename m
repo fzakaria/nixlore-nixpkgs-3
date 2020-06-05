@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpi4py fails test suite
-Date: Fri, 05 Jun 2020 11:19:29 +0000
-Message-ID: <27854.c639420324@nixpkgs.nixlore.dev>
-In-Reply-To: <27854@nixpkgs.nixlore.dev>
-References: <27854@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: use uuid instead of device if possible
+Date: Fri, 05 Jun 2020 11:19:31 +0000
+Message-ID: <27789.c639420348@nixpkgs.nixlore.dev>
+In-Reply-To: <27789@nixpkgs.nixlore.dev>
+References: <27789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27854#issuecomment-639420324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27789#issuecomment-639420348
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
