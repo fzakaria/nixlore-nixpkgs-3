@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kernel-less profile/module in nixpkgs/nixos?
-Date: Fri, 05 Jun 2020 04:19:45 +0000
-Message-ID: <33940.c639248944@nixpkgs.nixlore.dev>
-In-Reply-To: <33940@nixpkgs.nixlore.dev>
-References: <33940@nixpkgs.nixlore.dev>
+Subject: Re: Avoid kernel sources reference in a kernel module closure
+Date: Fri, 05 Jun 2020 04:19:46 +0000
+Message-ID: <34006.c639248949@nixpkgs.nixlore.dev>
+In-Reply-To: <34006@nixpkgs.nixlore.dev>
+References: <34006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33940#issuecomment-639248944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34006#issuecomment-639248949
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
