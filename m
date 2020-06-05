@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lisp-modules generation broke/flaky?
-Date: Fri, 05 Jun 2020 02:19:49 +0000
-Message-ID: <32344.c639218300@nixpkgs.nixlore.dev>
-In-Reply-To: <32344@nixpkgs.nixlore.dev>
-References: <32344@nixpkgs.nixlore.dev>
+Subject: Re: Gitit is broken
+Date: Fri, 05 Jun 2020 03:19:26 +0000
+Message-ID: <32377.c639234175@nixpkgs.nixlore.dev>
+In-Reply-To: <32377@nixpkgs.nixlore.dev>
+References: <32377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32344#issuecomment-639218300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32377#issuecomment-639234175
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
