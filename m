@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gitit is broken
-Date: Fri, 05 Jun 2020 03:19:26 +0000
-Message-ID: <32377.c639234175@nixpkgs.nixlore.dev>
-In-Reply-To: <32377@nixpkgs.nixlore.dev>
-References: <32377@nixpkgs.nixlore.dev>
+Subject: Re: Fish vendor initialization scripts not taken into account
+Date: Fri, 05 Jun 2020 03:19:42 +0000
+Message-ID: <32252.c639234251@nixpkgs.nixlore.dev>
+In-Reply-To: <32252@nixpkgs.nixlore.dev>
+References: <32252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32377#issuecomment-639234175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32252#issuecomment-639234251
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
