@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rstudio: issues with darwin frameworks
-Date: Fri, 05 Jun 2020 07:19:30 +0000
-Message-ID: <24237.c639304863@nixpkgs.nixlore.dev>
-In-Reply-To: <24237@nixpkgs.nixlore.dev>
-References: <24237@nixpkgs.nixlore.dev>
+Subject: Re: hplipWithPlugin: various commands broken by .py wrapping
+Date: Fri, 05 Jun 2020 08:19:39 +0000
+Message-ID: <24263.c639332368@nixpkgs.nixlore.dev>
+In-Reply-To: <24263@nixpkgs.nixlore.dev>
+References: <24263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24237#issuecomment-639304863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24263#issuecomment-639332368
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
