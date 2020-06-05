@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nfs4_getfacl and friends
-Date: Fri, 05 Jun 2020 12:19:24 +0000
-Message-ID: <27173.c639447037@nixpkgs.nixlore.dev>
-In-Reply-To: <27173@nixpkgs.nixlore.dev>
-References: <27173@nixpkgs.nixlore.dev>
+Subject: Re: Manual doesn't specify that one needs to run certain commands in a login shell
+Date: Fri, 05 Jun 2020 12:19:25 +0000
+Message-ID: <27172.c639447044@nixpkgs.nixlore.dev>
+In-Reply-To: <27172@nixpkgs.nixlore.dev>
+References: <27172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27173#issuecomment-639447037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27172#issuecomment-639447044
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
