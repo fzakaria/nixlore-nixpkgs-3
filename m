@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between gotools and coreutils
-Date: Fri, 05 Jun 2020 07:19:41 +0000
-Message-ID: <31708.c639304958@nixpkgs.nixlore.dev>
-In-Reply-To: <31708@nixpkgs.nixlore.dev>
-References: <31708@nixpkgs.nixlore.dev>
+Subject: Re: gtk2-x11 ignores system-wide configuration
+Date: Fri, 05 Jun 2020 07:19:43 +0000
+Message-ID: <31702.c639304978@nixpkgs.nixlore.dev>
+In-Reply-To: <31702@nixpkgs.nixlore.dev>
+References: <31702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31708#issuecomment-639304958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31702#issuecomment-639304978
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
