@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma5: Empty panel displayed
-Date: Fri, 05 Jun 2020 04:19:25 +0000
-Message-ID: <34051.c639248845@nixpkgs.nixlore.dev>
-In-Reply-To: <34051@nixpkgs.nixlore.dev>
-References: <34051@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with error: path '/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16' is not valid
+Date: Fri, 05 Jun 2020 04:19:31 +0000
+Message-ID: <33990.c639248862@nixpkgs.nixlore.dev>
+In-Reply-To: <33990@nixpkgs.nixlore.dev>
+References: <33990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34051#issuecomment-639248845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33990#issuecomment-639248862
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
