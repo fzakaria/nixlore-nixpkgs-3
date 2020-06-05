@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
-Date: Fri, 05 Jun 2020 07:20:19 +0000
-Message-ID: <89034.rc435734351@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2020 07:28:29 +0000
+Message-ID: <89034.rc435738148@nixpkgs.nixlore.dev>
 In-Reply-To: <89034.rc435563552@nixpkgs.nixlore.dev>
 References: <89034@nixpkgs.nixlore.dev> <89034.rc435563552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r435734351
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r435738148
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    }
 > +  );
 
-Could you try opening an issue upstream about linking against system openssl?
+Sure! Here you go: https://github.com/nabla-c0d3/nassl/issues/64
