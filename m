@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JDK issues
-Date: Wed, 03 Jun 2020 23:46:39 +0000
-Message-ID: <75055.c638518338@nixpkgs.nixlore.dev>
-In-Reply-To: <75055@nixpkgs.nixlore.dev>
-References: <75055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtspim: init at 722
+Date: Fri, 05 Jun 2020 19:19:19 +0000
+Message-ID: <74999.c639735929@nixpkgs.nixlore.dev>
+In-Reply-To: <74999@nixpkgs.nixlore.dev>
+References: <74999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75055#issuecomment-638518338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74999#issuecomment-639735929
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
