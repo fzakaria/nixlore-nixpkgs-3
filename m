@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xen dom0 doesn't build with efi
-Date: Wed, 03 Jun 2020 11:47:01 +0000
-Message-ID: <12225.c638144825@nixpkgs.nixlore.dev>
-In-Reply-To: <12225@nixpkgs.nixlore.dev>
-References: <12225@nixpkgs.nixlore.dev>
+Subject: Re: stdenv: principial linking problems when putting static and dynamic libraries into different directories
+Date: Fri, 05 Jun 2020 10:19:34 +0000
+Message-ID: <12085.c639390340@nixpkgs.nixlore.dev>
+In-Reply-To: <12085@nixpkgs.nixlore.dev>
+References: <12085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12225#issuecomment-638144825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12085#issuecomment-639390340
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
