@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PythonMagick can't be imported after installation.
-Date: Fri, 05 Jun 2020 09:19:34 +0000
-Message-ID: <30357.c639362402@nixpkgs.nixlore.dev>
-In-Reply-To: <30357@nixpkgs.nixlore.dev>
-References: <30357@nixpkgs.nixlore.dev>
+Subject: Re: The developPackage function generates a different hash every time
+Date: Fri, 05 Jun 2020 09:19:35 +0000
+Message-ID: <30331.c639362413@nixpkgs.nixlore.dev>
+In-Reply-To: <30331@nixpkgs.nixlore.dev>
+References: <30331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30357#issuecomment-639362402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30331#issuecomment-639362413
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
