@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNAT Invalid command line option, can't compile Ada code
-Date: Fri, 05 Jun 2020 09:19:30 +0000
-Message-ID: <30533.c639362362@nixpkgs.nixlore.dev>
-In-Reply-To: <30533@nixpkgs.nixlore.dev>
-References: <30533@nixpkgs.nixlore.dev>
+Subject: Re: Nginx module should allow config passed in as path
+Date: Fri, 05 Jun 2020 09:19:31 +0000
+Message-ID: <30475.c639362371@nixpkgs.nixlore.dev>
+In-Reply-To: <30475@nixpkgs.nixlore.dev>
+References: <30475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30533#issuecomment-639362362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30475#issuecomment-639362371
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
