@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Whisker Menu doesn't update after rebuild
-Date: Fri, 05 Jun 2020 06:19:38 +0000
-Message-ID: <23345.c639282710@nixpkgs.nixlore.dev>
-In-Reply-To: <23345@nixpkgs.nixlore.dev>
-References: <23345@nixpkgs.nixlore.dev>
+Subject: Re: Configuring St in /etc/nixos/configuration.nix
+Date: Fri, 05 Jun 2020 08:19:44 +0000
+Message-ID: <23200.c639332401@nixpkgs.nixlore.dev>
+In-Reply-To: <23200@nixpkgs.nixlore.dev>
+References: <23200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23345#issuecomment-639282710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23200#issuecomment-639332401
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
