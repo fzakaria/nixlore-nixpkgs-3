@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with error: path '/nix/store/gy4yv67gv3j6in0lalw37j353zdmfcwm-nix-1.11.16' is not valid
-Date: Fri, 05 Jun 2020 04:19:31 +0000
-Message-ID: <33990.c639248862@nixpkgs.nixlore.dev>
-In-Reply-To: <33990@nixpkgs.nixlore.dev>
-References: <33990@nixpkgs.nixlore.dev>
+Subject: Re: kernel-less profile/module in nixpkgs/nixos?
+Date: Fri, 05 Jun 2020 04:19:45 +0000
+Message-ID: <33940.c639248944@nixpkgs.nixlore.dev>
+In-Reply-To: <33940@nixpkgs.nixlore.dev>
+References: <33940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33990#issuecomment-639248862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33940#issuecomment-639248944
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
