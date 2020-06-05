@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cleanup: shell initialization
-Date: Fri, 05 Jun 2020 08:19:22 +0000
-Message-ID: <31322.c639332214@nixpkgs.nixlore.dev>
-In-Reply-To: <31322@nixpkgs.nixlore.dev>
-References: <31322@nixpkgs.nixlore.dev>
+Subject: Re: KDE wayland: screen does not turn off when specified in Energy Savings
+Date: Fri, 05 Jun 2020 08:19:24 +0000
+Message-ID: <31278.c639332231@nixpkgs.nixlore.dev>
+In-Reply-To: <31278@nixpkgs.nixlore.dev>
+References: <31278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31322#issuecomment-639332214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31278#issuecomment-639332231
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
