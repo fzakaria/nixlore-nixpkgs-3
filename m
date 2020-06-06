@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scryer-prolog: init at 0.8.127
-Date: Sat, 06 Jun 2020 21:45:17 +0000
-Message-ID: <75395.c640122125@nixpkgs.nixlore.dev>
-In-Reply-To: <75395@nixpkgs.nixlore.dev>
-References: <75395@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiled Nix references build platform binaries
+Date: Sat, 06 Jun 2020 21:45:21 +0000
+Message-ID: <75324.c640122134@nixpkgs.nixlore.dev>
+In-Reply-To: <75324@nixpkgs.nixlore.dev>
+References: <75324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75395#issuecomment-640122125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75324#issuecomment-640122134
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
