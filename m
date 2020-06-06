@@ -1,27 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mysql: enable sandbox mode
-Date: Fri, 05 Jun 2020 16:47:43 +0000
-Message-ID: <87833.rc436041298@nixpkgs.nixlore.dev>
-In-Reply-To: <87833.rc435850821@nixpkgs.nixlore.dev>
-References: <87833@nixpkgs.nixlore.dev> <87833.rc435850821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.ptvsd: init at 4.3.2
+Date: Sat, 06 Jun 2020 03:32:09 +0000
+Message-ID: <88005.c639970324@nixpkgs.nixlore.dev>
+In-Reply-To: <88005@nixpkgs.nixlore.dev>
+References: <88005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#discussion_r436041298
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88005#issuecomment-639970324
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -482,6 +479,35 @@ in
-> [...]
-> +          # User and group
-> +          User = cfg.user;
-> +          Group = "mysql";
-> +          # Runtime directory and mode
-> +          RuntimeDirectory = "mysqld";
-> +          RuntimeDirectoryMode = "0755";
-> +          # Access write directories
-> +          ReadWritePaths = [ cfg.dataDir ];
+Apparently `ptvsd` was deprecated May 4, well before I made this PR, but it was advertised on the `deprecate` branch and not on the `master` branch: https://github.com/microsoft/ptvsd/tree/deprecate
 
-Better to completely restrict access.
+So I'll close this.
