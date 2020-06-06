@@ -1,19 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
-Date: Wed, 03 Jun 2020 21:34:07 +0000
-Message-ID: <86699.c638473946@nixpkgs.nixlore.dev>
-In-Reply-To: <86699@nixpkgs.nixlore.dev>
-References: <86699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rippled: fix build after boost 1.72 upgrade
+Date: Sat, 06 Jun 2020 02:19:31 +0000
+Message-ID: <86695.c639958687@nixpkgs.nixlore.dev>
+In-Reply-To: <86695@nixpkgs.nixlore.dev>
+References: <86695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86699#issuecomment-638473946
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86695#issuecomment-639958687
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried to verify your claim. I remain unconvinced as of now:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/cabal2nix/issues/459
-
-It is likely that the issue is my mistake. But I needed 30 minutes to get to that point. I think the Haskell tooling in nixpkgs is great. I am really amazed by it. But I think it can be made easier to use.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/177
