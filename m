@@ -1,25 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [request] aarch64 ILP32 support
-Date: Thu, 04 Jun 2020 19:43:32 +0000
-Message-ID: <39108.c639076156@nixpkgs.nixlore.dev>
-In-Reply-To: <39108@nixpkgs.nixlore.dev>
-References: <39108@nixpkgs.nixlore.dev>
+Subject: Re: Unable to boot NixOS on MacBook, 2009, 64-bit
+Date: Sat, 06 Jun 2020 20:45:06 +0000
+Message-ID: <39550.c640115899@nixpkgs.nixlore.dev>
+In-Reply-To: <39550@nixpkgs.nixlore.dev>
+References: <39550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39108#issuecomment-639076156
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39550#issuecomment-640115899
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+If this particular problem is still an issue *for you*, please re-open the issue.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
+Anyone else with a *Macbook, 2009*, or *any other apple hardware*, please open a new issue, it is likely that the actual problem is different.
 
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Thanks!
