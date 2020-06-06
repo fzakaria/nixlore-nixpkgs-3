@@ -1,28 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "rileyinman" <rileyinman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-not-found: rewrite in Rust
-Date: Fri, 05 Jun 2020 19:23:00 +0000
-Message-ID: <88517.rc436119204@nixpkgs.nixlore.dev>
-In-Reply-To: <88517.rc435849231@nixpkgs.nixlore.dev>
-References: <88517@nixpkgs.nixlore.dev> <88517.rc435849231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iosevka, iosevka-bin: 2.3.3 -> 3.2.2
+Date: Sat, 06 Jun 2020 01:02:58 +0000
+Message-ID: <88533.c639931922@nixpkgs.nixlore.dev>
+In-Reply-To: <88533@nixpkgs.nixlore.dev>
+References: <88533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88517#discussion_r436119204
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88533#issuecomment-639931922
+X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/command-not-found/default.nix b/nixos/modules/programs/command-not-found/default.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    strip $out/bin/command-not-found
-> +  '';
-> +
-> +  buildInputs = [ sqlite ];
-> +  nativeBuildInputs = [ pkg-config ];
-> +  cargoSha256 = "13q61bb4b1q40g424pbssyp3ln79q1a33vmyz9s9wlqnac34cibd";
-
-I've made an issue to track this #89563
-Please comment or edit if you have anything to add. I haven't been packaging rust (or anything for that matter) using nix for very long so not many issues or alternatives pop to mind. :slightly_smiling_face:
+According to [the initial commit of the bin.nix](https://github.com/NixOS/nixpkgs/commit/bbdbbc6766028c8962212c2f9d75f4d0ecb2e6f1#diff-d06b68b58cb5e9e2df401a46851449e5), it was added to support platforms that don't support otfcc.
