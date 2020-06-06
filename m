@@ -1,15 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deno: 1.0.0 -> 1.0.5
-Date: Sat, 06 Jun 2020 15:28:02 +0000
-Message-ID: <88681.c640077976@nixpkgs.nixlore.dev>
-In-Reply-To: <88681@nixpkgs.nixlore.dev>
-References: <88681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boolector: 3.0.0 -> 3.2.1
+Date: Sat, 06 Jun 2020 15:34:08 +0000
+Message-ID: <88779.rc436277700@nixpkgs.nixlore.dev>
+In-Reply-To: <88779.rc436192477@nixpkgs.nixlore.dev>
+References: <88779@nixpkgs.nixlore.dev> <88779.rc436192477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88681#issuecomment-640077976
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88779#discussion_r436277700
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also removed python as it's not actually required when we're pre-fetching the `rusty_v8` library
+> diff --git a/pkgs/applications/science/logic/boolector/default.nix b/pkgs/applications/science/logic/boolector/default.nix
+> @@ -1,51 +1,55 @@
+> [...]
+> -      name = "CVE-2019-7560.patch";
+> -      url = "https://github.com/Boolector/boolector/commit/8d979d02e0482c7137c9f3a34e6d430dbfd1f5c5.patch";
+> -      sha256 = "1a1g02mk8b0azzjcigdn5zpshn0dn05fciwi8sd5q38yxvnvpbbi";
+> -    })
+> -  ];
+> +  postPatch = ''
+> +    sed s@REPLACEME@file://${gtest.src}@ ${./cmake-gtest.patch} | patch -p1
+> +    cat cmake/googletest-download.cmake
+
+removed
