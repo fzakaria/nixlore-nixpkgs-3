@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "heilkn" <heilkn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cabal-install 1.24 attempts to create /homeless-shelter/.cabal/config causing builds to break
-Date: Sat, 06 Jun 2020 14:27:12 +0000
-Message-ID: <16144.c640069500@nixpkgs.nixlore.dev>
-In-Reply-To: <16144@nixpkgs.nixlore.dev>
-References: <16144@nixpkgs.nixlore.dev>
+Subject: Re: build-support/release/functions.sh not all jar files have a manifest
+Date: Sat, 06 Jun 2020 19:21:24 +0000
+Message-ID: <16409.c640106541@nixpkgs.nixlore.dev>
+In-Reply-To: <16409@nixpkgs.nixlore.dev>
+References: <16409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16144#issuecomment-640069500
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16409#issuecomment-640106541
+X-GitHub-Login: heilkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hi, feel free to close this. I don't require that any longer. I still think this is a bug, though. I stumbled upon it when trying to create a derivation for lightzone.
 
-https://discourse.nixos.org/t/testing-haskell-projects-that-use-homeless-shelter-up/7540/2
+Kind regards
+
+Konstantin
