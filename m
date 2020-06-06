@@ -1,27 +1,15 @@
-From: "jhthorsen" <jhthorsen@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] convos: init at 4.22
-Date: Sat, 06 Jun 2020 10:23:15 +0000
-Message-ID: <88940.rc436257229@nixpkgs.nixlore.dev>
-In-Reply-To: <88940.patch.042a2d8bafe4@nixpkgs.nixlore.dev>
-References: <88940@nixpkgs.nixlore.dev> <88940.patch.042a2d8bafe4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: Return a dummy derivation on unsupported platforms
+Date: Sat, 06 Jun 2020 10:25:44 +0000
+Message-ID: <88727.c640032087@nixpkgs.nixlore.dev>
+In-Reply-To: <88727@nixpkgs.nixlore.dev>
+References: <88727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88940#discussion_r436257229
-X-GitHub-Login: jhthorsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88727#issuecomment-640032087
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/convos.nix b/nixos/modules/services/web-apps/convos.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +    };
-> +
-> +    reverseProxy = mkOption {
-> +      type = types.bool;
-> +      default = false;
-> +      description = ''
-> +        In case when running behind a reverse proxy, controls whether headers
-> +        like <literal>X-Forwarded-For</literal> and <literal>X-Forwarded-Proto</literal>
-
-`X-Forwarded-Proto` is not required. `X-Request-Base` is more important.
+@adisbladis any further comments? I really think the way it currently is done is consistent with the rest of nixpkgs, and if we want a better error message, this should be a nixpkgs-wide (or nix-wide) improvement.
