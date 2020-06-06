@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nick-korsakov" <nick-korsakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: build from Git tag (instead of dist tarball)
-Date: Fri, 05 Jun 2020 20:19:20 +0000
-Message-ID: <71375.c639778819@nixpkgs.nixlore.dev>
-In-Reply-To: <71375@nixpkgs.nixlore.dev>
-References: <71375@nixpkgs.nixlore.dev>
+Subject: Re: NixOps libvirtd fails since username can't be detected
+Date: Sat, 06 Jun 2020 13:08:11 +0000
+Message-ID: <71157.c640058711@nixpkgs.nixlore.dev>
+In-Reply-To: <71157@nixpkgs.nixlore.dev>
+References: <71157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71375#issuecomment-639778819
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71157#issuecomment-640058711
+X-GitHub-Login: nick-korsakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+Is there any fix or workaround for this issue?
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I cannot use nixops with libvirtd (this issue) and virtualbox (NixOS/nixops#1207).
