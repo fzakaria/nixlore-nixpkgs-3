@@ -1,25 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Strange behaviour of pkgs.vimb
-Date: Thu, 04 Jun 2020 01:46:51 +0000
-Message-ID: <44982.c638551982@nixpkgs.nixlore.dev>
-In-Reply-To: <44982@nixpkgs.nixlore.dev>
-References: <44982@nixpkgs.nixlore.dev>
+Subject: Re: Qtile missing optional python modules
+Date: Sat, 06 Jun 2020 07:44:15 +0000
+Message-ID: <45039.c640005980@nixpkgs.nixlore.dev>
+In-Reply-To: <45039@nixpkgs.nixlore.dev>
+References: <45039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44982#issuecomment-638551982
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45039#issuecomment-640005980
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+@kamilchm FYI since you are the current maintainer of this package:
+I currently don't use qtile so I don't know if this is still an issue. It doesn't look like it's fixed to me, so I'll just leave this Issue open.
