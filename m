@@ -1,24 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway-contrib: init with grimshot and inactive-windows-transparency
-Date: Sat, 06 Jun 2020 17:46:45 +0000
-Message-ID: <88577.rc436287201@nixpkgs.nixlore.dev>
-In-Reply-To: <88577.rc436124722@nixpkgs.nixlore.dev>
-References: <88577@nixpkgs.nixlore.dev> <88577.rc436124722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] convos: init at 4.22
+Date: Sat, 06 Jun 2020 19:16:24 +0000
+Message-ID: <88940.rc436293467@nixpkgs.nixlore.dev>
+In-Reply-To: <88940.rc430475835@nixpkgs.nixlore.dev>
+References: <88940@nixpkgs.nixlore.dev> <88940.rc430475835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88577#discussion_r436287201
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88940#discussion_r436293467
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -178,6 +178,7 @@ mapAliases ({
->    google-gflags = gflags; # added 2019-07-25
->    googleAuthenticator = google-authenticator; # added 2016-10-16
->    grantlee5 = libsForQt5.grantlee;  # added 2015-12-19
-> +  grimshot = sway-contrib.grimshot; # added 2020-05-18
+> diff --git a/nixos/modules/services/web-apps/convos.nix b/nixos/modules/services/web-apps/convos.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    };
+> +
+> +    listenPort = mkOption {
+> +      type = types.int;
+> +      default = 3000;
+> +      example = 8080;
+> +      description = ''
+> +        The port convos should listen on
 
-@Mic92 ok, thanks.
-
-@evils After reading [Add a "contrib" directory to your projects](https://drewdevault.com/2020/06/06/Add-a-contrib-directory.html) I feel confirmed that we should not expose the `grimshot` alias (even though the post doesn't really cover that part). Can you drop the alias then?
+Changed the texts slightly
