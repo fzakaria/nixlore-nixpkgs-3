@@ -1,16 +1,24 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "JeffreyBenjaminBrown" <JeffreyBenjaminBrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot: add option to disable initrd
-Date: Thu, 04 Jun 2020 10:38:42 +0000
-Message-ID: <80114.c638768868@nixpkgs.nixlore.dev>
-In-Reply-To: <80114@nixpkgs.nixlore.dev>
-References: <80114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.org-roam: init at 0.1.2
+Date: Sun, 07 Jun 2020 17:48:16 +0000
+Message-ID: <80280.c640254731@nixpkgs.nixlore.dev>
+In-Reply-To: <80280@nixpkgs.nixlore.dev>
+References: <80280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80114#issuecomment-638768868
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80280#issuecomment-640254731
+X-GitHub-Login: JeffreyBenjaminBrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* When I try to do this in nixops, the evaluation fails at https://github.com/NixOS/nixpkgs/blob/fac1d3c4a7321cf068d2677c948f3987086e10e0/nixos/modules/system/activation/top-level.nix#L29. A few lines ahead there's a check for isContainer
-* How about adding a little explanation about the option, like `In order to use this, all the modules necessary to mount the root disk need to be compiled into the kernel`
+Can we now install org-roam from our NixOS configuration?
+
+I've tried the obvious way, by adding `org-roam` to my `epkgs.melpaStablePackages` definitions, and I get the following error when I try to build:
+```
+error: undefined variable 'org-roam' at /etc/nixos/emacs.nix:16:7
+```
+
+Two of you have made public your NixOS configurations; I cloned them and grepped (case insensitive) for `roam` and found nothing.
+
+Here's [the commit where I made the change](https://github.com/JeffreyBenjaminBrown/nixos-experiments/commit/8c652d41f7eb04234adbe393502e2b113cff712a), and here's the [complete file including that change](https://github.com/JeffreyBenjaminBrown/nixos-experiments/blob/org-roam/emacs.nix).
