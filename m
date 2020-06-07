@@ -1,25 +1,23 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.combine: Allow specification of dependencies
-Date: Fri, 05 Jun 2020 02:19:21 +0000
-Message-ID: <56840.c639218167@nixpkgs.nixlore.dev>
-In-Reply-To: <56840@nixpkgs.nixlore.dev>
-References: <56840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Plasma5: Use upstream xsession/wayland-session files
+Date: Sun, 07 Jun 2020 16:59:06 +0000
+Message-ID: <56988.c640248307@nixpkgs.nixlore.dev>
+In-Reply-To: <56988@nixpkgs.nixlore.dev>
+References: <56988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56840#issuecomment-639218167
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56988#issuecomment-640248307
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+I've "rebased"(copied from the source tree in my `/etc/nixos` then modified it) this pr and ,while the "plasma" session work perfectly(it even seem faster,probably by skipping all of our custom init) "plasmawayland" still crashes with:
+```
+giu 07 18:41:16 nixos xsession[28941]: qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+giu 07 18:41:16 nixos xsession[28941]: This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+giu 07 18:41:16 nixos xsession[28941]: Available platform plugins are: wayland-org.kde.kwin.qpa, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, xcb.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+```
+in the journal.
+Weird that a wayland session still look for xcb.
