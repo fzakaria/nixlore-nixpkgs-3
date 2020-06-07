@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: xserver.displayManager: use slim for automatic logins
-Date: Sat, 06 Jun 2020 06:45:18 +0000
-Message-ID: <46396.c639996320@nixpkgs.nixlore.dev>
-In-Reply-To: <46396@nixpkgs.nixlore.dev>
-References: <46396@nixpkgs.nixlore.dev>
+Subject: Re: Gitit is broken again on 18.09
+Date: Sun, 07 Jun 2020 23:35:24 +0000
+Message-ID: <46421.c640296677@nixpkgs.nixlore.dev>
+In-Reply-To: <46421@nixpkgs.nixlore.dev>
+References: <46421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46396#issuecomment-639996320
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46421#issuecomment-640296677
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Gitit seems to be fixed on master (but is still marked as broken) because it was updated to [0.13.0.0](https://github.com/jgm/gitit/releases/tag/0.13.0.0). Can you confirm?
