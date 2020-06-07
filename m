@@ -1,27 +1,25 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-server: init at 3.4.1
-Date: Sun, 07 Jun 2020 10:22:46 +0000
-Message-ID: <87258.rc436347802@nixpkgs.nixlore.dev>
-In-Reply-To: <87258.rc432668687@nixpkgs.nixlore.dev>
-References: <87258@nixpkgs.nixlore.dev> <87258.rc432668687@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2020 10:26:15 +0000
+Message-ID: <87258.c640193164@nixpkgs.nixlore.dev>
+In-Reply-To: <87258@nixpkgs.nixlore.dev>
+References: <87258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87258#discussion_r436347802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87258#issuecomment-640193164
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +  # Extract the Node.js source code which is used to compile packages with
-> +  # native bindings
-> +  nodeSources = runCommand "node-sources" {} ''
-> +    tar --no-same-owner --no-same-permissions -xf ${nodejs.src}
-> +    mv node-* $out
-> +  '';
-> +
-> +  nativeBuildInputs = [ nodejs yarn python pkgconfig zip makeWrapper git rsync ];
+I did following changes:
 
-Explicitly set python to `python3`
+- Update to latest 3.4.1 version
+- Explicitly set `nodejs` version to 12 and `python` version to 3
+- Use `stdenv.lib.fakeSha256`
+
+Missing changes (planning to implement):
+
+- Disable notifications for automatic updates.
+
+Please review, it can be merged without disabled automatic updates.
