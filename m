@@ -1,19 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway-contrib: init with grimshot and inactive-windows-transparency
-Date: Sun, 07 Jun 2020 18:41:32 +0000
-Message-ID: <88577.r425843675@nixpkgs.nixlore.dev>
-In-Reply-To: <88577@nixpkgs.nixlore.dev>
-References: <88577@nixpkgs.nixlore.dev>
+Subject: Re: epkowa doesn't recognize x770 USB scanner
+Date: Sun, 07 Jun 2020 18:59:04 +0000
+Message-ID: <88732.c640263699@nixpkgs.nixlore.dev>
+In-Reply-To: <88732@nixpkgs.nixlore.dev>
+References: <88732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88577#pullrequestreview-425843675
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88732#issuecomment-640263699
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ugh I linked the last wrong PR, sorry! I meant https://github.com/NixOS/nixpkgs/pull/89506 :)
 
-LGTM now and works as expected. @Mic92 feel free to merge if you want. Alternatively I'll merge it tomorrow if no one has any complaints until then.
+(As for the permission level… that's weird, I thought everyone had the right to reopen issues. Well, if you want to reopen feel free to ask and I'll do :))
 
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+Edit: looks like that's a github limitation https://github.com/isaacs/github/issues/583
