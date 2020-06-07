@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop: linux 3.17.2924 -> 3.18.2925, mac 3.17.3666 -> 3.18.3728
-Date: Sat, 06 Jun 2020 10:28:34 +0000
-Message-ID: <86994.c640032756@nixpkgs.nixlore.dev>
-In-Reply-To: <86994@nixpkgs.nixlore.dev>
-References: <86994@nixpkgs.nixlore.dev>
+Subject: Re: fwupd in nixos-20.03 is failing to apply some capsules
+Date: Sun, 07 Jun 2020 23:59:31 +0000
+Message-ID: <87000.closed.1591574371@nixpkgs.nixlore.dev>
+In-Reply-To: <87000@nixpkgs.nixlore.dev>
+References: <87000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86994#issuecomment-640032756
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87000
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note support for 19.09 has ended, so there's not really a need to bump these anymore.
+Closed.
