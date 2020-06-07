@@ -1,21 +1,15 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenith: re-enable aarch64
-Date: Sun, 07 Jun 2020 17:15:42 +0000
-Message-ID: <88616.c640250539@nixpkgs.nixlore.dev>
-In-Reply-To: <88616@nixpkgs.nixlore.dev>
-References: <88616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sqlite: 3.31.1 -> 3.32.2
+Date: Sun, 07 Jun 2020 17:25:18 +0000
+Message-ID: <89029.c640251794@nixpkgs.nixlore.dev>
+In-Reply-To: <89029@nixpkgs.nixlore.dev>
+References: <89029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88616#issuecomment-640250539
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89029#issuecomment-640251794
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's not be too hasty in assuming people aren't interested. I know it can seem like ages when you're waiting for a response, but unfortunately, it can take a while for the right person to see a PR, and might take even longer for them to find the time to review it. This is especially true for less widely used platforms such as aarch64.
-
-I built this on my aarch64 system and ran the result. It appears to work fine.
-
-I'd be interested to understand more about why the `CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER` environment variable needs to be set. I'm guessing one of the crates hard-codes something it shouldn't? If so, it would of course be nice to get a fix upstream at some point, but I don't think that should hold up this PR.
-
-Other than the minor change I suggested in how the environment variable is set, this looks good to me if you're willing to reopen it! :+1:
+Any opinions on how security problems for sqlite should get handled on 20.03?  Just update it the same?
