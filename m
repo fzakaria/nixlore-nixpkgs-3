@@ -1,15 +1,24 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password: 0.10.0 -> 1.0.0
-Date: Sun, 07 Jun 2020 18:18:11 +0000
-Message-ID: <88933.c640258665@nixpkgs.nixlore.dev>
-In-Reply-To: <88933@nixpkgs.nixlore.dev>
-References: <88933@nixpkgs.nixlore.dev>
+Subject: Re: epkowa doesn't recognize x770 USB scanner
+Date: Sun, 07 Jun 2020 18:32:56 +0000
+Message-ID: <88732.c640260499@nixpkgs.nixlore.dev>
+In-Reply-To: <88732@nixpkgs.nixlore.dev>
+References: <88732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88933#issuecomment-640258665
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88732#issuecomment-640260499
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Silly me... Linux variants use `fetchzip`, while darwin has `fetchurl`, due to needing to unpack a `.pkg` file. For `fetchzip`, one needs the shasum of the unpacked content. I updated the SHAs to match.
+It's been merged into `master` but not into `release/nixos-20.03`:
+
+```shellsession
+$ git merge-base origin/release-20.03 e22eb2d7b5078f78655e478dcee3a8298821edf3
+7c0d3f6f70c7a55e8c988e9d6882820b9d26171d
+$ git merge-base origin/master e22eb2d7b5078f78655e478dcee3a8298821edf3
+e22eb2d7b5078f78655e478dcee3a8298821edf3
+```
+
+I'm reopening because I think it's important that this gets into 20.03.
