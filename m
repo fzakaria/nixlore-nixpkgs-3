@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Abstract services.foo.database?
-Date: Sat, 06 Jun 2020 01:20:19 +0000
-Message-ID: <62073.c639939139@nixpkgs.nixlore.dev>
-In-Reply-To: <62073@nixpkgs.nixlore.dev>
-References: <62073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mlmmj: use appropriate postfix options
+Date: Sun, 07 Jun 2020 09:42:19 +0000
+Message-ID: <62159.c640186465@nixpkgs.nixlore.dev>
+In-Reply-To: <62159@nixpkgs.nixlore.dev>
+References: <62159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62073#issuecomment-639939139
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62159#issuecomment-640186465
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should really get around to doing this...
+I'd still like this to be merged, stale bot
