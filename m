@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_3: refactor
-Date: Sun, 07 Jun 2020 18:07:11 +0000
-Message-ID: <86230.merged.1591553231@nixpkgs.nixlore.dev>
-In-Reply-To: <86230@nixpkgs.nixlore.dev>
-References: <86230@nixpkgs.nixlore.dev>
+Subject: Re: Default NixOS wallpaper missing after update
+Date: Sun, 07 Jun 2020 18:45:00 +0000
+Message-ID: <86146.closed.1591555500@nixpkgs.nixlore.dev>
+In-Reply-To: <86146@nixpkgs.nixlore.dev>
+References: <86146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86230
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86146
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ed9140cc6c1bffd2af090989bab144689f2cd41.
+Closed.
