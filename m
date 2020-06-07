@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speech-denoiser: fixup prefix
-Date: Sun, 07 Jun 2020 14:13:16 +0000
-Message-ID: <88978.merged.1591539196@nixpkgs.nixlore.dev>
-In-Reply-To: <88978@nixpkgs.nixlore.dev>
-References: <88978@nixpkgs.nixlore.dev>
+Subject: Re: epkowa doesn't recognize x770 USB scanner
+Date: Sun, 07 Jun 2020 14:28:11 +0000
+Message-ID: <88732.c640227147@nixpkgs.nixlore.dev>
+In-Reply-To: <88732@nixpkgs.nixlore.dev>
+References: <88732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88978
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88732#issuecomment-640227147
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0710b5afecd55b059212d7d127a0b7625846661e.
+Thank you. That does seem to fix it. I had already noticed the existence of that patch, but didn't realize that 20.03 didn't have it in. When I run `scanimage` from today's `nixos-unstable-small` it recognizes my scanner.
+
+Is there any chance of having this backported to 20.03?
