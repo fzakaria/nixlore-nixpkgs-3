@@ -1,15 +1,15 @@
-From: "BrunoChevalier" <BrunoChevalier@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add share path to XDG_DATA_DIRS for citrix-receiver
-Date: Tue, 02 Jun 2020 22:43:41 +0000
-Message-ID: <67689.closed.1591137821@nixpkgs.nixlore.dev>
-In-Reply-To: <67689@nixpkgs.nixlore.dev>
-References: <67689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: Make unexpected resolvconf integration separately opt-in
+Date: Mon, 08 Jun 2020 08:59:27 +0000
+Message-ID: <67598.c640469281@nixpkgs.nixlore.dev>
+In-Reply-To: <67598@nixpkgs.nixlore.dev>
+References: <67598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67689
-X-GitHub-Login: BrunoChevalier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67598#issuecomment-640469281
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm still carrying this patch around on several systems where the previous behaviour is unwanted.
