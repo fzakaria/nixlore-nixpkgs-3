@@ -1,27 +1,26 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] liberfa: init at 1.7.0
-Date: Mon, 08 Jun 2020 17:04:57 +0000
-Message-ID: <79842.rc436859076@nixpkgs.nixlore.dev>
-In-Reply-To: <79842.rc436610795@nixpkgs.nixlore.dev>
-References: <79842@nixpkgs.nixlore.dev> <79842.rc436610795@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2020 20:28:27 +0000
+Message-ID: <79842.rc436980569@nixpkgs.nixlore.dev>
+In-Reply-To: <79842@nixpkgs.nixlore.dev>
+References: <79842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79842#discussion_r436859076
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79842#discussion_r436980569
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/liberfa/default.nix b/pkgs/development/libraries/liberfa/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  };
-> +
-> +  configureFlags = [ "--enable-shared" ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Essential Routines for Fundamental Astronomy";
-> +    homepage = "https://github.com/liberfa/erfa";
-> +    license = "licenses.erfa";
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -266,6 +266,12 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+>      free = false;
+>    };
+>  
+> +  erfa = {
+> +    fullName = "ERFA License";
+> +    url = https://github.com/liberfa/erfa/blob/master/LICENSE;
 
-(At least that is my opinion in this case, other people who have added their one-off licenses to `licenses.nix` may have had valid reasons.)
+```suggestion
+    url = "https://github.com/liberfa/erfa/blob/master/LICENSE";
+```
