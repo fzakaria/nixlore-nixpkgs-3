@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell documentation suggestions
-Date: Thu, 04 Jun 2020 00:47:01 +0000
-Message-ID: <23645.c638534239@nixpkgs.nixlore.dev>
-In-Reply-To: <23645@nixpkgs.nixlore.dev>
-References: <23645@nixpkgs.nixlore.dev>
+Subject: Re: Set man page path correctly
+Date: Mon, 08 Jun 2020 16:20:09 +0000
+Message-ID: <23601.c640730988@nixpkgs.nixlore.dev>
+In-Reply-To: <23601@nixpkgs.nixlore.dev>
+References: <23601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23645#issuecomment-638534239
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23601#issuecomment-640730988
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Closing - this should happen in NixOS/nix, see https://github.com/NixOS/nix/pull/2565.
