@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android NDK
-Date: Mon, 08 Jun 2020 11:30:44 +0000
-Message-ID: <1252.c640546124@nixpkgs.nixlore.dev>
-In-Reply-To: <1252@nixpkgs.nixlore.dev>
-References: <1252@nixpkgs.nixlore.dev>
+Subject: Re: gvfs/gio modules, e.g. in Xfce + LibreOffice
+Date: Mon, 08 Jun 2020 13:49:16 +0000
+Message-ID: <1357.closed.1591624156@nixpkgs.nixlore.dev>
+In-Reply-To: <1357@nixpkgs.nixlore.dev>
+References: <1357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1252#issuecomment-640546124
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1357
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For who (like me) comes here via a search engine, the NDK can now be fetched via nixpkgs as described in https://nixos.org/nixpkgs/manual/#android (I'm using `androidenv.buildApp` in a shell.nix)
+Closed.
