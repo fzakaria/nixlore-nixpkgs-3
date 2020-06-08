@@ -1,15 +1,25 @@
-From: "dmrauh" <dmrauh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.wsnsimpy: init at 0.2.5
-Date: Mon, 08 Jun 2020 12:38:31 +0000
-Message-ID: <75378.c640576903@nixpkgs.nixlore.dev>
-In-Reply-To: <75378@nixpkgs.nixlore.dev>
-References: <75378@nixpkgs.nixlore.dev>
+Subject: Re: Closure size of musl C++ programs bloated due to location of libstdc++
+Date: Mon, 08 Jun 2020 18:50:01 +0000
+Message-ID: <75476.c640807344@nixpkgs.nixlore.dev>
+In-Reply-To: <75476@nixpkgs.nixlore.dev>
+References: <75476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75378#issuecomment-640576903
-X-GitHub-Login: dmrauh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75476#issuecomment-640807344
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer do you think there's work to do for this PR from my side? I'm still interested in getting this merged 😃
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
