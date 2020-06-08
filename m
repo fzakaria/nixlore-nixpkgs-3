@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Plasma5: Use upstream xsession/wayland-session files
-Date: Mon, 08 Jun 2020 18:26:51 +0000
-Message-ID: <56988.c640796060@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2020 22:53:37 +0000
+Message-ID: <56988.c640928728@nixpkgs.nixlore.dev>
 In-Reply-To: <56988@nixpkgs.nixlore.dev>
 References: <56988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56988#issuecomment-640796060
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56988#issuecomment-640928728
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, `wayland-session` looks like it does the correct things (similar to how GDM handles wayland sessions). Looks like it's most likely something that isn't wrapped correctly as noted in https://github.com/NixOS/nixpkgs/pull/56988#issuecomment-539075638.
+However that still leaves .local/share/sddm/wayland-session.log empty even after my failed session,where else do I look?
