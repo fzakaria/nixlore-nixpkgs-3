@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please add netgen package
-Date: Fri, 05 Jun 2020 17:32:28 +0000
-Message-ID: <49532.c639653970@nixpkgs.nixlore.dev>
-In-Reply-To: <49532@nixpkgs.nixlore.dev>
-References: <49532@nixpkgs.nixlore.dev>
+Subject: Re: restartIfChanged in systemd.user.services does not cause a daemon reload
+Date: Mon, 08 Jun 2020 23:22:03 +0000
+Message-ID: <49382.c640937819@nixpkgs.nixlore.dev>
+In-Reply-To: <49382@nixpkgs.nixlore.dev>
+References: <49382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49532#issuecomment-639653970
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49382#issuecomment-640937819
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump to 'freshen' up this ticket
+This is still important to me.
