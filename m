@@ -1,15 +1,15 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use systemd automounts to support a client using NFS over wifi
-Date: Mon, 08 Jun 2020 05:55:04 +0000
-Message-ID: <27219.closed.1591595704@nixpkgs.nixlore.dev>
-In-Reply-To: <27219@nixpkgs.nixlore.dev>
-References: <27219@nixpkgs.nixlore.dev>
+Subject: Re: Announce NFS shares via Avahi
+Date: Mon, 08 Jun 2020 05:57:22 +0000
+Message-ID: <27217.c640386590@nixpkgs.nixlore.dev>
+In-Reply-To: <27217@nixpkgs.nixlore.dev>
+References: <27217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27217#issuecomment-640386590
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is a legitimate feature request. Does anybody else see the need?
