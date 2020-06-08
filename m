@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update-users-groups.pl: create intermediate home directories as 0755
-Date: Fri, 05 Jun 2020 06:21:05 +0000
-Message-ID: <50857.closed.1591338065@nixpkgs.nixlore.dev>
-In-Reply-To: <50857@nixpkgs.nixlore.dev>
-References: <50857@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.armv7l-hf-multiplatform.btrfs-progs fails to build
+Date: Mon, 08 Jun 2020 13:57:35 +0000
+Message-ID: <50925.c640620869@nixpkgs.nixlore.dev>
+In-Reply-To: <50925@nixpkgs.nixlore.dev>
+References: <50925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50857
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50925#issuecomment-640620869
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+for me it still fails with the above-mentioned `LONG_BIT` error.
+
+i was told to cc @FRidh as he might have valuable insight
