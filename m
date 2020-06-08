@@ -1,15 +1,15 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodi dont react to xbox controller after update to 17.03
-Date: Sun, 07 Jun 2020 18:26:29 +0000
-Message-ID: <25490.closed.1591554389@nixpkgs.nixlore.dev>
-In-Reply-To: <25490@nixpkgs.nixlore.dev>
-References: <25490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] nvidia-firmware: init at 325.15 - calling all nvidia users
+Date: Mon, 08 Jun 2020 07:08:24 +0000
+Message-ID: <25075.c640411788@nixpkgs.nixlore.dev>
+In-Reply-To: <25075@nixpkgs.nixlore.dev>
+References: <25075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25490
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25075#issuecomment-640411788
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'll get this done.
