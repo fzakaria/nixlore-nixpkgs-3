@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUPS Segfaults on Raspberry Pi 3 on Start
-Date: Fri, 05 Jun 2020 03:19:35 +0000
-Message-ID: <35156.c639234216@nixpkgs.nixlore.dev>
-In-Reply-To: <35156@nixpkgs.nixlore.dev>
-References: <35156@nixpkgs.nixlore.dev>
+Subject: Re: Default integer size in Fortran
+Date: Mon, 08 Jun 2020 22:04:25 +0000
+Message-ID: <35208.c640911806@nixpkgs.nixlore.dev>
+In-Reply-To: <35208@nixpkgs.nixlore.dev>
+References: <35208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35156#issuecomment-639234216
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35208#issuecomment-640911806
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I've just run into this problem with `opencv`. `opencv`'s python bindings depend on numpy... which is 4-byte only. But we're feeding 8-byte `openblas` to `opencv`. This leads to segfaults when you need to use `opencv` and `numpy.linalg` in the same program.
