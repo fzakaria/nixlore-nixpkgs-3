@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Krita crashes when using Wacom stylus in drawing area (similiar to #54470)
-Date: Sun, 07 Jun 2020 13:32:17 +0000
-Message-ID: <73477.c640219855@nixpkgs.nixlore.dev>
-In-Reply-To: <73477@nixpkgs.nixlore.dev>
-References: <73477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-containers: allow writable api fs
+Date: Mon, 08 Jun 2020 18:49:57 +0000
+Message-ID: <73467.c640807312@nixpkgs.nixlore.dev>
+In-Reply-To: <73467@nixpkgs.nixlore.dev>
+References: <73467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73477#issuecomment-640219855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73467#issuecomment-640807312
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
