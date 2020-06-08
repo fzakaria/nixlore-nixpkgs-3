@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.wsnsimpy: init at 0.2.5
-Date: Mon, 08 Jun 2020 08:58:54 +0000
-Message-ID: <75378.c640468997@nixpkgs.nixlore.dev>
-In-Reply-To: <75378@nixpkgs.nixlore.dev>
-References: <75378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.caiman: init at 1.6.4
+Date: Mon, 08 Jun 2020 08:58:55 +0000
+Message-ID: <75482.c640469005@nixpkgs.nixlore.dev>
+In-Reply-To: <75482@nixpkgs.nixlore.dev>
+References: <75482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75378#issuecomment-640468997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75482#issuecomment-640469005
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
