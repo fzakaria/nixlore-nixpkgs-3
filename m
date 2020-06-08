@@ -1,15 +1,15 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: feature request: a way to put a build in a GRUB submenu without making it the default
-Date: Sun, 07 Jun 2020 19:11:19 +0000
-Message-ID: <28262.c640265300@nixpkgs.nixlore.dev>
-In-Reply-To: <28262@nixpkgs.nixlore.dev>
-References: <28262@nixpkgs.nixlore.dev>
+Subject: Re: Ruby gems pull in gcc as runtime dependency
+Date: Mon, 08 Jun 2020 06:00:14 +0000
+Message-ID: <28283.c640387449@nixpkgs.nixlore.dev>
+In-Reply-To: <28283@nixpkgs.nixlore.dev>
+References: <28283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28262#issuecomment-640265300
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28283#issuecomment-640387449
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me
+Still an issue.
