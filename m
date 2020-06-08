@@ -1,27 +1,27 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "mamueller" <mamueller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimplugin-unison-syntax: init at 1.0M1c
-Date: Sat, 06 Jun 2020 23:20:10 +0000
-Message-ID: <67229.rc436308105@nixpkgs.nixlore.dev>
-In-Reply-To: <67229.rc435546693@nixpkgs.nixlore.dev>
-References: <67229@nixpkgs.nixlore.dev> <67229.rc435546693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] netcdf4:init at 1.5.1.2
+Date: Mon, 08 Jun 2020 16:35:17 +0000
+Message-ID: <67338.rc436841267@nixpkgs.nixlore.dev>
+In-Reply-To: <67338.rc318167076@nixpkgs.nixlore.dev>
+References: <67338@nixpkgs.nixlore.dev> <67338.rc318167076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67229#discussion_r436308105
-X-GitHub-Login: virusdave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#discussion_r436841267
+X-GitHub-Login: mamueller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -260,6 +260,18 @@ self: super: {
-> [...]
-> +    version = "2019-08-21";
-> +    src = fetchFromGitHub {
-> +      owner = "unisonweb";
-> +      repo = "unison";
-> +      rev = "08effd4535d2f388d9548ed238755bb38d48175b";
-> +      sha256 = "0kbx5h41hsqzmfq6kb2c3p3a59z0xjvwg6ixyv4gs0kwkj7bvdfj";
-> +    };
-> +    preInstall = "cd editor-support/vim";
+> diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
+> @@ -1,50 +1,73 @@
+>  { stdenv, buildPythonPackage, fetchPypi, isPyPy, pytest
+> -, numpy, zlib, netcdf, hdf5, curl, libjpeg, cython, cftime
+> -}:
+> -buildPythonPackage rec {
+> -  pname = "netCDF4";
+> -  version = "1.5.1.2";
+> +, numpy, zlib, netcdf, hdf5, curl, libjpeg, cython, cftime 
+> +,mpi4py ? null, openssh ? null}:
 
-Ah thanks, and thanks for the review!  I'll swing back to this shortly and incorporate your suggestions.  Thanks!
+I overlooked this request. So I removed the extra indentation and rebased again.
+I have to admit that I am not too familiar with the pull requests workflow, so I apologize for any confusion I might have created by going about it in a roundabout way.
