@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/mysql: enable sandbox mode
-Date: Mon, 08 Jun 2020 16:10:44 +0000
-Message-ID: <87833.rc436825192@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2020 16:12:15 +0000
+Message-ID: <87833.rc436826368@nixpkgs.nixlore.dev>
 In-Reply-To: <87833.rc435850821@nixpkgs.nixlore.dev>
 References: <87833@nixpkgs.nixlore.dev> <87833.rc435850821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#discussion_r436825192
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#discussion_r436826368
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          # Access write directories
 > +          ReadWritePaths = [ cfg.dataDir ];
 
-I agree with @Izorkin it protects against miss-configuration there not many good reasons for `mysql` to read home.
+This is what `ProtectHome` is for.
