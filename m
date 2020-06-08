@@ -1,27 +1,20 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rutorrent: init at 3.10-beta
-Date: Mon, 08 Jun 2020 20:04:10 +0000
-Message-ID: <85613.rc436968083@nixpkgs.nixlore.dev>
-In-Reply-To: <85613.patch.f1408f7a39b8@nixpkgs.nixlore.dev>
-References: <85613@nixpkgs.nixlore.dev> <85613.patch.f1408f7a39b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Use zstd for ISO and SD images
+Date: Mon, 08 Jun 2020 22:56:32 +0000
+Message-ID: <85947.c640929670@nixpkgs.nixlore.dev>
+In-Reply-To: <85947@nixpkgs.nixlore.dev>
+References: <85947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85613#discussion_r436968083
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85947#issuecomment-640929670
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/rutorrent.nix b/nixos/modules/services/web-apps/rutorrent.nix
-> @@ -0,0 +1,281 @@
-> [...]
-> +            pools.rutorrent = {
-> +              user = "rutorrent";
-> +              group = "rtorrent";
-> +              settings = mapAttrs (name: mkDefault) {
-> +                "listen.owner" = config.services.nginx.user;
-> +                "listen.group" = config.services.nginx.group;
-> +              } // cfg.poolSettings;
-> +              phpEnv."PATH" = with pkgs; lib.makeBinPath [ php curl procps gzip ];
-
-Is this intentionally different to the plugin dependencies?
+I think you forgot the module arg:
+```
+hydra-eval-jobs returned exit code 1:
+error: "undefined variable 'zstd' at \u001b[1m/nix/store/8n8i7js5i4qzly36vpqvmvwjn3hr6z1b-source/nixos/lib/make-iso9660-image.nix\u001b[0m:51:36"
+error: "undefined variable 'zstd' at \u001b[1m/nix/store/8n8i7js5i4qzly36vpqvmvwjn3hr6z1b-source/nixos/lib/make-iso9660-image.nix\u001b[0m:51:36"
+```
