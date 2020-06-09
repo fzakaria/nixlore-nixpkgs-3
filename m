@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose: 1.25.4 -> 1.25.5
-Date: Tue, 09 Jun 2020 10:25:06 +0000
-Message-ID: <85099.c641195642@nixpkgs.nixlore.dev>
-In-Reply-To: <85099@nixpkgs.nixlore.dev>
-References: <85099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] tree-wide: add missing parent icon themes
+Date: Tue, 09 Jun 2020 11:26:27 +0000
+Message-ID: <85229.c641228158@nixpkgs.nixlore.dev>
+In-Reply-To: <85229@nixpkgs.nixlore.dev>
+References: <85229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85099#issuecomment-641195642
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229#issuecomment-641228158
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-quick question ubuntu seems to have a manpage (http://manpages.org/docker-compose) but I couldn't find any in docker-compose repo: is that a distrib level manpage ? would be nice to have
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/proliferation-of-symbolic-links-in-run-current-system-sw-share-icons/7587/1
