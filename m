@@ -1,20 +1,18 @@
-From: "HuwCampbell" <HuwCampbell@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 0.16.0 -> 0.17.1
-Date: Tue, 09 Jun 2020 01:13:45 +0000
-Message-ID: <87638.c640969609@nixpkgs.nixlore.dev>
-In-Reply-To: <87638@nixpkgs.nixlore.dev>
-References: <87638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueman 2.1.2 -> 2.1.3
+Date: Tue, 09 Jun 2020 04:52:40 +0000
+Message-ID: <87672.c641026881@nixpkgs.nixlore.dev>
+In-Reply-To: <87672@nixpkgs.nixlore.dev>
+References: <87672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87638#issuecomment-640969609
-X-GitHub-Login: HuwCampbell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87672#issuecomment-641026881
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting build failures for arrow-cpp on darwin at the moment. It looks related to this change.
+Result of `nixpkgs-review pr 87672` [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-CMake Error at cmake_modules/ThirdpartyToolchain.cmake:1860 (get_target_property):
-  get_target_property() called with non-existent target "ZSTD::zstd".
-```
+  1 package built:
+- blueman
