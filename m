@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux: fix kernel config options
-Date: Tue, 09 Jun 2020 10:16:11 +0000
-Message-ID: <88946.c641190395@nixpkgs.nixlore.dev>
-In-Reply-To: <88946@nixpkgs.nixlore.dev>
-References: <88946@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2020 10:17:47 +0000
+Message-ID: <88946.rc437300852@nixpkgs.nixlore.dev>
+In-Reply-To: <88946.patch.bbe71613b6e6@nixpkgs.nixlore.dev>
+References: <88946@nixpkgs.nixlore.dev> <88946.patch.bbe71613b6e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#issuecomment-641190395
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#discussion_r437300852
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right... maybe I should have posted the list to the staging-next thread or the PR that regressed this.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -184,6 +184,7 @@ let
+>  
+>        # needed for ss
+>        INET_DIAG         = yes;
+> +      INET_TCP_DIAG     = yes;
+
+```suggestion
+      INET_DIAG         = module;
+      INET_TCP_DIAG     = module;
+```
