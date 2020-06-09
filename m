@@ -1,27 +1,22 @@
-From: "mir06" <mir06@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] liberfa: init at 1.7.0
-Date: Tue, 09 Jun 2020 11:07:12 +0000
-Message-ID: <79842.rc437326250@nixpkgs.nixlore.dev>
-In-Reply-To: <79842.rc436610795@nixpkgs.nixlore.dev>
-References: <79842@nixpkgs.nixlore.dev> <79842.rc436610795@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2020 22:22:07 +0000
+Message-ID: <79842.c641612442@nixpkgs.nixlore.dev>
+In-Reply-To: <79842@nixpkgs.nixlore.dev>
+References: <79842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79842#discussion_r437326250
-X-GitHub-Login: mir06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79842#issuecomment-641612442
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/liberfa/default.nix b/pkgs/development/libraries/liberfa/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  };
-> +
-> +  configureFlags = [ "--enable-shared" ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Essential Routines for Fundamental Astronomy";
-> +    homepage = "https://github.com/liberfa/erfa";
-> +    license = "licenses.erfa";
+The diff looks good (though it may be a good idea to keep the `fullName` in the license spec). Please squash your commits into two:
 
-@timokau hopefully now everything is done :smile:
+```
+maintains: add mir06
+liberfa: init at 1.7.0
+```
+
+In case you're not familiar with the workflow, see Situation 3 in https://about.gitlab.com/blog/2018/06/07/keeping-git-commit-history-clean/.
