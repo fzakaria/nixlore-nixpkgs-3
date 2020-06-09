@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unixODBC drivers for sqlite seem to be broken
-Date: Tue, 09 Jun 2020 10:24:27 +0000
-Message-ID: <73258.closed.1591698267@nixpkgs.nixlore.dev>
-In-Reply-To: <73258@nixpkgs.nixlore.dev>
-References: <73258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-containers: allow writable api fs
+Date: Tue, 09 Jun 2020 14:15:42 +0000
+Message-ID: <73467.c641326269@nixpkgs.nixlore.dev>
+In-Reply-To: <73467@nixpkgs.nixlore.dev>
+References: <73467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73258
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73467#issuecomment-641326269
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I would still be interested in seeing this merged, once the conflicts are resolved.
