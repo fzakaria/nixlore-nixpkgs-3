@@ -1,15 +1,15 @@
-From: "freeman42x" <freeman42x@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.rider: debug mode doesn't work cause of hard-coded path to 'stat'
-Date: Sun, 07 Jun 2020 07:15:57 +0000
-Message-ID: <37251.closed.1591514157@nixpkgs.nixlore.dev>
-In-Reply-To: <37251@nixpkgs.nixlore.dev>
-References: <37251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Rewrite meta-check.nix type checking logic.
+Date: Tue, 09 Jun 2020 12:26:54 +0000
+Message-ID: <37252.closed.1591705614@nixpkgs.nixlore.dev>
+In-Reply-To: <37252@nixpkgs.nixlore.dev>
+References: <37252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37251
-X-GitHub-Login: freeman42x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
