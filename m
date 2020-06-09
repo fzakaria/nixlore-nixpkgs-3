@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] acme-client: 0.2.5 -> 1.0.1
-Date: Tue, 09 Jun 2020 18:18:17 +0000
-Message-ID: <88201.c641488041@nixpkgs.nixlore.dev>
-In-Reply-To: <88201@nixpkgs.nixlore.dev>
-References: <88201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: add crowbar, enable crowbar tests
+Date: Tue, 09 Jun 2020 19:37:37 +0000
+Message-ID: <88475.c641527796@nixpkgs.nixlore.dev>
+In-Reply-To: <88475@nixpkgs.nixlore.dev>
+References: <88475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88201#issuecomment-641488041
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88475#issuecomment-641527796
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/180
+`crowbar` has been merged into `master` as 1c7fd15a423cf26590207dd9c133fba051a55af6
