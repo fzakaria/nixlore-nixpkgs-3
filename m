@@ -1,22 +1,25 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux: fix kernel config options
-Date: Tue, 09 Jun 2020 07:55:12 +0000
-Message-ID: <88946.rc437208259@nixpkgs.nixlore.dev>
-In-Reply-To: <88946.patch.bbe71613b6e6@nixpkgs.nixlore.dev>
-References: <88946@nixpkgs.nixlore.dev> <88946.patch.bbe71613b6e6@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2020 08:18:47 +0000
+Message-ID: <88946.r426896106@nixpkgs.nixlore.dev>
+In-Reply-To: <88946@nixpkgs.nixlore.dev>
+References: <88946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#discussion_r437208259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#pullrequestreview-426896106
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -184,6 +184,7 @@ let
->  
->        # needed for ss
->        INET_DIAG         = yes;
-> +      INET_TCP_DIAG     = yes;
+Changes requested.
 
-Detail that seems unimportant: in current master we have `module` but "you" switched it to `yes`... that's an intentional difference from the following two?
+Approach to merging seems better done separately.
+
+Looking at this, it would appear OK as an immediate fix, but most builds are not fixed yet:
+- [x] 5.7 (merged from master a bit later)
+- [x] 5.6
+- 5.4 remains OK
+- [x] 4.19
+- [x] 4.14
+- [x] 4.4
