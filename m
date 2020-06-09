@@ -1,12 +1,12 @@
 From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux: fix kernel config options
-Date: Tue, 09 Jun 2020 10:29:57 +0000
-Message-ID: <88946.rc437307425@nixpkgs.nixlore.dev>
-In-Reply-To: <88946.rc437300852@nixpkgs.nixlore.dev>
-References: <88946@nixpkgs.nixlore.dev> <88946.rc437300852@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2020 10:30:12 +0000
+Message-ID: <88946.rc437307565@nixpkgs.nixlore.dev>
+In-Reply-To: <88946.rc437208259@nixpkgs.nixlore.dev>
+References: <88946@nixpkgs.nixlore.dev> <88946.rc437208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#discussion_r437307425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#discussion_r437307565
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
