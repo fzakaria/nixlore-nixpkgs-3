@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Default integer size in Fortran
-Date: Tue, 09 Jun 2020 08:49:10 +0000
-Message-ID: <35208.c641134049@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2020 17:40:29 +0000
+Message-ID: <35208.c641468908@nixpkgs.nixlore.dev>
 In-Reply-To: <35208@nixpkgs.nixlore.dev>
 References: <35208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35208#issuecomment-641134049
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35208#issuecomment-641468908
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle The blas/lapack switching mechanism has been [changed recently](https://github.com/NixOS/nixpkgs/pull/83888), which addresses parts of this problem.
+That actually seems to solve the problem on `master`, not that I exactly understand how. I suppose the "fix" that may be in order here is to make `opencv` use `openblasCompat` on the stable branches.
