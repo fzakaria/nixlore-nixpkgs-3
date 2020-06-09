@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default integer size in Fortran
-Date: Mon, 08 Jun 2020 22:04:25 +0000
-Message-ID: <35208.c640911806@nixpkgs.nixlore.dev>
-In-Reply-To: <35208@nixpkgs.nixlore.dev>
-References: <35208@nixpkgs.nixlore.dev>
+Subject: Re: VM tests: make it possible to set the timeout
+Date: Tue, 09 Jun 2020 03:22:00 +0000
+Message-ID: <35484.c641004378@nixpkgs.nixlore.dev>
+In-Reply-To: <35484@nixpkgs.nixlore.dev>
+References: <35484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35208#issuecomment-640911806
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35484#issuecomment-641004378
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just run into this problem with `opencv`. `opencv`'s python bindings depend on numpy... which is 4-byte only. But we're feeding 8-byte `openblas` to `opencv`. This leads to segfaults when you need to use `opencv` and `numpy.linalg` in the same program.
+The tests have been rewritten to python, but idk if timeouts can be set.
