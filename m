@@ -1,19 +1,15 @@
-From: "heilkn" <heilkn@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build-support/release/functions.sh not all jar files have a manifest
-Date: Sat, 06 Jun 2020 19:21:24 +0000
-Message-ID: <16409.c640106541@nixpkgs.nixlore.dev>
-In-Reply-To: <16409@nixpkgs.nixlore.dev>
-References: <16409@nixpkgs.nixlore.dev>
+Subject: Re: Error description is printed 3 times during nixos-rebuild
+Date: Tue, 09 Jun 2020 02:15:44 +0000
+Message-ID: <16453.c640986851@nixpkgs.nixlore.dev>
+In-Reply-To: <16453@nixpkgs.nixlore.dev>
+References: <16453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16409#issuecomment-640106541
-X-GitHub-Login: heilkn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16453#issuecomment-640986851
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, feel free to close this. I don't require that any longer. I still think this is a bug, though. I stumbled upon it when trying to create a derivation for lightzone.
-
-Kind regards
-
-Konstantin
+I don’t see any agreement of whether this is a problem, so tentatively closing as “not a problem/not a bug/wontfix”
