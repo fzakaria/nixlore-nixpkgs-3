@@ -1,15 +1,15 @@
-From: "ZoomRmc" <ZoomRmc@users.noreply.github.com>
+From: "waxlamp" <waxlamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FR: Nextcloud: add more configurable options
-Date: Sat, 06 Jun 2020 20:32:33 +0000
-Message-ID: <52764.c640114639@nixpkgs.nixlore.dev>
-In-Reply-To: <52764@nixpkgs.nixlore.dev>
-References: <52764@nixpkgs.nixlore.dev>
+Subject: Re: Brother HL-L2390 prints as if set to A4 when set to letter
+Date: Tue, 09 Jun 2020 22:13:17 +0000
+Message-ID: <53027.c641609329@nixpkgs.nixlore.dev>
+In-Reply-To: <53027@nixpkgs.nixlore.dev>
+References: <53027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52764#issuecomment-640114639
-X-GitHub-Login: ZoomRmc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53027#issuecomment-641609329
+X-GitHub-Login: waxlamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I generally agree, and thanks for the link. Although, data directory being hardcoded is not how most of the services in NixOS are implemented, so I see it as a genuine issue, so I'll probably create a PR/issue for this.
+still important to me
