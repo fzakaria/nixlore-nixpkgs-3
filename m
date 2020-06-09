@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcsx2 fails to build
-Date: Sat, 06 Jun 2020 16:45:20 +0000
-Message-ID: <74132.c640087809@nixpkgs.nixlore.dev>
-In-Reply-To: <74132@nixpkgs.nixlore.dev>
-References: <74132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel.tests: update the protobuf test to the latest protobuf version
+Date: Tue, 09 Jun 2020 12:50:54 +0000
+Message-ID: <74216.c641270198@nixpkgs.nixlore.dev>
+In-Reply-To: <74216@nixpkgs.nixlore.dev>
+References: <74216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74132#issuecomment-640087809
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74216#issuecomment-641270198
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+So the bazel `WORKSPACE` file already defines protobuf and dependencies: https://github.com/NixOS/nixpkgs//blob/master/pkgs/development/tools/build-managers/bazel/bazel_3/src-deps.json#L146-L168
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+We should really run the test against that, otherwise it doesn’t make much sense I think.
