@@ -1,17 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sqlite: 3.31.1 -> 3.32.2
-Date: Mon, 08 Jun 2020 23:56:58 +0000
-Message-ID: <89029.c640948147@nixpkgs.nixlore.dev>
-In-Reply-To: <89029@nixpkgs.nixlore.dev>
-References: <89029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtc: 1.5.1 -> 1.6.0
+Date: Tue, 09 Jun 2020 04:54:33 +0000
+Message-ID: <88876.c641027364@nixpkgs.nixlore.dev>
+In-Reply-To: <88876@nixpkgs.nixlore.dev>
+References: <88876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89029#issuecomment-640948147
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88876#issuecomment-641027364
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any opinions on how security problems for sqlite should get handled on 20.03? Just update it the same?
+Result of `nixpkgs-review pr 88876` [1](https://github.com/Mic92/nixpkgs-review)
 
-This would be my assumption.
+  1 package marked as broken and skipped:
+- odroid-xu3-bootloader
+
+  9 packages built:
+- crosvm
+
+- diffoscope
+
+- dtc
+
+- fwts
+
+- python27Packages.libfdt
+
+- python37Packages.libfdt
+
+- python38Packages.libfdt
+
+- spike
+
+- ubootTools
