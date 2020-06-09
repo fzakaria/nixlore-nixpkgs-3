@@ -1,30 +1,27 @@
-From: "xxxserxxx" <xxxserxxx@users.noreply.github.com>
+From: "Phlogistique" <Phlogistique@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update upstream gotop package
-Date: Mon, 08 Jun 2020 16:11:36 +0000
-Message-ID: <81560.c640726262@nixpkgs.nixlore.dev>
-In-Reply-To: <81560@nixpkgs.nixlore.dev>
-References: <81560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonic-pi: 3.1.0 -> 3.2.0
+Date: Tue, 09 Jun 2020 16:56:41 +0000
+Message-ID: <82043.rc437580205@nixpkgs.nixlore.dev>
+In-Reply-To: <82043.rc391271873@nixpkgs.nixlore.dev>
+References: <82043@nixpkgs.nixlore.dev> <82043.rc391271873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81560#issuecomment-640726262
-X-GitHub-Login: xxxserxxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82043#discussion_r437580205
+X-GitHub-Login: Phlogistique
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam, I released v4.0.0 of gotop.  It's tagged as such.  I'm not sure how all distributions manage this sort of thing so here are some caveats:
+> diff --git a/pkgs/applications/audio/sonic-pi/default.nix b/pkgs/applications/audio/sonic-pi/default.nix
+> @@ -71,17 +67,16 @@ mkDerivation rec {
+> [...]
+>  
+> -      lrelease SonicPi.pro
+> -      qmake SonicPi.pro
+> -
+> -      make
+> +      mkdir build
+> +      pushd build
+> +        cmake -G "Unix Makefiles" ..
 
-1. The command-line arguments changed in a way that is not backwards compatible.  It's equivalent to an API incompatability.
-2. The compilation should change to include building in the version and build date into the executable; I'm no longer manually updating the version string in the source code.  It might look like this:
-
-```
-  BUILDDATE=$(date +%Y%m%dT%H%M%S)
-  go build \
-    -ldflags "-X main.Version=${VERSION} -X main.BuildDate=${BUILDDATE}" \
-    -buildmode=pie \
-    ./cmd/gotop
-```
-
-We build with `pie` on Arch because Arch complains otherwise about relocatable security issues, but whatever is standard for Nix should be used here. `VERSION` should be taken from the package version -- gotop versions are prefixed with a `v` e.g. `v4.0.0`.
-
-Thank you
+Wait, what? That breaks my understanding of Nix.
