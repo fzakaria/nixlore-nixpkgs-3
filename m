@@ -1,15 +1,15 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "masaeedu" <masaeedu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spyder: withPackages passthru for python console (closes #70986)
-Date: Tue, 02 Jun 2020 13:46:05 +0000
-Message-ID: <71989.closed.1591105565@nixpkgs.nixlore.dev>
-In-Reply-To: <71989@nixpkgs.nixlore.dev>
-References: <71989@nixpkgs.nixlore.dev>
+Subject: Re: `nix-channel --update && nix-env -u` caused one package to be replaced with another identically named one
+Date: Tue, 09 Jun 2020 18:30:20 +0000
+Message-ID: <71682.c641494651@nixpkgs.nixlore.dev>
+In-Reply-To: <71682@nixpkgs.nixlore.dev>
+References: <71682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71989
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71682#issuecomment-641494651
+X-GitHub-Login: masaeedu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is still important to me.
