@@ -1,22 +1,17 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: fix kernel config options
-Date: Tue, 09 Jun 2020 10:30:12 +0000
-Message-ID: <88946.rc437307565@nixpkgs.nixlore.dev>
-In-Reply-To: <88946.rc437208259@nixpkgs.nixlore.dev>
-References: <88946@nixpkgs.nixlore.dev> <88946.rc437208259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd: 6.6.4p1 -> 6.7.0p1
+Date: Tue, 09 Jun 2020 13:56:55 +0000
+Message-ID: <88640.c641314206@nixpkgs.nixlore.dev>
+In-Reply-To: <88640@nixpkgs.nixlore.dev>
+References: <88640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#discussion_r437307565
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88640#issuecomment-641314206
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -184,6 +184,7 @@ let
->  
->        # needed for ss
->        INET_DIAG         = yes;
-> +      INET_TCP_DIAG     = yes;
+> I've just asked on the opensmtpd IRC whether that's expected as well as the correct way forward on this matter :)
 
-Done, thanks!
+Have you got any answer?
