@@ -1,15 +1,22 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux: fix kernel config options
-Date: Tue, 09 Jun 2020 10:06:42 +0000
-Message-ID: <88946.c641184701@nixpkgs.nixlore.dev>
-In-Reply-To: <88946@nixpkgs.nixlore.dev>
-References: <88946@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2020 10:14:06 +0000
+Message-ID: <88946.rc437298895@nixpkgs.nixlore.dev>
+In-Reply-To: <88946.rc437208259@nixpkgs.nixlore.dev>
+References: <88946@nixpkgs.nixlore.dev> <88946.rc437208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#issuecomment-641184701
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#discussion_r437298895
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that I didn't intend to fix all kernel config options (or all kernel builds), I just intended to fix some issues I encountered and some issues I noticed on #84032.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -184,6 +184,7 @@ let
+>  
+>        # needed for ss
+>        INET_DIAG         = yes;
+> +      INET_TCP_DIAG     = yes;
+
+We should make `INET_DIAG` a module than.
