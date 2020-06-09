@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux: fix kernel config options
-Date: Tue, 09 Jun 2020 10:17:47 +0000
-Message-ID: <88946.rc437300852@nixpkgs.nixlore.dev>
-In-Reply-To: <88946.patch.bbe71613b6e6@nixpkgs.nixlore.dev>
-References: <88946@nixpkgs.nixlore.dev> <88946.patch.bbe71613b6e6@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2020 10:29:43 +0000
+Message-ID: <88946.c641198107@nixpkgs.nixlore.dev>
+In-Reply-To: <88946@nixpkgs.nixlore.dev>
+References: <88946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#discussion_r437300852
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88946#issuecomment-641198107
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -184,6 +184,7 @@ let
->  
->        # needed for ss
->        INET_DIAG         = yes;
-> +      INET_TCP_DIAG     = yes;
-
-```suggestion
-      INET_DIAG         = module;
-      INET_TCP_DIAG     = module;
-```
+I don't understand what happened, I didn't request any reviews, I only force pushed the branch...
