@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Deprecate packageOverrides
-Date: Sun, 07 Jun 2020 12:10:49 +0000
-Message-ID: <43560.c640208595@nixpkgs.nixlore.dev>
-In-Reply-To: <43560@nixpkgs.nixlore.dev>
-References: <43560@nixpkgs.nixlore.dev>
+Subject: Re: Add missing licenses
+Date: Tue, 09 Jun 2020 19:04:56 +0000
+Message-ID: <43716.c641511922@nixpkgs.nixlore.dev>
+In-Reply-To: <43716@nixpkgs.nixlore.dev>
+References: <43716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43560#issuecomment-640208595
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-641511922
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-are-overlays-better-than-pkgoverrides/7052/12
+Xpra can be removed from this list as it has been addressed.
