@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtc: 1.5.1 -> 1.6.0
-Date: Tue, 09 Jun 2020 04:54:39 +0000
-Message-ID: <88876.merged.1591678479@nixpkgs.nixlore.dev>
-In-Reply-To: <88876@nixpkgs.nixlore.dev>
-References: <88876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphql_ppx: init at 0.7.1
+Date: Tue, 09 Jun 2020 06:56:19 +0000
+Message-ID: <88931.merged.1591685779@nixpkgs.nixlore.dev>
+In-Reply-To: <88931@nixpkgs.nixlore.dev>
+References: <88931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88876
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88931
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f00dcf491432188dea261865cf0b0cfb787e725.
+Merged into master as 115b7d92b8c99af419e760ba45dfcda38f61d2a2.
