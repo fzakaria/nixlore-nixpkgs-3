@@ -1,12 +1,12 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-server: init at 3.4.1
-Date: Tue, 09 Jun 2020 05:39:30 +0000
-Message-ID: <87258.rc437148929@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2020 05:42:36 +0000
+Message-ID: <87258.rc437149898@nixpkgs.nixlore.dev>
 In-Reply-To: <87258.rc432668687@nixpkgs.nixlore.dev>
 References: <87258@nixpkgs.nixlore.dev> <87258.rc432668687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87258#discussion_r437148929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87258#discussion_r437149898
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ nodejs yarn python pkgconfig zip makeWrapper git rsync ];
 
-But it looks like it builds with python3 just fine, why do we need to use python2 for building then?
+I decided to let it build with python3, as this is only build time dependency, so there should be no issues in runtime, and as long as it builds fine and works fine it's fine for me. Idk what issues vscode has with python3 or if documentation is up to date, but it works fine for us. If there are any issues in the future we can still switch it to python2.
