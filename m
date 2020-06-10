@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.XMLRPCLite: init at 0.717
-Date: Wed, 10 Jun 2020 01:10:17 +0000
-Message-ID: <86780.merged.1591751417@nixpkgs.nixlore.dev>
-In-Reply-To: <86780@nixpkgs.nixlore.dev>
-References: <86780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages: init he and escape-string-regexp
+Date: Wed, 10 Jun 2020 03:52:18 +0000
+Message-ID: <86773.c641704125@nixpkgs.nixlore.dev>
+In-Reply-To: <86773@nixpkgs.nixlore.dev>
+References: <86773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86780
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86773#issuecomment-641704125
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15b098b2a81d2af12130f96cafc465e9ed0e14ab.
+Is it possible to get this merged, please?
