@@ -1,15 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "katsar0v" <katsar0v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 83: parallel-3.2.2.0-r1.cabal: 2 advisories
-Date: Wed, 10 Jun 2020 14:54:01 +0000
-Message-ID: <79728.closed.1591800841@nixpkgs.nixlore.dev>
-In-Reply-To: <79728@nixpkgs.nixlore.dev>
-References: <79728@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us can't change pulseaudio sinks
+Date: Wed, 10 Jun 2020 17:49:51 +0000
+Message-ID: <80042.c642163415@nixpkgs.nixlore.dev>
+In-Reply-To: <80042@nixpkgs.nixlore.dev>
+References: <80042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79728
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80042#issuecomment-642163415
+X-GitHub-Login: katsar0v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+![image](https://user-images.githubusercontent.com/7236157/84301070-83cb5e80-ab53-11ea-941e-55a7c91a8bad.png)
+
+I still cannot change sinks in pulseaudio. Any idea why? I want to put a monitor on other device
