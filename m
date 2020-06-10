@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default integer size in Fortran
-Date: Tue, 09 Jun 2020 17:40:29 +0000
-Message-ID: <35208.c641468908@nixpkgs.nixlore.dev>
-In-Reply-To: <35208@nixpkgs.nixlore.dev>
-References: <35208@nixpkgs.nixlore.dev>
+Subject: Re: haskell-modules/lib: rename doJailbreak
+Date: Wed, 10 Jun 2020 05:51:27 +0000
+Message-ID: <35278.c641738817@nixpkgs.nixlore.dev>
+In-Reply-To: <35278@nixpkgs.nixlore.dev>
+References: <35278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35208#issuecomment-641468908
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35278#issuecomment-641738817
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That actually seems to solve the problem on `master`, not that I exactly understand how. I suppose the "fix" that may be in order here is to make `opencv` use `openblasCompat` on the stable branches.
+Yup, still important. Only nixpkgs uses the word 'jailbreak' to mean ignoring Cabal version bounds. Cabal itself uses `--allow-newer` and `--allow-older`.
+
+I also don't see "jailbreak" in the nixpkgs manual, so we should document it (or whatever better name is used).
