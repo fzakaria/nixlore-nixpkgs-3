@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "tolbrino" <tolbrino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 0.16.0 -> 0.17.1
-Date: Tue, 09 Jun 2020 23:12:55 +0000
-Message-ID: <87638.c641628090@nixpkgs.nixlore.dev>
-In-Reply-To: <87638@nixpkgs.nixlore.dev>
-References: <87638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR23: init at 23.0.2
+Date: Wed, 10 Jun 2020 13:13:08 +0000
+Message-ID: <87738.c641999282@nixpkgs.nixlore.dev>
+In-Reply-To: <87738@nixpkgs.nixlore.dev>
+References: <87738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87638#issuecomment-641628090
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87738#issuecomment-641999282
+X-GitHub-Login: tolbrino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HuwCampbell 
-0.17.1 was building on darwin at some point: https://hydra.nixos.org/build/119292492
-Let's wait for apache/arrow#7388
+@cw789 bump
