@@ -1,15 +1,25 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Refactor Synapse plugins, add matrix-synapse-pam
-Date: Tue, 09 Jun 2020 21:54:55 +0000
-Message-ID: <70327.merged.1591739695@nixpkgs.nixlore.dev>
-In-Reply-To: <70327@nixpkgs.nixlore.dev>
-References: <70327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zeronet/merkle, nixos/zeronet master -> release-19.09
+Date: Wed, 10 Jun 2020 19:10:05 +0000
+Message-ID: <70383.c642202261@nixpkgs.nixlore.dev>
+In-Reply-To: <70383@nixpkgs.nixlore.dev>
+References: <70383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70327
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70383#issuecomment-642202261
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9494fdeeb323e3f969eaab717dd9b9d6b7524378.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
