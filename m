@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cryptic error message from freebsd trivial-bootstrap.sh
-Date: Fri, 05 Jun 2020 15:39:15 +0000
-Message-ID: <15683.closed.1591371555@nixpkgs.nixlore.dev>
-In-Reply-To: <15683@nixpkgs.nixlore.dev>
-References: <15683@nixpkgs.nixlore.dev>
+Subject: Re: Guided installer
+Date: Wed, 10 Jun 2020 23:56:53 +0000
+Message-ID: <15573.c642326404@nixpkgs.nixlore.dev>
+In-Reply-To: <15573@nixpkgs.nixlore.dev>
+References: <15573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15683
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15573#issuecomment-642326404
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+still needed to make nixos more accessible
