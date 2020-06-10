@@ -1,15 +1,15 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "LEXUGE" <LEXUGE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.vimPlugins.youcompleteme fails to start server
-Date: Mon, 08 Jun 2020 03:49:52 +0000
-Message-ID: <83977.c640348328@nixpkgs.nixlore.dev>
-In-Reply-To: <83977@nixpkgs.nixlore.dev>
-References: <83977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] session-desktop: init at 1.0.8
+Date: Wed, 10 Jun 2020 02:54:52 +0000
+Message-ID: <83698.c641688983@nixpkgs.nixlore.dev>
+In-Reply-To: <83698@nixpkgs.nixlore.dev>
+References: <83698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83977#issuecomment-640348328
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83698#issuecomment-641688983
+X-GitHub-Login: LEXUGE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe the issue is the library is not added to the `PYTHONPATH` because ycmd is built with the generic `mkDerivation` rather than `buildPythonPackage`.
+Any update here?
