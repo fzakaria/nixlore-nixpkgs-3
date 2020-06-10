@@ -1,21 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway-contrib: init with grimshot and inactive-windows-transparency
-Date: Wed, 10 Jun 2020 19:51:55 +0000
-Message-ID: <88577.r428371354@nixpkgs.nixlore.dev>
-In-Reply-To: <88577@nixpkgs.nixlore.dev>
-References: <88577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postfix: 3.4.10 -> 3.4.12 -> 3.5.2
+Date: Wed, 10 Jun 2020 22:38:29 +0000
+Message-ID: <88972.c642304037@nixpkgs.nixlore.dev>
+In-Reply-To: <88972@nixpkgs.nixlore.dev>
+References: <88972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88577#pullrequestreview-428371354
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88972#issuecomment-642304037
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks! Successfully tested this locally.
-
-I left two minor comments, but those are definitely not supposed to keep this PR from getting merged :)
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+cc @peti
