@@ -1,15 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python2Packages.nixpart0 doesn't build
-Date: Wed, 10 Jun 2020 14:39:36 +0000
-Message-ID: <86403.closed.1591799976@nixpkgs.nixlore.dev>
-In-Reply-To: <86403@nixpkgs.nixlore.dev>
-References: <86403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/virtualbox-guest: support VMSVGA graphics adapter
+Date: Wed, 10 Jun 2020 22:11:05 +0000
+Message-ID: <86473.c642294146@nixpkgs.nixlore.dev>
+In-Reply-To: <86473@nixpkgs.nixlore.dev>
+References: <86473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86403
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86473#issuecomment-642294146
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-20-03-virtualbox-screen-doesnt-resize-and-crops-part-of-the-viewport/7539/4
