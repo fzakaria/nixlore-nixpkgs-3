@@ -1,17 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/mysql: enable sandbox mode
-Date: Wed, 10 Jun 2020 01:39:10 +0000
-Message-ID: <87833.r427648507@nixpkgs.nixlore.dev>
-In-Reply-To: <87833@nixpkgs.nixlore.dev>
-References: <87833@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2020 04:42:53 +0000
+Message-ID: <87833.rc437856603@nixpkgs.nixlore.dev>
+In-Reply-To: <87833.rc437807582@nixpkgs.nixlore.dev>
+References: <87833@nixpkgs.nixlore.dev> <87833.rc437807582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#pullrequestreview-427648507
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#discussion_r437856603
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -476,6 +473,35 @@ in
+> [...]
+> +          ReadWritePaths = [ cfg.dataDir ];
+> +          # Capabilities
+> +          CapabilityBoundingSet = "";
+> +          # Security
+> +          NoNewPrivileges = true;
+> +          # Sandboxing
+> +          ProtectSystem = "strict";
+> +          ProtectHome = mkDefault true;
 
-Just a couple minor requests, if you don't mind, and then we should merge this ASAP. Thanks for your never ending hard work @Izorkin!
+Service nginx also uses this variant:
+```
+...
+      } // optionalAttrs cfg.enableSandbox {
+        # Sandboxing
+        ProtectSystem = "strict";
+        ProtectHome = mkDefault true;
+...
+```
