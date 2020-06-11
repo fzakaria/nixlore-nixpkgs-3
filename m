@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch p7zip to actively maintained fork
-Date: Thu, 11 Jun 2020 17:15:11 +0000
-Message-ID: <88147.closed.1591895711@nixpkgs.nixlore.dev>
-In-Reply-To: <88147@nixpkgs.nixlore.dev>
-References: <88147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Some systemd fixes revolving dbus and socket activation of systemd services
+Date: Thu, 11 Jun 2020 18:49:32 +0000
+Message-ID: <88158.c642866063@nixpkgs.nixlore.dev>
+In-Reply-To: <88158@nixpkgs.nixlore.dev>
+References: <88158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88147
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88158#issuecomment-642866063
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@arianvp can you address the changes requested in this PR?
+
+As https://github.com/NixOS/nixpkgs/pull/89064#issuecomment-636756210 hasn't received any feedback, I propose merging this one first, and then doing #89064 later.
