@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkp224o: 1.4.0 -> 1.5.0
-Date: Thu, 11 Jun 2020 05:46:50 +0000
-Message-ID: <88836.reopened.1591854410@nixpkgs.nixlore.dev>
-In-Reply-To: <88836@nixpkgs.nixlore.dev>
-References: <88836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libksba: 1.3.5 -> 1.4.0
+Date: Thu, 11 Jun 2020 05:50:46 +0000
+Message-ID: <88580.reopened.1591854646@nixpkgs.nixlore.dev>
+In-Reply-To: <88580@nixpkgs.nixlore.dev>
+References: <88580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88580
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
