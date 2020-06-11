@@ -1,13 +1,13 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fverb: init at unstable-2020-06-09
-Date: Tue, 09 Jun 2020 19:10:23 +0000
-Message-ID: <85776.rc437657474@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2020 06:35:10 +0000
+Message-ID: <85776.rc438571324@nixpkgs.nixlore.dev>
 In-Reply-To: <85776.rc429536230@nixpkgs.nixlore.dev>
 References: <85776@nixpkgs.nixlore.dev> <85776.rc429536230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85776#discussion_r437657474
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85776#discussion_r438571324
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +  # no release yet:
 > +  version = "unstable-2020-04-04";
 
-As discussed in that issue, it was not a release.
-I have updated to the latest commit now.
+> Do you know why some packages need ...
 
-Slightly related, because te new version has a makefile: https://github.com/jpcima/fverb/issues/4#issuecomment-641498128:
-Do you know why some packages need
-``  makeFlags = [ "PREFIX=$out" ];`` and some need ``  makeFlags = [ "PREFIX=${placeholder "out"}" ];``?
-Most packages don't need any of that, because nix sets PREFIX automatically, iiuc.
+It's likely that all of the options will work for these packages. The difference is a subtlety:
+
+- `PREFIX=$out` is interpreted by the shell, thanks to the fact that `$out` is an environmental variable available during the build.
+- `${placeholder "out"}` is evaluated by Nix it self, during the evaluation of all strings in the arguments of `mkDerivation`.
+- `PREFIX=$(out)` (you didn't list this option) is evaluated by `make`, and it works thanks to the fact that `$out` is an environmental variable available during build.
+
+> Most packages don't need any of that, because nix sets PREFIX automatically
+
+I don't know why is that, but it's a bit common to do that.
