@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tessera: 0.10.2 -> 0.10.4
-Date: Thu, 11 Jun 2020 04:57:02 +0000
-Message-ID: <84790.closed.1591851422@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2020 05:13:49 +0000
+Message-ID: <84790.reopened.1591852429@nixpkgs.nixlore.dev>
 In-Reply-To: <84790@nixpkgs.nixlore.dev>
 References: <84790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84790
-X-GitHub-Login: r-ryantm
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
