@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ppx_tools_versioned: 5.3.0 -> 5.4.0
-Date: Thu, 11 Jun 2020 04:56:00 +0000
-Message-ID: <88930.closed.1591851360@nixpkgs.nixlore.dev>
-In-Reply-To: <88930@nixpkgs.nixlore.dev>
-References: <88930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencc: 1.0.6 -> 1.1.0
+Date: Thu, 11 Jun 2020 04:56:05 +0000
+Message-ID: <88647.closed.1591851365@nixpkgs.nixlore.dev>
+In-Reply-To: <88647@nixpkgs.nixlore.dev>
+References: <88647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88647
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
