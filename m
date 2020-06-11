@@ -1,15 +1,15 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/containers: custom network namespaces
-Date: Wed, 10 Jun 2020 18:51:58 +0000
-Message-ID: <71328.c642194073@nixpkgs.nixlore.dev>
-In-Reply-To: <71328@nixpkgs.nixlore.dev>
-References: <71328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-common: 0.3.11 -> 0.4.12
+Date: Thu, 11 Jun 2020 04:53:51 +0000
+Message-ID: <71493.closed.1591851231@nixpkgs.nixlore.dev>
+In-Reply-To: <71493@nixpkgs.nixlore.dev>
+References: <71493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#issuecomment-642194073
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71493
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started using this as well, everything works as advertised on 20.03. Wouldn't mind getting this functionality merged at some point.
+Closed without merging.
