@@ -1,15 +1,17 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-common: 0.3.11 -> 0.4.12
-Date: Thu, 11 Jun 2020 04:53:51 +0000
-Message-ID: <71493.closed.1591851231@nixpkgs.nixlore.dev>
-In-Reply-To: <71493@nixpkgs.nixlore.dev>
-References: <71493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/containers: custom network namespaces
+Date: Thu, 11 Jun 2020 14:30:07 +0000
+Message-ID: <71328.c642696194@nixpkgs.nixlore.dev>
+In-Reply-To: <71328@nixpkgs.nixlore.dev>
+References: <71328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71493
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#issuecomment-642696194
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I would like to see this land too, it's been way too long and it's already shown itself to be useful to several people.
+
+One day networkd [will support](https://github.com/systemd/systemd/pull/14915) this usecase natively, we will remove scripted networking and everything will be simpler. But that day is not here yet, and I see no reason not to incrementally improve the status quo, when we can.
