@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] super-productivity: 1.10.45 -> 5.3.5
-Date: Thu, 11 Jun 2020 04:56:55 +0000
-Message-ID: <79472.closed.1591851415@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2020 05:15:36 +0000
+Message-ID: <79472.reopened.1591852536@nixpkgs.nixlore.dev>
 In-Reply-To: <79472@nixpkgs.nixlore.dev>
 References: <79472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79472
-X-GitHub-Login: r-ryantm
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
