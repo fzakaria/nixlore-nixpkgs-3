@@ -1,28 +1,30 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] netcdf4:init at 1.5.1.2
-Date: Thu, 11 Jun 2020 17:59:39 +0000
-Message-ID: <67338.rc438973084@nixpkgs.nixlore.dev>
-In-Reply-To: <67338.rc318167076@nixpkgs.nixlore.dev>
-References: <67338@nixpkgs.nixlore.dev> <67338.rc318167076@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2020 18:00:16 +0000
+Message-ID: <67338.rc438973425@nixpkgs.nixlore.dev>
+In-Reply-To: <67338.patch.7aca1fc852e2@nixpkgs.nixlore.dev>
+References: <67338@nixpkgs.nixlore.dev> <67338.patch.7aca1fc852e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#discussion_r438973084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#discussion_r438973425
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
-> @@ -1,50 +1,73 @@
->  { stdenv, buildPythonPackage, fetchPypi, isPyPy, pytest
-> -, numpy, zlib, netcdf, hdf5, curl, libjpeg, cython, cftime
-> -}:
-> -buildPythonPackage rec {
-> -  pname = "netCDF4";
-> -  version = "1.5.1.2";
-> +, numpy, zlib, netcdf, hdf5, curl, libjpeg, cython, cftime 
-> +,mpi4py ? null, openssh ? null}:
+> @@ -26,21 +39,30 @@ buildPythonPackage rec {
+> [...]
+> +  HDF5_DIR= lib.getDev hdf5;
+> +  NETCDF4_DIR="${netcdf}";
+> +  CURL_DIR="${curl.dev}";
+> +  JPEG_DIR="${libjpeg.dev}";
+> +  
+> +  passthru = {
+> +    mpiSupport = mpiSupport;
+> +    inherit mpi;
 
 ```suggestion
-, mpi4py ? null, openssh ? null }:
+    inherit mpi mpiSupport;
 ```
+and remove previous line
