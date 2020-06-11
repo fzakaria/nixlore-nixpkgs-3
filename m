@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilda: 1.5.1 -> 1.5.2
-Date: Thu, 11 Jun 2020 05:14:01 +0000
-Message-ID: <89046.reopened.1591852441@nixpkgs.nixlore.dev>
-In-Reply-To: <89046@nixpkgs.nixlore.dev>
-References: <89046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 15.2.2756 -> 15.5.6
+Date: Thu, 11 Jun 2020 05:14:18 +0000
+Message-ID: <89031.reopened.1591852458@nixpkgs.nixlore.dev>
+In-Reply-To: <89031@nixpkgs.nixlore.dev>
+References: <89031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89031
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
