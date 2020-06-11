@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fverb: init at unstable-2020-06-09
-Date: Thu, 11 Jun 2020 06:35:10 +0000
-Message-ID: <85776.rc438571324@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2020 07:02:48 +0000
+Message-ID: <85776.rc438582374@nixpkgs.nixlore.dev>
 In-Reply-To: <85776.rc429536230@nixpkgs.nixlore.dev>
 References: <85776@nixpkgs.nixlore.dev> <85776.rc429536230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85776#discussion_r438571324
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85776#discussion_r438582374
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +  # no release yet:
 > +  version = "unstable-2020-04-04";
 
-> Do you know why some packages need ...
+Thanks for explaining.
 
-It's likely that all of the options will work for these packages. The difference is a subtlety:
+> It's likely that all of the options will work for these packages. 
 
-- `PREFIX=$out` is interpreted by the shell, thanks to the fact that `$out` is an environmental variable available during the build.
-- `${placeholder "out"}` is evaluated by Nix it self, during the evaluation of all strings in the arguments of `mkDerivation`.
-- `PREFIX=$(out)` (you didn't list this option) is evaluated by `make`, and it works thanks to the fact that `$out` is an environmental variable available during build.
+No, that is not the case, for example this package did not work with the first option you listed.
 
-> Most packages don't need any of that, because nix sets PREFIX automatically
+> I don't know why is that, but it's a bit common to do that.
 
-I don't know why is that, but it's a bit common to do that.
+Not sure if I understand. You mean you don't know why some packages do and some don't need PREFIX to be set manually?
+Yeah, that *is* common, and I don't get it.
