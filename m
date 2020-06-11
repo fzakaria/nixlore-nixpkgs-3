@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tesseract: 3.05.00 -> 4.1.1
-Date: Thu, 11 Jun 2020 04:57:03 +0000
-Message-ID: <78533.closed.1591851423@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2020 05:13:55 +0000
+Message-ID: <78533.reopened.1591852435@nixpkgs.nixlore.dev>
 In-Reply-To: <78533@nixpkgs.nixlore.dev>
 References: <78533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78533
-X-GitHub-Login: r-ryantm
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
