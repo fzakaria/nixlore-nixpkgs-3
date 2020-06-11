@@ -1,19 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkp224o: 1.4.0 -> 1.5.0
-Date: Thu, 11 Jun 2020 09:03:52 +0000
-Message-ID: <88836.r428725719@nixpkgs.nixlore.dev>
-In-Reply-To: <88836@nixpkgs.nixlore.dev>
-References: <88836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] munt: 2.3.0 -> 2.4.0
+Date: Thu, 11 Jun 2020 09:08:37 +0000
+Message-ID: <89008.c642518122@nixpkgs.nixlore.dev>
+In-Reply-To: <89008@nixpkgs.nixlore.dev>
+References: <89008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88836#pullrequestreview-428725719
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89008#issuecomment-642518122
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tested OK
-
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/182
