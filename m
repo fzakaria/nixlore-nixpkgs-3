@@ -1,25 +1,22 @@
-From: "jhthorsen" <jhthorsen@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] convos: init at 4.22
-Date: Wed, 10 Jun 2020 22:40:23 +0000
-Message-ID: <88940.rc438446256@nixpkgs.nixlore.dev>
-In-Reply-To: <88940.patch.497ac5b423d0@nixpkgs.nixlore.dev>
-References: <88940@nixpkgs.nixlore.dev> <88940.patch.497ac5b423d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add proper descriptions to some `settings` option types
+Date: Thu, 11 Jun 2020 04:38:12 +0000
+Message-ID: <88828.rc438538270@nixpkgs.nixlore.dev>
+In-Reply-To: <88828.patch.fef8ffd55582@nixpkgs.nixlore.dev>
+References: <88828@nixpkgs.nixlore.dev> <88828.patch.fef8ffd55582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88940#discussion_r438446256
-X-GitHub-Login: jhthorsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88828#discussion_r438538270
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
-> @@ -0,0 +1,61 @@
-> +{ stdenv, fetchFromGitHub, perl, perlPackages, shortenPerlShebang, makeWrapper }:
-> +
-> +with stdenv.lib;
-> +
-> +perlPackages.buildPerlPackage rec {
-> +  pname = "convos";
-> +  version = "4.18";
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -583,6 +583,9 @@ rec {
+>        functor = (defaultFunctor name) // { wrapped = [ t1 t2 ]; };
+>      };
+>  
+> +    oneOrMore = t: either t (listOf t)
 
-Thanks for the reply! 4.18 was not a good release though. Can you bump it to 4.19?
+Data point: I expected oneOrMore to be 'listOf t' with minimum list length of 1, not two "separate" types.
