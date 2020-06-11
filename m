@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libmilter: fix compilation on Darwin
-Date: Thu, 11 Jun 2020 15:59:40 +0000
-Message-ID: <88075.merged.1591891180@nixpkgs.nixlore.dev>
-In-Reply-To: <88075@nixpkgs.nixlore.dev>
-References: <88075@nixpkgs.nixlore.dev>
+Subject: Re: Switch p7zip to actively maintained fork
+Date: Thu, 11 Jun 2020 17:15:11 +0000
+Message-ID: <88147.c642819257@nixpkgs.nixlore.dev>
+In-Reply-To: <88147@nixpkgs.nixlore.dev>
+References: <88147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88075
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88147#issuecomment-642819257
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d659f968ba32395c7e2fce3b87b3047c7efd8d03.
+Let's hope everything goes well…
