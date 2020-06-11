@@ -1,32 +1,29 @@
-From: "mamueller" <mamueller@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] netcdf4:init at 1.5.1.2
-Date: Thu, 11 Jun 2020 12:30:01 +0000
-Message-ID: <67338.rc438746622@nixpkgs.nixlore.dev>
-In-Reply-To: <67338.rc432241685@nixpkgs.nixlore.dev>
-References: <67338@nixpkgs.nixlore.dev> <67338.rc432241685@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2020 17:58:05 +0000
+Message-ID: <67338.rc438972262@nixpkgs.nixlore.dev>
+In-Reply-To: <67338.patch.7aca1fc852e2@nixpkgs.nixlore.dev>
+References: <67338@nixpkgs.nixlore.dev> <67338.patch.7aca1fc852e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#discussion_r438746622
-X-GitHub-Login: mamueller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#discussion_r438972262
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/netcdf4/skipDapTest.patch b/pkgs/development/python-modules/netcdf4/skipDapTest.patch
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
+> @@ -1,21 +1,34 @@
 > [...]
-> ++ netCDF4/_netCDF4.c
-> +  netCDF4/_netCDF4.pyx
-> +  netCDF4/utils.py
-> +  netCDF4.egg-info/PKG-INFO
-> +Only in netCDF4-1.5.3.new: nix_run_setup
-> +Only in netCDF4-1.5.3.new/test: __pycache__
-> +diff -cr netCDF4-1.5.3/test/tst_dap.py netCDF4-1.5.3.new/test/tst_dap.py
-> +*** netCDF4-1.5.3/test/tst_dap.py	2019-10-21 18:38:12.000000000 +0200
+> +  
+>    src = fetchPypi {
+>      inherit pname version;
+>      sha256 = "2a3ca855848f4bbf07fac366da77a681fcead18c0a8813d91d46302f562dc3be";
+>    };
+>  
+> -  checkInputs = [ pytest ];
+> +  checkInputs = [ netcdf numpy ] ++(if mpiSupport then [ mpi4py openssh ] else []);
 
-Sorry to bother you.
-I am not sure how to proceed. I think I have incorporated everything that had been demanded.
-I would like to finish this.
-Is there something still blocking?
-Thanks in advance 
-Markus
+```suggestion
+  checkInputs = [ netcdf numpy ] ++ lib.optionals mpiSupport [ mpi4py openssh ];
+```
