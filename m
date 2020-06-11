@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opera: 67.0.3575.31 -> 68.0.3618.63
-Date: Thu, 11 Jun 2020 05:38:10 +0000
-Message-ID: <87049.reopened.1591853890@nixpkgs.nixlore.dev>
-In-Reply-To: <87049@nixpkgs.nixlore.dev>
-References: <87049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.3.13 -> 2.4.1
+Date: Thu, 11 Jun 2020 05:40:28 +0000
+Message-ID: <86707.reopened.1591854028@nixpkgs.nixlore.dev>
+In-Reply-To: <86707@nixpkgs.nixlore.dev>
+References: <86707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86707
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
