@@ -1,15 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geonkick: init at 2.3.3
-Date: Thu, 11 Jun 2020 10:59:29 +0000
-Message-ID: <82442.c642570951@nixpkgs.nixlore.dev>
-In-Reply-To: <82442@nixpkgs.nixlore.dev>
-References: <82442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: init at 2020.Q2.5
+Date: Thu, 11 Jun 2020 13:59:01 +0000
+Message-ID: <82305.c642672439@nixpkgs.nixlore.dev>
+In-Reply-To: <82305@nixpkgs.nixlore.dev>
+References: <82305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82442#issuecomment-642570951
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82305#issuecomment-642672439
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut @doronbehar @jtojnar Any comments on https://github.com/iurie-sw/geonkick/issues/87?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/packaging-amdvlk/4795/5
