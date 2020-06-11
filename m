@@ -1,27 +1,16 @@
 From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] geonkick: init at 2.3.3
-Date: Thu, 11 Jun 2020 15:15:33 +0000
-Message-ID: <82442.rc438861314@nixpkgs.nixlore.dev>
-In-Reply-To: <82442.rc438830281@nixpkgs.nixlore.dev>
-References: <82442@nixpkgs.nixlore.dev> <82442.rc438830281@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2020 16:39:46 +0000
+Message-ID: <82442.c642797949@nixpkgs.nixlore.dev>
+In-Reply-To: <82442@nixpkgs.nixlore.dev>
+References: <82442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82442#discussion_r438861314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82442#issuecomment-642797949
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/geonkick/default.nix b/pkgs/applications/audio/geonkick/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    sha256 = "0nb0q4pysgxpsm0zn5xgmb9xg2573pl8vx3b7q8pn8hr4pxrh8y2";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake pkgconfig ];
-> +
-> +  buildInputs = [ redkite libsndfile rapidjson libjack2 lv2 libX11 cairo ];
-> +
-> +  enableParallelBuilding = true;
-
-Thanks, all done.
+I don't understand the error grahamcofborg-eval is giving.
+Can someone explain?
