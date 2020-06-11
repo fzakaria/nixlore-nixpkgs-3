@@ -1,19 +1,25 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (nixos-install & nixos-enter) Chroot cannot resolve dns names
-Date: Mon, 08 Jun 2020 23:19:48 +0000
-Message-ID: <39665.c640937077@nixpkgs.nixlore.dev>
-In-Reply-To: <39665@nixpkgs.nixlore.dev>
-References: <39665@nixpkgs.nixlore.dev>
+Subject: Re: Remove duplicate packages from `nix-env -qa`
+Date: Thu, 11 Jun 2020 23:24:33 +0000
+Message-ID: <39563.c642979141@nixpkgs.nixlore.dev>
+In-Reply-To: <39563@nixpkgs.nixlore.dev>
+References: <39563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39665#issuecomment-640937077
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39563#issuecomment-642979141
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me.
+Thank you for your contributions.
 
-I confirm that this is still broken as of 20.03.2102.e2bb73ce5f7
+This has been automatically marked as stale because it has had no activity for 180 days.
 
-![39665-20 03 2102 e2bb73ce5f7](https://user-images.githubusercontent.com/1118859/84089394-b5052c80-a9a3-11ea-9bd0-168101f28820.png)
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
