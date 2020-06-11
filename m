@@ -1,19 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fverb: init at unstable-2020-06-09
-Date: Thu, 11 Jun 2020 12:40:27 +0000
-Message-ID: <85776.c642617230@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2020 12:53:35 +0000
+Message-ID: <85776.c642626987@nixpkgs.nixlore.dev>
 In-Reply-To: <85776@nixpkgs.nixlore.dev>
 References: <85776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85776#issuecomment-642617230
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85776#issuecomment-642626987
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Convention is to write dates as YYYY-MM-DD
+@drewrisinger drew All done!
+@doronbehar lol!
 
-Nice catch!
-
-![](https://imgs.xkcd.com/comics/iso_8601.png)
+If you are interested, I have [a bunch of other, mostly audio related, PR's](https://github.com/NixOS/nixpkgs/pulls/magnetophon) open!  ;)
