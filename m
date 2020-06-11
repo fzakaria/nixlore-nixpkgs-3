@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] munt: 2.3.0 -> 2.4.0
-Date: Thu, 11 Jun 2020 09:08:37 +0000
-Message-ID: <89008.c642518122@nixpkgs.nixlore.dev>
-In-Reply-To: <89008@nixpkgs.nixlore.dev>
-References: <89008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] convos: init at 4.22
+Date: Thu, 11 Jun 2020 11:05:46 +0000
+Message-ID: <88940.rc438707751@nixpkgs.nixlore.dev>
+In-Reply-To: <88940.patch.042a2d8bafe4@nixpkgs.nixlore.dev>
+References: <88940@nixpkgs.nixlore.dev> <88940.patch.042a2d8bafe4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89008#issuecomment-642518122
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88940#discussion_r438707751
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/web-apps/convos.nix b/nixos/modules/services/web-apps/convos.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.convos = {
+> +      description = "Convos Service";
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "networking.target" ];
+> +      serviceConfig = {
+> +        User = "convos";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/182
+Does this actually need a permanent user account, or would `DynamicUser` suffice?
