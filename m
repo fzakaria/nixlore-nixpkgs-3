@@ -1,15 +1,15 @@
-From: "theNerd247" <theNerd247@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HTML Reports Still Broken For Gnucash26
-Date: Mon, 08 Jun 2020 18:00:00 +0000
-Message-ID: <37962.closed.1591639200@nixpkgs.nixlore.dev>
-In-Reply-To: <37962@nixpkgs.nixlore.dev>
-References: <37962@nixpkgs.nixlore.dev>
+Subject: Re: non-existent dir inserted in PATH from /etc/profile
+Date: Thu, 11 Jun 2020 07:51:12 +0000
+Message-ID: <37912.c642476772@nixpkgs.nixlore.dev>
+In-Reply-To: <37912@nixpkgs.nixlore.dev>
+References: <37912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37962
-X-GitHub-Login: theNerd247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37912#issuecomment-642476772
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Solved! You need to add `environment.homeBinInPath = true;` to configuration.nix, et voila!
