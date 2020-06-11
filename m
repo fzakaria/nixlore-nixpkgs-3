@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: Add the FQDN and hostname to /etc/hosts
-Date: Fri, 05 Jun 2020 15:02:13 +0000
-Message-ID: <76542.c639550657@nixpkgs.nixlore.dev>
-In-Reply-To: <76542@nixpkgs.nixlore.dev>
-References: <76542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wings: 2.2.4 -> 2.2.5
+Date: Thu, 11 Jun 2020 04:57:13 +0000
+Message-ID: <76457.closed.1591851433@nixpkgs.nixlore.dev>
+In-Reply-To: <76457@nixpkgs.nixlore.dev>
+References: <76457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76542#issuecomment-639550657
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76457
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been such a long time &ndash; I'm puzzled why it hasn't been addressed upstream.
+Closed without merging.
