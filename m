@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.ijson: 2.6.1 -> 3.0.3
-Date: Thu, 11 Jun 2020 05:22:34 +0000
-Message-ID: <87320.reopened.1591852954@nixpkgs.nixlore.dev>
-In-Reply-To: <87320@nixpkgs.nixlore.dev>
-References: <87320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.dropbox: 9.5.0 -> 10.1.1
+Date: Thu, 11 Jun 2020 05:22:41 +0000
+Message-ID: <87315.reopened.1591852961@nixpkgs.nixlore.dev>
+In-Reply-To: <87315@nixpkgs.nixlore.dev>
+References: <87315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87315
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
