@@ -1,19 +1,24 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modprobe: Fix modprobe configuration manpage link
-Date: Thu, 11 Jun 2020 21:25:07 +0000
-Message-ID: <81224.r429299308@nixpkgs.nixlore.dev>
-In-Reply-To: <81224@nixpkgs.nixlore.dev>
-References: <81224@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_unreproducible_python3.7_binaries_refer_to_/build/pip-unpac?= =?utf-8?q?ked-wheel-=E2=80=8Bj79n=5F99h?=
+Date: Fri, 12 Jun 2020 19:10:47 +0000
+Message-ID: <81441.c643440047@nixpkgs.nixlore.dev>
+In-Reply-To: <81441@nixpkgs.nixlore.dev>
+References: <81441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81224#pullrequestreview-429299308
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81441#issuecomment-643440047
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks
-
-Reviewed-by: hax404 <hax404@users.noreply.github.com>
+Looks like this would be a long time before it would be fixed upstream.
+Maybe we should just add something like this for `buildPythonPackage` for the time being?
+```
+# putting this in postCheck doesn't work 
+postFixup = ''
+  for pycache in $(find $out -name __pycache__) ; do
+    rm -fr ''${pycache}
+  done
+'';
+```
