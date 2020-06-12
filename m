@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RocketPuppy" <RocketPuppy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] glibc: 2.30 -> 2.31
-Date: Thu, 11 Jun 2020 08:13:50 +0000
-Message-ID: <79391.c642488275@nixpkgs.nixlore.dev>
-In-Reply-To: <79391@nixpkgs.nixlore.dev>
-References: <79391@nixpkgs.nixlore.dev>
+Subject: Re: Squib: Board Game Prototyping DSL in Ruby
+Date: Fri, 12 Jun 2020 02:31:27 +0000
+Message-ID: <79157.c643030485@nixpkgs.nixlore.dev>
+In-Reply-To: <79157@nixpkgs.nixlore.dev>
+References: <79157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79391#issuecomment-642488275
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79157#issuecomment-643030485
+X-GitHub-Login: RocketPuppy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto `staging-next` for now to make testing with Hydra easier.
+Based on https://github.com/NixOS/nixpkgs/issues/88912 I was able to figure out that all I needed was to have the required libraries in scope. So the solution is pretty simple, just make sure wherever you're going to be running the squib executable or using the ruby library has all of those libraries in scope.
