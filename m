@@ -1,22 +1,15 @@
-From: "kraem" <kraem@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: add enableRemoteAccess option
-Date: Fri, 12 Jun 2020 10:53:36 +0000
-Message-ID: <79559.rc439349108@nixpkgs.nixlore.dev>
-In-Reply-To: <79559.rc436159267@nixpkgs.nixlore.dev>
-References: <79559@nixpkgs.nixlore.dev> <79559.rc436159267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libindicator: Fix indicator path
+Date: Fri, 12 Jun 2020 14:44:53 +0000
+Message-ID: <79832.c643309989@nixpkgs.nixlore.dev>
+In-Reply-To: <79832@nixpkgs.nixlore.dev>
+References: <79832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79559#discussion_r439349108
-X-GitHub-Login: kraem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79832#issuecomment-643309989
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-> @@ -126,11 +188,12 @@ in
->          ''}
->          touch ${stateDir}/dev/random
->          ${pkgs.utillinux}/bin/mount --bind -n /dev/urandom ${stateDir}/dev/random
-> +        ${optionalString cfg.enableRemoteAccess "${pkgs.unbound}/bin/unbound-control-setup -d ${stateDir}"}
-
-Honestly don't know. Saw your new PR, gj :+1:. Keeping this one open til your is merged.
+What's needed for this to be merged?
