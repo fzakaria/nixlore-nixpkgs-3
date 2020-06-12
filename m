@@ -1,27 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] netcdf4:init at 1.5.1.2
-Date: Fri, 12 Jun 2020 13:19:48 +0000
-Message-ID: <67338.rc439413434@nixpkgs.nixlore.dev>
-In-Reply-To: <67338.patch.7aca1fc852e2@nixpkgs.nixlore.dev>
-References: <67338@nixpkgs.nixlore.dev> <67338.patch.7aca1fc852e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Clarifications to NixOS installation steps
+Date: Fri, 12 Jun 2020 15:39:07 +0000
+Message-ID: <67261.c643340588@nixpkgs.nixlore.dev>
+In-Reply-To: <67261@nixpkgs.nixlore.dev>
+References: <67261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#discussion_r439413434
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67261#issuecomment-643340588
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
-> @@ -26,21 +40,29 @@ buildPythonPackage rec {
-> [...]
-> +
-> +  makeFlags = lib.optionals mpiSupport [ "CC=mpicc" "CXX=mpicxx" ];
->  
->    checkPhase = ''
-> -    py.test test/tst_*.py
-> +    cd test
-> +    rm tst_dap.py # does not fail in the nix-shell  
-> +    python -m unittest tst_*.py
+Thank you for your contributions.
 
-`${python.interpreter}` instead of `python`. This is a prerequisite for supporting non-CPython interpreters such as PyPy.
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
