@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "tolbrino" <tolbrino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino: 1.8.9 -> 1.8.12
-Date: Wed, 10 Jun 2020 18:52:19 +0000
-Message-ID: <87614.merged.1591815139@nixpkgs.nixlore.dev>
-In-Reply-To: <87614@nixpkgs.nixlore.dev>
-References: <87614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR23: init at 23.0.2
+Date: Fri, 12 Jun 2020 07:36:08 +0000
+Message-ID: <87738.c643121081@nixpkgs.nixlore.dev>
+In-Reply-To: <87738@nixpkgs.nixlore.dev>
+References: <87738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87614
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87738#issuecomment-643121081
+X-GitHub-Login: tolbrino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cb97c36ae153c8d3d83aa115943a6c4fabbab9d.
+LGTM, `erlangR23` builds fine and projects depending on `erlang` as well, tested on NixOS.
