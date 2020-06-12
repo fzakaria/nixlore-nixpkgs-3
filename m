@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shellFor with callCabal2nix puts all the package's src into the store instead of just package.yaml
-Date: Fri, 12 Jun 2020 18:36:00 +0000
-Message-ID: <86775.c643426506@nixpkgs.nixlore.dev>
-In-Reply-To: <86775@nixpkgs.nixlore.dev>
-References: <86775@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[20.03]_wolfssl:_v4.3.0_=E2=86=92_v4.4.0?=
+Date: Fri, 12 Jun 2020 18:54:23 +0000
+Message-ID: <86999.c643433496@nixpkgs.nixlore.dev>
+In-Reply-To: <86999@nixpkgs.nixlore.dev>
+References: <86999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86775#issuecomment-643426506
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86999#issuecomment-643433496
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm what if as a hack we get rid of the special case if the list only contains one element?
-
-The intent of the filtering is so one can make a sell for multiple packages where one is a dependency of the other, without building any of them, but this problem doesn't arise when there is only 1 package.
+Curl was merged. Is this good to go?
