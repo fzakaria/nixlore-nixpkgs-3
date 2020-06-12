@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] geonkick: init at 2.3.3
-Date: Fri, 12 Jun 2020 12:45:45 +0000
-Message-ID: <82442.rc439396462@nixpkgs.nixlore.dev>
-In-Reply-To: <82442.patch.6239e44edf83@nixpkgs.nixlore.dev>
-References: <82442@nixpkgs.nixlore.dev> <82442.patch.6239e44edf83@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jun 2020 13:03:31 +0000
+Message-ID: <82442.rc439405095@nixpkgs.nixlore.dev>
+In-Reply-To: <82442.rc439396462@nixpkgs.nixlore.dev>
+References: <82442@nixpkgs.nixlore.dev> <82442.rc439396462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82442#discussion_r439396462
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82442#discussion_r439405095
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    description = "A small GUI toolkit";
 > +    license = stdenv.lib.licenses.gpl3;
 
-Readme says GPL 3 but [source code](https://gitlab.com/iurie-sw/redkite/-/blob/7e15627dfd54c748129fe1cff9a4f83f034b1d9a/src/RkContainer.cpp#L9-11) says +. Needs clarification from upstream.
+Good catch!
+Do you always read the source of packages you review?
+
+https://github.com/iurie-sw/redkite/issues/25
