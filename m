@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Lua generate nix packages from luarocks
-Date: Tue, 09 Jun 2020 08:50:08 +0000
-Message-ID: <54978.c641134572@nixpkgs.nixlore.dev>
-In-Reply-To: <54978@nixpkgs.nixlore.dev>
-References: <54978@nixpkgs.nixlore.dev>
+Subject: Re: borgbackup configuration creates borg-repo before filesystems are mounted
+Date: Fri, 12 Jun 2020 02:39:01 +0000
+Message-ID: <54747.c643032337@nixpkgs.nixlore.dev>
+In-Reply-To: <54747@nixpkgs.nixlore.dev>
+References: <54747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54978#issuecomment-641134572
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54747#issuecomment-643032337
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pablo1107 there is https://github.com/NixOS/nixpkgs/pull/55302 that is ready to merge unless someone has suggestions.
+This is, in fact, still important to me, but not quite important for me to actually implement it.
