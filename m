@@ -1,15 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Closure size of musl C++ programs bloated due to location of libstdc++
-Date: Wed, 10 Jun 2020 00:55:06 +0000
-Message-ID: <75476.c641656520@nixpkgs.nixlore.dev>
-In-Reply-To: <75476@nixpkgs.nixlore.dev>
-References: <75476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `lib.strings.intersperse` -> `lib.lists.intersperse`.
+Date: Fri, 12 Jun 2020 08:39:07 +0000
+Message-ID: <75102.c643150670@nixpkgs.nixlore.dev>
+In-Reply-To: <75102@nixpkgs.nixlore.dev>
+References: <75102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75476#issuecomment-641656520
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75102#issuecomment-643150670
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sweet.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
