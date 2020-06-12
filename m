@@ -1,27 +1,18 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geonkick: init at 2.3.3
-Date: Fri, 12 Jun 2020 13:29:47 +0000
-Message-ID: <82442.rc439418792@nixpkgs.nixlore.dev>
-In-Reply-To: <82442.rc439396462@nixpkgs.nixlore.dev>
-References: <82442@nixpkgs.nixlore.dev> <82442.rc439396462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: init at 2020.Q2.5
+Date: Fri, 12 Jun 2020 15:58:40 +0000
+Message-ID: <82305.c643350110@nixpkgs.nixlore.dev>
+In-Reply-To: <82305@nixpkgs.nixlore.dev>
+References: <82305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82442#discussion_r439418792
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82305#issuecomment-643350110
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/redkite/default.nix b/pkgs/development/libraries/redkite/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  buildInputs = [ cairo ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = {
-> +    homepage = "https://gitlab.com/iurie-sw/redkite";
-> +    description = "A small GUI toolkit";
-> +    license = stdenv.lib.licenses.gpl3;
+Hello,
 
-https://github.com/iurie-sw/redkite/issues/25#issuecomment-643269349
+Great work, this works well on my R9 390.
+`vulkan-loader` will find `amd_icd64.json` if I simply add the package to `environment.systemPackages`, but it won't pick it, supposedly because it finds stuff in `/run/opengl-driver` first.
