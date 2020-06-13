@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.nginx.preStart has bad UX
-Date: Sat, 13 Jun 2020 19:46:53 +0000
-Message-ID: <73742.c643669408@nixpkgs.nixlore.dev>
-In-Reply-To: <73742@nixpkgs.nixlore.dev>
-References: <73742@nixpkgs.nixlore.dev>
+Subject: Re: nix utilities not passing command line arguments to derivations that use lib.setFunctionArgs
+Date: Sat, 13 Jun 2020 20:46:53 +0000
+Message-ID: <73765.c643676230@nixpkgs.nixlore.dev>
+In-Reply-To: <73765@nixpkgs.nixlore.dev>
+References: <73765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73742#issuecomment-643669408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73765#issuecomment-643676230
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
