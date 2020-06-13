@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glusterfs >= 3.13 will be missing some installed files
-Date: Thu, 11 Jun 2020 03:10:07 +0000
-Message-ID: <33159.c642378777@nixpkgs.nixlore.dev>
-In-Reply-To: <33159@nixpkgs.nixlore.dev>
-References: <33159@nixpkgs.nixlore.dev>
+Subject: Re: chrootenv: breaks when root contains broken symlink
+Date: Sat, 13 Jun 2020 21:46:55 +0000
+Message-ID: <33106.c643682439@nixpkgs.nixlore.dev>
+In-Reply-To: <33106@nixpkgs.nixlore.dev>
+References: <33106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33159#issuecomment-642378777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33106#issuecomment-643682439
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
