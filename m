@@ -1,15 +1,16 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "antonsmetanin" <antonsmetanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shellFor with callCabal2nix puts all the package's src into the store instead of just package.yaml
-Date: Sat, 13 Jun 2020 14:46:32 +0000
-Message-ID: <86775.c643633295@nixpkgs.nixlore.dev>
-In-Reply-To: <86775@nixpkgs.nixlore.dev>
-References: <86775@nixpkgs.nixlore.dev>
+Subject: Re: unity-editor from unity3d cannot find libnss3.so
+Date: Sat, 13 Jun 2020 17:57:48 +0000
+Message-ID: <86639.c643656869@nixpkgs.nixlore.dev>
+In-Reply-To: <86639@nixpkgs.nixlore.dev>
+References: <86639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86775#issuecomment-643633295
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86639#issuecomment-643656869
+X-GitHub-Login: antonsmetanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 That's a good idea. I wonder if it's possible to compare packages on the name rather than the outpath.
+I have the same problem.
+After researching it for a while I found that libnss3.so seems to be a dependency of libcef.so. Even though the Unity executable has the correct path to libnss3.so in its RUNPATH, libcef.so only has $ORIGIN in its RPATH. I guess this is why it's looking for libnss3.so in the same directory the executable is located in.
