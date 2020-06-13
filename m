@@ -1,21 +1,27 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't open links from Dino in Chromium
-Date: Fri, 12 Jun 2020 07:59:21 +0000
-Message-ID: <82722.c643132286@nixpkgs.nixlore.dev>
-In-Reply-To: <82722@nixpkgs.nixlore.dev>
-References: <82722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tamgamp.lv2: init at unstable-2020-05-14
+Date: Sat, 13 Jun 2020 19:25:14 +0000
+Message-ID: <82835.rc439762873@nixpkgs.nixlore.dev>
+In-Reply-To: <82835.patch.165201af8a80@nixpkgs.nixlore.dev>
+References: <82835@nixpkgs.nixlore.dev> <82835.patch.165201af8a80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82722#issuecomment-643132286
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82835#discussion_r439762873
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this:
+> diff --git a/pkgs/applications/audio/tamgamp.lv2/default.nix b/pkgs/applications/audio/tamgamp.lv2/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  buildInputs = [
+> +    zita-resampler lv2
+> +  ];
+> +
+> +  makeFlags = [ "PREFIX=$(out)" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/sadko4u/tamgamp.lv2;
 
-```
-Failed to load module: /nix/store/iikifn19pk3qwv2xgh06kr0f8590sf0b-glib-networking-2.62.3/lib/gio/modules/libgiognomeproxy.so
-/nix/store/681354n3k44r8z90m35hm8945vsp95h1-glibc-2.27/lib/libm.so.6: version `GLIBC_2.29' not found (required by /nix/store/0vlmnzpvy7as4m28yn541030yvjxrc1h-spidermonkey-60.9.0/lib/libmozjs-60.so)
-```
-When using igv 2.8.3 on Gnome.
+as per [RFC0045](https://github.com/NixOS/rfcs/blob/master/rfcs/0045-deprecate-url-syntax.md) URLs should be quoted
