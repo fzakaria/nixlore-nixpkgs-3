@@ -1,19 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Refactor Synapse plugins, add matrix-synapse-pam
-Date: Fri, 12 Jun 2020 20:01:46 +0000
-Message-ID: <70327.c643459979@nixpkgs.nixlore.dev>
-In-Reply-To: <70327@nixpkgs.nixlore.dev>
-References: <70327@nixpkgs.nixlore.dev>
+Subject: Re: AppCenter for Pantheon desktop with our Flatpak backend
+Date: Sat, 13 Jun 2020 06:10:55 +0000
+Message-ID: <70214.c643576658@nixpkgs.nixlore.dev>
+In-Reply-To: <70214@nixpkgs.nixlore.dev>
+References: <70214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70327#issuecomment-643459979
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70214#issuecomment-643576658
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a typo in `plugins.exampleText`.
-
-`"with config.services.matrix-synapse.package.plugins [ matrix-synapse-ldap3 matrix-synapse-pam ]";`
-should be
-`"with config.services.matrix-synapse.package.plugins; [ matrix-synapse-ldap3 matrix-synapse-pam ]";`
+@wmertens while i agree with your long term goal, this is probably easier to achieve. And the elementary AppCenter has only original programs designed for elementary OS mostly not packaged for Nix. https://appcenter.elementary.io/
