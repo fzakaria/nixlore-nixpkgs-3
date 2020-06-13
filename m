@@ -1,27 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Some systemd fixes revolving dbus and socket activation of systemd services
-Date: Sat, 13 Jun 2020 10:25:16 +0000
-Message-ID: <88158.rc439728204@nixpkgs.nixlore.dev>
-In-Reply-To: <88158.rc429183781@nixpkgs.nixlore.dev>
-References: <88158@nixpkgs.nixlore.dev> <88158.rc429183781@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2020 10:26:12 +0000
+Message-ID: <88158.c643603681@nixpkgs.nixlore.dev>
+In-Reply-To: <88158@nixpkgs.nixlore.dev>
+References: <88158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88158#discussion_r439728204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88158#issuecomment-643603681
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -1178,14 +1178,19 @@ in
-> [...]
-> +        "systemd-networkd.socket" "systemd-networkd.service" "systemd-networkd-wait-online.service"
->        ];
->  
->        systemd.network.units = mapAttrs' (n: v: nameValuePair "${n}.netdev" (netdevToUnit n v)) cfg.netdevs
->          // mapAttrs' (n: v: nameValuePair "${n}.network" (networkToUnit n v)) cfg.networks;
->  
-> +      # systemd-networkd is socket-activated by kernel netlink route change
-> +      # messages. Important to have systemd buffer those on behalf of networkd.
-
-I addressed this by myself.
+I addressed the required changes and will merge this in now.
