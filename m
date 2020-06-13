@@ -1,15 +1,15 @@
-From: "brixen" <brixen@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create a package for Rubinius.
-Date: Thu, 04 Jun 2020 03:18:33 +0000
-Message-ID: <64457.c638577841@nixpkgs.nixlore.dev>
-In-Reply-To: <64457@nixpkgs.nixlore.dev>
-References: <64457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] foliate: init at 1.5.3
+Date: Sat, 13 Jun 2020 18:22:55 +0000
+Message-ID: <64536.c643659710@nixpkgs.nixlore.dev>
+In-Reply-To: <64536@nixpkgs.nixlore.dev>
+References: <64536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64457#issuecomment-638577841
-X-GitHub-Login: brixen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64536#issuecomment-643659710
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais @manveru howdy! Is there anything I can do to help wrap this up? We'd love to have this package. 🙏
+2.2.0 is out.
