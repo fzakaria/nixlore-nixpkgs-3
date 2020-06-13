@@ -1,17 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-screenshot: remove (has been archived upstream)
-Date: Fri, 12 Jun 2020 13:56:10 +0000
-Message-ID: <89040.c643283621@nixpkgs.nixlore.dev>
-In-Reply-To: <89040@nixpkgs.nixlore.dev>
-References: <89040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: 1.14.11 -> 1.14.12
+Date: Sat, 13 Jun 2020 06:46:52 +0000
+Message-ID: <88788.c643580244@nixpkgs.nixlore.dev>
+In-Reply-To: <88788@nixpkgs.nixlore.dev>
+References: <88788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89040#issuecomment-643283621
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88788#issuecomment-643580244
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you plan to introduce `deepin-screen-recorder` to nixpkgs, or what's the plan forward?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes, `deepin-screen-recorder` introduction to nixpkgs is planned.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/187
