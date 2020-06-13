@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphical ISOs and OVAs are too large
-Date: Sun, 07 Jun 2020 22:58:07 +0000
-Message-ID: <47292.closed.1591570687@nixpkgs.nixlore.dev>
-In-Reply-To: <47292@nixpkgs.nixlore.dev>
-References: <47292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allure: init at 2.7.0
+Date: Sat, 13 Jun 2020 19:36:35 +0000
+Message-ID: <47376.c643668277@nixpkgs.nixlore.dev>
+In-Reply-To: <47376@nixpkgs.nixlore.dev>
+References: <47376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47292
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#issuecomment-643668277
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still important to me.
