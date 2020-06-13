@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.strings.intersperse` -> `lib.lists.intersperse`.
-Date: Fri, 12 Jun 2020 08:39:07 +0000
-Message-ID: <75102.c643150670@nixpkgs.nixlore.dev>
-In-Reply-To: <75102@nixpkgs.nixlore.dev>
-References: <75102@nixpkgs.nixlore.dev>
+Subject: Re: lice: exception on startup
+Date: Sat, 13 Jun 2020 11:46:53 +0000
+Message-ID: <75521.c643612341@nixpkgs.nixlore.dev>
+In-Reply-To: <75521@nixpkgs.nixlore.dev>
+References: <75521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75102#issuecomment-643150670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75521#issuecomment-643612341
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
