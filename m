@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature: mention 'nixpkgs-fmt' in the Create_and_debug_packages section.
-Date: Fri, 12 Jun 2020 01:25:49 +0000
-Message-ID: <75665.c643013839@nixpkgs.nixlore.dev>
-In-Reply-To: <75665@nixpkgs.nixlore.dev>
-References: <75665@nixpkgs.nixlore.dev>
+Subject: Re: gnupg package has build timestamps in manpages
+Date: Sat, 13 Jun 2020 17:46:53 +0000
+Message-ID: <75687.c643655568@nixpkgs.nixlore.dev>
+In-Reply-To: <75687@nixpkgs.nixlore.dev>
+References: <75687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75665#issuecomment-643013839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75687#issuecomment-643655568
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
