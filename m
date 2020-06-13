@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grub: add support for passwords
-Date: Sat, 13 Jun 2020 10:56:43 +0000
-Message-ID: <65231.r430131329@nixpkgs.nixlore.dev>
-In-Reply-To: <65231@nixpkgs.nixlore.dev>
-References: <65231@nixpkgs.nixlore.dev>
+Subject: Re: Certain paths don't link if multi outputs are used
+Date: Sat, 13 Jun 2020 15:06:19 +0000
+Message-ID: <65325.c643635895@nixpkgs.nixlore.dev>
+In-Reply-To: <65325@nixpkgs.nixlore.dev>
+References: <65325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231#pullrequestreview-430131329
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65325#issuecomment-643635895
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+https://discourse.nixos.org/t/missing-man-pages/4680/7
