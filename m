@@ -1,8 +1,8 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python37Packages.aiofiles: 0.4.0 -> 0.5.0
-Date: Sun, 14 Jun 2020 04:37:48 +0000
-Message-ID: <87289.reopened.1592109468@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2020 04:37:56 +0000
+Message-ID: <87289.closed.1592109476@nixpkgs.nixlore.dev>
 In-Reply-To: <87289@nixpkgs.nixlore.dev>
 References: <87289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
