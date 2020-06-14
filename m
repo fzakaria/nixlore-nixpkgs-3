@@ -1,13 +1,13 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tamgamp.lv2: init at unstable-2020-05-14
-Date: Sat, 13 Jun 2020 19:27:43 +0000
-Message-ID: <82835.rc439763034@nixpkgs.nixlore.dev>
-In-Reply-To: <82835.patch.165201af8a80@nixpkgs.nixlore.dev>
-References: <82835@nixpkgs.nixlore.dev> <82835.patch.165201af8a80@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2020 09:14:51 +0000
+Message-ID: <82835.rc439808725@nixpkgs.nixlore.dev>
+In-Reply-To: <82835.rc439763034@nixpkgs.nixlore.dev>
+References: <82835@nixpkgs.nixlore.dev> <82835.rc439763034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82835#discussion_r439763034
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82835#discussion_r439808725
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = platforms.linux;
 > +    license = licenses.gpl3;
 
-the source comes with an LGPL-3.0 license, i'm not sure if that should be `lgpl3` or `lgpl3Plus`
+The code says GPL3Plus, so I went with that for now, and [opened an issue](https://github.com/sadko4u/tamgamp.lv2/issues/11) to make sure.
+
+Thanks for the review!
