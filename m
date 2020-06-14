@@ -1,24 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "dpaetzel" <dpaetzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tt-rss: make code immutable
-Date: Thu, 11 Jun 2020 13:23:42 +0000
-Message-ID: <55300.c642645182@nixpkgs.nixlore.dev>
-In-Reply-To: <55300@nixpkgs.nixlore.dev>
-References: <55300@nixpkgs.nixlore.dev>
+Subject: Re: cups tries to use executables from /opt/OpenPrinting-Lexmark
+Date: Sun, 14 Jun 2020 08:38:51 +0000
+Message-ID: <55185.c643736557@nixpkgs.nixlore.dev>
+In-Reply-To: <55185@nixpkgs.nixlore.dev>
+References: <55185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55300#issuecomment-642645182
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55185#issuecomment-643736557
+X-GitHub-Login: dpaetzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse If you want to have a look, I posted it here: https://gist.github.com/dasJ/2c19e7dbde17daef11afd1ba0703c4a1
+> If anyone else stumbles across this and just wants to get some printing done: I'm using the generic postscript driver for now—which works reasonably well for me.
 
-This used to be the upstream module, but I modified so heavily I couldn't just open a simple PR :/
-Changes:
-- Almost entirely served from the store (except locks, cache, and feed-icons which are writable)
-- Dropped support for stuff I don't need like PostgreSQL and passwords stored in nix
-- A lot less options where I don't see any point in changing them
-- AppArmor support (just drop everything related to it, it uses our non-upstream AA module)
-- Proper systemd sandboxing (rougly #87661)
-- Uses our own MariaDB module
+I was able to find a workaround. Since I currently don't have access to the printer, I can't properly test whether the issue persists, sorry.
