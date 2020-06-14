@@ -1,8 +1,8 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] i2pd: 2.30.0 -> 2.31.0
-Date: Sun, 14 Jun 2020 03:54:02 +0000
-Message-ID: <85036.reopened.1592106842@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2020 03:54:15 +0000
+Message-ID: <85036.closed.1592106855@nixpkgs.nixlore.dev>
 In-Reply-To: <85036@nixpkgs.nixlore.dev>
 References: <85036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
