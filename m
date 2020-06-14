@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] munt: 2.3.0 -> 2.4.0
-Date: Sun, 14 Jun 2020 19:36:18 +0000
-Message-ID: <89008.r430245461@nixpkgs.nixlore.dev>
-In-Reply-To: <89008@nixpkgs.nixlore.dev>
-References: <89008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sway-contrib: init with grimshot and inactive-windows-transparency
+Date: Sun, 14 Jun 2020 23:04:16 +0000
+Message-ID: <88577.merged.1592175856@nixpkgs.nixlore.dev>
+In-Reply-To: <88577@nixpkgs.nixlore.dev>
+References: <88577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89008#pullrequestreview-430245461
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88577
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Merged into master as baa980c3ef7ee4621503e2ffa8b55ef22efbd289.
