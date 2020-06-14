@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nonsensical infinite loop when tracing runCommand result
-Date: Wed, 03 Jun 2020 15:46:45 +0000
-Message-ID: <52170.c638283405@nixpkgs.nixlore.dev>
-In-Reply-To: <52170@nixpkgs.nixlore.dev>
-References: <52170@nixpkgs.nixlore.dev>
+Subject: Re: Suggestion: add, to Firefox, a bookmark to a free web IRC client
+Date: Sun, 14 Jun 2020 12:07:58 +0000
+Message-ID: <52060.c643757810@nixpkgs.nixlore.dev>
+In-Reply-To: <52060@nixpkgs.nixlore.dev>
+References: <52060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52170#issuecomment-638283405
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52060#issuecomment-643757810
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+Some work has already happened, and there's more work ongoing to improve the website and manual, to make these things better available.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Currently, the main website has a  "Community" tab, and that page a prominent green "Open Webchat" button. It's probably most sustainable in the long run to improve both website and documentation to better expose these channels, than adding more links to the installation ISO.
