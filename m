@@ -1,15 +1,15 @@
-From: "Aver1y" <Aver1y@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] haskell: Fix developPackage ignoring extend
-Date: Sun, 14 Jun 2020 01:05:45 +0000
-Message-ID: <88841.c643702864@nixpkgs.nixlore.dev>
-In-Reply-To: <88841@nixpkgs.nixlore.dev>
-References: <88841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grails: 4.0.3 -> 4.1.0.M1
+Date: Sun, 14 Jun 2020 03:29:33 +0000
+Message-ID: <88814.closed.1592105373@nixpkgs.nixlore.dev>
+In-Reply-To: <88814@nixpkgs.nixlore.dev>
+References: <88814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88841#issuecomment-643702864
-X-GitHub-Login: Aver1y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88814
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping?
+Closed without merging.
