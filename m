@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "duairc" <duairc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/networking: add ipvlan option
-Date: Sun, 14 Jun 2020 19:51:48 +0000
-Message-ID: <48753.c643813896@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2020 19:56:35 +0000
+Message-ID: <48753.c643814474@nixpkgs.nixlore.dev>
 In-Reply-To: <48753@nixpkgs.nixlore.dev>
 References: <48753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48753#issuecomment-643813896
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48753#issuecomment-643814474
+X-GitHub-Login: duairc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+This is still important to me. @XA21X, @Mic92, do you think there's any chance that this will be merged?
