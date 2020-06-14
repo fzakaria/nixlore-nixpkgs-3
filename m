@@ -1,16 +1,19 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre: No module named unrardll
-Date: Sat, 13 Jun 2020 11:16:22 +0000
-Message-ID: <86152.c643609100@nixpkgs.nixlore.dev>
-In-Reply-To: <86152@nixpkgs.nixlore.dev>
-References: <86152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Mailman refactor
+Date: Sun, 14 Jun 2020 09:32:39 +0000
+Message-ID: <86177.rc439810112@nixpkgs.nixlore.dev>
+In-Reply-To: <86177.rc416505127@nixpkgs.nixlore.dev>
+References: <86177@nixpkgs.nixlore.dev> <86177.rc416505127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86152#issuecomment-643609100
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86177#discussion_r439810112
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar Setting `unrarSupport = true` disables [this patch](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/calibre/dont_build_unrar_plugin.patch) which otherwise removes the rar support directly from the python code.
-The `unrardll` library should be distrubuted directly with Calibre, @gebner opened [an issue](https://github.com/NixOS/nixpkgs/pull/12098) years ago where this was discussed.
+> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
+> @@ -183,7 +205,17 @@ in {
+>        (requirePostfixHash [ "config" "local_recipient_maps" ] "postfix_lmtp")
+
+We used to do this, and I changed it for a reason. The user might want to include other things in that list, and the order matters. So we can’t set it automatically.
