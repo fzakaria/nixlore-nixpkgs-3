@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnupg package has build timestamps in manpages
-Date: Sat, 13 Jun 2020 17:46:53 +0000
-Message-ID: <75687.c643655568@nixpkgs.nixlore.dev>
-In-Reply-To: <75687@nixpkgs.nixlore.dev>
-References: <75687@nixpkgs.nixlore.dev>
+Subject: Re: USB controller not detected
+Date: Sun, 14 Jun 2020 23:51:52 +0000
+Message-ID: <75774.c643839664@nixpkgs.nixlore.dev>
+In-Reply-To: <75774@nixpkgs.nixlore.dev>
+References: <75774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75687#issuecomment-643655568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75774#issuecomment-643839664
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
