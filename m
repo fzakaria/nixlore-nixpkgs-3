@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.stdlib-shims: 0.1.0 -> 0.2.0
-Date: Sun, 14 Jun 2020 05:13:38 +0000
-Message-ID: <85111.reopened.1592111618@nixpkgs.nixlore.dev>
-In-Reply-To: <85111@nixpkgs.nixlore.dev>
-References: <85111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaio: 0.3.110 -> 0.3.111 & update source url from fedorahosted to pagure
+Date: Sun, 14 Jun 2020 06:59:44 +0000
+Message-ID: <85251.merged.1592117984@nixpkgs.nixlore.dev>
+In-Reply-To: <85251@nixpkgs.nixlore.dev>
+References: <85251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85111
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85251
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging as c5a4f818989f8ad590b613e63aebfd97c0f3992c.
