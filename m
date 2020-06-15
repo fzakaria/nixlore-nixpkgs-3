@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Hoverbear" <Hoverbear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X11 user session is not initialized correctly using lightdm
-Date: Sat, 13 Jun 2020 07:11:13 +0000
-Message-ID: <62639.closed.1592032273@nixpkgs.nixlore.dev>
-In-Reply-To: <62639@nixpkgs.nixlore.dev>
-References: <62639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] [WIP] Windows Subsystem for Linux
+Date: Mon, 15 Jun 2020 16:22:30 +0000
+Message-ID: <63049.c644234946@nixpkgs.nixlore.dev>
+In-Reply-To: <63049@nixpkgs.nixlore.dev>
+References: <63049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62639
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63049#issuecomment-644234946
+X-GitHub-Login: Hoverbear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I was trying  https://github.com/Trundle/NixOS-WSL and it worked ok, maybe it could be cleaned up?
