@@ -1,17 +1,17 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] nixos/systemd-boot: boot counting and automatic fallback
-Date: Sun, 14 Jun 2020 14:44:20 +0000
-Message-ID: <84204.c643776303@nixpkgs.nixlore.dev>
-In-Reply-To: <84204@nixpkgs.nixlore.dev>
-References: <84204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glxinfo: add eglinfo binary
+Date: Mon, 15 Jun 2020 05:29:27 +0000
+Message-ID: <84110.c643911024@nixpkgs.nixlore.dev>
+In-Reply-To: <84110@nixpkgs.nixlore.dev>
+References: <84110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84204#issuecomment-643776303
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84110#issuecomment-643911024
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli Yeah, it's probably best to wait for the next major systemd release before merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I actually have a little more free time now. So I'll see if I can take a look at https://github.com/NixOS/nixpkgs/issues/86422 again either today or tomorrow.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/168
