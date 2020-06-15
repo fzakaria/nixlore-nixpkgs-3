@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python: propagate makeWrapper arguments
-Date: Sun, 14 Jun 2020 21:19:08 +0000
-Message-ID: <83321.rc439868514@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2020 08:18:34 +0000
+Message-ID: <83321.rc440005644@nixpkgs.nixlore.dev>
 In-Reply-To: <83321.rc416230769@nixpkgs.nixlore.dev>
 References: <83321@nixpkgs.nixlore.dev> <83321.rc416230769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#discussion_r439868514
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#discussion_r440005644
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ stdenv.lib.optional stdenv.isDarwin Cocoa
 > +    ++ stdenv.lib.optional enableQt wrapQtAppsHook
 
-Not resolved.
+Thank you, I messed up again when rebasing. I should be more careful when working from multiples computers.
