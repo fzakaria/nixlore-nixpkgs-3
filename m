@@ -1,15 +1,17 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt needs update to 5.14 and more maintainers
-Date: Sun, 14 Jun 2020 22:42:26 +0000
-Message-ID: <74355.c643831976@nixpkgs.nixlore.dev>
-In-Reply-To: <74355@nixpkgs.nixlore.dev>
-References: <74355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: nixos: update system.stateVersion disclaimer
+Date: Mon, 15 Jun 2020 15:00:01 +0000
+Message-ID: <74138.c644188070@nixpkgs.nixlore.dev>
+In-Reply-To: <74138@nixpkgs.nixlore.dev>
+References: <74138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74355#issuecomment-643831976
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74138#issuecomment-644188070
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some regressions in qt5.14 that prevent some applications from running except with 5.13 (or at least they have avoided upgrading till now), so it would be good if they both end up in the package set.
+I it is worth noting that the comment in the configuration.nix has been changed in january 2020:
+
+https://github.com/NixOS/nixpkgs/pull/77279
