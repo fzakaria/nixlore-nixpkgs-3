@@ -1,17 +1,21 @@
-From: "graywolf" <graywolf@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] acme-client: 0.2.5 -> 1.0.1
-Date: Sun, 14 Jun 2020 16:53:06 +0000
-Message-ID: <88201.c643792819@nixpkgs.nixlore.dev>
-In-Reply-To: <88201@nixpkgs.nixlore.dev>
-References: <88201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.21.1 -> 1.22.1
+Date: Mon, 15 Jun 2020 06:47:37 +0000
+Message-ID: <88196.c643937336@nixpkgs.nixlore.dev>
+In-Reply-To: <88196@nixpkgs.nixlore.dev>
+References: <88196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88201#issuecomment-643792819
-X-GitHub-Login: graywolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88196#issuecomment-643937336
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general yes, it is preferable, since it is output of `make dist` with all
-the implications. It is *not* documented anywhere, which is a good point. I
-should probably put the link somewhere.
+This PR failed to add new dependencies for netdata. Registering the agent to netdata cloud fails with
+
+```
+This agent was built without the dependencies for Cloud and cannot be claimed
+```
+
+I'm not sure I'll have any time to look into that soon, so if anyone wants to fix this.
