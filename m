@@ -1,15 +1,15 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] [WIP] Windows Subsystem for Linux
-Date: Mon, 15 Jun 2020 19:10:24 +0000
-Message-ID: <63049.merged.1592248224@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2020 19:22:54 +0000
+Message-ID: <63049.c644329847@nixpkgs.nixlore.dev>
 In-Reply-To: <63049@nixpkgs.nixlore.dev>
 References: <63049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63049#issuecomment-644329847
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaac62106419a4275d1c333a961e93e58d23ce94.
+What? no?!
