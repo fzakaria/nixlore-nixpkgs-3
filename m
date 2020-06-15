@@ -1,15 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway-contrib: init with grimshot and inactive-windows-transparency
-Date: Sun, 14 Jun 2020 23:04:16 +0000
-Message-ID: <88577.merged.1592175856@nixpkgs.nixlore.dev>
-In-Reply-To: <88577@nixpkgs.nixlore.dev>
-References: <88577@nixpkgs.nixlore.dev>
+Subject: Re: Many systemd units are not-found after fresh install
+Date: Mon, 15 Jun 2020 07:50:57 +0000
+Message-ID: <88597.c643964636@nixpkgs.nixlore.dev>
+In-Reply-To: <88597@nixpkgs.nixlore.dev>
+References: <88597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88577
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88597#issuecomment-643964636
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baa980c3ef7ee4621503e2ffa8b55ef22efbd289.
+> Happy to fix these warnings where we cause them (as we did in #87742), but we shouldn't try to patch around systemd downstream if it's caused upstream.
+
+That makes sense.
+
+So, from my understanding, only the followings are not from the native `systemd`:
+
+- [ ] `display-manager.service`, referred to by `systemd-vconsole-setup.service`
+- [ ] `dracut-mount.service`, referred to by `zfs-import.target`
+- [ ] `nfs-kernel-server.service`, referred to by `zfs-share.service`
+- [ ] `nfs-server.service`, referred to by `zfs-share.service`
+- [ ] `rpc-statd-notify.service`, referred to by `zfs-share.service`
+- [ ] `smb.service`, referred to by `zfs-share.service`
