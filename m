@@ -1,12 +1,12 @@
 From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] onionbalance: init at 0.2.0
-Date: Mon, 15 Jun 2020 16:05:32 +0000
-Message-ID: <82638.rc440285157@nixpkgs.nixlore.dev>
-In-Reply-To: <82638.patch.6e070cb464ee@nixpkgs.nixlore.dev>
-References: <82638@nixpkgs.nixlore.dev> <82638.patch.6e070cb464ee@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2020 16:19:57 +0000
+Message-ID: <82638.rc440294210@nixpkgs.nixlore.dev>
+In-Reply-To: <82638.rc440285157@nixpkgs.nixlore.dev>
+References: <82638@nixpkgs.nixlore.dev> <82638.rc440285157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82638#discussion_r440285157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82638#discussion_r440294210
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ setuptools setproctitle stem future pyyaml cryptography pycrypto ];
 
-I got it to work with using `propagatedBuildInputs` instead of `buildInputs`
-
-```suggestion
-  buildInputs = [ setuptools ];
-  propagatedBuildInputs = [ setproctitle stem pyyaml cryptography pycrypto future ];
-```
+It also needs setuptools in the propagatedBuildInputs. sorry for that
