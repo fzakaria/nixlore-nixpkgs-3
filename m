@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The generic Haskell builder should call test suites directly instead of relying on "cabal test"
-Date: Fri, 05 Jun 2020 07:19:22 +0000
-Message-ID: <12468.c639304805@nixpkgs.nixlore.dev>
-In-Reply-To: <12468@nixpkgs.nixlore.dev>
-References: <12468@nixpkgs.nixlore.dev>
+Subject: Re: Python: reduce closure sizes by not installing tests
+Date: Mon, 15 Jun 2020 16:52:53 +0000
+Message-ID: <12379.c644250514@nixpkgs.nixlore.dev>
+In-Reply-To: <12379@nixpkgs.nixlore.dev>
+References: <12379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12468#issuecomment-639304805
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12379#issuecomment-644250514
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Hook for removing tests was introduced in 3973a3c79c255db358a82f1ffc88dc2cda0f03d6. It's very simple though but handles many cases.
