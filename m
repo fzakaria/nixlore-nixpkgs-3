@@ -1,16 +1,25 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Additional meta-information conventions
-Date: Mon, 08 Jun 2020 20:18:28 +0000
-Message-ID: <57833.c640863425@nixpkgs.nixlore.dev>
-In-Reply-To: <57833@nixpkgs.nixlore.dev>
-References: <57833@nixpkgs.nixlore.dev>
+Subject: Re: ZooKeeper clustering broken on 19.03 due to /etc/hosts change
+Date: Mon, 15 Jun 2020 11:39:13 +0000
+Message-ID: <57566.c644076376@nixpkgs.nixlore.dev>
+In-Reply-To: <57566@nixpkgs.nixlore.dev>
+References: <57566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57833#issuecomment-640863425
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57566#issuecomment-644076376
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`when the commitment is clearly defined.`
-- or lack thereof
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
