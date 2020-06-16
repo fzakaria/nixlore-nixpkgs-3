@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memtier-benchmark: 1.2.17 -> 1.3.0
-Date: Tue, 16 Jun 2020 15:14:48 +0000
-Message-ID: <86688.merged.1592320488@nixpkgs.nixlore.dev>
-In-Reply-To: <86688@nixpkgs.nixlore.dev>
-References: <86688@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[20.03]_wolfssl:_v4.3.0_=E2=86=92_v4.4.0?=
+Date: Tue, 16 Jun 2020 22:16:29 +0000
+Message-ID: <86999.c645039837@nixpkgs.nixlore.dev>
+In-Reply-To: <86999@nixpkgs.nixlore.dev>
+References: <86999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86688
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86999#issuecomment-645039837
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 275ee808f730e9f12a81d149b67b5dd1ebecc761.
+ccing @lovek323  as curl maintainer.
