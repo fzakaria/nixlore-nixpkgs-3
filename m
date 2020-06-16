@@ -1,15 +1,16 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: netlify-cli init at 2.59.1
-Date: Tue, 16 Jun 2020 03:57:10 +0000
-Message-ID: <80770.c644516647@nixpkgs.nixlore.dev>
-In-Reply-To: <80770@nixpkgs.nixlore.dev>
-References: <80770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mygui: 3.2.2 -> 3.4.0
+Date: Tue, 16 Jun 2020 14:14:49 +0000
+Message-ID: <80624.r431550429@nixpkgs.nixlore.dev>
+In-Reply-To: <80624@nixpkgs.nixlore.dev>
+References: <80624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80770#issuecomment-644516647
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80624#pullrequestreview-431550429
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not know who to ping, but it'd be good to have this package in nixpkgs. It looks like it gets a merge conflict on `node-package.nix` while waiting for a merge; so maybe someone with a commit right should do the rebase too.
+1) Blocked by #90589 for `openmw`
+2) I will fix `openmw-tes3mp` in a separate PR (see https://github.com/TES3MP/openmw-tes3mp/issues/555)
