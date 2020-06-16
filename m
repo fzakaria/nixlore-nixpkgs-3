@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: fix strace-graph shebang which points to perl
-Date: Tue, 16 Jun 2020 18:50:24 +0000
-Message-ID: <84133.c644948799@nixpkgs.nixlore.dev>
-In-Reply-To: <84133@nixpkgs.nixlore.dev>
-References: <84133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrfs autoScrub: don't fail when scrub finishes successfully
+Date: Tue, 16 Jun 2020 21:00:40 +0000
+Message-ID: <84135.c645009206@nixpkgs.nixlore.dev>
+In-Reply-To: <84135@nixpkgs.nixlore.dev>
+References: <84135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84133#issuecomment-644948799
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84135#issuecomment-645009206
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 ha! so you know how to use it? ;-)
+/marvin opt-in
