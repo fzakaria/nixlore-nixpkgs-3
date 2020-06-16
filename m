@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trustedGrub build broken
-Date: Fri, 05 Jun 2020 06:19:23 +0000
-Message-ID: <22099.c639282604@nixpkgs.nixlore.dev>
-In-Reply-To: <22099@nixpkgs.nixlore.dev>
-References: <22099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove myself from maintainers
+Date: Tue, 16 Jun 2020 12:52:04 +0000
+Message-ID: <22310.c644742678@nixpkgs.nixlore.dev>
+In-Reply-To: <22310@nixpkgs.nixlore.dev>
+References: <22310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22099#issuecomment-639282604
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22310#issuecomment-644742678
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+> I'm back by the way :-).
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+why? :-) Don't get me wrong, I'm excited, but what triggered your return?
