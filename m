@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "burke" <burke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segfault in sudo or pam_ssh_agent_auth
-Date: Thu, 11 Jun 2020 11:17:35 +0000
-Message-ID: <83870.c642578399@nixpkgs.nixlore.dev>
-In-Reply-To: <83870@nixpkgs.nixlore.dev>
-References: <83870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solargraph: Document the original bundle, not the bundlerApp's:
+Date: Tue, 16 Jun 2020 19:47:47 +0000
+Message-ID: <83804.closed.1592336867@nixpkgs.nixlore.dev>
+In-Reply-To: <83804@nixpkgs.nixlore.dev>
+References: <83804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83870#issuecomment-642578399
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83804
+X-GitHub-Login: burke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same issue here - the sourceforge repo is way old, there's a github mirror but not maintained either, and there's a fork of the mirror which includes fixes for openssl 1.1.1: https://github.com/eric-brechemier/pam_ssh_agent_auth
+Closed without merging.
