@@ -1,17 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Remove myself from maintainers
-Date: Tue, 16 Jun 2020 16:13:36 +0000
-Message-ID: <22310.c644863702@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2020 18:33:44 +0000
+Message-ID: <22310.c644940982@nixpkgs.nixlore.dev>
 In-Reply-To: <22310@nixpkgs.nixlore.dev>
 References: <22310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22310#issuecomment-644863702
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22310#issuecomment-644940982
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou oh noes! Do you have `services.tlp.enable` set? You may also check this https://github.com/NixOS/nixos-hardware/pull/101/files#diff-a48130f1addab5c8712fc73f37aa7f2fR52-R79, as it has some hacks to reduce power drain.
-
-There is also another hack for Intel CPUs, which reduces frequency hardway, which reduces battery usage - https://github.com/NixOS/nixos-hardware/pull/101/files#diff-b3acb2a24fc098d15130f0261a43ed78R38-R50
+@danbst I do have tlp running. I'm trying your suggestions. It would be great if I could stick with NixOS. Currently, I'm migrating everything I can to home-manager to keep a Nix feeling if I have to go back to Fedora. Is it ok for me to contact you if I have questions about this problem? This thread is not appropriate though. Can I use discourse instead?
