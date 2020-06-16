@@ -1,22 +1,19 @@
-From: "fabianpage" <fabianpage@users.noreply.github.com>
+From: "simonchatts" <simonchatts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Zettlr
-Date: Tue, 16 Jun 2020 08:28:33 +0000
-Message-ID: <81516.c644616885@nixpkgs.nixlore.dev>
-In-Reply-To: <81516@nixpkgs.nixlore.dev>
-References: <81516@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_unreproducible_python3.7_binaries_refer_to_/build/pip-unpac?= =?utf-8?q?ked-wheel-=E2=80=8Bj79n=5F99h?=
+Date: Tue, 16 Jun 2020 13:53:27 +0000
+Message-ID: <81441.c644780817@nixpkgs.nixlore.dev>
+In-Reply-To: <81441@nixpkgs.nixlore.dev>
+References: <81441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81516#issuecomment-644616885
-X-GitHub-Login: fabianpage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81441#issuecomment-644780817
+X-GitHub-Login: simonchatts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, I'm also interested in running zettlr in NixOs.
-> The mentioned error occurs also in my setup (nixos-unstable, plasma-desktop) with @msteen 's package and also when using the zettlr appimage via appimage-run. I tried manually exporting the necessary environment variables as proposed in the [fix](https://github.com/NixOS/nixpkgs/issues/72282) l-d-s linked, but without success. Also using wrapGAppsHooks as described in the [manual](https://nixos.org/nixpkgs/manual/#ssec-gnome-hooks) didn't fix the issue.
-> 
-> In the end I used the zettlr AppImage as the source and copied the package definition from [joplin](https://github.com/NixOS/nixpkgs/blob/2e87260fafdd3d18aa1719246fd704b35e55b0f2/pkgs/applications/misc/joplin-desktop/default.nix#L16). With this approach the manual exporting, like it is done in the joplin package, works and it is possible to open folders in zettlr.
-> 
-> The package draft can be found [here](https://gist.github.com/maj0e/afca71b435bb1febc1953a1fe6fa3ab6). Maybe someone with more experience could find out why wrapGAppsHook didn't work with the rpm approach (even when using dontWrap as described in the manual for other wrapped packages).
+This seems to break `python3Packages.invoke`.
 
-This one is running nicely on my machine. But you are right it would be nice to find out what's wrong with wrapGAppsHook.
+This package [includes vendored YAML packages for both Python 2 and 3](https://github.com/pyinvoke/invoke/tree/master/invoke/vendor), and ignores the unwanted one at build time. But the `find` in [pythonRecompileBytecodePhase](https://github.com/NixOS/nixpkgs/blob/staging-next/pkgs/development/interpreters/python/hooks/python-recompile-bytecode-hook.sh) tries to compile it all, and hits syntax errors for the Python2 code.
+
+Edit: obviously a `dontUsePythonRecompileBytecode = true` in that package works. But I don't know whether this is the preferred workaround.
