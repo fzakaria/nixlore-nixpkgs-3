@@ -1,23 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [WIP] python.pkgs.mycroft-precise: init at 2020-02-14
-Date: Tue, 16 Jun 2020 19:26:08 +0000
-Message-ID: <87621.c644966807@nixpkgs.nixlore.dev>
-In-Reply-To: <87621@nixpkgs.nixlore.dev>
-References: <87621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-nio: update
+Date: Tue, 16 Jun 2020 19:53:22 +0000
+Message-ID: <87610.c644978866@nixpkgs.nixlore.dev>
+In-Reply-To: <87610@nixpkgs.nixlore.dev>
+References: <87610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87621#issuecomment-644966807
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87610#issuecomment-644978866
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. The stages are
-
-- `needs_review`, if the author considers this PR ready
-- `needs_work` if the PR in its current form is not ready yet. Maybe the reviewer requested changes, there is an ongoing discussion or you are waiting for upstream feedback.
-- `needs_merge` can be set by reviewers who do not have merge permission but *would merge this PR if they could*.
-
-Anybody can switch the current status with a comment of the form `/status <new_status_here>`.
-
-Feedback and contributions to this bot are [appreciated](https://github.com/timokau/marvin-mk2).
+Thank you! :D
