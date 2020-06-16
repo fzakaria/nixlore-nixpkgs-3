@@ -1,15 +1,15 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cycle detected in Darwin->Linux cross GCC
-Date: Tue, 16 Jun 2020 17:24:07 +0000
-Message-ID: <88213.c644902411@nixpkgs.nixlore.dev>
-In-Reply-To: <88213@nixpkgs.nixlore.dev>
-References: <88213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libressl: add 3.1.3, default to it, remove 2.9
+Date: Tue, 16 Jun 2020 19:03:54 +0000
+Message-ID: <88195.c644955019@nixpkgs.nixlore.dev>
+In-Reply-To: <88195@nixpkgs.nixlore.dev>
+References: <88195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88213#issuecomment-644902411
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88195#issuecomment-644955019
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to have confirmation. The next step is probably to discuss the best way to fix this: as a general condition for setting this variable (where?) or as a special case within `glibc`.
+In the meantime, [LibreSSL 3.1.3 has been released](https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-3.1.3-relnotes.txt). I updated this PR accordingly.
