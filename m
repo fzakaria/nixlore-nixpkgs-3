@@ -1,27 +1,22 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mysql: enable sandbox mode
-Date: Tue, 16 Jun 2020 16:10:34 +0000
-Message-ID: <87833.rc440972676@nixpkgs.nixlore.dev>
-In-Reply-To: <87833.rc440962603@nixpkgs.nixlore.dev>
-References: <87833@nixpkgs.nixlore.dev> <87833.rc440962603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wxGTK31: 3.1.2 -> 3.1.3
+Date: Tue, 16 Jun 2020 16:33:32 +0000
+Message-ID: <87810.c644874588@nixpkgs.nixlore.dev>
+In-Reply-To: <87810@nixpkgs.nixlore.dev>
+References: <87810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#discussion_r440972676
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87810#issuecomment-644874588
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -357,21 +358,17 @@ in
-> [...]
-> -            touch /tmp/mysql_init
-> +            touch ${cfg.dataDir}/mysql_init
->            fi
->          '' else ''
->            if ! test -e ${cfg.dataDir}/mysql; then
->              ${mysql}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} --initialize-insecure
-> -            touch /tmp/mysql_init
-> +            touch ${cfg.dataDir}/mysql_init
-
-Don't think that will work.
+merge conflict resolved
+nixpkgs-review clears
+```
+11 packages built:
+cubicsdr diff-pdf grandorgue kicad-unstable kicad-unstable-small prusa-slicer pwsafe treesheets wxGTK31 wxGTK31-gtk3 wxhexeditor
+```
+@peterhoeg is there a PR/issue tracking your progress (and intent) for the wxGTK*-gtk3 transition?
+it kinda seemed to come out of nowhere...
