@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/physlock: add suspend-then-hibernate to lockOn.suspend units
-Date: Tue, 16 Jun 2020 21:29:39 +0000
-Message-ID: <74589.rc441153353@nixpkgs.nixlore.dev>
-In-Reply-To: <74589.patch.51e995cc055f@nixpkgs.nixlore.dev>
-References: <74589@nixpkgs.nixlore.dev> <74589.patch.51e995cc055f@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2020 21:44:28 +0000
+Message-ID: <74589.rc441159807@nixpkgs.nixlore.dev>
+In-Reply-To: <74589.rc441153353@nixpkgs.nixlore.dev>
+References: <74589@nixpkgs.nixlore.dev> <74589.rc441153353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74589#discussion_r441153353
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74589#discussion_r441159807
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        before   = optionals cfg.lockOn.suspend  [ "systemd-suspend.service" "systemd-suspend-then-hibernate.service" ]
 >                  ++ optional cfg.lockOn.hibernate "systemd-hibernate.service"
 
-I think it should be added for `lockOn.hibernate` as well then
+Split it into a new `optional (suspend || hibernate)`.
