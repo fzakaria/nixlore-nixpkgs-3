@@ -1,15 +1,29 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.{aadict,,globre,pxml}: init at 0.2.3, 0.1.5, 0.2.13 respectively
-Date: Tue, 16 Jun 2020 21:07:21 +0000
-Message-ID: <84973.c645012376@nixpkgs.nixlore.dev>
-In-Reply-To: <84973@nixpkgs.nixlore.dev>
-References: <84973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3Packages.ihatemoney: 4.1 -> 4.2
+Date: Tue, 16 Jun 2020 21:25:18 +0000
+Message-ID: <85023.rc441151204@nixpkgs.nixlore.dev>
+In-Reply-To: <85023.patch.a71acfeb0bab@nixpkgs.nixlore.dev>
+References: <85023@nixpkgs.nixlore.dev> <85023.patch.a71acfeb0bab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84973#issuecomment-645012376
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85023#discussion_r441151204
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_review
+> diff --git a/pkgs/development/python-modules/debts/default.nix b/pkgs/development/python-modules/debts/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  version = "0.5";
+> +
+> +  # pypi does not ship tests
+> +  src = fetchFromGitLab {
+> +    domain = "framagit.org";
+> +    owner = "almet";
+> +    repo = "debts";
+> +    rev = "09ee167c"; # no tags
+
+That's a shame. In that case we should at the very least use a fully-qualified rev instead of a shortened one.
+
+But I kind of think "no tags (-> no automatic updates)" outweighs "no tests", so I'd rather fetch it from pypi for now. Maybe create an issue against the upstream repo, notifying them that tags would be useful :)
