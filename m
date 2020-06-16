@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/mysql: enable sandbox mode
-Date: Tue, 16 Jun 2020 15:55:54 +0000
-Message-ID: <87833.rc440962603@nixpkgs.nixlore.dev>
-In-Reply-To: <87833.patch.eed170d9ab64@nixpkgs.nixlore.dev>
-References: <87833@nixpkgs.nixlore.dev> <87833.patch.eed170d9ab64@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2020 16:10:34 +0000
+Message-ID: <87833.rc440972676@nixpkgs.nixlore.dev>
+In-Reply-To: <87833.rc440962603@nixpkgs.nixlore.dev>
+References: <87833@nixpkgs.nixlore.dev> <87833.rc440962603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#discussion_r440962603
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87833#discussion_r440972676
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            touch /tmp/mysql_init
 > +            touch ${cfg.dataDir}/mysql_init
 
-@Izorkin maybe we still can use `/tmp`... https://github.com/NixOS/rfcs/pull/59#discussion_r440911801
+Don't think that will work.
