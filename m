@@ -1,15 +1,17 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onionbalance: init at 0.2.0
-Date: Mon, 15 Jun 2020 21:46:06 +0000
-Message-ID: <82638.c644407142@nixpkgs.nixlore.dev>
-In-Reply-To: <82638@nixpkgs.nixlore.dev>
-References: <82638@nixpkgs.nixlore.dev>
+Subject: Re: postgres initdb doesn't work from command line in nix-shell
+Date: Tue, 16 Jun 2020 16:10:45 +0000
+Message-ID: <82732.c644862169@nixpkgs.nixlore.dev>
+In-Reply-To: <82732@nixpkgs.nixlore.dev>
+References: <82732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82638#issuecomment-644407142
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82732#issuecomment-644862169
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I build a module for onionbalance, but did not get around to test it yet. Feel free to use the module in this pr, as it either way depends on this. https://github.com/Kloenk/nixpkgs/commit/35bfb9c680a8ca0afbdcf43fb45d430120a10ca1
+I ran into this issue, and figured out it's because of this: https://github.com/postgres/postgres/blob/eab6e460e00d61e5aae95298a0fe8c79a1653184/src/port/path.c#L514-L537
+
+postgres assumes that all the share files and such are relative to the installation location, and it uses the binary name to find that path. We could patch in a `goto no_match;` to make it always use the absolute path, which would do away with the need to link in all the directories.
