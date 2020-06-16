@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UX: unset name results in unhelpful error message
-Date: Mon, 15 Jun 2020 16:46:42 +0000
-Message-ID: <75881.c644247273@nixpkgs.nixlore.dev>
-In-Reply-To: <75881@nixpkgs.nixlore.dev>
-References: <75881@nixpkgs.nixlore.dev>
+Subject: Re: Dillo does not allow accessing site served via https
+Date: Tue, 16 Jun 2020 01:22:59 +0000
+Message-ID: <75906.c644474460@nixpkgs.nixlore.dev>
+In-Reply-To: <75906@nixpkgs.nixlore.dev>
+References: <75906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75881#issuecomment-644247273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75906#issuecomment-644474460
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
