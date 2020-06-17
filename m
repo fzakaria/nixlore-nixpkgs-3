@@ -1,19 +1,17 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/security/acme: unnecessary lego run when lego renew fails
-Date: Wed, 17 Jun 2020 16:15:47 +0000
-Message-ID: <86184.c645472423@nixpkgs.nixlore.dev>
-In-Reply-To: <86184@nixpkgs.nixlore.dev>
-References: <86184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains rider: backend on .Net Core support
+Date: Wed, 17 Jun 2020 17:08:22 +0000
+Message-ID: <86227.c645502461@nixpkgs.nixlore.dev>
+In-Reply-To: <86227@nixpkgs.nixlore.dev>
+References: <86227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86184#issuecomment-645472423
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86227#issuecomment-645502461
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issues in Lego to combine `run` and `renew` commands:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-- https://github.com/go-acme/lego/issues/216
-- https://github.com/go-acme/lego/issues/290
-- https://github.com/go-acme/lego/issues/693
+https://discourse.nixos.org/t/prs-ready-for-review/3032/196
