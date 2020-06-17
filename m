@@ -1,13 +1,13 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildFHSChrootEnv: link gsettings-schemas to FHS location
-Date: Wed, 17 Jun 2020 18:55:17 +0000
-Message-ID: <83705.rc441763548@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2020 19:03:29 +0000
+Message-ID: <83705.rc441770102@nixpkgs.nixlore.dev>
 In-Reply-To: <83705.rc429637824@nixpkgs.nixlore.dev>
 References: <83705@nixpkgs.nixlore.dev> <83705.rc429637824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83705#discussion_r441763548
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83705#discussion_r441770102
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +          if [[ -L $out/share/glib-2.0 ]]; then
 > +              rm -rf $out/share/glib-2.0
 
-@jtojnar could you point me to the `lndir` package you're referring to?
+It is in `xorg.lndir`.
