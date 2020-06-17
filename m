@@ -1,15 +1,17 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "toyo-chi" <toyo-chi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: Make unexpected resolvconf integration separately opt-in
-Date: Mon, 08 Jun 2020 08:59:27 +0000
-Message-ID: <67598.c640469281@nixpkgs.nixlore.dev>
-In-Reply-To: <67598@nixpkgs.nixlore.dev>
-References: <67598@nixpkgs.nixlore.dev>
+Subject: Re: Package request: imgbrd-grabber
+Date: Wed, 17 Jun 2020 13:38:48 +0000
+Message-ID: <67632.c645379466@nixpkgs.nixlore.dev>
+In-Reply-To: <67632@nixpkgs.nixlore.dev>
+References: <67632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67598#issuecomment-640469281
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67632#issuecomment-645379466
+X-GitHub-Login: toyo-chi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still carrying this patch around on several systems where the previous behaviour is unwanted.
+Still not packaged for NixOS. So still important (at least to me).
+
+I'm trying to package it myself, but it doesn't work due to dependencies on packages from NPM.
