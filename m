@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot boot linux_latest_hardened on lvm-on-luks anymore
-Date: Wed, 17 Jun 2020 07:46:31 +0000
-Message-ID: <87260.closed.1592379991@nixpkgs.nixlore.dev>
-In-Reply-To: <87260@nixpkgs.nixlore.dev>
-References: <87260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.granite: 5.3.1 -> 5.4.0
+Date: Wed, 17 Jun 2020 22:59:41 +0000
+Message-ID: <87198.c645669291@nixpkgs.nixlore.dev>
+In-Reply-To: <87198@nixpkgs.nixlore.dev>
+References: <87198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87260
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87198#issuecomment-645669291
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+this is on master
