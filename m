@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AdGuardHome: init at 0.101.0
-Date: Wed, 17 Jun 2020 17:20:14 +0000
-Message-ID: <84386.merged.1592414414@nixpkgs.nixlore.dev>
-In-Reply-To: <84386@nixpkgs.nixlore.dev>
-References: <84386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextdns: init at 1.7.0
+Date: Wed, 17 Jun 2020 21:26:24 +0000
+Message-ID: <84073.r432788506@nixpkgs.nixlore.dev>
+In-Reply-To: <84073@nixpkgs.nixlore.dev>
+References: <84073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84386
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84073#pullrequestreview-432788506
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dacf1d711b02ac5cba2dda6b538186d7e099693.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
