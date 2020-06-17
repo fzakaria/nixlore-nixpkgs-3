@@ -1,17 +1,17 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python2Packages.nixpart0 doesn't build
-Date: Tue, 16 Jun 2020 18:09:17 +0000
-Message-ID: <86403.c644924602@nixpkgs.nixlore.dev>
-In-Reply-To: <86403@nixpkgs.nixlore.dev>
-References: <86403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/virtualbox-guest: support VMSVGA graphics adapter
+Date: Wed, 17 Jun 2020 21:07:01 +0000
+Message-ID: <86473.c645625131@nixpkgs.nixlore.dev>
+In-Reply-To: <86473@nixpkgs.nixlore.dev>
+References: <86473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86403#issuecomment-644924602
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86473#issuecomment-645625131
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, I got a message saying:
+@jtojnar I updated the PR to make vmsvga the default adapter on the generated OVA.
 
-> You will be able to claim this bounty as soon as the original issue is marked as closed.
+@takeda I couldn't get `VBoxClient --vmsvga` working, even when running as root.
