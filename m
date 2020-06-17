@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tartube: 2.0.016 -> 2.1.0
-Date: Tue, 16 Jun 2020 22:16:38 +0000
-Message-ID: <87269.merged.1592345798@nixpkgs.nixlore.dev>
-In-Reply-To: <87269@nixpkgs.nixlore.dev>
-References: <87269@nixpkgs.nixlore.dev>
+Subject: Re: cannot boot linux_latest_hardened on lvm-on-luks anymore
+Date: Wed, 17 Jun 2020 07:46:31 +0000
+Message-ID: <87260.closed.1592379991@nixpkgs.nixlore.dev>
+In-Reply-To: <87260@nixpkgs.nixlore.dev>
+References: <87260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87269
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87260
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53d16b82b9e00daa45cf4a0fa4301c2484ca9176.
+Closed.
