@@ -1,15 +1,21 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {caddy2,h2o}: use hash of path as ETag in Nix store
-Date: Wed, 17 Jun 2020 10:03:14 +0000
-Message-ID: <83111.c645280092@nixpkgs.nixlore.dev>
-In-Reply-To: <83111@nixpkgs.nixlore.dev>
-References: <83111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users: validate password hashes
+Date: Wed, 17 Jun 2020 12:43:25 +0000
+Message-ID: <83171.r432360544@nixpkgs.nixlore.dev>
+In-Reply-To: <83171@nixpkgs.nixlore.dev>
+References: <83171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83111#issuecomment-645280092
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83171#pullrequestreview-432360544
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92: Yep, see the [unresolved comment](https://github.com/NixOS/nixpkgs/pull/83111#discussion_r429721663) above.
+Approved.
+
+Cool, LGTM.
+
+I don’t know if the check is valid, but even if it is not we won’t break anybody hopefully.
+
+Reviewed-by: Profpatsch <Profpatsch@users.noreply.github.com>
