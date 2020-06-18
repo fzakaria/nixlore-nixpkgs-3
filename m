@@ -1,15 +1,25 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: init at alpha-0.5.1
-Date: Wed, 17 Jun 2020 19:32:10 +0000
-Message-ID: <76519.c645578057@nixpkgs.nixlore.dev>
-In-Reply-To: <76519@nixpkgs.nixlore.dev>
-References: <76519@nixpkgs.nixlore.dev>
+Subject: Re: haskell: hspec fails test suite on x86_32
+Date: Thu, 18 Jun 2020 01:57:24 +0000
+Message-ID: <76091.c645722326@nixpkgs.nixlore.dev>
+In-Reply-To: <76091@nixpkgs.nixlore.dev>
+References: <76091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76519#issuecomment-645578057
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76091#issuecomment-645722326
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay. Thanks!
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
