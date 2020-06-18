@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Camsbury" <Camsbury@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Sun, 14 Jun 2020 16:11:13 +0000
-Message-ID: <45717.c643787647@nixpkgs.nixlore.dev>
-In-Reply-To: <45717@nixpkgs.nixlore.dev>
-References: <45717@nixpkgs.nixlore.dev>
+Subject: Re: Use nix 2.0 commands in nixos-rebuild
+Date: Thu, 18 Jun 2020 03:50:32 +0000
+Message-ID: <45595.c645754806@nixpkgs.nixlore.dev>
+In-Reply-To: <45595@nixpkgs.nixlore.dev>
+References: <45595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-643787647
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45595#issuecomment-645754806
+X-GitHub-Login: Camsbury
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Find with me
+Seconded!
