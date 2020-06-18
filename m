@@ -1,31 +1,25 @@
-From: "toyo-chi" <toyo-chi@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bomi player broken
-Date: Wed, 17 Jun 2020 13:31:37 +0000
-Message-ID: <57532.c645375484@nixpkgs.nixlore.dev>
-In-Reply-To: <57532@nixpkgs.nixlore.dev>
-References: <57532@nixpkgs.nixlore.dev>
+Subject: Re: nvidia building failure for linux 5
+Date: Thu, 18 Jun 2020 09:29:22 +0000
+Message-ID: <57062.c645900047@nixpkgs.nixlore.dev>
+In-Reply-To: <57062@nixpkgs.nixlore.dev>
+References: <57062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57532#issuecomment-645375484
-X-GitHub-Login: toyo-chi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57062#issuecomment-645900047
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bomi from NixOS still returns error on launch. So still important (at least to me).
+Thank you for your contributions.
 
-If anybody wants to build it locally, you can use this:
+This has been automatically marked as stale because it has had no activity for 180 days.
 
-```
-self: super: {
-  bomi = super.bomi.overrideAttrs (oldAttrs: rec {
-    patches = oldAttrs.patches ++ [
-      (self.pkgs.fetchurl rec {
-        name = "qml_internal_types.patch";
-        url = "https://aur.archlinux.org/cgit/aur.git/plain/${name}?h=bomi";
-        sha256 = "14xnjp6c3i066h9s9i8zbbnx3xilzicsnmjvrr0372madi0qa79v";
-      })
-    ];
-  });
-} 
-```
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
