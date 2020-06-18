@@ -1,15 +1,27 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.redoc-cli: init at 0.9.8
-Date: Thu, 18 Jun 2020 06:57:40 +0000
-Message-ID: <88793.c645819980@nixpkgs.nixlore.dev>
-In-Reply-To: <88793@nixpkgs.nixlore.dev>
-References: <88793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sslyze: init at 3.0.7
+Date: Thu, 18 Jun 2020 07:12:16 +0000
+Message-ID: <89034.rc442014338@nixpkgs.nixlore.dev>
+In-Reply-To: <89034.rc435563552@nixpkgs.nixlore.dev>
+References: <89034@nixpkgs.nixlore.dev> <89034.rc435563552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88793#issuecomment-645819980
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89034#discussion_r442014338
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak is there anything I can do to help getting this PR merged? Just let me know :)
+> diff --git a/pkgs/development/python-modules/nassl/default.nix b/pkgs/development/python-modules/nassl/default.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +      };
+> +      configureFlags = oldAttrs.configureFlags ++ nasslOpensslFlagsCommon;
+> +      patches = [ ];
+> +      buildInputs = oldAttrs.buildInputs ++ [ zlibStatic ];
+> +      # openssl_1_0_2 needs `withDocs = false`
+> +      outputs = lib.remove "doc" oldAttrs.outputs;
+> +    }
+> +  );
+
+For 1.1 it also can't use our nixpkgs-wide build?  (perhaps due to missing `"enable-weak-ssl-ciphers"`)
