@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: hspec fails test suite on x86_32
-Date: Thu, 18 Jun 2020 01:57:24 +0000
-Message-ID: <76091.c645722326@nixpkgs.nixlore.dev>
-In-Reply-To: <76091@nixpkgs.nixlore.dev>
-References: <76091@nixpkgs.nixlore.dev>
+Subject: Re: qtPrepareTool qmake function fails to locate perl scripts
+Date: Thu, 18 Jun 2020 01:57:25 +0000
+Message-ID: <76080.c645722331@nixpkgs.nixlore.dev>
+In-Reply-To: <76080@nixpkgs.nixlore.dev>
+References: <76080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76091#issuecomment-645722326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76080#issuecomment-645722331
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
