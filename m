@@ -1,15 +1,15 @@
-From: "ethulhu" <ethulhu@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reuse: 0.7.0 -> 0.11.0
-Date: Wed, 17 Jun 2020 21:42:58 +0000
-Message-ID: <88686.closed.1592430178@nixpkgs.nixlore.dev>
-In-Reply-To: <88686@nixpkgs.nixlore.dev>
-References: <88686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.03] xpra: fix #41106 #85694
+Date: Thu, 18 Jun 2020 00:03:30 +0000
+Message-ID: <88581.merged.1592438610@nixpkgs.nixlore.dev>
+In-Reply-To: <88581@nixpkgs.nixlore.dev>
+References: <88581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88686
-X-GitHub-Login: ethulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88581
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-20.03 as 50fc2215e466cb6a5d143e1c32e69228714de25d.
