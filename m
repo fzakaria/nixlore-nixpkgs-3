@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkmanager: use modify_system=true
-Date: Tue, 16 Jun 2020 04:33:10 +0000
-Message-ID: <71208.c644525047@nixpkgs.nixlore.dev>
-In-Reply-To: <71208@nixpkgs.nixlore.dev>
-References: <71208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.gnome3-flashback: init
+Date: Thu, 18 Jun 2020 00:13:34 +0000
+Message-ID: <71212.c645691705@nixpkgs.nixlore.dev>
+In-Reply-To: <71212@nixpkgs.nixlore.dev>
+References: <71212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71208#issuecomment-644525047
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71212#issuecomment-645691705
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+yep, it's stale. I have a branch with it rewritten, just haven't gotten to PR'ing.
