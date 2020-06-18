@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dmrauh" <dmrauh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Certain applications aren't packaged for Pantheon
-Date: Wed, 17 Jun 2020 23:06:00 +0000
-Message-ID: <58161.c645671296@nixpkgs.nixlore.dev>
-In-Reply-To: <58161@nixpkgs.nixlore.dev>
-References: <58161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add dunst service
+Date: Thu, 18 Jun 2020 15:48:21 +0000
+Message-ID: <58209.c646114302@nixpkgs.nixlore.dev>
+In-Reply-To: <58209@nixpkgs.nixlore.dev>
+References: <58209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58161#issuecomment-645671296
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58209#issuecomment-646114302
+X-GitHub-Login: dmrauh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ain't stale sis
+Are there any news regarding this PR's status? I'm really interested in this service 😀
