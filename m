@@ -1,29 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fonts: provide opentype files for X11 bitmap fonts
-Date: Thu, 18 Jun 2020 13:02:54 +0000
-Message-ID: <75160.c646002670@nixpkgs.nixlore.dev>
-In-Reply-To: <75160@nixpkgs.nixlore.dev>
-References: <75160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Use a proper type for unit paths
+Date: Thu, 18 Jun 2020 19:35:51 +0000
+Message-ID: <75510.c646265722@nixpkgs.nixlore.dev>
+In-Reply-To: <75510@nixpkgs.nixlore.dev>
+References: <75510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75160#issuecomment-646002670
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75510#issuecomment-646265722
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having removed the vector fonts and run fonttosfnt we are left with:
-```
-    "fontadobeutopiatype1"
-    "fontbhtype1"
-    "fontbitstreamtype1"
-    "fontibmtype1"
-    "fontxfree86type1"
-
-    "fontmicromisc"
-    "fontsunmisc"
-    "fontcursormisc"
-    "fontdecmisc"
-```
-The first "type1" half simply can't be converted with this tool, the second half should but it's failing.
-I'll have to try with fontforge again. Of course, all of these should be checked to see if the output is usable.
+Bruh.
