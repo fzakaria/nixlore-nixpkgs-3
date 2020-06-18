@@ -1,27 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swiftshader: init at 2020-03-31
-Date: Thu, 18 Jun 2020 08:44:00 +0000
-Message-ID: <83874.rc442066611@nixpkgs.nixlore.dev>
-In-Reply-To: <83874.rc442022246@nixpkgs.nixlore.dev>
-References: <83874@nixpkgs.nixlore.dev> <83874.rc442022246@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2020 21:23:30 +0000
+Message-ID: <83874.merged.1592515410@nixpkgs.nixlore.dev>
+In-Reply-To: <83874@nixpkgs.nixlore.dev>
+References: <83874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83874#discussion_r442066611
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83874
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/swiftshader/default.nix b/pkgs/development/libraries/swiftshader/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "swiftshader";
-> +  version = "2020-06-17";
-> +
-> +  src = fetchgit {
-> +    url = "https://swiftshader.googlesource.com/SwiftShader";
-> +    rev = "763957e6b4fc1aa360ab19c4109b8b26686783e8";
-> +    sha256 = "0mp77cp85mbs83wpwqhn3myzdfdid8jdq2mxf65cchb643amdsr3";
-
-oops, fixed properly this time
+Merged into master as eed368ac4e2f613e2918fb0213fd16be0992eb15.
