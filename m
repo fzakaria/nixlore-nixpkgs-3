@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users: validate password hashes
-Date: Wed, 17 Jun 2020 15:25:35 +0000
-Message-ID: <83171.merged.1592407535@nixpkgs.nixlore.dev>
-In-Reply-To: <83171@nixpkgs.nixlore.dev>
-References: <83171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools: only add macos flags when targeting macOS
+Date: Thu, 18 Jun 2020 05:33:42 +0000
+Message-ID: <83180.c645784634@nixpkgs.nixlore.dev>
+In-Reply-To: <83180@nixpkgs.nixlore.dev>
+References: <83180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83171
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83180#issuecomment-645784634
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ddf9b763bd764c4338c05cabdf8e94d0e56065a.
+Can we get this backported into 20.03? @matthewbauer, @Ericson2314?
