@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: firefox-68.8.0esr: 78 advisories
-Date: Thu, 18 Jun 2020 00:49:07 +0000
-Message-ID: <88287.c645702782@nixpkgs.nixlore.dev>
-In-Reply-To: <88287@nixpkgs.nixlore.dev>
-References: <88287@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_linux=5Frpi,_rasperrypifw:_1.20190925_=E2=86=92?= =?utf-8?q?_1.20200212,_raspberrypiWirelessFirmware:_2019-08-16_=E2=86=92_?= =?utf-8?q?2020-04-17?=
+Date: Thu, 18 Jun 2020 11:05:00 +0000
+Message-ID: <88059.closed.1592478300@nixpkgs.nixlore.dev>
+In-Reply-To: <88059@nixpkgs.nixlore.dev>
+References: <88059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88287#issuecomment-645702782
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88059
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This _should_ be fixed by #89438. I think. Someone double check please.
+Closed without merging.
