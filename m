@@ -1,15 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "ch1bo" <ch1bo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dasm: init at 2.20.13
-Date: Thu, 18 Jun 2020 02:35:05 +0000
-Message-ID: <84739.closed.1592447705@nixpkgs.nixlore.dev>
-In-Reply-To: <84739@nixpkgs.nixlore.dev>
-References: <84739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-syntax-highlighting: add -share script
+Date: Thu, 18 Jun 2020 09:46:48 +0000
+Message-ID: <84627.c645909294@nixpkgs.nixlore.dev>
+In-Reply-To: <84627@nixpkgs.nixlore.dev>
+References: <84627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84739
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84627#issuecomment-645909294
+X-GitHub-Login: ch1bo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Anything I can do to get this merged?
