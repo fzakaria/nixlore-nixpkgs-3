@@ -1,16 +1,21 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mygui: 3.2.2 -> 3.4.0
-Date: Tue, 16 Jun 2020 14:14:49 +0000
-Message-ID: <80624.r431550429@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2020 05:31:08 +0000
+Message-ID: <80624.r432951608@nixpkgs.nixlore.dev>
 In-Reply-To: <80624@nixpkgs.nixlore.dev>
 References: <80624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80624#pullrequestreview-431550429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80624#pullrequestreview-432951608
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1) Blocked by #90589 for `openmw`
-2) I will fix `openmw-tes3mp` in a separate PR (see https://github.com/TES3MP/openmw-tes3mp/issues/555)
+Approved.
+
+@ryantm Merge please.
+`openmw`, `stuntrally` `rigsofroads` all build and run just fine.
+`opemw-tes3mp` I will make a PR to fix it
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
