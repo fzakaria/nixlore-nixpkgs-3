@@ -1,15 +1,25 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwallpaper: init at 0.6.5
-Date: Thu, 18 Jun 2020 12:11:02 +0000
-Message-ID: <87753.merged.1592482262@nixpkgs.nixlore.dev>
-In-Reply-To: <87753@nixpkgs.nixlore.dev>
-References: <87753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] the-way: init at 0.3.2
+Date: Thu, 18 Jun 2020 15:13:09 +0000
+Message-ID: <87710.rc442302639@nixpkgs.nixlore.dev>
+In-Reply-To: <87710.patch.08d391fc41a5@nixpkgs.nixlore.dev>
+References: <87710@nixpkgs.nixlore.dev> <87710.patch.08d391fc41a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87710#discussion_r442302639
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b66b53e2e4646722097122698a4fc4650c64f118.
+> diff --git a/pkgs/development/tools/the-way/default.nix b/pkgs/development/tools/the-way/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, fetchFromGitHub, rustPlatform }:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "the-way";
+> +  version = "v0.3.2";
+
+```suggestion
+  version = "0.3.2";
+```
