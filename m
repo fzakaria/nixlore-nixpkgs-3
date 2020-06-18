@@ -1,23 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.ihatemoney: 4.1 -> 4.2
-Date: Wed, 17 Jun 2020 21:04:37 +0000
-Message-ID: <85023.c645623972@nixpkgs.nixlore.dev>
-In-Reply-To: <85023@nixpkgs.nixlore.dev>
-References: <85023@nixpkgs.nixlore.dev>
+Subject: Re: Feral Gamemode
+Date: Thu, 18 Jun 2020 00:44:09 +0000
+Message-ID: <84682.c645701525@nixpkgs.nixlore.dev>
+In-Reply-To: <84682@nixpkgs.nixlore.dev>
+References: <84682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85023#issuecomment-645623972
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84682#issuecomment-645701525
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinning dependencies in python is generally messy. For a python application we *could* get away with it, for a library we can't.
+I am also trying to package this. I've noticed that the binary of `gamemoded` doesn't contain its own derivations `lib` directory in it's rpath which seems to be the main cause of the issue. Does anyone know how to resolve this? I can manually patch the source to load the library from a specific location, but this would disallow the loading of 32 bit libs dynamically.
 
-Probably should have caught this in the initial review: Is this really a library? Looks more like an application to me. Search https://nixos.org/nixpkgs/manual/ for "Building packages and applications" for more info.
-
-Since upstream knows about it we could also
-- wait for a fix there and apply the patch
-- fix it for them, create a PR and *then* apply the patch.
-
-Depending on how much work you want to invest.
+I'm sure a package can't depend on itself but there must be some way to get the package to know about it's own lib directory. I'm a bit surprised that this is not default behavior.
