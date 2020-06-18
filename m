@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of gnome2 package set
-Date: Sat, 06 Jun 2020 06:45:22 +0000
-Message-ID: <39976.c639996330@nixpkgs.nixlore.dev>
-In-Reply-To: <39976@nixpkgs.nixlore.dev>
-References: <39976@nixpkgs.nixlore.dev>
+Subject: Re: Remove old GStreamer
+Date: Thu, 18 Jun 2020 05:45:10 +0000
+Message-ID: <39975.c645789177@nixpkgs.nixlore.dev>
+In-Reply-To: <39975@nixpkgs.nixlore.dev>
+References: <39975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39976#issuecomment-639996330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39975#issuecomment-645789177
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
