@@ -1,17 +1,27 @@
-From: "blogle" <blogle@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adds support for infiniband network interfaces
-Date: Mon, 15 Jun 2020 22:05:27 +0000
-Message-ID: <74283.c644414390@nixpkgs.nixlore.dev>
-In-Reply-To: <74283@nixpkgs.nixlore.dev>
-References: <74283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-insta: init at 0.16.0
+Date: Thu, 18 Jun 2020 06:30:25 +0000
+Message-ID: <74487.rc441996364@nixpkgs.nixlore.dev>
+In-Reply-To: <74487.patch.030fd3ca0cbb@nixpkgs.nixlore.dev>
+References: <74487@nixpkgs.nixlore.dev> <74487.patch.030fd3ca0cbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74283#issuecomment-644414390
-X-GitHub-Login: blogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74487#discussion_r441996364
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No worries, thanks for replying back. It'd be nice if you could keep the branch on your nixpkgs fork though, so others might be able to pick up from your work :-)
+> diff --git a/pkgs/development/tools/rust/cargo-insta/default.nix b/pkgs/development/tools/rust/cargo-insta/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +      source = fetchFromGitHub {
+> +        owner = "mitsuhiko";
+> +        repo = "insta";
+> +        rev = version;
+> +        sha256 = "1lcbdzh139lhmpz3pyik8nbgrbfc42z9ydz2hkg2lzjdpfdsz3ag";
+> +      };
+> +    in
+> +    runCommand "cargo-insta-source" {} ''
 
-Yup, I wont delete the branch. Would be awesome if someone else has a need for this and can shepherd it along. Would love to see this (and lustre) working on NixOS
+Even though it entails a diff for the whole lock file, it is a bit nicer to use `cargoPatches`, since it keeps the derivation more canonical.
