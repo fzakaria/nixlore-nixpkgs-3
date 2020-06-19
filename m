@@ -1,19 +1,25 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AppCenter for Pantheon desktop with our Flatpak backend
-Date: Sat, 13 Jun 2020 17:00:21 +0000
-Message-ID: <70214.c643649868@nixpkgs.nixlore.dev>
-In-Reply-To: <70214@nixpkgs.nixlore.dev>
-References: <70214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.*: set XFILESEARCHPATH for all xorg apps if applicable
+Date: Fri, 19 Jun 2020 20:21:15 +0000
+Message-ID: <70239.c646846696@nixpkgs.nixlore.dev>
+In-Reply-To: <70239@nixpkgs.nixlore.dev>
+References: <70239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70214#issuecomment-643649868
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70239#issuecomment-646846696
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens you don't have to :)
+Thank you for your contributions.
 
-another idea i had was to automatically package all AppCenter apps for Nix (https://github.com/NixOS/nixpkgs/issues/90244).
+This has been automatically marked as stale because it has had no activity for 180 days.
 
-To have a great desktop experience with a graphical package manager, a packagekit backend would be perfect. That way we don't have to develop our own GUI and it's perfectly integrated in the desktop. (https://github.com/NixOS/nixpkgs/issues/21230)
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
