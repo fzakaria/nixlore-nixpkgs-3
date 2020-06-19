@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "glasserc" <glasserc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_IPFS:_cannot_change_owner_and_permissions_of_=E2=80=98/ipns?= =?utf-8?q?=E2=80=99?=
-Date: Fri, 12 Jun 2020 22:14:56 +0000
-Message-ID: <42672.c643503832@nixpkgs.nixlore.dev>
-In-Reply-To: <42672@nixpkgs.nixlore.dev>
-References: <42672@nixpkgs.nixlore.dev>
+Subject: Re: Cannot log in using gdm to a GNOME3 session
+Date: Fri, 19 Jun 2020 15:20:45 +0000
+Message-ID: <42600.c646694198@nixpkgs.nixlore.dev>
+In-Reply-To: <42600@nixpkgs.nixlore.dev>
+References: <42600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42672#issuecomment-643503832
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42600#issuecomment-646694198
+X-GitHub-Login: glasserc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this still happen in ipfs 0.5.1? I am hoping it was an upstream bug that was fixed at some point.
+I don't really remember what this was about or how I worked around it but it seems like I don't have this problem any more. I ended up disabling `plasma5` and the setting for Wayland is not necessary any more (I think modern NixOS defaults to Wayland).
