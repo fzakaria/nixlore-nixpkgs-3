@@ -1,19 +1,25 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: Add the FQDN and hostname to /etc/hosts
-Date: Fri, 19 Jun 2020 15:21:13 +0000
-Message-ID: <76542.c646694412@nixpkgs.nixlore.dev>
-In-Reply-To: <76542@nixpkgs.nixlore.dev>
-References: <76542@nixpkgs.nixlore.dev>
+Subject: Re: rclone path missing from systemd unit created by services.restic.backups
+Date: Fri, 19 Jun 2020 18:20:44 +0000
+Message-ID: <76146.c646803875@nixpkgs.nixlore.dev>
+In-Reply-To: <76146@nixpkgs.nixlore.dev>
+References: <76146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76542#issuecomment-646694412
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76146#issuecomment-646803875
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 993baa5 is a bit heavy-handed, and might be a major breaking change for an org.
+Thank you for your contributions.
 
-Not sure if it's really that much of a problem considering our other braking changes and that it should be pretty easy to find and revert that commit if necessary. But then again I'm also a bit concerned as some applications might still make wrong assumptions on Linux (e.g. Bash, ZSH, and possibly Postfix where mentioned here). And technically there aren't any strict requirements for the hostname apart from the maximum length, which is probably the biggest problem.
+This has been automatically marked as stale because it has had no activity for 180 days.
 
-If we deem it necessary/useful I wouldn't mind turning the evaluation error into a warning (actually I don't really have a preference here).
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
