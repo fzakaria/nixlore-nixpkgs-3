@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tellico: init at 3.3.0
-Date: Fri, 19 Jun 2020 08:19:35 +0000
-Message-ID: <86128.merged.1592554775@nixpkgs.nixlore.dev>
-In-Reply-To: <86128@nixpkgs.nixlore.dev>
-References: <86128@nixpkgs.nixlore.dev>
+Subject: Re: nvidia optimus: display-manager restarts on system upgrades
+Date: Fri, 19 Jun 2020 16:10:51 +0000
+Message-ID: <86123.c646721212@nixpkgs.nixlore.dev>
+In-Reply-To: <86123@nixpkgs.nixlore.dev>
+References: <86123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86128
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86123#issuecomment-646721212
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcbd2e68355bf28ca9c0ae69af7e75fde1ae8ae7.
+I am unable to reproduce the issue so can't really pinpoint the issue.
