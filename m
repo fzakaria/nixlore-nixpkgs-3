@@ -1,15 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.@nestjs/cli: init at 7.2.0
-Date: Fri, 19 Jun 2020 16:26:04 +0000
-Message-ID: <87918.merged.1592583964@nixpkgs.nixlore.dev>
-In-Reply-To: <87918@nixpkgs.nixlore.dev>
-References: <87918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 0.7.5f -> 0.8.0b
+Date: Fri, 19 Jun 2020 21:50:16 +0000
+Message-ID: <87947.c646872722@nixpkgs.nixlore.dev>
+In-Reply-To: <87947@nixpkgs.nixlore.dev>
+References: <87947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87918
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87947#issuecomment-646872722
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36572ae925fe1c2688140157e9acc9af3160bfdb.
+Please check the `nix-review` checkmark in the future, even when the package is a leaf package. Makes reviewing easier (since it may not be obvious to the reviewer that it is a leaf).
+
+Thanks for the update!
+/status needs_merge
