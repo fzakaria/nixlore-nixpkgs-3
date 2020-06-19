@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2020-04-20 -> 2020-05-18
-Date: Thu, 18 Jun 2020 17:18:34 +0000
-Message-ID: <88481.closed.1592500714@nixpkgs.nixlore.dev>
-In-Reply-To: <88481@nixpkgs.nixlore.dev>
-References: <88481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libressl: add 3.1.3, default to it, remove 2.9
+Date: Fri, 19 Jun 2020 07:02:31 +0000
+Message-ID: <88195.c646473732@nixpkgs.nixlore.dev>
+In-Reply-To: <88195@nixpkgs.nixlore.dev>
+References: <88195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88481
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88195#issuecomment-646473732
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks like all the builds that are expected to pass still do, please take another look @Lassulus.
