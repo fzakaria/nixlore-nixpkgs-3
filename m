@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: python-2.7.18: 4 advisories
-Date: Fri, 19 Jun 2020 09:50:28 +0000
-Message-ID: <88384.c646545372@nixpkgs.nixlore.dev>
-In-Reply-To: <88384@nixpkgs.nixlore.dev>
-References: <88384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libressl: add 3.1.3, default to it, remove 2.9
+Date: Fri, 19 Jun 2020 10:49:16 +0000
+Message-ID: <88195.merged.1592563756@nixpkgs.nixlore.dev>
+In-Reply-To: <88195@nixpkgs.nixlore.dev>
+References: <88195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88384#issuecomment-646545372
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88195
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, we should keep this open until python2 is marked as insecure in master.
+Merged into master as 6d2c0b8255b86d286324487f365cb90e8656a8d8.
