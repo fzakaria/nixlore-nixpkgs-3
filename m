@@ -1,15 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: projectm visualizations in clementine
-Date: Fri, 19 Jun 2020 04:49:52 +0000
-Message-ID: <89021.c646432756@nixpkgs.nixlore.dev>
-In-Reply-To: <89021@nixpkgs.nixlore.dev>
-References: <89021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libksba: 1.3.5 -> 1.4.0
+Date: Fri, 19 Jun 2020 09:06:29 +0000
+Message-ID: <88580.merged.1592557589@nixpkgs.nixlore.dev>
+In-Reply-To: <88580@nixpkgs.nixlore.dev>
+References: <88580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89021#issuecomment-646432756
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88580
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried it on master and the visualizations went completely black. With the previous version I would have only the bouncing "porjectm" visualization
+Merged into staging as 49d376b65cfb37bb6419c488baa415389205e872.
