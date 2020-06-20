@@ -1,15 +1,25 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux kernel versions 4.4 and 4.10 don't build on nixos-unstable Aarch64
-Date: Thu, 04 Jun 2020 03:26:33 +0000
-Message-ID: <64916.c638580036@nixpkgs.nixlore.dev>
-In-Reply-To: <64916@nixpkgs.nixlore.dev>
-References: <64916@nixpkgs.nixlore.dev>
+Subject: Re: Cannot enable GeoIP2 within Matomo
+Date: Sat, 20 Jun 2020 12:37:56 +0000
+Message-ID: <64759.c646989338@nixpkgs.nixlore.dev>
+In-Reply-To: <64759@nixpkgs.nixlore.dev>
+References: <64759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64916#issuecomment-638580036
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64759#issuecomment-646989338
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps something like "replace all instances of `-mcpu=generic` in files called `Makefile` when the target platform is arm" would be sufficient. From a quick grep in the kernel there's only one instance currently. There are other `-mcpu` options on other platforms that may have poor interactions, but I haven't looked at them in detail.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
