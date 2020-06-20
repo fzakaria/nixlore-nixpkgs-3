@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namecoin: nc0.15.99-name-tab-beta2 -> nc0.19.0.1
-Date: Sun, 14 Jun 2020 05:04:12 +0000
-Message-ID: <78519.closed.1592111052@nixpkgs.nixlore.dev>
-In-Reply-To: <78519@nixpkgs.nixlore.dev>
-References: <78519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-image: Fix Raspberry Pi 4 image builder
+Date: Sat, 20 Jun 2020 10:42:39 +0000
+Message-ID: <78090.rc443121165@nixpkgs.nixlore.dev>
+In-Reply-To: <78090.rc369749627@nixpkgs.nixlore.dev>
+References: <78090@nixpkgs.nixlore.dev> <78090.rc369749627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78519
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78090#discussion_r443121165
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix
+> @@ -18,14 +18,22 @@
+> [...]
+>      firmwareSize = 128;
+> -    # This is a hack to avoid replicating config.txt from boot.loader.raspberryPi
+> -    populateFirmwareCommands =
+> -      "${config.system.build.installBootLoader} ${config.system.build.toplevel} -d ./firmware";
+> -    # As the boot process is done entirely in the firmware partition.
+> -    populateRootCommands = "";
+> +    # /var/empty is needed for some services, such as sshd
+> +    populateRootCommands = "mkdir -p ./files/var/empty";
+
+I vote for merging this immediately, since a hack that fixes broken sshd is better than broken sshd.
