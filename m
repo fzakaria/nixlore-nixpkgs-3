@@ -1,25 +1,23 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZooKeeper clustering broken on 19.03 due to /etc/hosts change
-Date: Mon, 15 Jun 2020 11:39:13 +0000
-Message-ID: <57566.c644076376@nixpkgs.nixlore.dev>
-In-Reply-To: <57566@nixpkgs.nixlore.dev>
-References: <57566@nixpkgs.nixlore.dev>
+Subject: Re: sway: Optimal NixOS integration
+Date: Sat, 20 Jun 2020 03:00:27 +0000
+Message-ID: <57602.c646927167@nixpkgs.nixlore.dev>
+In-Reply-To: <57602@nixpkgs.nixlore.dev>
+References: <57602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57566#issuecomment-644076376
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57602#issuecomment-646927167
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+> ```services.xserver.enable = true; #??```
 
-This has been automatically marked as stale because it has had no activity for 180 days.
+I was curious about that myself as I'd rather not have everything else that brings in.
 
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+To have just a display manager that launches sway and other wayland window managers all that is needed from [`xserver.nix`](https://github.com/NixOS/nixpkgs/blob/e92b11d964d13991f5d62b3affec04c4fb03f110/nixos/modules/services/x11/xserver.nix#L649)  is setting`systemd.defaultUnit` and creating the display manager service. I pulled those out manually on my local machine to verify.
 
-Here are suggestions that might help resolve this more quickly:
+I'm wondering if extracting that config into display manager specific config might be a good idea. Maybe something where if `services.xserver.enabled` is true, then the display manager is automatically enabled, but it could be enabled without enabling the xserver.
 
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I'd appreciate any feedback and opinions on that idea, and then I could potentially put together a PR.
