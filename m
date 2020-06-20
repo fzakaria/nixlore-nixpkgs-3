@@ -1,12 +1,12 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gargoyle: 2018.10.06 -> 2019.01.01
-Date: Fri, 19 Jun 2020 13:58:56 +0000
-Message-ID: <85576.rc442856908@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2020 11:41:21 +0000
+Message-ID: <85576.rc443124452@nixpkgs.nixlore.dev>
 In-Reply-To: <85576.rc442229889@nixpkgs.nixlore.dev>
 References: <85576@nixpkgs.nixlore.dev> <85576.rc442229889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85576#discussion_r442856908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85576#discussion_r443124452
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "0icwgc25gp7krq6zf66hljydc6vps6bb4knywnrfgnfcmcalqqx9";
 > +    rev = "28b999f83542deee60f2447e4b6109b6db358f57";
 
-Make sure you don't remove the `sha256` attribute.
+@emacsomancer let me know if you need any help. I can also update the PR to make these changes if you prefer.
