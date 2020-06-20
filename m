@@ -1,16 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBoxOVA does not work for more than 64gb baseImageSize
-Date: Fri, 12 Jun 2020 15:51:59 +0000
-Message-ID: <59867.c643346713@nixpkgs.nixlore.dev>
-In-Reply-To: <59867@nixpkgs.nixlore.dev>
-References: <59867@nixpkgs.nixlore.dev>
+Subject: Re: Atom on Pantheon: can't delete file
+Date: Sat, 20 Jun 2020 20:33:36 +0000
+Message-ID: <60000.c647042626@nixpkgs.nixlore.dev>
+In-Reply-To: <60000@nixpkgs.nixlore.dev>
+References: <60000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59867#issuecomment-643346713
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60000#issuecomment-647042626
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is definitely important to me.
-Trying to encode sensible defaults into virtual appliances we plan on provisioning, and would love to see this fixed vs implementing _more_ hacky workarounds than we already have regarding ESXi compatibility...
+I can confirm that it is fixed on NixOS stable 20.03.2141.8b071be7512 (Markhor).
