@@ -1,27 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.ihatemoney: 4.1 -> 4.2
-Date: Fri, 19 Jun 2020 09:27:07 +0000
-Message-ID: <85023.rc442731963@nixpkgs.nixlore.dev>
-In-Reply-To: <85023.patch.a71acfeb0bab@nixpkgs.nixlore.dev>
-References: <85023@nixpkgs.nixlore.dev> <85023.patch.a71acfeb0bab@nixpkgs.nixlore.dev>
+Subject: Re: MenuLibre
+Date: Sat, 20 Jun 2020 20:39:11 +0000
+Message-ID: <84652.c647043079@nixpkgs.nixlore.dev>
+In-Reply-To: <84652@nixpkgs.nixlore.dev>
+References: <84652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85023#discussion_r442731963
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84652#issuecomment-647043079
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/debts/default.nix b/pkgs/development/python-modules/debts/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  disabled = isPy27;
-> +
-> +  propagatedBuildInputs = [ jinja2 ];
-> +
-> +  checkInputs = [ pytest ];
-> +
-> +  # for some reason tests only work if the module is properly installed
+This project now managed on GitHub: https://github.com/bluesabre/menulibre
 
-Yes this is actually a problem in `buildPythonPackage`. We should remove the folder always or change directory.
+- Code: https://github.com/bluesabre/menulibre
+- Bugs: https://github.com/bluesabre/menulibre/issues
+- Translations: https://www.transifex.com/bluesabreorg/menulibre
+- Wiki: https://github.com/bluesabre/menulibre/wiki
+
+Homepage: https://bluesabre.org/menulibre/
