@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 81: qemu-4.0.1: 1 advisory
-Date: Fri, 19 Jun 2020 08:06:09 +0000
-Message-ID: <77942.closed.1592553969@nixpkgs.nixlore.dev>
-In-Reply-To: <77942@nixpkgs.nixlore.dev>
-References: <77942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sslh: make it possible (and the default) to listen on ipv6, plus regression test
+Date: Sat, 20 Jun 2020 11:41:38 +0000
+Message-ID: <77982.c646984064@nixpkgs.nixlore.dev>
+In-Reply-To: <77982@nixpkgs.nixlore.dev>
+References: <77982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77942
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77982#issuecomment-646984064
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build sslh.passthru.tests
