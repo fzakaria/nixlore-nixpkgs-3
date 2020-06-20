@@ -1,25 +1,20 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: django.gis: cannot use GDAL in python project
-Date: Sun, 14 Jun 2020 09:51:50 +0000
-Message-ID: <64451.c643743884@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2020 00:06:23 +0000
+Message-ID: <64451.c646903022@nixpkgs.nixlore.dev>
 In-Reply-To: <64451@nixpkgs.nixlore.dev>
 References: <64451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64451#issuecomment-643743884
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64451#issuecomment-646903022
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I've eventually found a workaround by adding 
+```
+GDAL_LIBRARY_PATH = "/run/current-system/sw/lib/libgdal.so"
+GEOS_LIBRARY_PATH = "/run/current-system/sw/lib/libgeos_c.so"
+```
+to settings.py and creating an entire container,but it feels like a workaround and even with the above override still does not work without the above workaround
