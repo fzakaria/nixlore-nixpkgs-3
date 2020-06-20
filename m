@@ -1,15 +1,19 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igv: 2.4.19 -> 2.8.0
-Date: Wed, 17 Jun 2020 21:54:52 +0000
-Message-ID: <81129.c645645898@nixpkgs.nixlore.dev>
-In-Reply-To: <81129@nixpkgs.nixlore.dev>
-References: <81129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modprobe: Fix modprobe configuration manpage link
+Date: Sat, 20 Jun 2020 22:23:14 +0000
+Message-ID: <81224.r434457116@nixpkgs.nixlore.dev>
+In-Reply-To: <81224@nixpkgs.nixlore.dev>
+References: <81224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81129#issuecomment-645645898
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81224#pullrequestreview-434457116
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.8.4 is available: https://software.broadinstitute.org/software/igv/download
+Approved.
+
+Good catch! LGTM.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
