@@ -1,15 +1,15 @@
-From: "takeda" <takeda@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/virtualbox-guest: support VMSVGA graphics adapter
-Date: Sat, 20 Jun 2020 04:55:40 +0000
-Message-ID: <86473.c646941376@nixpkgs.nixlore.dev>
-In-Reply-To: <86473@nixpkgs.nixlore.dev>
-References: <86473@nixpkgs.nixlore.dev>
+Subject: Re: python2Packages.nixpart0 doesn't build
+Date: Sat, 20 Jun 2020 05:18:53 +0000
+Message-ID: <86403.c646943310@nixpkgs.nixlore.dev>
+In-Reply-To: <86403@nixpkgs.nixlore.dev>
+References: <86403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86473#issuecomment-646941376
-X-GitHub-Login: takeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86403#issuecomment-646943310
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bachp sorry I just noticed your response. Yes, I think it is better to have something working right now than nothing.
+Maybe it will work if the issue gets re-opened and then closed again? (//cc people who could do that)
