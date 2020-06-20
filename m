@@ -1,15 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: add services.mpd.fluidsynth option
-Date: Sat, 20 Jun 2020 08:14:07 +0000
-Message-ID: <87270.merged.1592640847@nixpkgs.nixlore.dev>
-In-Reply-To: <87270@nixpkgs.nixlore.dev>
-References: <87270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sidequest: 0.10.2 -> 0.10.4, fix file picker
+Date: Sat, 20 Jun 2020 17:52:40 +0000
+Message-ID: <87225.c647026679@nixpkgs.nixlore.dev>
+In-Reply-To: <87225@nixpkgs.nixlore.dev>
+References: <87225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87270
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87225#issuecomment-647026679
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe1245d5553e256afc1013a551e908566560d067.
+https://github.com/the-expanse/SideQuest/blob/v0.10.9/LICENSE
+`v0.10.9` seems to be the latest currently and MIT licensed still?
