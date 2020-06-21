@@ -1,15 +1,15 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cycle detected in Darwin->Linux cross GCC
-Date: Sun, 21 Jun 2020 01:55:41 +0000
-Message-ID: <88213.c647067517@nixpkgs.nixlore.dev>
-In-Reply-To: <88213@nixpkgs.nixlore.dev>
-References: <88213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iosevka, iosevka-bin: 2.3.3 -> 3.2.2
+Date: Sun, 21 Jun 2020 06:59:10 +0000
+Message-ID: <88533.c647087777@nixpkgs.nixlore.dev>
+In-Reply-To: <88533@nixpkgs.nixlore.dev>
+References: <88533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88213#issuecomment-647067517
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88533#issuecomment-647087777
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Yes, https://github.com/Gaelan/nixpkgs/compare/gcc-cross.
+Since this is still open, can you pass `--jCmd=$NIX_BUILD_CORES` after `npm build --` so that it uses the right amount of cores?
