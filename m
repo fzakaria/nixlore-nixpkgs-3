@@ -1,17 +1,22 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ping6: raw socket: Operation not permitted
-Date: Fri, 19 Jun 2020 22:30:33 +0000
-Message-ID: <85345.c646882569@nixpkgs.nixlore.dev>
-In-Reply-To: <85345@nixpkgs.nixlore.dev>
-References: <85345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] C++ compilers: Be sane with standard libraries
+Date: Sun, 21 Jun 2020 15:57:49 +0000
+Message-ID: <85189.rc443233012@nixpkgs.nixlore.dev>
+In-Reply-To: <85189.rc407838384@nixpkgs.nixlore.dev>
+References: <85189@nixpkgs.nixlore.dev> <85189.rc407838384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85345#issuecomment-646882569
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85189#discussion_r443233012
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@8573 I wouldn't really mind as at least it makes `ping` and `ping6` consistent if `inetutils` is also installed. Though there are some drawbacks (at least the fact that we derive from upstream and it could cause unwanted dependencies on `ping6` as well as wrong assumptions and a bit of confusion).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8181,14 +8180,6 @@ in
+>      stripped = false;
+>    }));
+>  
+> -  libstdcxxHook = makeSetupHook
 
-There used to be a `ping6` binary in `iputils` but it was dropped after the functionality was merged into `ping`. There is some discussion about this in #22822. I guess we could evaluate this again.
+Ah! sounds good.
