@@ -1,15 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] guacamole: init at 0.9.14
-Date: Sat, 13 Jun 2020 19:57:04 +0000
-Message-ID: <48140.c643670554@nixpkgs.nixlore.dev>
-In-Reply-To: <48140@nixpkgs.nixlore.dev>
-References: <48140@nixpkgs.nixlore.dev>
+Subject: Re: System git version suffix is not computed correctly when nixpkgs is a git worktree
+Date: Sun, 21 Jun 2020 00:46:00 +0000
+Message-ID: <48539.c647062671@nixpkgs.nixlore.dev>
+In-Reply-To: <48539@nixpkgs.nixlore.dev>
+References: <48539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48140#issuecomment-643670554
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48539#issuecomment-647062671
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important to me
+This seem to be fixed: `20.09.git.8a894fe9d00 (Nightingale)`
+
+But you need git installed. https://github.com/NixOS/nixpkgs/issues/91199
