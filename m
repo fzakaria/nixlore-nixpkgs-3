@@ -1,22 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "multun" <multun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MenuLibre
-Date: Sat, 20 Jun 2020 20:39:11 +0000
-Message-ID: <84652.c647043079@nixpkgs.nixlore.dev>
-In-Reply-To: <84652@nixpkgs.nixlore.dev>
-References: <84652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlkit: init at 4.5.0
+Date: Sun, 21 Jun 2020 09:36:12 +0000
+Message-ID: <84730.r434485657@nixpkgs.nixlore.dev>
+In-Reply-To: <84730@nixpkgs.nixlore.dev>
+References: <84730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84652#issuecomment-647043079
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84730#pullrequestreview-434485657
+X-GitHub-Login: multun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This project now managed on GitHub: https://github.com/bluesabre/menulibre
+Approved.
 
-- Code: https://github.com/bluesabre/menulibre
-- Bugs: https://github.com/bluesabre/menulibre/issues
-- Translations: https://www.transifex.com/bluesabreorg/menulibre
-- Wiki: https://github.com/bluesabre/menulibre/wiki
-
-Homepage: https://bluesabre.org/menulibre/
+Reviewed-by: multun <multun@users.noreply.github.com>
