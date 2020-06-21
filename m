@@ -1,17 +1,17 @@
-From: "deraffe" <deraffe@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modprobe: Fix modprobe configuration manpage link
-Date: Sat, 20 Jun 2020 22:24:42 +0000
-Message-ID: <81224.r434457166@nixpkgs.nixlore.dev>
-In-Reply-To: <81224@nixpkgs.nixlore.dev>
-References: <81224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swappy: Init at 1.2.1
+Date: Sun, 21 Jun 2020 16:46:56 +0000
+Message-ID: <81116.c647152773@nixpkgs.nixlore.dev>
+In-Reply-To: <81116@nixpkgs.nixlore.dev>
+References: <81116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81224#pullrequestreview-434457166
-X-GitHub-Login: deraffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81116#issuecomment-647152773
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+1.0.0 is out. https://github.com/jtheoof/swappy/releases
 
-Reviewed-by: deraffe <deraffe@users.noreply.github.com>
+@matthiasbeyer don't hesitate to say if you don't have the time for this PR anymore. One of us could pick it up.
