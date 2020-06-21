@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] convos: init at 4.22
-Date: Sun, 21 Jun 2020 18:54:44 +0000
-Message-ID: <88940.c647166875@nixpkgs.nixlore.dev>
-In-Reply-To: <88940@nixpkgs.nixlore.dev>
-References: <88940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Sun, 21 Jun 2020 20:15:18 +0000
+Message-ID: <88767.c647176161@nixpkgs.nixlore.dev>
+In-Reply-To: <88767@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88940#issuecomment-647166875
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#issuecomment-647176161
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR includes updates to `perlPackages.MojoliciousPluginOpenAPI`, `perlPackages.JSONValidator` and `perlPackages.Mojolicious` which are also included in https://github.com/NixOS/nixpkgs/pull/91184 I suggest  merging this PR after the `cpan2nix` updates have been merged.
+Looks good enough to me, maybe @worldofpeace could spare a set of eyes as well?
