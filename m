@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Container network interfaces dependency loop
-Date: Fri, 19 Jun 2020 08:00:12 +0000
-Message-ID: <75951.c646498543@nixpkgs.nixlore.dev>
-In-Reply-To: <75951@nixpkgs.nixlore.dev>
-References: <75951@nixpkgs.nixlore.dev>
+Subject: Re: Put-window gnome extension
+Date: Sun, 21 Jun 2020 19:32:30 +0000
+Message-ID: <75889.c647171379@nixpkgs.nixlore.dev>
+In-Reply-To: <75889@nixpkgs.nixlore.dev>
+References: <75889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75951#issuecomment-646498543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75889#issuecomment-647171379
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
