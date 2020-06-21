@@ -1,17 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libc: purity problems with `/bin/sh` used to implement `system(3)`
-Date: Sun, 21 Jun 2020 06:57:22 +0000
-Message-ID: <1424.c647087614@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2020 07:54:36 +0000
+Message-ID: <1424.c647093479@nixpkgs.nixlore.dev>
 In-Reply-To: <1424@nixpkgs.nixlore.dev>
 References: <1424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1424#issuecomment-647087614
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1424#issuecomment-647093479
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, this issue will probably still bite us but rarely.
+> Well, this issue will probably still bite us but rarely.
 
-One more option, I guess: sandbox could use a `/bin/sh` being a statically linked binary delegating to the `sh` mentioned in `$NIX_BIN_SH`, with build-time `stdenv`'s `sh` as the default. As it would be used only in the build sandbox, horrible setuid secuity issues with this approach are moot. And then `stdenv.mkDerivation` could make sure that `stdenv.shell` is used just by setting a variable.
+For non-NixOS users, I think more than rarely.
+
+At least it was annoying for me a year ago when I tried to run Nix-built programs with LD_LIBRARY_PATH wrappers and saw system() calls to Ubuntu's /bin/sh. The program crashed. (I don't remember if or how I fixed it.)
