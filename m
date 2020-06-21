@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add NixOS module: xidlehook
-Date: Sat, 20 Jun 2020 01:18:51 +0000
-Message-ID: <76063.c646914193@nixpkgs.nixlore.dev>
-In-Reply-To: <76063@nixpkgs.nixlore.dev>
-References: <76063@nixpkgs.nixlore.dev>
+Subject: Re: Qt (e.g. qtpass) icon lookup creates extreme syscall spam
+Date: Sun, 21 Jun 2020 01:05:30 +0000
+Message-ID: <76110.c647063966@nixpkgs.nixlore.dev>
+In-Reply-To: <76110@nixpkgs.nixlore.dev>
+References: <76110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76063#issuecomment-646914193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76110#issuecomment-647063966
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
