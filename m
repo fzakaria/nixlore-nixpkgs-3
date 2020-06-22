@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt (e.g. qtpass) icon lookup creates extreme syscall spam
-Date: Sun, 21 Jun 2020 01:05:30 +0000
-Message-ID: <76110.c647063966@nixpkgs.nixlore.dev>
-In-Reply-To: <76110@nixpkgs.nixlore.dev>
-References: <76110@nixpkgs.nixlore.dev>
+Subject: Re: KDE Partition Manager not running with sudo
+Date: Mon, 22 Jun 2020 02:32:31 +0000
+Message-ID: <76415.c647233565@nixpkgs.nixlore.dev>
+In-Reply-To: <76415@nixpkgs.nixlore.dev>
+References: <76415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76110#issuecomment-647063966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76415#issuecomment-647233565
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
