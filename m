@@ -1,17 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mirage: init at 0.5.1
-Date: Sun, 21 Jun 2020 20:40:43 +0000
-Message-ID: <84150.c647178979@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2020 01:00:33 +0000
+Message-ID: <84150.c647210148@nixpkgs.nixlore.dev>
 In-Reply-To: <84150@nixpkgs.nixlore.dev>
 References: <84150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84150#issuecomment-647178979
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84150#issuecomment-647210148
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can include this commit for compatibility of pantalaimon with matrix-nio 0.13.
-
-https://github.com/symphorien/nixpkgs/commit/3e84e683977d542f644a00d5b1d804f6d1060269
+@symphorien I wonder if that happened after a rebase as I saw this too when installed in my system profile. I added the extra qt dependency and it seems to have fixed it. I also added your pantalaimon commit. Thank you for the testing, review, and feedback.
