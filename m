@@ -1,15 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gargoyle: 2018.10.06 -> 2019.01.01
-Date: Sun, 21 Jun 2020 17:42:26 +0000
-Message-ID: <85576.merged.1592761346@nixpkgs.nixlore.dev>
-In-Reply-To: <85576@nixpkgs.nixlore.dev>
-References: <85576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] [20.03] Gnome 3.34 updates
+Date: Mon, 22 Jun 2020 12:31:41 +0000
+Message-ID: <85974.c647487771@nixpkgs.nixlore.dev>
+In-Reply-To: <85974@nixpkgs.nixlore.dev>
+References: <85974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85576
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974#issuecomment-647487771
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9993d6cefc0f1add8d68e3d13c8884b1e8921bf5.
+Thank you for your contributions.
+This has been automatically marked as stale... I mean, what's up with this?  I agree that minor number bumps generally can be pushed to stable releases, so the problem here is _only_ that noone here has tested these particular versions yet?
