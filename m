@@ -1,17 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64ex: init at unstable-2020-06-19
-Date: Mon, 22 Jun 2020 11:34:12 +0000
-Message-ID: <88821.c647460398@nixpkgs.nixlore.dev>
-In-Reply-To: <88821@nixpkgs.nixlore.dev>
-References: <88821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdg-desktop-portal: 1.6.0 -> 1.7.2
+Date: Mon, 22 Jun 2020 11:34:55 +0000
+Message-ID: <88598.c647460661@nixpkgs.nixlore.dev>
+In-Reply-To: <88598@nixpkgs.nixlore.dev>
+References: <88598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88821#issuecomment-647460398
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88598#issuecomment-647460661
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears upstream got moved to `sm64pc/sm64ex`, so I've changed the derivation accordingly + updated to the latest git rev.
-
-It now complains about not being able to find `git`, however [this is for showing the git rev ingame on their `nightly` branch](https://github.com/sm64pc/sm64ex/blob/master/Makefile#L156), which we are not using so we can just ignore it. It still compiles just fine.
+@flokli I believe hedning means that they are likely API/ABI compatible and there's no reason to hold up this update to also update to latest flatpak at the same time. It's also rather tedious to update flatpak in nixpkgs, the previous one had lots of fallout.
