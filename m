@@ -1,41 +1,19 @@
-From: "kidmose" <kidmose@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: texlive-new: mktextfm: mf command not found
-Date: Mon, 22 Jun 2020 12:19:39 +0000
-Message-ID: <17717.c647481460@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2020 18:38:26 +0000
+Message-ID: <17717.c647702962@nixpkgs.nixlore.dev>
 In-Reply-To: <17717@nixpkgs.nixlore.dev>
 References: <17717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17717#issuecomment-647481460
-X-GitHub-Login: kidmose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17717#issuecomment-647702962
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Encountered this error with `\usepackage[clock]{ifsym}`:
+> I can confirm that the problem was solved for my by adding the `metafont` line below:
 
-```
-\documentclass{article}
-\usepackage[clock]{ifsym}
-\begin{document}
-\VarClock
-\end{document}
-```
+I guess, the general rule of thumb is that if it doesn't reproduce with scheme-full, it's likely not a bug. In this case, as @vcunat, mentioned it's a feature:
 
-I can confirm that the problem was solved for my by adding the `metafont` line below:
-```  
-environment.systemPackages = with pkgs; [
-    # LaTeX stuff
-    (texlive.combine {inherit (texlive) scheme-minimal
-      collection-langeuropean # danish in babel
-      collection-langenglish
-      collection-publishers # elsarticle.sty
-      collection-fontsextra # dsfont.sty
-      collection-fontsrecommended # scalable fonts
-      collection-latex
-      collection-latexrecommended
-      collection-latexextra # fixme.sty
-      metafont # mf command line util for fonts (latex package ifsym)    
-                      ;})
-  ];
-```
+https://github.com/NixOS/nixpkgs/blob/3c3840ecd641489c6c0c6ddae2ba75c748a1457d/pkgs/tools/typesetting/tex/texlive/default.nix#L49-L59
