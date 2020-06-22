@@ -1,15 +1,19 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please, fix a patch in KeePass-2.45 so the package would able to build
-Date: Mon, 22 Jun 2020 21:10:32 +0000
-Message-ID: <88999.closed.1592860232@nixpkgs.nixlore.dev>
-In-Reply-To: <88999@nixpkgs.nixlore.dev>
-References: <88999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdg-desktop-portal: 1.6.0 -> 1.7.2
+Date: Mon, 22 Jun 2020 21:19:14 +0000
+Message-ID: <88598.c647774685@nixpkgs.nixlore.dev>
+In-Reply-To: <88598@nixpkgs.nixlore.dev>
+References: <88598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88999
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88598#issuecomment-647774685
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@flokli, yep, it was in response to this:
+
+> But do we not need to update Flatpak and xdg-desktop-portal-gtk too?
+
+So, we should probably just update `xdg-desktop-portal-gtk` too, but leave flatpak on a stable release.
