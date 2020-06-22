@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emptyflask" <emptyflask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyscroll: init at 2.19.2
-Date: Mon, 22 Jun 2020 11:28:48 +0000
-Message-ID: <71257.c647457997@nixpkgs.nixlore.dev>
-In-Reply-To: <71257@nixpkgs.nixlore.dev>
-References: <71257@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use nix-prefetch-git on a private repository over HTTPS
+Date: Mon, 22 Jun 2020 22:02:41 +0000
+Message-ID: <71246.c647791581@nixpkgs.nixlore.dev>
+In-Reply-To: <71246@nixpkgs.nixlore.dev>
+References: <71246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71257#issuecomment-647457997
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71246#issuecomment-647791581
+X-GitHub-Login: emptyflask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the upstream has put work into the tests. Can you give it another try @geistesk?
+This is still an important feature, currently I have to manually add a user:pass to the URL in Bundix's gemset.nix `source.remotes` to install a commercial gem.
