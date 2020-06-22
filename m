@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] restya-board: further fix for functionality
-Date: Mon, 22 Jun 2020 11:32:29 +0000
-Message-ID: <76315.c647459576@nixpkgs.nixlore.dev>
-In-Reply-To: <76315@nixpkgs.nixlore.dev>
-References: <76315@nixpkgs.nixlore.dev>
+Subject: Re: Wrap CUDA without modifying binary
+Date: Mon, 22 Jun 2020 19:47:59 +0000
+Message-ID: <76512.c647735194@nixpkgs.nixlore.dev>
+In-Reply-To: <76512@nixpkgs.nixlore.dev>
+References: <76512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76315#issuecomment-647459576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76512#issuecomment-647735194
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
