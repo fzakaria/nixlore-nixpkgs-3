@@ -1,27 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users: validate password hashes
-Date: Tue, 23 Jun 2020 14:51:22 +0000
-Message-ID: <83171.rc444286086@nixpkgs.nixlore.dev>
-In-Reply-To: <83171.rc444233468@nixpkgs.nixlore.dev>
-References: <83171@nixpkgs.nixlore.dev> <83171.rc444233468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: remove build-time dependency to host perl
+Date: Tue, 23 Jun 2020 18:50:18 +0000
+Message-ID: <83446.c648349300@nixpkgs.nixlore.dev>
+In-Reply-To: <83446@nixpkgs.nixlore.dev>
+References: <83446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83171#discussion_r444286086
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83446#issuecomment-648349300
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -600,6 +600,38 @@ in {
-> [...]
-> +          mcf = "^${sep}${scheme}${sep}${content}$";
-> +        in
-> +        if (user.hashedPassword != null
-> +            && builtins.match mcf user.hashedPassword == null)
-> +        then
-> +        ''
-> +          The password hash of user "${name}" may be invalid. You must set a
-> +          valid hash or the user will be locked out of his account. Please
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/pull/91363
+https://discourse.nixos.org/t/prs-in-distress/3604/28
