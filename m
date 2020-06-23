@@ -1,17 +1,17 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "timsears" <timsears@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages: Refactor `lib` and expression for related packages
-Date: Tue, 23 Jun 2020 17:45:35 +0000
-Message-ID: <85324.c648315976@nixpkgs.nixlore.dev>
-In-Reply-To: <85324@nixpkgs.nixlore.dev>
-References: <85324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bioconductor packages: 3.8 -> 3.10, update R packages, other fixes
+Date: Tue, 23 Jun 2020 23:54:44 +0000
+Message-ID: <85522.c648487106@nixpkgs.nixlore.dev>
+In-Reply-To: <85522@nixpkgs.nixlore.dev>
+References: <85522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85324#issuecomment-648315976
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85522#issuecomment-648487106
+X-GitHub-Login: timsears
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar sorry it took so long for me to revisit it. I got a new job and wanted to get on speed with work related stuff.
+@peti It's fine to close this PR. For a new person on nixpkgs I feel your attitude is discouraging at best and borderline toxic. It's not going to be easy to attract new nixpkgs committers without a change of approach and maybe documentation. I truly hope this is not a common experience for others.
 
-I just rebased this PR and tested it on both NixOS and MacOS and it seems to build now on both machines.
+On the technical side I am going to start over and start by thinking about about the source caching issue, which I uncovered only by attempting this PR and which it does not address.
