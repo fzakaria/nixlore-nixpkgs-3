@@ -1,29 +1,23 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Mailman refactor
-Date: Tue, 23 Jun 2020 09:31:52 +0000
-Message-ID: <86177.c648026171@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2020 09:56:02 +0000
+Message-ID: <86177.c648038706@nixpkgs.nixlore.dev>
 In-Reply-To: <86177@nixpkgs.nixlore.dev>
 References: <86177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86177#issuecomment-648026171
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86177#issuecomment-648038706
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I meant to comment.
+No hard feelings, thanks for making it right!
 
-I'm not sure such an mta option is a good idea, since a mail server setup that can actually deliver mails well takes a lot of extra parts that can't all be configured within a NixOS configuration. To quote the docs I wrote here:
+The idea about `mta` is to make it easier to integrate with e.g. already set-up postfix, quickly set one up for trying out mailmain and testing via NixOS tests.
 
-> […] Note that this setup is not
-> sufficient to deliver emails to most email providers nor to
-> avoid spam -- a number of additional measures for authenticating
-> incoming and outgoing mails, such as SPF, DMARC and DKIM are
-> necessary, but outside the scope of the Mailman module. 
+It shouldn't attempt to provide full batteries included solution as that is out-of-scope but only the required mailman integration parts of its config. Done this way it should play nicely with existing setups or setups using `nixos-mailserver` (we use it in combination with Sympa) which is able to configure all the fluffy stuff you mention for you.
 
-TLS is also a part of this, though here it's shown in the example config.
+If the option feels too production-mailserver-suggestive to you we can add a description to it stating this explicitly - running a mailserver is not for everyone and certainly not easy to get right from scratch so it's probably a good idea to note that and e.g. suggest `nixos-mailserver` as a complete mailserver solution.
 
-I don't think a module like mailman's should take responsibility for all those things, but at the same time taking responsibility for a small part of them suggests to users that it's "batteries included", which can result in frustrating experiences with it not working out of the box as one may expect if it has a "configure postfix for me" knob. That said, if we can somehow offer a good experience I'm all for adding such an option.
-
-Re merging this: I figured that your suggestion to add an mta option isn't a blocker for merging this and can be done after the fact, essentially being a feature addition.
+I'll give this a shot later when I'm done with the currently pending stuff.
