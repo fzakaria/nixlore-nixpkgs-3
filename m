@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: squashfsTools: add lzo compression support
-Date: Mon, 22 Jun 2020 20:48:00 +0000
-Message-ID: <76507.c647761737@nixpkgs.nixlore.dev>
-In-Reply-To: <76507@nixpkgs.nixlore.dev>
-References: <76507@nixpkgs.nixlore.dev>
+Subject: Re: teamspeak: missing icon
+Date: Tue, 23 Jun 2020 06:23:21 +0000
+Message-ID: <76326.c647935439@nixpkgs.nixlore.dev>
+In-Reply-To: <76326@nixpkgs.nixlore.dev>
+References: <76326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76507#issuecomment-647761737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76326#issuecomment-647935439
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
