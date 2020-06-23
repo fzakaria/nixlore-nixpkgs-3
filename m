@@ -1,15 +1,17 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cycle detected in Darwin->Linux cross GCC
-Date: Tue, 23 Jun 2020 00:21:57 +0000
-Message-ID: <88213.c647834091@nixpkgs.nixlore.dev>
-In-Reply-To: <88213@nixpkgs.nixlore.dev>
-References: <88213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] trilium: 0.42.2 -> 0.42.7
+Date: Tue, 23 Jun 2020 15:18:18 +0000
+Message-ID: <88263.c648231622@nixpkgs.nixlore.dev>
+In-Reply-To: <88263@nixpkgs.nixlore.dev>
+References: <88263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88213#issuecomment-647834091
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88263#issuecomment-648231622
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just hit this. Is there a PR up for this?
+@GrahamcOfBorg build trilium-desktop
+@GrahamcOfBorg build trilium-server
+@GrahamcOfBorg test trilium-server
