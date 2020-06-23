@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] btpd: init at 0.16, add module
-Date: Fri, 19 Jun 2020 20:21:15 +0000
-Message-ID: <56279.c646846697@nixpkgs.nixlore.dev>
-In-Reply-To: <56279@nixpkgs.nixlore.dev>
-References: <56279@nixpkgs.nixlore.dev>
+Subject: Re: go 1.11 fails with crypto/x509 and cgo
+Date: Tue, 23 Jun 2020 09:55:30 +0000
+Message-ID: <56348.c648038427@nixpkgs.nixlore.dev>
+In-Reply-To: <56348@nixpkgs.nixlore.dev>
+References: <56348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56279#issuecomment-646846697
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56348#issuecomment-648038427
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+Looking into this more, I think the underlying problem is actually this: https://github.com/NixOS/nixpkgs/blob/e41ea6b5b2d6727a733e66d4d641fa533df1e4a1/pkgs/development/compilers/go/1.14.nix#L197
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+The problem is that this causes the CC to be hardcoded, as `go env CC` will show. If you're just using the xcode clang (which you should) then you can do `go env -w CC=clang` and this will fix the issue as well. Alternatively you can add `environment.variables.CC = "clang"` to your nix-darwin config.
