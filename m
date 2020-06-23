@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains rider: backend on .Net Core support
-Date: Mon, 22 Jun 2020 07:06:07 +0000
-Message-ID: <86227.c647329226@nixpkgs.nixlore.dev>
-In-Reply-To: <86227@nixpkgs.nixlore.dev>
-References: <86227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connmanui: remove
+Date: Tue, 23 Jun 2020 00:20:10 +0000
+Message-ID: <86181.closed.1592871610@nixpkgs.nixlore.dev>
+In-Reply-To: <86181@nixpkgs.nixlore.dev>
+References: <86181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86227#issuecomment-647329226
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86181
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-in-distress/3604/27
+Closed without merging.
