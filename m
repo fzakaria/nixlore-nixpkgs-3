@@ -1,15 +1,15 @@
-From: "cw789" <cw789@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR23: init at 23.0.2
-Date: Tue, 23 Jun 2020 10:53:56 +0000
-Message-ID: <87738.c648068243@nixpkgs.nixlore.dev>
-In-Reply-To: <87738@nixpkgs.nixlore.dev>
-References: <87738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] lxqt.pcmanfm-qt: fix default wallpaper
+Date: Tue, 23 Jun 2020 13:58:59 +0000
+Message-ID: <87625.merged.1592920739@nixpkgs.nixlore.dev>
+In-Reply-To: <87625@nixpkgs.nixlore.dev>
+References: <87625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87738#issuecomment-648068243
-X-GitHub-Login: cw789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87625
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested via `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 87738"`
+Merged into release-20.03 as ae4f0cf8a2fc038723f59c63224b2d8034a16469.
