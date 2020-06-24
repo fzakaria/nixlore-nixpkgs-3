@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus: fix dconf database
-Date: Wed, 24 Jun 2020 11:25:47 +0000
-Message-ID: <85992.rc444825861@nixpkgs.nixlore.dev>
-In-Reply-To: <85992.rc444797916@nixpkgs.nixlore.dev>
-References: <85992@nixpkgs.nixlore.dev> <85992.rc444797916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xow: actually launch when enabled
+Date: Wed, 24 Jun 2020 11:59:19 +0000
+Message-ID: <85721.c648776555@nixpkgs.nixlore.dev>
+In-Reply-To: <85721@nixpkgs.nixlore.dev>
+References: <85721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85992#discussion_r444825861
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85721#issuecomment-648776555
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
-> @@ -4,13 +4,24 @@ with lib;
-> [...]
-> +    '' + (
-> +      concatStringsSep "\n" (
-> +        mapAttrsToList (
-> +          name: path: ''
-> +            ln -s ${path} $out/profile/${name}
-> +          ''
-> +        ) cfg.profiles
-> +      )
-
-I was also confused by this but profiles are not packages, they are just file paths.
+Obsolete as upstream has updated their service file.
