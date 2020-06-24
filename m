@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: init at 1.7.8
-Date: Wed, 24 Jun 2020 14:00:54 +0000
-Message-ID: <85492.c648839118@nixpkgs.nixlore.dev>
-In-Reply-To: <85492@nixpkgs.nixlore.dev>
-References: <85492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.fingers: init at 1.0.1
+Date: Wed, 24 Jun 2020 14:00:55 +0000
+Message-ID: <85529.c648839131@nixpkgs.nixlore.dev>
+In-Reply-To: <85529@nixpkgs.nixlore.dev>
+References: <85529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85492#issuecomment-648839118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85529#issuecomment-648839131
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
