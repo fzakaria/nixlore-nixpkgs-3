@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS system: non-ZFS filesystems not mounting
-Date: Tue, 23 Jun 2020 15:30:37 +0000
-Message-ID: <85875.c648239628@nixpkgs.nixlore.dev>
-In-Reply-To: <85875@nixpkgs.nixlore.dev>
-References: <85875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus: fix dconf database
+Date: Wed, 24 Jun 2020 10:27:16 +0000
+Message-ID: <85992.rc444797916@nixpkgs.nixlore.dev>
+In-Reply-To: <85992.patch.3dbd629fa4fa@nixpkgs.nixlore.dev>
+References: <85992@nixpkgs.nixlore.dev> <85992.patch.3dbd629fa4fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85875#issuecomment-648239628
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85992#discussion_r444797916
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
+> @@ -4,13 +4,24 @@ with lib;
+> [...]
+> +    '' + (
+> +      concatStringsSep "\n" (
+> +        mapAttrsToList (
+> +          name: path: ''
+> +            ln -s ${path} $out/profile/${name}
+> +          ''
+> +        ) cfg.profiles
+> +      )
 
-https://discourse.nixos.org/t/cant-boot-into-new-configuration-after-nix-rebuild-raspberry-pi3-b/7812/1
+Why won't the profiles already be linked by `symlinkJoin`?
