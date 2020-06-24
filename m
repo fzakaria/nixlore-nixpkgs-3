@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.tinydns: Extend module with typed DNS records
-Date: Tue, 23 Jun 2020 06:51:43 +0000
-Message-ID: <50891.c647946301@nixpkgs.nixlore.dev>
-In-Reply-To: <50891@nixpkgs.nixlore.dev>
-References: <50891@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.armv7l-hf-multiplatform.btrfs-progs fails to build
+Date: Wed, 24 Jun 2020 11:48:30 +0000
+Message-ID: <50925.c648771961@nixpkgs.nixlore.dev>
+In-Reply-To: <50925@nixpkgs.nixlore.dev>
+References: <50925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50891#issuecomment-647946301
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50925#issuecomment-648771961
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-dns-a-nix-dsl-for-dns-zone-files/2466/5
+@Ericson2314 i can confirm that this now cross-compiles for `pkgsCross.aarch64-multiplatform`.
+for `pkgsCross.armv7l-hf-multiplatform` it still fails with `#error "LONG_BIT definition appears wrong for platform` for me on current master.
