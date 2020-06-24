@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [unstable channel] Compilation error "error: unknown type name 'time_t'" in `exfat` package
-Date: Wed, 24 Jun 2020 15:49:01 +0000
-Message-ID: <86004.c648903950@nixpkgs.nixlore.dev>
-In-Reply-To: <86004@nixpkgs.nixlore.dev>
-References: <86004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pycoin: init at 0.90.20200322
+Date: Wed, 24 Jun 2020 21:15:52 +0000
+Message-ID: <85994.r437012373@nixpkgs.nixlore.dev>
+In-Reply-To: <85994@nixpkgs.nixlore.dev>
+References: <85994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86004#issuecomment-648903950
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85994#pullrequestreview-437012373
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/mount-wd-hdd-to-nixos-nix-pkgs-exfat-utils/7834/3
+diff LGTM
+commits LGTM
+has tests :+1: 
+
+```
+https://github.com/NixOS/nixpkgs/pull/85994
+3 packages built:
+python27Packages.pycoin python37Packages.pycoin python38Packages.pycoin
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
