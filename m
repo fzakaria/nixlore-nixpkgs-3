@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages: Refactor `lib` and expression for related packages
-Date: Wed, 24 Jun 2020 13:04:06 +0000
-Message-ID: <85324.c648806583@nixpkgs.nixlore.dev>
-In-Reply-To: <85324@nixpkgs.nixlore.dev>
-References: <85324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mailspring: init at 1.7.8
+Date: Wed, 24 Jun 2020 14:00:54 +0000
+Message-ID: <85492.c648839118@nixpkgs.nixlore.dev>
+In-Reply-To: <85492@nixpkgs.nixlore.dev>
+References: <85492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85324#issuecomment-648806583
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85492#issuecomment-648839118
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build elmPackages
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/172
