@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFP] JDownloader2
-Date: Wed, 24 Jun 2020 03:38:23 +0000
-Message-ID: <76568.c648563570@nixpkgs.nixlore.dev>
-In-Reply-To: <76568@nixpkgs.nixlore.dev>
-References: <76568@nixpkgs.nixlore.dev>
+Subject: Re: earlyoom: Option -k is ignored since earlyoom v1.2
+Date: Wed, 24 Jun 2020 08:24:34 +0000
+Message-ID: <76570.c648675170@nixpkgs.nixlore.dev>
+In-Reply-To: <76570@nixpkgs.nixlore.dev>
+References: <76570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76568#issuecomment-648563570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76570#issuecomment-648675170
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
