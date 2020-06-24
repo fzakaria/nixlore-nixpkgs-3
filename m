@@ -1,17 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: 2.94 -> 3.00
-Date: Wed, 24 Jun 2020 20:15:46 +0000
-Message-ID: <88701.c649046940@nixpkgs.nixlore.dev>
-In-Reply-To: <88701@nixpkgs.nixlore.dev>
-References: <88701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] convos: init at 4.22
+Date: Wed, 24 Jun 2020 21:31:58 +0000
+Message-ID: <88940.r437021754@nixpkgs.nixlore.dev>
+In-Reply-To: <88940@nixpkgs.nixlore.dev>
+References: <88940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88701#issuecomment-649046940
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88940#pullrequestreview-437021754
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you two be running into this issue? https://github.com/transmission/transmission/issues/1325
+Approved.
 
-In any case those problems will probably be best taken upstream (like that link above).  I hope they will be rare enough.
+Yeah this looks good to me from a quick overview. @talyz I think we should merge... agree?
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
