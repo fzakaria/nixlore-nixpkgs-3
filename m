@@ -1,21 +1,17 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a "strstr" function to lib/strings.nix
-Date: Mon, 22 Jun 2020 16:09:35 +0000
-Message-ID: <34859.c647620359@nixpkgs.nixlore.dev>
-In-Reply-To: <34859@nixpkgs.nixlore.dev>
-References: <34859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] A (rough but working) way to restart systemd to activate config changes.
+Date: Thu, 25 Jun 2020 06:55:56 +0000
+Message-ID: <35036.c649277244@nixpkgs.nixlore.dev>
+In-Reply-To: <35036@nixpkgs.nixlore.dev>
+References: <35036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34859#issuecomment-647620359
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35036#issuecomment-649277244
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there is **infix** which I didn't make the jump.
-I'm so use to other language's idioms for naming.
-Maybe an alias here would be useful.
+I like it, it's simple and straightforward. However, as long as we don't have a CAS store, it will restart systemd even if the file contents are the same. 
 
-```
-lib.strings.hasInfix
-```
+@ctheune, does it restart a lot, and does it ever cause trouble?
