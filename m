@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[20.03]_wolfssl:_v4.3.0_=E2=86=92_v4.4.0?=
-Date: Wed, 24 Jun 2020 22:25:04 +0000
-Message-ID: <86999.c649105138@nixpkgs.nixlore.dev>
-In-Reply-To: <86999@nixpkgs.nixlore.dev>
-References: <86999@nixpkgs.nixlore.dev>
+Subject: Re: unity-editor from unity3d cannot find libnss3.so
+Date: Thu, 25 Jun 2020 00:17:57 +0000
+Message-ID: <86639.closed.1593044277@nixpkgs.nixlore.dev>
+In-Reply-To: <86639@nixpkgs.nixlore.dev>
+References: <86639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86999#issuecomment-649105138
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86639
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on top of staging-20.03 where the curl version has been bumped. Can someone merge this, please?
-
-Ref. #91408
+Closed.
