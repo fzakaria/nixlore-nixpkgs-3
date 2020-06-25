@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R modules confuses nativeBuildInputs with buildInputs
-Date: Fri, 05 Jun 2020 06:12:23 +0000
-Message-ID: <46819.c639280373@nixpkgs.nixlore.dev>
-In-Reply-To: <46819@nixpkgs.nixlore.dev>
-References: <46819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] AMDGPU-PRO 17.40 -> 18.03 for use with 4.18 kernel
+Date: Thu, 25 Jun 2020 17:24:30 +0000
+Message-ID: <46765.c649715704@nixpkgs.nixlore.dev>
+In-Reply-To: <46765@nixpkgs.nixlore.dev>
+References: <46765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46819#issuecomment-639280373
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46765#issuecomment-649715704
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still an issue.
+It might still be important, as it is mentioned by some still-open issues.
