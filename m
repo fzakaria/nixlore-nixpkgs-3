@@ -1,17 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Use a proper type for unit paths
-Date: Thu, 18 Jun 2020 22:00:20 +0000
-Message-ID: <75510.c646327145@nixpkgs.nixlore.dev>
-In-Reply-To: <75510@nixpkgs.nixlore.dev>
-References: <75510@nixpkgs.nixlore.dev>
+Subject: Re: lxc launch fails: Too many open files (regression from 19.09)
+Date: Thu, 25 Jun 2020 05:18:30 +0000
+Message-ID: <75467.c649224680@nixpkgs.nixlore.dev>
+In-Reply-To: <75467@nixpkgs.nixlore.dev>
+References: <75467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75510#issuecomment-646327145
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75467#issuecomment-649224680
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got a pointer on IRC that some modules add `"/run/wrappers" there to add `/run/wrappers/bin` into unit paths `$PATH` (the IPFS module for example).
+Thank you for your contributions.
 
-Will file a PR shortly.
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
