@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: source-sans-pro font is broken after version upgrade
-Date: Thu, 25 Jun 2020 01:04:41 +0000
-Message-ID: <73830.c649153043@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2020 06:28:41 +0000
+Message-ID: <73830.c649254005@nixpkgs.nixlore.dev>
 In-Reply-To: <73830@nixpkgs.nixlore.dev>
 References: <73830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73830#issuecomment-649153043
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73830#issuecomment-649254005
+X-GitHub-Login: ivanovsaleksejs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+Sorry for the long delay. The problem was with several programs including LibreOffice. Printing into PDF was without bug but when I tried to print that PDF the bug reappeared.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+However, this bug disappeared some time ago. Everything works fine now.
