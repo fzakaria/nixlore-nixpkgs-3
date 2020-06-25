@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wordpress: no option to add languages
-Date: Thu, 25 Jun 2020 14:31:41 +0000
-Message-ID: <75598.c649585527@nixpkgs.nixlore.dev>
-In-Reply-To: <75598@nixpkgs.nixlore.dev>
-References: <75598@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildLayeredImage can fail when other nix builds are in progress
+Date: Thu, 25 Jun 2020 14:31:42 +0000
+Message-ID: <75888.c649585539@nixpkgs.nixlore.dev>
+In-Reply-To: <75888@nixpkgs.nixlore.dev>
+References: <75888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75598#issuecomment-649585527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75888#issuecomment-649585539
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
