@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get error building gitAndTools on macOS
-Date: Sun, 21 Jun 2020 02:05:30 +0000
-Message-ID: <40783.c647068158@nixpkgs.nixlore.dev>
-In-Reply-To: <40783@nixpkgs.nixlore.dev>
-References: <40783@nixpkgs.nixlore.dev>
+Subject: Re: bash syntax error with python36
+Date: Thu, 25 Jun 2020 01:04:42 +0000
+Message-ID: <40804.c649153059@nixpkgs.nixlore.dev>
+In-Reply-To: <40804@nixpkgs.nixlore.dev>
+References: <40804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40783#issuecomment-647068158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40804#issuecomment-649153059
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
