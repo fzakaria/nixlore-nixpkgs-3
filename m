@@ -1,17 +1,16 @@
-From: "AluisioASG" <AluisioASG@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iosevka, iosevka-bin: 2.3.3 -> 3.2.2
-Date: Wed, 24 Jun 2020 12:55:57 +0000
-Message-ID: <88533.c648802406@nixpkgs.nixlore.dev>
-In-Reply-To: <88533@nixpkgs.nixlore.dev>
-References: <88533@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: php-7.4.6: 2 advisories
+Date: Thu, 25 Jun 2020 14:05:41 +0000
+Message-ID: <88381.c649564037@nixpkgs.nixlore.dev>
+In-Reply-To: <88381@nixpkgs.nixlore.dev>
+References: <88381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88533#issuecomment-648802406
-X-GitHub-Login: AluisioASG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88381#issuecomment-649564037
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @AluisioASG could you point me to the documentation of the `--jCmd` flag?
-
-@asymmetric There isn't AFAIK, Iosevka's build system (verda) doesn't even have a source code link. I had to download the package from NPM and look around for a way to control the number of jobs (it defaults to the number of cores in the system and was overwhelming my VM).
+- https://nvd.nist.gov/vuln/detail/CVE-2020-7065 talks about PHP 7.4.34 which does not exist. The mentioned mb_strtolower bug has been fixed in 7.4.4 and 7.3.16. So this is a false positive.
+- Similar for https://nvd.nist.gov/vuln/detail/CVE-2020-7064: bogus PHP versions mentioned in the CVE. PHP 7.4.34 does not exist again, and the changelogs don't mention anything similar for 7.3.16.
