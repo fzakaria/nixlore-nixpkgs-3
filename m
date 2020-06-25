@@ -1,15 +1,25 @@
-From: "Beowulf0" <Beowulf0@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] safeclib: init at 08112019
-Date: Wed, 24 Jun 2020 21:20:28 +0000
-Message-ID: <76451.c649078108@nixpkgs.nixlore.dev>
-In-Reply-To: <76451@nixpkgs.nixlore.dev>
-References: <76451@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.tox is broken
+Date: Thu, 25 Jun 2020 16:21:17 +0000
+Message-ID: <76150.c649671309@nixpkgs.nixlore.dev>
+In-Reply-To: <76150@nixpkgs.nixlore.dev>
+References: <76150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76451#issuecomment-649078108
-X-GitHub-Login: Beowulf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76150#issuecomment-649671309
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
