@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.fingers: init at 1.0.1
-Date: Wed, 24 Jun 2020 21:57:58 +0000
-Message-ID: <85529.r437035736@nixpkgs.nixlore.dev>
-In-Reply-To: <85529@nixpkgs.nixlore.dev>
-References: <85529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bioconductor packages: 3.8 -> 3.10, update R packages, other fixes
+Date: Thu, 25 Jun 2020 07:15:53 +0000
+Message-ID: <85522.c649295860@nixpkgs.nixlore.dev>
+In-Reply-To: <85522@nixpkgs.nixlore.dev>
+References: <85522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85529#pullrequestreview-437035736
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85522#issuecomment-649295860
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/85529
-1 package built:
-tmuxPlugins.fingers
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@timsears, this whole interaction would be so much more constructive if you could cut out the *ad hominem* attacks and instead address the technical issues I pointed out about your PR.
