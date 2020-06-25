@@ -1,15 +1,25 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling for mingw doesn't find gcc DLLs
-Date: Wed, 24 Jun 2020 07:06:01 +0000
-Message-ID: <38451.c648635935@nixpkgs.nixlore.dev>
-In-Reply-To: <38451@nixpkgs.nixlore.dev>
-References: <38451@nixpkgs.nixlore.dev>
+Subject: Re: How to override the default compiler
+Date: Thu, 25 Jun 2020 01:04:41 +0000
+Message-ID: <38552.c649153051@nixpkgs.nixlore.dev>
+In-Reply-To: <38552@nixpkgs.nixlore.dev>
+References: <38552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38451#issuecomment-648635935
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38552#issuecomment-649153051
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, so the file in question is the one referenced above, `win-dll-link.sh`. It still exists and is still executed, but does not do anything. I will try to figure out why and how to fix it. It looks like that work was already started, then abandoned because nobody had time. I have plenty of time :P
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
