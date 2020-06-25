@@ -1,21 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Group packages by language/builder via dummy maintainer
-Date: Thu, 25 Jun 2020 14:58:18 +0000
-Message-ID: <89017.c649602721@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2020 15:21:40 +0000
+Message-ID: <89017.r437603556@nixpkgs.nixlore.dev>
 In-Reply-To: <89017@nixpkgs.nixlore.dev>
 References: <89017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89017#issuecomment-649602721
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89017#pullrequestreview-437603556
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems like the approach in #84177 is the preferred one?
+Approved.
 
-No, this is works differently. Currently a team is just a pointer to a list of people and not an entity in itself so it isn't useful for repology.
+I see, done thanks!
 
-> I'd be happy to be part of a Go maintainer team.
+Although I have limited experience, this does seem like a reasonable step to me, assuming the repology changes would be more involved. LGTM.
 
-I made a team for Golang compliers in https://github.com/NixOS/nixpkgs/pull/90225, feel free to open a PR to add yourself.
+Reviewed-by: mdlayher <mdlayher@users.noreply.github.com>
