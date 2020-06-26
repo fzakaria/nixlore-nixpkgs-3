@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to override the default compiler
-Date: Thu, 25 Jun 2020 01:04:41 +0000
-Message-ID: <38552.c649153051@nixpkgs.nixlore.dev>
-In-Reply-To: <38552@nixpkgs.nixlore.dev>
-References: <38552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh: do not set ZSH prompt to the 'walters' style
+Date: Fri, 26 Jun 2020 13:52:01 +0000
+Message-ID: <38535.c650191334@nixpkgs.nixlore.dev>
+In-Reply-To: <38535@nixpkgs.nixlore.dev>
+References: <38535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38552#issuecomment-649153051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38535#issuecomment-650191334
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
