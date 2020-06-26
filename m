@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] convos: init at 4.22
-Date: Fri, 26 Jun 2020 08:28:50 +0000
-Message-ID: <88940.c650055677@nixpkgs.nixlore.dev>
-In-Reply-To: <88940@nixpkgs.nixlore.dev>
-References: <88940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilda: 1.5.1 -> 1.5.2
+Date: Fri, 26 Jun 2020 14:22:23 +0000
+Message-ID: <89046.merged.1593181343@nixpkgs.nixlore.dev>
+In-Reply-To: <89046@nixpkgs.nixlore.dev>
+References: <89046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88940#issuecomment-650055677
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89046
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed eval in cd8e099ffeee27d229371f4e8cba1a8b155e2a48.
+Merged into master as 21cf33331027a4f3aa3d9fa6e57170c34ca68fc1.
