@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/*: Add types to the database module options
-Date: Sat, 27 Jun 2020 09:38:28 +0000
-Message-ID: <76667.c650531925@nixpkgs.nixlore.dev>
-In-Reply-To: <76667@nixpkgs.nixlore.dev>
-References: <76667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vbam: add wxWidgets GUI
+Date: Sat, 27 Jun 2020 15:31:12 +0000
+Message-ID: <76617.c650575440@nixpkgs.nixlore.dev>
+In-Reply-To: <76617@nixpkgs.nixlore.dev>
+References: <76617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76667#issuecomment-650531925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76617#issuecomment-650575440
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
