@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python2Packages.nixpart0 doesn't build
-Date: Fri, 26 Jun 2020 06:19:34 +0000
-Message-ID: <86403.c649996097@nixpkgs.nixlore.dev>
-In-Reply-To: <86403@nixpkgs.nixlore.dev>
-References: <86403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/virtualbox-guest: support VMSVGA graphics adapter
+Date: Sat, 27 Jun 2020 22:07:42 +0000
+Message-ID: <86473.c650637982@nixpkgs.nixlore.dev>
+In-Reply-To: <86473@nixpkgs.nixlore.dev>
+References: <86473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86403#issuecomment-649996097
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86473#issuecomment-650637982
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No objections, go ahead
+Anything remaining here?
