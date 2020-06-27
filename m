@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vbam: add wxWidgets GUI
-Date: Sat, 27 Jun 2020 15:31:12 +0000
-Message-ID: <76617.c650575440@nixpkgs.nixlore.dev>
-In-Reply-To: <76617@nixpkgs.nixlore.dev>
-References: <76617@nixpkgs.nixlore.dev>
+Subject: Re: libwebsockets: libuv, openssl should be propagated?
+Date: Sat, 27 Jun 2020 19:06:40 +0000
+Message-ID: <76714.c650605582@nixpkgs.nixlore.dev>
+In-Reply-To: <76714@nixpkgs.nixlore.dev>
+References: <76714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76617#issuecomment-650575440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76714#issuecomment-650605582
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
