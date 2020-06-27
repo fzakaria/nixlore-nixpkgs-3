@@ -1,13 +1,13 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gopass-ui: init at 0.7.0
-Date: Fri, 26 Jun 2020 23:51:01 +0000
-Message-ID: <86169.rc446454695@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2020 00:02:14 +0000
+Message-ID: <86169.rc446456461@nixpkgs.nixlore.dev>
 In-Reply-To: <86169.rc445541750@nixpkgs.nixlore.dev>
 References: <86169@nixpkgs.nixlore.dev> <86169.rc445541750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86169#discussion_r446454695
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86169#discussion_r446456461
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    inherit nodejs;
 > +    libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
 
-@sikmir: Thanks. Should be alright now. Can you re-check (on nixos here).
+```
+error: undefined variable 'darwin' at /Users/sikmir/Projects/nixpkgs/pkgs/applications/misc/gopass-ui/node-dependencies.nix:12:13
+```
