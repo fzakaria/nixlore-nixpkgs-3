@@ -1,15 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "maxdevjs" <maxdevjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Networkd cannot set hostname from DHCP
-Date: Fri, 19 Jun 2020 11:06:48 +0000
-Message-ID: <62034.c646576714@nixpkgs.nixlore.dev>
-In-Reply-To: <62034@nixpkgs.nixlore.dev>
-References: <62034@nixpkgs.nixlore.dev>
+Subject: Re: grub efi fails on latest nixos-unstable
+Date: Sat, 27 Jun 2020 02:25:16 +0000
+Message-ID: <61718.c650475347@nixpkgs.nixlore.dev>
+In-Reply-To: <61718@nixpkgs.nixlore.dev>
+References: <61718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62034#issuecomment-646576714
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-650475347
+X-GitHub-Login: maxdevjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be solved by https://github.com/NixOS/nixpkgs/issues/74847#issuecomment-646160363.
+Today I got this upgrading to `20.03`. I tried a couple times following @lheckemann [steps](https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-619375653):
+
+- boot the installation ISO
+- mount the filesystems
+- run `nixos-install`
+
+with no success until I removed the content of `/boot`(recreating it anew).
+
+Does this kind of error happen also in `unstable` channels or it is solved there?
