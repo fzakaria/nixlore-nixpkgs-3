@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fcitx not working in QtWebkit applications
-Date: Fri, 26 Jun 2020 05:52:03 +0000
-Message-ID: <26696.c649985653@nixpkgs.nixlore.dev>
-In-Reply-To: <26696@nixpkgs.nixlore.dev>
-References: <26696@nixpkgs.nixlore.dev>
+Subject: Re: Support non-Linux kernels in NixOS
+Date: Sun, 28 Jun 2020 03:04:24 +0000
+Message-ID: <26850.c650679902@nixpkgs.nixlore.dev>
+In-Reply-To: <26850@nixpkgs.nixlore.dev>
+References: <26850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26696#issuecomment-649985653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26850#issuecomment-650679902
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
