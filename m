@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: blocks/lvmify
-Date: Sun, 28 Jun 2020 20:51:04 +0000
-Message-ID: <76753.c650819963@nixpkgs.nixlore.dev>
-In-Reply-To: <76753@nixpkgs.nixlore.dev>
-References: <76753@nixpkgs.nixlore.dev>
+Subject: Re: package request: gnunet-gtk
+Date: Sun, 28 Jun 2020 21:51:02 +0000
+Message-ID: <76754.c650826596@nixpkgs.nixlore.dev>
+In-Reply-To: <76754@nixpkgs.nixlore.dev>
+References: <76754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76753#issuecomment-650819963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76754#issuecomment-650826596
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
