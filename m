@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sweethome3d fatal error on startup
-Date: Sat, 27 Jun 2020 23:13:24 +0000
-Message-ID: <71752.c650646804@nixpkgs.nixlore.dev>
-In-Reply-To: <71752@nixpkgs.nixlore.dev>
-References: <71752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libredwg: init at 0.10.1
+Date: Sun, 28 Jun 2020 20:51:00 +0000
+Message-ID: <71864.c650819954@nixpkgs.nixlore.dev>
+In-Reply-To: <71864@nixpkgs.nixlore.dev>
+References: <71864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71752#issuecomment-650646804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71864#issuecomment-650819954
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
