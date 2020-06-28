@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No colour in alacritty when installed via `configuration.nix`
-Date: Sat, 27 Jun 2020 21:07:24 +0000
-Message-ID: <71300.c650628381@nixpkgs.nixlore.dev>
-In-Reply-To: <71300@nixpkgs.nixlore.dev>
-References: <71300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.purescript-language-server: init at 0.12.7
+Date: Sun, 28 Jun 2020 21:15:58 +0000
+Message-ID: <71215.c650822803@nixpkgs.nixlore.dev>
+In-Reply-To: <71215@nixpkgs.nixlore.dev>
+References: <71215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71300#issuecomment-650628381
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71215#issuecomment-650822803
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also on 20.03 but I'm still having this issue.
-
-Edit: nvm, fixed it by unsetting my `TERMINFO_DIRS` env var which I had set in my shell config
+Whoops, I believe this is superseded by https://github.com/NixOS/nixpkgs/pull/91438 (I should've looked before making a PR). I'll close this now.
