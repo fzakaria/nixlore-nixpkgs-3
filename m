@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "QuentinI" <QuentinI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GitHub Actions: check editorconfig in PRs
-Date: Mon, 29 Jun 2020 10:11:38 +0000
-Message-ID: <87853.c651038521@nixpkgs.nixlore.dev>
-In-Reply-To: <87853@nixpkgs.nixlore.dev>
-References: <87853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] summon: init at 0.8.2
+Date: Mon, 29 Jun 2020 14:58:23 +0000
+Message-ID: <87969.c651176413@nixpkgs.nixlore.dev>
+In-Reply-To: <87969@nixpkgs.nixlore.dev>
+References: <87969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87853#issuecomment-651038521
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87969#issuecomment-651176413
+X-GitHub-Login: QuentinI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see a different simple way of fixing the UX problem though. ofborg could run in github actions, however this requires major refactorings I believe.
+@stigtsp sorry for the long silence, quarantine disrupted my plans quite a bit. I rebased the commits as you asked and provided an optional patch which tries to resolve non-qualified provider names, i.e. `summon -p gopass` works now.
