@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openjdk8 compile statically
-Date: Fri, 26 Jun 2020 21:15:11 +0000
-Message-ID: <85902.c650404864@nixpkgs.nixlore.dev>
-In-Reply-To: <85902@nixpkgs.nixlore.dev>
-References: <85902@nixpkgs.nixlore.dev>
+Subject: Re: Graphics disturbances and tearing in Firefox, OBS, and others
+Date: Mon, 29 Jun 2020 17:56:02 +0000
+Message-ID: <85663.c651271183@nixpkgs.nixlore.dev>
+In-Reply-To: <85663@nixpkgs.nixlore.dev>
+References: <85663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85902#issuecomment-650404864
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85663#issuecomment-651271183
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/issue-building-graalvm-19-2-1-dependency-for-the-clj-kondo-package/6932/4
+Seems to be this upstream issue https://gitlab.freedesktop.org/mesa/mesa/-/issues/2721
+Should be fixed in nixos-unstable thanks to #89105
+Anyone to confirm?
