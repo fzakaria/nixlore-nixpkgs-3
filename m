@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: gnunet-gtk
-Date: Sun, 28 Jun 2020 21:51:02 +0000
-Message-ID: <76754.c650826596@nixpkgs.nixlore.dev>
-In-Reply-To: <76754@nixpkgs.nixlore.dev>
-References: <76754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change types.attrs to recursively merge
+Date: Mon, 29 Jun 2020 02:50:59 +0000
+Message-ID: <76760.c650873349@nixpkgs.nixlore.dev>
+In-Reply-To: <76760@nixpkgs.nixlore.dev>
+References: <76760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76754#issuecomment-650826596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76760#issuecomment-650873349
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
