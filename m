@@ -1,23 +1,15 @@
-From: "maxdevjs" <maxdevjs@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: grub efi fails on latest nixos-unstable
-Date: Sat, 27 Jun 2020 02:25:16 +0000
-Message-ID: <61718.c650475347@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2020 06:49:47 +0000
+Message-ID: <61718.c650967252@nixpkgs.nixlore.dev>
 In-Reply-To: <61718@nixpkgs.nixlore.dev>
 References: <61718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-650475347
-X-GitHub-Login: maxdevjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-650967252
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Today I got this upgrading to `20.03`. I tried a couple times following @lheckemann [steps](https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-619375653):
-
-- boot the installation ISO
-- mount the filesystems
-- run `nixos-install`
-
-with no success until I removed the content of `/boot`(recreating it anew).
-
-Does this kind of error happen also in `unstable` channels or it is solved there?
+Glad to hear removing all of `/boot` helped. This isn't fixed anywhere because it's a bit difficult to detect — on EFI systems, where it's most likely to occur, we could check the BootCurrent EFI variable and the corresponding boot entry, then throw a warning if it doesn't match the current bootloader installation path. Someone™ would need to implement that though :)
