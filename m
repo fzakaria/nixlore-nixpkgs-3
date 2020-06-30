@@ -1,15 +1,25 @@
-From: "tobkratz" <tobkratz@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: init at 1.6.3
-Date: Thu, 18 Jun 2020 18:20:52 +0000
-Message-ID: <69384.c646229630@nixpkgs.nixlore.dev>
-In-Reply-To: <69384@nixpkgs.nixlore.dev>
-References: <69384@nixpkgs.nixlore.dev>
+Subject: Re: SUID wrappers (i.e. `sudo`) do not work in FHSEnvs
+Date: Tue, 30 Jun 2020 15:26:28 +0000
+Message-ID: <69338.c651866625@nixpkgs.nixlore.dev>
+In-Reply-To: <69338@nixpkgs.nixlore.dev>
+References: <69338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69384#issuecomment-646229630
-X-GitHub-Login: tobkratz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69338#issuecomment-651866625
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#85492 working better. May wanna close this PR.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
