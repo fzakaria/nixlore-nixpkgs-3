@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] document nix-env bug relating to multiple output installation
-Date: Tue, 30 Jun 2020 15:26:15 +0000
-Message-ID: <76794.c651866484@nixpkgs.nixlore.dev>
-In-Reply-To: <76794@nixpkgs.nixlore.dev>
-References: <76794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.alerta-server: refactor fix broken build
+Date: Tue, 30 Jun 2020 15:26:16 +0000
+Message-ID: <76789.c651866499@nixpkgs.nixlore.dev>
+In-Reply-To: <76789@nixpkgs.nixlore.dev>
+References: <76789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76794#issuecomment-651866484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76789#issuecomment-651866499
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
