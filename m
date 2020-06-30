@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider having glibc print warnings when LD_LIBRARY_PATH contains empty segments
-Date: Tue, 30 Jun 2020 15:26:27 +0000
-Message-ID: <76802.c651866615@nixpkgs.nixlore.dev>
-In-Reply-To: <76802@nixpkgs.nixlore.dev>
-References: <76802@nixpkgs.nixlore.dev>
+Subject: Re: callgrind_annotate doesn't work
+Date: Tue, 30 Jun 2020 15:26:31 +0000
+Message-ID: <76800.c651866669@nixpkgs.nixlore.dev>
+In-Reply-To: <76800@nixpkgs.nixlore.dev>
+References: <76800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76802#issuecomment-651866615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76800#issuecomment-651866669
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
