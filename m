@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "lhrkkk" <lhrkkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QtWebKit needs to be deprecated
-Date: Tue, 16 Jun 2020 22:18:33 +0000
-Message-ID: <53079.c645040542@nixpkgs.nixlore.dev>
-In-Reply-To: <53079@nixpkgs.nixlore.dev>
-References: <53079@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fcitx sogou pinyin
+Date: Tue, 30 Jun 2020 22:07:01 +0000
+Message-ID: <53085.c652071584@nixpkgs.nixlore.dev>
+In-Reply-To: <53085@nixpkgs.nixlore.dev>
+References: <53085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53079#issuecomment-645040542
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53085#issuecomment-652071584
+X-GitHub-Login: lhrkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zeal ported to qtwebengine (https://github.com/zealdocs/zeal/pull/1125), not released yet.
+oh no
+
+> I didn't really have others around me using Nix, so eventually got frustrated and switched to Arch.
