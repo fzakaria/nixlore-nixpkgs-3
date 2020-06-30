@@ -1,13 +1,13 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gopass-ui: init at 0.7.0
-Date: Tue, 30 Jun 2020 00:33:02 +0000
-Message-ID: <86169.rc447337578@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2020 08:17:59 +0000
+Message-ID: <86169.rc447498917@nixpkgs.nixlore.dev>
 In-Reply-To: <86169.rc446636904@nixpkgs.nixlore.dev>
 References: <86169@nixpkgs.nixlore.dev> <86169.rc446636904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86169#discussion_r447337578
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86169#discussion_r447498917
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = ''
 
-Indeed quite tough to get right, I have been working on this many hours, and still note quite there. I thing we might be able to do something with this `electron-builder` with some careful hacks. It might be some efforts though.
+> Would the current state of thing be sufficient for a initial iteration (this PR)?
 
-Would the current state of thing be sufficient for a initial iteration (this PR)? I think we can put the extra effort to get it perfectly right in subsequent iterations.
+Sure.
 
-By curiosity, did you notice what kind of things were missing using the current exe under bin as opposed to the full dmg release? I would assume some icon things a bit like the free desktop spec?
+> By curiosity, did you notice what kind of things were missing using the current exe under bin as opposed to the full dmg release?
 
-I shall be looking at what can be done with the `electron-builder` linux output. I think the same kind of principles should be applicable to its darwin out.
+I noticed 2 issues now:
+1. "Copy to clipboard" doesn't work (error message: "Oops, something went wrong. Please try again."), but it doesn't work with .dmg as well.
+2. "Search..." form doesn't work (just can't type in), but it works with .dmg.
+
+And I wonder why gopass-ui so slow.
