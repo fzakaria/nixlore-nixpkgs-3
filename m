@@ -1,16 +1,25 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
-Date: Sun, 21 Jun 2020 09:20:15 +0000
-Message-ID: <49866.c647102648@nixpkgs.nixlore.dev>
-In-Reply-To: <49866@nixpkgs.nixlore.dev>
-References: <49866@nixpkgs.nixlore.dev>
+Subject: Re: Cannot use ccache with clang on Linux
+Date: Tue, 30 Jun 2020 15:26:33 +0000
+Message-ID: <49894.c651866698@nixpkgs.nixlore.dev>
+In-Reply-To: <49894@nixpkgs.nixlore.dev>
+References: <49894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#issuecomment-647102648
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49894#issuecomment-651866698
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 It was a while since I did the deep dive into the whole mess that is cephs handling of python modules with Cpython, but if I remember correctly, due to how they initialized the actual interprenter, the PYTHONPATH env variable did not propagate to the actual interprenter that it then starts all modules with. This is a "working as intended" of the Cpython API, iirc it even said in the documentation around the functions they used that if you wanted to preserve env vars, like PYTHONPATH, you had to explicitly set them ahead of invoking the Cpython interprenter.
-And that is ofc not done by cephs code, but its interesting that you could get `$(toPythonPath $out)/ceph-1.0.0-py3.7.egg` to work with it.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
