@@ -1,15 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "vdot0x23" <vdot0x23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] coreutils: 8.31 -> 8.32
-Date: Tue, 30 Jun 2020 18:55:31 +0000
-Message-ID: <85953.closed.1593543331@nixpkgs.nixlore.dev>
-In-Reply-To: <85953@nixpkgs.nixlore.dev>
-References: <85953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce.xfce4-whiskermenu-plugin: 2.4.3 -> 2.4.4
+Date: Tue, 30 Jun 2020 21:09:09 +0000
+Message-ID: <85837.c652044881@nixpkgs.nixlore.dev>
+In-Reply-To: <85837@nixpkgs.nixlore.dev>
+References: <85837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85953
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85837#issuecomment-652044881
+X-GitHub-Login: vdot0x23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Will this get backported to 20.03? It includes a bug fix after all :)
+
+> Fixed search delay.
+
+https://docs.xfce.org/panel-plugins/xfce4-whiskermenu-plugin
