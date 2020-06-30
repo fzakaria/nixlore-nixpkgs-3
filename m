@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.browser-cookie3: refactor fix broken package use github src
-Date: Tue, 30 Jun 2020 15:26:14 +0000
-Message-ID: <76796.c651866478@nixpkgs.nixlore.dev>
-In-Reply-To: <76796@nixpkgs.nixlore.dev>
-References: <76796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] document nix-env bug relating to multiple output installation
+Date: Tue, 30 Jun 2020 15:26:15 +0000
+Message-ID: <76794.c651866484@nixpkgs.nixlore.dev>
+In-Reply-To: <76794@nixpkgs.nixlore.dev>
+References: <76794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76796#issuecomment-651866478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76794#issuecomment-651866484
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
