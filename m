@@ -1,25 +1,250 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Listing clang before or after clang-tools in buildInputs results in a different clangd version.
-Date: Tue, 30 Jun 2020 15:26:25 +0000
-Message-ID: <76486.c651866585@nixpkgs.nixlore.dev>
-In-Reply-To: <76486@nixpkgs.nixlore.dev>
-References: <76486@nixpkgs.nixlore.dev>
+Subject: Re: All options should have types
+Date: Tue, 30 Jun 2020 22:06:21 +0000
+Message-ID: <76184.c652071301@nixpkgs.nixlore.dev>
+In-Reply-To: <76184@nixpkgs.nixlore.dev>
+References: <76184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76486#issuecomment-651866585
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76184#issuecomment-652071301
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+Updated command: `curl -L https://hydra.nixos.org/job/nixos/trunk-combined/nixos.options/latest/download/1/options.json | jq -r 'to_entries[] | select(.value.type == "unspecified") | .key | "- [ ] " + .'`
+result:
+- [ ] boot.crashDump.reservedMemory
+- [ ] boot.kernelPackages
+- [ ] dysnomia.components
+- [ ] dysnomia.containers
+- [ ] dysnomia.extraContainerPaths
+- [ ] dysnomia.extraContainerProperties
+- [ ] dysnomia.extraModulePaths
+- [ ] dysnomia.properties
+- [ ] hardware.pcmcia.config
+- [ ] networking.timeServers
+- [ ] nix.registry.<name>.flake
+- [ ] programs.cdemu.group
+- [ ] programs.cdemu.gui
+- [ ] programs.cdemu.image-analyzer
+- [ ] security.pam.loginLimits
+- [ ] security.pam.services.<name?>.limits
+- [ ] services.activemq.configurationDir
+- [ ] services.amule.dataDir
+- [ ] services.amule.user
+- [ ] services.autofs.timeout
+- [ ] services.babeld.extraConfig
+- [ ] services.bacula-dir.extraDirectorConfig
+- [ ] services.bacula-dir.extraMessagesConfig
+- [ ] services.bacula-dir.name
+- [ ] services.bacula-dir.password
+- [ ] services.bacula-fd.director.<name>.monitor
+- [ ] services.bacula-fd.director.<name>.password
+- [ ] services.bacula-fd.extraClientConfig
+- [ ] services.bacula-fd.extraMessagesConfig
+- [ ] services.bacula-fd.name
+- [ ] services.bacula-sd.autochanger.<name>.changerCommand
+- [ ] services.bacula-sd.autochanger.<name>.changerDevice
+- [ ] services.bacula-sd.autochanger.<name>.devices
+- [ ] services.bacula-sd.autochanger.<name>.extraAutochangerConfig
+- [ ] services.bacula-sd.device.<name>.archiveDevice
+- [ ] services.bacula-sd.device.<name>.extraDeviceConfig
+- [ ] services.bacula-sd.device.<name>.mediaType
+- [ ] services.bacula-sd.director.<name>.monitor
+- [ ] services.bacula-sd.director.<name>.password
+- [ ] services.bacula-sd.extraMessagesConfig
+- [ ] services.bacula-sd.extraStorageConfig
+- [ ] services.bacula-sd.name
+- [ ] services.bind.blockedNetworks
+- [ ] services.bind.cacheNetworks
+- [ ] services.bind.forwarders
+- [ ] services.bind.ipv4Only
+- [ ] services.bind.zones
+- [ ] services.bitlbee.extraDefaults
+- [ ] services.bitlbee.extraSettings
+- [ ] services.bitlbee.interface
+- [ ] services.bitlbee.portNumber
+- [ ] services.buildbot-master.pythonPackages
+- [ ] services.cgminer.config
+- [ ] services.cgminer.hardware
+- [ ] services.cgminer.pools
+- [ ] services.cgminer.user
+- [ ] services.chrony.initstepslew
+- [ ] services.chrony.servers
+- [ ] services.cntlm.domain
+- [ ] services.cntlm.noproxy
+- [ ] services.cntlm.port
+- [ ] services.cntlm.proxy
+- [ ] services.cntlm.username
+- [ ] services.compton
+- [ ] services.consul.extraConfig
+- [ ] services.deluge.openFilesLimit
+- [ ] services.elasticsearch-curator.actionYAML
+- [ ] services.felix.group
+- [ ] services.felix.user
+- [ ] services.firebird.baseDir
+- [ ] services.firebird.port
+- [ ] services.firebird.user
+- [ ] services.flashpolicyd.policy
+- [ ] services.fprot.updater.frequency
+- [ ] services.fprot.updater.licenseKeyfile
+- [ ] services.fprot.updater.productData
+- [ ] services.gale.setuidWrapper
+- [ ] services.gocd-agent.extraOptions
+- [ ] services.gocd-agent.startupOptions
+- [ ] services.gocd-server.extraGroups
+- [ ] services.gocd-server.extraOptions
+- [ ] services.gocd-server.startupOptions
+- [ ] services.gogoclient.server
+- [ ] services.gogoclient.username
+- [ ] services.gvpe.configFile
+- [ ] services.gvpe.configText
+- [ ] services.gvpe.customIFSetup
+- [ ] services.gvpe.ipAddress
+- [ ] services.gvpe.nodename
+- [ ] services.gvpe.subnet
+- [ ] services.hadoop.coreSite
+- [ ] services.hadoop.hdfsSite
+- [ ] services.hadoop.mapredSite
+- [ ] services.hadoop.yarnSite
+- [ ] services.heyefi.cardMacaddress
+- [ ] services.heyefi.uploadDir
+- [ ] services.heyefi.uploadKey
+- [ ] services.heyefi.user
+- [ ] services.hoogle.haskellPackages
+- [ ] services.hoogle.packages
+- [ ] services.hostapd.interface
+- [ ] services.ihaskell.extraPackages
+- [ ] services.ircdHybrid.adminEmail
+- [ ] services.ircdHybrid.certificate
+- [ ] services.ircdHybrid.description
+- [ ] services.ircdHybrid.extraIPs
+- [ ] services.ircdHybrid.extraPort
+- [ ] services.ircdHybrid.rsaKey
+- [ ] services.ircdHybrid.serverName
+- [ ] services.ircdHybrid.sid
+- [ ] services.jboss.deployDir
+- [ ] services.jboss.libUrl
+- [ ] services.jboss.logDir
+- [ ] services.jboss.serverDir
+- [ ] services.jboss.tempDir
+- [ ] services.jboss.user
+- [ ] services.k3s.extraFlags
+- [ ] services.lshd.hostKey
+- [ ] services.lshd.interfaces
+- [ ] services.lshd.loginShell
+- [ ] services.lshd.portNumber
+- [ ] services.lshd.srpKeyExchange
+- [ ] services.lshd.subsystems
+- [ ] services.mailpile.hostname
+- [ ] services.mailpile.port
+- [ ] services.mediatomb.group
+- [ ] services.mediatomb.interface
+- [ ] services.mediatomb.port
+- [ ] services.mediatomb.user
+- [ ] services.mediatomb.uuid
+- [ ] services.mediawiki.name
+- [ ] services.memcached.extraOptions
+- [ ] services.memcached.listen
+- [ ] services.memcached.maxConnections
+- [ ] services.memcached.maxMemory
+- [ ] services.memcached.port
+- [ ] services.memcached.user
+- [ ] services.mongodb.bind_ip
+- [ ] services.mongodb.dbpath
+- [ ] services.mongodb.extraConfig
+- [ ] services.mongodb.pidFile
+- [ ] services.mongodb.quiet
+- [ ] services.mongodb.replSetName
+- [ ] services.mongodb.user
+- [ ] services.mysqlBackup.databases
+- [ ] services.mysqlBackup.location
+- [ ] services.mysqlBackup.singleTransaction
+- [ ] services.mysqlBackup.user
+- [ ] services.netatalk.homes.basedirRegex
+- [ ] services.netatalk.homes.path
+- [ ] services.netatalk.port
+- [ ] services.netdata.python.extraPackages
+- [ ] services.nginx.config
+- [ ] services.nginx.logError
+- [ ] services.nsd.zones.<name>.children
+- [ ] services.ntp.servers
+- [ ] services.oauth2_proxy.extraConfig
+- [ ] services.octoprint.plugins
+- [ ] services.openafsServer.advertisedAddresses
+- [ ] services.postfix.dnsBlacklistOverrides
+- [ ] services.postfix.transport
+- [ ] services.postgresqlBackup.databases
+- [ ] services.postgresqlBackup.location
+- [ ] services.postgresqlBackup.startAt
+- [ ] services.prayer.port
+- [ ] services.quassel.dataDir
+- [ ] services.quassel.interfaces
+- [ ] services.quassel.portNumber
+- [ ] services.quassel.user
+- [ ] services.radvd.config
+- [ ] services.redis.masterAuth
+- [ ] services.redis.slaveOf
+- [ ] services.resilio.sharedFolders
+- [ ] services.rippled.extraConfig
+- [ ] services.rsyncd.address
+- [ ] services.sabnzbd.configFile
+- [ ] services.sabnzbd.group
+- [ ] services.sabnzbd.user
+- [ ] services.shairport-sync.arguments
+- [ ] services.shairport-sync.user
+- [ ] services.supybot.extraPackages
+- [ ] services.svnserve.svnBaseDir
+- [ ] services.synergy.client.screenName
+- [ ] services.synergy.client.serverAddress
+- [ ] services.synergy.server.address
+- [ ] services.synergy.server.configFile
+- [ ] services.synergy.server.screenName
+- [ ] services.timesyncd.servers
+- [ ] services.tomcat.extraGroups
+- [ ] services.unit.logDir
+- [ ] services.unit.stateDir
+- [ ] services.venus.feeds
+- [ ] services.virtuoso.config
+- [ ] services.virtuoso.dirsAllowed
+- [ ] services.virtuoso.httpListenAddress
+- [ ] services.virtuoso.listenAddress
+- [ ] services.virtuoso.parameters
+- [ ] services.vsftpd.userlist
+- [ ] services.wakeonlan.interfaces
+- [ ] services.weechat.binary
+- [ ] services.xserver.desktopManager.gnome3.sessionPath
+- [ ] services.xserver.desktopManager.pantheon.sessionPath
+- [ ] services.xserver.displayManager.lightdm.greeters.gtk.cursorTheme.package
+- [ ] services.xserver.displayManager.session
+- [ ] services.xserver.serverFlagsSection
+- [ ] services.xserver.useXFS
+- [ ] services.xserver.windowManager.exwm.extraPackages
+- [ ] services.xserver.windowManager.xmonad.extraPackages
+- [ ] services.xserver.windowManager.xmonad.haskellPackages
+- [ ] services.xtreemfs.dir.address
+- [ ] services.xtreemfs.dir.httpPort
+- [ ] services.xtreemfs.dir.port
+- [ ] services.xtreemfs.dir.syncMode
+- [ ] services.xtreemfs.dir.uuid
+- [ ] services.xtreemfs.homeDir
+- [ ] services.xtreemfs.mrc.address
+- [ ] services.xtreemfs.mrc.httpPort
+- [ ] services.xtreemfs.mrc.port
+- [ ] services.xtreemfs.mrc.syncMode
+- [ ] services.xtreemfs.mrc.uuid
+- [ ] services.xtreemfs.osd.address
+- [ ] services.xtreemfs.osd.httpPort
+- [ ] services.xtreemfs.osd.port
+- [ ] services.xtreemfs.osd.uuid
+- [ ] services.yandex-disk.directory
+- [ ] services.yandex-disk.user
+- [ ] specialisation.<name>.configuration
+- [ ] users.ldap.base
+- [ ] users.ldap.server
+- [ ] virtualisation.xen.bootParams
+- [ ] virtualisation.xen.bridge.name
+- [ ] virtualisation.xen.domain0MemorySize
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+That's good progress but it's not all done.
