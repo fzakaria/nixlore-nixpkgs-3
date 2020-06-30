@@ -1,27 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grub: add support for passwords
-Date: Mon, 29 Jun 2020 16:23:39 +0000
-Message-ID: <65231.rc447096388@nixpkgs.nixlore.dev>
-In-Reply-To: <65231.rc444281096@nixpkgs.nixlore.dev>
-References: <65231@nixpkgs.nixlore.dev> <65231.rc444281096@nixpkgs.nixlore.dev>
+Subject: Re: Updated Realtek wifi codes (rtlwifi_new-extended)
+Date: Tue, 30 Jun 2020 15:26:34 +0000
+Message-ID: <65435.c651866709@nixpkgs.nixlore.dev>
+In-Reply-To: <65435@nixpkgs.nixlore.dev>
+References: <65435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231#discussion_r447096388
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65435#issuecomment-651866709
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -738,10 +759,19 @@ def create_socket(path: str) -> socket.socket:
-> [...]
-> +
->          def process_serial_output() -> None:
->              for _line in self.process.stdout:
->                  # Ignore undecodable bytes that may occur in boot menus
->                  line = _line.decode(errors="ignore").replace("\r", "").rstrip()
-> +                try:
-> +                    self.last_lines.put(line, block=False)
-> +                except queue.Full:
+Thank you for your contributions.
 
-ping @tfc
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
