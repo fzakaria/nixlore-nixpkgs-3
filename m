@@ -1,25 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrayfire-ml: init at 0.1.0
-Date: Tue, 30 Jun 2020 15:26:17 +0000
-Message-ID: <71513.c651866507@nixpkgs.nixlore.dev>
-In-Reply-To: <71513@nixpkgs.nixlore.dev>
-References: <71513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.purescript-language-server: init at 0.12.7
+Date: Tue, 30 Jun 2020 17:13:25 +0000
+Message-ID: <71215.c651928598@nixpkgs.nixlore.dev>
+In-Reply-To: <71215@nixpkgs.nixlore.dev>
+References: <71215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71513#issuecomment-651866507
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71215#issuecomment-651928598
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+@NickHu No problem :) I'm just glad it's in.
