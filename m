@@ -1,17 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.armv7l-hf-multiplatform.btrfs-progs fails to build
-Date: Wed, 24 Jun 2020 12:02:44 +0000
-Message-ID: <50925.c648778052@nixpkgs.nixlore.dev>
-In-Reply-To: <50925@nixpkgs.nixlore.dev>
-References: <50925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.tinydns: Extend module with typed DNS records
+Date: Tue, 30 Jun 2020 02:17:11 +0000
+Message-ID: <50891.rc447367713@nixpkgs.nixlore.dev>
+In-Reply-To: <50891.r439622440@nixpkgs.nixlore.dev>
+References: <50891@nixpkgs.nixlore.dev> <50891.r439622440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50925#issuecomment-648778052
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50891#discussion_r447367713
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the minimal cross build, as udisks2 is pulled in by default in the minimal image.
+> diff --git a/lib/tinydns.nix b/lib/tinydns.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +                  then parseRecord (f (head l)) (tail l)
+> +                  else parseRecord (f "") []
+> +             else f;
+> +
+> +  # Capture the varargs parser and its varargs into a set containing all
+> +  # arguments as a list. Run the captured parser on the args when coercing the
+> +  # set to string.
+> +  captureParser = parser: { args = [];
 
-Reasoning on why we usually want udisks: https://github.com/NixOS/nixpkgs/pull/49270#issuecomment-434743638
+Why is this indented specially here?
