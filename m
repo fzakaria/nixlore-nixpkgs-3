@@ -1,12 +1,12 @@
 From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] services.tinydns: Extend module with typed DNS records
-Date: Tue, 30 Jun 2020 03:15:33 +0000
-Message-ID: <50891.rc447383104@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2020 03:17:38 +0000
+Message-ID: <50891.rc447383641@nixpkgs.nixlore.dev>
 In-Reply-To: <50891.patch.90f0ce0d60fb@nixpkgs.nixlore.dev>
 References: <50891@nixpkgs.nixlore.dev> <50891.patch.90f0ce0d60fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50891#discussion_r447383104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50891#discussion_r447383641
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/tinydns.nix b/nixos/modules/services/networking/tinydns.nix
 > @@ -1,55 +1,279 @@
 > [...]
-> +        GID = "${toString config.users.groups.tinydns.gid}";
 > +        AXFR_JOBS = "2"; # Number of concurrent zone transfers to secondary servers.
 > +      };
 > +      path = with pkgs; [ coreutils djbdns ];
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +        # Drops privileges and chroots to ROOT by itself
 > +        ExecStart = "${getBin pkgs.djbdns}/bin/tinydns";
 > +        LimitDATA = mkDefault "40000000";
+> +        RestartSec = 1;
 
-What's the reason for this default?
+I guess this is because of the one second sleep in the script of the receiving end of the zone transfer, so please add a comment here to make sure this is clear.
