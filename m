@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XFCE Display settings are crashing
-Date: Wed, 01 Jul 2020 22:19:54 +0000
-Message-ID: <76888.c652674222@nixpkgs.nixlore.dev>
-In-Reply-To: <76888@nixpkgs.nixlore.dev>
-References: <76888@nixpkgs.nixlore.dev>
+Subject: Re: Ship libykpers udev rules in NixOS
+Date: Wed, 01 Jul 2020 22:19:55 +0000
+Message-ID: <76874.c652674227@nixpkgs.nixlore.dev>
+In-Reply-To: <76874@nixpkgs.nixlore.dev>
+References: <76874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76888#issuecomment-652674222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76874#issuecomment-652674227
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
