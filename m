@@ -1,8 +1,8 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python27Packages.clikit: 0.4.3 -> 0.6.0
-Date: Wed, 01 Jul 2020 04:50:17 +0000
-Message-ID: <87294.reopened.1593579017@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2020 04:50:33 +0000
+Message-ID: <87294.closed.1593579033@nixpkgs.nixlore.dev>
 In-Reply-To: <87294@nixpkgs.nixlore.dev>
 References: <87294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
