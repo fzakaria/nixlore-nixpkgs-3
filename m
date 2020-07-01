@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: 15.2.2756 -> 15.5.6
-Date: Wed, 01 Jul 2020 04:44:47 +0000
-Message-ID: <89031.reopened.1593578687@nixpkgs.nixlore.dev>
-In-Reply-To: <89031@nixpkgs.nixlore.dev>
-References: <89031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.8.31p1 -> 1.9.0
+Date: Wed, 01 Jul 2020 04:45:28 +0000
+Message-ID: <88768.reopened.1593578728@nixpkgs.nixlore.dev>
+In-Reply-To: <88768@nixpkgs.nixlore.dev>
+References: <88768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88768
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
