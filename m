@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyper: 2.1.2 -> 3.0.2
-Date: Wed, 01 Jul 2020 05:05:51 +0000
-Message-ID: <86676.reopened.1593579951@nixpkgs.nixlore.dev>
-In-Reply-To: <86676@nixpkgs.nixlore.dev>
-References: <86676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groovy: 3.0.2 -> 3.0.3
+Date: Wed, 01 Jul 2020 05:06:05 +0000
+Message-ID: <86925.reopened.1593579965@nixpkgs.nixlore.dev>
+In-Reply-To: <86925@nixpkgs.nixlore.dev>
+References: <86925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86925
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
