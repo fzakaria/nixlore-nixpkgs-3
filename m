@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.grpc fails to build
-Date: Wed, 01 Jul 2020 13:05:20 +0000
-Message-ID: <76876.c652406207@nixpkgs.nixlore.dev>
-In-Reply-To: <76876@nixpkgs.nixlore.dev>
-References: <76876@nixpkgs.nixlore.dev>
+Subject: Re: package request: nzbhydra2
+Date: Wed, 01 Jul 2020 15:16:34 +0000
+Message-ID: <76878.c652480473@nixpkgs.nixlore.dev>
+In-Reply-To: <76878@nixpkgs.nixlore.dev>
+References: <76878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76876#issuecomment-652406207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76878#issuecomment-652480473
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
