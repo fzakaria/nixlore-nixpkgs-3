@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphical installer ISO drops into emergency shell during boot
-Date: Wed, 01 Jul 2020 00:21:24 +0000
-Message-ID: <76619.c652115055@nixpkgs.nixlore.dev>
-In-Reply-To: <76619@nixpkgs.nixlore.dev>
-References: <76619@nixpkgs.nixlore.dev>
+Subject: Re: LXC containers stop working after LXC upgrade due to hard-coded /nix/store paths
+Date: Wed, 01 Jul 2020 02:53:50 +0000
+Message-ID: <76853.c652156874@nixpkgs.nixlore.dev>
+In-Reply-To: <76853@nixpkgs.nixlore.dev>
+References: <76853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76619#issuecomment-652115055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76853#issuecomment-652156874
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
