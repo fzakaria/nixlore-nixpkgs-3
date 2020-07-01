@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jpgu-epam" <jpgu-epam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqalculate: 3.8.0 -> 3.9.0
-Date: Wed, 01 Jul 2020 07:27:09 +0000
-Message-ID: <85216.c652243570@nixpkgs.nixlore.dev>
-In-Reply-To: <85216@nixpkgs.nixlore.dev>
-References: <85216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_qemu_fails_building_EC2_AMI:_`CPU_model_=E2=80=98host?= =?utf-8?q?=E2=80=99_requires_KVM`?=
+Date: Wed, 01 Jul 2020 20:51:11 +0000
+Message-ID: <85394.c652640257@nixpkgs.nixlore.dev>
+In-Reply-To: <85394@nixpkgs.nixlore.dev>
+References: <85394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85216#issuecomment-652243570
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85394#issuecomment-652640257
+X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- ofborg's `nasc`'s build was successful.
+I faced the same issue and reverting was the only option that worked. The proposed solution in #83920 didn't work. Still getting the same error message.
