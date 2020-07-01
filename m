@@ -1,27 +1,28 @@
-From: "QuentinI" <QuentinI@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] summon: init at 0.8.2
-Date: Mon, 29 Jun 2020 15:37:49 +0000
-Message-ID: <87969.rc447065423@nixpkgs.nixlore.dev>
-In-Reply-To: <87969.rc447049758@nixpkgs.nixlore.dev>
-References: <87969@nixpkgs.nixlore.dev> <87969.rc447049758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpkg: 1.20.0 -> 1.20.5
+Date: Wed, 01 Jul 2020 14:15:45 +0000
+Message-ID: <87755.c652444869@nixpkgs.nixlore.dev>
+In-Reply-To: <87755@nixpkgs.nixlore.dev>
+References: <87755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87969#discussion_r447065423
-X-GitHub-Login: QuentinI
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87755#issuecomment-652444869
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/summon/default.nix b/pkgs/development/tools/summon/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    sha256 = "150vrivrnzdskf8c4vxacqyl67phmmx3vn798pvc6kdjnm829hnn";
-> +  };
-> +
-> +  vendorSha256 = "1597vrs4b7k6gkmkvf7xnd38rvjixmlcz0j7npmik9nbkm57l74m";
-> +
-> +  subPackages = [ "cmd" ];
-> +
-> +  patches = optional patchResolver [ ./resolve-paths.patch ];
+> NOTE: this problem has now been fixed upstream: https://git.dpkg.org/cgit/dpkg/dpkg.git/commit/?id=2261027
+> 
+> My understanding is that now there are two alternatives:
+> 
+>     1. point to upstream sources instead of the release
+> 
+>     2. keep the existing patch and remove it once the next upstream release is published
+> 
+> 
+> I'm assuming 2.) above, and made a `# NOTE` comment in the derivation.
+> 
+> Please let me know if that's the preferred approach.
 
-My reasoning to make it optional was that it changes the intended behavior of the tool, which may, theoretically, break someone's workflow.
+Update, this has now made it into a new release, so the pull request is no longer a path but a simple version bump.
