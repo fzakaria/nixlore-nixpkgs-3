@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc is broken on armv7l-linux
-Date: Mon, 22 Jun 2020 18:16:59 +0000
-Message-ID: <33403.c647693054@nixpkgs.nixlore.dev>
-In-Reply-To: <33403@nixpkgs.nixlore.dev>
-References: <33403@nixpkgs.nixlore.dev>
+Subject: Re: A function to compose overlays?
+Date: Wed, 01 Jul 2020 01:47:38 +0000
+Message-ID: <33258.c652138539@nixpkgs.nixlore.dev>
+In-Reply-To: <33258@nixpkgs.nixlore.dev>
+References: <33258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33403#issuecomment-647693054
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33258#issuecomment-652138539
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Common idioms form a domain specific language. If people keep independently rediscovering and implementing their own helper functions (as linked above), that should be obvious and definitive evidence of the need for a library function.
 
-https://discourse.nixos.org/t/where-does-the-cc-environment-variable-come-from/7784/5
+I think someone comfortable with it just needs to make the PR and get it merged. :)
