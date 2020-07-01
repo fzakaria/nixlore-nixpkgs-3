@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambootracker: init at 0.4.3
-Date: Mon, 29 Jun 2020 09:03:08 +0000
-Message-ID: <81840.c651031977@nixpkgs.nixlore.dev>
-In-Reply-To: <81840@nixpkgs.nixlore.dev>
-References: <81840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny: 0.5.1 -> 0.5.2-test
+Date: Wed, 01 Jul 2020 04:40:41 +0000
+Message-ID: <82030.closed.1593578441@nixpkgs.nixlore.dev>
+In-Reply-To: <82030@nixpkgs.nixlore.dev>
+References: <82030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81840#issuecomment-651031977
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82030
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bambootracker
+Closed without merging.
