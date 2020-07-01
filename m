@@ -1,19 +1,17 @@
-From: "vdot0x23" <vdot0x23@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xfce.xfce4-whiskermenu-plugin: 2.4.3 -> 2.4.4
-Date: Tue, 30 Jun 2020 21:09:09 +0000
-Message-ID: <85837.c652044881@nixpkgs.nixlore.dev>
-In-Reply-To: <85837@nixpkgs.nixlore.dev>
-References: <85837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.icecream: init at 2.0.0
+Date: Wed, 01 Jul 2020 19:55:29 +0000
+Message-ID: <86029.c652616362@nixpkgs.nixlore.dev>
+In-Reply-To: <86029@nixpkgs.nixlore.dev>
+References: <86029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85837#issuecomment-652044881
-X-GitHub-Login: vdot0x23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86029#issuecomment-652616362
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this get backported to 20.03? It includes a bug fix after all :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> Fixed search delay.
-
-https://docs.xfce.org/panel-plugins/xfce4-whiskermenu-plugin
+https://discourse.nixos.org/t/prs-ready-for-review/3032/208
