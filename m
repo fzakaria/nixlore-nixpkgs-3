@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: propagate openssl and libuv
-Date: Wed, 01 Jul 2020 07:25:47 +0000
-Message-ID: <76717.c652242978@nixpkgs.nixlore.dev>
-In-Reply-To: <76717@nixpkgs.nixlore.dev>
-References: <76717@nixpkgs.nixlore.dev>
+Subject: Re: users-groups.pl: Ignores skelDirectory
+Date: Wed, 01 Jul 2020 07:25:51 +0000
+Message-ID: <76657.c652243009@nixpkgs.nixlore.dev>
+In-Reply-To: <76657@nixpkgs.nixlore.dev>
+References: <76657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76717#issuecomment-652242978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76657#issuecomment-652243009
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
