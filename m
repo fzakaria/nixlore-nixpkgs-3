@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.cma: 2.7.0 -> 3.0.3
-Date: Wed, 01 Jul 2020 04:50:07 +0000
-Message-ID: <87293.reopened.1593579007@nixpkgs.nixlore.dev>
-In-Reply-To: <87293@nixpkgs.nixlore.dev>
-References: <87293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.clikit: 0.4.3 -> 0.6.0
+Date: Wed, 01 Jul 2020 04:50:17 +0000
+Message-ID: <87294.reopened.1593579017@nixpkgs.nixlore.dev>
+In-Reply-To: <87294@nixpkgs.nixlore.dev>
+References: <87294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87294
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
