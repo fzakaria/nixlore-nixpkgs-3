@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opera: 67.0.3575.31 -> 68.0.3618.63
-Date: Wed, 01 Jul 2020 04:39:20 +0000
-Message-ID: <87049.closed.1593578360@nixpkgs.nixlore.dev>
-In-Reply-To: <87049@nixpkgs.nixlore.dev>
-References: <87049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qalculate-gtk: 3.8.0a -> 3.9.0
+Date: Wed, 01 Jul 2020 04:39:59 +0000
+Message-ID: <86725.closed.1593578399@nixpkgs.nixlore.dev>
+In-Reply-To: <86725@nixpkgs.nixlore.dev>
+References: <86725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86725
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
