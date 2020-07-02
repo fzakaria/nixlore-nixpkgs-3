@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "yvt" <yvt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-mvtnorm: add libiconv to buildInputs
-Date: Mon, 11 May 2020 18:38:42 +0000
-Message-ID: <82504.merged.1589222322@nixpkgs.nixlore.dev>
-In-Reply-To: <82504@nixpkgs.nixlore.dev>
-References: <82504@nixpkgs.nixlore.dev>
+Subject: Re: obs-ndi not working
+Date: Thu, 02 Jul 2020 13:51:49 +0000
+Message-ID: <82506.c653018414@nixpkgs.nixlore.dev>
+In-Reply-To: <82506@nixpkgs.nixlore.dev>
+References: <82506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82504
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82506#issuecomment-653018414
+X-GitHub-Login: yvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec5d1a79d17bff62c0739778becc18a838e1015b.
+The correct location seems to be `~/.config/obs-studio/plugins/obs-ndi/bin/64bit/obs-ndi.so` (replace `64bit` with `32bit` on a 32-bit system).
