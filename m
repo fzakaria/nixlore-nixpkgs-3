@@ -1,17 +1,19 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fully static Haskell executables - overview issue
-Date: Wed, 01 Jul 2020 16:15:39 +0000
-Message-ID: <43795.c652514299@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jul 2020 12:44:07 +0000
+Message-ID: <43795.c652983539@nixpkgs.nixlore.dev>
 In-Reply-To: <43795@nixpkgs.nixlore.dev>
 References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-652514299
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-652983539
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @nomeata: Which revision of nixpkgs are you using?
+> As of `lts-16`, Aura is available on Stackage. Would that mean that the static-haskell-nix build server is producing binaries of it somewhere?
 
-05a32d8e771dc39438835ba0e3141d68ad4e3068 with 4675649d9cd06d13f8f127855dda4993881dd81b cherry-picked on top of it.
+@fosskers Yes, as soon as lts-16 is in nixpkgs and I advance my pinned nixpkgs submodule to that nixpkgs commit, you should be able to get it straight from static-haskell-nix's `haskellPackages` and the CI should build it and put it onto the Cachix too.
+
+I recently could not advance the submodule because some GHC point releases were broken with musl (#85924).
