@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "gares" <gares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages.hierarchy-builder: init at 0.9.0
-Date: Thu, 02 Jul 2020 06:51:07 +0000
-Message-ID: <82325.rc448784753@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jul 2020 09:00:44 +0000
+Message-ID: <82325.rc448855562@nixpkgs.nixlore.dev>
 In-Reply-To: <82325.rc391042945@nixpkgs.nixlore.dev>
 References: <82325@nixpkgs.nixlore.dev> <82325.rc391042945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82325#discussion_r448784753
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82325#discussion_r448855562
+X-GitHub-Login: gares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,36 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ which ];
 > +  buildInputs = [ coq coq.ocaml coq.ocamlPackages.elpi coq-elpi ];
 
-I had in mind something like that, where the Coq package you use is not the same as the Coq package for building third-party libraries:
+Maybe I'm just pessimistic, but if it is not enforced upstream the fact that .vo files works is just a miracle and you should not rely on it.
 
-~~~
-{ pkgs ? import <nixpkgs> {}
-}:
+For the cmxs, the thing is that OCaml does not really has an ABI to check, they take the md5 of the file. So any change to any Coq module (like Vernacextend, and even if the mli does not change) makes object files compiled against the old version not load/link against the new version. If you don't compile everything with -opaque (which is not the default, for example, in release mode for dune projects) then you get cross-module inlining, so it is really unsound to load code compiled against an old version of a module (you may have inlined in the object file some code belonging to the old version of the other module).
 
-with pkgs;
-
-let
- # Coq for building libraries
- coqTiny = (coq_8_10.override { buildIde = false; csdp = null; })
-  .overrideAttrs (o: { enableParallelBuilding = true; });
- coqPackages = mkCoqPackages coqTiny;
- # Coq for the end user
- coqFat = coq_8_10;
-in
-
-stdenv.mkDerivation {
-name = "test";
-
-buildInputs = [ coqFat coqPackages.ssreflect ];
-}
-~~~
-
-The `.vo` files are identical.
-
-However, this does not work for OCaml plug-ins: some CRC check fail at load time:
-
-> Error: while loading
-> /nix/store/an5bgv69msbi4vki9m5lck13rayakdgj-coq8.10-elpi-1.3.0/lib/coq/8.10/user-contrib/elpi/elpi_plugin.cmxs:
-implementation mismatch on Vernacextend
-
-I have no clue what causes the differences in these OCaml libraries…
+Hope it helps
