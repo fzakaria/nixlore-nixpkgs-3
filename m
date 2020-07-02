@@ -1,15 +1,15 @@
-From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
+From: "ahdyt" <ahdyt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: source-sans-pro font is broken after version upgrade
-Date: Thu, 25 Jun 2020 06:28:41 +0000
-Message-ID: <73830.closed.1593066521@nixpkgs.nixlore.dev>
-In-Reply-To: <73830@nixpkgs.nixlore.dev>
-References: <73830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bs-platform: init at 6.2.1
+Date: Thu, 02 Jul 2020 16:51:51 +0000
+Message-ID: <73570.c653117213@nixpkgs.nixlore.dev>
+In-Reply-To: <73570@nixpkgs.nixlore.dev>
+References: <73570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73830
-X-GitHub-Login: ivanovsaleksejs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73570#issuecomment-653117213
+X-GitHub-Login: ahdyt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm sorry, which approach is able to do?
