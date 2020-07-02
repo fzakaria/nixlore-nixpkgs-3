@@ -1,32 +1,23 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utillinux: 2.35.1 -> 2.35.2
-Date: Wed, 01 Jul 2020 10:00:26 +0000
-Message-ID: <89043.c652322279@nixpkgs.nixlore.dev>
-In-Reply-To: <89043@nixpkgs.nixlore.dev>
-References: <89043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add proper descriptions to some `settings` option types
+Date: Thu, 02 Jul 2020 12:14:04 +0000
+Message-ID: <88828.c652969924@nixpkgs.nixlore.dev>
+In-Reply-To: <88828@nixpkgs.nixlore.dev>
+References: <88828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89043#issuecomment-652322279
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88828#issuecomment-652969924
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-utillinux 2.35.1 and 2.35.0 broke the cloud-utils growpart utility which means that VM instances won't auto-resize their root partition on boot. Here is a workaround until this PR gets merged: 
-```nix
-{ pkgs, ... }:
-let
-  overlay = final: prev: {
-    cloud-utils = prev.cloud-utils.overrideAttrs (drv: {
-      preFixup = ''
-        sed -e 's/rqe sfd_dump sfdisk --unit=S --dump .*" ||/rqe sfd_dump sfdisk --unit=S --dump "''${DISK}" | grep -v "^sector-size:" >"''${dump_out}" ||/g' -i $out/bin/growpart
-      '';
-    });
-  };
-in
-{
-  nixpkgs.overlays = [
-    overlay
-  ];
-}
+After implementing the parenthesised descriptions I found a couple more offenders.
+On second thought, a first class `oneOrMore` type could still be useful if we provide a better description than the defeault. If the subtype is complex enough, I think
+```
+Type: one or a list of (one of [ string, signed integer, boolean ])
+```
+is better than the default
+```
+either (one of [ string, signed integer, boolean ]) or (list of (one of [ string, signed integer, boolean ]))
 ```
