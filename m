@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chronograf: init at 1.7.11
-Date: Thu, 02 Jul 2020 02:32:21 +0000
-Message-ID: <64703.c652744161@nixpkgs.nixlore.dev>
-In-Reply-To: <64703@nixpkgs.nixlore.dev>
-References: <64703@nixpkgs.nixlore.dev>
+Subject: Re: Gnome3 and Pantheon in the same system does not build
+Date: Thu, 02 Jul 2020 05:55:15 +0000
+Message-ID: <64611.c652799855@nixpkgs.nixlore.dev>
+In-Reply-To: <64611@nixpkgs.nixlore.dev>
+References: <64611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64703#issuecomment-652744161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64611#issuecomment-652799855
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
