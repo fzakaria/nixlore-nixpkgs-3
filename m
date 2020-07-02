@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: howdy Windows Hello face recognition on linux
-Date: Thu, 02 Jul 2020 10:59:10 +0000
-Message-ID: <76928.c652938531@nixpkgs.nixlore.dev>
-In-Reply-To: <76928@nixpkgs.nixlore.dev>
-References: <76928@nixpkgs.nixlore.dev>
+Subject: Re: Add KeeWeb
+Date: Thu, 02 Jul 2020 12:58:42 +0000
+Message-ID: <76931.c652990370@nixpkgs.nixlore.dev>
+In-Reply-To: <76931@nixpkgs.nixlore.dev>
+References: <76931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76928#issuecomment-652938531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76931#issuecomment-652990370
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
