@@ -1,15 +1,15 @@
-From: "GalGreenfield" <GalGreenfield@users.noreply.github.com>
+From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma-workspace: crashed plasmashell gets restarted without wrapper
-Date: Thu, 25 Jun 2020 23:58:58 +0000
-Message-ID: <80550.c649874757@nixpkgs.nixlore.dev>
-In-Reply-To: <80550@nixpkgs.nixlore.dev>
-References: <80550@nixpkgs.nixlore.dev>
+Subject: Re: nixUnstable: error - disabled experimental feature
+Date: Fri, 03 Jul 2020 16:33:14 +0000
+Message-ID: <80332.c653616921@nixpkgs.nixlore.dev>
+In-Reply-To: <80332@nixpkgs.nixlore.dev>
+References: <80332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80550#issuecomment-649874757
-X-GitHub-Login: GalGreenfield
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80332#issuecomment-653616921
+X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, @eliasp, I'm a Linux newbie and newcomer to KDE - what's that wrapper you were mentioning and how can I find the path to it? Thanks for the help with the issue so far! :)
+Experience the same problem with nixos-rebuild when using latest nix on nixos-20.03.
