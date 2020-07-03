@@ -1,47 +1,35 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] grub: Add `boot.loader.grub.extraGrubInstallArgs` option
-Date: Fri, 03 Jul 2020 02:43:05 +0000
-Message-ID: <85895.rc449349168@nixpkgs.nixlore.dev>
-In-Reply-To: <85895.rc440253421@nixpkgs.nixlore.dev>
-References: <85895@nixpkgs.nixlore.dev> <85895.rc440253421@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2020 02:52:19 +0000
+Message-ID: <85895.c653309518@nixpkgs.nixlore.dev>
+In-Reply-To: <85895@nixpkgs.nixlore.dev>
+References: <85895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85895#discussion_r449349168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85895#issuecomment-653309518
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-> @@ -236,6 +237,30 @@ in
->          '';
->        };
->  
-> +      extraGrubInstallArgs = mkOption {
-> +        default = [ ];
-> +        example = [ "--modules=nativedisk ahci pata part_gpt part_msdos diskfilter mdraid1x lvm ext2" ];
+I have reworked the way JSON is used to store contents in `/boot/grub/state` to make it more general, and put an end to the line-based unstructured serialisation format.
 
-> whether separate arguments go in separate string entries, or if it's allowable to have several options together
+Details:
 
-Separate `grub-install` arugments go into separate string entries. [Example for passing modules this way.](
-https://lists.gnu.org/archive/html/help-grub/2012-03/msg00085.html).
+The `/boot/grub/state` file remembers all arguments/parameters of the last successful `install-grub` run (to avoid unnecessary installation of e.g. the GRUB MBR on every `nixos-rebuild` run, which takes a couple seconds and would make no-op rebuilds slow), and the serialisation format that the state file used so far is line-based, which worked so far because there was only 1 word on each line. But as soon as you want to serialise something into it that is a list or can even contain newlines, it gets very messy and likely incorrect, so I use JSON instead and we'll use that going forward.
 
-The perl script uses [`system PROGRAM LIST`](https://perldoc.perl.org/functions/system.html) to spawn `grub-install`, which explains
+I reworked the the way this works (with my last force-push), so now it's not just a single JSON list for the new param I've added, but a JSON object on line 6 of the state file, which can take care of all further parameters that need to be added in the future, as structured data with automatic, correct escaping (as correct as you can make it with Perl; this contribution took a long time and way longer than this type of work should take in 2020).
 
-> If there is more than one argument in LIST, or if LIST is an array with more than one value, starts the program given by the first element of the list with arguments given by the rest of the list. If there is only one scalar argument, the argument is checked for shell metacharacters, ...
+Example of what the state file looks like now:
 
-We pass a `LIST` to it, so the individual elements go straight to `execve()`.
-
-I will add this to `description`:
 ```
-The list elements are passed directly as <literal>argv</literal>
-arguments to the <literal>grub-install</literal> program, in order.
-````
+[root@nixos:~]# cat /boot/grub/state 
+grub
+2.04
+no
+/dev/vdb
+/boot
+{"extraGrubInstallArgs":[]}
+```
 
----
-
-Just for extra clarity for anyone reading, this means that
-
-> `extraGrubInstallArgs = [ "--modules=nativedisk" ahciStr "pata part_gpt part_msdos diskfilter mdraid1x lvm ext2" ]`
-
-from your example is illegal, because grub expects `--modules=space separated list of modules` to be a single argv argument.
+So, further changes should go into the JSON object in the last line.
