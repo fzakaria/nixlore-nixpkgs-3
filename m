@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 79: sqlite-3.28.0: 2 advisories
-Date: Fri, 03 Jul 2020 09:18:46 +0000
-Message-ID: <76032.closed.1593767926@nixpkgs.nixlore.dev>
-In-Reply-To: <76032@nixpkgs.nixlore.dev>
-References: <76032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Lumpy, sambamba, and samblaster
+Date: Fri, 03 Jul 2020 11:18:38 +0000
+Message-ID: <75843.c653497040@nixpkgs.nixlore.dev>
+In-Reply-To: <75843@nixpkgs.nixlore.dev>
+References: <75843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76032
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75843#issuecomment-653497040
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Now I see there's a CI error.
