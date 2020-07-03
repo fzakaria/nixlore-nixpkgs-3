@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-chrome does not run from the environment that uses libredirect
-Date: Fri, 03 Jul 2020 21:50:57 +0000
-Message-ID: <76996.c653684216@nixpkgs.nixlore.dev>
-In-Reply-To: <76996@nixpkgs.nixlore.dev>
-References: <76996@nixpkgs.nixlore.dev>
+Subject: Re: CRAN packages have no description
+Date: Fri, 03 Jul 2020 23:50:54 +0000
+Message-ID: <76999.c653697185@nixpkgs.nixlore.dev>
+In-Reply-To: <76999@nixpkgs.nixlore.dev>
+References: <76999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76996#issuecomment-653684216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76999#issuecomment-653697185
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
