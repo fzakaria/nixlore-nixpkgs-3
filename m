@@ -1,15 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build fails for python-igraph
-Date: Sat, 27 Jun 2020 23:02:54 +0000
-Message-ID: <70543.closed.1593298974@nixpkgs.nixlore.dev>
-In-Reply-To: <70543@nixpkgs.nixlore.dev>
-References: <70543@nixpkgs.nixlore.dev>
+Subject: Re: Can't build Arpack in Julia
+Date: Fri, 03 Jul 2020 21:50:56 +0000
+Message-ID: <70536.c653684213@nixpkgs.nixlore.dev>
+In-Reply-To: <70536@nixpkgs.nixlore.dev>
+References: <70536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70543
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70536#issuecomment-653684213
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
