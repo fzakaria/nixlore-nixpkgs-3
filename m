@@ -1,29 +1,15 @@
 From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] btrfs-heatmap: init at v8; incl. python.pkgs.btrfs
-Date: Fri, 03 Jul 2020 22:23:19 +0000
-Message-ID: <86861.rc449713078@nixpkgs.nixlore.dev>
-In-Reply-To: <86861.rc449705225@nixpkgs.nixlore.dev>
-References: <86861@nixpkgs.nixlore.dev> <86861.rc449705225@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2020 22:24:17 +0000
+Message-ID: <86861.c653688561@nixpkgs.nixlore.dev>
+In-Reply-To: <86861@nixpkgs.nixlore.dev>
+References: <86861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86861#discussion_r449713078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86861#issuecomment-653688561
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/btrfs-heatmap/default.nix b/pkgs/tools/filesystems/btrfs-heatmap/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  pname = "btrfs-heatmap";
-> +  # -1 because the debian branch has the man page
-> +  version = "8-1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "knorrie";
-> +    repo = "btrfs-heatmap";
-> +    rev = "debian/8-1_bpo9+1";
-
-switched to regular v8 release
-fetching the man page separately
-and opened an issue as you suggested
+/status awaiting_reviewer
