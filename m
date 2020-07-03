@@ -1,15 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: command-not-found fails to suggest correct output to install
-Date: Tue, 30 Jun 2020 12:00:05 +0000
-Message-ID: <56576.c651747291@nixpkgs.nixlore.dev>
-In-Reply-To: <56576@nixpkgs.nixlore.dev>
-References: <56576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Plasma5: Use upstream xsession/wayland-session files
+Date: Fri, 03 Jul 2020 17:17:54 +0000
+Message-ID: <56988.c653628036@nixpkgs.nixlore.dev>
+In-Reply-To: <56988@nixpkgs.nixlore.dev>
+References: <56988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56576#issuecomment-651747291
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56988#issuecomment-653628036
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I prefer `a)`, and since `nix-index` already handles it correctly and also ships a `command-not-found` replacement, I vote to make `nix-index` the default.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/hardware-acceleration-on-firefox/7947/4
