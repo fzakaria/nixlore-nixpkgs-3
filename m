@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] grub: Add `boot.loader.grub.extraGrubInstallArgs` option
-Date: Thu, 02 Jul 2020 19:02:55 +0000
-Message-ID: <85895.c653173362@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2020 02:42:36 +0000
+Message-ID: <85895.c653306643@nixpkgs.nixlore.dev>
 In-Reply-To: <85895@nixpkgs.nixlore.dev>
 References: <85895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85895#issuecomment-653173362
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85895#issuecomment-653306643
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Update: Now
 
-https://discourse.nixos.org/t/how-to-build-a-nixos-vm-with-nix-in-which-nixos-rebuild-is-a-no-op/7937/1
+* [ ] Based upon #92122, merge that first
+
+And I've written a repo with a VM test that makes it trivial to test this change:
+
+https://github.com/nh2/nixos-vm-examples
+
+In particular: https://github.com/nh2/nixos-vm-examples/blob/0b29937fcb23424b95aa98121c94db02fd9b920d/grub-test-vm/configuration.nix
