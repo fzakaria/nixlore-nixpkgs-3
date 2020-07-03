@@ -1,28 +1,25 @@
-From: "jacg" <jacg@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation for lustrating does not actually work as it is
-Date: Sat, 20 Jun 2020 09:37:40 +0000
-Message-ID: <49520.c646969375@nixpkgs.nixlore.dev>
-In-Reply-To: <49520@nixpkgs.nixlore.dev>
-References: <49520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dydisnix: init at unstable
+Date: Fri, 03 Jul 2020 04:50:52 +0000
+Message-ID: <49366.c653345339@nixpkgs.nixlore.dev>
+In-Reply-To: <49366@nixpkgs.nixlore.dev>
+References: <49366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49520#issuecomment-646969375
-X-GitHub-Login: jacg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49366#issuecomment-653345339
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The top comment points out *crucial* information which is missing from the documentation about NixOS Lustrate. As it stands, anyone following the documentation seems almost guaranteed to end up with a non-bootable system in a particularly awkward state: grub rescue is not a pleasant place to be!
+Thank you for your contributions.
 
-The top comment suggests a sequence of steps which are needed to complement what is already present in the documentation. These steps allowed me to complete the lustration process pretty easily; without them, I may well have given up before finding a solution.
+This has been automatically marked as stale because it has had no activity for 180 days.
 
-The original comment refers to an issue which, apparently, prevented the proposed steps from working correctly. That issue has now been closed, and my success with following the steps suggest that that particular problem has been resolved.
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
 
-I feel that the missing steps should be added to the manual without delay.
+Here are suggestions that might help resolve this more quickly:
 
-I would be willing to edit the documentation to add these steps myself, but as I have only very superficial knowledge in this area
-
-+ I would not be able to provide meaningful commentary about the steps
-+ I am in no position to judge whether a better and more direct set of steps would be more appropriate.
-
-So perhaps it would be better if someone more qualified did it.
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
