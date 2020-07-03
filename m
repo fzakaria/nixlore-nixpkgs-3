@@ -1,15 +1,17 @@
-From: "nspin" <nspin@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Docker-related cross-compilation fixes
-Date: Fri, 03 Jul 2020 06:36:20 +0000
-Message-ID: <68900.c653379263@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2020 07:24:46 +0000
+Message-ID: <68900.c653396160@nixpkgs.nixlore.dev>
 In-Reply-To: <68900@nixpkgs.nixlore.dev>
 References: <68900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68900#issuecomment-653379263
-X-GitHub-Login: nspin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68900#issuecomment-653396160
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! It appears that the `go` argument of `go-packages/generic.nix` is always passed explicitly with a value of the form `buildPackages.go_*`, so that should indeed work.
+@nspin i just pushed the changes to a new pr #68900
+
+but this is still blocked by #50925 (on armv7l)
