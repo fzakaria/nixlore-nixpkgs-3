@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] nixos/network-interfaces: Assert that bridges can get an address via DHCP
-Date: Fri, 03 Jul 2020 08:17:48 +0000
-Message-ID: <84221.c653418316@nixpkgs.nixlore.dev>
-In-Reply-To: <84221@nixpkgs.nixlore.dev>
-References: <84221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mirage: init at 0.5.1
+Date: Fri, 03 Jul 2020 19:17:16 +0000
+Message-ID: <84150.c653655203@nixpkgs.nixlore.dev>
+In-Reply-To: <84150@nixpkgs.nixlore.dev>
+References: <84150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84221#issuecomment-653418316
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84150#issuecomment-653655203
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we ever get anywhere with networkd-as-default, maybe it would make sense to ship a network definition that matches on `en*` and `wl*` and enables DHCP on all of those to function as a "DHCP all the things" and a reasonable default.
+you should be able to rebase on latest master to get rid of matrix and pant changes
