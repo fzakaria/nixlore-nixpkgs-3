@@ -1,21 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grub: Add `boot.loader.grub.extraGrubInstallArgs` option
-Date: Fri, 03 Jul 2020 02:57:22 +0000
-Message-ID: <85895.c653311046@nixpkgs.nixlore.dev>
-In-Reply-To: <85895@nixpkgs.nixlore.dev>
-References: <85895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailnag: 1.3.0 -> 2.0.0
+Date: Fri, 03 Jul 2020 13:00:45 +0000
+Message-ID: <85979.merged.1593781245@nixpkgs.nixlore.dev>
+In-Reply-To: <85979@nixpkgs.nixlore.dev>
+References: <85979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85895#issuecomment-653311046
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85979
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I saw your post on Discourse. [...] So instead, I thought I'd just give some general feedback.
-
-Thanks, much appreciated. I made some improvements based on your comments.
-
-> But I don't have a good way of testing this PR for functionality.
-
-https://github.com/NixOS/nixpkgs/pull/85895#issuecomment-653306643 should address that, but you do not need to test it unless you'd like to, as I've tested with that quite exhaustively now.
+Merged into master as 4ac75248cb73926d59261106af851fdf3565318c.
