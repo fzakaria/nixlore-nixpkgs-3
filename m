@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nfmshow" <nfmshow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/qemu-vm: Option to use squashfs Nix store closure instead of virtfs access to host's store
-Date: Fri, 03 Jul 2020 18:45:37 +0000
-Message-ID: <72354.rc449681022@nixpkgs.nixlore.dev>
-In-Reply-To: <72354.rc429624834@nixpkgs.nixlore.dev>
-References: <72354@nixpkgs.nixlore.dev> <72354.rc429624834@nixpkgs.nixlore.dev>
+Subject: Re: Building a react-native Android project fails (gradle)
+Date: Sat, 04 Jul 2020 17:55:55 +0000
+Message-ID: <72220.c653794291@nixpkgs.nixlore.dev>
+In-Reply-To: <72220@nixpkgs.nixlore.dev>
+References: <72220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72354#discussion_r449681022
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72220#issuecomment-653794291
+X-GitHub-Login: nfmshow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -282,16 +308,50 @@ in
-> [...]
-> +      mkOption {
-> +        default = true;
-> +        type = types.bool;
-> +        description =
-> +          ''
-> +            Share /tmp/shared with the host.
-> +          '';
-> +      };
-
-@erikarvstedt @edolstra can you provide some insight here?
+@dacevedo12, you are a lifesaver. I've been stuck on this particular error for 4 days.
