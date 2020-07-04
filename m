@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Wikidpad: init at WikidPad-2-3-beta13_01
-Date: Fri, 03 Jul 2020 19:50:52 +0000
-Message-ID: <57835.c653663140@nixpkgs.nixlore.dev>
-In-Reply-To: <57835@nixpkgs.nixlore.dev>
-References: <57835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcos-dark-xfce-edition: init at f0ec359
+Date: Sat, 04 Jul 2020 02:21:30 +0000
+Message-ID: <57967.c653709565@nixpkgs.nixlore.dev>
+In-Reply-To: <57967@nixpkgs.nixlore.dev>
+References: <57967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57835#issuecomment-653663140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57967#issuecomment-653709565
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
