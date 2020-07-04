@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "thefenriswolf" <thefenriswolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zsh: do not set ZSH prompt to the 'walters' style
-Date: Fri, 26 Jun 2020 13:52:01 +0000
-Message-ID: <38535.c650191334@nixpkgs.nixlore.dev>
-In-Reply-To: <38535@nixpkgs.nixlore.dev>
-References: <38535@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Cockpit
+Date: Sat, 04 Jul 2020 13:07:41 +0000
+Message-ID: <38161.c653764198@nixpkgs.nixlore.dev>
+In-Reply-To: <38161@nixpkgs.nixlore.dev>
+References: <38161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38535#issuecomment-650191334
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38161#issuecomment-653764198
+X-GitHub-Login: thefenriswolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
-
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+node is only required for the dev environment
+I have made [some progress](https://gist.github.com/thefenriswolf/baaadf92a1b9511b49666ce83fabac8f) packaging cockpit, it still fails to compile tho
+Any help would be greatly appreciated
