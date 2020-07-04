@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Feature/gpup
-Date: Sat, 04 Jul 2020 11:21:30 +0000
-Message-ID: <76917.c653753553@nixpkgs.nixlore.dev>
-In-Reply-To: <76917@nixpkgs.nixlore.dev>
-References: <76917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trenchbroom: init at 2019.6
+Date: Sat, 04 Jul 2020 13:21:31 +0000
+Message-ID: <76607.c653765815@nixpkgs.nixlore.dev>
+In-Reply-To: <76607@nixpkgs.nixlore.dev>
+References: <76607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76917#issuecomment-653753553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76607#issuecomment-653765815
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
