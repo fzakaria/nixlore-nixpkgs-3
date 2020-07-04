@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package mcomix3
-Date: Tue, 30 Jun 2020 15:26:26 +0000
-Message-ID: <75028.c651866596@nixpkgs.nixlore.dev>
-In-Reply-To: <75028@nixpkgs.nixlore.dev>
-References: <75028@nixpkgs.nixlore.dev>
+Subject: Re: changes to socket units don't restart
+Date: Sat, 04 Jul 2020 14:21:33 +0000
+Message-ID: <74899.c653772006@nixpkgs.nixlore.dev>
+In-Reply-To: <74899@nixpkgs.nixlore.dev>
+References: <74899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75028#issuecomment-651866596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74899#issuecomment-653772006
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
