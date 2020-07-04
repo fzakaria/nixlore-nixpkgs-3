@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Set main screen
-Date: Sat, 04 Jul 2020 22:21:32 +0000
-Message-ID: <76992.c653818540@nixpkgs.nixlore.dev>
-In-Reply-To: <76992@nixpkgs.nixlore.dev>
-References: <76992@nixpkgs.nixlore.dev>
+Subject: Re: VirtIO SCSI kernel module not detected by nixos-generate-config
+Date: Sat, 04 Jul 2020 22:21:33 +0000
+Message-ID: <76980.c653818545@nixpkgs.nixlore.dev>
+In-Reply-To: <76980@nixpkgs.nixlore.dev>
+References: <76980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76992#issuecomment-653818540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76980#issuecomment-653818545
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
