@@ -1,13 +1,13 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] netcdf4:init at 1.5.1.2
-Date: Sat, 04 Jul 2020 18:22:40 +0000
-Message-ID: <67338.rc449794584@nixpkgs.nixlore.dev>
-In-Reply-To: <67338.patch.76123afc277c@nixpkgs.nixlore.dev>
-References: <67338@nixpkgs.nixlore.dev> <67338.patch.76123afc277c@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jul 2020 19:01:11 +0000
+Message-ID: <67338.rc449797344@nixpkgs.nixlore.dev>
+In-Reply-To: <67338.rc449794584@nixpkgs.nixlore.dev>
+References: <67338@nixpkgs.nixlore.dev> <67338.rc449794584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#discussion_r449794584
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67338#discussion_r449797344
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    netcdf = netcdf-mpi;
 > +  });
 
-We haven't done anything with `mpi`, but the direction we went with blas/lapack was to have 1 variable at the top level specifying your variant, and then an overlay can -- in one place -- consistently override everything to be the right flavor.
-
-This ensures you don't end up with two incoherent flavors of something like numpy in your stack.  CC @matthewbauer not sure if we should do something similar for `mpi`.
+ah, i did get them mixed up. But I think we should have similar conventions between blas and mpi.
