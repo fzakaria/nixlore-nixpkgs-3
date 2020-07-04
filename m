@@ -1,15 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [r19.03] ghostscript: catch up with many CVE patches
-Date: Thu, 02 Jul 2020 18:11:33 +0000
-Message-ID: <75121.c653151628@nixpkgs.nixlore.dev>
-In-Reply-To: <75121@nixpkgs.nixlore.dev>
-References: <75121@nixpkgs.nixlore.dev>
+Subject: Re: nixos/unifi controller: mongod crashes immediately (Raspberry Pi; aarch64)
+Date: Sat, 04 Jul 2020 08:21:33 +0000
+Message-ID: <75133.c653737983@nixpkgs.nixlore.dev>
+In-Reply-To: <75133@nixpkgs.nixlore.dev>
+References: <75133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75121#issuecomment-653151628
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75133#issuecomment-653737983
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If ya like, I don't see any harm in throwing a bone to people stuck on an old release tho :shrug:
+Thank you for your contributions.
+
+This has been automatically marked as stale because it has had no activity for 180 days.
+
+If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+
+Here are suggestions that might help resolve this more quickly:
+
+1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
+2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
+3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
