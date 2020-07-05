@@ -1,26 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmlsec: add library path to lt_dladdsearchdir
-Date: Fri, 03 Jul 2020 22:39:02 +0000
-Message-ID: <68488.c653690162@nixpkgs.nixlore.dev>
-In-Reply-To: <68488@nixpkgs.nixlore.dev>
-References: <68488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mptcp: multipath TCP module
+Date: Sun, 05 Jul 2020 15:24:53 +0000
+Message-ID: <68092.c653902054@nixpkgs.nixlore.dev>
+In-Reply-To: <68092@nixpkgs.nixlore.dev>
+References: <68092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68488#issuecomment-653690162
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68092#issuecomment-653902054
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes look reasonable. Future updates can break any customizations and I prefer when the breakage is loud so that we can be aware of it and fix it. Since this was not caught by the project tests adding a derivation checking if this still works to `passthru.tests` would be a good idea.
+Hello, I'm a bot and I thank you in the name of the community for your contributions.
 
----
+Nixpkgs is a busy repository, and unfortunately sometimes PRs get left behind for too long. Nevertheless, we'd like to help committers reach the PRs that are still important. This PR has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-Looks like `xmlSecCryptoDLLoadLibrary` [only takes](https://github.com/lsh123/xmlsec/blob/c882d225f87194a8d457ad61ee23ff4befdb86c7/src/dl.c#L394) crypto library name like `openssl` or `nss` and then it constructs `libxmlsec1-nss` library name, which is `lt_dlopen`ed
+If this is still important to you and you'd like to remove the stale label, we ask that you leave a comment. Your comment can be as simple as "still important to me".  But there's a bit more you can do:
 
-1. https://github.com/lsh123/xmlsec/blob/c882d225f87194a8d457ad61ee23ff4befdb86c7/src/dl.c#L442
-2. https://github.com/lsh123/xmlsec/blob/c882d225f87194a8d457ad61ee23ff4befdb86c7/src/dl.c#L451
-3. https://github.com/lsh123/xmlsec/blob/c882d225f87194a8d457ad61ee23ff4befdb86c7/src/dl.c#L118
-4. https://github.com/lsh123/xmlsec/blob/c882d225f87194a8d457ad61ee23ff4befdb86c7/src/dl.c#L252
+If you received an approval by an unpriviledged maintainer and you are just waiting for a merge, you can @ mention someone with merge permissions and ask them to help. You might be able to find someone relevant by using [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or via [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file). You can see if someone's a member of the [nixpkgs-committers](https://github.com/orgs/NixOS/teams/nixpkgs-committers) team, by hovering with the mouse over their username on the web interface, or by searching them directly on [the list](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 
-so alternately, we could hard-code the absolute path within `xmlSecCryptoDLLibraryConstructFilename`. That might have the benefit that any future changes would complain loudly by breaking tests but it would require us to include the file extension too.
+If your PR wasn't reviewed at all, it might help to find someone who's perhaps a user of the package or module you are changing, or alternatively, ask once more for a review by the maintainer of the package/module this is about. If you don't know any, you can use [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) to find someone who touched the relevant files in the past.
+
+If your PR has had reviews and nevertheless got stale, make sure you've responded to all of the reviewer's requests / questions. Usually when PR authors show responsibility and dedication, reviewers (privileged or not) show dedication as well. If you've pushed a change, it's possible the reviewer wasn't notified about your push via email, so you can always [officially request them for a review](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/requesting-a-pull-request-review), or just @ mention them and say you've addressed their comments.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/), or more specifically, [at this thread](https://discourse.nixos.org/t/prs-in-distress/3604) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
