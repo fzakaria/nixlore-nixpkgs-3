@@ -1,17 +1,23 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: System git version suffix is not computed correctly when nixpkgs is a git worktree
-Date: Sun, 21 Jun 2020 00:46:00 +0000
-Message-ID: <48539.c647062671@nixpkgs.nixlore.dev>
-In-Reply-To: <48539@nixpkgs.nixlore.dev>
-References: <48539@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildLayeredImage creates skewed sized layers
+Date: Sun, 05 Jul 2020 03:24:56 +0000
+Message-ID: <48462.c653837017@nixpkgs.nixlore.dev>
+In-Reply-To: <48462@nixpkgs.nixlore.dev>
+References: <48462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48539#issuecomment-647062671
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48462#issuecomment-653837017
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seem to be fixed: `20.09.git.8a894fe9d00 (Nightingale)`
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-But you need git installed. https://github.com/NixOS/nixpkgs/issues/91199
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
