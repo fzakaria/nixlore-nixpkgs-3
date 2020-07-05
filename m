@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packaging + module request: FreshRSS
-Date: Sun, 05 Jul 2020 18:24:55 +0000
-Message-ID: <77246.c653922075@nixpkgs.nixlore.dev>
-In-Reply-To: <77246@nixpkgs.nixlore.dev>
-References: <77246@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install python3-3.9.0a2 on macOS
+Date: Sun, 05 Jul 2020 19:24:55 +0000
+Message-ID: <77178.c653928596@nixpkgs.nixlore.dev>
+In-Reply-To: <77178@nixpkgs.nixlore.dev>
+References: <77178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77246#issuecomment-653922075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77178#issuecomment-653928596
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
