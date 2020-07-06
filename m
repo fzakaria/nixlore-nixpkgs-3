@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl88x2bu: init at 2020-03-05
-Date: Sun, 05 Jul 2020 18:36:31 +0000
-Message-ID: <82032.c653923309@nixpkgs.nixlore.dev>
-In-Reply-To: <82032@nixpkgs.nixlore.dev>
-References: <82032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glimpse: init at 0.1.2
+Date: Mon, 06 Jul 2020 00:27:04 +0000
+Message-ID: <81563.c653960240@nixpkgs.nixlore.dev>
+In-Reply-To: <81563@nixpkgs.nixlore.dev>
+References: <81563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82032#issuecomment-653923309
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81563#issuecomment-653960240
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/help-installing-wifi-drivers/4575/7
+The interpreter warning has been fixed in GIMP in #92228
