@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trilium: has two desktop files
-Date: Mon, 06 Jul 2020 01:24:58 +0000
-Message-ID: <76567.c653970295@nixpkgs.nixlore.dev>
-In-Reply-To: <76567@nixpkgs.nixlore.dev>
-References: <76567@nixpkgs.nixlore.dev>
+Subject: Re: Using nested virtualisation hangs the VM
+Date: Mon, 06 Jul 2020 07:16:35 +0000
+Message-ID: <76839.c654059518@nixpkgs.nixlore.dev>
+In-Reply-To: <76839@nixpkgs.nixlore.dev>
+References: <76839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76567#issuecomment-653970295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76839#issuecomment-654059518
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
