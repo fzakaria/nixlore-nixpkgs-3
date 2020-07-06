@@ -1,37 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lkvm: init from https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git
-Date: Tue, 23 Jun 2020 20:42:01 +0000
-Message-ID: <72699.rc444494290@nixpkgs.nixlore.dev>
-In-Reply-To: <72699.patch.88a64f266bfb@nixpkgs.nixlore.dev>
-References: <72699@nixpkgs.nixlore.dev> <72699.patch.88a64f266bfb@nixpkgs.nixlore.dev>
+Subject: Re: DMD (DRuntime & Phobos) as lib
+Date: Mon, 06 Jul 2020 07:16:36 +0000
+Message-ID: <72604.c654059531@nixpkgs.nixlore.dev>
+In-Reply-To: <72604@nixpkgs.nixlore.dev>
+References: <72604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72699#discussion_r444494290
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72604#issuecomment-654059531
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kvmtool/default.nix b/pkgs/os-specific/linux/kvmtool/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +  src = fetchgit {
-> +    url = "https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git";
-> +    rev = "b4fc4f605fc66a0942e88f37b3a4b18671e32b0c";
-> +    sha256 = "0kyb3rm98wzwgjs06crcgb39547rr4px4vap8ivm7yqnwbphr67f";
-> +  };
-> +
-> +  buildInputs = [ libbfd zlib libaio glibc glibc.static];
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-Maybe add a comment why static glibc is needed:
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-```suggestion
-  buildInputs = [
-    libbfd
-    zlib
-    libaio
-    glibc
-    glibc.static # for guest init
-  ];
-```
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
