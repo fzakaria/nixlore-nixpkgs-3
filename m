@@ -1,15 +1,26 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.ihatemoney: 4.1 -> 4.2
-Date: Mon, 06 Jul 2020 16:43:19 +0000
-Message-ID: <85023.c654346979@nixpkgs.nixlore.dev>
-In-Reply-To: <85023@nixpkgs.nixlore.dev>
-References: <85023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CLIHelpers: init at 1.8
+Date: Mon, 06 Jul 2020 17:05:59 +0000
+Message-ID: <84831.rc450362351@nixpkgs.nixlore.dev>
+In-Reply-To: <84831.patch.612bb9c79656@nixpkgs.nixlore.dev>
+References: <84831@nixpkgs.nixlore.dev> <84831.patch.612bb9c79656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85023#issuecomment-654346979
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84831#discussion_r450362351
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done. The nixos tests still pass locally.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -2754,6 +2754,22 @@ let
+>      };
+>    };
+>  
+> +  CLIHelpers = buildPerlPackage {
+> +    pname = "CLI-Helpers";
+> +    version = "1.6";
+
+```suggestion
+    version = "1.8";
+```
