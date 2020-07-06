@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] urserver: init at 3.6.0.745
-Date: Sun, 05 Jul 2020 14:33:19 +0000
-Message-ID: <87369.c653896247@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2020 11:29:59 +0000
+Message-ID: <87369.c654177166@nixpkgs.nixlore.dev>
 In-Reply-To: <87369@nixpkgs.nixlore.dev>
 References: <87369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369#issuecomment-653896247
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369#issuecomment-654177166
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse is there anything I can do to move this forward? It seems like your call for review on discourse didn't help.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/32
