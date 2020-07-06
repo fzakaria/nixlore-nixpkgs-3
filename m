@@ -1,27 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterdiscordctl: init at 1.7.0
-Date: Sun, 05 Jul 2020 00:11:50 +0000
-Message-ID: <86943.rc449815938@nixpkgs.nixlore.dev>
-In-Reply-To: <86943.rc449747524@nixpkgs.nixlore.dev>
-References: <86943@nixpkgs.nixlore.dev> <86943.rc449747524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Herbstluftwm: 0.8.1 -> 0.8.2 + add test
+Date: Mon, 06 Jul 2020 00:10:42 +0000
+Message-ID: <87003.r442719018@nixpkgs.nixlore.dev>
+In-Reply-To: <87003@nixpkgs.nixlore.dev>
+References: <87003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86943#discussion_r449815938
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87003#pullrequestreview-442719018
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/betterdiscordctl/default.nix b/pkgs/tools/misc/betterdiscordctl/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +      sha256 = "003zqd9ljb9h674sjwjvvdfs7q4cw0p1ydg3lax132vb4vz9k0zi";
-> +    })
-> +  ];
-> +
-> +  preBuild = ''
-> +    substituteInPlace betterdiscordctl \
-> +      --replace "DISABLE_UPGRADE=" "DISABLE_UPGRADE=1" \
-> +      --replace "nix=" "nix=yes"
+Changes requested.
 
-Looks like it doesn't.
+Needs rebase
