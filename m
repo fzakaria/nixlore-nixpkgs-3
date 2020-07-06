@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] [WIP] plasma5: 5.17.5 -> 5.18.5
-Date: Mon, 06 Jul 2020 15:49:53 +0000
-Message-ID: <84542.rc450316226@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2020 15:54:20 +0000
+Message-ID: <84542.rc450319113@nixpkgs.nixlore.dev>
 In-Reply-To: <84542.rc443953792@nixpkgs.nixlore.dev>
 References: <84542@nixpkgs.nixlore.dev> <84542.rc443953792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84542#discussion_r450316226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84542#discussion_r450319113
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    meta = with stdenv.lib; {
 > +    broken = true;
 
-Both expressions don't work. If you find one that works I'll happily put it in.
+`broken = versionAtLeast (versions.majorMinor (getVersion kwindowsystem)) "5.18";` seems to work
