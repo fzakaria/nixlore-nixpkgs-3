@@ -1,15 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using nested virtualisation hangs the VM
-Date: Mon, 06 Jul 2020 07:50:49 +0000
-Message-ID: <76839.closed.1594021849@nixpkgs.nixlore.dev>
-In-Reply-To: <76839@nixpkgs.nixlore.dev>
-References: <76839@nixpkgs.nixlore.dev>
+Subject: Re: trilium: has two desktop files
+Date: Mon, 06 Jul 2020 14:22:36 +0000
+Message-ID: <76567.c654269971@nixpkgs.nixlore.dev>
+In-Reply-To: <76567@nixpkgs.nixlore.dev>
+References: <76567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76839
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76567#issuecomment-654269971
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still not solved
