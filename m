@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation is misleading w.r.t. `propagatedBuildInputs`
-Date: Fri, 05 Jun 2020 06:19:34 +0000
-Message-ID: <13686.c639282687@nixpkgs.nixlore.dev>
-In-Reply-To: <13686@nixpkgs.nixlore.dev>
-References: <13686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add hydraPlatform to all ocaml modules and ocaml versions.
+Date: Mon, 06 Jul 2020 01:24:46 +0000
+Message-ID: <13976.c653970248@nixpkgs.nixlore.dev>
+In-Reply-To: <13976@nixpkgs.nixlore.dev>
+References: <13976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13686#issuecomment-639282687
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13976#issuecomment-653970248
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+> Is this still an issue?
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I don't think so; if I'm wrong feel free to rebase, fixup merge conflicts, and re-open.
