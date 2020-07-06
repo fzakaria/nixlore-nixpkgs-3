@@ -1,15 +1,22 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: transmission-qt
-Date: Mon, 06 Jul 2020 01:29:47 +0000
-Message-ID: <84290.c653971352@nixpkgs.nixlore.dev>
-In-Reply-To: <84290@nixpkgs.nixlore.dev>
-References: <84290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] [WIP] plasma5: 5.17.5 -> 5.18.5
+Date: Mon, 06 Jul 2020 15:38:06 +0000
+Message-ID: <84542.rc450308460@nixpkgs.nixlore.dev>
+In-Reply-To: <84542.patch.69ec9ed4e6a5@nixpkgs.nixlore.dev>
+References: <84542@nixpkgs.nixlore.dev> <84542.patch.69ec9ed4e6a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84290#issuecomment-653971352
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84542#discussion_r450308460
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-transmission-qt was added in 83018f4fc6c47419c5fb0e12852fe3ff4759449a
+> diff --git a/pkgs/desktops/plasma-5/kde-gtk-config/default.nix b/pkgs/desktops/plasma-5/kde-gtk-config/default.nix
+> @@ -13,7 +13,6 @@ mkDerivation {
+>      ki18n kio glib gtk2 gtk3 karchive kcmutils kconfigwidgets kiconthemes
+>      knewstuff gsettings-desktop-schemas
+>    ];
+> -  patches = [ ./patches/follow-symlinks.patch ./patches/gsettings.patch ];
+
+Have we confirmed that these packages are actually not necessary? I recall, in particular, that `kde-gtk-config` was completely broken without `follow-symlinks.patch`.
