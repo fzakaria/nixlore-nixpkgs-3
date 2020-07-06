@@ -1,25 +1,24 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use jre_headless where applicable
-Date: Sat, 13 Jun 2020 21:46:55 +0000
-Message-ID: <22566.c643682440@nixpkgs.nixlore.dev>
-In-Reply-To: <22566@nixpkgs.nixlore.dev>
-References: <22566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
+Date: Mon, 06 Jul 2020 01:36:35 +0000
+Message-ID: <22789.rc449946069@nixpkgs.nixlore.dev>
+In-Reply-To: <22789.patch.f39db69d2099@nixpkgs.nixlore.dev>
+References: <22789@nixpkgs.nixlore.dev> <22789.patch.f39db69d2099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22566#issuecomment-643682440
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#discussion_r449946069
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+> diff --git a/pkgs/development/libraries/libverto/default.nix b/pkgs/development/libraries/libverto/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, glib, libev, libevent, tevent, talloc }:
+> +
+> +let
+> +  name = "libverto-${version}";
+> +  version = "0.2.6";
+> +in
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+You can replace this whole thing by just using `pname` below.
