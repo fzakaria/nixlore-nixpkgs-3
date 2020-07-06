@@ -1,17 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bluespec: unstable-2020.02.09 -> unstable-2020.04.03
-Date: Mon, 06 Jul 2020 00:15:22 +0000
-Message-ID: <84142.r442719459@nixpkgs.nixlore.dev>
-In-Reply-To: <84142@nixpkgs.nixlore.dev>
-References: <84142@nixpkgs.nixlore.dev>
+Subject: Re: Package request: transmission-qt
+Date: Mon, 06 Jul 2020 01:29:47 +0000
+Message-ID: <84290.c653971352@nixpkgs.nixlore.dev>
+In-Reply-To: <84290@nixpkgs.nixlore.dev>
+References: <84290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84142#pullrequestreview-442719459
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84290#issuecomment-653971352
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Waiting for @thoughtpolice as mentioned above.
+transmission-qt was added in 83018f4fc6c47419c5fb0e12852fe3ff4759449a
