@@ -1,17 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome3 and Pantheon in the same system does not build
-Date: Thu, 02 Jul 2020 11:47:18 +0000
-Message-ID: <64611.c652958500@nixpkgs.nixlore.dev>
-In-Reply-To: <64611@nixpkgs.nixlore.dev>
-References: <64611@nixpkgs.nixlore.dev>
+Subject: Re: Ensure coc extension plugins work out of the box
+Date: Tue, 07 Jul 2020 21:36:06 +0000
+Message-ID: <64560.c655148600@nixpkgs.nixlore.dev>
+In-Reply-To: <64560@nixpkgs.nixlore.dev>
+References: <64560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64611#issuecomment-652958500
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64560#issuecomment-655148600
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The issues above are fixed but now the conflict occurs in `environment.variables.NIX_GSETTINGS_OVERRIDES_DIR`. Solution would be #54150
+Can anyone here shed some light on this? https://discourse.nixos.org/t/how-to-override-coc-vim-plugin/7991 
 
-This is still an issue.
+I'm basically trying to override a `coc` plugin for `vim` but I can't figure out how all this works.
