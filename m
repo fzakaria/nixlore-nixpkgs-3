@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: stdenv: `dontFixLibtool = false` deactivates stripping
-Date: Tue, 07 Jul 2020 07:53:01 +0000
-Message-ID: <77289.c654667969@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2020 12:47:50 +0000
+Message-ID: <77289.c654832923@nixpkgs.nixlore.dev>
 In-Reply-To: <77289@nixpkgs.nixlore.dev>
 References: <77289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77289#issuecomment-654667969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77289#issuecomment-654832923
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
