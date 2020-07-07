@@ -1,15 +1,15 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "aiverson" <aiverson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOps libvirtd fails since username can't be detected
-Date: Fri, 03 Jul 2020 11:55:23 +0000
-Message-ID: <71157.c653512345@nixpkgs.nixlore.dev>
-In-Reply-To: <71157@nixpkgs.nixlore.dev>
-References: <71157@nixpkgs.nixlore.dev>
+Subject: Re: SteamVR fails to load into games
+Date: Tue, 07 Jul 2020 16:15:41 +0000
+Message-ID: <71554.c654971227@nixpkgs.nixlore.dev>
+In-Reply-To: <71554@nixpkgs.nixlore.dev>
+References: <71554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71157#issuecomment-653512345
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71554#issuecomment-654971227
+X-GitHub-Login: aiverson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or at least finally mark the package broken, as it is broken (!) for months now. Probably this would lead to a little bit of attention to the issue.
+In my experience, giving it the cap_sys_nice that it asks for just breaks everything.
