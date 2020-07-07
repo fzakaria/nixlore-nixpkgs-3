@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iosevka, iosevka-bin: 2.3.3 -> 3.2.2
-Date: Mon, 06 Jul 2020 15:18:57 +0000
-Message-ID: <88533.r443173361@nixpkgs.nixlore.dev>
-In-Reply-To: <88533@nixpkgs.nixlore.dev>
-References: <88533@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: sqlite-3.31.1: 3 advisories
+Date: Tue, 07 Jul 2020 07:36:59 +0000
+Message-ID: <88403.closed.1594107419@nixpkgs.nixlore.dev>
+In-Reply-To: <88403@nixpkgs.nixlore.dev>
+References: <88403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88533#pullrequestreview-443173361
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88403
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
+Closed.
