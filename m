@@ -1,25 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: changes to socket units don't restart
-Date: Sat, 04 Jul 2020 14:21:33 +0000
-Message-ID: <74899.c653772006@nixpkgs.nixlore.dev>
-In-Reply-To: <74899@nixpkgs.nixlore.dev>
-References: <74899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: suggest nix-shell as well
+Date: Tue, 07 Jul 2020 15:35:20 +0000
+Message-ID: <74993.c654946796@nixpkgs.nixlore.dev>
+In-Reply-To: <74993@nixpkgs.nixlore.dev>
+References: <74993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74899#issuecomment-653772006
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74993#issuecomment-654946796
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+It looks like all improvements of command-not-found are stalled because there is a plan to replace it with nix-index (#39789).
 
-This has been automatically marked as stale because it has had no activity for 180 days.
-
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
-
-Here are suggestions that might help resolve this more quickly:
-
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+I guess I should take that for a spin (as documented at https://github.com/bennofs/nix-index#usage-as-a-command-not-found-replacement) and if it seems nice port this PR to that tool.
