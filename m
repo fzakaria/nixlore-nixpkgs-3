@@ -1,15 +1,15 @@
-From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixUnstable: error - disabled experimental feature
-Date: Fri, 03 Jul 2020 16:33:14 +0000
-Message-ID: <80332.c653616921@nixpkgs.nixlore.dev>
-In-Reply-To: <80332@nixpkgs.nixlore.dev>
-References: <80332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Don't replace /etc in fhs-userenv
+Date: Tue, 07 Jul 2020 15:36:45 +0000
+Message-ID: <80457.c654947691@nixpkgs.nixlore.dev>
+In-Reply-To: <80457@nixpkgs.nixlore.dev>
+References: <80457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80332#issuecomment-653616921
-X-GitHub-Login: AleXoundOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80457#issuecomment-654947691
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Experience the same problem with nixos-rebuild when using latest nix on nixos-20.03.
+/marvin opt-in
