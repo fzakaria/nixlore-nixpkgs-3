@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Duplicated XDG_DATA_DIRS in Qt applications
-Date: Mon, 06 Jul 2020 11:22:05 +0000
-Message-ID: <69277.c654173719@nixpkgs.nixlore.dev>
-In-Reply-To: <69277@nixpkgs.nixlore.dev>
-References: <69277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mailspring: init at 1.6.3
+Date: Tue, 07 Jul 2020 12:55:58 +0000
+Message-ID: <69384.c654837695@nixpkgs.nixlore.dev>
+In-Reply-To: <69384@nixpkgs.nixlore.dev>
+References: <69384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69277#issuecomment-654173719
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69384#issuecomment-654837695
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very much still an issue.
+Closed by #85492
