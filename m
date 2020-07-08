@@ -1,20 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: django.gis: cannot use GDAL in python project
-Date: Sat, 20 Jun 2020 00:06:23 +0000
-Message-ID: <64451.c646903022@nixpkgs.nixlore.dev>
-In-Reply-To: <64451@nixpkgs.nixlore.dev>
-References: <64451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] foliate: init at 1.5.3
+Date: Wed, 08 Jul 2020 06:20:20 +0000
+Message-ID: <64536.c655312549@nixpkgs.nixlore.dev>
+In-Reply-To: <64536@nixpkgs.nixlore.dev>
+References: <64536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64451#issuecomment-646903022
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64536#issuecomment-655312549
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've eventually found a workaround by adding 
-```
-GDAL_LIBRARY_PATH = "/run/current-system/sw/lib/libgdal.so"
-GEOS_LIBRARY_PATH = "/run/current-system/sw/lib/libgeos_c.so"
-```
-to settings.py and creating an entire container,but it feels like a workaround and even with the above override still does not work without the above workaround
+I'm closing this PR, if anyone wants to continue the work please open a new one.
