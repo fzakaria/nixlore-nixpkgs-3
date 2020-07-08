@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: add section on running ad-hoc Perl programs to the nixpkgs manual
-Date: Wed, 08 Jul 2020 22:25:06 +0000
-Message-ID: <86589.rc451858635@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2020 22:28:41 +0000
+Message-ID: <86589.rc451859905@nixpkgs.nixlore.dev>
 In-Reply-To: <86589.rc451858071@nixpkgs.nixlore.dev>
 References: <86589@nixpkgs.nixlore.dev> <86589.rc451858071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86589#discussion_r451858635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86589#discussion_r451859905
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,15 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +   inherit stdenv fetchurl ...;
 > +   inherit (perlPackages) ClassC3;
 
-Actually we do...
-
-```
-foo = perlPackages.callPackage ./path/to/foo.nix {};
-```
-
-should fill out:
-
-```
-{ ClassC3 }:
-# ...
-```
+I am not actually sure which section was actually changed so I read the whole article.
