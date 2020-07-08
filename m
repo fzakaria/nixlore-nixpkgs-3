@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trilium: has two desktop files
-Date: Mon, 06 Jul 2020 14:22:36 +0000
-Message-ID: <76567.c654269971@nixpkgs.nixlore.dev>
-In-Reply-To: <76567@nixpkgs.nixlore.dev>
-References: <76567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: propagate openssl and libuv
+Date: Wed, 08 Jul 2020 05:21:39 +0000
+Message-ID: <76717.c655292703@nixpkgs.nixlore.dev>
+In-Reply-To: <76717@nixpkgs.nixlore.dev>
+References: <76717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76567#issuecomment-654269971
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76717#issuecomment-655292703
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still not solved
+Seeing as this has been inactive for 6 months, and it's likely not intended behavior from upstream, im going to close
