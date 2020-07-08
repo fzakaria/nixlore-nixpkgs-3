@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add section on running ad-hoc Perl programs to the nixpkgs manual
-Date: Tue, 07 Jul 2020 15:39:22 +0000
-Message-ID: <86589.c654949256@nixpkgs.nixlore.dev>
-In-Reply-To: <86589@nixpkgs.nixlore.dev>
-References: <86589@nixpkgs.nixlore.dev>
+Subject: Re: NixOS python tests intermittently fail with Fatal Python error
+Date: Wed, 08 Jul 2020 17:30:12 +0000
+Message-ID: <86889.c655655420@nixpkgs.nixlore.dev>
+In-Reply-To: <86889@nixpkgs.nixlore.dev>
+References: <86889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86589#issuecomment-654949256
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86889#issuecomment-655655420
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Just stumbled upon this as well. If we don't fix this before 20.09 we shouldn't drop the perl driver IMHO.
