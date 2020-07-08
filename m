@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS python tests intermittently fail with Fatal Python error
-Date: Wed, 08 Jul 2020 20:46:52 +0000
-Message-ID: <86889.c655748060@nixpkgs.nixlore.dev>
-In-Reply-To: <86889@nixpkgs.nixlore.dev>
-References: <86889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add section on running ad-hoc Perl programs to the nixpkgs manual
+Date: Wed, 08 Jul 2020 21:20:13 +0000
+Message-ID: <86589.c655763800@nixpkgs.nixlore.dev>
+In-Reply-To: <86589@nixpkgs.nixlore.dev>
+References: <86589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86889#issuecomment-655748060
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86589#issuecomment-655763800
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, should've read the entire thread more closely. Will take a look.
+Looks like I missed one bot error due to the [issue](https://github.com/timokau/marvin-mk2/issues/34#issuecomment-655140681) yesterday.
+/status needs_reviewer
