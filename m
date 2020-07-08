@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv: `dontFixLibtool = false` deactivates stripping
-Date: Tue, 07 Jul 2020 12:47:50 +0000
-Message-ID: <77289.c654832923@nixpkgs.nixlore.dev>
-In-Reply-To: <77289@nixpkgs.nixlore.dev>
-References: <77289@nixpkgs.nixlore.dev>
+Subject: Re: services.tor.hiddenServices should allow specification of the privateKeyFile
+Date: Wed, 08 Jul 2020 01:22:45 +0000
+Message-ID: <77395.c655224450@nixpkgs.nixlore.dev>
+In-Reply-To: <77395@nixpkgs.nixlore.dev>
+References: <77395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77289#issuecomment-654832923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77395#issuecomment-655224450
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
