@@ -1,15 +1,27 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-flash: init at 0.8.0
-Date: Tue, 07 Jul 2020 07:27:57 +0000
-Message-ID: <86221.c654654997@nixpkgs.nixlore.dev>
-In-Reply-To: <86221@nixpkgs.nixlore.dev>
-References: <86221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass-ui: init at 0.7.0
+Date: Wed, 08 Jul 2020 23:22:40 +0000
+Message-ID: <86169.rc451877941@nixpkgs.nixlore.dev>
+In-Reply-To: <86169.rc446636904@nixpkgs.nixlore.dev>
+References: <86169@nixpkgs.nixlore.dev> <86169.rc446636904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86221#issuecomment-654654997
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86169#discussion_r451877941
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cargo-flash
+> diff --git a/pkgs/applications/misc/gopass-ui/default.nix b/pkgs/applications/misc/gopass-ui/default.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +    tslint '{src,test,mocks}/**/*.{ts,tsx,js,jsx}' --project ./tsconfig.json
+> +    jest --testRegex '\.test\.tsx?$'
+> +
+> +    # npm run test:integration
+> +    # jest --testRegex '\.itest\.ts$'
+> +  '';
+> +
+> +  installPhase = ''
+
+@sikmir: Any news about this latest version?
