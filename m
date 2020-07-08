@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fastlane needs update to work with the Google play store.
-Date: Wed, 08 Jul 2020 13:48:34 +0000
-Message-ID: <77436.c655531958@nixpkgs.nixlore.dev>
-In-Reply-To: <77436@nixpkgs.nixlore.dev>
-References: <77436@nixpkgs.nixlore.dev>
+Subject: Re: Enpass package only working with root privileges
+Date: Wed, 08 Jul 2020 13:48:35 +0000
+Message-ID: <77435.c655531965@nixpkgs.nixlore.dev>
+In-Reply-To: <77435@nixpkgs.nixlore.dev>
+References: <77435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77436#issuecomment-655531958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77435#issuecomment-655531965
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
