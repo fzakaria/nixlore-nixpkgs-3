@@ -1,15 +1,33 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSL peer certificate or SSH remote key was not OK (60)
-Date: Mon, 29 Jun 2020 08:38:09 +0000
-Message-ID: <70939.c651018412@nixpkgs.nixlore.dev>
-In-Reply-To: <70939@nixpkgs.nixlore.dev>
-References: <70939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.tensorflow: 1.15.0 -> 2.0.0
+Date: Wed, 08 Jul 2020 05:06:54 +0000
+Message-ID: <70910.c655287460@nixpkgs.nixlore.dev>
+In-Reply-To: <70910@nixpkgs.nixlore.dev>
+References: <70910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70939#issuecomment-651018412
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70910#issuecomment-655287460
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bumped into this on nixos with curl 7.65.3, updating to 7.68 seems to have fixed things for me.
+Can someone explain the differences and equivalences?
+
+In TF1, I used `tensorflowWithCuda` and `tensorflowWithoutCuda`.
+
+Now with TF2, what is the equivalent here?
+
+I see:
+
+* `tensorflow_2`
+* `tensorflow-bin_2`
+* `tensorflow-build_2`
+
+What translates to the "CUDA" and non-CUDA variant?
+
+Also:
+
+> Python 3.8 support requires TensorFlow 2.2 or later.
+
+I see that 2.2 is not yet in nixpkgs.
