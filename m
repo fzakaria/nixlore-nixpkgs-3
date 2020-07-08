@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: snipe-it
+Subject: Re: Package Request: FOG (Free Opensource Ghost)
 Date: Wed, 08 Jul 2020 16:39:52 +0000
-Message-ID: <77446.c655629807@nixpkgs.nixlore.dev>
-In-Reply-To: <77446@nixpkgs.nixlore.dev>
-References: <77446@nixpkgs.nixlore.dev>
+Message-ID: <77447.c655629799@nixpkgs.nixlore.dev>
+In-Reply-To: <77447@nixpkgs.nixlore.dev>
+References: <77447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77446#issuecomment-655629807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77447#issuecomment-655629799
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
