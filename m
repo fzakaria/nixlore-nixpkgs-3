@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enpass package only working with root privileges
-Date: Wed, 08 Jul 2020 13:48:35 +0000
-Message-ID: <77435.c655531965@nixpkgs.nixlore.dev>
-In-Reply-To: <77435@nixpkgs.nixlore.dev>
-References: <77435@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: OpenNebula
+Date: Wed, 08 Jul 2020 16:39:48 +0000
+Message-ID: <77449.c655629771@nixpkgs.nixlore.dev>
+In-Reply-To: <77449@nixpkgs.nixlore.dev>
+References: <77449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77435#issuecomment-655531965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77449#issuecomment-655629771
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
