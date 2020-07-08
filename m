@@ -1,30 +1,23 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Manual page validation & generation is getting too slow
-Date: Tue, 09 Jun 2020 12:22:35 +0000
-Message-ID: <17261.c641253487@nixpkgs.nixlore.dev>
-In-Reply-To: <17261@nixpkgs.nixlore.dev>
-References: <17261@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Gradle-based applications
+Date: Wed, 08 Jul 2020 05:39:58 +0000
+Message-ID: <17342.c655298414@nixpkgs.nixlore.dev>
+In-Reply-To: <17342@nixpkgs.nixlore.dev>
+References: <17342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17261#issuecomment-641253487
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17342#issuecomment-655298414
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/rfcs/pull/64
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-On Mon, Jun 8, 2020 at 11:45 PM Marius Bergmann <notifications@github.com>
-wrote:
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-> @Profpatsch <https://github.com/Profpatsch> Could you provide a reference
-> to that?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/17261#issuecomment-640904031>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAYB5ZQSUHHSV3QCC2K5NN3RVVLWLANCNFSM4CKSMOVA>
-> .
->
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
