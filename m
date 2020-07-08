@@ -1,15 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: init at 1.7.8
-Date: Tue, 07 Jul 2020 12:45:59 +0000
-Message-ID: <85492.merged.1594125959@nixpkgs.nixlore.dev>
-In-Reply-To: <85492@nixpkgs.nixlore.dev>
-References: <85492@nixpkgs.nixlore.dev>
+Subject: Re: ping6: raw socket: Operation not permitted
+Date: Wed, 08 Jul 2020 00:35:58 +0000
+Message-ID: <85345.c655211318@nixpkgs.nixlore.dev>
+In-Reply-To: <85345@nixpkgs.nixlore.dev>
+References: <85345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85492
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85345#issuecomment-655211318
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e01b23fb9aaa45e38bc16e45a2686cd84506f1cc.
+> it could cause unwanted dependencies on `ping6` as well as wrong assumptions and a bit of confusion
+
+Maybe then `ping6` could be a script that just tells people to use `ping -6` instead?  I suppose that's too weird though.
