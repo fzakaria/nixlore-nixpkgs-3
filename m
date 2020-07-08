@@ -1,23 +1,25 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildLayeredImage creates skewed sized layers
-Date: Sun, 05 Jul 2020 03:24:56 +0000
-Message-ID: <48462.c653837017@nixpkgs.nixlore.dev>
-In-Reply-To: <48462@nixpkgs.nixlore.dev>
-References: <48462@nixpkgs.nixlore.dev>
+Subject: Re: libinput binaries are non-functional (missing python/evdev?)
+Date: Wed, 08 Jul 2020 09:17:35 +0000
+Message-ID: <48252.c655398615@nixpkgs.nixlore.dev>
+In-Reply-To: <48252@nixpkgs.nixlore.dev>
+References: <48252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48462#issuecomment-653837017
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48252#issuecomment-655398615
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+Any news about that issue? Or at least is there any way to temporary fix the issue locally? I tried:
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+```
+[me@nixos:~]$ nix-shell -p libinput -p libevdev -p python3 "python3.withPackages(ps: with ps; [evdev])"
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+[nix-shell:~]$ sudo libinput measure touchpad-pressure
+Error: No module named 'libevdev'
+One or more python modules are missing. Please install those modules and re-run this tool.
+```
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+but it does not work...
