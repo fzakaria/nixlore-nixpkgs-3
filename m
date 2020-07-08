@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packgae Request: netbox
-Date: Wed, 08 Jul 2020 16:39:52 +0000
-Message-ID: <77448.c655629801@nixpkgs.nixlore.dev>
-In-Reply-To: <77448@nixpkgs.nixlore.dev>
-References: <77448@nixpkgs.nixlore.dev>
+Subject: Re: Package gtherm
+Date: Wed, 08 Jul 2020 16:39:54 +0000
+Message-ID: <77441.c655629827@nixpkgs.nixlore.dev>
+In-Reply-To: <77441@nixpkgs.nixlore.dev>
+References: <77441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77448#issuecomment-655629801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77441#issuecomment-655629827
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
