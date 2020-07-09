@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Crystal package builder
-Date: Thu, 09 Jul 2020 10:50:29 +0000
-Message-ID: <67510.c656056552@nixpkgs.nixlore.dev>
-In-Reply-To: <67510@nixpkgs.nixlore.dev>
-References: <67510@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request / Help building: evolution-ews
+Date: Thu, 09 Jul 2020 13:26:51 +0000
+Message-ID: <67281.c656126655@nixpkgs.nixlore.dev>
+In-Reply-To: <67281@nixpkgs.nixlore.dev>
+References: <67281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67510#issuecomment-656056552
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67281#issuecomment-656126655
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh actually poetry2nix used `builtins.fetchGit` too, is that not a problem for nixpkgs? If it's really not then I guess that could be used, and the NAR hashing wouldn't be necessary.
+This is being handled in https://github.com/NixOS/nixpkgs/pull/91504 and #92775
