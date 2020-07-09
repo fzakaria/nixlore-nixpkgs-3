@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox puts store paths into extensions.json and breaks when they are GCd
-Date: Thu, 09 Jul 2020 16:04:36 +0000
-Message-ID: <77514.c656214292@nixpkgs.nixlore.dev>
-In-Reply-To: <77514@nixpkgs.nixlore.dev>
-References: <77514@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: BallroomDJ
+Date: Thu, 09 Jul 2020 20:14:24 +0000
+Message-ID: <77239.c656329240@nixpkgs.nixlore.dev>
+In-Reply-To: <77239@nixpkgs.nixlore.dev>
+References: <77239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77514#issuecomment-656214292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77239#issuecomment-656329240
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
