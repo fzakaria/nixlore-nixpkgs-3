@@ -1,13 +1,13 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gopass-ui: init at 0.7.0
-Date: Wed, 08 Jul 2020 23:22:40 +0000
-Message-ID: <86169.rc451877941@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2020 00:43:54 +0000
+Message-ID: <86169.rc451900915@nixpkgs.nixlore.dev>
 In-Reply-To: <86169.rc446636904@nixpkgs.nixlore.dev>
 References: <86169@nixpkgs.nixlore.dev> <86169.rc446636904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86169#discussion_r451877941
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86169#discussion_r451900915
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = ''
 
-@sikmir: Any news about this latest version?
+> I wonder however, will the program be available to be launched from a shell/terminal if not under bin?
+
+No, it will not be available from a shell, but from Launchpad. I see no reason to launch such GUI app from a shell, there is `gopass` for that.
