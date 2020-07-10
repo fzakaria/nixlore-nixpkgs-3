@@ -1,15 +1,17 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC 55 - Remove inactive Nixpkgs committers
-Date: Thu, 09 Jul 2020 19:15:08 +0000
-Message-ID: <88867.c656303495@nixpkgs.nixlore.dev>
-In-Reply-To: <88867@nixpkgs.nixlore.dev>
-References: <88867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ocamlPackages.cohttp-async: init at 2.5.1
+Date: Fri, 10 Jul 2020 00:54:12 +0000
+Message-ID: <88886.c656422046@nixpkgs.nixlore.dev>
+In-Reply-To: <88886@nixpkgs.nixlore.dev>
+References: <88886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88867#issuecomment-656303495
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88886#issuecomment-656422046
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I apologize for the inactivity, life took a rather busy turn, and could not focus more on Nix as much as I wanted to. I am OK with being removed.
+Thanks for the feedback!  (I'm still new to nix so a lot of my edits have been guess-work and pattern matching.)
+
+I've split the commit into one for each package.  Do you think it would be good to also squash e76ba09 into d56e12e, or is it fine to keep them separate?
