@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/displayManager: make autoLogin options independent of DM type
-Date: Fri, 10 Jul 2020 04:04:42 +0000
-Message-ID: <85065.merged.1594353882@nixpkgs.nixlore.dev>
-In-Reply-To: <85065@nixpkgs.nixlore.dev>
-References: <85065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon-bot: init at 0.0.2
+Date: Fri, 10 Jul 2020 09:36:06 +0000
+Message-ID: <85234.c656584566@nixpkgs.nixlore.dev>
+In-Reply-To: <85234@nixpkgs.nixlore.dev>
+References: <85234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85065
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85234#issuecomment-656584566
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 747fb48c72eb46f28fb8101ad58809f40b552ff1.
+replaced by #92830
