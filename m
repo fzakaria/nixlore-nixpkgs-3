@@ -1,21 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Add missing dependency on gnugrep
-Date: Fri, 10 Jul 2020 17:26:27 +0000
-Message-ID: <86662.r446573348@nixpkgs.nixlore.dev>
-In-Reply-To: <86662@nixpkgs.nixlore.dev>
-References: <86662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto: 0.7.0 -> 0.8.0
+Date: Fri, 10 Jul 2020 18:06:50 +0000
+Message-ID: <86809.c656810494@nixpkgs.nixlore.dev>
+In-Reply-To: <86809@nixpkgs.nixlore.dev>
+References: <86809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86662#pullrequestreview-446573348
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86809#issuecomment-656810494
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 86809` [1](https://github.com/Mic92/nixpkgs-review)
 
-The diff LGTM.
+  1 package marked as broken and skipped:
+- python27Packages.pycapnp
 
-@Profpatsch this isn't clear from the limited diff context but that line is actually part of the wrapper (`$out/bin/chromium`) and as a result it is actually executed at runtime instead of in the build sandbox.
+  7 packages built:
+- capnproto
 
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+- clickhouse
+
+- python37Packages.sequoia
+
+- sequoia (python38Packages.sequoia)
+
+- rr
+
+- sonic-lineup
+
+- sonic-visualiser
