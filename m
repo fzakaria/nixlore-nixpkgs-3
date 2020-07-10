@@ -1,17 +1,16 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] openconnect: patch CVE-2020-12105 & CVE-2020-12823
-Date: Fri, 10 Jul 2020 20:35:55 +0000
-Message-ID: <88208.c656878315@nixpkgs.nixlore.dev>
-In-Reply-To: <88208@nixpkgs.nixlore.dev>
-References: <88208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpiboot-unstable: 2018-03-27 -> 2020-02-17
+Date: Fri, 10 Jul 2020 21:05:57 +0000
+Message-ID: <88174.c656890592@nixpkgs.nixlore.dev>
+In-Reply-To: <88174@nixpkgs.nixlore.dev>
+References: <88174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88208#issuecomment-656878315
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88174#issuecomment-656890592
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the PR to openconnect-8.05 + patches for CVE-2020-12105 and CVE-2020-12823.
-
-IIUC CVE-2019-16239 is already fixed in 8.05 and I mentioned it by mistake.
+/marvin opt-in
+/status needs-reviewer
