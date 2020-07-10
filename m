@@ -1,15 +1,15 @@
-From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boot.initrd.luks: remove x86_64/i586 AES modules
-Date: Thu, 09 Jul 2020 11:30:34 +0000
-Message-ID: <85074.c656073642@nixpkgs.nixlore.dev>
-In-Reply-To: <85074@nixpkgs.nixlore.dev>
-References: <85074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/displayManager: make autoLogin options independent of DM type
+Date: Fri, 10 Jul 2020 03:52:20 +0000
+Message-ID: <85065.c656467350@nixpkgs.nixlore.dev>
+In-Reply-To: <85065@nixpkgs.nixlore.dev>
+References: <85065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85074#issuecomment-656073642
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85065#issuecomment-656467350
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace Is there anything else I can do to help this get merged?
+@GrahamcOfBorg test gnome3
