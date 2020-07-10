@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: VVVVVV
-Date: Fri, 10 Jul 2020 14:42:52 +0000
-Message-ID: <77519.c656712542@nixpkgs.nixlore.dev>
-In-Reply-To: <77519@nixpkgs.nixlore.dev>
-References: <77519@nixpkgs.nixlore.dev>
+Subject: Re: patchShebangs doesn't handle /usr/bin/env -S
+Date: Fri, 10 Jul 2020 20:52:17 +0000
+Message-ID: <77539.c656884897@nixpkgs.nixlore.dev>
+In-Reply-To: <77539@nixpkgs.nixlore.dev>
+References: <77539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77519#issuecomment-656712542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77539#issuecomment-656884897
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
