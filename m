@@ -1,71 +1,32 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Zettlr
-Date: Fri, 10 Jul 2020 17:23:56 +0000
-Message-ID: <81516.c656791585@nixpkgs.nixlore.dev>
-In-Reply-To: <81516@nixpkgs.nixlore.dev>
-References: <81516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swappy: Init at 1.2.1
+Date: Sat, 11 Jul 2020 22:35:26 +0000
+Message-ID: <81116.rc453241889@nixpkgs.nixlore.dev>
+In-Reply-To: <81116.patch.a04e96d9387a@nixpkgs.nixlore.dev>
+References: <81116@nixpkgs.nixlore.dev> <81116.patch.a04e96d9387a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81516#issuecomment-656791585
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81116#discussion_r453241889
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opening an existing directory works with this, though deleting files seems to be a problem (seems to only have an implementation for deleting to another directory (like gvfs, haven't tested) and no force removal).
+> diff --git a/pkgs/applications/misc/swappy/default.nix b/pkgs/applications/misc/swappy/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    repo = "swappy";
+> +    rev = "v${version}";
+> +    sha256 = "13ky6nx6lprsiza62syqrq63i78fcg74lzd9pwa4kabjnqc350j5";
+> +  };
+> +
+> +  nativeBuildInputs = [ glibc.dev ];
+> +
+> +  buildInputs = [ meson ninja pkgconfig cmake scdoc gio-sharp libnotify gtk pango cairo wayland];
 
-nix
-<pre>
-    { stdenv, fetchurl
-    , mesa, libdrm, atomEnv
-    , dpkg, cpio, makeWrapper, wrapGAppsHook, autoPatchelfHook }:
+> build time only dependencies are declared in `nativeBuildInputs`
+https://nixos.org/nixpkgs/manual/#reviewing-contributions-new-packages
 
-    stdenv.mkDerivation rec {
-      pname = "zettlr";
-      version = "1.7.1";
+So I guess at least: meson, ninja, pkgconfig, cmake. Not sure about the others.
 
-      src = fetchurl {
-        url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-amd64.deb";
-        sha256 = "0wylkkx6p9p3hwf50xr0s1kjphld0a64m8gfm438lhg2ypla8q93";
-      };
-
-      nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
-
-      dontUnpack = true;
-      dontConfigure = true;
-      dontBuild = true;
-
-      installPhase = ''
-        runHook preInstall
-
-        dpkg --fsys-tarfile $src | tar --extract
-
-        mkdir -p $out
-        cp -r usr/share $out
-        cp -r opt/Zettlr $out/share
-
-        mkdir -p $out/bin
-        ln -s $out/share/Zettlr/zettlr $out/bin/zettlr
-
-        runHook postInstall
-      '';
-
-      preFixup = ''
-        patchelf \
-          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-          --set-rpath "$out/share/Zettlr:${atomEnv.libPath}:${stdenv.lib.makeLibraryPath [ mesa libdrm ]}" \
-          $out/share/Zettlr/zettlr
-      '';
-
-      dontStrip = true;
-      dontPatchELF = true;
-
-      meta = with stdenv.lib; {
-        description = "A markdown editor for writing academic texts and taking notes";
-        homepage = "https://www.zettlr.com";
-        platforms = [ "x86_64-linux" ];
-        license = licenses.gpl3;
-        maintainers = with maintainers; [ ];
-      };
-    }
-</pre>
+and it looks like "glibc.dev" can be removed;
