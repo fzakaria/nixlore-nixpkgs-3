@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plugin packaging for OBS
-Date: Sat, 11 Jul 2020 15:42:19 +0000
-Message-ID: <77627.c657083299@nixpkgs.nixlore.dev>
-In-Reply-To: <77627@nixpkgs.nixlore.dev>
-References: <77627@nixpkgs.nixlore.dev>
+Subject: Re: firenvim: use neovim within your browser
+Date: Sat, 11 Jul 2020 20:42:18 +0000
+Message-ID: <77633.c657126513@nixpkgs.nixlore.dev>
+In-Reply-To: <77633@nixpkgs.nixlore.dev>
+References: <77633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77627#issuecomment-657083299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77633#issuecomment-657126513
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
