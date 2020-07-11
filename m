@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: bootstrap from source
-Date: Sat, 11 Jul 2020 15:08:26 +0000
-Message-ID: <85542.c657077983@nixpkgs.nixlore.dev>
-In-Reply-To: <85542@nixpkgs.nixlore.dev>
-References: <85542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.initrd.luks: remove x86_64/i586 AES modules
+Date: Sat, 11 Jul 2020 17:20:05 +0000
+Message-ID: <85074.r446816541@nixpkgs.nixlore.dev>
+In-Reply-To: <85074@nixpkgs.nixlore.dev>
+References: <85074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85542#issuecomment-657077983
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85074#pullrequestreview-446816541
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! Yes we definitely need to get this merged, somehow someway. It's just too valuable to bit-rot.
+Approved.
+
+LGTM! Also wondering why this wasn't merged sooner.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
