@@ -1,15 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Webtorrent source build
-Date: Fri, 10 Jul 2020 11:45:23 +0000
-Message-ID: <74056.c656632639@nixpkgs.nixlore.dev>
-In-Reply-To: <74056@nixpkgs.nixlore.dev>
-References: <74056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: enrich systemd.nspawn.* options
+Date: Sat, 11 Jul 2020 22:22:12 +0000
+Message-ID: <74316.c657139038@nixpkgs.nixlore.dev>
+In-Reply-To: <74316@nixpkgs.nixlore.dev>
+References: <74316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74056#issuecomment-656632639
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74316#issuecomment-657139038
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or not https://github.com/NixOS/nixpkgs/commit/c255b0fa45adfde495931fae3d44515fae11c715
+@tekeri this needs another rebase.
+
+@Ma27 did you get a chance to test this in the meantime?
