@@ -1,27 +1,15 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.cohttp-async: init at 2.5.1
-Date: Sun, 12 Jul 2020 03:15:52 +0000
-Message-ID: <88886.rc453260838@nixpkgs.nixlore.dev>
-In-Reply-To: <88886.rc452716978@nixpkgs.nixlore.dev>
-References: <88886@nixpkgs.nixlore.dev> <88886.rc452716978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] lvm2: systemd fixes and update
+Date: Sun, 12 Jul 2020 11:34:07 +0000
+Message-ID: <88565.c657209707@nixpkgs.nixlore.dev>
+In-Reply-To: <88565@nixpkgs.nixlore.dev>
+References: <88565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88886#discussion_r453260838
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88565#issuecomment-657209707
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cohttp/async.nix b/pkgs/development/ocaml-modules/cohttp/async.nix
-> @@ -0,0 +1,16 @@
-> [...]
-> +else
-> +
-> +  buildDunePackage {
-> +    pname = "cohttp-async";
-> +    useDune2 = true;
-> +    inherit (cohttp) version src meta;
-> +
-> +    buildInputs = [ uri ppx_sexp_conv ];
-
-I modeled this off of `cohttp/lwt.nix`.  I'm not especially clear on the difference, so I didn't make any changes.
+@7c6f434c I incorporated this back into https://github.com/NixOS/nixpkgs/pull/66856#issuecomment-657209616, feel free to take a look :-)
