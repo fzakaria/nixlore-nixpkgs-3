@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/steam: init
-Date: Sun, 12 Jul 2020 18:13:25 +0000
-Message-ID: <86480.rc453346791@nixpkgs.nixlore.dev>
-In-Reply-To: <86480.rc453346638@nixpkgs.nixlore.dev>
-References: <86480@nixpkgs.nixlore.dev> <86480.rc453346638@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jul 2020 18:27:41 +0000
+Message-ID: <86480.rc453348156@nixpkgs.nixlore.dev>
+In-Reply-To: <86480.patch.2d63269e0d2d@nixpkgs.nixlore.dev>
+References: <86480@nixpkgs.nixlore.dev> <86480.patch.2d63269e0d2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480#discussion_r453346791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480#discussion_r453348156
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,8 @@ Content-Transfer-Encoding: 8bit
 >     </listitem>
 > +   <listitem>
 > +    <para>
-> +     If you're using a homebrew config to make steam run, you can now switch to the new steam module by enabling <varname>programs.steam.enable</varname> aswell as <varname>programs.steam.hardware</varname> for hardware-support.
+> +     The various documented workarounds to use steam have been converted to using a module. <varname>programs.steam.enable</varname> enables steam and the workarrounds, <varname>programs.steam.hardware</varname> enables hardware-/controller-support.
 
-The various documented workarounds to use steam have been converted to using a module. And direction that if you were using those workarounds documented in the manual you should migrate to using this module?
-
-Maybe not exactly that, but that is what needs to be expressed in a release note.
+```suggestion
+     The various documented workarounds to use steam have been converted to using a module. <varname>programs.steam.enable</varname> enables steam and the workarounds, <varname>programs.steam.hardware</varname> enables hardware controller support.
+```
