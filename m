@@ -1,15 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "jnoortheen" <jnoortheen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] win-dll-link: Fix to look for DLLs in lib/
-Date: Thu, 25 Jun 2020 11:02:25 +0000
-Message-ID: <38632.c649469947@nixpkgs.nixlore.dev>
-In-Reply-To: <38632@nixpkgs.nixlore.dev>
-References: <38632@nixpkgs.nixlore.dev>
+Subject: Re: latte-dock: customizations are not preserved after process ends
+Date: Sun, 12 Jul 2020 09:01:12 +0000
+Message-ID: <38938.c657194106@nixpkgs.nixlore.dev>
+In-Reply-To: <38938@nixpkgs.nixlore.dev>
+References: <38938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38632#issuecomment-649469947
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38938#issuecomment-657194106
+X-GitHub-Login: jnoortheen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing that `libstdc++-6.dll` is in a strange place: it's in the folder `x86_64-w64-mingw32/lib` folder of its derivation, which is neither linked to via `-L` nor is it in the `$PATH` variable. (the regular `bin` folder of that derivation is in `$PATH`).
+the issue is still there in recent versions 0.9.11
