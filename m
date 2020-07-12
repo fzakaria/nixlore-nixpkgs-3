@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: vaex
-Date: Sun, 12 Jul 2020 01:27:24 +0000
-Message-ID: <77623.c657159438@nixpkgs.nixlore.dev>
-In-Reply-To: <77623@nixpkgs.nixlore.dev>
-References: <77623@nixpkgs.nixlore.dev>
+Subject: Re: imv fails to build on aarch64 (due to freeimage vendoring libpng)
+Date: Sun, 12 Jul 2020 03:27:24 +0000
+Message-ID: <77653.c657169248@nixpkgs.nixlore.dev>
+In-Reply-To: <77653@nixpkgs.nixlore.dev>
+References: <77653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77623#issuecomment-657159438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77653#issuecomment-657169248
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
