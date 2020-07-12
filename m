@@ -1,15 +1,33 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "bolt12" <bolt12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ doesn't boot on kernel 5.4.23
-Date: Sun, 12 Jul 2020 18:45:18 +0000
-Message-ID: <82455.c657260164@nixpkgs.nixlore.dev>
-In-Reply-To: <82455@nixpkgs.nixlore.dev>
-References: <82455@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.shellFor with hoogle enabled fails with null dependencies
+Date: Sun, 12 Jul 2020 21:57:27 +0000
+Message-ID: <82245.c657281344@nixpkgs.nixlore.dev>
+In-Reply-To: <82245@nixpkgs.nixlore.dev>
+References: <82245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82455#issuecomment-657260164
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82245#issuecomment-657281344
+X-GitHub-Login: bolt12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here as well: 5.7.x wouldn't boot, but 5.4.x and 5.6.x are both working.  In my case it was _not_ a "boots but breaks HDMI" issue as the system in question is headless.
+Today I experienced this error with nixos-20.03, which is weird given that by reading this thread I got the idea that this was already fixed.
+
+Edit: I think this is because the package I was using does not have an executable, but the package only depends on base. How can I work around this?
+Here's my derivation:
+
+```nix
+  shell = myHaskellPackages.shellFor {
+    packages = p: [
+      p."laop"
+    ];
+    buildInputs = with pkgs.haskellPackages; [
+      myHaskellPackages.cabal-install
+      pkgs.neo4j
+      (import sources.niv {}).niv
+      pkgs.nixpkgs-fmt
+    ];
+    withHoogle = true;
+  };
+```
