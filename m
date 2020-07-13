@@ -1,15 +1,15 @@
-From: "jonas-schievink" <jonas-schievink@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: non-nixos: Could not initialize GLX, Aborted (core dumped)
-Date: Mon, 13 Jul 2020 13:08:48 +0000
-Message-ID: <82959.c657550235@nixpkgs.nixlore.dev>
-In-Reply-To: <82959@nixpkgs.nixlore.dev>
-References: <82959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcstar: init at 1.7.2 + perl package dependencies
+Date: Mon, 13 Jul 2020 13:29:10 +0000
+Message-ID: <83021.c657561162@nixpkgs.nixlore.dev>
+In-Reply-To: <83021@nixpkgs.nixlore.dev>
+References: <83021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82959#issuecomment-657550235
-X-GitHub-Login: jonas-schievink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83021#issuecomment-657561162
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hmenke Yeah, that allows it to start!
+@jtojnar Can we get this old PR merged?
