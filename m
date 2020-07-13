@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: pypyInterpreters.pypy{27,36}_prebuilt: fix builds
-Date: Sun, 12 Jul 2020 21:27:23 +0000
-Message-ID: <77696.c657277756@nixpkgs.nixlore.dev>
-In-Reply-To: <77696@nixpkgs.nixlore.dev>
-References: <77696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.google_cloud_storage: propagate setuptools
+Date: Mon, 13 Jul 2020 13:19:20 +0000
+Message-ID: <77744.c657555805@nixpkgs.nixlore.dev>
+In-Reply-To: <77744@nixpkgs.nixlore.dev>
+References: <77744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77696#issuecomment-657277756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77744#issuecomment-657555805
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
