@@ -1,15 +1,15 @@
-From: "gloaming" <gloaming@users.noreply.github.com>
+From: "davidv171" <davidv171@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building error with fish and bumblebee
-Date: Sat, 20 Jun 2020 17:38:12 +0000
-Message-ID: <58240.closed.1592674692@nixpkgs.nixlore.dev>
-In-Reply-To: <58240@nixpkgs.nixlore.dev>
-References: <58240@nixpkgs.nixlore.dev>
+Subject: Re: peek fails when rendering GIF
+Date: Tue, 14 Jul 2020 20:29:06 +0000
+Message-ID: <58433.c658396716@nixpkgs.nixlore.dev>
+In-Reply-To: <58433@nixpkgs.nixlore.dev>
+References: <58433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58240
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58433#issuecomment-658396716
+X-GitHub-Login: davidv171
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm still experiencing this issue by the way. Needed to install `dconf` and enable it, like described above.
