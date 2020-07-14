@@ -1,15 +1,15 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syncserver: remove pkgs/module/dependencies
-Date: Tue, 14 Jul 2020 17:04:01 +0000
-Message-ID: <74725.c658298693@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2020 17:43:10 +0000
+Message-ID: <74725.c658317939@nixpkgs.nixlore.dev>
 In-Reply-To: <74725@nixpkgs.nixlore.dev>
 References: <74725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74725#issuecomment-658298693
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74725#issuecomment-658317939
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to make it build by rolling back a bunch of python module versions, but I hit https://github.com/NixOS/nixpkgs/issues/71824 that I have no clue how to fix. I'm ok with removing syncserver altogether, and waiting for the new rust implementation to be usable :(
+@Nadrieril could we get the progress you made? I have also tried something and hit the webtest issue. But I'm willing to give a second shot at it.
