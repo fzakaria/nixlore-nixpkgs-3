@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/3]_networkmanager:_1.22.10_=E2=86=92_1.26.0?=
-Date: Tue, 14 Jul 2020 11:37:25 +0000
-Message-ID: <87286.rc454293031@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2020 11:59:31 +0000
+Message-ID: <87286.rc454303918@nixpkgs.nixlore.dev>
 In-Reply-To: <87286.rc451500819@nixpkgs.nixlore.dev>
 References: <87286@nixpkgs.nixlore.dev> <87286.rc451500819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87286#discussion_r454293031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87286#discussion_r454303918
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +-	config_h.set_quoted('POLKIT_PACKAGE_PREFIX', '/usr')
 > ++	config_h.set_quoted('POLKIT_PACKAGE_PREFIX', '@polkit@')
 
-Exactly, will fix.
+I've hardcoded it for now by not using `POLKIT_PACKGE_PREFIX` as suggested.
+Now, about an upstream change, they can just have
+```
+option('polkit_package_prefix', type: 'string', value: '/usr', description: 'Prefix for the polkit package')
+```
+
+and just use that option value in the `else`. That way we could just put the path in `mesonFlags`?
