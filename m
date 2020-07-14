@@ -1,15 +1,28 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos.users-groups: Set up subuid/subgid mappings for all normal users
-Date: Mon, 13 Jul 2020 17:55:23 +0000
-Message-ID: <86278.merged.1594662923@nixpkgs.nixlore.dev>
-In-Reply-To: <86278@nixpkgs.nixlore.dev>
-References: <86278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/steam: init
+Date: Tue, 14 Jul 2020 13:19:59 +0000
+Message-ID: <86480.rc454350081@nixpkgs.nixlore.dev>
+In-Reply-To: <86480.patch.1e98e895fa2c@nixpkgs.nixlore.dev>
+References: <86480@nixpkgs.nixlore.dev> <86480.patch.1e98e895fa2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86278
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86480#discussion_r454350081
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ceac51fdc4aa9259e9f65b0aa3dfaa6754f3127b.
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  options.programs.steam = {
+> +    enable = mkEnableOption "steam";
+> +    hardware = mkOption {
+> +      type = types.bool;
+> +      default = false;
+> +      description = ''
+> +        Whether to enable steam-hardware udev rules
+> +      '';
+
+I don't really get making another option for this that just enables `hardware.steam-hardware.enable`.
+Can we remove this? You'll need to readd the bit about steam-hardware into the docs.
