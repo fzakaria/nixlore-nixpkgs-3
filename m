@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcstar: init at 1.7.2 + perl package dependencies
-Date: Mon, 13 Jul 2020 22:43:23 +0000
-Message-ID: <83021.rc453988909@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2020 09:12:20 +0000
+Message-ID: <83021.rc454216664@nixpkgs.nixlore.dev>
 In-Reply-To: <83021.rc453787241@nixpkgs.nixlore.dev>
 References: <83021@nixpkgs.nixlore.dev> <83021.rc453787241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83021#discussion_r453988909
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83021#discussion_r454216664
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://gitlab.com/Kerenoc/GCstar";
 > +    description = "A general purpose collection manager";
 
-That should be the `Category` in the installed `desktop` file.
+The default desktop file has the "Category" office, so no patching is needed.
