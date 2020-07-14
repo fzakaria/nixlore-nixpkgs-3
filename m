@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iosevka, iosevka-bin: 2.3.3 -> 3.2.2
-Date: Mon, 13 Jul 2020 17:13:04 +0000
-Message-ID: <88533.c657682919@nixpkgs.nixlore.dev>
-In-Reply-To: <88533@nixpkgs.nixlore.dev>
-References: <88533@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: fontconfig-2.10.2: 1 advisory
+Date: Tue, 14 Jul 2020 09:57:45 +0000
+Message-ID: <88289.closed.1594720665@nixpkgs.nixlore.dev>
+In-Reply-To: <88289@nixpkgs.nixlore.dev>
+References: <88289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88533#issuecomment-657682919
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88289
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it just me or are the variants (Etoile, Aile, ...) not being built?
+Closed.
