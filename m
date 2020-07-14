@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] lvm2: systemd fixes and update
-Date: Sun, 12 Jul 2020 18:33:58 +0000
-Message-ID: <88565.closed.1594578838@nixpkgs.nixlore.dev>
-In-Reply-To: <88565@nixpkgs.nixlore.dev>
-References: <88565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Group packages by language/builder via dummy maintainer
+Date: Tue, 14 Jul 2020 16:14:52 +0000
+Message-ID: <89017.c658272631@nixpkgs.nixlore.dev>
+In-Reply-To: <89017@nixpkgs.nixlore.dev>
+References: <89017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88565
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89017#issuecomment-658272631
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@zowoq ping, no objections raised so it feels okay to me to move forward with this as a stop gap to gain useful functionality.
