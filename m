@@ -1,27 +1,29 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mptcp: multipath TCP module
-Date: Sun, 05 Jul 2020 15:24:53 +0000
-Message-ID: <68092.c653902054@nixpkgs.nixlore.dev>
-In-Reply-To: <68092@nixpkgs.nixlore.dev>
-References: <68092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmlsec: add library path to lt_dladdsearchdir
+Date: Tue, 14 Jul 2020 15:27:49 +0000
+Message-ID: <68488.c658246486@nixpkgs.nixlore.dev>
+In-Reply-To: <68488@nixpkgs.nixlore.dev>
+References: <68488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68092#issuecomment-653902054
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68488#issuecomment-658246486
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for your contributions.
+> Looks like `pysaml2` also has trouble with `xmlsec` and does patching:
 
-Nixpkgs is a busy repository, and unfortunately sometimes PRs get left behind for too long. Nevertheless, we'd like to help committers reach the PRs that are still important. This PR has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+`pysaml2` only uses the `xmlsec1` binary, so nothing would change there.
 
-If this is still important to you and you'd like to remove the stale label, we ask that you leave a comment. Your comment can be as simple as "still important to me".  But there's a bit more you can do:
+> Since this was not caught by the project tests adding a derivation checking if this still works to `passthru.tests` would be a good idea.
 
-If you received an approval by an unpriviledged maintainer and you are just waiting for a merge, you can @ mention someone with merge permissions and ask them to help. You might be able to find someone relevant by using [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or via [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file). You can see if someone's a member of the [nixpkgs-committers](https://github.com/orgs/NixOS/teams/nixpkgs-committers) team, by hovering with the mouse over their username on the web interface, or by searching them directly on [the list](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+The tests seem to only run the `xmlsec1` binary and library loading is made possible by setting `LD_LIBRARY_PATH` in the [Makefile](https://github.com/lsh123/xmlsec/blob/xmlsec-1_2_28/Makefile.am#L78).
 
-If your PR wasn't reviewed at all, it might help to find someone who's perhaps a user of the package or module you are changing, or alternatively, ask once more for a review by the maintainer of the package/module this is about. If you don't know any, you can use [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) to find someone who touched the relevant files in the past.
+Adding a `passthru.tests` check for library loading is a good idea. I'm currently working on such a test.
 
-If your PR has had reviews and nevertheless got stale, make sure you've responded to all of the reviewer's requests / questions. Usually when PR authors show responsibility and dedication, reviewers (privileged or not) show dedication as well. If you've pushed a change, it's possible the reviewer wasn't notified about your push via email, so you can always [officially request them for a review](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/requesting-a-pull-request-review), or just @ mention them and say you've addressed their comments.
+> so alternately, we could hard-code the absolute path within `xmlSecCryptoDLLibraryConstructFilename`. That might have the benefit that any future changes would complain loudly by breaking tests but it would require us to include the file extension too.
 
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/), or more specifically, [at this thread](https://discourse.nixos.org/t/prs-in-distress/3604) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+I'm not sure if hardcoding the paths has an advantage over embedding the `lib` path. If the tests can ensure that library loading works, both should fail equally fast on a breaking change.
+
+The benefit of embedding the `lib` path would be that dependent packages can still modify the `search_dir` and load their own libraries instead of the embedded ones.
