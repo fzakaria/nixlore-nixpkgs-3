@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcstar: init at 1.7.2 + perl package dependencies
-Date: Tue, 14 Jul 2020 15:30:30 +0000
-Message-ID: <83021.rc454445127@nixpkgs.nixlore.dev>
-In-Reply-To: <83021.patch.e672a6511276@nixpkgs.nixlore.dev>
-References: <83021@nixpkgs.nixlore.dev> <83021.patch.e672a6511276@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2020 15:38:32 +0000
+Message-ID: <83021.rc454450876@nixpkgs.nixlore.dev>
+In-Reply-To: <83021.rc454445127@nixpkgs.nixlore.dev>
+References: <83021@nixpkgs.nixlore.dev> <83021.rc454445127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83021#discussion_r454445127
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83021#discussion_r454450876
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ wrapGAppsHook ] ++ (with perlPackages; [
 
-`wrapGAppsHook` should go to `nativeBuildInputs`, though.
+Fixed. Thanks
