@@ -1,15 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR23: init at 23.0.2
-Date: Tue, 14 Jul 2020 12:50:54 +0000
-Message-ID: <87738.merged.1594731054@nixpkgs.nixlore.dev>
-In-Reply-To: <87738@nixpkgs.nixlore.dev>
-References: <87738@nixpkgs.nixlore.dev>
+Subject: Re: module request: keycloak
+Date: Tue, 14 Jul 2020 19:12:22 +0000
+Message-ID: <87673.c658361717@nixpkgs.nixlore.dev>
+In-Reply-To: <87673@nixpkgs.nixlore.dev>
+References: <87673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87738
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87673#issuecomment-658361717
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 249a368cd726d213f2ae5e59752de49fbc8ba15e.
+@ngerstle yes please :)
