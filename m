@@ -1,15 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/caddy: add support for Caddy v2
-Date: Tue, 14 Jul 2020 08:52:37 +0000
-Message-ID: <86686.c658059083@nixpkgs.nixlore.dev>
-In-Reply-To: <86686@nixpkgs.nixlore.dev>
-References: <86686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add section on running ad-hoc Perl programs to the nixpkgs manual
+Date: Tue, 14 Jul 2020 10:23:58 +0000
+Message-ID: <86589.r447980537@nixpkgs.nixlore.dev>
+In-Reply-To: <86589@nixpkgs.nixlore.dev>
+References: <86589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86686#issuecomment-658059083
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86589#pullrequestreview-447980537
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xfix I removed the commit adding `--validate` and rebased onto latest `master`.
+Changes requested.
+
+See @Mic92's feedback.
