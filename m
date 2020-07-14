@@ -1,17 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Implement NixOS container networking with networkd
-Date: Mon, 13 Jul 2020 19:08:27 +0000
-Message-ID: <69414.c657738590@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2020 09:42:47 +0000
+Message-ID: <69414.c658083204@nixpkgs.nixlore.dev>
 In-Reply-To: <69414@nixpkgs.nixlore.dev>
 References: <69414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69414#issuecomment-657738590
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69414#issuecomment-658083204
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> RFC to collect feedback and assess fallout
+> When using this approach, a container can optionally get internet-access using NAT.
 
-Yeah, I had a similar feeling when I realized that my comment slightly escalated :sweat_smile:
+Only for the ipv4 part yet? the ipv6 just needs routes.
+
+Note that we can use networkd to configure both
