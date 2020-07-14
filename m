@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: fontconfig-2.10.2: 1 advisory
-Date: Tue, 14 Jul 2020 09:57:45 +0000
-Message-ID: <88289.closed.1594720665@nixpkgs.nixlore.dev>
-In-Reply-To: <88289@nixpkgs.nixlore.dev>
-References: <88289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] openconnect: patch CVE-2020-12105 & CVE-2020-12823
+Date: Tue, 14 Jul 2020 11:53:31 +0000
+Message-ID: <88208.merged.1594727611@nixpkgs.nixlore.dev>
+In-Reply-To: <88208@nixpkgs.nixlore.dev>
+References: <88208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88289
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88208
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging-20.03 as d2ee0247ce50086c38c0c7e55bb6eead8c323a95.
