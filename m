@@ -1,15 +1,15 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 76: mcpp-2.7.2: 1 advisory
-Date: Wed, 15 Jul 2020 07:50:57 +0000
-Message-ID: <70112.closed.1594799457@nixpkgs.nixlore.dev>
-In-Reply-To: <70112@nixpkgs.nixlore.dev>
-References: <70112@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: binutils-2.31.1: 8 advisories
+Date: Wed, 15 Jul 2020 08:26:11 +0000
+Message-ID: <70082.c658624771@nixpkgs.nixlore.dev>
+In-Reply-To: <70082@nixpkgs.nixlore.dev>
+References: <70082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70082#issuecomment-658624771
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as NixOs 19.09 is no longer supported.
