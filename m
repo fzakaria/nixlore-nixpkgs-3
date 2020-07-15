@@ -1,15 +1,16 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lutris fails to find Vulkan or OpenGL libraries
-Date: Sat, 11 Jul 2020 20:03:16 +0000
-Message-ID: <69037.c657121279@nixpkgs.nixlore.dev>
-In-Reply-To: <69037@nixpkgs.nixlore.dev>
-References: <69037@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 75: mcpp-2.7.2: 1 advisory
+Date: Wed, 15 Jul 2020 07:52:25 +0000
+Message-ID: <68571.c658607804@nixpkgs.nixlore.dev>
+In-Reply-To: <68571@nixpkgs.nixlore.dev>
+References: <68571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69037#issuecomment-657121279
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68571#issuecomment-658607804
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's about that broken icons? Any ideas how to fix it?
+I'm closing this as NixOS 19.03 is no longer supported and there are other open issues for newer channels.
+See #88350 for 20.03 and #67197 for unstable.
