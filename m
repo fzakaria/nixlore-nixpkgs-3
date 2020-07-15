@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add the missing vpnc service module
-Date: Wed, 15 Jul 2020 10:59:21 +0000
-Message-ID: <77891.c658701680@nixpkgs.nixlore.dev>
-In-Reply-To: <77891@nixpkgs.nixlore.dev>
-References: <77891@nixpkgs.nixlore.dev>
+Subject: Re: Document nixos/virtualisation/docker-image.nix
+Date: Wed, 15 Jul 2020 10:59:23 +0000
+Message-ID: <77816.c658701693@nixpkgs.nixlore.dev>
+In-Reply-To: <77816@nixpkgs.nixlore.dev>
+References: <77816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77891#issuecomment-658701680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77816#issuecomment-658701693
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
