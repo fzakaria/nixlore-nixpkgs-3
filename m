@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] foliate: init at 1.5.3
-Date: Wed, 08 Jul 2020 06:20:20 +0000
-Message-ID: <64536.closed.1594189220@nixpkgs.nixlore.dev>
-In-Reply-To: <64536@nixpkgs.nixlore.dev>
-References: <64536@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 71: libgcrypt-1.8.4: 1 advisory
+Date: Wed, 15 Jul 2020 08:31:11 +0000
+Message-ID: <64179.c658627371@nixpkgs.nixlore.dev>
+In-Reply-To: <64179@nixpkgs.nixlore.dev>
+References: <64179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64536
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64179#issuecomment-658627371
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as NixOS 19.03 is no longer supported and unstable is no longer vulnerable.
