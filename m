@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "joelmccracken" <joelmccracken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-install` doesn't work within a `nix-shell`
-Date: Fri, 05 Jun 2020 15:40:08 +0000
-Message-ID: <16015.closed.1591371608@nixpkgs.nixlore.dev>
-In-Reply-To: <16015@nixpkgs.nixlore.dev>
-References: <16015@nixpkgs.nixlore.dev>
+Subject: Re: Packaging firefox extensions
+Date: Wed, 15 Jul 2020 06:14:24 +0000
+Message-ID: <15959.c658567835@nixpkgs.nixlore.dev>
+In-Reply-To: <15959@nixpkgs.nixlore.dev>
+References: <15959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16015
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15959#issuecomment-658567835
+X-GitHub-Login: joelmccracken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I would LOVE this feature. I actually spent a decent chunk of time trying to figure out how to install firefox extensions automatically a long time ago, and it was quite hard. But anyway I'd love to see this, maybe I could hack on it at some point.
