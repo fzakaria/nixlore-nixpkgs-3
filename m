@@ -1,44 +1,23 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Cockpit
-Date: Mon, 13 Jul 2020 17:24:26 +0000
-Message-ID: <38161.c657688455@nixpkgs.nixlore.dev>
-In-Reply-To: <38161@nixpkgs.nixlore.dev>
-References: <38161@nixpkgs.nixlore.dev>
+Subject: Re: Global shortcuts triggering dbus commands are defunct in Plasma
+Date: Wed, 15 Jul 2020 10:59:21 +0000
+Message-ID: <38219.c658701676@nixpkgs.nixlore.dev>
+In-Reply-To: <38219@nixpkgs.nixlore.dev>
+References: <38219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38161#issuecomment-657688455
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38219#issuecomment-658701676
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-building
-build flags: SHELL=/nix/store/5hplxs3kprdp6v62qk3di6a1m1s1paiq-bash-4.4-p23/bin/bash
-  GEN      src/ws/mock-dbus-tests.h
-Traceback (most recent call last):
-  File "/nix/store/5zajbm8674d93nix4h8b0hxgglj2pbir-glib-2.64.3-dev/bin/gdbus-codegen", line 53, in <module>
-    from codegen import codegen_main
-  File "/nix/store/5zajbm8674d93nix4h8b0hxgglj2pbir-glib-2.64.3-dev/share/glib-2.0/codegen/codegen_main.py", line 24, in <module>
-    import argparse
-  File "/nix/store/jli50q24fvik6pfsnjs1jd90g3dy4p6y-python3-3.8.3/lib/python3.8/argparse.py", line 88, in <module>
-    import re as _re
-  File "/nix/store/jli50q24fvik6pfsnjs1jd90g3dy4p6y-python3-3.8.3/lib/python3.8/re.py", line 145, in <module>
-    class RegexFlag(enum.IntFlag):
-AttributeError: module 'enum' has no attribute 'IntFlag'
-make: *** [Makefile:10639: src/ws/mock-dbus-tests.h] Error 1
-error: --- Error ------------------------------------------------------------------------------------------ nix-build
-error: --- Error --- nix-daemon
-builder for '/nix/store/mdiihwskfp862y17wp70skdy74kh33v5-cockpit-222.1.drv' failed with exit code 2; last 10 log lines:
-    File "/nix/store/5zajbm8674d93nix4h8b0hxgglj2pbir-glib-2.64.3-dev/bin/gdbus-codegen", line 53, in <module>
-      from codegen import codegen_main
-    File "/nix/store/5zajbm8674d93nix4h8b0hxgglj2pbir-glib-2.64.3-dev/share/glib-2.0/codegen/codegen_main.py", line 24, in <module>
-      import argparse
-    File "/nix/store/jli50q24fvik6pfsnjs1jd90g3dy4p6y-python3-3.8.3/lib/python3.8/argparse.py", line 88, in <module>
-      import re as _re
-    File "/nix/store/jli50q24fvik6pfsnjs1jd90g3dy4p6y-python3-3.8.3/lib/python3.8/re.py", line 145, in <module>
-      class RegexFlag(enum.IntFlag):
-  AttributeError: module 'enum' has no attribute 'IntFlag'
-  make: *** [Makefile:10639: src/ws/mock-dbus-tests.h] Error 1
-```
-Seems like an error in the package itself.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
