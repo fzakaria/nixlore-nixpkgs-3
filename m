@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rodrigondec" <rodrigondec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 76: uw-imap-2007f: 1 advisory
-Date: Wed, 15 Jul 2020 08:43:07 +0000
-Message-ID: <70130.closed.1594802587@nixpkgs.nixlore.dev>
-In-Reply-To: <70130@nixpkgs.nixlore.dev>
-References: <70130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-chili: init at 0.5.5
+Date: Thu, 16 Jul 2020 04:42:04 +0000
+Message-ID: <70495.c659154443@nixpkgs.nixlore.dev>
+In-Reply-To: <70495@nixpkgs.nixlore.dev>
+References: <70495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70130
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495#issuecomment-659154443
+X-GitHub-Login: rodrigondec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+still important to me
