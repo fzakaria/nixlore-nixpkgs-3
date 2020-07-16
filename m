@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [WIP] nixos: add environment.gnome3.enableExtensions
-Date: Thu, 16 Jul 2020 20:05:29 +0000
-Message-ID: <46433.c659642178@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2020 20:29:50 +0000
+Message-ID: <46433.c659654503@nixpkgs.nixlore.dev>
 In-Reply-To: <46433@nixpkgs.nixlore.dev>
 References: <46433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46433#issuecomment-659642178
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46433#issuecomment-659654503
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on this?
+Not from my side.
