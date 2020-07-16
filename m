@@ -1,27 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcstar: init at 1.7.2 + perl package dependencies
-Date: Tue, 14 Jul 2020 15:38:32 +0000
-Message-ID: <83021.rc454450876@nixpkgs.nixlore.dev>
-In-Reply-To: <83021.rc454445127@nixpkgs.nixlore.dev>
-References: <83021@nixpkgs.nixlore.dev> <83021.rc454445127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: Init at 2020.306.0
+Date: Thu, 16 Jul 2020 01:43:51 +0000
+Message-ID: <82742.c659106459@nixpkgs.nixlore.dev>
+In-Reply-To: <82742@nixpkgs.nixlore.dev>
+References: <82742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83021#discussion_r454450876
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82742#issuecomment-659106459
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gcstar/default.nix b/pkgs/applications/misc/gcstar/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  src = fetchFromGitLab {
-> +    owner = "Kerenoc";
-> +    repo = "GCstar";
-> +    rev = "v${version}";
-> +    sha256 = "1vqfff33sssvlvsva1dflggmwl00j5p64sn1669f9wrbvjkxgpv4";
-> +  };
-> +
-> +  buildInputs = [ wrapGAppsHook ] ++ (with perlPackages; [
-
-Fixed. Thanks
+Are you aware of #85021 ?
