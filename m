@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Progress doesn't work on nixos
-Date: Thu, 16 Jul 2020 07:53:40 +0000
-Message-ID: <77609.c659227473@nixpkgs.nixlore.dev>
-In-Reply-To: <77609@nixpkgs.nixlore.dev>
-References: <77609@nixpkgs.nixlore.dev>
+Subject: Re: Version detection is broken when <nixpkgs> symlinks to a git submodule
+Date: Thu, 16 Jul 2020 07:53:42 +0000
+Message-ID: <77963.c659227483@nixpkgs.nixlore.dev>
+In-Reply-To: <77963@nixpkgs.nixlore.dev>
+References: <77963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77609#issuecomment-659227473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77963#issuecomment-659227483
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
