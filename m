@@ -1,37 +1,19 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Init gerbera package and reuse mediatomb service
-Date: Fri, 17 Jul 2020 06:43:13 +0000
-Message-ID: <82429.c659897664@nixpkgs.nixlore.dev>
-In-Reply-To: <82429@nixpkgs.nixlore.dev>
-References: <82429@nixpkgs.nixlore.dev>
+Subject: Re: GNU radio 3.8 update meta issue
+Date: Fri, 17 Jul 2020 16:05:32 +0000
+Message-ID: <82263.c660191537@nixpkgs.nixlore.dev>
+In-Reply-To: <82263@nixpkgs.nixlore.dev>
+References: <82263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82429#issuecomment-659897664
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82263#issuecomment-660191537
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+@andrew-d thanks for the encouragement. My goal is to rewrite an expression for GNU radio 3.8 that will be even nicer to look at compared to what I did in https://github.com/NixOS/nixpkgs/pull/84401 . I'm (not actively) working on it here:
 
-Do you intend to continue and finish this? Or shall I pick it up?
+https://github.com/doronbehar/nixpkgs/blob/gnuradio-rewrite/pkgs/applications/radio/gnuradio/default.nix
 
-I started a similar work taking another approach. I did not reuse the existing mediatomb service as I don't really know what's common between gerbera and mediatomb. I generated a new conf out of the latest gerbera 1.5.0 and built from this [1]
-
-Now I realize it's not drastically different than current `mediatomb` service though, main difference is I opened:
-- a `mediaDirectories` option to allow the media directories to be inlined in the configuration
-- the `transcoding` option stops hard-coding values to something unresolvable in nix/nixos
-- if transcoding option to no, then the configuration about it is mostly empty
-- if transcoding option to yes, well that pulls the necessary dependencies and declare those so it's actually runnable
-- prefer long flag option instead of short ones in the systemd command so we can understand immediately what the command does (`-m` -> `--home`, `-e` -> `--interface`...) when looking into `systemctl status`
-- etc...
-
-I gather this could be integrated in the original mediatomb service as you did here.
-
-I also intend to extend the currently limited import js instructions.
-So users can declare their own in their service configuration (as a next step).
-It's my understand that to allow better display of media directories within gerbera client (tv for example), one has to do some javascript (<- ikr?).
-
-[1] https://gitlab.com/ardumont/nixos/-/blob/master/odroid/gerbera/service.nix
-
-Cheers,
+And it's not ready yet. Feel free to open a PR to my fork against the `gnuradio-rewrite` branch if you'd like to collaborate on this, or open your own. Perhaps we shouldn't strive to write 1 expression that will fit both 3.7 and 3.8, but the only thing that's important to me is to have that features attrset that will smartly manage all inputs that are needed by all features. The inspiration is by mpd's expression: https://github.com/NixOS/nixpkgs/blob/b6eca9a2afa143bcbee3b4ae1bdc13993bc71784/pkgs/servers/mpd/default.nix
