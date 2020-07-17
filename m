@@ -1,27 +1,15 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.cohttp-async: init at 2.5.1
-Date: Wed, 15 Jul 2020 15:05:08 +0000
-Message-ID: <88886.rc455124654@nixpkgs.nixlore.dev>
-In-Reply-To: <88886.rc452714657@nixpkgs.nixlore.dev>
-References: <88886@nixpkgs.nixlore.dev> <88886.rc452714657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Group packages by language/builder via dummy maintainer
+Date: Fri, 17 Jul 2020 01:57:07 +0000
+Message-ID: <89017.merged.1594951027@nixpkgs.nixlore.dev>
+In-Reply-To: <89017@nixpkgs.nixlore.dev>
+References: <89017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88886#discussion_r455124654
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89017
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/janestreet/0.13.nix b/pkgs/development/ocaml-modules/janestreet/0.13.nix
-> @@ -417,6 +418,14 @@ rec {
-> [...]
->    };
->  
-> +  async_ssl = janePackage {
-> +    pname = "async_ssl";
-> +    useDune2 = true;
-> +    hash = "0z5dbiam5k7ipx9ph4r8nqv0a1ldx1ymxw3xjxgrdjda90lmwf2k";
-> +    meta.description = "Async wrappers for SSL";
-> +    propagatedBuildInputs = [ async ctypes dune-configurator openssl ];
-
-Got it, and thanks for the link!
+Merged into master as d5fb235b0949fa232d76f486026d37ed5436f04e.
