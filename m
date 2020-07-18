@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "cpakkala" <cpakkala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screen tearing with DRI3 enabled on Intel
-Date: Tue, 23 Jun 2020 09:30:29 +0000
-Message-ID: <19231.closed.1592904629@nixpkgs.nixlore.dev>
-In-Reply-To: <19231@nixpkgs.nixlore.dev>
-References: <19231@nixpkgs.nixlore.dev>
+Subject: Re: K3b doesn't work
+Date: Sat, 18 Jul 2020 17:48:57 +0000
+Message-ID: <19154.c660517330@nixpkgs.nixlore.dev>
+In-Reply-To: <19154@nixpkgs.nixlore.dev>
+References: <19154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19231
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-660517330
+X-GitHub-Login: cpakkala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm not keen on how all this policy kit stuff works; but could this be related to #29048?
