@@ -1,15 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam icon is broken and huge with gnome-shell
-Date: Thu, 16 Jul 2020 20:03:05 +0000
-Message-ID: <87774.c659640933@nixpkgs.nixlore.dev>
-In-Reply-To: <87774@nixpkgs.nixlore.dev>
-References: <87774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wxGTK31: 3.1.2 -> 3.1.3
+Date: Sat, 18 Jul 2020 01:57:19 +0000
+Message-ID: <87810.r451022125@nixpkgs.nixlore.dev>
+In-Reply-To: <87810@nixpkgs.nixlore.dev>
+References: <87810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87774#issuecomment-659640933
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87810#pullrequestreview-451022125
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still have the broken icon but it's small now. I wonder if something changed in the distro or if it's because I changed my config and probably imported some themes.
+Approved.
+
+Reviewed-by: lasandell <lasandell@users.noreply.github.com>
