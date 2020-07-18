@@ -1,15 +1,15 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] cataclysmDDA: add modding interface
-Date: Sat, 18 Jul 2020 05:31:19 +0000
-Message-ID: <84873.c660429832@nixpkgs.nixlore.dev>
-In-Reply-To: <84873@nixpkgs.nixlore.dev>
-References: <84873@nixpkgs.nixlore.dev>
+Subject: Re: CMake is unable to `find_package(Ruby)` because of unusual `with-soname` in ruby package
+Date: Sat, 18 Jul 2020 06:51:51 +0000
+Message-ID: <85001.c660439036@nixpkgs.nixlore.dev>
+In-Reply-To: <85001@nixpkgs.nixlore.dev>
+References: <85001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84873#issuecomment-660429832
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85001#issuecomment-660439036
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebase done.
+Fixed in #87239
