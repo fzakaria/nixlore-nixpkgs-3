@@ -1,27 +1,27 @@
-From: "curbengh" <curbengh@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/caddy: add support for Caddy v2
-Date: Sat, 18 Jul 2020 06:13:36 +0000
-Message-ID: <86686.rc456755497@nixpkgs.nixlore.dev>
-In-Reply-To: <86686.rc456029746@nixpkgs.nixlore.dev>
-References: <86686@nixpkgs.nixlore.dev> <86686.rc456029746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kloak: init at v0.2
+Date: Sun, 19 Jul 2020 08:06:00 +0000
+Message-ID: <86824.rc456876560@nixpkgs.nixlore.dev>
+In-Reply-To: <86824.patch.8e8010100a90@nixpkgs.nixlore.dev>
+References: <86824@nixpkgs.nixlore.dev> <86824.patch.8e8010100a90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86686#discussion_r456755497
-X-GitHub-Login: curbengh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86824#discussion_r456876560
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
-> @@ -5,6 +5,24 @@ with lib;
+> diff --git a/pkgs/os-specific/linux/kloak/default.nix b/pkgs/os-specific/linux/kloak/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +      };
-> +    }];
-> +  };
-> +  adaptedConfig = importJSON (pkgs.runCommand "caddy-config-adapted.json" { } ''
-> +    ${cfg.package}/bin/caddy adapt \
-> +      --config ${configFile} --adapter ${cfg.adapter} > $out
-> +  '');
-> +  # TODO: validate with `caddy validate`?
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ./kloak ./eventcap $out/bin/
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Keystroke-level online anonymization kernel: obfuscates typing behavior at the device level";
+> +    longDescription = "Note that this requires loading the 'uinput' kernel module.";
 
-to add on, `adapt` validates the input config (check its syntax) by default and will return error 1 when encounter invalid input.
+I'm not sure that is an appropriate use of the longDescription field.
