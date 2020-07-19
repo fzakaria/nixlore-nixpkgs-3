@@ -1,15 +1,23 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] operator-sdk: init at 0.18.2
-Date: Tue, 07 Jul 2020 21:41:31 +0000
-Message-ID: <78451.merged.1594158091@nixpkgs.nixlore.dev>
-In-Reply-To: <78451@nixpkgs.nixlore.dev>
-References: <78451@nixpkgs.nixlore.dev>
+Subject: Re: Building android apps with Gradle
+Date: Sun, 19 Jul 2020 23:05:47 +0000
+Message-ID: <78218.c660723212@nixpkgs.nixlore.dev>
+In-Reply-To: <78218@nixpkgs.nixlore.dev>
+References: <78218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78451
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78218#issuecomment-660723212
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6e47d5763968ae1d94a8f5cf26784af9adba3a5.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
