@@ -1,27 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/iwd: add `networks` and `interfaces` option
-Date: Sat, 18 Jul 2020 15:16:51 +0000
-Message-ID: <75800.rc456799388@nixpkgs.nixlore.dev>
-In-Reply-To: <75800.rc379347128@nixpkgs.nixlore.dev>
-References: <75800@nixpkgs.nixlore.dev> <75800.rc379347128@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jul 2020 12:46:44 +0000
+Message-ID: <75800.c660638599@nixpkgs.nixlore.dev>
+In-Reply-To: <75800@nixpkgs.nixlore.dev>
+References: <75800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#discussion_r456799388
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#issuecomment-660638599
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
-> @@ -4,16 +4,141 @@ with lib;
-> [...]
-> +      type = types.nullOr (types.listOf types.str);
-> +      example = [ "wlp2s0" ];
-> +      apply = x: if x == null then x else concatStringsSep " " x;
-> +      default = null;
-> +      description = ''
-> +        List of interfaces to use.
-> +      '';
-> +    };
+> @bqv updated the changes to work properly with `iwd` 1.8.
+> 
+> I'd be glad to have a few testers before merging this (cc @dtzWill @Mic92 @bqv @teto)
 
-@dtzWill any updates here?
+I've just updated this. No problems so far, will update if I have any later!
