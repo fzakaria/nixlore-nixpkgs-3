@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_=F0=9F=90=89=F0=9F=94=A5=F0=9F=92=80_(draft)_(W?= =?utf-8?q?IP)_wireguard:_allow_whole-internet_VPN_configuration_(do_not_m?= =?utf-8?q?erge)_=F0=9F=92=80=F0=9F=94=A5=F0=9F=90=89?=
-Date: Wed, 01 Jul 2020 18:03:53 +0000
-Message-ID: <66300.closed.1593626633@nixpkgs.nixlore.dev>
-In-Reply-To: <66300@nixpkgs.nixlore.dev>
-References: <66300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2-instance-connect-cli: init at 1.0.0
+Date: Sun, 19 Jul 2020 12:03:52 +0000
+Message-ID: <66466.c660633507@nixpkgs.nixlore.dev>
+In-Reply-To: <66466@nixpkgs.nixlore.dev>
+References: <66466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66466#issuecomment-660633507
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry for requesting the review. I don't know, how to undo that.
