@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx: Not creating stateDir on nginx systemd service unit restart
-Date: Wed, 15 Jul 2020 07:12:37 +0000
-Message-ID: <85752.closed.1594797157@nixpkgs.nixlore.dev>
-In-Reply-To: <85752@nixpkgs.nixlore.dev>
-References: <85752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alot: Use bundled theme files
+Date: Sun, 19 Jul 2020 07:00:08 +0000
+Message-ID: <85607.c660599098@nixpkgs.nixlore.dev>
+In-Reply-To: <85607@nixpkgs.nixlore.dev>
+References: <85607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85752
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85607#issuecomment-660599098
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ping @geistesk, @FRidh, @jonringer.
