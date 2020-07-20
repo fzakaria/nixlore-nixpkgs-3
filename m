@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.timezone: set TZ to :/etc/localtime
-Date: Thu, 18 Jun 2020 21:06:08 +0000
-Message-ID: <23078.c646305612@nixpkgs.nixlore.dev>
-In-Reply-To: <23078@nixpkgs.nixlore.dev>
-References: <23078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update and improve Mono
+Date: Mon, 20 Jul 2020 07:41:19 +0000
+Message-ID: <23295.closed.1595230879@nixpkgs.nixlore.dev>
+In-Reply-To: <23295@nixpkgs.nixlore.dev>
+References: <23295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23078#issuecomment-646305612
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23295
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm don't think we can do this, at least until this isn't supported in major language runtimes (like Go).
+Closed without merging.
