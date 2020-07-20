@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building android apps with Gradle
-Date: Sun, 19 Jul 2020 23:05:47 +0000
-Message-ID: <78218.c660723212@nixpkgs.nixlore.dev>
-In-Reply-To: <78218@nixpkgs.nixlore.dev>
-References: <78218@nixpkgs.nixlore.dev>
+Subject: Re: s3ql missing dependencies
+Date: Mon, 20 Jul 2020 15:05:46 +0000
+Message-ID: <78288.c661097116@nixpkgs.nixlore.dev>
+In-Reply-To: <78288@nixpkgs.nixlore.dev>
+References: <78288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78218#issuecomment-660723212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78288#issuecomment-661097116
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
