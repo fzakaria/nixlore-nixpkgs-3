@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could not import the zenmapGUI.App module: 'No module named gtk'.
-Date: Mon, 20 Jul 2020 22:11:25 +0000
-Message-ID: <78211.c661370518@nixpkgs.nixlore.dev>
-In-Reply-To: <78211@nixpkgs.nixlore.dev>
-References: <78211@nixpkgs.nixlore.dev>
+Subject: Re: Purer extensions interface for Nemo
+Date: Mon, 20 Jul 2020 23:11:28 +0000
+Message-ID: <78327.c661422687@nixpkgs.nixlore.dev>
+In-Reply-To: <78327@nixpkgs.nixlore.dev>
+References: <78327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78211#issuecomment-661370518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78327#issuecomment-661422687
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
