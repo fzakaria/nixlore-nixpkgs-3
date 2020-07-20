@@ -1,27 +1,17 @@
-From: "dfordivam" <dfordivam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/virtualization: Options to add an extra disk in virtualbox VM
-Date: Mon, 06 Jul 2020 06:47:18 +0000
-Message-ID: <60246.rc450014820@nixpkgs.nixlore.dev>
-In-Reply-To: <60246.rc449780394@nixpkgs.nixlore.dev>
-References: <60246@nixpkgs.nixlore.dev> <60246.rc449780394@nixpkgs.nixlore.dev>
+Subject: Re: General problems with environment variable wrappers
+Date: Mon, 20 Jul 2020 22:24:47 +0000
+Message-ID: <60260.c661382586@nixpkgs.nixlore.dev>
+In-Reply-To: <60260@nixpkgs.nixlore.dev>
+References: <60260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60246#discussion_r450014820
-X-GitHub-Login: dfordivam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-661382586
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
-> @@ -118,11 +165,18 @@ in {
-> [...]
->      };
->  
-> -    fileSystems."/" = {
-> -      device = "/dev/disk/by-label/nixos";
-> -      autoResize = true;
-> -      fsType = "ext4";
-> -    };
-> +    fileSystems = { "/" = {
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done
+https://discourse.nixos.org/t/include-custom-environment-variable-into-wrapper/8229/2
