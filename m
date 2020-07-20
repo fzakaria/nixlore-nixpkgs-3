@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigbluebutton: init at 2.2.2
-Date: Tue, 07 Jul 2020 14:12:03 +0000
-Message-ID: <83072.c654891448@nixpkgs.nixlore.dev>
-In-Reply-To: <83072@nixpkgs.nixlore.dev>
-References: <83072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: 20190129-beta -> 2020.03
+Date: Mon, 20 Jul 2020 11:41:03 +0000
+Message-ID: <83302.c660976243@nixpkgs.nixlore.dev>
+In-Reply-To: <83302@nixpkgs.nixlore.dev>
+References: <83302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83072#issuecomment-654891448
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83302#issuecomment-660976243
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+2020.07 has been released since, which includes the upstream fix mentioned above.
 
-https://discourse.nixos.org/t/is-there-any-regular-casual-nixos-online-meeting/7806/23
+I tried adapting this PR to 2020.07, https://github.com/raboof/nixpkgs/commit/9295927117fe56b151615d1af22b23e52ec6b5d8 - which can now be a bit simpler, but unfortunately `libmeshlab-common.so` is not correctly linked. I guess this needs a `patchelf` invocation somewhere, but I'm not sure where exactly.
