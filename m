@@ -1,23 +1,27 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg does not work out of the box on Intel GMA 3150 graphics
-Date: Sun, 19 Jul 2020 19:07:36 +0000
-Message-ID: <75014.c660692627@nixpkgs.nixlore.dev>
-In-Reply-To: <75014@nixpkgs.nixlore.dev>
-References: <75014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtspim: init at 722
+Date: Mon, 20 Jul 2020 14:29:41 +0000
+Message-ID: <74999.rc457439266@nixpkgs.nixlore.dev>
+In-Reply-To: <74999.rc355197127@nixpkgs.nixlore.dev>
+References: <74999@nixpkgs.nixlore.dev> <74999.rc355197127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75014#issuecomment-660692627
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74999#discussion_r457439266
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+> diff --git a/pkgs/applications/virtualization/spim/default.nix b/pkgs/applications/virtualization/spim/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +      --replace "/usr/lib/qtspim/qtspim.png" "$out/share/qtspim/qtspim.png" \
+> +      --replace "/usr/bin/qtspim" "$out/bin/qtspim"
+> +  '';
+> +
+> +  buildPhase = ''
+> +    export QT_PLUGIN_PATH="${qtbase.bin}/${qtbase.qtPluginPrefix}"
+> +    export QT_QPA_PLATFORM_PLUGIN_PATH="${qtbase.bin}/${qtbase.qtPluginPrefix}/platforms"
+> +    make
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+I'm not sure why setting `QT_PLUGIN_PATH` isn't sufficient, and it should be OK to set these in `preBuild`, but I don't see anything wrong with this.
