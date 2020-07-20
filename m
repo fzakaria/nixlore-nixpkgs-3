@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ajsalminen" <ajsalminen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMAKE_INSTALL_DOCDIR set incorrectly without multiple outputs
-Date: Sun, 19 Jul 2020 07:36:13 +0000
-Message-ID: <82304.c660602886@nixpkgs.nixlore.dev>
-In-Reply-To: <82304@nixpkgs.nixlore.dev>
-References: <82304@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 B+ doesn't boot on kernel 5.4.23
+Date: Mon, 20 Jul 2020 22:43:41 +0000
+Message-ID: <82455.c661398868@nixpkgs.nixlore.dev>
+In-Reply-To: <82455@nixpkgs.nixlore.dev>
+References: <82455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82304#issuecomment-660602886
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82455#issuecomment-661398868
+X-GitHub-Login: ajsalminen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change was actually reverted, https://github.com/NixOS/nixpkgs/pull/93166 is a proper fix.
+My Model 3B also seemed to have this issue with 5.7 but not with 5.6.
