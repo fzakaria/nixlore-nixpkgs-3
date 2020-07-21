@@ -1,17 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g933-utils: init at unstable-2019-08-04
-Date: Mon, 20 Jul 2020 20:14:15 +0000
-Message-ID: <85398.c661309432@nixpkgs.nixlore.dev>
-In-Reply-To: <85398@nixpkgs.nixlore.dev>
-References: <85398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plexamp: init
+Date: Tue, 21 Jul 2020 03:59:54 +0000
+Message-ID: <85408.c661618146@nixpkgs.nixlore.dev>
+In-Reply-To: <85408@nixpkgs.nixlore.dev>
+References: <85408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85398#issuecomment-661309432
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85408#issuecomment-661618146
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks better,
-that magic hash is the hash of the cargo crates which are needed to build this project. The alternative would be to package all the dependencies for this project separately. cargoSha256 is therefore the hash of all dependencies.
-Sadly the hash is somehow impure which means it changes quite often and is locally cached by the users then so they never realize it, when it gets invalidated.
+@killercup I wholesale copied this into my home-manager configuration (bumping the version to latest, `3.1.1` at time of writing), and it seems to be working _flawlessly_.
+
+I wonder if there's something in the version bump that changed things?
