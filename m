@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Redshift has no effect after logout/re-login
-Date: Tue, 21 Jul 2020 22:25:26 +0000
-Message-ID: <78350.c662138105@nixpkgs.nixlore.dev>
-In-Reply-To: <78350@nixpkgs.nixlore.dev>
-References: <78350@nixpkgs.nixlore.dev>
+Subject: Re: Running netboot with console redirect ttyS0 reports strange errors at nixos login
+Date: Tue, 21 Jul 2020 22:25:29 +0000
+Message-ID: <78345.c662138117@nixpkgs.nixlore.dev>
+In-Reply-To: <78345@nixpkgs.nixlore.dev>
+References: <78345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78350#issuecomment-662138105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78345#issuecomment-662138117
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
