@@ -1,17 +1,15 @@
-From: "killercup" <killercup@users.noreply.github.com>
+From: "evenbrenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plexamp: init
-Date: Tue, 21 Jul 2020 14:37:46 +0000
-Message-ID: <85408.c661900999@nixpkgs.nixlore.dev>
-In-Reply-To: <85408@nixpkgs.nixlore.dev>
-References: <85408@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_module/xss-lock:_add_package_to_systemPackages_?= =?utf-8?q?when_the_module_is_ena=E2=80=A6?=
+Date: Tue, 21 Jul 2020 15:08:59 +0000
+Message-ID: <85202.c661919219@nixpkgs.nixlore.dev>
+In-Reply-To: <85202@nixpkgs.nixlore.dev>
+References: <85202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85408#issuecomment-661900999
-X-GitHub-Login: killercup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85202#issuecomment-661919219
+X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for checking! I'll follow that issue and see if I can find some time to update this PR when it's fixed.
-
-You're also very welcome to take over if you have some more time :)
+My guess is that `xss-lock` is not added to the environment because there isn't any reason to run more than one instance of it. What is your use case for this change (and does it make sense to add it as a configuration instead)?
