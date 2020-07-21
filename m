@@ -1,28 +1,15 @@
-From: "Galagora" <Galagora@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android Studio needs a new maintainer
-Date: Mon, 20 Jul 2020 21:36:50 +0000
-Message-ID: <88071.c661346491@nixpkgs.nixlore.dev>
-In-Reply-To: <88071@nixpkgs.nixlore.dev>
-References: <88071@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: fontconfig-2.10.2: 1 advisory
+Date: Tue, 21 Jul 2020 07:15:44 +0000
+Message-ID: <88289.c661680638@nixpkgs.nixlore.dev>
+In-Reply-To: <88289@nixpkgs.nixlore.dev>
+References: <88289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88071#issuecomment-661346491
-X-GitHub-Login: Galagora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88289#issuecomment-661680638
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@meutraa, if you want to easily test the new versions (after forking, cloning, branching, and bumping the version), create a directory, say, `~/nix-contrib`, and add a `default.nix` file with the following code (assuming you cloned nixpkgs to `~/nixpkgs`):
-```lang-nix
-{nixpkgs ? (import ../nixpkgs {})}:
-let
-  pkgs = with nixpkgs; [
-    androidStudioPackages.stable
-    androidStudioPackages.dev
-  ];
-in nixpkgs.stdenv.mkDerivation {
-    name = "env";
-    buildInputs = pkgs;
-}
-```
-`cd` into the directory, run `nix-shell`, then run `android-studio` or `android-studio-dev` inside the nix shell. Then you don't have to add the packages to your user environment.
+https://github.com/NixOS/nixpkgs/pull/93562 is a new attempt to address this.
