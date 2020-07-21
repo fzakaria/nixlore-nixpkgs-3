@@ -1,29 +1,15 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sonic-pi crashes
-Date: Mon, 20 Jul 2020 09:26:31 +0000
-Message-ID: <79087.c660913526@nixpkgs.nixlore.dev>
-In-Reply-To: <79087@nixpkgs.nixlore.dev>
-References: <79087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vispy: init at 0.6.4
+Date: Tue, 21 Jul 2020 19:37:30 +0000
+Message-ID: <79235.merged.1595360250@nixpkgs.nixlore.dev>
+In-Reply-To: <79235@nixpkgs.nixlore.dev>
+References: <79235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79087#issuecomment-660913526
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79235
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have a working Jack setup? That is required for SonicPi to start. See: https://github.com/NixOS/nixpkgs/pull/82043#issuecomment-636470268
-
-I start sonic-pi like this: 
-
-```
-#!/usr/bin/env bash
-jackd -d alsa -d hw:1 &
-pid=$!
-sleep 1
-sonic-pi
-pkill jackd
-wait $pid
-```
-
-The `-d hw:1` is the audio card used and depends on your hardware setup.
+Merged into master as 1be9aa3a830cb131025217e7fe7e122ad03a2f36.
