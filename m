@@ -1,25 +1,23 @@
-From: "afontaine" <afontaine@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plexamp: init
-Date: Tue, 21 Jul 2020 04:11:18 +0000
-Message-ID: <85408.rc457824774@nixpkgs.nixlore.dev>
-In-Reply-To: <85408.patch.f80df2f157e0@nixpkgs.nixlore.dev>
-References: <85408@nixpkgs.nixlore.dev> <85408.patch.f80df2f157e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g933-utils: init at unstable-2019-08-04
+Date: Tue, 21 Jul 2020 11:19:15 +0000
+Message-ID: <85398.rc458021640@nixpkgs.nixlore.dev>
+In-Reply-To: <85398.rc457664980@nixpkgs.nixlore.dev>
+References: <85398@nixpkgs.nixlore.dev> <85398.rc457664980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85408#discussion_r457824774
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85398#discussion_r458021640
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-> @@ -0,0 +1,39 @@
-> +{ lib, fetchurl, appimageTools, pkgs }:
+> diff --git a/pkgs/tools/misc/g933-utils-unstable/default.nix b/pkgs/tools/misc/g933-utils-unstable/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, fetchFromGitHub, rustPlatform, udev, pkgconfig }:
 > +
-> +let
-> +  pname = "plexamp";
-> +  version = "3.0.3";
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "g933-utils-unstable";
+> +  version = "2019-08-04";
 
-```suggestion
-  version = "3.1.1";
-```
+Pushed again, changed the name-folder-pr :+1:
