@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Purer extensions interface for Nemo
-Date: Mon, 20 Jul 2020 23:11:28 +0000
-Message-ID: <78327.c661422687@nixpkgs.nixlore.dev>
-In-Reply-To: <78327@nixpkgs.nixlore.dev>
-References: <78327@nixpkgs.nixlore.dev>
+Subject: Re: Downgrade wine-mono
+Date: Tue, 21 Jul 2020 00:11:25 +0000
+Message-ID: <78309.c661472804@nixpkgs.nixlore.dev>
+In-Reply-To: <78309@nixpkgs.nixlore.dev>
+References: <78309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78327#issuecomment-661422687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78309#issuecomment-661472804
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
