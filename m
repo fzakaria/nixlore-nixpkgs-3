@@ -1,15 +1,17 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Downgrade wine-mono
-Date: Tue, 21 Jul 2020 18:18:53 +0000
-Message-ID: <78309.c662026576@nixpkgs.nixlore.dev>
-In-Reply-To: <78309@nixpkgs.nixlore.dev>
-References: <78309@nixpkgs.nixlore.dev>
+Subject: Re: anki: upgrade to latest release
+Date: Tue, 21 Jul 2020 19:06:07 +0000
+Message-ID: <78449.c662050927@nixpkgs.nixlore.dev>
+In-Reply-To: <78449@nixpkgs.nixlore.dev>
+References: <78449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78309#issuecomment-662026576
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78449#issuecomment-662050927
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually whole ticket have are incorrectly formed task. We need to have own wine mono and wine gecko for stable and unstable releases.
+I've been making progress writing a derivation for their new Rust stuff yesterday but am now stuck with a rogue build script trying to access things outside the sandbox.
+
+Highly WIP progress so far: https://github.com/Atemu/nixpkgs/tree/anki-update
