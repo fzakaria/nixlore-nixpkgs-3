@@ -1,25 +1,27 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Decide on a single vim plugin infrastructure
-Date: Tue, 14 Jul 2020 13:41:01 +0000
-Message-ID: <56338.c658185983@nixpkgs.nixlore.dev>
-In-Reply-To: <56338@nixpkgs.nixlore.dev>
-References: <56338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WiP] gtk-doc: patch the on-line DocBook XSL paths to the local
+Date: Tue, 21 Jul 2020 22:25:22 +0000
+Message-ID: <56504.c662138079@nixpkgs.nixlore.dev>
+In-Reply-To: <56504@nixpkgs.nixlore.dev>
+References: <56504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56338#issuecomment-658185983
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56504#issuecomment-662138079
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important to me.
+Hello, I'm a bot and I thank you in the name of the community for your contributions.
 
-I read through the most recent comments here and with regards to
+Nixpkgs is a busy repository, and unfortunately sometimes PRs get left behind for too long. Nevertheless, we'd like to help committers reach the PRs that are still important. This PR has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-> To move forward I think it makes sense to create a list of 'features we want' 
+If this is still important to you and you'd like to remove the stale label, we ask that you leave a comment. Your comment can be as simple as "still important to me".  But there's a bit more you can do:
 
-Wouldn't the goal of the Vim/Neovim infrastructure in Nix be simply to make the necessary `runtimepath` adjustments to work with the native package solution that both editors nowadays offer? I'd personally consider anything above that a cherry on the cake thing. For example, it's nice if a plugin manager handles generating helptags for you, but every feature that is added needs to be tested and supported and once something is there it's hard to remove.
+If you received an approval by an unprivileged maintainer and you are just waiting for a merge, you can @ mention someone with merge permissions and ask them to help. You might be able to find someone relevant by using [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or via [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file). You can see if someone's a member of the [nixpkgs-committers](https://github.com/orgs/NixOS/teams/nixpkgs-committers) team, by hovering with the mouse over their username on the web interface, or by searching them directly on [the list](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 
-This is of course just my personal opinion but I'd focus on delivering the minimum functionality to make most plugins work and by work I mean Vim/Neovim are aware of the plugin, either by loading it as a `start` plugin or by making it available through `packadd` as an optional plugin. It's probably obvious that I don't know the full scope of what modern plugin managers do but it looks like [minpac](https://github.com/k-takata/minpac/blob/master/autoload/minpac/impl.vim) for example isn't doing a whole lot.
+If your PR wasn't reviewed at all, it might help to find someone who's perhaps a user of the package or module you are changing, or alternatively, ask once more for a review by the maintainer of the package/module this is about. If you don't know any, you can use [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) to find someone who touched the relevant files in the past.
 
-I hope I don't come across as ignorant of all of the work put into the ecosystem here and all the posts written on this topic, I'm infinitely thankful for all the work that's been done on Vim/Neovim in Nix
+If your PR has had reviews and nevertheless got stale, make sure you've responded to all of the reviewer's requests / questions. Usually when PR authors show responsibility and dedication, reviewers (privileged or not) show dedication as well. If you've pushed a change, it's possible the reviewer wasn't notified about your push via email, so you can always [officially request them for a review](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/requesting-a-pull-request-review), or just @ mention them and say you've addressed their comments.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/), or more specifically, [at this thread](https://discourse.nixos.org/t/prs-in-distress/3604) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
