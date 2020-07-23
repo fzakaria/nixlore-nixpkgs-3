@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] terraform-compliance: init at v1.2.11
-Date: Thu, 23 Jul 2020 16:08:14 +0000
-Message-ID: <85322.merged.1595520494@nixpkgs.nixlore.dev>
-In-Reply-To: <85322@nixpkgs.nixlore.dev>
-References: <85322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plexamp: init
+Date: Thu, 23 Jul 2020 18:22:33 +0000
+Message-ID: <85408.c663160364@nixpkgs.nixlore.dev>
+In-Reply-To: <85408@nixpkgs.nixlore.dev>
+References: <85408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85322
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85408#issuecomment-663160364
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b30286c4151c4a055cf4383cff920023eb1d95da.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/190
