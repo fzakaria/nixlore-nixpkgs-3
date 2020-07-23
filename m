@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: auto patch wheels with manylinux RPATH
-Date: Wed, 22 Jul 2020 23:21:58 +0000
-Message-ID: <78441.c662745636@nixpkgs.nixlore.dev>
-In-Reply-To: <78441@nixpkgs.nixlore.dev>
-References: <78441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1: Do not allow missing kernel modules in initrd
+Date: Thu, 23 Jul 2020 02:19:43 +0000
+Message-ID: <78430.c662787995@nixpkgs.nixlore.dev>
+In-Reply-To: <78430@nixpkgs.nixlore.dev>
+References: <78430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78441#issuecomment-662745636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78430#issuecomment-662787995
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
