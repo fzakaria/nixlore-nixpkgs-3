@@ -1,23 +1,92 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS RPi4 after reloading new config would still keep things from the installer config
-Date: Sat, 18 Jul 2020 10:33:24 +0000
-Message-ID: <73487.c660463055@nixpkgs.nixlore.dev>
-In-Reply-To: <73487@nixpkgs.nixlore.dev>
-References: <73487@nixpkgs.nixlore.dev>
+Subject: Re: sublime3: open new link does not work
+Date: Thu, 23 Jul 2020 12:08:02 +0000
+Message-ID: <73077.c662969771@nixpkgs.nixlore.dev>
+In-Reply-To: <73077@nixpkgs.nixlore.dev>
+References: <73077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73487#issuecomment-660463055
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73077#issuecomment-662969771
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+I am getting segfault with `libredirect` and `git --version` from different nixpkgs version:
+```nix
+let
+  nixpkgs-newer = import (fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/5717d9d2f7ca0662291910c52f1d7b95b568fec2.tar.gz";
+    sha256 = "17gxd2f622pyss3r6cjngdav6wzdbr31d7bqx9z2lawxg47mmk1l";
+  }) {};
+  nixpkgs-older = import (fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/b3251e04ee470c20f81e75d5a6080ba92dc7ed3f.tar.gz";
+    sha256 = "0hld390gb3q055sa7j1rzxl1hzaxgagc60vrqmkk8fnfpv813g75";
+  }) {};
+  inherit (nixpkgs-older) git;
+  inherit (nixpkgs-newer) libredirect;
+in
+nixpkgs-newer.runCommand "test" {
+  buildInputs = [ git ];
+} ''
+  env LD_PRELOAD=${libredirect}/lib/libredirect.so git --version
+  touch $out
+''
+```
+More self-contained version
+```nix
+let
+  nixpkgs-newer = import (fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/5717d9d2f7ca0662291910c52f1d7b95b568fec2.tar.gz";
+    sha256 = "17gxd2f622pyss3r6cjngdav6wzdbr31d7bqx9z2lawxg47mmk1l";
+  }) {};
+  nixpkgs-older = import (fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/b3251e04ee470c20f81e75d5a6080ba92dc7ed3f.tar.gz";
+    sha256 = "0hld390gb3q055sa7j1rzxl1hzaxgagc60vrqmkk8fnfpv813g75";
+  }) {};
+  inherit (nixpkgs-newer) libredirect;
+  git-test-c = nixpkgs-older.writeText "git-test.c" ''
+    /**
+     * Taken from git source code.
+     * Copyright: Git contributors
+     * SPDX-License-Identifier: GPL-2.0-only
+     */
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+    #include <errno.h>
+    #include <fcntl.h>
+    #include <unistd.h>
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+    /* if any standard file descriptor is missing open it to /dev/null */
+    void sanitize_stdfds(void) {
+        int fd = open("/dev/null", O_RDWR, 0);
+        while (fd != -1 && fd < 2) {
+            fd = dup(fd);
+        }
+        if (fd == -1) {
+            printf("open /dev/null or dup failed");
+        }
+        if (fd > 2) {
+            close(fd);
+        }
+    }
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+    int main(int argc, const char **argv) {
+        /*
+         * Always open file descriptors 0/1/2 to avoid clobbering files
+         * in die().  It also avoids messing up when the pipes are dup'ed
+         * onto stdin/stdout/stderr in the child processes we spawn.
+         */
+        sanitize_stdfds();
 
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+        return 0;
+    }
+  '';
+  git-test = nixpkgs-older.runCommandCC "git-test" {} ''
+    $CC -Wall -std=c99 -O3 ${git-test-c} -o $out
+  '';
+in
+nixpkgs-newer.runCommandCC "test" {} ''
+  env LD_PRELOAD=${libredirect}/lib/libredirect.so ${git-test}
+  touch $out
+''
+```
