@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivan: add full iconset
-Date: Mon, 20 Jul 2020 22:43:46 +0000
-Message-ID: <82903.c661398950@nixpkgs.nixlore.dev>
-In-Reply-To: <82903@nixpkgs.nixlore.dev>
-References: <82903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix GCC compilation on MacOS 10.15
+Date: Thu, 23 Jul 2020 10:30:24 +0000
+Message-ID: <82921.merged.1595500224@nixpkgs.nixlore.dev>
+In-Reply-To: <82921@nixpkgs.nixlore.dev>
+References: <82921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82903#issuecomment-661398950
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82921
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 Thanks! :alien:
+Merged into staging as 9f5d38e751faf189e7f4a94e5a2fb4fcecf5620c.
