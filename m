@@ -1,15 +1,119 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkg-config needs prefixes and wrappper like cc and binutils
-Date: Wed, 22 Jul 2020 09:42:23 +0000
-Message-ID: <86077.closed.1595410943@nixpkgs.nixlore.dev>
-In-Reply-To: <86077@nixpkgs.nixlore.dev>
-References: <86077@nixpkgs.nixlore.dev>
+Subject: Re: mongodb-compass: segmentation fault (core dumped)
+Date: Thu, 23 Jul 2020 06:36:16 +0000
+Message-ID: <86126.c662842282@nixpkgs.nixlore.dev>
+In-Reply-To: <86126@nixpkgs.nixlore.dev>
+References: <86126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86077
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86126#issuecomment-662842282
+X-GitHub-Login: emanueleperuffo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I don't have much time now to create a PR, but the following works (I've borrowed some things from the Slack package).
+
+```nix
+{ stdenv, fetchurl, dpkg
+, alsaLib, at-spi2-atk, at-spi2-core, atk, cairo, cups, curl, dbus, expat, fontconfig, freetype, glib
+, gnome2, gnome3, libnotify, libsecret, libuuid, libxcb, nspr, nss, systemd, xorg, wrapGAppsHook }:
+
+let
+  version = "1.21.2";
+
+  rpath = stdenv.lib.makeLibraryPath [
+    alsaLib
+    at-spi2-atk
+    at-spi2-core
+    atk
+    cairo
+    cups
+    curl
+    dbus
+    expat
+    fontconfig
+    freetype
+    glib
+    gnome2.GConf
+    gnome2.gdk_pixbuf
+    gnome3.gtk
+    gnome2.pango
+    libnotify
+    libsecret
+    libuuid
+    libxcb
+    nspr
+    nss
+    stdenv.cc.cc
+    systemd
+
+    xorg.libxkbfile
+    xorg.libX11
+    xorg.libXcomposite
+    xorg.libXcursor
+    xorg.libXdamage
+    xorg.libXext
+    xorg.libXfixes
+    xorg.libXi
+    xorg.libXrandr
+    xorg.libXrender
+    xorg.libXtst
+    xorg.libXScrnSaver
+  ] + ":${stdenv.cc.cc.lib}/lib64";
+
+  src =
+    if stdenv.hostPlatform.system == "x86_64-linux" then
+      fetchurl {
+        url = "https://downloads.mongodb.com/compass/mongodb-compass_${version}_amd64.deb";
+        sha256 = "0cea6f1e3339e7eb184747e4de70b8494f03d3497f544b8b9ff2688cd89c16b0";
+      }
+    else
+      throw "MongoDB compass is not supported on ${stdenv.hostPlatform.system}";
+
+in stdenv.mkDerivation {
+  pname = "mongodb-compass";
+  inherit version;
+
+  inherit src;
+
+  buildInputs = [ dpkg wrapGAppsHook gnome3.gtk ];
+  dontUnpack = true;
+
+  buildCommand = ''
+    IFS=$'\n'
+
+    # The deb file contains a setuid binary, so 'dpkg -x' doesn't work here
+    dpkg --fsys-tarfile $src | tar --extract
+
+    mkdir -p $out
+    mv usr/* $out
+
+    # cp -av $out/usr/* $out
+    rm -rf $out/share/lintian
+
+    # The node_modules are bringing in non-linux files/dependencies
+    find $out -name "*.app" -exec rm -rf {} \; || true
+    find $out -name "*.dll" -delete
+    find $out -name "*.exe" -delete
+
+    # Otherwise it looks "suspicious"
+    chmod -R g-w $out
+
+    for file in `find $out -type f -perm /0111 -o -name \*.so\*`; do
+      echo "Manipulating file: $file"
+      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
+      patchelf --set-rpath ${rpath}:$out/lib/mongodb-compass "$file" || true
+    done
+
+    wrapGAppsHook $out/bin/mongodb-compass
+  '';
+
+  meta = with stdenv.lib; {
+    description = "The GUI for MongoDB";
+    homepage = "https://www.mongodb.com/products/compass";
+    license = licenses.unfree;
+    platforms = [ "x86_64-linux" ];
+  };
+}
+```
