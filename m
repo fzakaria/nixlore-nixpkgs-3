@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "puckipedia" <puckipedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: auto patch wheels with manylinux RPATH
-Date: Thu, 23 Jul 2020 07:27:10 +0000
-Message-ID: <78441.closed.1595489230@nixpkgs.nixlore.dev>
-In-Reply-To: <78441@nixpkgs.nixlore.dev>
-References: <78441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1: Do not allow missing kernel modules in initrd
+Date: Thu, 23 Jul 2020 21:58:08 +0000
+Message-ID: <78430.c663252631@nixpkgs.nixlore.dev>
+In-Reply-To: <78430@nixpkgs.nixlore.dev>
+References: <78430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78441
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78430#issuecomment-663252631
+X-GitHub-Login: puckipedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+one-line diff, still valid, tyvm
