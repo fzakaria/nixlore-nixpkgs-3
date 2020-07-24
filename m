@@ -1,17 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A function to compose overlays?
-Date: Wed, 01 Jul 2020 01:47:38 +0000
-Message-ID: <33258.c652138539@nixpkgs.nixlore.dev>
-In-Reply-To: <33258@nixpkgs.nixlore.dev>
-References: <33258@nixpkgs.nixlore.dev>
+Subject: Re: GHC on ARM platforms
+Date: Fri, 24 Jul 2020 13:14:36 +0000
+Message-ID: <33353.c663532406@nixpkgs.nixlore.dev>
+In-Reply-To: <33353@nixpkgs.nixlore.dev>
+References: <33353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33258#issuecomment-652138539
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33353#issuecomment-663532406
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Common idioms form a domain specific language. If people keep independently rediscovering and implementing their own helper functions (as linked above), that should be obvious and definitive evidence of the need for a library function.
-
-I think someone comfortable with it just needs to make the PR and get it merged. :)
+GHC 8.8.4 now builds on aarch64 via #66277 and 8.2.2 is relatively old, I'll close this
