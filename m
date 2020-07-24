@@ -1,15 +1,23 @@
-From: "r-k-b" <r-k-b@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Limited documentation on the dotnet/mono framework
-Date: Fri, 17 Jul 2020 23:49:00 +0000
-Message-ID: <28294.c660383952@nixpkgs.nixlore.dev>
-In-Reply-To: <28294@nixpkgs.nixlore.dev>
-References: <28294@nixpkgs.nixlore.dev>
+Subject: Re: SANE: BJNP discovery is blocked by default firewall rules
+Date: Fri, 24 Jul 2020 23:36:21 +0000
+Message-ID: <28406.c663773848@nixpkgs.nixlore.dev>
+In-Reply-To: <28406@nixpkgs.nixlore.dev>
+References: <28406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28294#issuecomment-660383952
-X-GitHub-Login: r-k-b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28406#issuecomment-663773848
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me; the kind of documentation I'm looking for would cover what to do with errors such as `MSB4242: The SDK resolver "Microsoft.DotNet.MSBuildSdkResolver" failed to run` and `You must add a reference to assembly netstandard, Version=2.0.0.0`
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
