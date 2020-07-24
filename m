@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overriding (Haskell) packages repeatedly is surprising and non-modular
-Date: Sun, 19 Jul 2020 16:19:47 +0000
-Message-ID: <25887.c660670817@nixpkgs.nixlore.dev>
-In-Reply-To: <25887@nixpkgs.nixlore.dev>
-References: <25887@nixpkgs.nixlore.dev>
+Subject: Re: Derivations using maven are not deterministic
+Date: Fri, 24 Jul 2020 02:45:44 +0000
+Message-ID: <25686.c663323876@nixpkgs.nixlore.dev>
+In-Reply-To: <25686@nixpkgs.nixlore.dev>
+References: <25686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25887#issuecomment-660670817
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25686#issuecomment-663323876
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-https://discourse.nixos.org/t/help-overriding-a-derivations-runtime-haskell-dependencies-reproducible-pinned-nix-file-included/8184/7
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
