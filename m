@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build wineWow by default
-Date: Thu, 09 Jul 2020 05:15:38 +0000
-Message-ID: <32435.c655905881@nixpkgs.nixlore.dev>
-In-Reply-To: <32435@nixpkgs.nixlore.dev>
-References: <32435@nixpkgs.nixlore.dev>
+Subject: Re: freeglut/Haskell problem
+Date: Fri, 24 Jul 2020 22:36:28 +0000
+Message-ID: <32280.c663760652@nixpkgs.nixlore.dev>
+In-Reply-To: <32280@nixpkgs.nixlore.dev>
+References: <32280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32435#issuecomment-655905881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32280#issuecomment-663760652
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
