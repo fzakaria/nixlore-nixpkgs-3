@@ -1,16 +1,28 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Configuration file formats for JSON, INI, YAML and TOML
-Date: Sat, 25 Jul 2020 19:49:55 +0000
-Message-ID: <75584.c663894177@nixpkgs.nixlore.dev>
-In-Reply-To: <75584@nixpkgs.nixlore.dev>
-References: <75584@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2020 20:29:03 +0000
+Message-ID: <75584.rc460443627@nixpkgs.nixlore.dev>
+In-Reply-To: <75584.patch.83b16885f526@nixpkgs.nixlore.dev>
+References: <75584@nixpkgs.nixlore.dev> <75584.patch.83b16885f526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#issuecomment-663894177
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#discussion_r460443627
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Took some time to finish writing the docs for this. Would love somebody to proof-read or tell me how they can be improved (cc @domenkozar since I know you're pretty good at writing docs!) (pic is updated to latest changes in https://github.com/NixOS/nixpkgs/commit/83b16885f526d6ab7b39e98159e2b48024f3238c):
-![Screen Shot 2020-07-29 at 18 25 43](https://user-images.githubusercontent.com/20525370/88826377-f908f680-d1c8-11ea-8611-338e999e7d2c.png)
+> diff --git a/nixos/doc/manual/development/settings-options.xml b/nixos/doc/manual/development/settings-options.xml
+> @@ -0,0 +1,169 @@
+> [...]
+> + <title>Options for Program Settings</title>
+> +
+> + <para>
+> +   Many programs have configuration files where program-specific settings can be declared. File formats can be separated into two categories:
+> +   <itemizedlist>
+> +     <listitem>
+> +       <para>
+> +         Nix-representable ones: These can trivially be mapped to a subset of Nix syntax. E.g. JSON is an example, since its values like <literal>{"foo":{"bar":10}}</literal> can be mapped directly to Nix: <literal>{ foo = { bar = 10; }; }</literal>. Other examples are INI, YAML and TOML. The following section explains the convention for these settings.
+
+It's really annoying that our xml formatter does not break lines.
+This is very hard to read on github.
