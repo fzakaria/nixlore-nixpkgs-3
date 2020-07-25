@@ -1,15 +1,30 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt5: 5.12.7 -> 5.14.2
-Date: Sat, 25 Jul 2020 02:09:04 +0000
-Message-ID: <84232.c663794424@nixpkgs.nixlore.dev>
-In-Reply-To: <84232@nixpkgs.nixlore.dev>
-References: <84232@nixpkgs.nixlore.dev>
+Subject: Re: firefox fails to build on latest master if compiled with a AMD EPYC 7401P CPU
+Date: Sat, 25 Jul 2020 09:40:28 +0000
+Message-ID: <84283.c663835058@nixpkgs.nixlore.dev>
+In-Reply-To: <84283@nixpkgs.nixlore.dev>
+References: <84283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84232#issuecomment-663794424
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84283#issuecomment-663835058
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went ahead and applied this work to 5.15 for the sake of using an updated qutebrowser, I haven't tested anything else so for now here is the [draft pr](https://github.com/petabyteboy/nixpkgs/pull/1).
+Does this problem reproduce with any other GCC build?
+
+Op vr 19 jun. 2020 om 00:22 schreef Florian Klink <notifications@github.com
+>:
+
+> I don't have access to the hardware anymore. Can anyone with it open a bug
+> report there?
+>
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/84283#issuecomment-646334812>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAE57JD4DJJ6SWI6FTLDRMTRXKHR7ANCNFSM4L7FXZKQ>
+> .
+>
