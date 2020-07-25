@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Configuration file formats for JSON, INI, YAML and TOML
-Date: Sat, 25 Jul 2020 20:35:31 +0000
-Message-ID: <75584.rc460444202@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2020 20:56:37 +0000
+Message-ID: <75584.rc460445925@nixpkgs.nixlore.dev>
 In-Reply-To: <75584.rc460443627@nixpkgs.nixlore.dev>
 References: <75584@nixpkgs.nixlore.dev> <75584.rc460443627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#discussion_r460444202
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#discussion_r460445925
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       <para>
 > +         Nix-representable ones: These can trivially be mapped to a subset of Nix syntax. E.g. JSON is an example, since its values like <literal>{"foo":{"bar":10}}</literal> can be mapped directly to Nix: <literal>{ foo = { bar = 10; }; }</literal>. Other examples are INI, YAML and TOML. The following section explains the convention for these settings.
 
-Oh good point. I could introduce manual line breaks, but those get annoying quickly when the text needs changes.
+This is [intentional](https://github.com/NixOS/nixpkgs/pull/68181) since hard wrapping breaks diffs. On the other hand, it is easy to enable soft wrapping using an user style. I recommend https://github.com/StylishThemes/GitHub-code-wrap.
