@@ -1,15 +1,15 @@
-From: "tshakah" <tshakah@users.noreply.github.com>
+From: "haslersn" <haslersn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell uses hobbled bash in user PATH
-Date: Thu, 18 Jun 2020 21:17:17 +0000
-Message-ID: <26427.c646310358@nixpkgs.nixlore.dev>
-In-Reply-To: <26427@nixpkgs.nixlore.dev>
-References: <26427@nixpkgs.nixlore.dev>
+Subject: Re: `ino` can't find boards.txt
+Date: Sat, 25 Jul 2020 17:50:58 +0000
+Message-ID: <26274.c663882634@nixpkgs.nixlore.dev>
+In-Reply-To: <26274@nixpkgs.nixlore.dev>
+References: <26274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26427#issuecomment-646310358
-X-GitHub-Login: tshakah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26274#issuecomment-663882634
+X-GitHub-Login: haslersn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just hit this as well whilst building an Elixir release - it is copying in the sandboxed bash path into all the generated files.
+This issue is still present.
