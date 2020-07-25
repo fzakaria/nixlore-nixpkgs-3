@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: in zsh with command-not-found, missing programs return null error
-Date: Fri, 24 Jul 2020 22:36:27 +0000
-Message-ID: <78568.c663760650@nixpkgs.nixlore.dev>
-In-Reply-To: <78568@nixpkgs.nixlore.dev>
-References: <78568@nixpkgs.nixlore.dev>
+Subject: Re: Cross compiling glibc for aarch64 on macOS fails
+Date: Sat, 25 Jul 2020 19:44:10 +0000
+Message-ID: <78590.c663893669@nixpkgs.nixlore.dev>
+In-Reply-To: <78590@nixpkgs.nixlore.dev>
+References: <78590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78568#issuecomment-663760650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78590#issuecomment-663893669
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
