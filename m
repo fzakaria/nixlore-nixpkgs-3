@@ -1,18 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zrythm: init at 0.8.252
-Date: Sat, 25 Jul 2020 14:54:26 +0000
-Message-ID: <85553.c663864423@nixpkgs.nixlore.dev>
-In-Reply-To: <85553@nixpkgs.nixlore.dev>
-References: <85553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: bootstrap from source
+Date: Sat, 25 Jul 2020 17:46:05 +0000
+Message-ID: <85542.c663882040@nixpkgs.nixlore.dev>
+In-Reply-To: <85542@nixpkgs.nixlore.dev>
+References: <85542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85553#issuecomment-663864423
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85542#issuecomment-663882040
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0x4A6F Thanks. 
-I changed the title, but I'd rather not ping anyone on this. 
-Zrythm itself is in alpha, and I have [many more PR's](https://github.com/NixOS/nixpkgs/pulls/magnetophon) that would be more useful in nixpkgs.
-It would be great if you could have a look!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-many-people-are-paid-to-work-on-nix-nixpkgs/8307/1
