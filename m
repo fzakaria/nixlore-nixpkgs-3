@@ -1,18 +1,27 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicad: link through /lib and /share from kicad.base
-Date: Fri, 24 Jul 2020 09:22:46 +0000
-Message-ID: <88923.c663442485@nixpkgs.nixlore.dev>
-In-Reply-To: <88923@nixpkgs.nixlore.dev>
-References: <88923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ocamlPackages.cohttp-async: init at 2.5.1
+Date: Sat, 25 Jul 2020 07:51:43 +0000
+Message-ID: <88886.rc460378674@nixpkgs.nixlore.dev>
+In-Reply-To: <88886.patch.91337f416945@nixpkgs.nixlore.dev>
+References: <88886@nixpkgs.nixlore.dev> <88886.patch.91337f416945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88923#issuecomment-663442485
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88886#discussion_r460378674
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trepetti i have no idea how those work, i suggest you try it out
+> diff --git a/pkgs/development/ocaml-modules/cohttp/async.nix b/pkgs/development/ocaml-modules/cohttp/async.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +else
+> +
+> +	buildDunePackage {
+> +		pname = "cohttp-async";
+> +		useDune2 = true;
+> +		inherit (cohttp) version src;
+> +
+> +		buildInputs = [ uri ppx_sexp_conv ];
 
-side note: with #93578 scripting support was disabled because wxPython broke
-TBD but presumably this will have some effect on our ability to enable kicad plugins
+`uri` should be propagated as well.
