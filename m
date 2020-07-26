@@ -1,15 +1,20 @@
-From: "codygman" <codygman@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl: quoted arguments in curlOpts don't work
-Date: Thu, 16 Jul 2020 23:08:32 +0000
-Message-ID: <41820.c659724938@nixpkgs.nixlore.dev>
-In-Reply-To: <41820@nixpkgs.nixlore.dev>
-References: <41820@nixpkgs.nixlore.dev>
+Subject: Re: NixOS AMI executes user data on restart
+Date: Sun, 26 Jul 2020 22:46:59 +0000
+Message-ID: <41826.c664049988@nixpkgs.nixlore.dev>
+In-Reply-To: <41826@nixpkgs.nixlore.dev>
+References: <41826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41820#issuecomment-659724938
-X-GitHub-Login: codygman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41826#issuecomment-664049988
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just had this need in svanderburg/node2nix#172. The file workaround worked, but it took a very very long time to find this issue.
+I confirmed that this is still an issue, by doing the following:
+
+1. Launched the NixOS AMI in us-east-1, setting the hostname in the instance userdata.
+2. ssh'd into the instance and edited /etc/nixos/configuration.nix to have a different hostname.
+3. Rebooted the instance.
+4. ssh'd back in, and observed that the hostname was unchanged. Moreover, /etc/nixos/configuration.nix was replaced with the one from the instance's userdata.
