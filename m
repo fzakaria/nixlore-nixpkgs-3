@@ -1,15 +1,15 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "psanford" <psanford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nixpkgs support warnings
-Date: Sat, 25 Jul 2020 17:18:55 +0000
-Message-ID: <77434.c663879414@nixpkgs.nixlore.dev>
-In-Reply-To: <77434@nixpkgs.nixlore.dev>
-References: <77434@nixpkgs.nixlore.dev>
+Subject: Re: Polkit popup appears after adjusting brightness in xfce
+Date: Sun, 26 Jul 2020 22:48:03 +0000
+Message-ID: <77485.c664050077@nixpkgs.nixlore.dev>
+In-Reply-To: <77485@nixpkgs.nixlore.dev>
+References: <77485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77434#issuecomment-663879414
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77485#issuecomment-664050077
+X-GitHub-Login: psanford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is still relevant and it would be great if a core contributor could review and possibly merge it.
+This also happens for me when I have auto dimming enabled after x minutes of idle. Is there a known work around?
