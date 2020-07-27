@@ -1,29 +1,25 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Configuration file formats for JSON, INI, YAML and TOML
-Date: Mon, 27 Jul 2020 07:37:52 +0000
-Message-ID: <75584.rc460700912@nixpkgs.nixlore.dev>
-In-Reply-To: <75584.rc460443627@nixpkgs.nixlore.dev>
-References: <75584@nixpkgs.nixlore.dev> <75584.rc460443627@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2020 13:01:55 +0000
+Message-ID: <75584.rc460872539@nixpkgs.nixlore.dev>
+In-Reply-To: <75584.patch.9df69cba054c@nixpkgs.nixlore.dev>
+References: <75584@nixpkgs.nixlore.dev> <75584.patch.9df69cba054c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#discussion_r460700912
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#discussion_r460872539
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/settings-options.xml b/nixos/doc/manual/development/settings-options.xml
-> @@ -0,0 +1,169 @@
-> [...]
-> + <title>Options for Program Settings</title>
-> +
-> + <para>
-> +   Many programs have configuration files where program-specific settings can be declared. File formats can be separated into two categories:
-> +   <itemizedlist>
-> +     <listitem>
-> +       <para>
-> +         Nix-representable ones: These can trivially be mapped to a subset of Nix syntax. E.g. JSON is an example, since its values like <literal>{"foo":{"bar":10}}</literal> can be mapped directly to Nix: <literal>{ foo = { bar = 10; }; }</literal>. Other examples are INI, YAML and TOML. The following section explains the convention for these settings.
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -48,8 +48,9 @@ rec {
+>      else if isAttrs    v then err "attrsets" v
+>      # functions can’t be printed of course
+>      else if isFunction v then err "functions" v
+> -    # let’s not talk about floats. There is no sensible `toString` for them.
+> -    else if isFloat    v then err "floats" v
+> +    # Floats currently can't be converted to precise strings,
+> +    # condition warning on nix version once this isn't a problem anymore
 
-Given that we're months away switching to readable documentation I wouldn't bother right now.
-
-I'd introduce line length limit so that it fits into a smaller screen.
+Could you cross-reference a Nix issue here?
