@@ -1,20 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.19 -> 8.0.20
-Date: Sun, 26 Jul 2020 07:50:27 +0000
-Message-ID: <87259.c663954451@nixpkgs.nixlore.dev>
-In-Reply-To: <87259@nixpkgs.nixlore.dev>
-References: <87259@nixpkgs.nixlore.dev>
+Subject: Re: gccemacs packaging
+Date: Mon, 27 Jul 2020 11:38:01 +0000
+Message-ID: <87400.c664345048@nixpkgs.nixlore.dev>
+In-Reply-To: <87400@nixpkgs.nixlore.dev>
+References: <87400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87259#issuecomment-663954451
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400#issuecomment-664345048
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only compat fixes:
+A few updates on this topic:
+- General build infrastructure support for AOT compilation has been added to nixpkgs: https://github.com/NixOS/nixpkgs/pull/93716.
+- Which means we're now AOT compiling if the native-comp branch is used.
+- This support is used in the overlay packaging.
+- A hydra jobset has been added for native packages.
 
-* https://dev.mysql.com/doc/relnotes/workbench/en/news-8-0-20.html
-* https://github.com/mysql/mysql-workbench/compare/8.0.19...8.0.20
-
-Previous bump: #82362
+@AndreaCorallo You may be especially interested to take a look at the Hydra jobset at https://hydra.nix-community.org/jobset/emacs-overlay/unstable-gcc-pkgs. It's probably the biggest test of native-comp that exists currently.
