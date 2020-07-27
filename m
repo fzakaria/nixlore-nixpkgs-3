@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing dependency for `calcurse` package: `oauth2client`
-Date: Mon, 27 Jul 2020 09:02:08 +0000
-Message-ID: <78751.c664216232@nixpkgs.nixlore.dev>
-In-Reply-To: <78751@nixpkgs.nixlore.dev>
-References: <78751@nixpkgs.nixlore.dev>
+Subject: Re: Package request: LBRY
+Date: Mon, 27 Jul 2020 11:02:07 +0000
+Message-ID: <78766.c664329196@nixpkgs.nixlore.dev>
+In-Reply-To: <78766@nixpkgs.nixlore.dev>
+References: <78766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78751#issuecomment-664216232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78766#issuecomment-664329196
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
