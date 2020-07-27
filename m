@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Configuration file formats for JSON, INI, YAML and TOML
-Date: Mon, 27 Jul 2020 19:15:06 +0000
-Message-ID: <75584.rc461111516@nixpkgs.nixlore.dev>
-In-Reply-To: <75584.rc461099835@nixpkgs.nixlore.dev>
-References: <75584@nixpkgs.nixlore.dev> <75584.rc461099835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quartus: init at 19.1.0.670
+Date: Mon, 27 Jul 2020 19:57:14 +0000
+Message-ID: <75561.c664606395@nixpkgs.nixlore.dev>
+In-Reply-To: <75561@nixpkgs.nixlore.dev>
+References: <75561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#discussion_r461111516
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75561#issuecomment-664606395
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/settings-options.xml b/nixos/doc/manual/development/settings-options.xml
-> @@ -0,0 +1,174 @@
-> [...]
-> + <title>Options for Program Settings</title>
-> +
-> + <para>
-> +   Many programs have configuration files where program-specific settings can be declared. File formats can be separated into two categories:
-> +   <itemizedlist>
-> +     <listitem>
-> +       <para>
-> +         Nix-representable ones: These can trivially be mapped to a subset of Nix syntax. E.g. JSON is an example, since its values like <literal>{"foo":{"bar":10}}</literal> can be mapped directly to Nix: <literal>{ foo = { bar = 10; }; }</literal>. Other examples are INI, YAML and TOML. The following section explains the convention for these settings.
-
-I didn't even know there could be a comma there! There isn't a convention I'm fairly certain, so I'll just leave it as is for now :)
+@meck I'm not currently planning to work on the eclipse integration. I haven't used eclispe before, and the instructions linked call for a very old version of eclipse that might be a lot of effort to get working.
