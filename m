@@ -1,19 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Configuration file formats for JSON, INI, YAML and TOML
-Date: Sat, 25 Jul 2020 23:44:47 +0000
-Message-ID: <75584.rc460457983@nixpkgs.nixlore.dev>
-In-Reply-To: <75584.rc388955005@nixpkgs.nixlore.dev>
-References: <75584@nixpkgs.nixlore.dev> <75584.rc388955005@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2020 07:37:52 +0000
+Message-ID: <75584.rc460700912@nixpkgs.nixlore.dev>
+In-Reply-To: <75584.rc460443627@nixpkgs.nixlore.dev>
+References: <75584@nixpkgs.nixlore.dev> <75584.rc460443627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#discussion_r460457983
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#discussion_r460700912
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/default.nix b/pkgs/pkgs-lib/default.nix
-> @@ -0,0 +1,6 @@
-> +{ lib, pkgs }: {
+> diff --git a/nixos/doc/manual/development/settings-options.xml b/nixos/doc/manual/development/settings-options.xml
+> @@ -0,0 +1,169 @@
+> [...]
+> + <title>Options for Program Settings</title>
+> +
+> + <para>
+> +   Many programs have configuration files where program-specific settings can be declared. File formats can be separated into two categories:
+> +   <itemizedlist>
+> +     <listitem>
+> +       <para>
+> +         Nix-representable ones: These can trivially be mapped to a subset of Nix syntax. E.g. JSON is an example, since its values like <literal>{"foo":{"bar":10}}</literal> can be mapped directly to Nix: <literal>{ foo = { bar = 10; }; }</literal>. Other examples are INI, YAML and TOML. The following section explains the convention for these settings.
 
-@Profpatsch Just added a docstring explaining pkgs-lib: https://github.com/NixOS/nixpkgs/pull/75584/files#diff-fa126a2182114f76a8e8df7ed256395d. Does that look good?
+Given that we're months away switching to readable documentation I wouldn't bother right now.
+
+I'd introduce line length limit so that it fits into a smaller screen.
