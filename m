@@ -1,27 +1,19 @@
 From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Configuration file formats for JSON, INI, YAML and TOML
-Date: Mon, 27 Jul 2020 18:53:22 +0000
-Message-ID: <75584.rc461099835@nixpkgs.nixlore.dev>
-In-Reply-To: <75584.patch.83b16885f526@nixpkgs.nixlore.dev>
-References: <75584@nixpkgs.nixlore.dev> <75584.patch.83b16885f526@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2020 18:59:07 +0000
+Message-ID: <75584.r456048632@nixpkgs.nixlore.dev>
+In-Reply-To: <75584@nixpkgs.nixlore.dev>
+References: <75584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#discussion_r461099835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#pullrequestreview-456048632
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/settings-options.xml b/nixos/doc/manual/development/settings-options.xml
-> @@ -0,0 +1,174 @@
-> [...]
-> + <title>Options for Program Settings</title>
-> +
-> + <para>
-> +   Many programs have configuration files where program-specific settings can be declared. File formats can be separated into two categories:
-> +   <itemizedlist>
-> +     <listitem>
-> +       <para>
-> +         Nix-representable ones: These can trivially be mapped to a subset of Nix syntax. E.g. JSON is an example, since its values like <literal>{"foo":{"bar":10}}</literal> can be mapped directly to Nix: <literal>{ foo = { bar = 10; }; }</literal>. Other examples are INI, YAML and TOML. The following section explains the convention for these settings.
+Approved.
 
-Super nit: is Oxford comma (or lack of) a convention in Nix docs: e.g. "INI, YAML, and TOML."?
+LGTM! I think the docs you've provided and example module are helpful. I'd be happy to be an early adopter of this package since my CoreRAD module already uses the settings attribute with a bespoke Nix -> JSON -> TOML conversion: https://github.com/NixOS/nixpkgs/pull/89781.
+
+Reviewed-by: mdlayher <mdlayher@users.noreply.github.com>
