@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XDG_DATA_DIRS not set on non-nixos linux installation
-Date: Tue, 28 Jul 2020 17:26:59 +0000
-Message-ID: <78822.c665172046@nixpkgs.nixlore.dev>
-In-Reply-To: <78822@nixpkgs.nixlore.dev>
-References: <78822@nixpkgs.nixlore.dev>
+Subject: Re: Firefox missing Narrate feature
+Date: Tue, 28 Jul 2020 18:27:31 +0000
+Message-ID: <78880.c665203527@nixpkgs.nixlore.dev>
+In-Reply-To: <78880@nixpkgs.nixlore.dev>
+References: <78880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78822#issuecomment-665172046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78880#issuecomment-665203527
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
