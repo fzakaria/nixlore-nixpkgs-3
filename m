@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Implement permittedUnfreePackages
-Date: Fri, 24 Jul 2020 15:41:38 +0000
-Message-ID: <55674.c663601534@nixpkgs.nixlore.dev>
-In-Reply-To: <55674@nixpkgs.nixlore.dev>
-References: <55674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-fhs-userenv: change to using bubblewrap over chrootenv
+Date: Tue, 28 Jul 2020 12:34:46 +0000
+Message-ID: <55973.c665013058@nixpkgs.nixlore.dev>
+In-Reply-To: <55973@nixpkgs.nixlore.dev>
+References: <55973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55674#issuecomment-663601534
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55973#issuecomment-665013058
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This function is still important to me!
+Rebased on top of nixos-unstable here: https://github.com/Atemu/nixpkgs/tree/chrootenv2bubblewrap
