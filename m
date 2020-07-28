@@ -1,23 +1,37 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: breeze icons missing in digikam, qt5ct
-Date: Tue, 28 Jul 2020 05:13:38 +0000
-Message-ID: <78225.c664781253@nixpkgs.nixlore.dev>
-In-Reply-To: <78225@nixpkgs.nixlore.dev>
-References: <78225@nixpkgs.nixlore.dev>
+Subject: Re: anki: upgrade to latest release
+Date: Tue, 28 Jul 2020 20:40:15 +0000
+Message-ID: <78449.c665271253@nixpkgs.nixlore.dev>
+In-Reply-To: <78449@nixpkgs.nixlore.dev>
+References: <78449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78225#issuecomment-664781253
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78449#issuecomment-665271253
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+> Speaking of which, can I somehow get Rust to tell me which path it's
+getting "Permission denied" on? By default it only prints a cryptic error
+message that is incredibly unhelpful.
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+Unfortunately not by default, the `std::io::Error` cannot allocate anything
+on the heap, so it is not allowed to allocate a `PathBuf`. If users want to
+have better error messages, they have to wrap std::io::Error for these
+cases.
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+On Tue, Jul 21, 2020 at 9:08 PM Atemu <notifications@github.com> wrote:
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+> Speaking of which, can I somehow get Rust to tell me which path it's
+> getting "Permission denied" on? By default it only prints a cryptic error
+> message that is incredibly unhelpful.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/78449#issuecomment-662051753>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAYB5ZVOAIVV4DFN45Y2FC3R4XRRLANCNFSM4KLNTASA>
+> .
+>
