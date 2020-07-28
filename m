@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox missing Narrate feature
-Date: Tue, 28 Jul 2020 18:27:31 +0000
-Message-ID: <78880.c665203527@nixpkgs.nixlore.dev>
-In-Reply-To: <78880@nixpkgs.nixlore.dev>
-References: <78880@nixpkgs.nixlore.dev>
+Subject: Re: Package MaryTTS
+Date: Tue, 28 Jul 2020 23:49:40 +0000
+Message-ID: <78919.c665351239@nixpkgs.nixlore.dev>
+In-Reply-To: <78919@nixpkgs.nixlore.dev>
+References: <78919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78880#issuecomment-665203527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78919#issuecomment-665351239
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
