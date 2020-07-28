@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "flyfloh" <flyfloh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg22: reproducible build
-Date: Mon, 27 Jul 2020 14:44:22 +0000
-Message-ID: <87908.c664440064@nixpkgs.nixlore.dev>
-In-Reply-To: <87908@nixpkgs.nixlore.dev>
-References: <87908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.mermaid-cli: init 8.4.8
+Date: Tue, 28 Jul 2020 12:18:44 +0000
+Message-ID: <87766.c665006197@nixpkgs.nixlore.dev>
+In-Reply-To: <87766@nixpkgs.nixlore.dev>
+References: <87766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87908#issuecomment-664440064
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87766#issuecomment-665006197
+X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For completeness: Debian has patched this issue quite a while ago, but somehow I never came across their patch. (They simply remove the defsincdate update from the Makefile). The Debian patch is referenced in #93937.
+I was looking for mermaid-cli in NixOS and found this PR. Is there anything that can be done to revive this PR? :-)
