@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: weird path issue with dockerTools.buildLayeredImage
-Date: Mon, 27 Jul 2020 21:02:07 +0000
-Message-ID: <78732.c664636666@nixpkgs.nixlore.dev>
-In-Reply-To: <78732@nixpkgs.nixlore.dev>
-References: <78732@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.imbalanced-learn requires scikit-learn>=0.22, fails to install
+Date: Tue, 28 Jul 2020 00:02:08 +0000
+Message-ID: <78788.c664699138@nixpkgs.nixlore.dev>
+In-Reply-To: <78788@nixpkgs.nixlore.dev>
+References: <78788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78732#issuecomment-664636666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78788#issuecomment-664699138
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
