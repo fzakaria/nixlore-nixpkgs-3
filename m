@@ -1,15 +1,23 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "Camsbury" <Camsbury@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No way to install/use a specific package version?
-Date: Mon, 20 Jul 2020 22:45:20 +0000
-Message-ID: <9682.c661400289@nixpkgs.nixlore.dev>
-In-Reply-To: <9682@nixpkgs.nixlore.dev>
-References: <9682@nixpkgs.nixlore.dev>
+Subject: Re: slock: cannot disable the out-of-memory killer for this process
+Date: Tue, 28 Jul 2020 15:42:56 +0000
+Message-ID: <9656.c665116519@nixpkgs.nixlore.dev>
+In-Reply-To: <9656@nixpkgs.nixlore.dev>
+References: <9656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9682#issuecomment-661400289
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9656#issuecomment-665116519
+X-GitHub-Login: Camsbury
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the explanation and kicking off the new issue @thomastjeffery, I appreciate it!
+How to get this working for the `xss-lock` config?
+```  security.wrappers.slock.source = "${pkgs.slock.out}/bin/slock";
+  programs.xss-lock = {
+    enable = true;
+    lockerCommand = "${pkgs.slock.out}/bin/slock"; # also tried pkgs.slock
+  };
+```
+
+I have `  security.wrappers.slock.source = "${pkgs.slock.out}/bin/slock";`, but still no luck.
