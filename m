@@ -1,19 +1,27 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] projectm: adopt, Qt{4->5}, {2->3}1.3, patch rpath, clean-up closure
-Date: Sun, 26 Jul 2020 14:42:51 +0000
-Message-ID: <82427.c663996760@nixpkgs.nixlore.dev>
-In-Reply-To: <82427@nixpkgs.nixlore.dev>
-References: <82427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scikit-survival: init at 0.11
+Date: Tue, 28 Jul 2020 08:55:16 +0000
+Message-ID: <82410.rc461424936@nixpkgs.nixlore.dev>
+In-Reply-To: <82410.patch.80748d278918@nixpkgs.nixlore.dev>
+References: <82410@nixpkgs.nixlore.dev> <82410.patch.80748d278918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82427#issuecomment-663996760
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#discussion_r461424936
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@revmischa
+> diff --git a/pkgs/development/python-modules/scikit-survival/default.nix b/pkgs/development/python-modules/scikit-survival/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  checkPhase = "
+> +    pytest tests/
+> +  ";
+> +
+> +  meta = with lib; {
+> +    description = "Survival analysis built on top of scikit-learn";
+> +    homepage = "https://github.com/sebp/scikit-survival";
+> +    license = licenses.gpl3;
 
-BTW `projectM` has an awesome attitude for open development and collaboration, this is a proper strategy to grow the community. I rarely saw this level of management of the community.
-
-If people can contribute upstream, they indeed often do or can be encouraged, but sometimes people who write in Nix configuration language did not know a penny in a particular language and a particular build system. Nixpkgs is just a good upstream testing ground of portability, for example, hard paths indeed definitely would be found by Nixpkgs community.
+`licenses.gpl3` is deprecated, consider using `licenses.gpl3Only` or `licenses.gpl3Plus`.
