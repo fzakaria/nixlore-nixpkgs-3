@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.imbalanced-learn requires scikit-learn>=0.22, fails to install
-Date: Tue, 28 Jul 2020 00:02:08 +0000
-Message-ID: <78788.c664699138@nixpkgs.nixlore.dev>
-In-Reply-To: <78788@nixpkgs.nixlore.dev>
-References: <78788@nixpkgs.nixlore.dev>
+Subject: Re: flatpak: Make the tests patch easier to update
+Date: Tue, 28 Jul 2020 02:55:13 +0000
+Message-ID: <78794.c664746040@nixpkgs.nixlore.dev>
+In-Reply-To: <78794@nixpkgs.nixlore.dev>
+References: <78794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78788#issuecomment-664699138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78794#issuecomment-664746040
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
