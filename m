@@ -1,27 +1,26 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Kinaan" <Kinaan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-maintenance-mode: init at 0.13.1
-Date: Mon, 20 Jul 2020 13:05:45 +0000
-Message-ID: <64520.c661027037@nixpkgs.nixlore.dev>
-In-Reply-To: <64520@nixpkgs.nixlore.dev>
-References: <64520@nixpkgs.nixlore.dev>
+Subject: Re: pyspark fails: `SyntaxError: invalid syntax`
+Date: Tue, 28 Jul 2020 11:03:21 +0000
+Message-ID: <64358.c664975944@nixpkgs.nixlore.dev>
+In-Reply-To: <64358@nixpkgs.nixlore.dev>
+References: <64358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64520#issuecomment-661027037
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64358#issuecomment-664975944
+X-GitHub-Login: Kinaan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for your contributions.
+This issue still exists. technical details
+```
+nix-shell -p nix-info --run "nix-info -m"
 
-Nixpkgs is a busy repository, and unfortunately sometimes PRs get left behind for too long. Nevertheless, we'd like to help committers reach the PRs that are still important. This PR has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-If this is still important to you and you'd like to remove the stale label, we ask that you leave a comment. Your comment can be as simple as "still important to me".  But there's a bit more you can do:
-
-If you received an approval by an unprivileged maintainer and you are just waiting for a merge, you can @ mention someone with merge permissions and ask them to help. You might be able to find someone relevant by using [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or via [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file). You can see if someone's a member of the [nixpkgs-committers](https://github.com/orgs/NixOS/teams/nixpkgs-committers) team, by hovering with the mouse over their username on the web interface, or by searching them directly on [the list](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-
-If your PR wasn't reviewed at all, it might help to find someone who's perhaps a user of the package or module you are changing, or alternatively, ask once more for a review by the maintainer of the package/module this is about. If you don't know any, you can use [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) to find someone who touched the relevant files in the past.
-
-If your PR has had reviews and nevertheless got stale, make sure you've responded to all of the reviewer's requests / questions. Usually when PR authors show responsibility and dedication, reviewers (privileged or not) show dedication as well. If you've pushed a change, it's possible the reviewer wasn't notified about your push via email, so you can always [officially request them for a review](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/requesting-a-pull-request-review), or just @ mention them and say you've addressed their comments.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/), or more specifically, [at this thread](https://discourse.nixos.org/t/prs-in-distress/3604) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 17.7.0, macOS 10.13.6`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(kinaankhan): `"nixpkgs-19.09pre182717.b58ada326aa"`
+ - nixpkgs: `/Users/<code dir>/external/nixpkgs/base/import.nix`
+```
