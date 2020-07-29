@@ -1,15 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "solna86" <solna86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Don't replace /etc in fhs-userenv
-Date: Tue, 28 Jul 2020 21:04:15 +0000
-Message-ID: <80457.c665281829@nixpkgs.nixlore.dev>
-In-Reply-To: <80457@nixpkgs.nixlore.dev>
-References: <80457@nixpkgs.nixlore.dev>
+Subject: Re: Startx displayManager doesn't pass xserverArgs to X
+Date: Wed, 29 Jul 2020 16:38:02 +0000
+Message-ID: <80198.c665772428@nixpkgs.nixlore.dev>
+In-Reply-To: <80198@nixpkgs.nixlore.dev>
+References: <80198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80457#issuecomment-665281829
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80198#issuecomment-665772428
+X-GitHub-Login: solna86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@glittershark please review.
+I'm experiencing a potentially related issue @xeji @Atemu?
+
+When using the default display manager, gpg does launch a X pinentry dialog. If I use `startx` it does use a curses pinentry, and it shouldn't.
+
+I have narrowed it down to `startx`, but I haven't found which environment variable is responsible for this.
