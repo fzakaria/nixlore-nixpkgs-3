@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package MaryTTS
-Date: Tue, 28 Jul 2020 23:49:40 +0000
-Message-ID: <78919.c665351239@nixpkgs.nixlore.dev>
-In-Reply-To: <78919@nixpkgs.nixlore.dev>
-References: <78919@nixpkgs.nixlore.dev>
+Subject: Re: rake: associated Gem is not exposed
+Date: Wed, 29 Jul 2020 00:49:40 +0000
+Message-ID: <78900.c665367404@nixpkgs.nixlore.dev>
+In-Reply-To: <78900@nixpkgs.nixlore.dev>
+References: <78900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78919#issuecomment-665351239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78900#issuecomment-665367404
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
