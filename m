@@ -1,15 +1,15 @@
-From: "goshatch" <goshatch@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localtimed fails to set time zone
-Date: Sun, 19 Jul 2020 20:45:04 +0000
-Message-ID: <68489.c660706264@nixpkgs.nixlore.dev>
-In-Reply-To: <68489@nixpkgs.nixlore.dev>
-References: <68489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmlsec: add library path to lt_dladdsearchdir
+Date: Wed, 29 Jul 2020 23:02:22 +0000
+Message-ID: <68488.merged.1596063742@nixpkgs.nixlore.dev>
+In-Reply-To: <68488@nixpkgs.nixlore.dev>
+References: <68488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68489#issuecomment-660706264
-X-GitHub-Login: goshatch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68488
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having the same issue. I've been told on IRC that the only way to set the timezone is by using the `time.timeZone` option in `/etc/nixos/configuration.nix`. This does work, but it would be great to actually be able to set the timezone based on location.
+Merged into master as c2ea7318bef4f50a6d1e07b54a479698ada1e7d4.
