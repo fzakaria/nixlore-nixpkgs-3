@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains rider: backend on .Net Core support
-Date: Tue, 28 Jul 2020 13:31:58 +0000
-Message-ID: <86227.c665042177@nixpkgs.nixlore.dev>
-In-Reply-To: <86227@nixpkgs.nixlore.dev>
-References: <86227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cinnamon.cinnamon-screensaver: init at 4.4.0
+Date: Wed, 29 Jul 2020 06:16:20 +0000
+Message-ID: <86069.c665455746@nixpkgs.nixlore.dev>
+In-Reply-To: <86069@nixpkgs.nixlore.dev>
+References: <86069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86227#issuecomment-665042177
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86069#issuecomment-665455746
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anything, that can be done to bring this PR forward?
-
-Figuring out why it works from a shell but not from an overlay so the fix can be used for Nix and NixOS setups might be a good start I believe ? Could not figure out the reason yet.
+4.6.0 seems out, so I'd have to update this
