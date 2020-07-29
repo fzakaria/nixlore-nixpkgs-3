@@ -1,15 +1,15 @@
-From: "caseyhoward" <caseyhoward@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 4 support
-Date: Tue, 28 Jul 2020 23:12:59 +0000
-Message-ID: <63720.c665340834@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 00:31:38 +0000
+Message-ID: <63720.c665362951@nixpkgs.nixlore.dev>
 In-Reply-To: <63720@nixpkgs.nixlore.dev>
 References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-665340834
-X-GitHub-Login: caseyhoward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-665362951
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this also. To work around it I delete the /boot/old directory whenever it fails.
+I have a PR #91295 that makes it actually clean up the boot partition when you `nixos-rebuild switch`, so that also might be helpful for this. Also, if people test it and write feedback on the PR that will probably help get it merged.
