@@ -1,23 +1,15 @@
-From: "solna86" <solna86@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Startx displayManager doesn't pass xserverArgs to X
-Date: Wed, 29 Jul 2020 17:27:35 +0000
-Message-ID: <80198.c665797657@nixpkgs.nixlore.dev>
-In-Reply-To: <80198@nixpkgs.nixlore.dev>
-References: <80198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Don't replace /etc in fhs-userenv
+Date: Wed, 29 Jul 2020 18:07:16 +0000
+Message-ID: <80457.c665816868@nixpkgs.nixlore.dev>
+In-Reply-To: <80457@nixpkgs.nixlore.dev>
+References: <80457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80198#issuecomment-665797657
-X-GitHub-Login: solna86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80457#issuecomment-665816868
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos Thanks. I don't use a desktop manager. I simply have `xserver.enable = true` and `xserver.windowManager.stumpwm.enable = true`.
-
-With those 2 options, everything is fine and I get the expected X pinentry. I guess the GTK3 flavor.
-
-When I also set `xserver.displayManager.startx.enable = true` in addition to those 2 options, I no longer get an X pinentry.
-
-Do you think the logic of GnuPG you pointed to is behind this issue? I would naively think `xserverCfg = config.services.xserver` should not change by enabling `startx`.
-
-Edit: I should also explain I'm starting X by running `startx`, and my `.xinitrc` just contains a line: `exec stumpwm`.
+not really familiar enough with the original reasoning here to confidently review.
