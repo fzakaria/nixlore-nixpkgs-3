@@ -1,27 +1,17 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/iwd: add `networks` and `interfaces` option
-Date: Wed, 29 Jul 2020 22:50:25 +0000
-Message-ID: <75800.rc462634546@nixpkgs.nixlore.dev>
-In-Reply-To: <75800.rc456798971@nixpkgs.nixlore.dev>
-References: <75800@nixpkgs.nixlore.dev> <75800.rc456798971@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 22:51:59 +0000
+Message-ID: <75800.c665970614@nixpkgs.nixlore.dev>
+In-Reply-To: <75800@nixpkgs.nixlore.dev>
+References: <75800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#discussion_r462634546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#issuecomment-665970614
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iwd/0001-agent-network_connect_psk-check-if-the-config-file-f.patch b/pkgs/os-specific/linux/iwd/0001-agent-network_connect_psk-check-if-the-config-file-f.patch
-> @@ -0,0 +1,59 @@
-> [...]
-> + 					"Operation not supported");
-> + }
-> +
-> ++struct l_dbus_message *dbus_error_file_is_a_nix_store_Path(struct l_dbus_message *msg, char *ssid)
-> ++{
-> ++	return l_dbus_message_new_error(msg, IWD_SERVICE ".NotSupportNixOS",
-> ++					"Cannot update SSID %s as it's configured in a file that points to a store path! Please update your NixOS config accordingly!", ssid);
-> ++}
+I'm using this for a while now (and others seem to do this as well). I'd wait a week now to check if folks experience regressions from the changes I pushed today, after that I'd consider this mergable.
 
-Fixed.
+cc @dtzWill @Mic92 @onny @bqv
