@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] real_time_config_quick_scan: init at unstable-2020-01-16
-Date: Thu, 30 Jul 2020 12:58:01 +0000
-Message-ID: <78998.merged.1596113881@nixpkgs.nixlore.dev>
-In-Reply-To: <78998@nixpkgs.nixlore.dev>
-References: <78998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] users-groups: add skel support via environment.etc.skel
+Date: Thu, 30 Jul 2020 19:13:13 +0000
+Message-ID: <78648.c666614360@nixpkgs.nixlore.dev>
+In-Reply-To: <78648@nixpkgs.nixlore.dev>
+References: <78648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78998
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78648#issuecomment-666614360
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4d5f9ff5ec38b9c15e78d1b7ca9764c9c47cf39.
+Don't see any chance of this getting merged, so see ya downstream fellas
