@@ -1,27 +1,34 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boot.loader.grub: add theme option
-Date: Thu, 30 Jul 2020 20:18:08 +0000
-Message-ID: <83678.rc463247166@nixpkgs.nixlore.dev>
-In-Reply-To: <83678.rc463215940@nixpkgs.nixlore.dev>
-References: <83678@nixpkgs.nixlore.dev> <83678.rc463215940@nixpkgs.nixlore.dev>
+Subject: Re: glibc-2.30 libraries link to glibc-2.27
+Date: Thu, 30 Jul 2020 20:37:58 +0000
+Message-ID: <84043.c666680554@nixpkgs.nixlore.dev>
+In-Reply-To: <84043@nixpkgs.nixlore.dev>
+References: <84043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83678#discussion_r463247166
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-666680554
+X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-> @@ -370,6 +373,28 @@ sub GrubFs {
-> [...]
-> +    rmtree("$bootPath/theme") or die "cannot clean up theme folder in $bootPath\n" if -e "$bootPath/theme";
-> +
-> +    if ($theme) {
-> +        # Copy theme
-> +        rcopy($theme, "$bootPath/theme") or die "cannot copy $theme to $bootPath\n";
-> +        $conf .= "
-> +            # Sets theme.
-> +            set theme=" . ($grubBoot->path eq "/" ? "" : $grubBoot->path) . "/theme/theme.txt
+I'm actually getting the exact same error with Ubuntu 18.04 when using `haskell-language-server`:
 
-Ah, then don't worry too much, even though the question still stands in a more global manner.
+```
+  Unexpected usage error
+  /nix/store/7p1v1b6ys9fydg5kdqvr5mpr8svhwf4p-glibc-2.31/lib/libpthread.so: symbol __write_nocancel
+  version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference
+```
+
+Except instead of pointing to a `libc` in the nix store, it points to the one installed by Ubuntu:
+
+```
+$ ldd $(nix-build nixpkgs.nix -A glibc)/lib/libpthread-2.31.so
+	linux-vdso.so.1 (0x00007ffca0dec000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f3ae3cee000)
+	/nix/store/7p1v1b6ys9fydg5kdqvr5mpr8svhwf4p-glibc-2.31/lib/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007f3ae40df000)
+```
+
+Sadly, running the `haskell-language-server-wrapper` from that shell doesn't fix the error.
+
+This sadly means that it not only happens to people running 19.09, but also people running other Linux OSes.
