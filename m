@@ -1,27 +1,36 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] cyrus_imapd: init at 3.0.11
-Date: Mon, 27 Jul 2020 03:02:05 +0000
-Message-ID: <64616.c664093670@nixpkgs.nixlore.dev>
-In-Reply-To: <64616@nixpkgs.nixlore.dev>
-References: <64616@nixpkgs.nixlore.dev>
+Subject: Re: Spotify + PulseAudio : No Sound
+Date: Thu, 30 Jul 2020 22:20:02 +0000
+Message-ID: <64686.c666740729@nixpkgs.nixlore.dev>
+In-Reply-To: <64686@nixpkgs.nixlore.dev>
+References: <64686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64616#issuecomment-664093670
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64686#issuecomment-666740729
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for your contributions.
+> @alexameen can you please re-test the issue on either release-20.03 and/or master? I'm a pretty heavy spotify user and I'm using pulseaudio by default on my laptop, so I'd be happy to debug this if it still exists :)
 
-Nixpkgs is a busy repository, and unfortunately sometimes PRs get left behind for too long. Nevertheless, we'd like to help committers reach the PRs that are still important. This PR has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+I'm just got the same issue on my NixOS system today. Spotify stuck at 0:00 and not showing up in pavucontrol. However this issue is specific to spotify. Everything else works fine with pulseaudio. More info:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.10, NixOS, 20.09pre236091.28fce082c8c (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200721_ff314f1`
+ - channels(root): `"nixos-20.09pre236419.a45f68ccac4, stable-20.03.2668.7c85b915892"`
+ - channels(skykanin): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-If this is still important to you and you'd like to remove the stale label, we ask that you leave a comment. Your comment can be as simple as "still important to me".  But there's a bit more you can do:
-
-If you received an approval by an unprivileged maintainer and you are just waiting for a merge, you can @ mention someone with merge permissions and ask them to help. You might be able to find someone relevant by using [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or via [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file). You can see if someone's a member of the [nixpkgs-committers](https://github.com/orgs/NixOS/teams/nixpkgs-committers) team, by hovering with the mouse over their username on the web interface, or by searching them directly on [the list](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-
-If your PR wasn't reviewed at all, it might help to find someone who's perhaps a user of the package or module you are changing, or alternatively, ask once more for a review by the maintainer of the package/module this is about. If you don't know any, you can use [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) to find someone who touched the relevant files in the past.
-
-If your PR has had reviews and nevertheless got stale, make sure you've responded to all of the reviewer's requests / questions. Usually when PR authors show responsibility and dedication, reviewers (privileged or not) show dedication as well. If you've pushed a change, it's possible the reviewer wasn't notified about your push via email, so you can always [officially request them for a review](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/requesting-a-pull-request-review), or just @ mention them and say you've addressed their comments.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/), or more specifically, [at this thread](https://discourse.nixos.org/t/prs-in-distress/3604) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+My pulseaudio setup:
+```
+hardware = {
+  pulseaudio = {
+    enable = true;
+    support32Bit = true;
+    package = pkgs.pulseaudioFull;
+  };
+};
+```
