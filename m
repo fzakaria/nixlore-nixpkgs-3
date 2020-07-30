@@ -1,29 +1,23 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-sync-readme: init at 1.0
-Date: Sun, 19 Jul 2020 15:54:39 +0000
-Message-ID: <68670.r451143248@nixpkgs.nixlore.dev>
-In-Reply-To: <68670@nixpkgs.nixlore.dev>
-References: <68670@nixpkgs.nixlore.dev>
+Subject: Re: Rust Cross-Compiler doesn't build
+Date: Thu, 30 Jul 2020 12:54:04 +0000
+Message-ID: <68804.c666346286@nixpkgs.nixlore.dev>
+In-Reply-To: <68804@nixpkgs.nixlore.dev>
+References: <68804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68670#pullrequestreview-451143248
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68804#issuecomment-666346286
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on linux x86_64
-- [x] executables tested on linux x86_64
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [ ] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] phases are respected
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-One point:
-1. would suggest placing this in `pkgs/development/tools/rust/cargo-sync-readme`
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
