@@ -1,24 +1,15 @@
-From: "Lqp1" <Lqp1@users.noreply.github.com>
+From: "cybercussion" <cybercussion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should nixos-rebuild switch --upgrade update all channels?
-Date: Sat, 25 Jul 2020 09:23:22 +0000
-Message-ID: <44360.c663833503@nixpkgs.nixlore.dev>
-In-Reply-To: <44360@nixpkgs.nixlore.dev>
-References: <44360@nixpkgs.nixlore.dev>
+Subject: Re: teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
+Date: Thu, 30 Jul 2020 17:35:49 +0000
+Message-ID: <44307.c666550075@nixpkgs.nixlore.dev>
+In-Reply-To: <44307@nixpkgs.nixlore.dev>
+References: <44307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44360#issuecomment-663833503
-X-GitHub-Login: Lqp1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307#issuecomment-666550075
+X-GitHub-Login: cybercussion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-
-I was a bit surprised with this too.
-I use mainly stable channel, but use also 1 package from unstable channel (for syncthing) on my home box. I enabled auto updates and noticed this particulier package was never upgraded, and finally had a version bellow the stable one (because I explicitely asked for unstable).
-
-Maybe this should be futher documented or we should have an option in auto update feature to refresh all channels?
-
-Or did anyone find a workaround for this?
-
-Thanks
+Located config in `/etc/systemd/system/teamviewerd.service` on my pi 4, but mine has a PIDFile reference to `/var/run/teamviewer.pid` and my ExecStart was `/opt/teamviewer/tv_bin/teamviewerd -d`
