@@ -1,46 +1,23 @@
-From: "Abdillah" <Abdillah@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos android sdk license
-Date: Thu, 23 Jul 2020 03:39:05 +0000
-Message-ID: <23910.c662803647@nixpkgs.nixlore.dev>
-In-Reply-To: <23910@nixpkgs.nixlore.dev>
-References: <23910@nixpkgs.nixlore.dev>
+Subject: Re: Graphical applications do not use Ubuntu's gtk theme correctly
+Date: Thu, 30 Jul 2020 03:51:35 +0000
+Message-ID: <24006.c666082013@nixpkgs.nixlore.dev>
+In-Reply-To: <24006@nixpkgs.nixlore.dev>
+References: <24006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23910#issuecomment-662803647
-X-GitHub-Login: Abdillah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24006#issuecomment-666082013
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'm halfway through setup an sdk with license accepted. The missing part would be the content of `licenses/` directory (I've copied @volth's comment and didn't work). But, you can copy the license fromanother machine.
-```
-{ pkgs ? import <nixpkgs> { 
-  config.android_sdk.accept_license = true;
-  overlays = [
-    (self: super: rec {
-      androidPkgs_5_0 = (super.androidenv.composeAndroidPackages {
-        platformVersions = [ "21" ];
-        abiVersions = [ "x86" "x86_64"];
-      });
-      androidsdk = androidPkgs_5_0.androidsdk.overrideAttrs (oldAttrs: {
-        installPhase = oldAttrs.installPhase + ''
-            mkdir -p "$out/licenses";
-            echo -e "\n8933bad161af4178b1185d1a37fbf41ea5269c55" > "$out/licenses/android-sdk-license";
-            echo -e "\n84831b9409646a918e30573bab4c9c91346d8abd" > "$out/licenses/android-sdk-preview-license";
-        '';
-      });
-    })
-  ];
-} }:
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-(pkgs.buildFHSUserEnv {
-  name = "android-sdk-env";
-  targetPkgs = pkgs: (with pkgs;
-    [
-      jdk
-      androidsdk
-      glibc
-    ]);
-  runScript = "bash";
-}).env
-```
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
