@@ -1,21 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "voobscout" <voobscout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grass: Fails to build with "MySQL includes directory [...] does not exist." on NixOS 19.09
-Date: Wed, 22 Jul 2020 18:24:25 +0000
-Message-ID: <72772.c662612107@nixpkgs.nixlore.dev>
-In-Reply-To: <72772@nixpkgs.nixlore.dev>
-References: <72772@nixpkgs.nixlore.dev>
+Subject: Re: virtualisation/containers.nix - Typo in param separator for systemd-nspawn "--capability" option
+Date: Thu, 30 Jul 2020 15:36:09 +0000
+Message-ID: <72585.closed.1596123369@nixpkgs.nixlore.dev>
+In-Reply-To: <72585@nixpkgs.nixlore.dev>
+References: <72585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72772#issuecomment-662612107
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72585
+X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Let's file a separate one for the runtime errors.
-
-Done:  #93664
-
-> Grass now builds successfully both on master and in release-19.09. There is still an error when running it, but that doesn't seem to be related to the build error?
-
-@bennofs Are/were you seeing the same error as described in #93664? If not, please file a separate issue.
+Closed.
