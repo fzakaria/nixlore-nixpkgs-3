@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Don't replace /etc in fhs-userenv
-Date: Thu, 30 Jul 2020 04:28:41 +0000
-Message-ID: <80457.rc462727501@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2020 04:30:09 +0000
+Message-ID: <80457.rc462727905@nixpkgs.nixlore.dev>
 In-Reply-To: <80457.rc460372260@nixpkgs.nixlore.dev>
 References: <80457@nixpkgs.nixlore.dev> <80457.rc460372260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80457#discussion_r462727501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80457#discussion_r462727905
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  # Compose /etc for the chroot environment
 > -  etcPkg = stdenv.mkDerivation {
 
-cc @vcunat @matthewbauer Any idea why this was added in the first place? Is there some impurity introduced if we keep the original `/etc`?
+Is this maybe needed on non-nixos distributions because `/etc/ld.so.conf` could mess with the build?
