@@ -1,28 +1,27 @@
-From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Modularize the firewall and nixify the rules
-Date: Tue, 28 Jul 2020 17:22:09 +0000
-Message-ID: <23181.c665169577@nixpkgs.nixlore.dev>
-In-Reply-To: <23181@nixpkgs.nixlore.dev>
-References: <23181@nixpkgs.nixlore.dev>
+Subject: Re: Wi-Fi fails to work when connman is enabled with networking.connman.enable = true.
+Date: Thu, 30 Jul 2020 10:59:21 +0000
+Message-ID: <23196.c666297936@nixpkgs.nixlore.dev>
+In-Reply-To: <23196@nixpkgs.nixlore.dev>
+References: <23196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23181#issuecomment-665169577
-X-GitHub-Login: alexanderkjeldaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23196#issuecomment-666297936
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the current `networking.firewall.allowedTCPPorts` firewall should be extended to support something similar to the AWS security groups configuration, see https://aws.amazon.com/blogs/aws/new-descriptions-for-security-group-rules/
+#56125 fixes the issue with `iwd` but the problem is still present with `wpa_supplicant`.
 
-I think the rules used on AWS is a reasonable abstraction, 
+I can open a new GitHub issue allright, but the problem on the latest stable **20.03** (fresh installation) is the same as described here with the same workaround https://github.com/NixOS/nixpkgs/issues/23196#issuecomment-392932006).
 
-Thus:
+If the problem has been fixed in unstable, unfortunately it does not make the situation any better for users that are on the stable channel.
 
-- Separate inbound and outbound rules.
-- Don't support `sourcePort` and `destinationPort` concepts.  Only support `port` which refers to the local port for both inbound and outbound rules.
-- Apply across all external interfaces.
-- Don't specify ipv4 or ipv6.  This should be derived from the syntax for the host/cidr.
+Also, AFAIU this does not even seem to be fixed in unstable, because `networking.wireless.enable` with no networks configured still relies on a `/etc/wpa_supplicant.conf` file 
 
-Anything more complex should use the mechanisms in issue #12940 or other mechanisms suggested in this thread.
+https://github.com/NixOS/nixpkgs/blob/0e623f14b645ce0e773efb700f10c28eb2b7d5fd/nixos/modules/services/networking/wpa_supplicant.nix#L7
 
-However, restricting access to a service based on CIDR *should not* be "advanced" as it's supported in typical cloud environments today.
+https://github.com/NixOS/nixpkgs/blob/0e623f14b645ce0e773efb700f10c28eb2b7d5fd/nixos/modules/services/networking/wpa_supplicant.nix#L28 
+
+that may or may not exist. In the case of connman, that file does not exist, which causes the wpa supplicant service to fail which causes connman to be unable to use wifi.
