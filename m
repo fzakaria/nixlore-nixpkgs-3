@@ -1,31 +1,35 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] iptables: switch from iptables-legacy to iptables-nftables-compat
-Date: Mon, 27 Jul 2020 20:04:19 +0000
-Message-ID: <81172.c664609848@nixpkgs.nixlore.dev>
-In-Reply-To: <81172@nixpkgs.nixlore.dev>
-References: <81172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swappy: Init at 1.2.1
+Date: Thu, 30 Jul 2020 21:16:50 +0000
+Message-ID: <81116.rc463276218@nixpkgs.nixlore.dev>
+In-Reply-To: <81116.patch.a04e96d9387a@nixpkgs.nixlore.dev>
+References: <81116@nixpkgs.nixlore.dev> <81116.patch.a04e96d9387a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#issuecomment-664609848
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81116#discussion_r463276218
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Is it possible to disable iptables-support in Systemd?
-> 
-> It might be easier to just use `iptables-switch` branch as nixpkgs.
+> diff --git a/pkgs/applications/misc/swappy/default.nix b/pkgs/applications/misc/swappy/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/jtheoof/swappy";
+> +    description = "A Wayland native snapshot editing tool, inspired by Snappy on macOS ";
+> +    license = stdenv.lib.licenses.mit;
+> +    maintainers = [ stdenv.lib.maintainers.matthiasbeyer ];
+> +    platforms = with stdenv.lib.platforms; linux;
 
-I tried to do this by adding
+personal preference:
+```suggestion
+  meta = stdenv.lib; {
+    homepage = "https://github.com/jtheoof/swappy";
+    description = "A Wayland native snapshot editing tool, inspired by Snappy on macOS ";
+    license = licenses.mit;
+    maintainers = [ maintainers.matthiasbeyer ];
+    platforms = with platforms; linux;
 ```
-let
-[...]
-  pkgs = import (builtins.fetchTarball {
-    name = "nixpkgs-iptables-switch";
-    url = "https://github.com/misuzu/nixpkgs/archive/iptables-switch.tar.gz";
-    sha256 = "15vfiq2480mx8f87dr26pk293xb1vxajc34m912zy69dh8xnwkb2";
-  }) { config = { allowUnfree = true; }; };
-```
-into my ``configuration.nix``. Unfortunately it seems that ``nixos-rebuild`` is going to rebuild every package on my system and after some hours some packages fail to compile :( Is there any binary cache I could use for this branch?
-
-Or is it possible to build systemd on NixOS without ``libiptc``?
