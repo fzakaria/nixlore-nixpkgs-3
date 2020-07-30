@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Startx displayManager doesn't pass xserverArgs to X
-Date: Wed, 29 Jul 2020 21:05:20 +0000
-Message-ID: <80198.c665927307@nixpkgs.nixlore.dev>
-In-Reply-To: <80198@nixpkgs.nixlore.dev>
-References: <80198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Don't replace /etc in fhs-userenv
+Date: Thu, 30 Jul 2020 04:28:41 +0000
+Message-ID: <80457.rc462727501@nixpkgs.nixlore.dev>
+In-Reply-To: <80457.rc460372260@nixpkgs.nixlore.dev>
+References: <80457@nixpkgs.nixlore.dev> <80457.rc460372260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80198#issuecomment-665927307
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80457#discussion_r462727501
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well done @solna86. I was always curios why did I have to set it in my `.xinitrc` while back on Arch I didn't need to. :clap: Thanks a lot!
+> diff --git a/pkgs/build-support/build-fhs-userenv/env.nix b/pkgs/build-support/build-fhs-userenv/env.nix
+> @@ -68,60 +68,10 @@ let
+>      ${profile}
+>    '';
+>  
+> -  # Compose /etc for the chroot environment
+> -  etcPkg = stdenv.mkDerivation {
+
+cc @vcunat @matthewbauer Any idea why this was added in the first place? Is there some impurity introduced if we keep the original `/etc`?
