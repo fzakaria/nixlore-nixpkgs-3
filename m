@@ -1,12 +1,12 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boot.loader.grub: add theme option
-Date: Thu, 30 Jul 2020 19:21:24 +0000
-Message-ID: <83678.rc463218169@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2020 19:25:52 +0000
+Message-ID: <83678.rc463220505@nixpkgs.nixlore.dev>
 In-Reply-To: <83678.rc449826735@nixpkgs.nixlore.dev>
 References: <83678@nixpkgs.nixlore.dev> <83678.rc449826735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83678#discussion_r463218169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83678#discussion_r463220505
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,13 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +         find( { wanted => sub { # TODO: recursive glob for *.pf2 in theme, rewrite path from $theme/(.*) to $1
 
-> The wanted function takes no arguments but rather does its work through a collection of variables.
-> 
->     `$File::Find::dir` is the current directory name,
->     `$_` is the current filename within that directory
->     `$File::Find::name` is the complete pathname to the file.
-> 
+~~Alternatively, could we instead leave it to the user to set `font` separately from `theme`?~~ **EDIT: no**
 
-https://perldoc.perl.org/File/Find.html#The-wanted-function
+It's not like it's a self-contained theme system anyway, which is why we have this hack.
 
-I believe you should be able to replace `$_` with `$File::Find::name` to fix the issue with files in subfolders.
+Having distinct options allows more customization in the end. The user would use `"${pkgs.nixos-grub-theme}/the/font.pf2"` as a value in that instance.
+
+Or am I missing something?
