@@ -1,29 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timezonemap: init at 0.4.5
-Date: Thu, 30 Jul 2020 18:24:45 +0000
-Message-ID: <84545.rc463188489@nixpkgs.nixlore.dev>
-In-Reply-To: <84545.patch.903f310795b5@nixpkgs.nixlore.dev>
-References: <84545@nixpkgs.nixlore.dev> <84545.patch.903f310795b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isolyzer: init at 1.3.0
+Date: Thu, 30 Jul 2020 18:29:58 +0000
+Message-ID: <84141.rc463191335@nixpkgs.nixlore.dev>
+In-Reply-To: <84141.patch.6b806a209772@nixpkgs.nixlore.dev>
+References: <84141@nixpkgs.nixlore.dev> <84141.patch.6b806a209772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84545#discussion_r463188489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84141#discussion_r463191335
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/timezonemap/default.nix b/pkgs/development/libraries/timezonemap/default.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/tools/cd-dvd/isolyzer/default.nix b/pkgs/tools/cd-dvd/isolyzer/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +  configureFlags = [
-> +    "CFLAGS=-Wno-error"
-> +    "--sysconfdir=/etc"
-> +    "--localstatedir=/var"
-> +  ];
+> +  src = fetchFromGitHub {
+> +    owner = "KBNLresearch";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1fysm05cz0z54apn1p889xhbgjnfwax6fngi05yij5qp2zxqghf9";
+> +  };
 > +
-> +  installFlags = [
-> +    "sysconfdir=\${out}/etc"
+> +  propagatedBuildInputs = with python3.pkgs; [ six ];
 
 ```suggestion
-    "sysconfdir=${placehoulder "out"}/etc"
+  propagatedBuildInputs = with python3.pkgs; [ setuptools six ];
 ```
