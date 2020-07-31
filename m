@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailnag: 1.3.0 -> 2.0.0
-Date: Thu, 30 Jul 2020 00:03:14 +0000
-Message-ID: <85979.c665992022@nixpkgs.nixlore.dev>
-In-Reply-To: <85979@nixpkgs.nixlore.dev>
-References: <85979@nixpkgs.nixlore.dev>
+Subject: Re: package request: Ryujinx
+Date: Fri, 31 Jul 2020 11:54:45 +0000
+Message-ID: <85684.c667082977@nixpkgs.nixlore.dev>
+In-Reply-To: <85684@nixpkgs.nixlore.dev>
+References: <85684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85979#issuecomment-665992022
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85684#issuecomment-667082977
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/issues-with-gnome-keyring-and-libsecret/8370/2
+I've packaged Ryujinx with #94329.
+Was able to fix the 
+`00:00:01.686 | Application Glib_UnhandledException: Unhandled exception caught: System.InvalidCastException: Unable to cast object of type 'OpenTK.Platform.X11.X11WindowInfo' to type 'OpenTK.Platform.Linux.LinuxWindowInfo'.` 
+problem by providing `libX11`. This also builds it from source, rather than using something like `steam-run`.
