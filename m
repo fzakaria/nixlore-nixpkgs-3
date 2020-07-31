@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wrapNeovim: consolidate makeWrapper arguments and more
-Date: Fri, 31 Jul 2020 08:33:14 +0000
-Message-ID: <88110.rc463478687@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2020 08:38:21 +0000
+Message-ID: <88110.rc463481017@nixpkgs.nixlore.dev>
 In-Reply-To: <88110.rc463202206@nixpkgs.nixlore.dev>
 References: <88110@nixpkgs.nixlore.dev> <88110.rc463202206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88110#discussion_r463478687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88110#discussion_r463481017
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ lib.optionals (configure != {}) [
 > +      "--set" "NVIM_SYSTEM_RPLUGIN_MANIFEST" "$out/rplugin.vim"
 
-> I'd appreciate if you tested new revisions of the PR :)
-
-You're right, I was mostly dealing with inspecting the `./result/bin/nvim` and I forgot just that :sweat_smile:.
+That's fixed now.
