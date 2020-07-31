@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] build-fhs-userenv: change to using bubblewrap over chrootenv
-Date: Fri, 31 Jul 2020 11:14:01 +0000
-Message-ID: <55973.c667068999@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2020 12:03:12 +0000
+Message-ID: <55973.c667085864@nixpkgs.nixlore.dev>
 In-Reply-To: <55973@nixpkgs.nixlore.dev>
 References: <55973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55973#issuecomment-667068999
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55973#issuecomment-667085864
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the compatibility is not 100% yet, perhaps we should limit bubblewrap use to the programs which are known to work first and move over the rest in later PRs.
-
-Making all of these work feels like too large of a scope to me.
+We could call it v2 and migrate everything to it and at some point delete the old version.
