@@ -1,36 +1,23 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway: Optimal NixOS integration
-Date: Sun, 19 Jul 2020 03:27:44 +0000
-Message-ID: <57602.c660579835@nixpkgs.nixlore.dev>
-In-Reply-To: <57602@nixpkgs.nixlore.dev>
-References: <57602@nixpkgs.nixlore.dev>
+Subject: Re: Preserving gpg-agent between user and sudo invocations
+Date: Fri, 31 Jul 2020 17:28:52 +0000
+Message-ID: <57779.c667242748@nixpkgs.nixlore.dev>
+In-Reply-To: <57779@nixpkgs.nixlore.dev>
+References: <57779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57602#issuecomment-660579835
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57779#issuecomment-667242748
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Has anyone gotten a different login manager than sddm working with sway? I am currently trying `lightdm` with the mini greeter, but I only get a black sceen with a cursor.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-I have been using lightdm with Sway successfully on `nixpkgs-unstable` and `20.03` channel with no problems whatsoever.
-I use the enso greeter if it's relevant.
-My keyring (gnome-keyring) gets automatically unlocked too.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-Excerpt from my config:
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-``` nix
-{
-  services.xserver.enable = true;
-  services.xserver.displayManager.defaultSession = "sway";
-  services.xserver.displayManager.lightdm = {
-    enable = true;
-    greeters.enso.enable = true;
-  };
-  services.xserver.libinput.enable = true;
-  services.xserver.layout = "us";
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
 
-  services.gnome3.gnome-keyring.enable = true;
-}
-```
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
