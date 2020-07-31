@@ -1,17 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.mermaid-cli: init 8.4.8
-Date: Tue, 28 Jul 2020 20:59:58 +0000
-Message-ID: <87766.r457008172@nixpkgs.nixlore.dev>
-In-Reply-To: <87766@nixpkgs.nixlore.dev>
-References: <87766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] accountsservice: add patch for upstream issue #55
+Date: Fri, 31 Jul 2020 06:44:34 +0000
+Message-ID: <87943.c666959048@nixpkgs.nixlore.dev>
+In-Reply-To: <87943@nixpkgs.nixlore.dev>
+References: <87943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87766#pullrequestreview-457008172
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87943#issuecomment-666959048
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+Why is this not on the 20.03 branch?  My GDM keeps crashing and after a lot of searching I found this after I had initially dismissed it because I thought it was fixed.
