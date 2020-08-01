@@ -1,15 +1,23 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.gtimelog: 0.9.1 -> unstable-2020-05-16
-Date: Mon, 27 Jul 2020 21:38:27 +0000
-Message-ID: <66332.c664651964@nixpkgs.nixlore.dev>
-In-Reply-To: <66332@nixpkgs.nixlore.dev>
-References: <66332@nixpkgs.nixlore.dev>
+Subject: Re: swapDevices.*.encrypted doesn't work
+Date: Sat, 01 Aug 2020 00:03:27 +0000
+Message-ID: <66406.c667432440@nixpkgs.nixlore.dev>
+In-Reply-To: <66406@nixpkgs.nixlore.dev>
+References: <66406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66332#issuecomment-664651964
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66406#issuecomment-667432440
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After nearly a year I have rebased my PR and updated it to the newest unstable version, because there is still no _real_ release.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
