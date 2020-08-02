@@ -1,15 +1,23 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Sat, 01 Aug 2020 17:10:55 +0000
-Message-ID: <79370.c667561069@nixpkgs.nixlore.dev>
-In-Reply-To: <79370@nixpkgs.nixlore.dev>
-References: <79370@nixpkgs.nixlore.dev>
+Subject: Re: tempita is broken
+Date: Sun, 02 Aug 2020 17:13:02 +0000
+Message-ID: <79207.c667700409@nixpkgs.nixlore.dev>
+In-Reply-To: <79207@nixpkgs.nixlore.dev>
+References: <79207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-667561069
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79207#issuecomment-667700409
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil worked with me yesterday to get this PR patched onto my `nixpkgs` install (I am running NixOS 20.09 on a Pinebook Pro). I used it to patch in a single `dtbo` file and it worked as expected applying only to the specific context I cared about.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
