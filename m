@@ -1,21 +1,17 @@
-From: "yungcheeze" <yungcheeze@users.noreply.github.com>
+From: "allgreed" <allgreed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: workrave: cannot change settings
-Date: Thu, 30 Jul 2020 14:46:20 +0000
-Message-ID: <56077.c666416779@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2020 12:27:11 +0000
+Message-ID: <56077.c667667909@nixpkgs.nixlore.dev>
 In-Reply-To: <56077@nixpkgs.nixlore.dev>
 References: <56077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56077#issuecomment-666416779
-X-GitHub-Login: yungcheeze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56077#issuecomment-667667909
+X-GitHub-Login: allgreed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This worked for me
+I'm wondering what would be a good solution to this - a Nixos module for workrave [that installs workrave and the dconf package] seams a bit like an overkill and doesn't solve the problem of non-persisting settings in other apps. On the other hand a documentation entry just doesn't feel right as in contributing to idiosyncratic Nixos magic. Would runtime dependency make any sense?
 
-```
-services.dbus.packages = [ pkgs.gnome3.dconf ];
-```
-
-https://github.com/NixOS/nixpkgs/issues/24333#issuecomment-289235108
+I'd happily do the work, yet have no idea what would be a sensible high-level approach to the task at hand. I'm still pretty new to the ecosystem, so would really appreciate a bit of guidance from someone with more nix experience ;)
