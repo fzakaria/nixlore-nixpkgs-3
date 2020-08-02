@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: General problems with environment variable wrappers
-Date: Mon, 20 Jul 2020 22:24:47 +0000
-Message-ID: <60260.c661382586@nixpkgs.nixlore.dev>
-In-Reply-To: <60260@nixpkgs.nixlore.dev>
-References: <60260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/virtualization: Options to add an extra disk in virtualbox VM
+Date: Sun, 02 Aug 2020 17:13:53 +0000
+Message-ID: <60246.merged.1596388433@nixpkgs.nixlore.dev>
+In-Reply-To: <60246@nixpkgs.nixlore.dev>
+References: <60246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-661382586
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60246
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/include-custom-environment-variable-into-wrapper/8229/2
+Merged into master as 3a512ab84ecea0e2b2a9fcb6666829692b943248.
