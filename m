@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/iwd: add `networks` and `interfaces` option
-Date: Sun, 02 Aug 2020 20:27:34 +0000
-Message-ID: <75800.rc464120021@nixpkgs.nixlore.dev>
-In-Reply-To: <75800.rc463915426@nixpkgs.nixlore.dev>
-References: <75800@nixpkgs.nixlore.dev> <75800.rc463915426@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2020 20:39:22 +0000
+Message-ID: <75800.rc464121155@nixpkgs.nixlore.dev>
+In-Reply-To: <75800.rc463917096@nixpkgs.nixlore.dev>
+References: <75800@nixpkgs.nixlore.dev> <75800.rc463917096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#discussion_r464120021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#discussion_r464121155
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
 > @@ -4,16 +4,142 @@ with lib;
 > [...]
-> +  options.networking.wireless.iwd = {
-> +    enable = mkEnableOption "iwd";
+> +  # https://iwd.wiki.kernel.org/networkconfigurationsettings
+> +  predefinedNetworks = flip mapAttrs cfg.networks (name: cfg: {
+> +    extension = determineType cfg;
 > +
-> +    interfaces = mkOption {
-> +      type = types.nullOr (types.listOf types.str);
-> +      example = [ "wlp2s0" ];
-> +      apply = x: if x == null then x else concatStringsSep " " x;
-> +      default = null;
+> +    # Cannot use the SSID here: the hex-encode is done at build-time, not eval time
+> +    # and several special chars in a file name would break `writeText`.
+> +    file = pkgs.writeText "ssid" (generators.toINI {} ({
+> +      Settings.AutoConnect = cfg.autoConnect;
 
-Imo making this an `attrsOf bool` instead isn't a big cost, and it would set a good sample for other modules.
-
-But also, a problem I haven't mentioned yet: `listOf` arguably breaks determinism of the module system, because it makes the order of elements depend on the order of module imports: Changing `imports = [ ./foo.nix ./bar.nix ];` doesn't have to evaluate to the same thing as `imports = [ ./bar.nix ./foo.nix ];` for `listOf` options. I previously had to fix a bug due to this with https://github.com/NixOS/nixpkgs/pull/77088.
-
-I think `listOf` should really only be used when it's a single list value that's assigned, e.g. `services.xserver.synaptics.buttonsMap`. And I actually plan to make an RFC to slowly deprecate `listOf` because of the problems I mentioned above.
+It's still possible to do this, which imo is even nicer since it doesn't rely on checking for Nix store symlinks: Write the list of files that were deployed declaratively to `/var/lib/iwd/.declarative-nixos-networks` after linking them. Then in the next `preStart`, remove all the files given in that list first.
