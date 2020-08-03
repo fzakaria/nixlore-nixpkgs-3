@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcowsay: Init at 1.5
-Date: Mon, 03 Aug 2020 00:13:02 +0000
-Message-ID: <79024.c667744041@nixpkgs.nixlore.dev>
-In-Reply-To: <79024@nixpkgs.nixlore.dev>
-References: <79024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sendgrid-python: init at 6.1.1
+Date: Mon, 03 Aug 2020 08:13:02 +0000
+Message-ID: <78649.c667878526@nixpkgs.nixlore.dev>
+In-Reply-To: <78649@nixpkgs.nixlore.dev>
+References: <78649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79024#issuecomment-667744041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78649#issuecomment-667878526
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
