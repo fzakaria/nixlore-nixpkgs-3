@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/iwd: add `networks` and `interfaces` option
-Date: Sun, 02 Aug 2020 20:39:22 +0000
-Message-ID: <75800.rc464121155@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2020 15:54:05 +0000
+Message-ID: <75800.rc464503872@nixpkgs.nixlore.dev>
 In-Reply-To: <75800.rc463917096@nixpkgs.nixlore.dev>
 References: <75800@nixpkgs.nixlore.dev> <75800.rc463917096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#discussion_r464121155
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#discussion_r464503872
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    file = pkgs.writeText "ssid" (generators.toINI {} ({
 > +      Settings.AutoConnect = cfg.autoConnect;
 
-It's still possible to do this, which imo is even nicer since it doesn't rely on checking for Nix store symlinks: Write the list of files that were deployed declaratively to `/var/lib/iwd/.declarative-nixos-networks` after linking them. Then in the next `preStart`, remove all the files given in that list first.
+I like the idea and will give it a try soon :)
