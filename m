@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "IslandUsurper" <IslandUsurper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acl2: build standard library as well
-Date: Sun, 02 Aug 2020 18:14:54 +0000
-Message-ID: <85903.merged.1596392094@nixpkgs.nixlore.dev>
-In-Reply-To: <85903@nixpkgs.nixlore.dev>
-References: <85903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP lbry: init at 0.44.0
+Date: Mon, 03 Aug 2020 13:20:04 +0000
+Message-ID: <85769.c668018682@nixpkgs.nixlore.dev>
+In-Reply-To: <85769@nixpkgs.nixlore.dev>
+References: <85769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85903
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85769#issuecomment-668018682
+X-GitHub-Login: IslandUsurper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee02ea68d42066bfed590b8849490b5881b09c85.
+I've gotten further now. ([Gist](https://gist.github.com/IslandUsurper/7874eb7b0e8d7568504402b4a6e43b01)) I followed the example of Slack in nixpkgs, another Electron app built from a .deb, and the app _runs_, but not well. For some reason it won't open the wallet headers I already had on my system before I switched to NixOS (which is why I'm keen on getting it in nixpkgs).
