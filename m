@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of binutils dependency in cctools
-Date: Mon, 03 Aug 2020 21:04:52 +0000
-Message-ID: <57173.c668241434@nixpkgs.nixlore.dev>
-In-Reply-To: <57173@nixpkgs.nixlore.dev>
-References: <57173@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container with user namespace enabled
+Date: Mon, 03 Aug 2020 21:05:02 +0000
+Message-ID: <57083.c668241508@nixpkgs.nixlore.dev>
+In-Reply-To: <57083@nixpkgs.nixlore.dev>
+References: <57083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57173#issuecomment-668241434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57083#issuecomment-668241508
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
