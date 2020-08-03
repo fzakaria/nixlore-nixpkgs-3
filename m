@@ -1,23 +1,82 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "stephane-rolland" <stephane-rolland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build during evaluation
-Date: Mon, 03 Aug 2020 21:05:02 +0000
-Message-ID: <29774.c668241502@nixpkgs.nixlore.dev>
-In-Reply-To: <29774@nixpkgs.nixlore.dev>
-References: <29774@nixpkgs.nixlore.dev>
+Subject: Re: Packaging up CLING (or dealing with multiple external sources in a single package)
+Date: Mon, 03 Aug 2020 23:16:59 +0000
+Message-ID: <29661.c668285987@nixpkgs.nixlore.dev>
+In-Reply-To: <29661@nixpkgs.nixlore.dev>
+References: <29661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29774#issuecomment-668241502
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29661#issuecomment-668285987
+X-GitHub-Login: stephane-rolland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+@veprbl Thanks, you're right: the error message appears much before the building ends on error.
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+The first error appears ca. 440 lines before the build eventually ends: [logs here](https://pastebin.com/3fEptT0g)
+There are two types of recurring errors, both seems related to `std::vector<llvm::StringRef>`
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+The most frequent is:
+`error: no matching function for call to 'std::vector<llvm::StringRef>::vector(std::vector<std::__cxx11::basic_string<char> >)'
+         uniques(uniqueEnumsInOrder(enums))`
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+This one appears repeatedly close to the end of the build:
+`error: conversion from 'vector<std::__cxx11::basic_string<char>>' to non-scalar type 'vector<llvm::StringRef>' requested`
 
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+On stackoverflow someone seem to have had a similar issue: https://stackoverflow.com/questions/46893355/llvm-build-error-due-to-no-matching-function . He says he had to switch from gcc 7.2.0 back to gcc 5.4.0 for compilation to succeed. That does not seem a viable solution.
+
+this is the nix expression used for nix-build:
+
+    with import <nixpkgs> {}; {
+
+    clingEnv = stdenv.mkDerivation rec {
+      name = "cling";
+
+     clingSrc = fetchFromGitHub {
+        owner = "root-project";
+        repo = "cling";
+        rev = "4b5ad54a0ab4a9d669cc416825832f96901d1774";
+        sha256 = "0dw1xf586iya5a1pd6vxl4larl2y8a9qxxv9h11qhlawp49csfwx";
+      };
+
+      clangSrc = fetchgit {
+        url = "http://root.cern.ch/git/clang.git";
+        rev = "58199aaa59e063e6386d5672178af1bfce184f2b"; # This is the head of the cling-patches branch
+        sha256 = "1qjhi7sjh0wv9p0z30k6xd7jchfl2312cy5fshm070vx6rvf4wqx";
+      };
+
+      llvmSrc = fetchgit {
+        url = "http://root.cern.ch/git/llvm.git";
+        rev = "3c8af5480a208e84dc6ffc24285611c15b51177b"; # head
+        sha256 = "0xnc6v53d7ddn0k2zfxhjy93fpfhlq37glxdck5ds7li212rgir0";
+       };
+
+      unpackPhase = ''
+        runHook preUnpack
+
+        cp -r "$llvmSrc/." .
+        chmod u+w ./tools
+        mkdir -p ./tools/cling && cp -r "$clingSrc/." ./tools/cling
+        mkdir -p ./tools/clang && cp -r "$clangSrc/." ./tools/clang
+
+        chmod -R u+w .
+
+        runHook postUnpack
+      '';
+
+      nativeBuildInputs = [ cmake makeWrapper python ];
+      buildInputs = [ libffi ];
+
+      cmakeFlags = [
+        "-DLLVM_ENABLE_FFI=ON"
+        "-DLLVM_ENABLE_RTTI=ON"
+        "-DLLVM_INSTALL_UTILS=ON"
+        "-DLLVM_ENABLE_ASSERTIONS=ON"
+      ];
+
+      postInstall = ''
+        wrapProgram $out/bin/cling --add-flags "-idirafter ${glibc.dev}/include"
+      '';
+    };
+    }
