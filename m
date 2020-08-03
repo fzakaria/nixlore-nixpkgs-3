@@ -1,25 +1,23 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inconsistent behavior from XDG
-Date: Wed, 03 Jun 2020 06:47:05 +0000
-Message-ID: <3033.c637993513@nixpkgs.nixlore.dev>
-In-Reply-To: <3033@nixpkgs.nixlore.dev>
-References: <3033@nixpkgs.nixlore.dev>
+Subject: Re: Running NixOS inside Docker
+Date: Mon, 03 Aug 2020 03:13:02 +0000
+Message-ID: <2878.c667780065@nixpkgs.nixlore.dev>
+In-Reply-To: <2878@nixpkgs.nixlore.dev>
+References: <2878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3033#issuecomment-637993513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2878#issuecomment-667780065
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-This has been automatically marked as stale because it has had no activity for 180 days.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-If this is still important to you, we ask that you leave a comment below. Your comment can be as simple as "still important to me". This lets people see that at least one person still cares about this. Someone will have to do this at most twice a year if there is no other activity.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-Here are suggestions that might help resolve this more quickly:
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
 
-1. Search for maintainers and people that previously touched the related code and @ mention them in a comment.
-2. Ask on the [NixOS Discourse](https://discourse.nixos.org/).
-3. Ask on the [#nixos channel](irc://irc.freenode.net/#nixos) on [irc.freenode.net](https://freenode.net).
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
