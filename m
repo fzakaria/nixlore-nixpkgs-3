@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xterm: Replace by nixos/xsession
-Date: Mon, 03 Aug 2020 21:04:31 +0000
-Message-ID: <68371.c668241277@nixpkgs.nixlore.dev>
-In-Reply-To: <68371@nixpkgs.nixlore.dev>
-References: <68371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: exclude all makeScope attributes from splicedPackagesWithXorg
+Date: Mon, 03 Aug 2020 21:04:35 +0000
+Message-ID: <68525.c668241317@nixpkgs.nixlore.dev>
+In-Reply-To: <68525@nixpkgs.nixlore.dev>
+References: <68525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68371#issuecomment-668241277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68525#issuecomment-668241317
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
