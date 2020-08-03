@@ -1,41 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki: upgrade to latest release
-Date: Thu, 30 Jul 2020 15:35:10 +0000
-Message-ID: <78449.c666464482@nixpkgs.nixlore.dev>
-In-Reply-To: <78449@nixpkgs.nixlore.dev>
-References: <78449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kapow: init at 1.5.10
+Date: Mon, 03 Aug 2020 21:04:33 +0000
+Message-ID: <78407.c668241295@nixpkgs.nixlore.dev>
+In-Reply-To: <78407@nixpkgs.nixlore.dev>
+References: <78407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78449#issuecomment-666464482
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78407#issuecomment-668241295
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How would I go about wrapping it in case I encounter something like this
-in the future? Can I even touch the part which prints the file errors?
+Hello, I'm a bot and I thank you in the name of the community for your contributions.
 
-No, this is the `Debug` or `Display` instance of `std::io::ErrorKind`.
+Nixpkgs is a busy repository, and unfortunately sometimes PRs get left behind for too long. Nevertheless, we'd like to help committers reach the PRs that are still important. This PR has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-There has to be other rust users that have solved this problem to some
-satisfaction. My best guess is wrapping `std::io::Error` into a struct/enum
-that is constructed using the path when applicable. It’s a rather invasive
-change that has to be threaded through the application code however.
+If this is still important to you and you'd like to remove the stale label, we ask that you leave a comment. Your comment can be as simple as "still important to me".  But there's a bit more you can do:
 
-On Wed, Jul 29, 2020 at 5:32 PM Atemu <notifications@github.com> wrote:
+If you received an approval by an unprivileged maintainer and you are just waiting for a merge, you can @ mention someone with merge permissions and ask them to help. You might be able to find someone relevant by using [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or via [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file). You can see if someone's a member of the [nixpkgs-committers](https://github.com/orgs/NixOS/teams/nixpkgs-committers) team, by hovering with the mouse over their username on the web interface, or by searching them directly on [the list](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 
-> I eventually found the culprits using lots of straceing and the rust
-> parts build sucessfully now. I haven't been able to build the whole program
-> to test their correctness yet however.
->
-> How would I go about wrapping it in case I encounter something like this
-> in the future? Can I even touch the part which prints the file errors?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/78449#issuecomment-665735931>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAYB5ZVHDQLMIAIES76KYALR6A6JVANCNFSM4KLNTASA>
-> .
->
+If your PR wasn't reviewed at all, it might help to find someone who's perhaps a user of the package or module you are changing, or alternatively, ask once more for a review by the maintainer of the package/module this is about. If you don't know any, you can use [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) to find someone who touched the relevant files in the past.
+
+If your PR has had reviews and nevertheless got stale, make sure you've responded to all of the reviewer's requests / questions. Usually when PR authors show responsibility and dedication, reviewers (privileged or not) show dedication as well. If you've pushed a change, it's possible the reviewer wasn't notified about your push via email, so you can always [officially request them for a review](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/requesting-a-pull-request-review), or just @ mention them and say you've addressed their comments.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/), or more specifically, [at this thread](https://discourse.nixos.org/t/prs-in-distress/3604) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
