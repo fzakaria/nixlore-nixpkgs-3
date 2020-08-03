@@ -1,15 +1,23 @@
-From: "ntruessel" <ntruessel@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Roccat Ryos Keyboard not Working During Early Boot
-Date: Sun, 02 Aug 2020 21:40:11 +0000
-Message-ID: <24557.c667728082@nixpkgs.nixlore.dev>
-In-Reply-To: <24557@nixpkgs.nixlore.dev>
-References: <24557@nixpkgs.nixlore.dev>
+Subject: Re: power management is not loaded in plasma 5
+Date: Mon, 03 Aug 2020 21:05:02 +0000
+Message-ID: <24563.c668241501@nixpkgs.nixlore.dev>
+In-Reply-To: <24563@nixpkgs.nixlore.dev>
+References: <24563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24557#issuecomment-667728082
-X-GitHub-Login: ntruessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24563#issuecomment-668241501
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not from my side, I'm no longer using NixOS :/
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
