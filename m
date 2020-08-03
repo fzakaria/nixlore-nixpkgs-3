@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Setup hook to make Exec= paths absolute in desktop files
-Date: Mon, 03 Aug 2020 21:04:34 +0000
-Message-ID: <68035.c668241303@nixpkgs.nixlore.dev>
-In-Reply-To: <68035@nixpkgs.nixlore.dev>
-References: <68035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] classicube: init at 1.0.7
+Date: Mon, 03 Aug 2020 21:04:35 +0000
+Message-ID: <67569.c668241315@nixpkgs.nixlore.dev>
+In-Reply-To: <67569@nixpkgs.nixlore.dev>
+References: <67569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68035#issuecomment-668241303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67569#issuecomment-668241315
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
