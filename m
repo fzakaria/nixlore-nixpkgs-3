@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: add authentication option
+Subject: Re: [PATCH 0/2] nixos/xterm: Replace by nixos/xsession
 Date: Mon, 03 Aug 2020 21:04:31 +0000
-Message-ID: <68353.c668241276@nixpkgs.nixlore.dev>
-In-Reply-To: <68353@nixpkgs.nixlore.dev>
-References: <68353@nixpkgs.nixlore.dev>
+Message-ID: <68371.c668241277@nixpkgs.nixlore.dev>
+In-Reply-To: <68371@nixpkgs.nixlore.dev>
+References: <68371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68353#issuecomment-668241276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68371#issuecomment-668241277
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
