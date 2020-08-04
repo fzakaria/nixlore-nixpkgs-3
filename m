@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Arduino: binaries installed through Boards Manager fail to run
-Date: Mon, 03 Aug 2020 18:27:58 +0000
-Message-ID: <73965.c668174622@nixpkgs.nixlore.dev>
-In-Reply-To: <73965@nixpkgs.nixlore.dev>
-References: <73965@nixpkgs.nixlore.dev>
+Subject: Re: Document how gtk themes and propagatedUserEnvPkgs work
+Date: Tue, 04 Aug 2020 00:29:11 +0000
+Message-ID: <73967.c668305388@nixpkgs.nixlore.dev>
+In-Reply-To: <73967@nixpkgs.nixlore.dev>
+References: <73967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73965#issuecomment-668174622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73967#issuecomment-668305388
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
