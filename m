@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] make-tarball: also check for licenses & versions
-Date: Mon, 03 Aug 2020 21:04:25 +0000
-Message-ID: <43718.c668241240@nixpkgs.nixlore.dev>
-In-Reply-To: <43718@nixpkgs.nixlore.dev>
-References: <43718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-staging: a release set for the staging branch
+Date: Tue, 04 Aug 2020 00:28:59 +0000
+Message-ID: <43618.c668305339@nixpkgs.nixlore.dev>
+In-Reply-To: <43618@nixpkgs.nixlore.dev>
+References: <43618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43718#issuecomment-668241240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43618#issuecomment-668305339
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
