@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove Python 3.5 for 20.09
-Date: Tue, 04 Aug 2020 11:38:46 +0000
-Message-ID: <79322.c668544931@nixpkgs.nixlore.dev>
-In-Reply-To: <79322@nixpkgs.nixlore.dev>
-References: <79322@nixpkgs.nixlore.dev>
+Subject: Re: Various basic PHP packages (needed for azuriom)
+Date: Tue, 04 Aug 2020 11:38:47 +0000
+Message-ID: <79270.c668544937@nixpkgs.nixlore.dev>
+In-Reply-To: <79270@nixpkgs.nixlore.dev>
+References: <79270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79322#issuecomment-668544931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79270#issuecomment-668544937
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
