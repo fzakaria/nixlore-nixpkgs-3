@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions/update-8
-Date: Fri, 31 Jul 2020 07:50:52 +0000
-Message-ID: <88843.c666986977@nixpkgs.nixlore.dev>
-In-Reply-To: <88843@nixpkgs.nixlore.dev>
-References: <88843@nixpkgs.nixlore.dev>
+Subject: Re: How to use Pipewire to replace PulseAudio?
+Date: Tue, 04 Aug 2020 07:24:07 +0000
+Message-ID: <88596.c668428608@nixpkgs.nixlore.dev>
+In-Reply-To: <88596@nixpkgs.nixlore.dev>
+References: <88596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88843#issuecomment-666986977
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88596#issuecomment-668428608
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for continuing to work on this, but do you mind squashing the intermediate bumps? Should only be the 2 extensions
+It seems the functionnality you want is implemented in PR #93725. With this module you wouldn't need to run programs through `pw-pulse`, etc.
