@@ -1,29 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/iwd: add `networks` and `interfaces` option
-Date: Mon, 03 Aug 2020 17:50:12 +0000
-Message-ID: <75800.rc464569764@nixpkgs.nixlore.dev>
-In-Reply-To: <75800.rc463915426@nixpkgs.nixlore.dev>
-References: <75800@nixpkgs.nixlore.dev> <75800.rc463915426@nixpkgs.nixlore.dev>
+Subject: Re: doc: python2 should not be used in examples
+Date: Tue, 04 Aug 2020 00:29:10 +0000
+Message-ID: <75837.c668305385@nixpkgs.nixlore.dev>
+In-Reply-To: <75837@nixpkgs.nixlore.dev>
+References: <75837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#discussion_r464569764
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75837#issuecomment-668305385
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
-> @@ -4,16 +4,142 @@ with lib;
-> [...]
-> +  options.networking.wireless.iwd = {
-> +    enable = mkEnableOption "iwd";
-> +
-> +    interfaces = mkOption {
-> +      type = types.nullOr (types.listOf types.str);
-> +      example = [ "wlp2s0" ];
-> +      apply = x: if x == null then x else concatStringsSep " " x;
-> +      default = null;
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-Usually the order doesn't matter yeah. But it still messes with determinism a bit, since flipping imports can lead to different final system derivations.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-Anyways, I have a plan for fixing these problems, let's leave this at `listOf str` for now then :)
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
