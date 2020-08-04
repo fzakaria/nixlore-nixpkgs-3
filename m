@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Casebox
-Date: Mon, 03 Aug 2020 18:27:59 +0000
-Message-ID: <79284.c668174627@nixpkgs.nixlore.dev>
-In-Reply-To: <79284@nixpkgs.nixlore.dev>
-References: <79284@nixpkgs.nixlore.dev>
+Subject: Re: CPack.STGZ_Header.sh.in should reference /bin/sh
+Date: Tue, 04 Aug 2020 00:29:09 +0000
+Message-ID: <79268.c668305383@nixpkgs.nixlore.dev>
+In-Reply-To: <79268@nixpkgs.nixlore.dev>
+References: <79268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79284#issuecomment-668174627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79268#issuecomment-668305383
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
