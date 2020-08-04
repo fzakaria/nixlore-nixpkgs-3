@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-config: 2019-04-15 -> 2020-05-04
-Date: Mon, 03 Aug 2020 00:40:42 +0000
-Message-ID: <87234.merged.1596415242@nixpkgs.nixlore.dev>
-In-Reply-To: <87234@nixpkgs.nixlore.dev>
-References: <87234@nixpkgs.nixlore.dev>
+Subject: Re: add huggingface's tokenizers Python library
+Date: Tue, 04 Aug 2020 21:40:44 +0000
+Message-ID: <87059.c668838979@nixpkgs.nixlore.dev>
+In-Reply-To: <87059@nixpkgs.nixlore.dev>
+References: <87059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87234
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87059#issuecomment-668838979
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c0b06ef319bf5c805d3b8bf381562e1124553226.
+Although the build is failing right now due to a problem with a dependency/platform interaction, -- please see #94682 for some partial diagnosis -- I believe `tokenizers`' python binding is already packaged as, e.g., `python38Packages.tokenizers`.  If I am right about what you are looking for, [python-modules/tokenizers/default.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/tokenizers/default.nix) may be of interest.
