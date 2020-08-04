@@ -1,26 +1,23 @@
-From: "Kinaan" <Kinaan@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyspark fails: `SyntaxError: invalid syntax`
-Date: Tue, 28 Jul 2020 11:03:21 +0000
-Message-ID: <64358.c664975944@nixpkgs.nixlore.dev>
-In-Reply-To: <64358@nixpkgs.nixlore.dev>
-References: <64358@nixpkgs.nixlore.dev>
+Subject: Re: Doc missing: Deprecation process
+Date: Tue, 04 Aug 2020 00:29:17 +0000
+Message-ID: <64296.c668305416@nixpkgs.nixlore.dev>
+In-Reply-To: <64296@nixpkgs.nixlore.dev>
+References: <64296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64358#issuecomment-664975944
-X-GitHub-Login: Kinaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64296#issuecomment-668305416
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue still exists. technical details
-```
-nix-shell -p nix-info --run "nix-info -m"
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
- - system: `"x86_64-darwin"`
- - host os: `Darwin 17.7.0, macOS 10.13.6`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.2.2`
- - channels(kinaankhan): `"nixpkgs-19.09pre182717.b58ada326aa"`
- - nixpkgs: `/Users/<code dir>/external/nixpkgs/base/import.nix`
-```
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
