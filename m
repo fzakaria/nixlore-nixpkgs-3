@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmake setup hook: Allow passing environment variables to cmake invocation
-Date: Tue, 04 Aug 2020 04:45:18 +0000
-Message-ID: <79302.c668376483@nixpkgs.nixlore.dev>
-In-Reply-To: <79302@nixpkgs.nixlore.dev>
-References: <79302@nixpkgs.nixlore.dev>
+Subject: Re: Error work systemd-sysctl service with kernel 5.5 and hardened profile
+Date: Tue, 04 Aug 2020 08:05:19 +0000
+Message-ID: <79294.c668448178@nixpkgs.nixlore.dev>
+In-Reply-To: <79294@nixpkgs.nixlore.dev>
+References: <79294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79302#issuecomment-668376483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79294#issuecomment-668448178
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
