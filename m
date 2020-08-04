@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [WIP] Add canon lasor printer driver. (CAPT Printer Driver for Linux)
-Date: Mon, 03 Aug 2020 21:04:08 +0000
-Message-ID: <65069.c668241098@nixpkgs.nixlore.dev>
-In-Reply-To: <65069@nixpkgs.nixlore.dev>
-References: <65069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix the vmWithBootloader attribute of nixos
+Date: Tue, 04 Aug 2020 00:29:00 +0000
+Message-ID: <65133.c668305346@nixpkgs.nixlore.dev>
+In-Reply-To: <65133@nixpkgs.nixlore.dev>
+References: <65133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65069#issuecomment-668241098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65133#issuecomment-668305346
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
