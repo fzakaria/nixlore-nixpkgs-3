@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Various basic PHP packages (needed for azuriom)
-Date: Tue, 04 Aug 2020 11:38:47 +0000
-Message-ID: <79270.c668544937@nixpkgs.nixlore.dev>
-In-Reply-To: <79270@nixpkgs.nixlore.dev>
-References: <79270@nixpkgs.nixlore.dev>
+Subject: Re: Remove NIX_CFLAGS_COMPILE where possible
+Date: Tue, 04 Aug 2020 17:07:09 +0000
+Message-ID: <79303.c668716442@nixpkgs.nixlore.dev>
+In-Reply-To: <79303@nixpkgs.nixlore.dev>
+References: <79303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79270#issuecomment-668544937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79303#issuecomment-668716442
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
