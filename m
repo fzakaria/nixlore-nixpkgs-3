@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Freeform modules
-Date: Wed, 05 Aug 2020 10:47:29 +0000
-Message-ID: <82743.r461514909@nixpkgs.nixlore.dev>
-In-Reply-To: <82743@nixpkgs.nixlore.dev>
-References: <82743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fixed apparmor module issue #26463
+Date: Wed, 05 Aug 2020 14:44:40 +0000
+Message-ID: <82659.c669235292@nixpkgs.nixlore.dev>
+In-Reply-To: <82659@nixpkgs.nixlore.dev>
+References: <82659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82743#pullrequestreview-461514909
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82659#issuecomment-669235292
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's almost there, just
- - docs suggestions
- - syntax sugar `freeformType` <-> `config._module.freeformType`
+Superceded by #93457
