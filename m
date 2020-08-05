@@ -1,15 +1,15 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mirakurun: init at 3.3.0
-Date: Wed, 05 Aug 2020 14:32:01 +0000
-Message-ID: <48740.c669228302@nixpkgs.nixlore.dev>
-In-Reply-To: <48740@nixpkgs.nixlore.dev>
-References: <48740@nixpkgs.nixlore.dev>
+Subject: Re: not enough disk space error during upgrading to 18.09 causes all historical builds unbootable
+Date: Wed, 05 Aug 2020 18:46:28 +0000
+Message-ID: <48793.c669394143@nixpkgs.nixlore.dev>
+In-Reply-To: <48793@nixpkgs.nixlore.dev>
+References: <48793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48740#issuecomment-669228302
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48793#issuecomment-669394143
+X-GitHub-Login: Zhen-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like `v4l-utils` is currently broken in `master`.
+I don't see this problem anymore. I don't know it is because of newer Linux kernel or NixOS 20.03
