@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mirakurun: init at 3.3.0
-Date: Tue, 04 Aug 2020 17:05:18 +0000
-Message-ID: <48740.rc465199426@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2020 13:37:29 +0000
+Message-ID: <48740.rc465732105@nixpkgs.nixlore.dev>
 In-Reply-To: <48740.rc465124111@nixpkgs.nixlore.dev>
 References: <48740@nixpkgs.nixlore.dev> <48740.rc465124111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48740#discussion_r465199426
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48740#discussion_r465732105
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        tunerSettings = mkOption {
 > +          type = with types; nullOr (listOf attrs);
 
-Maybe `listOf settingsFmt.type` would be okay though.
+It's now `settingsFmt.type`.
