@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add hledger-web service/ module
-Date: Wed, 05 Aug 2020 11:47:23 +0000
-Message-ID: <78096.c669147182@nixpkgs.nixlore.dev>
-In-Reply-To: <78096@nixpkgs.nixlore.dev>
-References: <78096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rofimoji: init
+Date: Wed, 05 Aug 2020 12:47:24 +0000
+Message-ID: <78110.c669172871@nixpkgs.nixlore.dev>
+In-Reply-To: <78110@nixpkgs.nixlore.dev>
+References: <78110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78096#issuecomment-669147182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78110#issuecomment-669172871
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
