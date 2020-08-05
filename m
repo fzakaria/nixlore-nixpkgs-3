@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aws-sam-cli 0.40.0 (NixOS unstable) fails to build Python projects
-Date: Tue, 04 Aug 2020 22:10:44 +0000
-Message-ID: <79379.c668849622@nixpkgs.nixlore.dev>
-In-Reply-To: <79379@nixpkgs.nixlore.dev>
-References: <79379@nixpkgs.nixlore.dev>
+Subject: Re: Cant build go package "hover" due to external lib
+Date: Wed, 05 Aug 2020 01:17:53 +0000
+Message-ID: <79394.c668915253@nixpkgs.nixlore.dev>
+In-Reply-To: <79394@nixpkgs.nixlore.dev>
+References: <79394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79379#issuecomment-668849622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79394#issuecomment-668915253
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
