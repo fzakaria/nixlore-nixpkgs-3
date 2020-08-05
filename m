@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alot: Use bundled theme files
-Date: Wed, 05 Aug 2020 04:55:30 +0000
-Message-ID: <85607.r461339276@nixpkgs.nixlore.dev>
-In-Reply-To: <85607@nixpkgs.nixlore.dev>
-References: <85607@nixpkgs.nixlore.dev>
+Subject: Re: Skype deb package 8.55.0.141 can't be downloaded (404)
+Date: Wed, 05 Aug 2020 18:37:39 +0000
+Message-ID: <85724.c669387244@nixpkgs.nixlore.dev>
+In-Reply-To: <85724@nixpkgs.nixlore.dev>
+References: <85724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85607#pullrequestreview-461339276
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85724#issuecomment-669387244
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/85607
-2 packages built:
-alot python37Packages.alot
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Is sthis still an issue after https://github.com/NixOS/nixpkgs/pull/86354?
