@@ -1,23 +1,18 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dbus-daemon expects a user "pulse", but it does not exist
-Date: Thu, 06 Aug 2020 17:47:06 +0000
-Message-ID: <79220.c670080468@nixpkgs.nixlore.dev>
-In-Reply-To: <79220@nixpkgs.nixlore.dev>
-References: <79220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] locate: Clarify mlocate warning message
+Date: Thu, 06 Aug 2020 19:58:04 +0000
+Message-ID: <79239.c670162154@nixpkgs.nixlore.dev>
+In-Reply-To: <79239@nixpkgs.nixlore.dev>
+References: <79239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79220#issuecomment-670080468
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79239#issuecomment-670162154
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+This has been pending for half a year and is a harmless merge.
+Can someone with permission do the final step?
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+Thanks!
