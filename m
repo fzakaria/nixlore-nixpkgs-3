@@ -1,29 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vvvvvv: init at 2.3-git-2020-11-22
-Date: Wed, 05 Aug 2020 05:19:59 +0000
-Message-ID: <79068.rc465478978@nixpkgs.nixlore.dev>
-In-Reply-To: <79068.patch.b9f98778d950@nixpkgs.nixlore.dev>
-References: <79068@nixpkgs.nixlore.dev> <79068.patch.b9f98778d950@nixpkgs.nixlore.dev>
+Subject: Re: libnsgif needs to be exposed for other packages (imv)
+Date: Thu, 06 Aug 2020 08:50:10 +0000
+Message-ID: <79503.c669800477@nixpkgs.nixlore.dev>
+In-Reply-To: <79503@nixpkgs.nixlore.dev>
+References: <79503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79068#discussion_r465478978
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79503#issuecomment-669800477
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/vvvvvv/default.nix b/pkgs/games/vvvvvv/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +    # the data file for the free Make and Play edition
-> +    url = https://thelettervsixtim.es/makeandplay/data.zip;
-> +    name = "mapdata.zip";
-> +    sha256 = "1q2pzscrglmwfgdl8yj300wymwskh51iq66l4xcd0qk0q3g3rbkg";
-> +  };
-> +
-> +  # if the user does not own the full game, build the Make and Play edition
-> +  flags = if fullGame then [] else [ "-DMAKEANDPLAY" ];
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-```suggestion
-  flags = lib.optionals fullGame [ "-DMAKEANDPLAY" ];
-```
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
