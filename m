@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libnsgif needs to be exposed for other packages (imv)
-Date: Thu, 06 Aug 2020 08:50:10 +0000
-Message-ID: <79503.c669800477@nixpkgs.nixlore.dev>
-In-Reply-To: <79503@nixpkgs.nixlore.dev>
-References: <79503@nixpkgs.nixlore.dev>
+Subject: Re: dbus-daemon expects a user "pulse", but it does not exist
+Date: Thu, 06 Aug 2020 17:47:06 +0000
+Message-ID: <79220.c670080468@nixpkgs.nixlore.dev>
+In-Reply-To: <79220@nixpkgs.nixlore.dev>
+References: <79220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79503#issuecomment-669800477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79220#issuecomment-670080468
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
