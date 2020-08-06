@@ -1,23 +1,27 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: evolution repeatedly prompts for password
-Date: Thu, 06 Aug 2020 22:36:50 +0000
-Message-ID: <79075.c670225154@nixpkgs.nixlore.dev>
-In-Reply-To: <79075@nixpkgs.nixlore.dev>
-References: <79075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve device-tree overlay support
+Date: Thu, 06 Aug 2020 23:49:48 +0000
+Message-ID: <79370.rc466744853@nixpkgs.nixlore.dev>
+In-Reply-To: <79370.rc463913272@nixpkgs.nixlore.dev>
+References: <79370@nixpkgs.nixlore.dev> <79370.rc463913272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79075#issuecomment-670225154
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#discussion_r466744853
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+> diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
+> @@ -38,14 +145,29 @@ in {
+> [...]
+> +              { name = "pps"; dtsFile = ./dts/pps.dts; }
+> +              { name = "spi";
+> +                dtsText = "...";
+> +              }
+> +              { name = "precompiled"; dtboFile = ./dtbos/example.dtbo; }
+> +            ]
+> +          '';
+> +          type = types.listOf overlayType;
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+Although I guess that makes establishing the order of the overlays more difficult.
