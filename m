@@ -1,17 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [python] ctypes.util.find_library should return full path to the library
-Date: Mon, 22 Jun 2020 06:42:37 +0000
-Message-ID: <7307.c647319201@nixpkgs.nixlore.dev>
-In-Reply-To: <7307@nixpkgs.nixlore.dev>
-References: <7307@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Live USB/DVD fails in UEFI mode
+Date: Thu, 06 Aug 2020 17:47:09 +0000
+Message-ID: <7132.c670080484@nixpkgs.nixlore.dev>
+In-Reply-To: <7132@nixpkgs.nixlore.dev>
+References: <7132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7307#issuecomment-647319201
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7132#issuecomment-670080484
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A downside is that when building a cache all buildInputs would become runtime dependencies because they're listed in the cache. Furthermore, ldconfig in python.buildEnv is only passed a list of caches.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-This is not actually an issue. `buildInputs` represents the runtime deps. Other build-time deps should be in `nativeBuildInputs` anyway.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
