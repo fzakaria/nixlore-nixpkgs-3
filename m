@@ -1,41 +1,23 @@
-From: "anka-213" <anka-213@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC fails because argument list created by nix is too long
-Date: Mon, 20 Jul 2020 18:35:15 +0000
-Message-ID: <41340.c661262216@nixpkgs.nixlore.dev>
-In-Reply-To: <41340@nixpkgs.nixlore.dev>
-References: <41340@nixpkgs.nixlore.dev>
+Subject: Re: fail2ban module configuration: Fatal: can't open lock file /run/xtables.lock: Read-only file system
+Date: Thu, 06 Aug 2020 22:36:51 +0000
+Message-ID: <41422.c670225157@nixpkgs.nixlore.dev>
+In-Reply-To: <41422@nixpkgs.nixlore.dev>
+References: <41422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-661262216
-X-GitHub-Login: anka-213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41422#issuecomment-670225157
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also running into this problem, with `gst_all_1.gst-plugins-bad` on darwin: https://hydra.nixos.org/build/123830272
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-```
-Sanity check compile stderr:
-/nix/store/jhfr9mqrjjc1nfjrnjwb8sl889aj8lj9-clang-wrapper-7.1.0/bin/clang: line 194: /nix/store/mgh4h96hhxgd1szm9zfy57pijh931vmx-clang-7.1.0/bin/clang: Argument list too long
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
------
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-meson.build:1:0: ERROR: Compiler clang can not compile programs.
-```
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
 
-I don't know if that is the problem, but PKG_CONFIG_PATH contains 142 items and 10706 characters.
-Every item is duplicated once, `sort -u | wc -l` gives back 71 items.
-
-`NIX_CFLAGS_COMPILE_FOR_BUILD` is 30330 characters and everything is included three times.
-
-I have not tried the script above yet, but I'm not sure if it will help, since it seems to filter other things.
-
----- 
-
-**Edit:** After trying the build in a nix-shell with `NIX_DBG=1`, I see that the total number of arguments that are passed is 1594, with a total of 77316 characters. I don't know what the limit is on mac. 
-
-The final argument list sent to `clang` has 5 copies of everything, so `sort -u` gives 210 arguments, instead of 1003 arguments (after merging paired arguments like `-iframework /nix/...` into single arguments).
-
-----
-
-**Edit 2:** The limit on my mac seems to be 262117 characters, so I don't know why it failed. I may be missing something.
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
