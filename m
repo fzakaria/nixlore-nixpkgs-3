@@ -1,16 +1,17 @@
-From: "ogroendal" <ogroendal@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack URL handler
-Date: Tue, 14 Jul 2020 13:13:19 +0000
-Message-ID: <18791.c658171487@nixpkgs.nixlore.dev>
-In-Reply-To: <18791@nixpkgs.nixlore.dev>
-References: <18791@nixpkgs.nixlore.dev>
+Subject: Re: Documentation for mkDerivation
+Date: Thu, 06 Aug 2020 00:58:41 +0000
+Message-ID: <18678.c669621350@nixpkgs.nixlore.dev>
+In-Reply-To: <18678@nixpkgs.nixlore.dev>
+References: <18678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18791#issuecomment-658171487
-X-GitHub-Login: ogroendal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18678#issuecomment-669621350
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue on Nixos 20.03, I installed the slack app (slack-black) directly in my configuration.nix
-@nh2  your suggestion with putting it in to the clipboard worked great for me.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/use-buildinputs-or-nativebuildinputs-for-nix-shell/8464/1
