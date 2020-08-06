@@ -1,35 +1,28 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve callPackage error message!
-Date: Thu, 30 Jul 2020 15:57:27 +0000
-Message-ID: <79877.c666485224@nixpkgs.nixlore.dev>
-In-Reply-To: <79877@nixpkgs.nixlore.dev>
-References: <79877@nixpkgs.nixlore.dev>
+Subject: Re: systemd: improve our downstream patch situation
+Date: Thu, 06 Aug 2020 09:25:31 +0000
+Message-ID: <80038.c669817951@nixpkgs.nixlore.dev>
+In-Reply-To: <80038@nixpkgs.nixlore.dev>
+References: <80038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-666485224
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80038#issuecomment-669817951
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builtins are relatively easy to add, so that might be a good idea. cc
-@edolstra
+FYI; I am currently running a systemd that only requires 1 patch in `path-util.h`: 
 
-On Tue, Jul 28, 2020 at 11:04 PM Silvan Mosberger <notifications@github.com>
-wrote:
+https://github.com/arianvp/server-optimised-nixos/blob/master/overlays/systemd.nix
 
-> @Profpatsch <https://github.com/Profpatsch> It's unfortunately not that
-> simple, because in the current code, no Nix builtin that would know the
-> scope of supported arguments is called. I think it might be possible if we
-> introduce a builtins.callFunctionIntersectingArgs f pkgs which would
-> behave like f (builtins.intersectAttrs (builtins.functionArgs f) pkgs),
-> but could support a better error message.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-665281821>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAYB5ZXXWEW245NLZPEFQVLR544N7ANCNFSM4KTNQRHQ>
-> .
->
+Biggest difference is that I install all systemd build outputs in their expected locations; and actually include _all_ systemd units by default:
+https://github.com/arianvp/server-optimised-nixos/blob/master/modules/systemd.nix#L251-L254
+
+I then disable the units I don't need in NixOS config:
+https://github.com/arianvp/server-optimised-nixos/blob/master/modules/stage-1.nix#L84-L114
+
+
+This is a slight inversion of what we have in NixOS; where we have an explicit allow-list; instead of just setting `enable = false` on units that are unused. But it leads to a cleaner approach that requires no patches to upstream's build system
+
+I'll see how usable this is in NixOS tree.
