@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dhcpd6.machines is broken
-Date: Fri, 07 Aug 2020 14:33:22 +0000
-Message-ID: <79576.c670547283@nixpkgs.nixlore.dev>
-In-Reply-To: <79576@nixpkgs.nixlore.dev>
-References: <79576@nixpkgs.nixlore.dev>
+Subject: Re: Open Stage Control
+Date: Fri, 07 Aug 2020 18:47:56 +0000
+Message-ID: <79637.c670658124@nixpkgs.nixlore.dev>
+In-Reply-To: <79637@nixpkgs.nixlore.dev>
+References: <79637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79576#issuecomment-670547283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79637#issuecomment-670658124
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
