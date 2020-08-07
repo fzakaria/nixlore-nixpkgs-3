@@ -1,12 +1,12 @@
 From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Fri, 07 Aug 2020 13:47:47 +0000
-Message-ID: <79370.rc467051498@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2020 13:52:12 +0000
+Message-ID: <79370.rc467054286@nixpkgs.nixlore.dev>
 In-Reply-To: <79370.rc463913272@nixpkgs.nixlore.dev>
 References: <79370@nixpkgs.nixlore.dev> <79370.rc463913272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#discussion_r467051498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#discussion_r467054286
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          '';
 > +          type = types.listOf overlayType;
 
-I think the order in which overlays are applied could matter - for example if I include `vendor.dtb`, which adds a device with some sensible defaults, and then `customization.dtb`, which overwrites some of these with my specific configuration.
-
-Though I have to admit I'm not actually doing this right now, but it's a use-case I could imagine. IMO it would be better to leave this as a list until the ordering issue mentioned above is figured out.
+I think the `name` attribute here is somewhat misleading, it doesn't specify anything about where the overlay is applied, or in what order. It's just an internal name given to the generated store path, so `attrsOf` is not the right type here.
