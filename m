@@ -1,27 +1,17 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Fri, 07 Aug 2020 14:08:48 +0000
-Message-ID: <79370.rc467063984@nixpkgs.nixlore.dev>
-In-Reply-To: <79370.rc463913272@nixpkgs.nixlore.dev>
-References: <79370@nixpkgs.nixlore.dev> <79370.rc463913272@nixpkgs.nixlore.dev>
+Subject: Re: CPack.STGZ_Header.sh.in should reference /bin/sh
+Date: Fri, 07 Aug 2020 14:14:07 +0000
+Message-ID: <79268.c670538429@nixpkgs.nixlore.dev>
+In-Reply-To: <79268@nixpkgs.nixlore.dev>
+References: <79268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#discussion_r467063984
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79268#issuecomment-670538429
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
-> @@ -38,14 +145,29 @@ in {
-> [...]
-> +              { name = "pps"; dtsFile = ./dts/pps.dts; }
-> +              { name = "spi";
-> +                dtsText = "...";
-> +              }
-> +              { name = "precompiled"; dtboFile = ./dtbos/example.dtbo; }
-> +            ]
-> +          '';
-> +          type = types.listOf overlayType;
+> I haven't had a chance to check whether it was fixed
 
-Good point, let's keep it as `listOf` for now with the added compatibility using `coercedTo`.
+I just checked and it has not been fixed.
