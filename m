@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Thu, 06 Aug 2020 23:54:18 +0000
-Message-ID: <79370.rc466746086@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2020 12:59:26 +0000
+Message-ID: <79370.rc467024303@nixpkgs.nixlore.dev>
 In-Reply-To: <79370.rc463913272@nixpkgs.nixlore.dev>
 References: <79370@nixpkgs.nixlore.dev> <79370.rc463913272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#discussion_r466746086
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#discussion_r467024303
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          '';
 > +          type = types.listOf overlayType;
 
-Hm true. I plan to make an RFC to deprecate `listOf` types (as good as possible) in favor of `attrsOf`. Ordering of values is one of the few things I haven't quite figured out yet.
+Looks good, thanks! I'll try to incorporate this and switch to `attrsOf` since the `name` is exactly `attr` name. Best to do it now rather than introducing another breaking change later.
