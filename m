@@ -1,34 +1,37 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Upgrade digikam: 6.2.0 -> 6.4.0
-Date: Sat, 08 Aug 2020 21:15:45 +0000
-Message-ID: <77581.c670974605@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2020 21:33:31 +0000
+Message-ID: <77581.c670976106@nixpkgs.nixlore.dev>
 In-Reply-To: <77581@nixpkgs.nixlore.dev>
 References: <77581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77581#issuecomment-670974605
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77581#issuecomment-670976106
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thinking out loud: I'm similarly interested in updating digiKam. I've tried building 7.0.0 and also ran into issues with cmake and exiv2:
-> 
-> ```
-> CMake Error at /nix/store/svp61b8162v6vfh4gk5a4bmxz4nbvy1z-exiv2-0.27.2-dev/lib/cmake/exiv2/exiv2Config.cmake:85 (message):
->   The imported target "exiv2-xmp" references the file
-> 
->      "/nix/store/svp61b8162v6vfh4gk5a4bmxz4nbvy1z-exiv2-0.27.2-dev/lib/libexiv2-xmp.a"
-> 
->   but this file does not exist.
-> ```
-> 
-> So it looks like it's looking for `/lib/libexiv2-xmp.a` inside `${exiv2.dev}`, but that file is actually present in the default `out` target, not the `dev` one. Not entirely sure how to resolve, but I'll poke at bit by bit over the coming days.
+Looks similar to the clang problem fixed in #33953
 
-Thanks for taking a look at this! I initially found this and totally forgot to post... 
+Taking the same approach with exiv2 yields the following patch to its `postInstall` script:
 
-Everything seems to be present but the `buildPhase` acts like it can’t find anything. 
-
-As far as I know, files in either `out` or `dev` should be fine, so I’m not sure what is going on with this one.
+```patch
+diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
+index 8a6dfd1983e..c22802f563d 100644
+--- a/pkgs/development/libraries/exiv2/default.nix
++++ b/pkgs/development/libraries/exiv2/default.nix
+@@ -106,6 +106,10 @@ stdenv.mkDerivation rec {
+       rm *
+       mv .exiv2 exiv2
+     )
++
++    # Ensure libs can be found
++    substituteInPlace $out/lib/cmake/exiv2/exiv2Config-release.cmake \
++          --replace "\''${_IMPORT_PREFIX}/lib/libexiv2" "$out/lib/libexiv2"
+   '';
  
-Interested to know if you or anybody else finds anything on this, though.
+   enableParallelBuilding = true;
+```
+
+After the above patch, digiKam *is* able to find exiv2... now to wait and see if it actually builds successfully... :)
