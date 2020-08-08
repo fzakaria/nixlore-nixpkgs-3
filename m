@@ -1,48 +1,23 @@
-From: "gagliani" <gagliani@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
-Date: Fri, 07 Aug 2020 17:28:48 +0000
-Message-ID: <44307.c670626210@nixpkgs.nixlore.dev>
-In-Reply-To: <44307@nixpkgs.nixlore.dev>
-References: <44307@nixpkgs.nixlore.dev>
+Subject: Re: Distribute `nixos-rebuild` with non-nixos nix distribution
+Date: Sat, 08 Aug 2020 18:11:37 +0000
+Message-ID: <44135.c670957734@nixpkgs.nixlore.dev>
+In-Reply-To: <44135@nixpkgs.nixlore.dev>
+References: <44135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307#issuecomment-670626210
-X-GitHub-Login: gagliani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44135#issuecomment-670957734
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed in teamviewerd.service   /var/run/teamviewerd.pid --> /run/teamviewerd.pid
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-[Unit]
-Description = TeamViewer remote control daemon
-After = network.target network-online.target dbus.service
-Wants = network-online.target
-Requires = dbus.service
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-[Service]
-Type = forking
-PIDFile = /run/teamviewerd.pid
-ExecStart = /opt/teamviewer/tv_bin/teamviewerd -d
-Restart = on-abort
-StartLimitInterval = 60
-StartLimitBurst = 10
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-[Install]
-WantedBy = multi-user.target
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
 
-[root@localhost ~]# systemctl start teamviewerd.service
-[root@localhost ~]# systemctl status teamviewerd.service
-● teamviewerd.service - TeamViewer remote control daemon
-   Loaded: loaded (/etc/systemd/system/teamviewerd.service; enabled; vendor preset: disabled)
-   Active: active (running) since Sex 2020-08-07 14:21:39 -03; 3s ago
-  Process: 6442 ExecStart=/opt/teamviewer/tv_bin/teamviewerd -d (code=exited, status=0/SUCCESS)
- Main PID: 6444 (teamviewerd)
-    Tasks: 16
-   Memory: 5.9M
-   CGroup: /system.slice/teamviewerd.service
-           └─6444 /opt/teamviewer/tv_bin/teamviewerd -d
-
-Ago 07 14:21:38 localhost.localdomain systemd[1]: Starting TeamViewer remote control daemon...
-Ago 07 14:21:39 localhost.localdomain systemd[1]: Started TeamViewer remote control daemon.
-[root@localhost ~]#
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
