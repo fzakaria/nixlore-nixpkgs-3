@@ -1,15 +1,26 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stdenv: make darwin builds reproducable
-Date: Sat, 08 Aug 2020 17:55:08 +0000
-Message-ID: <77632.c670956130@nixpkgs.nixlore.dev>
-In-Reply-To: <77632@nixpkgs.nixlore.dev>
-References: <77632@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade digikam: 6.2.0 -> 6.4.0
+Date: Sat, 08 Aug 2020 20:38:47 +0000
+Message-ID: <77581.c670971542@nixpkgs.nixlore.dev>
+In-Reply-To: <77581@nixpkgs.nixlore.dev>
+References: <77581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77632#issuecomment-670956130
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77581#issuecomment-670971542
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: Due to regressions in CMake 3.18, `CMAKE_OSX_ARCHITECTURES=x86_64` now causes problems for Linux builds. I've opened #94952 to see if it makes sense to set this only on Darwin, but I'm not familiar with the details and reasons here (maybe we want a unified set of flags for all platforms?). Feel free to voice your opinion in #94952 if you have time for a quick look. Thanks :)
+Thinking out loud: I'm similarly interested in updating digiKam. I've tried building 7.0.0 and also ran into issues with cmake and exiv2:
+
+```
+CMake Error at /nix/store/svp61b8162v6vfh4gk5a4bmxz4nbvy1z-exiv2-0.27.2-dev/lib/cmake/exiv2/exiv2Config.cmake:85 (message):
+  The imported target "exiv2-xmp" references the file
+
+     "/nix/store/svp61b8162v6vfh4gk5a4bmxz4nbvy1z-exiv2-0.27.2-dev/lib/libexiv2-xmp.a"
+
+  but this file does not exist.
+```
+
+So it looks like it's looking for `/lib/libexiv2-xmp.a` inside `${exiv2.dev}`, but that file is actually present in the default `out` target, not the `dev` one. Not entirely sure how to resolve, but I'll poke at bit by bit over the coming days.
