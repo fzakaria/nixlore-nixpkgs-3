@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: php-fpm and nextcloud-setup services fail when nginx is not enabled
-Date: Thu, 06 Aug 2020 17:00:22 +0000
-Message-ID: <69261.closed.1596733222@nixpkgs.nixlore.dev>
-In-Reply-To: <69261@nixpkgs.nixlore.dev>
-References: <69261@nixpkgs.nixlore.dev>
+Subject: Re: Spurious "bash: hash: hashing disabled" when activating virtualenv
+Date: Sat, 08 Aug 2020 16:29:50 +0000
+Message-ID: <69396.c670947815@nixpkgs.nixlore.dev>
+In-Reply-To: <69396@nixpkgs.nixlore.dev>
+References: <69396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69261
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69396#issuecomment-670947815
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@arianvp Will you open a PR against https://github.com/python/cpython? I see the master still not contains your suggestion.
