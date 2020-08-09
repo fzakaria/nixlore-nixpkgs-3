@@ -1,21 +1,28 @@
-From: "AndreaCorallo" <AndreaCorallo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gccemacs packaging
-Date: Sat, 08 Aug 2020 18:37:28 +0000
-Message-ID: <87400.c670960220@nixpkgs.nixlore.dev>
-In-Reply-To: <87400@nixpkgs.nixlore.dev>
-References: <87400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urserver: init at 3.6.0.745
+Date: Sun, 09 Aug 2020 09:22:54 +0000
+Message-ID: <87369.rc467559353@nixpkgs.nixlore.dev>
+In-Reply-To: <87369.patch.509812b7a50d@nixpkgs.nixlore.dev>
+References: <87369@nixpkgs.nixlore.dev> <87369.patch.509812b7a50d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400#issuecomment-670960220
-X-GitHub-Login: AndreaCorallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87369#discussion_r467559353
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @bhipple 
-thanks for the interesting observation!
+> diff --git a/pkgs/servers/urserver/default.nix b/pkgs/servers/urserver/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    libX11
+> +    libXtst
+> +    makeWrapper
+> +  ];
+> +
+> +  installPhase = ''
+> +    install -m755 -D urserver $out/bin/urserver
+> +    wrapProgram $out/bin/urserver --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath buildInputs}"
 
-The right place to report bugs or suggest patches is the Emacs bug tracker:
-https://www.gnu.org/software/emacs/manual/html_node/efaq/Reporting-bugs.html
-
-Please file a bug here adding feature/native-comp in the subject, (eg https://debbugs.gnu.org/cgi/pkgreport.cgi?package=emacs;include=subject%3Anative-comp)
+```suggestion
+```
