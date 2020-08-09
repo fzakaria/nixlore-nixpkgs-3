@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swappy: Init at 1.2.1
-Date: Sun, 09 Aug 2020 09:03:06 +0000
-Message-ID: <81116.c671026889@nixpkgs.nixlore.dev>
-In-Reply-To: <81116@nixpkgs.nixlore.dev>
-References: <81116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/mysql: split database provisioning into a separate systemd unit
+Date: Sun, 09 Aug 2020 10:54:36 +0000
+Message-ID: <81432.rc467568318@nixpkgs.nixlore.dev>
+In-Reply-To: <81432.rc467545663@nixpkgs.nixlore.dev>
+References: <81432@nixpkgs.nixlore.dev> <81432.rc467545663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81116#issuecomment-671026889
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81432#discussion_r467568318
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since this is the first time it's been packaged, I think it should be a single commit. I don't see much value in having 5 commits.
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -438,72 +510,64 @@ in
+> [...]
+> +
+> +      serviceConfig = mkMerge [
+> +        commonServiceConfig
+> +        {
+> +          Type = "oneshot";
+> +          RemainAfterExit = true;
+> +        }
+> +      ];
+
+Yes :frowning:
