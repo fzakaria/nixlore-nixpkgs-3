@@ -1,17 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librespot: init a 0.1.1
-Date: Sun, 09 Aug 2020 11:35:05 +0000
-Message-ID: <86105.c671040901@nixpkgs.nixlore.dev>
-In-Reply-To: <86105@nixpkgs.nixlore.dev>
-References: <86105@nixpkgs.nixlore.dev>
+Subject: Re: openexr fails to build on Mac OS X since e5e31593cebf0322fff2badcb8f85eb2cd40da74
+Date: Mon, 10 Aug 2020 17:55:25 +0000
+Message-ID: <86134.c671499467@nixpkgs.nixlore.dev>
+In-Reply-To: <86134@nixpkgs.nixlore.dev>
+References: <86134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86105#issuecomment-671040901
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86134#issuecomment-671499467
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Librespot is now in nixpkgs via https://github.com/NixOS/nixpkgs/pull/91015
-
-The service and test would still be interesting tough
+#86241 appears to fix this for me (macos 10.14). Reopen if it's still a problem for you.
