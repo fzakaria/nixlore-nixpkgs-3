@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmdb: build static and dynamic libs separately
-Date: Sun, 09 Aug 2020 19:54:29 +0000
-Message-ID: <79810.c671093995@nixpkgs.nixlore.dev>
-In-Reply-To: <79810@nixpkgs.nixlore.dev>
-References: <79810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Activate AppIndicator support in onboard
+Date: Mon, 10 Aug 2020 06:08:46 +0000
+Message-ID: <79831.c671178568@nixpkgs.nixlore.dev>
+In-Reply-To: <79831@nixpkgs.nixlore.dev>
+References: <79831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79810#issuecomment-671093995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79831#issuecomment-671178568
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
