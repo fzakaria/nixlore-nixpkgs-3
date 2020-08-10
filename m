@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyworld: init at 0.2.8
-Date: Fri, 07 Aug 2020 14:32:47 +0000
-Message-ID: <62231.c670547022@nixpkgs.nixlore.dev>
-In-Reply-To: <62231@nixpkgs.nixlore.dev>
-References: <62231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengl: provide swrast as fallback when no GL drivers are found
+Date: Mon, 10 Aug 2020 01:54:29 +0000
+Message-ID: <62177.c671133079@nixpkgs.nixlore.dev>
+In-Reply-To: <62177@nixpkgs.nixlore.dev>
+References: <62177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62231#issuecomment-670547022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62177#issuecomment-671133079
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
