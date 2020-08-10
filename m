@@ -1,19 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rss-bridge: init at 2020-02-26
-Date: Mon, 10 Aug 2020 15:56:36 +0000
-Message-ID: <81467.r464362828@nixpkgs.nixlore.dev>
-In-Reply-To: <81467@nixpkgs.nixlore.dev>
-References: <81467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/mysql: split database provisioning into a separate systemd unit
+Date: Mon, 10 Aug 2020 17:49:45 +0000
+Message-ID: <81432.rc468075537@nixpkgs.nixlore.dev>
+In-Reply-To: <81432.patch.433a183b533f@nixpkgs.nixlore.dev>
+References: <81432@nixpkgs.nixlore.dev> <81432.patch.433a183b533f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81467#pullrequestreview-464362828
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81432#discussion_r468075537
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -6,23 +6,45 @@ let
+> [...]
+> +  commonServiceConfig = {
+> +    # Capabilities
+> +    CapabilityBoundingSet = "";
+> +    # Security
+> +    NoNewPrivileges = true;
+> +    # Sandboxing
+> +    ProtectSystem = "strict";
+> +    ProtectHome = true;
 
-Other than the `platform` missing, this looks good to me and is ready to merge!
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Did you check whether `confinement.enable` works here? Because if that's the case we can even restrict access to just the relevant store paths.
