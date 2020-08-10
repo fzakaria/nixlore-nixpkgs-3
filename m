@@ -1,23 +1,23 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbruch: Init at 20.04.3
-Date: Fri, 07 Aug 2020 15:29:05 +0000
-Message-ID: <79053.r463405158@nixpkgs.nixlore.dev>
-In-Reply-To: <79053@nixpkgs.nixlore.dev>
-References: <79053@nixpkgs.nixlore.dev>
+Subject: Re: [bounty] Package request: zapcc, a very fast C++ compiler (clang++ drop-in)
+Date: Mon, 10 Aug 2020 00:54:31 +0000
+Message-ID: <78809.c671124430@nixpkgs.nixlore.dev>
+In-Reply-To: <78809@nixpkgs.nixlore.dev>
+References: <78809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79053#pullrequestreview-463405158
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78809#issuecomment-671124430
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-Please:
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-1. Fix the commit message to follow the [contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes).
-1. Update the commit message to reflect the version of `kbruch` in `master`.
-1. Import `kbruch` into the top-level package set. Look for the line that begins `inherit (kdeApplications)`.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-I tried to fix these minor issues myself, but you did not give maintainers permission to push to your pull request branch.
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
