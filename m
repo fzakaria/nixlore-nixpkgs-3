@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to override glibc with a patch for a specific package?
-Date: Tue, 04 Aug 2020 01:39:13 +0000
-Message-ID: <50329.c668327645@nixpkgs.nixlore.dev>
-In-Reply-To: <50329@nixpkgs.nixlore.dev>
-References: <50329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable more X libraries for no-x-libs options
+Date: Mon, 10 Aug 2020 16:52:50 +0000
+Message-ID: <50240.c671468825@nixpkgs.nixlore.dev>
+In-Reply-To: <50240@nixpkgs.nixlore.dev>
+References: <50240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50329#issuecomment-668327645
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50240#issuecomment-671468825
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important to me.
+Doesn't seem to be much interest in this, closing for now.
