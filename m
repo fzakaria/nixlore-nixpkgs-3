@@ -1,23 +1,34 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "drewmullen" <drewmullen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS image with latest kernel & ZFS Support
-Date: Sat, 08 Aug 2020 02:57:53 +0000
-Message-ID: <58959.c670813884@nixpkgs.nixlore.dev>
-In-Reply-To: <58959@nixpkgs.nixlore.dev>
-References: <58959@nixpkgs.nixlore.dev>
+Subject: Re: mkShell needs more documentation in the manual
+Date: Mon, 10 Aug 2020 17:39:42 +0000
+Message-ID: <58624.c671492201@nixpkgs.nixlore.dev>
+In-Reply-To: <58624@nixpkgs.nixlore.dev>
+References: <58624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58959#issuecomment-670813884
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58624#issuecomment-671492201
+X-GitHub-Login: drewmullen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+> When using `mkDerivation`, you need to set `name` and `src`. `mkShell` is a convenience utility that does not require that.
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+it appears as though `src` is no longer *required* with `mkDerivation` as ive been running `$ nix-shell shell.nix`. `name` is still required though.
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+shell.nix:
+```
+with import <nixpkgs> {};
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+stdenv.mkDerivation {
+  name = "my-environment";
 
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+  buildInputs = with pkgs; [
+     coreutils
+     bash
+     wget
+     zip
+     awscli
+  ];
+}
+```
