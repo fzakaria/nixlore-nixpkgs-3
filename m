@@ -1,23 +1,21 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Live USB/DVD fails in UEFI mode
-Date: Thu, 06 Aug 2020 17:47:09 +0000
-Message-ID: <7132.c670080484@nixpkgs.nixlore.dev>
-In-Reply-To: <7132@nixpkgs.nixlore.dev>
-References: <7132@nixpkgs.nixlore.dev>
+Subject: Re: mutableUsers = false; can lock you out of root
+Date: Tue, 11 Aug 2020 20:16:35 +0000
+Message-ID: <7308.c672256937@nixpkgs.nixlore.dev>
+In-Reply-To: <7308@nixpkgs.nixlore.dev>
+References: <7308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7132#issuecomment-670080484
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7308#issuecomment-672256937
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+Cross-posting from #95130 now that I've noticed this ticket:
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+> https://github.com/NixOS/nixpkgs/blob/3a78bb222c585baf3a48740e1887e4fd71e7a35e/nixos/modules/config/users-groups.nix#L580-L584
+>
+> Why are members of the `wheel` group necessarily considered privileged enough to change user account passwords (in this case, presumably by changing the NixOS configuration) or otherwise save users from being locked out of their accounts?  Is this assuming `security.sudo.enable = true` (which the code does not check), or am I just missing something?
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+(I wondered now whether maybe the `security.sudo.enable` option just didn't exist in the days when ticket numbers had only four digits, but that doesn't seem to have been the case.)
