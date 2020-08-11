@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Teedy
-Date: Tue, 11 Aug 2020 04:20:01 +0000
-Message-ID: <79285.c671715444@nixpkgs.nixlore.dev>
-In-Reply-To: <79285@nixpkgs.nixlore.dev>
-References: <79285@nixpkgs.nixlore.dev>
+Subject: Re: Genymotion can't find virtualbox
+Date: Tue, 11 Aug 2020 18:41:39 +0000
+Message-ID: <79440.c672181457@nixpkgs.nixlore.dev>
+In-Reply-To: <79440@nixpkgs.nixlore.dev>
+References: <79440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79285#issuecomment-671715444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79440#issuecomment-672181457
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
