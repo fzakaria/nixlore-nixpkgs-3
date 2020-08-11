@@ -1,28 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifmetric: init at 0.3
-Date: Mon, 10 Aug 2020 18:52:23 +0000
-Message-ID: <79186.r464488401@nixpkgs.nixlore.dev>
-In-Reply-To: <79186@nixpkgs.nixlore.dev>
-References: <79186@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Teedy
+Date: Tue, 11 Aug 2020 04:20:01 +0000
+Message-ID: <79285.c671715444@nixpkgs.nixlore.dev>
+In-Reply-To: <79285@nixpkgs.nixlore.dev>
+References: <79285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79186#pullrequestreview-464488401
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79285#issuecomment-671715444
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-LGTM
-shows usage
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-```
-https://github.com/NixOS/nixpkgs/pull/79186
-1 package built:
-ifmetric
-```
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-looks to be largely unmaintained, but I don't see any more "up-to-date" alternatives
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
