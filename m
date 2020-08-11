@@ -1,15 +1,17 @@
-From: "plabadens" <plabadens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: utsushi fails to scan with ES-60W
-Date: Fri, 07 Aug 2020 14:51:37 +0000
-Message-ID: <71070.c670555724@nixpkgs.nixlore.dev>
-In-Reply-To: <71070@nixpkgs.nixlore.dev>
-References: <71070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome: Make sure it compiles with luajit
+Date: Tue, 11 Aug 2020 19:58:05 +0000
+Message-ID: <71292.c672246836@nixpkgs.nixlore.dev>
+In-Reply-To: <71292@nixpkgs.nixlore.dev>
+References: <71292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71070#issuecomment-670555724
-X-GitHub-Login: plabadens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71292#issuecomment-672246836
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had a look at it, and using the sources from the latest Epson upstream seems to build fine. I'll make a pull request for that later this week if I have the time. However, even `v3.63.0` doesn't fix the issue I had. Some other component must be at fault here…
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/awesomewm-luamodules-apparently-not-taking-effect/8507/5
