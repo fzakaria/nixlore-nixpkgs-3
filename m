@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spurious "bash: hash: hashing disabled" when activating virtualenv
-Date: Sat, 08 Aug 2020 16:29:50 +0000
-Message-ID: <69396.c670947815@nixpkgs.nixlore.dev>
-In-Reply-To: <69396@nixpkgs.nixlore.dev>
-References: <69396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openems: init at 0.35.0
+Date: Tue, 11 Aug 2020 10:14:02 +0000
+Message-ID: <69262.c671859258@nixpkgs.nixlore.dev>
+In-Reply-To: <69262@nixpkgs.nixlore.dev>
+References: <69262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69396#issuecomment-670947815
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262#issuecomment-671859258
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp Will you open a PR against https://github.com/python/cpython? I see the master still not contains your suggestion.
+There are merge conflicts.
