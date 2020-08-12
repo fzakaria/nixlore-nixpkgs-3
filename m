@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/nginx: don't hide nginx config errors on nixos-rebuild --switch with reload enabled
-Date: Wed, 12 Aug 2020 10:50:45 +0000
-Message-ID: <76179.rc469172604@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2020 10:52:46 +0000
+Message-ID: <76179.rc469173628@nixpkgs.nixlore.dev>
 In-Reply-To: <76179.rc469149970@nixpkgs.nixlore.dev>
 References: <76179@nixpkgs.nixlore.dev> <76179.rc469149970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76179#discussion_r469172604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76179#discussion_r469173628
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          fi
 >        '';
 
-Ok. I have a simpler version. Will post.
+https://github.com/NixOS/nixpkgs/pull/95249
