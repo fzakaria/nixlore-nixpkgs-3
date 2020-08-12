@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: raspberry pi doesn't boot without monitor attached
-Date: Tue, 11 Aug 2020 12:59:35 +0000
-Message-ID: <70230.c671931809@nixpkgs.nixlore.dev>
-In-Reply-To: <70230@nixpkgs.nixlore.dev>
-References: <70230@nixpkgs.nixlore.dev>
+Subject: Re: systemd installation of docker is incomplete.
+Date: Wed, 12 Aug 2020 19:48:07 +0000
+Message-ID: <70407.c673074997@nixpkgs.nixlore.dev>
+In-Reply-To: <70407@nixpkgs.nixlore.dev>
+References: <70407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70230#issuecomment-671931809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70407#issuecomment-673074997
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
