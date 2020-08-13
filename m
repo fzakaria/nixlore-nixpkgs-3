@@ -1,23 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mounting the nix store on /nix/ fails but /nix works
-Date: Thu, 13 Aug 2020 03:37:30 +0000
-Message-ID: <78951.c673233101@nixpkgs.nixlore.dev>
-In-Reply-To: <78951@nixpkgs.nixlore.dev>
-References: <78951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] Add Mastodon package and module
+Date: Thu, 13 Aug 2020 09:25:51 +0000
+Message-ID: <78810.c673369078@nixpkgs.nixlore.dev>
+In-Reply-To: <78810@nixpkgs.nixlore.dev>
+References: <78810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78951#issuecomment-673233101
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-673369078
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
-
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+I don't want to discourage good work but this PR still adds 0.5 mb nix expressions that everyone needs to download and sometimes evaluate. Even my laptop with 16 GB sometimes fail to do a local evaluation which takes 4 GB at the time - more than smaller devices (rpi4) have. @happy-river I sent you an invite for the nix-community org. We could leave some documentation in the nixpkgs itself for better visibility. Maybe we could also arrange a jobset on hydra so packages end up in the binary cache (if this is necessary).
