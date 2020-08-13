@@ -1,33 +1,29 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Freeform modules
-Date: Wed, 12 Aug 2020 21:47:10 +0000
-Message-ID: <82743.rc469565661@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2020 05:35:45 +0000
+Message-ID: <82743.rc469706992@nixpkgs.nixlore.dev>
 In-Reply-To: <82743.patch.25d75155f39d@nixpkgs.nixlore.dev>
 References: <82743@nixpkgs.nixlore.dev> <82743.patch.25d75155f39d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82743#discussion_r469565661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82743#discussion_r469706992
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/settings-options.xml b/nixos/doc/manual/development/settings-options.xml
-> @@ -167,13 +167,50 @@ in {
+> diff --git a/nixos/doc/manual/development/freeform-modules.xml b/nixos/doc/manual/development/freeform-modules.xml
+> @@ -0,0 +1,69 @@
 > [...]
-> +    };
+> +  <para>
+> +   The following shows a submodule assigning a freeform type that allows arbitrary attributes with <literal>str</literal> values below <literal>settings</literal>, but also declares an option for the <literal>settings.port</literal> attribute to have it type-checked and assign a default value.
+> +  </para>
+> + <programlisting>
+> +{ lib, config, ... }: {
 > +
-> +  };
-> +  default = {};
-> +  description = ''
-> +    Configuration for foo, see
-> +    &lt;link xlink:href="https://example.com/docs/foo"/&gt;
-> +    for supported values.
+> +  options.settings = lib.mkOption {
+> +    default = {};
 
-Suggestion:   _for supported settings. These settings are written as FORMAT to FILENAME. Items must be specified as TYPES, which are converted according to SEMANTICS._
-
-Perhaps `pkgs.formats` can be of help by providing a boilerplate sentence. "Native Nix values" is inaccurate and vague. https://nixos.org/nix/manual/#builtin-toJSON is a good example of the TYPES and SEMANTICS part:
-
-> Strings, integers, floats, booleans, nulls and lists are mapped to their JSON equivalents. Sets (except derivations) are represented as objects. Derivations are translated to a JSON string containing the derivation’s output path. Paths are copied to the store and represented as a JSON string of the resulting store path.
-
-I'm don't know what's the best interface for this but all four capitalized aspects should be in the generated docs and the examples should represent a good module.
+This example will be used as a starting point by some module authors. Ideally it'd be a complete example like the one in settings-options.
+Adding a description and example here makes the example more complete, but less relevant to the text.
+Perhaps instead of setting the default, we could use that line to cross-reference the more complete example `ex-settings-typed-attrs` to use as a starting point.
