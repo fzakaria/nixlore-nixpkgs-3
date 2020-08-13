@@ -1,17 +1,16 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools.diskImageFuns.debian9x86_64: update source url
-Date: Wed, 12 Aug 2020 22:04:19 +0000
-Message-ID: <86575.c673133298@nixpkgs.nixlore.dev>
-In-Reply-To: <86575@nixpkgs.nixlore.dev>
-References: <86575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wayfire: init at 0.6.0
+Date: Thu, 13 Aug 2020 21:58:51 +0000
+Message-ID: <86606.c673730927@nixpkgs.nixlore.dev>
+In-Reply-To: <86606@nixpkgs.nixlore.dev>
+References: <86606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86575#issuecomment-673133298
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86606#issuecomment-673730927
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change itself seems to be OK.  Though I'll be the first to admit that I have only the most basic of understanding of this part of nixpkgs.
-
-However, why wasn't the i386 entry also updated? (For instance, you yourself committed [this diff](https://github.com/NixOS/nixpkgs/commit/9760c3e7ec6ae85ab7ae98a267a6a6bb75b2a395#diff-a0de5861dbdc9378c2dca73af71589d4) previously.)
+@alyssais What icons are missing? I think the issue which I meant is solved in your PR:
+![2020-08-13_23:58:25](https://user-images.githubusercontent.com/20400405/90191314-eb569200-ddc0-11ea-91e3-3c0a8f6ef93c.png)
