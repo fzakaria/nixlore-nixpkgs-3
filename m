@@ -1,15 +1,15 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openems: init at 0.35.0
-Date: Tue, 11 Aug 2020 16:48:57 +0000
-Message-ID: <69262.closed.1597164537@nixpkgs.nixlore.dev>
-In-Reply-To: <69262@nixpkgs.nixlore.dev>
-References: <69262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kernel/modules-closure.sh v2: fix the modules closure
+Date: Thu, 13 Aug 2020 22:32:37 +0000
+Message-ID: <69511.c673742667@nixpkgs.nixlore.dev>
+In-Reply-To: <69511@nixpkgs.nixlore.dev>
+References: <69511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69511#issuecomment-673742667
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+closed in favour of #92081
