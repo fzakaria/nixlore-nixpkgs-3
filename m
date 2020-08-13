@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blivet: Merge nixpart -> blivet and pythonModules.blivet
-Date: Thu, 13 Aug 2020 03:37:29 +0000
-Message-ID: <78936.c673233097@nixpkgs.nixlore.dev>
-In-Reply-To: <78936@nixpkgs.nixlore.dev>
-References: <78936@nixpkgs.nixlore.dev>
+Subject: Re: Mounting the nix store on /nix/ fails but /nix works
+Date: Thu, 13 Aug 2020 03:37:30 +0000
+Message-ID: <78951.c673233101@nixpkgs.nixlore.dev>
+In-Reply-To: <78951@nixpkgs.nixlore.dev>
+References: <78951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78936#issuecomment-673233097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78951#issuecomment-673233101
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
