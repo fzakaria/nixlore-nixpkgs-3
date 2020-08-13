@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] [RFC] Declarative wrappers
-Date: Tue, 11 Aug 2020 21:12:31 +0000
-Message-ID: <85103.c672282155@nixpkgs.nixlore.dev>
-In-Reply-To: <85103@nixpkgs.nixlore.dev>
-References: <85103@nixpkgs.nixlore.dev>
+Subject: Re: vim_configurable packpath order
+Date: Thu, 13 Aug 2020 00:28:31 +0000
+Message-ID: <85250.c673177773@nixpkgs.nixlore.dev>
+In-Reply-To: <85250@nixpkgs.nixlore.dev>
+References: <85250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103#issuecomment-672282155
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85250#issuecomment-673177773
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/awesomewm-luamodules-apparently-not-taking-effect/8507/6
+I believe that this was fixed in https://github.com/NixOS/nixpkgs/pull/78385 but your metadata hints that you might not have had this change merged in your channels. The solution would be for you to update. Please reopen if I'm mistaken.
