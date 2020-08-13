@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `vterm` crashes Emacs if compiled with `imagemagick = unstable.imagemagickBig`
-Date: Sun, 02 Aug 2020 12:13:42 +0000
-Message-ID: <66295.closed.1596370422@nixpkgs.nixlore.dev>
-In-Reply-To: <66295@nixpkgs.nixlore.dev>
-References: <66295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/modules-closure.sh: fix the modules closure
+Date: Thu, 13 Aug 2020 22:33:35 +0000
+Message-ID: <66235.c673742970@nixpkgs.nixlore.dev>
+In-Reply-To: <66235@nixpkgs.nixlore.dev>
+References: <66235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66295
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66235#issuecomment-673742970
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+closed in favour of #92081
