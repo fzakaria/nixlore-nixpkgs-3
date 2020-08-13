@@ -1,15 +1,15 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pico-8: init at 0.1.12c
-Date: Thu, 13 Aug 2020 20:03:43 +0000
-Message-ID: <84999.c673683233@nixpkgs.nixlore.dev>
-In-Reply-To: <84999@nixpkgs.nixlore.dev>
-References: <84999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dell-command-configure: init at 4.2.0 with module
+Date: Thu, 13 Aug 2020 21:58:05 +0000
+Message-ID: <84926.closed.1597355885@nixpkgs.nixlore.dev>
+In-Reply-To: <84926@nixpkgs.nixlore.dev>
+References: <84926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84999#issuecomment-673683233
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84926
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe that you can get help in the unofficial NixOS Discord server, they have a channel for reviewing pull requests to get them merged: https://discord.com/invite/RbvHtGa
+Closed without merging.
