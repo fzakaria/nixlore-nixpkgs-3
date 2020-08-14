@@ -1,23 +1,30 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative containers run as one-shot always restart despite positive exit status
-Date: Thu, 13 Aug 2020 15:52:23 +0000
-Message-ID: <73114.c673558793@nixpkgs.nixlore.dev>
-In-Reply-To: <73114@nixpkgs.nixlore.dev>
-References: <73114@nixpkgs.nixlore.dev>
+Subject: Re: zathura can't be installed on MacOS
+Date: Fri, 14 Aug 2020 12:19:04 +0000
+Message-ID: <73337.c674046947@nixpkgs.nixlore.dev>
+In-Reply-To: <73337@nixpkgs.nixlore.dev>
+References: <73337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73114#issuecomment-673558793
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73337#issuecomment-674046947
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+When I try `nix-env -iA nixpkgs.zathura` on macOS, I get
+```
+Found ninja-1.10.0 at /nix/store/nmijywj1zlp14makgwy8rii4lic4f1sp-ninja-1.10.0/bin/ninja
+Using 'STRIP' from environment with value: 'strip'
+Using 'STRIP' from environment with value: 'strip'
+meson: enabled parallel building
+building
+build flags: -j4 -l4
+[25/40] Generating symbol file 'girara-gtk3@sha/libgirara-gtk3.3.dylib.symbols'ures.c.o'
+WARNING: 'nm' does not work. Relinking will always happen on source changes.
+error: nm: invalid argument --
+Usage: nm [-agnopruUmxjlfAP[s segname sectname] [-] [-t format] [[-arch <arch_flag>] ...] [file ...]
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+[40/40] Linking target tests/test_utils@test_utils@exe/tests.c.o'ate.c.o'
+```
+Looks like it's trying to use `nm` from `/usr/bin/nm`, perhaps?
