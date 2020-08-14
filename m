@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm8-19.2.1 buildfix
-Date: Tue, 11 Aug 2020 16:22:56 +0000
-Message-ID: <87958.c672067259@nixpkgs.nixlore.dev>
-In-Reply-To: <87958@nixpkgs.nixlore.dev>
-References: <87958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bind: allow zone declaration in nix expression
+Date: Fri, 14 Aug 2020 18:38:43 +0000
+Message-ID: <87973.rc470801236@nixpkgs.nixlore.dev>
+In-Reply-To: <87973.rc426188065@nixpkgs.nixlore.dev>
+References: <87973@nixpkgs.nixlore.dev> <87973.rc426188065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87958#issuecomment-672067259
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87973#discussion_r470801236
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@conferno I am on the list but the builder does not process any builds at the moment.
+> diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+> @@ -103,15 +265,15 @@ in
+>        };
+>  
+>        listenOn = mkOption {
+> -        default = ["any"];
+
+fixed with #95050 , will rebase once #95050 was merged.
