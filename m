@@ -1,19 +1,16 @@
-From: "ethnt" <ethnt@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: wireguard: unable to route all traffic through interface
-Date: Fri, 14 Aug 2020 02:46:18 +0000
-Message-ID: <51258.c673853028@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2020 04:34:34 +0000
+Message-ID: <51258.c673878003@nixpkgs.nixlore.dev>
 In-Reply-To: <51258@nixpkgs.nixlore.dev>
 References: <51258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51258#issuecomment-673853028
-X-GitHub-Login: ethnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51258#issuecomment-673878003
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@G-071 @NilsIrl I'm facing this issue myself. When you're describing this command to fix the issue:
-```
-ip route add <server_endpoint_ip> via <gateway_ip> dev <interface>
-```
-Is this run on the server or the client? Should the `server_endpoint_ip` be the public IP of the server or the tunnel endpoint?
+I'm using good ol' stateful Wireguard interface configuration on my laptop with interactive `wg-quick` on the command line.  It also didn't work for me but adding this line from the NixOS module to my `configuration.nix` made it work: 
+https://github.com/NixOS/nixpkgs/blob/05195accdc596c6c9eadfa7d283d7b780f87f96f/nixos/modules/services/networking/wg-quick.nix#L309
