@@ -1,15 +1,15 @@
-From: "yipengsun" <yipengsun@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Bump jedi versions (and its dependency parso)
-Date: Tue, 11 Aug 2020 19:03:16 +0000
-Message-ID: <86073.closed.1597172596@nixpkgs.nixlore.dev>
-In-Reply-To: <86073@nixpkgs.nixlore.dev>
-References: <86073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: clean up the useXFS option
+Date: Fri, 14 Aug 2020 06:40:46 +0000
+Message-ID: <86111.c673915441@nixpkgs.nixlore.dev>
+In-Reply-To: <86111@nixpkgs.nixlore.dev>
+References: <86111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86073
-X-GitHub-Login: yipengsun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86111#issuecomment-673915441
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+/marvin opt-in
