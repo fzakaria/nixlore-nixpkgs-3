@@ -1,17 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anarchism: init at 15.3-1
-Date: Mon, 10 Aug 2020 02:52:36 +0000
-Message-ID: <77009.r463936140@nixpkgs.nixlore.dev>
-In-Reply-To: <77009@nixpkgs.nixlore.dev>
-References: <77009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.hardened: port to python
+Date: Fri, 14 Aug 2020 18:04:49 +0000
+Message-ID: <76708.c674196467@nixpkgs.nixlore.dev>
+In-Reply-To: <76708@nixpkgs.nixlore.dev>
+References: <76708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77009#pullrequestreview-463936140
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76708#issuecomment-674196467
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+I rebased to latest master. For some reason, the "nix-daemon usage" subtest currently seems to fail. @filalex77, any idea?
