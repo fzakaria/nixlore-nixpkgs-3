@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bratorange" <bratorange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AWS CLI version 2
-Date: Sat, 08 Aug 2020 02:59:34 +0000
-Message-ID: <80956.c670814074@nixpkgs.nixlore.dev>
-In-Reply-To: <80956@nixpkgs.nixlore.dev>
-References: <80956@nixpkgs.nixlore.dev>
+Subject: Re: Repackage `geogebra` at version 6.x
+Date: Fri, 14 Aug 2020 12:30:54 +0000
+Message-ID: <80593.c674051248@nixpkgs.nixlore.dev>
+In-Reply-To: <80593@nixpkgs.nixlore.dev>
+References: <80593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80956#issuecomment-670814074
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80593#issuecomment-674051248
+X-GitHub-Login: bratorange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-agreed
+made a pr:#95422
