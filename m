@@ -1,36 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pandoc-crossref can't be built, since it requires pandoc < 2.5, and nixpkgs pandoc is 2.5
-Date: Fri, 14 Aug 2020 14:07:06 +0000
-Message-ID: <53998.c674092301@nixpkgs.nixlore.dev>
-In-Reply-To: <53998@nixpkgs.nixlore.dev>
-References: <53998@nixpkgs.nixlore.dev>
+Subject: Re: Use Software Heritage as a fallback download location
+Date: Sat, 15 Aug 2020 06:11:05 +0000
+Message-ID: <53653.c674355552@nixpkgs.nixlore.dev>
+In-Reply-To: <53653@nixpkgs.nixlore.dev>
+References: <53653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53998#issuecomment-674092301
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53653#issuecomment-674355552
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was fixed but it broke again. We now have `pandoc-crossref` 0.3.7.0, which [requires](https://github.com/lierdakil/pandoc-crossref/blob/v0.3.7.0/package.yaml#L21) pandoc 2.10 but Stackage LTS has 2.9.2.1.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-You would need patch like
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-```patch
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1423,6 +1423,11 @@ self: super: {
-     jira-wiki-markup = self.jira-wiki-markup_1_3_2;
-   };
- 
-+  pandoc-crossref = super.pandoc-crossref.override {
-+    pandoc = self.pandoc_2_10_1;
-+    pandoc-types = self.pandoc-types_1_21;
-+  };
-+
-   # Apply version-bump patch that is not contained in released version yet.
-   # Upstream PR: https://github.com/srid/neuron/pull/304
-   neuron = (appendPatch super.neuron (pkgs.fetchpatch {
-```
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-But of course it will break in the next upgrade (`pandoc` is taken from Stackage LTS since it is available there but `pandoc-crossref` is not so it is taken from Hackage). Long term solution would be getting it to Stackage package set, which is consistent.
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
