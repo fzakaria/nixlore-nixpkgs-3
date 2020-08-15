@@ -1,23 +1,26 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "No space left on device" running out of Inodes on server
-Date: Thu, 13 Aug 2020 03:37:31 +0000
-Message-ID: <79109.c673233106@nixpkgs.nixlore.dev>
-In-Reply-To: <79109@nixpkgs.nixlore.dev>
-References: <79109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x3270: init at 4.0ga9
+Date: Sat, 15 Aug 2020 08:06:22 +0000
+Message-ID: <79072.r467956479@nixpkgs.nixlore.dev>
+In-Reply-To: <79072@nixpkgs.nixlore.dev>
+References: <79072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79109#issuecomment-673233106
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79072#pullrequestreview-467956479
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+Approved.
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+LGTM
+shows usage
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+```
+https://github.com/NixOS/nixpkgs/pull/79072
+1 package built:
+x3270
+```
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
