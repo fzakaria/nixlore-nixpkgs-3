@@ -1,23 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python: propagate makeWrapper arguments
-Date: Sat, 15 Aug 2020 09:57:20 +0000
-Message-ID: <83321.rc470960975@nixpkgs.nixlore.dev>
-In-Reply-To: <83321.patch.af1c62d52aa7@nixpkgs.nixlore.dev>
-References: <83321@nixpkgs.nixlore.dev> <83321.patch.af1c62d52aa7@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2020 10:57:04 +0000
+Message-ID: <83321.c674382567@nixpkgs.nixlore.dev>
+In-Reply-To: <83321@nixpkgs.nixlore.dev>
+References: <83321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#discussion_r470960975
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#issuecomment-674382567
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/propagate-wrapper-args.sh b/pkgs/development/interpreters/python/hooks/propagate-wrapper-args.sh
-> @@ -0,0 +1,20 @@
-> +# Hook that propagates wrapper arguments up to the
-> +# python interpreter buildEnv environment.
-> +echo "Sourcing propagate-wrapper-args.sh"
-> +
-> +propagateWrapperArgsHook() {
+> what can I do to help move this forward?
 
-As I mentioned in my first comment, I think the various wrapper hooks should write to `make-wrapper-args`. @jtojnar @worldofpeace @ttuegel what do you think?
+My summer vacation has started, and I started writing an RFC for declarative wrappers, based on #85103 . My draft is at https://github.com/doronbehar/rfcs/blob/declarative-wrappers/rfcs/0075-declarative-wrappers.md
