@@ -1,15 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: planner: use python3
-Date: Tue, 04 Aug 2020 16:15:39 +0000
-Message-ID: <74949.c668690332@nixpkgs.nixlore.dev>
-In-Reply-To: <74949@nixpkgs.nixlore.dev>
-References: <74949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.genspio: init at 0.0.2 with dependencies
+Date: Sat, 15 Aug 2020 14:04:30 +0000
+Message-ID: <74820.rc470993781@nixpkgs.nixlore.dev>
+In-Reply-To: <74820.patch.78c705feca91@nixpkgs.nixlore.dev>
+References: <74820@nixpkgs.nixlore.dev> <74820.patch.78c705feca91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74949#issuecomment-668690332
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74820#discussion_r470993781
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak I'm thinking it will likely be removed
+> diff --git a/pkgs/development/ocaml-modules/sosa/default.nix b/pkgs/development/ocaml-modules/sosa/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, fetchFromGitHub, buildOcaml
+> +, nonstd
+> +}:
+> +
+> +buildOcaml rec {
+
+Please use `stdenv.mkDerivation`.
