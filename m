@@ -1,15 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixosTests.mathics is broken
-Date: Sat, 15 Aug 2020 14:22:26 +0000
-Message-ID: <80055.c674404390@nixpkgs.nixlore.dev>
-In-Reply-To: <80055@nixpkgs.nixlore.dev>
-References: <80055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinycbor: init at 0.5.3
+Date: Sat, 15 Aug 2020 14:30:58 +0000
+Message-ID: <79874.c674405297@nixpkgs.nixlore.dev>
+In-Reply-To: <79874@nixpkgs.nixlore.dev>
+References: <79874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80055#issuecomment-674404390
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79874#issuecomment-674405297
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tfc I added https://github.com/NixOS/nixpkgs/pull/95505 removing mathics.
+Opps, sorry I missed getting back here. Still looking good!
+
+Result of `nixpkgs-review pr 79874` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- tinycbor
