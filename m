@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] [RFC] Declarative wrappers
-Date: Sun, 16 Aug 2020 13:22:37 +0000
-Message-ID: <85103.c674526174@nixpkgs.nixlore.dev>
-In-Reply-To: <85103@nixpkgs.nixlore.dev>
-References: <85103@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: ssh-chat
+Date: Sun, 16 Aug 2020 13:26:33 +0000
+Message-ID: <85447.c674526559@nixpkgs.nixlore.dev>
+In-Reply-To: <85447@nixpkgs.nixlore.dev>
+References: <85447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103#issuecomment-674526174
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85447#issuecomment-674526559
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Official RFC live at https://github.com/NixOS/rfcs/pull/75 .
+Package seems to have been added to nixpkgs, so the issue can be closed
