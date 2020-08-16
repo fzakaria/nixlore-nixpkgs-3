@@ -1,15 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/doc/releases: update the docs as promised
-Date: Sat, 15 Aug 2020 01:53:38 +0000
-Message-ID: <86368.c674332027@nixpkgs.nixlore.dev>
-In-Reply-To: <86368@nixpkgs.nixlore.dev>
-References: <86368@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2020 01:35:59 +0000
+Message-ID: <86368.rc471052296@nixpkgs.nixlore.dev>
+In-Reply-To: <86368.patch.366fe0b700cd@nixpkgs.nixlore.dev>
+References: <86368@nixpkgs.nixlore.dev> <86368.patch.366fe0b700cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86368#issuecomment-674332027
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86368#discussion_r471052296
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just need to fix https://github.com/NixOS/nixpkgs/pull/86368#discussion_r417693771, but by what time it is currently I don't think I have the required synapses firing in order to format proper docbook.
+> diff --git a/nixos/doc/manual/development/releases.xml b/nixos/doc/manual/development/releases.xml
+> @@ -8,24 +8,26 @@
+> [...]
+>       </para>
+>      </listitem>
+>      <listitem>
+>       <para>
+> -      Discuss with Eelco Dolstra and the community (via IRC, ML) about what
+> -      will reach the deadline. Any issue or Pull Request targeting the release
+> -      should be included in the release milestone.
+> +      Discuss with Eelco Dolstra and the community (via IRC, ML) about what will reach the deadline. Any issue or Pull Request targeting the release should be included in the release milestone.
+
+> via IRC, ML
+
+We no longer use mailing list. Currently it is being discussed on an issue https://github.com/NixOS/nixpkgs/issues/95475
