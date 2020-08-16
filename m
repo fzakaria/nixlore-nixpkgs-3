@@ -1,23 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Freeform modules
-Date: Sun, 16 Aug 2020 10:02:30 +0000
-Message-ID: <82743.c674506782@nixpkgs.nixlore.dev>
-In-Reply-To: <82743@nixpkgs.nixlore.dev>
-References: <82743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat-notify-send: init at 0.9
+Date: Sun, 16 Aug 2020 10:32:05 +0000
+Message-ID: <82814.rc471095642@nixpkgs.nixlore.dev>
+In-Reply-To: <82814@nixpkgs.nixlore.dev>
+References: <82814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82743#issuecomment-674506782
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82814#discussion_r471095642
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TL;DR: I assume we'll revert this merge until the issues get resolved?
+> diff --git a/doc/builders/packages/weechat.xml b/doc/builders/packages/weechat.xml
+> @@ -55,7 +55,7 @@
+>  <programlisting>weechat.override {
+>    configure = { availablePlugins, ... }: {
+>      scripts = with pkgs.weechatScripts; [
+> -      weechat-xmpp weechat-matrix-bridge wee-slack
+> +      weechat-xmpp weechat-matrix-bridge wee-slack weechat-notify-send
 
-This merge also broke Hydra's evaluation of trunk-combined.  It's some kind of interaction with other conditions and I haven't managed to reproduce it locally so far though @samueldr did (maybe this just triggered some Nix bug)... but the merge commit of this PR (6d0a85fe52) won't evaluate on Hydra.nixos.org whereas the parent commit [succeeded](https://hydra.nixos.org/eval/1606980).
-
-The message is
-```
-error: [json.exception.type_error.302] type must be string, but is null
-```
-and it [seems likely](https://stuff.samueldr.com/screenshots/2020/08/20200815131229_7pirt09tiir9mvl80oq.png) that it comes from evaluating `nixos/release-combined.nix -A nixos.manual.x86_64-linux`.  Some context was [on IRC yesterday](https://logs.nix.samueldr.com/nixos-dev/2020-08-15#3866497;).
+I don’t think we need to list every weechat plugin in this example.
