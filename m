@@ -1,15 +1,15 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: netlify-cli init at 2.59.1
-Date: Sat, 15 Aug 2020 18:16:30 +0000
-Message-ID: <80770.c674431702@nixpkgs.nixlore.dev>
-In-Reply-To: <80770@nixpkgs.nixlore.dev>
-References: <80770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: enable encryption test for stable zfs
+Date: Sun, 16 Aug 2020 10:36:49 +0000
+Message-ID: <80559.merged.1597574209@nixpkgs.nixlore.dev>
+In-Reply-To: <80559@nixpkgs.nixlore.dev>
+References: <80559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80770#issuecomment-674431702
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80559
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrkkrp agreed. Unfortunately, I'm not sure who the right person to contact for that is. If you do know, mind notifying them? When someone with merge rights agrees to review this, I'll go ahead and resolve the merge conflicts.
+Merged into master as da4e029edf18d3cf73dd1c6c215573ecad2a6187.
