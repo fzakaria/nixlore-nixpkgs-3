@@ -1,27 +1,23 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wi-Fi fails to work when connman is enabled with networking.connman.enable = true.
-Date: Thu, 30 Jul 2020 10:59:21 +0000
-Message-ID: <23196.c666297936@nixpkgs.nixlore.dev>
-In-Reply-To: <23196@nixpkgs.nixlore.dev>
-References: <23196@nixpkgs.nixlore.dev>
+Subject: Re: Monitors do not wake up from sleep with nouveau and kernels 4.9 and 4.10
+Date: Sun, 16 Aug 2020 07:28:53 +0000
+Message-ID: <23384.c674491840@nixpkgs.nixlore.dev>
+In-Reply-To: <23384@nixpkgs.nixlore.dev>
+References: <23384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23196#issuecomment-666297936
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23384#issuecomment-674491840
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#56125 fixes the issue with `iwd` but the problem is still present with `wpa_supplicant`.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-I can open a new GitHub issue allright, but the problem on the latest stable **20.03** (fresh installation) is the same as described here with the same workaround https://github.com/NixOS/nixpkgs/issues/23196#issuecomment-392932006).
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-If the problem has been fixed in unstable, unfortunately it does not make the situation any better for users that are on the stable channel.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-Also, AFAIU this does not even seem to be fixed in unstable, because `networking.wireless.enable` with no networks configured still relies on a `/etc/wpa_supplicant.conf` file 
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
 
-https://github.com/NixOS/nixpkgs/blob/0e623f14b645ce0e773efb700f10c28eb2b7d5fd/nixos/modules/services/networking/wpa_supplicant.nix#L7
-
-https://github.com/NixOS/nixpkgs/blob/0e623f14b645ce0e773efb700f10c28eb2b7d5fd/nixos/modules/services/networking/wpa_supplicant.nix#L28 
-
-that may or may not exist. In the case of connman, that file does not exist, which causes the wpa supplicant service to fail which causes connman to be unable to use wifi.
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
