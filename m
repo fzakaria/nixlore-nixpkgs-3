@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mattermost: 5.15.0 -> 5.20.1
-Date: Sat, 15 Aug 2020 22:34:31 +0000
-Message-ID: <82172.closed.1597530871@nixpkgs.nixlore.dev>
-In-Reply-To: <82172@nixpkgs.nixlore.dev>
-References: <82172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: use runtimeShell instead of stdenv.shell
+Date: Sun, 16 Aug 2020 10:27:38 +0000
+Message-ID: <82119.merged.1597573658@nixpkgs.nixlore.dev>
+In-Reply-To: <82119@nixpkgs.nixlore.dev>
+References: <82119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82172
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82119
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7802608649e3d392f3fa8d58b21bd4b8221f9ab6.
