@@ -1,19 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packagekit not compiling with Nix-backend enabled
-Date: Tue, 28 Jul 2020 04:56:02 +0000
-Message-ID: <21230.c664776333@nixpkgs.nixlore.dev>
-In-Reply-To: <21230@nixpkgs.nixlore.dev>
-References: <21230@nixpkgs.nixlore.dev>
+Subject: Re: Python: function to remove requirements.txt/setup.py constraints
+Date: Sun, 16 Aug 2020 10:28:52 +0000
+Message-ID: <21278.c674509194@nixpkgs.nixlore.dev>
+In-Reply-To: <21278@nixpkgs.nixlore.dev>
+References: <21278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21230#issuecomment-664776333
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21278#issuecomment-674509194
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a WIP branch for this here:
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-https://github.com/NixOS/nixpkgs/pull/94055
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-If you could test it out with any PackageKit clients you want to use and report back, that would be helpful!
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
