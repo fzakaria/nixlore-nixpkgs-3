@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib: add makeOverridableWithName + build*Package overrides
-Date: Mon, 10 Aug 2020 15:48:21 +0000
-Message-ID: <87394.c671435543@nixpkgs.nixlore.dev>
-In-Reply-To: <87394@nixpkgs.nixlore.dev>
-References: <87394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.ijson: 2.6.1 -> 3.0.3
+Date: Mon, 17 Aug 2020 01:05:47 +0000
+Message-ID: <87320.c674606422@nixpkgs.nixlore.dev>
+In-Reply-To: <87320@nixpkgs.nixlore.dev>
+References: <87320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87394#issuecomment-671435543
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87320#issuecomment-674606422
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this would be a great idea, I've had something like this in mind for a while, as it might be the only way to not need a dozen different override mechanisms for nested function calls. Thanks for bringing this up @B4dM4n, I'll definitely push for something like this in the future
+addressed by https://github.com/NixOS/nixpkgs/commit/7d8783339b6
