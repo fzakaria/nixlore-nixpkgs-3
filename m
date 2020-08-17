@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] [RFC] Declarative wrappers
-Date: Mon, 17 Aug 2020 14:59:13 +0000
-Message-ID: <85103.rc471538504@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2020 15:17:34 +0000
+Message-ID: <85103.rc471550740@nixpkgs.nixlore.dev>
 In-Reply-To: <85103.rc471472318@nixpkgs.nixlore.dev>
 References: <85103@nixpkgs.nixlore.dev> <85103.rc471472318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103#discussion_r471538504
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103#discussion_r471550740
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    wrapOut ? {},
 > +  }:
 
-Am I to understand you are concerned that `wrapGeneric` can't be instructed to wrap only some executables and not others?
+Yes. Ideally, it should be able to handle multiple disjoint wrappers.
