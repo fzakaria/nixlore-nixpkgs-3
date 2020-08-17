@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: autosub
-Date: Mon, 17 Aug 2020 17:31:14 +0000
-Message-ID: <80549.c675013266@nixpkgs.nixlore.dev>
-In-Reply-To: <80549@nixpkgs.nixlore.dev>
-References: <80549@nixpkgs.nixlore.dev>
+Subject: Re: Consul service doesn't start in nix-container on boot
+Date: Mon, 17 Aug 2020 17:31:15 +0000
+Message-ID: <80475.c675013275@nixpkgs.nixlore.dev>
+In-Reply-To: <80475@nixpkgs.nixlore.dev>
+References: <80475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80549#issuecomment-675013266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80475#issuecomment-675013275
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
