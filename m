@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel build is not sandboxed
-Date: Fri, 14 Aug 2020 17:03:15 +0000
-Message-ID: <60416.c674170854@nixpkgs.nixlore.dev>
-In-Reply-To: <60416@nixpkgs.nixlore.dev>
-References: <60416@nixpkgs.nixlore.dev>
+Subject: Re: NixOS remote builder with cross compilation
+Date: Mon, 17 Aug 2020 22:52:52 +0000
+Message-ID: <60101.c675153985@nixpkgs.nixlore.dev>
+In-Reply-To: <60101@nixpkgs.nixlore.dev>
+References: <60101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60416#issuecomment-674170854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60101#issuecomment-675153985
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
