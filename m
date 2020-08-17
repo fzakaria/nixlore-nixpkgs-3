@@ -1,23 +1,16 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smartmontools: fix missing hostname in notifications
-Date: Sun, 16 Aug 2020 18:53:12 +0000
-Message-ID: <82817.rc471145861@nixpkgs.nixlore.dev>
-In-Reply-To: <82817.rc471141352@nixpkgs.nixlore.dev>
-References: <82817@nixpkgs.nixlore.dev> <82817.rc471141352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Freeform modules
+Date: Mon, 17 Aug 2020 16:39:13 +0000
+Message-ID: <82743.c674986372@nixpkgs.nixlore.dev>
+In-Reply-To: <82743@nixpkgs.nixlore.dev>
+References: <82743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82817#discussion_r471145861
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82743#issuecomment-674986372
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
-> @@ -20,7 +20,7 @@ let
->        ${pkgs.coreutils}/bin/cat << EOF
->        From: smartd on ${host} <${nm.sender}>
->        To: undisclosed-recipients:;
-> -      Subject: SMART error on $SMARTD_DEVICESTRING: $SMARTD_FAILTYPE
-> +      Subject: $SMARTD_SUBJECT
-
-Done.
+@Infinisil I think @LnL7 has a good point here https://github.com/LnL7/nix-darwin/pull/216#issuecomment-674966068 that this is an api change. Even if the old api is undocumented and untested, it may have an important role in modular code bases. Do you think it's feasible to warn about the old behavior or to emulate it?
+If only warning about it is feasible, we can recommend to extract the option into a separate file, which [may](https://en.wikipedia.org/wiki/Dependency_inversion_principle) be a good idea.
