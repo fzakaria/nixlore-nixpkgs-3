@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `who` command not updating (possible libutempter problem)
-Date: Mon, 17 Aug 2020 06:23:27 +0000
-Message-ID: <80302.c674684376@nixpkgs.nixlore.dev>
-In-Reply-To: <80302@nixpkgs.nixlore.dev>
-References: <80302@nixpkgs.nixlore.dev>
+Subject: Re: Python impure pip install: cannot import pycurl
+Date: Mon, 17 Aug 2020 10:02:35 +0000
+Message-ID: <80490.c674787588@nixpkgs.nixlore.dev>
+In-Reply-To: <80490@nixpkgs.nixlore.dev>
+References: <80490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80302#issuecomment-674684376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80490#issuecomment-674787588
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
