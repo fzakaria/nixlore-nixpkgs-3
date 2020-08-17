@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python impure pip install: cannot import pycurl
-Date: Mon, 17 Aug 2020 10:02:35 +0000
-Message-ID: <80490.c674787588@nixpkgs.nixlore.dev>
-In-Reply-To: <80490@nixpkgs.nixlore.dev>
-References: <80490@nixpkgs.nixlore.dev>
+Subject: Re: Lightworks are missing libraries
+Date: Mon, 17 Aug 2020 16:31:17 +0000
+Message-ID: <80535.c674982489@nixpkgs.nixlore.dev>
+In-Reply-To: <80535@nixpkgs.nixlore.dev>
+References: <80535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80490#issuecomment-674787588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80535#issuecomment-674982489
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
