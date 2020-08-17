@@ -1,16 +1,28 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "TheEvilSkeleton" <TheEvilSkeleton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MangoHud
-Date: Mon, 17 Aug 2020 01:45:56 +0000
-Message-ID: <84686.c674614622@nixpkgs.nixlore.dev>
-In-Reply-To: <84686@nixpkgs.nixlore.dev>
-References: <84686@nixpkgs.nixlore.dev>
+Subject: Re: MenuLibre
+Date: Mon, 17 Aug 2020 02:00:25 +0000
+Message-ID: <84652.c674617596@nixpkgs.nixlore.dev>
+In-Reply-To: <84652@nixpkgs.nixlore.dev>
+References: <84652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84686#issuecomment-674614622
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84652#issuecomment-674617596
+X-GitHub-Login: TheEvilSkeleton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit in question:
-https://github.com/flightlessmango/MangoHud/commit/d712d35aaf5d548f23cc1e1596646cbafc4004a3
+> This project now managed on GitHub: https://github.com/bluesabre/menulibre
+> 
+>     * Code: https://github.com/bluesabre/menulibre
+> 
+>     * Bugs: https://github.com/bluesabre/menulibre/issues
+> 
+>     * Translations: https://www.transifex.com/bluesabreorg/menulibre
+> 
+>     * Wiki: https://github.com/bluesabre/menulibre/wiki
+> 
+> 
+> Homepage: https://bluesabre.org/menulibre/
+
+Thank you. I edited the description for it to be accurate
