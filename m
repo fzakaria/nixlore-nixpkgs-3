@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rxvt-unicode on kernel 5.x garbles the screen after short time working
-Date: Sun, 16 Aug 2020 17:28:52 +0000
-Message-ID: <80439.c674554145@nixpkgs.nixlore.dev>
-In-Reply-To: <80439@nixpkgs.nixlore.dev>
-References: <80439@nixpkgs.nixlore.dev>
+Subject: Re: uid-map gets corrupted by Unicode usernames
+Date: Mon, 17 Aug 2020 02:28:52 +0000
+Message-ID: <80426.c674623508@nixpkgs.nixlore.dev>
+In-Reply-To: <80426@nixpkgs.nixlore.dev>
+References: <80426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80439#issuecomment-674554145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80426#issuecomment-674623508
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
