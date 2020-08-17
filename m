@@ -1,15 +1,54 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Taffybar/Haskell GI packages broken
-Date: Sun, 16 Aug 2020 10:08:15 +0000
-Message-ID: <63500.c674507333@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2020 11:51:10 +0000
+Message-ID: <63500.c674835273@nixpkgs.nixlore.dev>
 In-Reply-To: <63500@nixpkgs.nixlore.dev>
 References: <63500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63500#issuecomment-674507333
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63500#issuecomment-674835273
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I profited mainly from the work done in this issue. I guess for taffybar to work there would only be 2 or 3 overrides missing. I only didn’t just include them because they were using source overrides were I would prefer an upstream fix/patch. But for getting it into 20.09 I would encourage a pragmatic solution over no solution.
+New overlay in light of recent merges:
+
+```nix
+self: super:
+{
+  haskellPackages = with self.haskell.lib; super.haskellPackages.extend (hself: hsuper: {
+    gi-cairo-render = overrideCabal (hsuper.gi-cairo-render) (drv: {
+      src = self.fetchFromGitHub {
+        owner = "thestr4ng3r";
+        repo = "gi-cairo-render";
+        rev = "8727c43cdf91aeedffc9cb4c5575f56660a86399";
+        sha256 = "16kqh2ck0dad1l4m6q9xs5jqj9q0vgpqrzb2dc90jk8xwslmmhxd";
+      };
+      editedCabalFile = null;
+      postUnpack = ''
+        mv source all
+        mv all/gi-cairo-render source
+      '';
+    });
+    gi-dbusmenu = hself.gi-dbusmenu_0_4_8;
+    gi-dbusmenugtk3 = hself.gi-dbusmenugtk3_0_4_9;
+    gi-gdk = hself.gi-gdk_3_0_23;
+    gi-gdkx11 = overrideSrc hsuper.gi-gdkx11 {
+      src = self.fetchurl {
+        url = "https://hackage.haskell.org/package/gi-gdkx11-3.0.10/gi-gdkx11-3.0.10.tar.gz";
+        sha256 = "0kfn4l5jqhllz514zw5cxf7181ybb5c11r680nwhr99b97yy0q9f";
+      };
+      version = "3.0.10";
+    };
+    gi-gtk-hs = hself.gi-gtk-hs_0_3_9;
+    gi-xlib = hself.gi-xlib_2_0_9;
+    gtk-sni-tray = markUnbroken (hsuper.gtk-sni-tray);
+    gtk-strut = markUnbroken (hsuper.gtk-strut);
+    taffybar = markUnbroken (appendPatch hsuper.taffybar (self.fetchpatch {
+      url = "https://github.com/taffybar/taffybar/pull/494/commits/a7443324a549617f04d49c6dfeaf53f945dc2b98.patch";
+      sha256 = "0prskimfpapgncwc8si51lf0zxkkdghn33y3ysjky9a82dsbhcqi";
+    }));
+  });
+}
+```
