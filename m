@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "monoidal" <monoidal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kernel/modules-closure.sh v2: fix the modules closure
-Date: Thu, 13 Aug 2020 22:32:37 +0000
-Message-ID: <69511.closed.1597357957@nixpkgs.nixlore.dev>
-In-Reply-To: <69511@nixpkgs.nixlore.dev>
-References: <69511@nixpkgs.nixlore.dev>
+Subject: Re: regressions due to patchelf: 0.9 -> 0.10
+Date: Mon, 17 Aug 2020 15:21:32 +0000
+Message-ID: <69213.c674945286@nixpkgs.nixlore.dev>
+In-Reply-To: <69213@nixpkgs.nixlore.dev>
+References: <69213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69511
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69213#issuecomment-674945286
+X-GitHub-Login: monoidal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Since #89927 was merged, should this be closed?
