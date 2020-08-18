@@ -1,23 +1,61 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: loaOf deprecation warnings or errors
-Date: Sat, 08 Aug 2020 02:57:53 +0000
-Message-ID: <77189.c670813885@nixpkgs.nixlore.dev>
-In-Reply-To: <77189@nixpkgs.nixlore.dev>
-References: <77189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cache: init at 0.3.4
+Date: Tue, 18 Aug 2020 01:39:38 +0000
+Message-ID: <77310.c675200313@nixpkgs.nixlore.dev>
+In-Reply-To: <77310@nixpkgs.nixlore.dev>
+References: <77310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77189#issuecomment-670813885
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77310#issuecomment-675200313
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+`0.5.1` seems to work fine without any further changes.
+```diff
+diff --git a/pkgs/development/tools/rust/cargo-cache/default.nix b/pkgs/development/tools/rust/cargo-cache/default.nix
+index 8c9bc4bffe5..f3756fe9468 100644
+--- a/pkgs/development/tools/rust/cargo-cache/default.nix
++++ b/pkgs/development/tools/rust/cargo-cache/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-cache";
+-  version = "0.4.3";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "matthiaskrgr";
+     repo = pname;
+     rev = version;
+-    sha256 = "0xhm7jlqq9nl1r8plx51x7aisza665f28d9h649b62904mx2ad7k";
++    sha256 = "02d593w1x8160p4m3jwm1dyvv383cy7njijlcaw49jczxv5isqbi";
+   };
+ 
+-  cargoSha256 = "0gqhyav3dk8rbkcnq9m66z8gv60ipvc556zri6m1hps5jrffsfik";
++  cargoSha256 = "0wpg0phfavd8fxl36nvanldiysy5xpk99qpnsc1jd6dw4ml01mbi";
+ 
+   buildInputs = lib.optional stdenv.isDarwin libiconv;
+```
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+```
+Cargo cache '/home/evanjs/.cargo':
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+Total:                           724.46 MB
+  22 installed binaries:          95.66 MB
+  Registry:                      591.76 MB
+    2 registry indices:          275.47 MB
+    2058 crate archives:         194.77 MB
+    45 crate source checkouts:   121.52 MB
+  Git db:                         37.03 MB
+    13 bare git repos:            36.27 MB
+    3 git repo checkouts:        765.72 KB
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+Clearing cache...
 
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+Size changed from 724.46 MB to 602.18 MB (-122.28 MB, -16.87%)
+```
+
+
+@jonringer @marsam think we could get this merged after it's bumped to `0.5.1`?
