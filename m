@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to test packages automatically
-Date: Mon, 17 Aug 2020 21:35:58 +0000
-Message-ID: <73076.c675127807@nixpkgs.nixlore.dev>
-In-Reply-To: <73076@nixpkgs.nixlore.dev>
-References: <73076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: teach about nix's include path
+Date: Tue, 18 Aug 2020 01:22:20 +0000
+Message-ID: <73345.c675195759@nixpkgs.nixlore.dev>
+In-Reply-To: <73345@nixpkgs.nixlore.dev>
+References: <73345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73076#issuecomment-675127807
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73345#issuecomment-675195759
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Do you think changing the order of `CPATH` and libcpp_includes in the CPLUS_INCLUDE_PATH is feasible and would work?
 
-https://discourse.nixos.org/t/how-many-people-are-paid-to-work-on-nix-nixpkgs/8307/51
+I met the same problem recently. It is solved by changing the order of `CPATH` and libcpp_includes. 
+
+By the way, `buildcpath` seemed not to work for me, it also returns an empty string.
+
+Would someone modify the wrap or make it working more genericly?
