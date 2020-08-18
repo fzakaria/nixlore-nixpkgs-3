@@ -1,15 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "brandonzylstra" <brandonzylstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide options for storing secrets outside the Nix store
-Date: Thu, 06 Aug 2020 12:36:43 +0000
-Message-ID: <24288.c669900917@nixpkgs.nixlore.dev>
-In-Reply-To: <24288@nixpkgs.nixlore.dev>
-References: <24288@nixpkgs.nixlore.dev>
+Subject: Re: Can I replace systemd with OpenRC or runit on NixOS?
+Date: Tue, 18 Aug 2020 18:55:21 +0000
+Message-ID: <24346.c675654461@nixpkgs.nixlore.dev>
+In-Reply-To: <24346@nixpkgs.nixlore.dev>
+References: <24346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24288#issuecomment-669900917
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24346#issuecomment-675654461
+X-GitHub-Login: brandonzylstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`services.mattermost.localDatabasePassword` is not possible via file as well.
+> NixPkgs is usable on Linux anyway, and NixOS supports exporting services as systemd-independent runner scripts.
+
+@7c6f434c  So if I understand you, I could use NixPkgs on Slackware without any problem?
