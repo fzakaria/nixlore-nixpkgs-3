@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: clean up the useXFS option
-Date: Fri, 14 Aug 2020 06:47:28 +0000
-Message-ID: <86111.c673917665@nixpkgs.nixlore.dev>
-In-Reply-To: <86111@nixpkgs.nixlore.dev>
-References: <86111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] p4v: 2017.3.1601999 -> 2020.1.1946989
+Date: Tue, 18 Aug 2020 12:13:57 +0000
+Message-ID: <86078.c675441646@nixpkgs.nixlore.dev>
+In-Reply-To: <86078@nixpkgs.nixlore.dev>
+References: <86078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86111#issuecomment-673917665
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86078#issuecomment-675441646
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_reviewer
+I cleaned it up a bit and made #95748.
