@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: switch to opencv3
-Date: Sun, 16 Aug 2020 10:17:17 +0000
-Message-ID: <74288.closed.1597573037@nixpkgs.nixlore.dev>
-In-Reply-To: <74288@nixpkgs.nixlore.dev>
-References: <74288@nixpkgs.nixlore.dev>
+Subject: Re: Sourcetrail (all versions) is now FOSS
+Date: Wed, 19 Aug 2020 19:18:21 +0000
+Message-ID: <74351.c676612257@nixpkgs.nixlore.dev>
+In-Reply-To: <74351@nixpkgs.nixlore.dev>
+References: <74351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74288
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74351#issuecomment-676612257
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#95530 is now ready if anyone wants to try it out.
