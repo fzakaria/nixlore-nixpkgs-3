@@ -1,15 +1,15 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No llvm_9 nor llvm_10 available via nix-env ?
-Date: Tue, 18 Aug 2020 11:14:13 +0000
-Message-ID: <81032.closed.1597749253@nixpkgs.nixlore.dev>
-In-Reply-To: <81032@nixpkgs.nixlore.dev>
-References: <81032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix lbzip2 build
+Date: Wed, 19 Aug 2020 15:35:40 +0000
+Message-ID: <80906.c676500473@nixpkgs.nixlore.dev>
+In-Reply-To: <80906@nixpkgs.nixlore.dev>
+References: <80906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81032
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80906#issuecomment-676500473
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@onny done: fc966732c89f9485a1ea1a0f86b2a1bb97db862c
