@@ -1,61 +1,27 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-cache: init at 0.3.4
-Date: Tue, 18 Aug 2020 01:39:38 +0000
-Message-ID: <77310.c675200313@nixpkgs.nixlore.dev>
-In-Reply-To: <77310@nixpkgs.nixlore.dev>
-References: <77310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gradle2nix: init
+Date: Wed, 19 Aug 2020 02:44:53 +0000
+Message-ID: <77422.c675818900@nixpkgs.nixlore.dev>
+In-Reply-To: <77422@nixpkgs.nixlore.dev>
+References: <77422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77310#issuecomment-675200313
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77422#issuecomment-675818900
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`0.5.1` seems to work fine without any further changes.
-```diff
-diff --git a/pkgs/development/tools/rust/cargo-cache/default.nix b/pkgs/development/tools/rust/cargo-cache/default.nix
-index 8c9bc4bffe5..f3756fe9468 100644
---- a/pkgs/development/tools/rust/cargo-cache/default.nix
-+++ b/pkgs/development/tools/rust/cargo-cache/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-cache";
--  version = "0.4.3";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "matthiaskrgr";
-     repo = pname;
-     rev = version;
--    sha256 = "0xhm7jlqq9nl1r8plx51x7aisza665f28d9h649b62904mx2ad7k";
-+    sha256 = "02d593w1x8160p4m3jwm1dyvv383cy7njijlcaw49jczxv5isqbi";
-   };
- 
--  cargoSha256 = "0gqhyav3dk8rbkcnq9m66z8gv60ipvc556zri6m1hps5jrffsfik";
-+  cargoSha256 = "0wpg0phfavd8fxl36nvanldiysy5xpk99qpnsc1jd6dw4ml01mbi";
- 
-   buildInputs = lib.optional stdenv.isDarwin libiconv;
-```
+Hello, I'm a bot and I thank you in the name of the community for your contributions.
 
-```
-Cargo cache '/home/evanjs/.cargo':
+Nixpkgs is a busy repository, and unfortunately sometimes PRs get left behind for too long. Nevertheless, we'd like to help committers reach the PRs that are still important. This PR has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-Total:                           724.46 MB
-  22 installed binaries:          95.66 MB
-  Registry:                      591.76 MB
-    2 registry indices:          275.47 MB
-    2058 crate archives:         194.77 MB
-    45 crate source checkouts:   121.52 MB
-  Git db:                         37.03 MB
-    13 bare git repos:            36.27 MB
-    3 git repo checkouts:        765.72 KB
+If this is still important to you and you'd like to remove the stale label, we ask that you leave a comment. Your comment can be as simple as "still important to me".  But there's a bit more you can do:
 
-Clearing cache...
+If you received an approval by an unprivileged maintainer and you are just waiting for a merge, you can @ mention someone with merge permissions and ask them to help. You might be able to find someone relevant by using [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or via [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file). You can see if someone's a member of the [nixpkgs-committers](https://github.com/orgs/NixOS/teams/nixpkgs-committers) team, by hovering with the mouse over their username on the web interface, or by searching them directly on [the list](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 
-Size changed from 724.46 MB to 602.18 MB (-122.28 MB, -16.87%)
-```
+If your PR wasn't reviewed at all, it might help to find someone who's perhaps a user of the package or module you are changing, or alternatively, ask once more for a review by the maintainer of the package/module this is about. If you don't know any, you can use [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) to find someone who touched the relevant files in the past.
 
+If your PR has had reviews and nevertheless got stale, make sure you've responded to all of the reviewer's requests / questions. Usually when PR authors show responsibility and dedication, reviewers (privileged or not) show dedication as well. If you've pushed a change, it's possible the reviewer wasn't notified about your push via email, so you can always [officially request them for a review](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/requesting-a-pull-request-review), or just @ mention them and say you've addressed their comments.
 
-@jonringer @marsam think we could get this merged after it's bumped to `0.5.1`?
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/), or more specifically, [at this thread](https://discourse.nixos.org/t/prs-in-distress/3604) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
