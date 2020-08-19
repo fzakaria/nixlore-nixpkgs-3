@@ -1,16 +1,15 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "FelipeMarcelino" <FelipeMarcelino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mlocate incorrectly warns about lack of user support
-Date: Thu, 06 Aug 2020 20:03:27 +0000
-Message-ID: <30864.c670164659@nixpkgs.nixlore.dev>
-In-Reply-To: <30864@nixpkgs.nixlore.dev>
-References: <30864@nixpkgs.nixlore.dev>
+Subject: Re: Issue when setting primary display with xrandrHeads
+Date: Wed, 19 Aug 2020 05:52:25 +0000
+Message-ID: <30796.c675866888@nixpkgs.nixlore.dev>
+In-Reply-To: <30796@nixpkgs.nixlore.dev>
+References: <30796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30864#issuecomment-670164659
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30796#issuecomment-675866888
+X-GitHub-Login: FelipeMarcelino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, I read only the latest updates and the pull request was higher up.
-Did a bit of noise on the pull request. It's a harmless change so I was surprised to see it sitting there for this long.
+Same problem here. Using @energizah solution works for me.
