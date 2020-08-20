@@ -1,12 +1,12 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] epgstation: init at 1.7.4
-Date: Thu, 20 Aug 2020 12:56:07 +0000
-Message-ID: <49413.rc473947863@nixpkgs.nixlore.dev>
-In-Reply-To: <49413.rc473918718@nixpkgs.nixlore.dev>
-References: <49413@nixpkgs.nixlore.dev> <49413.rc473918718@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2020 13:03:52 +0000
+Message-ID: <49413.rc473952555@nixpkgs.nixlore.dev>
+In-Reply-To: <49413.rc473919667@nixpkgs.nixlore.dev>
+References: <49413@nixpkgs.nixlore.dev> <49413.rc473919667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413#discussion_r473947863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413#discussion_r473952555
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,297 @@
 > [...]
 > +
-> +  username = config.users.users.epgstation.name;
-> +  groupname = config.users.users.epgstation.group;
-> +
-> +  settingsFmt = pkgs.formats.json {};
-> +  settingsTemplate = settingsFmt.generate "config.json" cfg.settings;
-> +  preStartScript = let
-> +    readPassword = f: if (f != null)
+> +    # setup configuration
+> +    sed \
+> +      -e "s,@password@,$PASSWORD,g" \
+> +      -e "s,@dbPassword@,$DB_PASSWORD,g" \
+> +      ${settingsTemplate} > /etc/epgstation/config.json
+> +    chmod 440 /etc/epgstation/config.json
+> +    chown "${username}:${groupname}" /etc/epgstation/config.json
 
-Password protection is an optional feature. Since it is generally not recommended to expose this service outside of your own network, it's valid not to have one.
+I'm not sure I follow. Are you worried that Epgstation would attempt to access the configuration file before it's ready? If so, I've specified systemd to run this script as root before Epgstation starts.
