@@ -1,17 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Delete systemConfig kernel parameter?
-Date: Thu, 20 Aug 2020 08:09:28 +0000
-Message-ID: <60184.c677447878@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2020 19:12:56 +0000
+Message-ID: <60184.c677848597@nixpkgs.nixlore.dev>
 In-Reply-To: <60184@nixpkgs.nixlore.dev>
 References: <60184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60184#issuecomment-677447878
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60184#issuecomment-677848597
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > At the very worst, a user that loses access to their 2010-era generations can rebuild from a 20.03 generation to get their menu items working.
+Yes, since technically it _is_ a breaking change, it is a good idea to document it even if it is extremely unlikely to be an issue, if only to practice what we preach. Something along the lines of:
 
-Good point, but I guess this should at least be documented (in the release notes) then?
+> Starting with this release, generations requiring `systemConfig` to boot will not be bootable anymore. Such generations would be from September 2010 and earlier.
