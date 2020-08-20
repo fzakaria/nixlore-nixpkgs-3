@@ -1,17 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] polychromatic: init at 0.7.3
-Date: Wed, 19 Aug 2020 18:30:16 +0000
-Message-ID: <82609.c676589621@nixpkgs.nixlore.dev>
-In-Reply-To: <82609@nixpkgs.nixlore.dev>
-References: <82609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tamgamp.lv2: init at unstable-2020-05-14
+Date: Thu, 20 Aug 2020 11:59:48 +0000
+Message-ID: <82835.merged.1597924788@nixpkgs.nixlore.dev>
+In-Reply-To: <82835@nixpkgs.nixlore.dev>
+References: <82835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609#issuecomment-676589621
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82835
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The development status of Polychromatic is provided via the [roadmap](https://polychromatic.app/docs/roadmap/) if anyone is interested.
-
-I will be keeping an eye on this and investigate the amount of effort required to get 1.0.0 packaged once it is made available in a non-alpha state.
+Merged into master as 2b3d4e1c45c12800cae914ca13090a0382dca01b.
