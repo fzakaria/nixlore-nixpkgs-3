@@ -1,21 +1,27 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: bootstrap from source
-Date: Thu, 20 Aug 2020 09:04:17 +0000
-Message-ID: <85542.c677474473@nixpkgs.nixlore.dev>
-In-Reply-To: <85542@nixpkgs.nixlore.dev>
-References: <85542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiality2, koboredux: init
+Date: Thu, 20 Aug 2020 12:55:11 +0000
+Message-ID: <85203.rc473947328@nixpkgs.nixlore.dev>
+In-Reply-To: <85203.patch.130ce6de1c1b@nixpkgs.nixlore.dev>
+References: <85203@nixpkgs.nixlore.dev> <85203.patch.130ce6de1c1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85542#issuecomment-677474473
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85203#discussion_r473947328
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't want to prevent this from being merged soon. But could the bootstrapping Rust versions be separated from the "user-facing" Rust?
+> diff --git a/pkgs/games/koboredux/default.nix b/pkgs/games/koboredux/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    SDL2_image
+> +    audiality2
+> +  ];
+> +
+> +  meta = {
+> +    description = "A frantic 80's style 2D shooter, inspired by the look and feel of 90's arcade cabinets" +
+> +      optionalString (!useProprietaryAssets)
+> +        " (This version replaces the official proprietary assets with placeholders. Consider installing \"koboredux\" instead)";
 
-Specifically, it would be nice if the bootstrap rusts could use a separate rustc.nix, even a copy-paste duplicate. That way, bugs (that are not relevant to bootstrapping) can be fixed without causing the entire rust version chain to re-compile. If this were to be implemented, it would probably be good to indicate that early Rust versions are not supported beyond use for bootstrapping, perhaps hiding thstese versions from the user :-)
-
-Edit: I think the above would allow us to bootstrap the main rustc from source without worrying about long build times when developing/cross-compiling Rust in Nixpkgs
-
-P.S. Tysm @ProgVal for writing this PR. I'm super excited!
+This is too long for `description`. Consider moving it to `longDescription` and maybe add a succinct "community-edition" or similar to the regular description.
