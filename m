@@ -1,27 +1,27 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] epgstation: init at 1.7.4
-Date: Thu, 20 Aug 2020 18:47:56 +0000
-Message-ID: <49413.rc474198474@nixpkgs.nixlore.dev>
-In-Reply-To: <49413.rc473925977@nixpkgs.nixlore.dev>
-References: <49413@nixpkgs.nixlore.dev> <49413.rc473925977@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2020 18:49:35 +0000
+Message-ID: <49413.rc474199391@nixpkgs.nixlore.dev>
+In-Reply-To: <49413.rc473926758@nixpkgs.nixlore.dev>
+References: <49413@nixpkgs.nixlore.dev> <49413.rc473926758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413#discussion_r474198474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413#discussion_r474199391
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/epgstation/default.nix b/nixos/modules/services/video/epgstation/default.nix
-> @@ -0,0 +1,297 @@
+> diff --git a/pkgs/applications/video/epgstation/default.nix b/pkgs/applications/video/epgstation/default.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +{
-> +  options.services.epgstation = {
-> +    enable = mkEnableOption pkgs.epgstation.meta.description;
-> +
-> +    usePreconfiguredStreaming = mkOption {
-> +      type = types.bool;
-> +      default = true;
-> +      description = "Use preconfigured streaming options";
+> +    installPhase = ''
+> +      mkdir -p $out/bin
+> +      touch $out/bin/opencollective-postinstall
+> +      chmod +x $out/bin/opencollective-postinstall
+> +    '';
+> +  };
+> +in
+> +nodePackages."epgstation-git+https://github.com/l3tnun/EPGStation.git#v1.7.4".override (drv: {
 
-Fixed
+This is no longer  the case as the details have changed.
