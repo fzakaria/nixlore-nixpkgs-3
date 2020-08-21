@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel panics / data corruption after nixos rebuild 16th feb?
-Date: Fri, 21 Aug 2020 19:08:24 +0000
-Message-ID: <80796.c678446486@nixpkgs.nixlore.dev>
-In-Reply-To: <80796@nixpkgs.nixlore.dev>
-References: <80796@nixpkgs.nixlore.dev>
+Subject: Re: vscodium not working with xmonad?
+Date: Fri, 21 Aug 2020 19:08:25 +0000
+Message-ID: <80749.c678446493@nixpkgs.nixlore.dev>
+In-Reply-To: <80749@nixpkgs.nixlore.dev>
+References: <80749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80796#issuecomment-678446486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80749#issuecomment-678446493
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
