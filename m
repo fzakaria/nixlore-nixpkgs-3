@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hfsutils: init at 3.2.6-14
-Date: Fri, 21 Aug 2020 19:08:12 +0000
-Message-ID: <77866.c678446411@nixpkgs.nixlore.dev>
-In-Reply-To: <77866@nixpkgs.nixlore.dev>
-References: <77866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aview: new at 1.3.0rc1-debian4
+Date: Fri, 21 Aug 2020 19:08:14 +0000
+Message-ID: <77711.c678446426@nixpkgs.nixlore.dev>
+In-Reply-To: <77711@nixpkgs.nixlore.dev>
+References: <77711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77866#issuecomment-678446411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77711#issuecomment-678446426
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
