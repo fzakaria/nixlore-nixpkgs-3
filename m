@@ -1,23 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "VanCoding" <VanCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fail2ban module configuration: Fatal: can't open lock file /run/xtables.lock: Read-only file system
-Date: Thu, 06 Aug 2020 22:36:51 +0000
-Message-ID: <41422.c670225157@nixpkgs.nixlore.dev>
-In-Reply-To: <41422@nixpkgs.nixlore.dev>
-References: <41422@nixpkgs.nixlore.dev>
+Subject: Re: Visual Studio Code Live Share does not function (missing libstdc++)
+Date: Fri, 21 Aug 2020 23:07:41 +0000
+Message-ID: <41189.c678551271@nixpkgs.nixlore.dev>
+In-Reply-To: <41189@nixpkgs.nixlore.dev>
+References: <41189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41422#issuecomment-670225157
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41189#issuecomment-678551271
+X-GitHub-Login: VanCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
-
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+Just wondering, could this be fixed when using the vscode-with-extensions package as described [here](https://nixos.wiki/wiki/Vscode#Installing_Microsoft.27s_Visual_Studio_Code)? Would be cool if the liveshare package was available directly by nixpkgs. It's a really cool extension and helps a lot when in homeoffice.
