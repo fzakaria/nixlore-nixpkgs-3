@@ -1,17 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhd2vl: init
-Date: Sat, 22 Aug 2020 06:39:11 +0000
-Message-ID: <86807.r472902415@nixpkgs.nixlore.dev>
-In-Reply-To: <86807@nixpkgs.nixlore.dev>
-References: <86807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Undervolt: Make timer optional
+Date: Sat, 22 Aug 2020 09:04:16 +0000
+Message-ID: <86632.c678616422@nixpkgs.nixlore.dev>
+In-Reply-To: <86632@nixpkgs.nixlore.dev>
+References: <86632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86807#pullrequestreview-472902415
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86632#issuecomment-678616422
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Some small requested changes.
+/marvin opt-in
+/status needs_reviewer
