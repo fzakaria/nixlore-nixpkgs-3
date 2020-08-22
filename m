@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[wip]_wafHook:_don=E2=80=99t_depend_directly_on?= =?utf-8?q?_python?=
-Date: Sat, 22 Aug 2020 17:20:30 +0000
-Message-ID: <69310.c678667714@nixpkgs.nixlore.dev>
-In-Reply-To: <69310@nixpkgs.nixlore.dev>
-References: <69310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia: blacklist i2c_nvidia_gpu
+Date: Sat, 22 Aug 2020 20:20:30 +0000
+Message-ID: <69429.c678689336@nixpkgs.nixlore.dev>
+In-Reply-To: <69429@nixpkgs.nixlore.dev>
+References: <69429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69310#issuecomment-678667714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69429#issuecomment-678689336
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
