@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dfhack: 0.47.04-alpha0 -> 0.47.04-r1
-Date: Fri, 21 Aug 2020 21:26:41 +0000
-Message-ID: <88497.c678524368@nixpkgs.nixlore.dev>
-In-Reply-To: <88497@nixpkgs.nixlore.dev>
-References: <88497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdroidserver: 1.1.6 -> 1.1.7
+Date: Sat, 22 Aug 2020 16:30:03 +0000
+Message-ID: <88530.c678661518@nixpkgs.nixlore.dev>
+In-Reply-To: <88530@nixpkgs.nixlore.dev>
+References: <88530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88497#issuecomment-678524368
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88530#issuecomment-678661518
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i didn't see this, sorry!
+this is now obsolete
