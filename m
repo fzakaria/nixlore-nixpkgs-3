@@ -1,18 +1,23 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 support
-Date: Wed, 12 Aug 2020 21:09:11 +0000
-Message-ID: <63720.c673112483@nixpkgs.nixlore.dev>
-In-Reply-To: <63720@nixpkgs.nixlore.dev>
-References: <63720@nixpkgs.nixlore.dev>
+Subject: Re: mopidy-gmusic: failed with exit code 25
+Date: Sat, 22 Aug 2020 15:00:43 +0000
+Message-ID: <63861.c678651252@nixpkgs.nixlore.dev>
+In-Reply-To: <63861@nixpkgs.nixlore.dev>
+References: <63861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-673112483
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63861#issuecomment-678651252
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has anyone been successful setting up a Wayland compositor? I'm using https://hydra.nixos.org/build/125030040.
-![IMG_20200812_230338](https://user-images.githubusercontent.com/34393802/90068324-c4308f80-dcf0-11ea-9a07-c7342d9dda70.jpg)
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-Edit: See https://nixos.wiki/wiki/NixOS_on_ARM/Raspberry_Pi, "With GPU".
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
