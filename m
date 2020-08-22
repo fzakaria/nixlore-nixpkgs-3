@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draco: init at 1.3.6
-Date: Sat, 22 Aug 2020 19:01:49 +0000
-Message-ID: <87682.merged.1598122909@nixpkgs.nixlore.dev>
-In-Reply-To: <87682@nixpkgs.nixlore.dev>
-References: <87682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hdt: init at 1.3.3
+Date: Sat, 22 Aug 2020 21:52:41 +0000
+Message-ID: <87634.closed.1598133161@nixpkgs.nixlore.dev>
+In-Reply-To: <87634@nixpkgs.nixlore.dev>
+References: <87634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87682
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87634
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f0350a213f1899815d7cbb698a90b9dd5183675.
+Closed without merging.
