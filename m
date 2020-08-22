@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rethinkdb: 2.3.6 -> 2.4.0, fix
-Date: Fri, 21 Aug 2020 22:44:52 +0000
-Message-ID: <87828.r472854643@nixpkgs.nixlore.dev>
-In-Reply-To: <87828@nixpkgs.nixlore.dev>
-References: <87828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] processing: 3.5.3 -> 3.5.4 | fix / refactor
+Date: Sat, 22 Aug 2020 16:35:06 +0000
+Message-ID: <88034.c678662117@nixpkgs.nixlore.dev>
+In-Reply-To: <88034@nixpkgs.nixlore.dev>
+References: <88034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87828#pullrequestreview-472854643
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88034#issuecomment-678662117
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 87828 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-- python27Packages.rethinkdb
-- python37Packages.rethinkdb
-- python38Packages.rethinkdb
-- rethinkdb
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The update seems to be obsolete by now. You want to rework the fix/refactor part on the current master?
