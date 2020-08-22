@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus: Split options listenAddress and port
-Date: Sat, 22 Aug 2020 12:03:19 +0000
-Message-ID: <87700.c678632229@nixpkgs.nixlore.dev>
-In-Reply-To: <87700@nixpkgs.nixlore.dev>
-References: <87700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal_tarot: init at 0.1.1
+Date: Sat, 22 Aug 2020 16:55:34 +0000
+Message-ID: <87688.c678664574@nixpkgs.nixlore.dev>
+In-Reply-To: <87688@nixpkgs.nixlore.dev>
+References: <87688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87700#issuecomment-678632229
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87688#issuecomment-678664574
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lassulus the failing test should be fixed in https://github.com/NixOS/nixpkgs/pull/95845.
+needs a rebase
