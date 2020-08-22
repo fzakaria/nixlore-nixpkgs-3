@@ -1,15 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "xavierzwirtz" <xavierzwirtz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claws-mail: add the litehtml_viewer plugin
-Date: Fri, 21 Aug 2020 10:17:00 +0000
-Message-ID: <86030.c678184067@nixpkgs.nixlore.dev>
-In-Reply-To: <86030@nixpkgs.nixlore.dev>
-References: <86030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] esy: init at 0.6.2 WIP
+Date: Sat, 22 Aug 2020 22:29:28 +0000
+Message-ID: <85835.c678703008@nixpkgs.nixlore.dev>
+In-Reply-To: <85835@nixpkgs.nixlore.dev>
+References: <85835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86030#issuecomment-678184067
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85835#issuecomment-678703008
+X-GitHub-Login: xavierzwirtz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be better to disable `enablePluginLitehtmlViewer` by default. If users want to use this plugin, they can just overwrite this option. Otherwise it looks good on first sight.
+@lobre, yes, with my changes esy looks to be working properly. Since its using an fhs user env, all of the opam packages that hardcode to using `/bin/bash` just work. I can get this PR squashed into a clean commit and re-pr.
