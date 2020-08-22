@@ -1,25 +1,15 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: Add metadata from lutris-unwrapped also to lutris
-Date: Fri, 21 Aug 2020 12:37:15 +0000
-Message-ID: <81107.rc474669425@nixpkgs.nixlore.dev>
-In-Reply-To: <81107.patch.b737ddbac4ba@nixpkgs.nixlore.dev>
-References: <81107@nixpkgs.nixlore.dev> <81107.patch.b737ddbac4ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmigemo: init at 1.3e
+Date: Sat, 22 Aug 2020 16:15:44 +0000
+Message-ID: <81132.c678659847@nixpkgs.nixlore.dev>
+In-Reply-To: <81132@nixpkgs.nixlore.dev>
+References: <81132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81107#discussion_r474669425
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81132#issuecomment-678659847
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/lutris/chrootenv.nix b/pkgs/applications/misc/lutris/chrootenv.nix
-> @@ -113,5 +113,13 @@ in buildFHSUserEnv {
->      mkdir -p $out/share
->      ln -sf ${lutris-unwrapped}/share/applications $out/share
->      ln -sf ${lutris-unwrapped}/share/icons $out/share
-> +    ln -s $out/bin/lutris-${lutris-unwrapped.version} $out/bin/lutris
->    '';
-> +
-> +  meta = with lutris-unwrapped.meta; {
-
-Isn't this just `meta = lutris-unwrapped.meta;` ?
+@cohei That's because we don't have `/usr/bin/install` on nixos.  You might able to override the makefile using `makeFlags = [ "INSTALL=install" ]`.  Otherwise you could use the `substituteInPlace` function to replace `/usr/bin/install` by `install` in the right files.
