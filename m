@@ -1,25 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.scan-build: init at 2.0.18
-Date: Fri, 21 Aug 2020 20:27:33 +0000
-Message-ID: <80374.c678478584@nixpkgs.nixlore.dev>
-In-Reply-To: <80374@nixpkgs.nixlore.dev>
-References: <80374@nixpkgs.nixlore.dev>
+Subject: Re: findutils tests fails
+Date: Sat, 22 Aug 2020 17:20:36 +0000
+Message-ID: <80352.c678667731@nixpkgs.nixlore.dev>
+In-Reply-To: <80352@nixpkgs.nixlore.dev>
+References: <80352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80374#issuecomment-678478584
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80352#issuecomment-678667731
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks this accidently got shelved.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-it no longer builds:
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-```
-https://github.com/NixOS/nixpkgs/pull/80374
-2 packages failed to build:
-python37Packages.scan-build python38Packages.scan-build
-```
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-not to mention the last official release was 4 years ago, I'm skeptical about how maintained this is. the python ecosystem will move past you if you don't constantly hover over it.
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
