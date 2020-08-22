@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bazel fails to execute in a project containing a .bazelversion file
-Date: Sat, 22 Aug 2020 15:00:42 +0000
-Message-ID: <80950.c678651251@nixpkgs.nixlore.dev>
-In-Reply-To: <80950@nixpkgs.nixlore.dev>
-References: <80950@nixpkgs.nixlore.dev>
+Subject: Re: Package request: jSite
+Date: Sat, 22 Aug 2020 17:20:35 +0000
+Message-ID: <80966.c678667727@nixpkgs.nixlore.dev>
+In-Reply-To: <80966@nixpkgs.nixlore.dev>
+References: <80966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80950#issuecomment-678651251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80966#issuecomment-678667727
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
