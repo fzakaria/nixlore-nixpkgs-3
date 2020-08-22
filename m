@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FOSS music trackers packaging effort
-Date: Wed, 19 Aug 2020 11:18:59 +0000
-Message-ID: <81815.c676174201@nixpkgs.nixlore.dev>
-In-Reply-To: <81815@nixpkgs.nixlore.dev>
-References: <81815@nixpkgs.nixlore.dev>
+Subject: Re: Update shiboken2 (eventually)
+Date: Sat, 22 Aug 2020 15:47:41 +0000
+Message-ID: <81894.c678656414@nixpkgs.nixlore.dev>
+In-Reply-To: <81894@nixpkgs.nixlore.dev>
+References: <81894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81815#issuecomment-676174201
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81894#issuecomment-678656414
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to do so!
+We have now updated to Qt 5.14 in #84232.
