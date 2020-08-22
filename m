@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiality2, koboredux: init
-Date: Thu, 20 Aug 2020 12:55:56 +0000
-Message-ID: <85203.r471565832@nixpkgs.nixlore.dev>
-In-Reply-To: <85203@nixpkgs.nixlore.dev>
-References: <85203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: 3.8.0 -> 3.9.0
+Date: Sat, 22 Aug 2020 15:27:05 +0000
+Message-ID: <85216.closed.1598110025@nixpkgs.nixlore.dev>
+In-Reply-To: <85216@nixpkgs.nixlore.dev>
+References: <85216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85203#pullrequestreview-471565832
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85216
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks good, except the overly-long description. Sorry for the delay, I had some open-source holidays.
+Closed without merging.
