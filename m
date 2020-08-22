@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulip-desktop: init at 4.0.0
-Date: Fri, 21 Aug 2020 19:08:15 +0000
-Message-ID: <69423.c678446430@nixpkgs.nixlore.dev>
-In-Reply-To: <69423@nixpkgs.nixlore.dev>
-References: <69423@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[wip]_wafHook:_don=E2=80=99t_depend_directly_on?= =?utf-8?q?_python?=
+Date: Sat, 22 Aug 2020 17:20:30 +0000
+Message-ID: <69310.c678667714@nixpkgs.nixlore.dev>
+In-Reply-To: <69310@nixpkgs.nixlore.dev>
+References: <69310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69423#issuecomment-678446430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69310#issuecomment-678667714
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
