@@ -1,15 +1,15 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.armv7l-hf-multiplatform.btrfs-progs fails to build
-Date: Sun, 05 Jul 2020 18:18:24 +0000
-Message-ID: <50925.c653921393@nixpkgs.nixlore.dev>
-In-Reply-To: <50925@nixpkgs.nixlore.dev>
-References: <50925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redshift: rework to use config file
+Date: Sat, 22 Aug 2020 14:31:15 +0000
+Message-ID: <50979.c678648021@nixpkgs.nixlore.dev>
+In-Reply-To: <50979@nixpkgs.nixlore.dev>
+References: <50979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50925#issuecomment-653921393
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979#issuecomment-678648021
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 If you're referring to #91178 making a difference to #63043, I checked and it doesn't.
+friendly ping (is somebody still working on this?)
