@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: Add overrideAttrs attribute aliasing overridePythonAttrs
-Date: Sat, 22 Aug 2020 18:00:20 +0000
-Message-ID: <82772.c678672248@nixpkgs.nixlore.dev>
-In-Reply-To: <82772@nixpkgs.nixlore.dev>
-References: <82772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flips: init at unstable-2020-10-02
+Date: Sun, 23 Aug 2020 11:32:35 +0000
+Message-ID: <82860.c678762877@nixpkgs.nixlore.dev>
+In-Reply-To: <82860@nixpkgs.nixlore.dev>
+References: <82860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82772#issuecomment-678672248
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82860#issuecomment-678762877
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure about this, because we already have a bunch of override mechanisms which all work slightly differently. And by doing this it gets even more complex because it mixes ones name with anothers behavior. But then again, python packages accept pretty much all arguments of `mkDerivation` and juts forward them, so `.overrideAttrs` would mostly still behave the same for `mkDerivation` argument overrides. But still, I feel like this is going in the wrong direction of mixing concepts.
+What is the status of merge request? By the way, about version tag, upstream refuses to tag 1.31 because "stop using four years old software when newer ones exist" and when asked about newer versions upstream pointed me to git master. I suppose I may as well try updating this to newest version on master then.
