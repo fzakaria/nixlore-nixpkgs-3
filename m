@@ -1,29 +1,27 @@
-From: "tviti" <tviti@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gmt: init at 6.1.0
-Date: Sun, 23 Aug 2020 01:14:53 +0000
-Message-ID: <88837.c678716313@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2020 07:08:06 +0000
+Message-ID: <88837.c678738443@nixpkgs.nixlore.dev>
 In-Reply-To: <88837@nixpkgs.nixlore.dev>
 References: <88837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88837#issuecomment-678716313
-X-GitHub-Login: tviti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88837#issuecomment-678738443
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries. Force-push inbound shortly.
+hmm, can't figure out how to run it
+I tried: `gmt coast -R-90/-70/0/20 -JM6i -B -Gchocolate`
+got:
+```
+gmt [ERROR]: Shared GMT module not found: coast
 
-Lassulus writes:
-
-> Hi, sorry for the delay.
-> Can you rebase the commit history so you have 2 commits:
->
-> maintainers: add tviti
-> gmt: init at 6.1.0
->
-> cheers
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub, or unsubscribe.
+ERROR: No module named coast was found.  This could mean one of four cases:
+  1. There actually is no such module; please check your spelling.
+  2. You used a modern mode module name while running in GMT classic mode.
+  3. Module exists in the GMT supplemental library, but the library could not be found.
+  4. Module exists in a GMT custom library, but none was specified via GMT_CUSTOM_LIBS.
+Shared libraries must be in standard system paths or set via environmental parameter LD_LIBRARY_PATH.
+```
