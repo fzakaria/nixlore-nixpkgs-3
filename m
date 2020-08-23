@@ -2,14 +2,14 @@ From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sidequest: 0.10.2 -> 0.10.4, fix file picker
 Date: Sun, 23 Aug 2020 18:10:43 +0000
-Message-ID: <87225.c678806224@nixpkgs.nixlore.dev>
+Message-ID: <87225.closed.1598206243@nixpkgs.nixlore.dev>
 In-Reply-To: <87225@nixpkgs.nixlore.dev>
 References: <87225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87225#issuecomment-678806224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87225
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, but I'm opening an issue about the license.
+Closed without merging.
