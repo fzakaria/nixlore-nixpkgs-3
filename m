@@ -1,13 +1,13 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] copper: init at 4.4
-Date: Sun, 23 Aug 2020 11:29:38 +0000
-Message-ID: <88545.rc475207886@nixpkgs.nixlore.dev>
-In-Reply-To: <88545.patch.bf9df7451173@nixpkgs.nixlore.dev>
-References: <88545@nixpkgs.nixlore.dev> <88545.patch.bf9df7451173@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2020 16:48:19 +0000
+Message-ID: <88545.rc475240453@nixpkgs.nixlore.dev>
+In-Reply-To: <88545.rc475207886@nixpkgs.nixlore.dev>
+References: <88545@nixpkgs.nixlore.dev> <88545.rc475207886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88545#discussion_r475207886
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88545#discussion_r475240453
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +#  make BACKEND=llvm install prefix=$out
 > +  '';
 
-```suggestion
-  installPhase = ''
-    make BACKEND=elf64 install prefix=$out
-  '';
-```
+Done, thanks for the review.
