@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus: Split options listenAddress and port
-Date: Sun, 23 Aug 2020 07:29:02 +0000
-Message-ID: <87700.merged.1598167742@nixpkgs.nixlore.dev>
-In-Reply-To: <87700@nixpkgs.nixlore.dev>
-References: <87700@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.pelican:_Add_patch_from_upstream?= =?utf-8?q?_for_failing_tests_with=E2=80=A6?=
+Date: Sun, 23 Aug 2020 09:55:56 +0000
+Message-ID: <87600.c678753901@nixpkgs.nixlore.dev>
+In-Reply-To: <87600@nixpkgs.nixlore.dev>
+References: <87600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87700
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87600#issuecomment-678753901
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfd706923e4d0781f4aad65beca9d5d7d167de6b.
+A new pelican version has been released recently, but for  nixos-20.03 this PR is still relevant.
+
+@dashmoho would it be ok if I created a backport PR for your patches?
