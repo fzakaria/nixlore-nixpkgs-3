@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chromium: replace update.nix with Python impl
-Date: Sat, 22 Aug 2020 16:51:11 +0000
-Message-ID: <72932.c678664046@nixpkgs.nixlore.dev>
-In-Reply-To: <72932@nixpkgs.nixlore.dev>
-References: <72932@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
+Date: Sun, 23 Aug 2020 15:25:23 +0000
+Message-ID: <72828.c678787593@nixpkgs.nixlore.dev>
+In-Reply-To: <72828@nixpkgs.nixlore.dev>
+References: <72828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72932#issuecomment-678664046
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-678787593
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig @flokli I _think_ I’ve addressed everything now? It’s been a while since I last looked at this, though, so I’d appreciate some more eyes.
+If someone has bandwidth, we could use some eyes on #94858 to remove quite a big piece of perl test code. :)
