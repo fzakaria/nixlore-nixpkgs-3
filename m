@@ -1,15 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tviti" <tviti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scikit-optimize: 0.6 -> 0.7.4
-Date: Sat, 22 Aug 2020 18:42:50 +0000
-Message-ID: <89013.c678676902@nixpkgs.nixlore.dev>
-In-Reply-To: <89013@nixpkgs.nixlore.dev>
-References: <89013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmt: init at 6.1.0
+Date: Sun, 23 Aug 2020 01:14:53 +0000
+Message-ID: <88837.c678716313@nixpkgs.nixlore.dev>
+In-Reply-To: <88837@nixpkgs.nixlore.dev>
+References: <88837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89013#issuecomment-678676902
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88837#issuecomment-678716313
+X-GitHub-Login: tviti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that's because tensorflow is broken on master
+No worries. Force-push inbound shortly.
+
+Lassulus writes:
+
+> Hi, sorry for the delay.
+> Can you rebase the commit history so you have 2 commits:
+>
+> maintainers: add tviti
+> gmt: init at 6.1.0
+>
+> cheers
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub, or unsubscribe.
