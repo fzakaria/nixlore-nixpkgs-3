@@ -1,23 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "golddranks" <golddranks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mopidy-gmusic: failed with exit code 25
-Date: Sat, 22 Aug 2020 15:00:43 +0000
-Message-ID: <63861.c678651252@nixpkgs.nixlore.dev>
-In-Reply-To: <63861@nixpkgs.nixlore.dev>
-References: <63861@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 support
+Date: Sun, 23 Aug 2020 13:17:44 +0000
+Message-ID: <63720.c678773526@nixpkgs.nixlore.dev>
+In-Reply-To: <63720@nixpkgs.nixlore.dev>
+References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63861#issuecomment-678651252
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-678773526
+X-GitHub-Login: golddranks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+I'm continuing having troubles with updating NixOS on Raspberry Pi 4. The package Trifecta fails some tests. I'm curious whether the failures are reproduceable. The issue seems to be similar to this: https://gitlab.haskell.org/ghc/ghc/-/issues/15275 Those with working Raspberry Pi 4 setups, does `nix-env -f "<nixpkgs>" -iA haskellPackages.trifecta` build and install the package properly?
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+It seems that that the dependency chain that requires Trifecta is raspberrypi-builder.sh→shellcheck-0.7.1→pandoc-2.9.2.1→haddock-library-1.8.0→tree-diff-0.1. raspberrypi-builder.sh is the one of this PR: https://github.com/NixOS/nixpkgs/pull/91295
