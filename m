@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssm-agent: 2.0.633.0 -> 2.3.760.0
-Date: Sun, 23 Aug 2020 06:48:41 +0000
-Message-ID: <74384.closed.1598165321@nixpkgs.nixlore.dev>
-In-Reply-To: <74384@nixpkgs.nixlore.dev>
-References: <74384@nixpkgs.nixlore.dev>
+Subject: Re: dockerPreloader fails due to "read-only file system" error
+Date: Sun, 23 Aug 2020 08:47:18 +0000
+Message-ID: <74143.c678747485@nixpkgs.nixlore.dev>
+In-Reply-To: <74143@nixpkgs.nixlore.dev>
+References: <74143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74384
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74143#issuecomment-678747485
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/93791 removes `docker-preloader`.
