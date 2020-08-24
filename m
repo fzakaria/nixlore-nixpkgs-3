@@ -1,12 +1,12 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] epgstation: init at 1.7.4
-Date: Mon, 24 Aug 2020 13:53:39 +0000
-Message-ID: <49413.rc475625357@nixpkgs.nixlore.dev>
-In-Reply-To: <49413.rc475247698@nixpkgs.nixlore.dev>
-References: <49413@nixpkgs.nixlore.dev> <49413.rc475247698@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2020 14:06:51 +0000
+Message-ID: <49413.rc475638638@nixpkgs.nixlore.dev>
+In-Reply-To: <49413.rc475248270@nixpkgs.nixlore.dev>
+References: <49413@nixpkgs.nixlore.dev> <49413.rc475248270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413#discussion_r475625357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413#discussion_r475638638
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/video/epgstation.nix b/nixos/modules/services/video/epgstation.nix
 > @@ -0,0 +1,335 @@
 > [...]
-> +          Basic auth password for EPGStation. The password doesn't need to be
-> +          set if either basic auth is disabled or
-> +          <option>basicAuth.passwordFile</option> has been set.
+> +      #   name = username;
+> +      #   ensurePermissions = { "${cfg.database.name}.*" = "ALL PRIVILEGES"; };
+> +      # } ];
+> +    };
 > +
-> +          <warning>
-> +            <para>
-> +              This stores the plaintext password in the world-readable Nix
-> +              store.  Consider using <option>basicAuth.passwordFile</option>
+> +    services.epgstation.settings = let
+> +      defaultSettings = {
+> +        inherit (cfg) readOnlyOnce serverPort mirakurunPath encode;
 
-Fixed.
+I reorganized the options and migrated some of them to freeform modules. I kept some of the options unchanged for 1. settings with wide effects on the system (e.g., ports, database creation), 2. settings that are prevalent in other modules (e.g., ports), 3. settings that shouldn't appear at all in the resulting configuration file under some condition (e.g., basicAuth). Such settings doesn't have `mkDefault` applied to catch conflicting settings.
+
+I also un-exposed some database options which most users don't need to change.
