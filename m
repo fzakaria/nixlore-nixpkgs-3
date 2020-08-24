@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Audio doesn't work properly
-Date: Mon, 24 Aug 2020 08:09:35 +0000
-Message-ID: <81097.c678977150@nixpkgs.nixlore.dev>
-In-Reply-To: <81097@nixpkgs.nixlore.dev>
-References: <81097@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs-unstable release channel 2-4 days out-of-sync from hydra
+Date: Mon, 24 Aug 2020 08:09:36 +0000
+Message-ID: <81081.c678977160@nixpkgs.nixlore.dev>
+In-Reply-To: <81081@nixpkgs.nixlore.dev>
+References: <81081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81097#issuecomment-678977150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81081#issuecomment-678977160
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
