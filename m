@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] copper: init at 4.4
-Date: Mon, 24 Aug 2020 16:02:04 +0000
-Message-ID: <88545.merged.1598284924@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2020 16:16:37 +0000
+Message-ID: <88545.c679226052@nixpkgs.nixlore.dev>
 In-Reply-To: <88545@nixpkgs.nixlore.dev>
 References: <88545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88545
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88545#issuecomment-679226052
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f68ebf433ec383e460d1bf55fa99e722d5c1d91.
+Thanks. If you want to see it in use: https://github.com/NixOS/nixpkgs/pull/88548
