@@ -1,15 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laminar: init at 0.8
-Date: Sun, 23 Aug 2020 14:02:32 +0000
-Message-ID: <85595.c678778251@nixpkgs.nixlore.dev>
-In-Reply-To: <85595@nixpkgs.nixlore.dev>
-References: <85595@nixpkgs.nixlore.dev>
+Subject: Re: libngspice is not built for darwin
+Date: Mon, 24 Aug 2020 04:53:23 +0000
+Message-ID: <86039.c678902219@nixpkgs.nixlore.dev>
+In-Reply-To: <86039@nixpkgs.nixlore.dev>
+References: <86039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85595#issuecomment-678778251
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86039#issuecomment-678902219
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping?
+addressed by https://github.com/NixOS/nixpkgs/pull/95513
