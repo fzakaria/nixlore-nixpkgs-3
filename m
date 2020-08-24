@@ -1,15 +1,16 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "fabianhauser" <fabianhauser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of "infixSalt" hacks, use proper roles
-Date: Mon, 17 Aug 2020 23:52:36 +0000
-Message-ID: <54502.c675171670@nixpkgs.nixlore.dev>
-In-Reply-To: <54502@nixpkgs.nixlore.dev>
-References: <54502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vmware-horizon-client: init at 4.10.0-11053294
+Date: Mon, 24 Aug 2020 16:56:33 +0000
+Message-ID: <54260.c679246854@nixpkgs.nixlore.dev>
+In-Reply-To: <54260@nixpkgs.nixlore.dev>
+References: <54260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54502#issuecomment-675171670
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54260#issuecomment-679246854
+X-GitHub-Login: fabianhauser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important
+I'd still be interested in this 🙂
+What is the reason this PR was closed @buckley310?
