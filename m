@@ -1,54 +1,23 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Taffybar/Haskell GI packages broken
-Date: Mon, 17 Aug 2020 11:51:10 +0000
-Message-ID: <63500.c674835273@nixpkgs.nixlore.dev>
-In-Reply-To: <63500@nixpkgs.nixlore.dev>
-References: <63500@nixpkgs.nixlore.dev>
+Subject: Re: arm-embedded GCC breaks Zephyr RTOS on nRF51 (Cortex-M0)
+Date: Mon, 24 Aug 2020 22:11:45 +0000
+Message-ID: <63143.c679392612@nixpkgs.nixlore.dev>
+In-Reply-To: <63143@nixpkgs.nixlore.dev>
+References: <63143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63500#issuecomment-674835273
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63143#issuecomment-679392612
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New overlay in light of recent merges:
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-```nix
-self: super:
-{
-  haskellPackages = with self.haskell.lib; super.haskellPackages.extend (hself: hsuper: {
-    gi-cairo-render = overrideCabal (hsuper.gi-cairo-render) (drv: {
-      src = self.fetchFromGitHub {
-        owner = "thestr4ng3r";
-        repo = "gi-cairo-render";
-        rev = "8727c43cdf91aeedffc9cb4c5575f56660a86399";
-        sha256 = "16kqh2ck0dad1l4m6q9xs5jqj9q0vgpqrzb2dc90jk8xwslmmhxd";
-      };
-      editedCabalFile = null;
-      postUnpack = ''
-        mv source all
-        mv all/gi-cairo-render source
-      '';
-    });
-    gi-dbusmenu = hself.gi-dbusmenu_0_4_8;
-    gi-dbusmenugtk3 = hself.gi-dbusmenugtk3_0_4_9;
-    gi-gdk = hself.gi-gdk_3_0_23;
-    gi-gdkx11 = overrideSrc hsuper.gi-gdkx11 {
-      src = self.fetchurl {
-        url = "https://hackage.haskell.org/package/gi-gdkx11-3.0.10/gi-gdkx11-3.0.10.tar.gz";
-        sha256 = "0kfn4l5jqhllz514zw5cxf7181ybb5c11r680nwhr99b97yy0q9f";
-      };
-      version = "3.0.10";
-    };
-    gi-gtk-hs = hself.gi-gtk-hs_0_3_9;
-    gi-xlib = hself.gi-xlib_2_0_9;
-    gtk-sni-tray = markUnbroken (hsuper.gtk-sni-tray);
-    gtk-strut = markUnbroken (hsuper.gtk-strut);
-    taffybar = markUnbroken (appendPatch hsuper.taffybar (self.fetchpatch {
-      url = "https://github.com/taffybar/taffybar/pull/494/commits/a7443324a549617f04d49c6dfeaf53f945dc2b98.patch";
-      sha256 = "0prskimfpapgncwc8si51lf0zxkkdghn33y3ysjky9a82dsbhcqi";
-    }));
-  });
-}
-```
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
