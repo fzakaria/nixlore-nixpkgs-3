@@ -1,15 +1,15 @@
-From: "troydm" <troydm@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rtl8192eu: update at 4.4.1.20200122
-Date: Wed, 19 Aug 2020 00:57:23 +0000
-Message-ID: <82451.closed.1597798643@nixpkgs.nixlore.dev>
-In-Reply-To: <82451@nixpkgs.nixlore.dev>
-References: <82451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-containers can depend on arbitrary systemd services
+Date: Mon, 24 Aug 2020 02:18:03 +0000
+Message-ID: <82102.c678869002@nixpkgs.nixlore.dev>
+In-Reply-To: <82102@nixpkgs.nixlore.dev>
+References: <82102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82451
-X-GitHub-Login: troydm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82102#issuecomment-678869002
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Wouldn't it be better to make naming deterministic, such that `systemd.services.*.{requires,after}` can be used directly?
