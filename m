@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-suspend.service doesn't support lib/systemd/system-sleep dropins
-Date: Mon, 24 Aug 2020 22:11:43 +0000
-Message-ID: <81136.c679392594@nixpkgs.nixlore.dev>
-In-Reply-To: <81136@nixpkgs.nixlore.dev>
-References: <81136@nixpkgs.nixlore.dev>
+Subject: Re: Upgrading keybase-gui can break
+Date: Mon, 24 Aug 2020 22:11:44 +0000
+Message-ID: <81130.c679392600@nixpkgs.nixlore.dev>
+In-Reply-To: <81130@nixpkgs.nixlore.dev>
+References: <81130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81136#issuecomment-679392594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81130#issuecomment-679392600
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
