@@ -1,17 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Delete systemConfig kernel parameter?
-Date: Thu, 20 Aug 2020 19:12:56 +0000
-Message-ID: <60184.c677848597@nixpkgs.nixlore.dev>
-In-Reply-To: <60184@nixpkgs.nixlore.dev>
-References: <60184@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[bisected]_Locale_broken_with_nixpkgs_on_Fedora_{29?= =?utf-8?q?=E2=80=A631}?=
+Date: Mon, 24 Aug 2020 00:09:35 +0000
+Message-ID: <60414.c678844192@nixpkgs.nixlore.dev>
+In-Reply-To: <60414@nixpkgs.nixlore.dev>
+References: <60414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60184#issuecomment-677848597
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60414#issuecomment-678844192
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, since technically it _is_ a breaking change, it is a good idea to document it even if it is extremely unlikely to be an issue, if only to practice what we preach. Something along the lines of:
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-> Starting with this release, generations requiring `systemConfig` to boot will not be bootable anymore. Such generations would be from September 2010 and earlier.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
