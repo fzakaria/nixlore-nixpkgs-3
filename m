@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
-Date: Mon, 24 Aug 2020 07:44:06 +0000
-Message-ID: <79171.c678965585@nixpkgs.nixlore.dev>
-In-Reply-To: <79171@nixpkgs.nixlore.dev>
-References: <79171@nixpkgs.nixlore.dev>
+Subject: Re: "No space left on device" running out of Inodes on server
+Date: Mon, 24 Aug 2020 14:34:43 +0000
+Message-ID: <79109.closed.1598279683@nixpkgs.nixlore.dev>
+In-Reply-To: <79109@nixpkgs.nixlore.dev>
+References: <79109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#issuecomment-678965585
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79109
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, we still want this, but I have not had much time nor build resources to dedicate to it :sob:
+Closed.
