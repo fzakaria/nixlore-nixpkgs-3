@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: integrate vscode with libdbusmenu
-Date: Tue, 11 Aug 2020 19:15:46 +0000
-Message-ID: <65680.c672209471@nixpkgs.nixlore.dev>
-In-Reply-To: <65680@nixpkgs.nixlore.dev>
-References: <65680@nixpkgs.nixlore.dev>
+Subject: Re: Thunar settings are not saved
+Date: Tue, 25 Aug 2020 19:23:55 +0000
+Message-ID: <65771.c680223567@nixpkgs.nixlore.dev>
+In-Reply-To: <65771@nixpkgs.nixlore.dev>
+References: <65771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65680#issuecomment-672209471
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65771#issuecomment-680223567
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant,and https://github.com/NixOS/nixpkgs/pull/79889 still matter
+installing xfconf fixes this
