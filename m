@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit: error when local url is a string
-Date: Mon, 24 Aug 2020 23:11:43 +0000
-Message-ID: <17747.c679411642@nixpkgs.nixlore.dev>
-In-Reply-To: <17747@nixpkgs.nixlore.dev>
-References: <17747@nixpkgs.nixlore.dev>
+Subject: Re: dbus-update-activation-environment is broken
+Date: Tue, 25 Aug 2020 21:06:02 +0000
+Message-ID: <17943.c680269848@nixpkgs.nixlore.dev>
+In-Reply-To: <17943@nixpkgs.nixlore.dev>
+References: <17943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17747#issuecomment-679411642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17943#issuecomment-680269848
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
