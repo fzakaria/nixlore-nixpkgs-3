@@ -1,23 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arm-embedded GCC breaks Zephyr RTOS on nRF51 (Cortex-M0)
-Date: Mon, 24 Aug 2020 22:11:45 +0000
-Message-ID: <63143.c679392612@nixpkgs.nixlore.dev>
-In-Reply-To: <63143@nixpkgs.nixlore.dev>
-References: <63143@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 70: systemd-242: 2 advisories
+Date: Tue, 25 Aug 2020 11:05:56 +0000
+Message-ID: <63307.c679958194@nixpkgs.nixlore.dev>
+In-Reply-To: <63307@nixpkgs.nixlore.dev>
+References: <63307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63143#issuecomment-679392612
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63307#issuecomment-679958194
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
-
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+- CVE-2018-20839: Fixed upstream at [9725f1a](https://github.com/systemd/systemd/commit/9725f1a10f80f5e0ae7d9b60547458622aeb322f), released as version 243-rc1 < 243.7 (nixos-20.03), 245.6 (nixos-unstable).
+- CVE-2019-3842: Fixed upstream at [83d4ab5](https://github.com/systemd/systemd/commit/83d4ab55336ff8a0643c6aa627b31e351a24040a), released as version 242-rc4 < 243.7 (nixos-20.03), 245.6 (nixos-unstable).
