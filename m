@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentoonz: Init at 1.4.0
-Date: Wed, 26 Aug 2020 06:10:05 +0000
-Message-ID: <88591.merged.1598422205@nixpkgs.nixlore.dev>
-In-Reply-To: <88591@nixpkgs.nixlore.dev>
-References: <88591@nixpkgs.nixlore.dev>
+Subject: Re: RFC 55 - Remove inactive Nixpkgs committers
+Date: Wed, 26 Aug 2020 13:04:00 +0000
+Message-ID: <88867.c680865716@nixpkgs.nixlore.dev>
+In-Reply-To: <88867@nixpkgs.nixlore.dev>
+References: <88867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88591
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88867#issuecomment-680865716
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0c4378b3dfd31127691b3b6ee1a578e44ded898.
+I've created https://github.com/orgs/NixOS/teams/nixpkgs-committers-emeritus/members and invited everyone there. Going to now delete them from committers list.
