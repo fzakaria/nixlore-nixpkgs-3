@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMD Optimization compiler aocc
-Date: Mon, 24 Aug 2020 16:18:55 +0000
-Message-ID: <80626.c679227382@nixpkgs.nixlore.dev>
-In-Reply-To: <80626@nixpkgs.nixlore.dev>
-References: <80626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: netlify-cli init at 2.59.1
+Date: Wed, 26 Aug 2020 23:03:41 +0000
+Message-ID: <80770.c681167616@nixpkgs.nixlore.dev>
+In-Reply-To: <80770@nixpkgs.nixlore.dev>
+References: <80770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80626#issuecomment-679227382
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80770#issuecomment-681167616
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The compiler itself works fine / there is no requirement missing, nix just uses a lot of environment magic to make /include directories discoverable for the compiler.
-
-If the compiler builds, then what you have is `aocc-unwrapped`, and what you need is a wrapped compiler. It might work to `aocc = wrapCC aocc-unwrapped`, but that might not align the c++ runtime correctly, in which case you need to `wrapCCWith` with `libcxx` taken somewhere from LLVM. I might also be wrong, I'm not an expert on this.
+@Infinisil would you be willing to review this PR? I noticed you merged `pyright`, but if you're not the right person for this would you happen to know who is? If you are willing, let me know and I'll fix the merge conflicts first. Thanks!
