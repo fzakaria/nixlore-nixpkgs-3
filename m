@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wantedBy not working when used from upstream systemd units
-Date: Wed, 26 Aug 2020 13:13:02 +0000
-Message-ID: <81138.c680870675@nixpkgs.nixlore.dev>
-In-Reply-To: <81138@nixpkgs.nixlore.dev>
-References: <81138@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.apache-airflow: broken on 20.03
+Date: Wed, 26 Aug 2020 23:50:05 +0000
+Message-ID: <81314.c681181093@nixpkgs.nixlore.dev>
+In-Reply-To: <81314@nixpkgs.nixlore.dev>
+References: <81314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81138#issuecomment-680870675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81314#issuecomment-681181093
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
