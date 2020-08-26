@@ -1,16 +1,15 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: cargo-sort-ck - rust tool
-Date: Wed, 26 Aug 2020 13:30:19 +0000
-Message-ID: <88904.c680880653@nixpkgs.nixlore.dev>
-In-Reply-To: <88904@nixpkgs.nixlore.dev>
-References: <88904@nixpkgs.nixlore.dev>
+Subject: Re: RFC 55 - Remove inactive Nixpkgs committers
+Date: Wed, 26 Aug 2020 18:43:36 +0000
+Message-ID: <88867.c681056235@nixpkgs.nixlore.dev>
+In-Reply-To: <88867@nixpkgs.nixlore.dev>
+References: <88867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88904#issuecomment-680880653
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88867#issuecomment-681056235
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Available at my nur repo http://nur.nix-community.org/repos/shamilton/.
-Not sure if this is worth the PR on Nixpkgs?
+Since we do this every year only it would take a while until the automation pays off I suppose. I also don't know if github has API for those permission changes.
