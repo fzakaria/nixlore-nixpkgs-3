@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkgsStatic.jemalloc` fails to build.
-Date: Wed, 26 Aug 2020 13:12:39 +0000
-Message-ID: <81197.c680870449@nixpkgs.nixlore.dev>
-In-Reply-To: <81197@nixpkgs.nixlore.dev>
-References: <81197@nixpkgs.nixlore.dev>
+Subject: Re: wantedBy not working when used from upstream systemd units
+Date: Wed, 26 Aug 2020 13:13:02 +0000
+Message-ID: <81138.c680870675@nixpkgs.nixlore.dev>
+In-Reply-To: <81138@nixpkgs.nixlore.dev>
+References: <81138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81197#issuecomment-680870449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81138#issuecomment-680870675
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
