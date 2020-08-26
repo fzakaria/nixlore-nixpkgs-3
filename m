@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nishad1092" <nishad1092@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Distribute `nixos-rebuild` with non-nixos nix distribution
-Date: Sun, 09 Aug 2020 09:10:26 +0000
-Message-ID: <44135.c671027633@nixpkgs.nixlore.dev>
-In-Reply-To: <44135@nixpkgs.nixlore.dev>
-References: <44135@nixpkgs.nixlore.dev>
+Subject: Re: teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
+Date: Wed, 26 Aug 2020 04:46:06 +0000
+Message-ID: <44307.c680610221@nixpkgs.nixlore.dev>
+In-Reply-To: <44307@nixpkgs.nixlore.dev>
+References: <44307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44135#issuecomment-671027633
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307#issuecomment-680610221
+X-GitHub-Login: nishad1092
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry but apparently bringing nixos modules into all-packages scope apparently makes nix evaluation a lot slower. There are people who want to use nix on machines with little RAM. I don't think its too much to ask to use one of one-liners posted above. If you are interested in improving the situation consider making them more visible by adding them to the manual or the nixos wiki.
+Hi @gagliani , 
+
+I wish I get it runnnig..
+
+I'm using teamviewer in ARM64, Jetson xavier.
+It worked fine the very first time and then this err came, Now I cant even use it, Every time I connect, I can see the remote device for a second and then goes, and when I check the status I see this. 
+
+Could you tell more how you solved it?
