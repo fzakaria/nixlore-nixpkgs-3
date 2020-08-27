@@ -1,15 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "andys8" <andys8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mit-scheme: 9.2 -> 10.1.10
-Date: Thu, 27 Aug 2020 10:54:16 +0000
-Message-ID: <85870.merged.1598525656@nixpkgs.nixlore.dev>
-In-Reply-To: <85870@nixpkgs.nixlore.dev>
-References: <85870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Haskell: apply-refact version has to match ghc
+Date: Thu, 27 Aug 2020 11:32:52 +0000
+Message-ID: <85617.c681892069@nixpkgs.nixlore.dev>
+In-Reply-To: <85617@nixpkgs.nixlore.dev>
+References: <85617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85870
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85617#issuecomment-681892069
+X-GitHub-Login: andys8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c3ab4fdc6982d60bdd696753175ca5fe2d8d573.
+Maybe matching versions is not necessary anymore:
+
+https://hackage.haskell.org/package/apply-refact-0.8.2.1/changelog
+
+The current latest version seems to support multiple ghc versions.
