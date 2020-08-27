@@ -1,15 +1,15 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Updated Realtek wifi codes (rtlwifi_new-extended)
-Date: Fri, 21 Aug 2020 19:12:44 +0000
-Message-ID: <65435.c678448218@nixpkgs.nixlore.dev>
-In-Reply-To: <65435@nixpkgs.nixlore.dev>
-References: <65435@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: GDC
+Date: Thu, 27 Aug 2020 08:26:51 +0000
+Message-ID: <65267.c681775748@nixpkgs.nixlore.dev>
+In-Reply-To: <65267@nixpkgs.nixlore.dev>
+References: <65267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65435#issuecomment-678448218
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65267#issuecomment-681775748
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch, 5.8 isn't packaged yet
+Closed by #69144
