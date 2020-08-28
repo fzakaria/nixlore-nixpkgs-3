@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MATE: no screen lock after suspend
-Date: Fri, 28 Aug 2020 16:47:50 +0000
-Message-ID: <81434.c682872066@nixpkgs.nixlore.dev>
-In-Reply-To: <81434@nixpkgs.nixlore.dev>
-References: <81434@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Open RSC
+Date: Fri, 28 Aug 2020 16:47:51 +0000
+Message-ID: <81439.c682872095@nixpkgs.nixlore.dev>
+In-Reply-To: <81439@nixpkgs.nixlore.dev>
+References: <81439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81434#issuecomment-682872066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81439#issuecomment-682872095
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
