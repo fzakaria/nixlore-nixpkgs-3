@@ -1,17 +1,15 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How can I fix a corrupt manifest.nix?
-Date: Sun, 23 Aug 2020 12:55:56 +0000
-Message-ID: <18279.c678771166@nixpkgs.nixlore.dev>
-In-Reply-To: <18279@nixpkgs.nixlore.dev>
-References: <18279@nixpkgs.nixlore.dev>
+Subject: Re: Enable debug symbols for all packages
+Date: Fri, 28 Aug 2020 03:08:19 +0000
+Message-ID: <18530.c682299756@nixpkgs.nixlore.dev>
+In-Reply-To: <18530@nixpkgs.nixlore.dev>
+References: <18530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18279#issuecomment-678771166
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-682299756
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `sudo rm -r /nix/var/nix/profiles/per-user/user/profile-*-link`
-
-Be careful of doing this if you use home-manager via configuration.nix; it will break your shell, and there is no `home-manager-path/bin/home-manager`.
+I think we're making a mistake conflating nixpkgs and cache.nixos.org policy here. Even if we *never* stored `debug` outputs, but still built them, it would be useful to CI that the building still works. I'm OKish doing a mass rebuild for myself to get those outputs, but only if I'm sure that mass rebuild won't be in vain because it isn't tesed and bitrots.
