@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.rpy2: Tests fail on release-20.03
-Date: Fri, 28 Aug 2020 01:59:12 +0000
-Message-ID: <81345.c682281754@nixpkgs.nixlore.dev>
-In-Reply-To: <81345@nixpkgs.nixlore.dev>
-References: <81345@nixpkgs.nixlore.dev>
+Subject: Re: Update dvc package
+Date: Fri, 28 Aug 2020 01:59:13 +0000
+Message-ID: <81341.c682281762@nixpkgs.nixlore.dev>
+In-Reply-To: <81341@nixpkgs.nixlore.dev>
+References: <81341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81345#issuecomment-682281754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81341#issuecomment-682281762
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
