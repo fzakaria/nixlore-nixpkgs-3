@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: TexturePacker
-Date: Fri, 28 Aug 2020 01:59:10 +0000
-Message-ID: <81362.c682281739@nixpkgs.nixlore.dev>
-In-Reply-To: <81362@nixpkgs.nixlore.dev>
-References: <81362@nixpkgs.nixlore.dev>
+Subject: Re: pykms service doesn't work in release 19.09 (and 18.03/18.09)
+Date: Fri, 28 Aug 2020 01:59:11 +0000
+Message-ID: <81355.c682281745@nixpkgs.nixlore.dev>
+In-Reply-To: <81355@nixpkgs.nixlore.dev>
+References: <81355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81362#issuecomment-682281739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81355#issuecomment-682281745
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
