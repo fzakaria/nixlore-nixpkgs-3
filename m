@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitLab does not pass gitlab:check
-Date: Wed, 03 Jun 2020 19:54:44 +0000
-Message-ID: <51982.closed.1591214084@nixpkgs.nixlore.dev>
-In-Reply-To: <51982@nixpkgs.nixlore.dev>
-References: <51982@nixpkgs.nixlore.dev>
+Subject: Re: nixos.qt5.full can't run the qml qtquick hello world.
+Date: Fri, 28 Aug 2020 16:14:34 +0000
+Message-ID: <51990.c682814731@nixpkgs.nixlore.dev>
+In-Reply-To: <51990@nixpkgs.nixlore.dev>
+References: <51990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51982
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51990#issuecomment-682814731
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+still important to me
