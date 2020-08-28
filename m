@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to load module "canberra-gtk-module"
-Date: Fri, 28 Aug 2020 01:59:08 +0000
-Message-ID: <81374.c682281732@nixpkgs.nixlore.dev>
-In-Reply-To: <81374@nixpkgs.nixlore.dev>
-References: <81374@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: TexturePacker
+Date: Fri, 28 Aug 2020 01:59:10 +0000
+Message-ID: <81362.c682281739@nixpkgs.nixlore.dev>
+In-Reply-To: <81362@nixpkgs.nixlore.dev>
+References: <81362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81374#issuecomment-682281732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81362#issuecomment-682281739
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
