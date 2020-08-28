@@ -1,19 +1,23 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 62: vorbis-tools-1.4.0: 5 advisories
-Date: Tue, 25 Aug 2020 10:42:59 +0000
-Message-ID: <56371.c679948490@nixpkgs.nixlore.dev>
-In-Reply-To: <56371@nixpkgs.nixlore.dev>
-References: <56371@nixpkgs.nixlore.dev>
+Subject: Re: lightdm can't start a GNOME wayland session
+Date: Fri, 28 Aug 2020 19:32:14 +0000
+Message-ID: <56342.c683107543@nixpkgs.nixlore.dev>
+In-Reply-To: <56342@nixpkgs.nixlore.dev>
+References: <56342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56371#issuecomment-679948490
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56342#issuecomment-683107543
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- CVE-2014-9638: Fixed upstream at [3bbabc0](https://gitlab.xiph.org/xiph/vorbis-tools/-/commit/3bbabc06c4b35c84f6747ed850213161aca568c7), not released yet.
-- CVE-2014-9639: Fixed upstream at [3bbabc0](https://gitlab.xiph.org/xiph/vorbis-tools/-/commit/3bbabc06c4b35c84f6747ed850213161aca568c7), not released yet.
-- CVE-2014-9640: Fixed upstream at [514116d](https://gitlab.xiph.org/xiph/vorbis-tools/-/commit/514116d7bea89dad9f1deb7617b2277b5e9115cd), not released yet.
-- CVE-2015-6749: Fixed upstream at [c1059cd](https://gitlab.xiph.org/xiph/vorbis-tools/-/commit/c1059cd1e5c9278fe73a044d0e0792cac75f44b3), not released yet.
-- CVE-2017-11331: Not fixed upstream, though [3bbabc0](https://gitlab.xiph.org/xiph/vorbis-tools/-/commit/3bbabc06c4b35c84f6747ed850213161aca568c7) apparently covers this case according to [Debian's commentary](https://security-tracker.debian.org/tracker/CVE-2017-11331).
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
