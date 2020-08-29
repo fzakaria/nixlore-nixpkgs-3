@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.mailman: Give mailman a posix group
-Date: Sat, 29 Aug 2020 06:40:55 +0000
-Message-ID: <81468.c683246346@nixpkgs.nixlore.dev>
-In-Reply-To: <81468@nixpkgs.nixlore.dev>
-References: <81468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercury: 14.01.1 -> 20.01, subsumes #78737, fixes #74142
+Date: Sat, 29 Aug 2020 15:40:54 +0000
+Message-ID: <81445.c683306713@nixpkgs.nixlore.dev>
+In-Reply-To: <81445@nixpkgs.nixlore.dev>
+References: <81445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81468#issuecomment-683246346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81445#issuecomment-683306713
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
