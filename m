@@ -1,17 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "snglth" <snglth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] couchdb: add support for version 3.0.0
-Date: Sat, 29 Aug 2020 06:08:31 +0000
-Message-ID: <84246.c683243436@nixpkgs.nixlore.dev>
-In-Reply-To: <84246@nixpkgs.nixlore.dev>
-References: <84246@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tremc
+Date: Sat, 29 Aug 2020 09:34:56 +0000
+Message-ID: <84238.c683265175@nixpkgs.nixlore.dev>
+In-Reply-To: <84238@nixpkgs.nixlore.dev>
+References: <84238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84246#issuecomment-683243436
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84238#issuecomment-683265175
+X-GitHub-Login: snglth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please change your commit to update directly to the very latest?
--- 
-Damien Cassou
+Fixed by #85323
