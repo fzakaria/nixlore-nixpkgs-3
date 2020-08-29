@@ -1,26 +1,17 @@
-From: "lihop" <lihop@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Support Linux audit subsystem
-Date: Sat, 29 Aug 2020 05:39:12 +0000
-Message-ID: <11864.c683240813@nixpkgs.nixlore.dev>
+Date: Sat, 29 Aug 2020 18:26:28 +0000
+Message-ID: <11864.c683326173@nixpkgs.nixlore.dev>
 In-Reply-To: <11864@nixpkgs.nixlore.dev>
 References: <11864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11864#issuecomment-683240813
-X-GitHub-Login: lihop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11864#issuecomment-683326173
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@saschagrunert I used [this patch](https://gist.github.com/lihop/1b15cbd2d5f2be44a747104bad406bc6) and in order to avoid the mass rebuild I applied it only to the package in the config file like so:
-```
-    environment.etc."audit-config/auditd.conf".text = let
-      audit = pkgs.audit.overrideAttrs (oldAttrs: {
-        patches = [ ./auditd-config.patch ] ++ oldAttrs.patches;
-      });
-    in ''
-      write_logs = no
-      dispatcher = ${audit}/bin/audispd
-      space_left = 1
-    '';
-```
+Thanks for the hint @lihop, I think we should move forward with some contributions to nixpkgs to make the audit package and module work out of the box. Starting with the binary patch here: https://github.com/NixOS/nixpkgs/pull/96626
+
+Will later on contribute a configuration which should work with NixOS.
