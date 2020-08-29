@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: restart dispatcher when nameservers change
-Date: Sat, 29 Aug 2020 14:24:29 +0000
-Message-ID: <85328.merged.1598711069@nixpkgs.nixlore.dev>
-In-Reply-To: <85328@nixpkgs.nixlore.dev>
-References: <85328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiality2, koboredux: init
+Date: Sat, 29 Aug 2020 22:38:13 +0000
+Message-ID: <85203.c683349201@nixpkgs.nixlore.dev>
+In-Reply-To: <85203@nixpkgs.nixlore.dev>
+References: <85203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85328
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85203#issuecomment-683349201
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a55bb108fc23da0ed3dbd2ff7460cf2d08f3e68d.
+@glittershark please review.
