@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests: re-enable networking tests
-Date: Fri, 28 Aug 2020 11:56:13 +0000
-Message-ID: <86486.merged.1598615773@nixpkgs.nixlore.dev>
-In-Reply-To: <86486@nixpkgs.nixlore.dev>
-References: <86486@nixpkgs.nixlore.dev>
+Subject: Re: python-keystoneclient
+Date: Sat, 29 Aug 2020 17:40:31 +0000
+Message-ID: <86387.c683320850@nixpkgs.nixlore.dev>
+In-Reply-To: <86387@nixpkgs.nixlore.dev>
+References: <86387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86486
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86387#issuecomment-683320850
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 612a012c1c2bec77f63b66155211eff98d412215.
+Opened PR https://github.com/NixOS/nixpkgs/pull/96624.
+If you wan't to try it know, you can get it on my nur repo http://nur.nix-community.org/repos/shamilton/.
