@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/knot: allow full configuration by nix values
-Date: Fri, 28 Aug 2020 21:32:20 +0000
-Message-ID: <81460.c683155930@nixpkgs.nixlore.dev>
-In-Reply-To: <81460@nixpkgs.nixlore.dev>
-References: <81460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.mailman: Give mailman a posix group
+Date: Sat, 29 Aug 2020 06:40:55 +0000
+Message-ID: <81468.c683246346@nixpkgs.nixlore.dev>
+In-Reply-To: <81468@nixpkgs.nixlore.dev>
+References: <81468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81460#issuecomment-683155930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81468#issuecomment-683246346
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
