@@ -1,15 +1,23 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 75: openldap-2.4.48: 1 advisory
-Date: Sat, 29 Aug 2020 10:22:06 +0000
-Message-ID: <68575.c683270352@nixpkgs.nixlore.dev>
-In-Reply-To: <68575@nixpkgs.nixlore.dev>
-References: <68575@nixpkgs.nixlore.dev>
+Subject: Re: Enhancing `lib.makeScope`
+Date: Sun, 30 Aug 2020 16:34:38 +0000
+Message-ID: <68967.c683441690@nixpkgs.nixlore.dev>
+In-Reply-To: <68967@nixpkgs.nixlore.dev>
+References: <68967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68575#issuecomment-683270352
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68967#issuecomment-683441690
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- CVE-2019-13565: Fixed upsteam in version [2.4.48](https://www.openldap.org/lists/openldap-announce/201907/msg00001.html) < 2.4.50 (nixos-20.03, nixos-unstable)
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
