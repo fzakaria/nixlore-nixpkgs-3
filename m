@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyplot not working in ipython
-Date: Sun, 30 Aug 2020 09:40:06 +0000
-Message-ID: <80147.c683398931@nixpkgs.nixlore.dev>
-In-Reply-To: <80147@nixpkgs.nixlore.dev>
-References: <80147@nixpkgs.nixlore.dev>
+Subject: Re: Lightworks are missing libraries
+Date: Sun, 30 Aug 2020 17:21:16 +0000
+Message-ID: <80535.c683446713@nixpkgs.nixlore.dev>
+In-Reply-To: <80535@nixpkgs.nixlore.dev>
+References: <80535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80147#issuecomment-683398931
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80535#issuecomment-683446713
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's still an open problem.
+No relevant changes were made to the lightworks package therefore the issue still occurs.
+
+I expect #83702 to fix this, however it is not merged yet.
