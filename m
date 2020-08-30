@@ -1,15 +1,19 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `guestmount` fails with missing 'suitable libguestfs supermin'
-Date: Wed, 19 Aug 2020 01:31:06 +0000
-Message-ID: <37540.c675800010@nixpkgs.nixlore.dev>
-In-Reply-To: <37540@nixpkgs.nixlore.dev>
-References: <37540@nixpkgs.nixlore.dev>
+Subject: Re: flip arguments in `haskell.lib`
+Date: Sun, 30 Aug 2020 09:04:01 +0000
+Message-ID: <37177.c683395436@nixpkgs.nixlore.dev>
+In-Reply-To: <37177@nixpkgs.nixlore.dev>
+References: <37177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37540#issuecomment-675800010
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37177#issuecomment-683395436
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For future reference: Currently (since ecb90aedecbd3f802908f2b6742efbc32413fd20) you have to use the package `libguestfs-with-appliance` if this error occurs.
+How about creating a separate module for this `haskell-modules/lib/flipped.nix`. 
+
+There's certainly a maintenance overhead in maintaining both modules, but being able to do: `fold [dontCheck (addBuildTool perl) markUnbroken] myPackage` might outweigh that burden?
+
+It might even be the case that this flipped module could be generated automatically from `haskell-modules/lib.nix` (or vice versa).
