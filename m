@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.cohttp-async: init at 2.5.1
-Date: Sat, 29 Aug 2020 04:33:58 +0000
-Message-ID: <88886.merged.1598675638@nixpkgs.nixlore.dev>
-In-Reply-To: <88886@nixpkgs.nixlore.dev>
-References: <88886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.8.31p1 -> 1.9.0
+Date: Sun, 30 Aug 2020 18:40:45 +0000
+Message-ID: <88768.r478225461@nixpkgs.nixlore.dev>
+In-Reply-To: <88768@nixpkgs.nixlore.dev>
+References: <88768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88886
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88768#pullrequestreview-478225461
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cf4bb811f1411ba3a09e6036d8de776cee9a2b7.
+Approved.
+
+Reviewed-by: kevincox <kevincox@users.noreply.github.com>
