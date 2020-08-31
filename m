@@ -1,36 +1,23 @@
-From: "yurkobb" <yurkobb@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs elpy package with python dependencies
-Date: Sat, 22 Aug 2020 16:46:44 +0000
-Message-ID: <61885.c678663494@nixpkgs.nixlore.dev>
-In-Reply-To: <61885@nixpkgs.nixlore.dev>
-References: <61885@nixpkgs.nixlore.dev>
+Subject: Re: Can't install polybar with i3 support using `--arg i3Support`
+Date: Mon, 31 Aug 2020 17:34:48 +0000
+Message-ID: <61724.c683923061@nixpkgs.nixlore.dev>
+In-Reply-To: <61724@nixpkgs.nixlore.dev>
+References: <61724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61885#issuecomment-678663494
-X-GitHub-Login: yurkobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61724#issuecomment-683923061
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I avoid running `pip` as my main user (in fact I don't have it in $PATH at all), so I worked around this by making some of the requirements available in my user environment:
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-```nix
-# ~/.config/nixpkgs/config.nix
-{
-  packageOverrides = pkgs: with pkgs; rec {
-    # Packages needed by elpy and more generally for assisting python development
-    pythonDev = self.python37.withPackages (
-      ps: with ps; [ black jedi setuptools flake8 ]
-    );
-  };
-}
-```
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-Then I make them available with `nix-env -iA nixos.pythonDev`.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-Additionally, I configure elpy to use the python interpreter from my profile:
-```elisp
-(setq elpy-rpc-python-command "~/.nix-profile/bin/python3")
-(setq elpy-rpc-virtualenv-path 'global)
-(setq python-shell-interpreter "~/.nix-profile/bin/python3")
-```
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
