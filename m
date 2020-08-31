@@ -1,23 +1,21 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "OddBloke" <OddBloke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubernetes support is missing some documentation
-Date: Sun, 30 Aug 2020 00:40:59 +0000
-Message-ID: <39327.c683359893@nixpkgs.nixlore.dev>
-In-Reply-To: <39327@nixpkgs.nixlore.dev>
-References: <39327@nixpkgs.nixlore.dev>
+Subject: Re: Support user-data in minimal ISO image (Was: Add cloud-init service to minimal ISO)
+Date: Mon, 31 Aug 2020 18:08:42 +0000
+Message-ID: <39076.c683940660@nixpkgs.nixlore.dev>
+In-Reply-To: <39076@nixpkgs.nixlore.dev>
+References: <39076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39327#issuecomment-683359893
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-683940660
+X-GitHub-Login: OddBloke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+Hey folks, I'm an upstream cloud-init dev and just happened across this thread. I just wanted to respond to one specific comment:
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+> Enabling it by default in our minimal iso is a security risk because if an attacker controls the link-local address they can execute arbitrary code. In cloud environment this is fine, but I don't want to expose every user running our installer to that.
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+cloud-init has started shipping a systemd generator precisely to handle this case: if it doesn't find that it's running on a cloud platform (by examining DMI data, generally, so this only works on Intel platforms; don't know if that's a concern for NixOS) then it will entirely disable cloud-init for the boot: https://github.com/canonical/cloud-init/blob/master/systemd/cloud-init-generator.tmpl (which relies on https://github.com/canonical/cloud-init/blob/master/tools/ds-identify).
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+(The version of cloud-init currently in NixOS is too old to include it, but I know that @bcdarwin was looking into updating it earlier today: https://github.com/bcdarwin/nixpkgs/commit/8e126a5ae48e8bd1aa72eba3e29ddcd49535befd)
