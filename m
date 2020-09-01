@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 74: openldap-2.4.47: 2 advisories
-Date: Sat, 29 Aug 2020 15:32:41 +0000
-Message-ID: <67199.closed.1598715161@nixpkgs.nixlore.dev>
-In-Reply-To: <67199@nixpkgs.nixlore.dev>
-References: <67199@nixpkgs.nixlore.dev>
+Subject: Re: Does runInLinuxVM really need "kvm" in systemFeatures?
+Date: Tue, 01 Sep 2020 04:49:16 +0000
+Message-ID: <67079.c684230930@nixpkgs.nixlore.dev>
+In-Reply-To: <67079@nixpkgs.nixlore.dev>
+References: <67079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67199
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67079#issuecomment-684230930
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@christian-marie Can you show your patch here? We'd also like to make use of this.
+
+Specifically I want to know what to override to remove the kvm requirement.
