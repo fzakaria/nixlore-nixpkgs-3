@@ -1,12 +1,12 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] epgstation: init at 1.7.4
-Date: Tue, 01 Sep 2020 17:22:26 +0000
-Message-ID: <49413.rc481309553@nixpkgs.nixlore.dev>
+Date: Tue, 01 Sep 2020 17:26:08 +0000
+Message-ID: <49413.rc481311686@nixpkgs.nixlore.dev>
 In-Reply-To: <49413.rc481240121@nixpkgs.nixlore.dev>
 References: <49413@nixpkgs.nixlore.dev> <49413.rc481240121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413#discussion_r481309553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413#discussion_r481311686
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ${pkgs.mysql}/bin/mysql -e \
 > +        "GRANT ALL ON ${cfg.database.name}.* TO ${username}@localhost IDENTIFIED by \"$DB_PASSWORD\";"
 
-I've now added quotes. I think a full-blown validation is an overkill because NixOS options have to be trusted by the administrator.
+ `ensurePermissions` is unusable for EPGStation becasue EPGStation doesn't support `auth_socket`.
