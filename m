@@ -2,14 +2,14 @@ From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unable to add local modifications to firejail profiles without modifying the derivation
 Date: Tue, 01 Sep 2020 03:58:06 +0000
-Message-ID: <39757.c684183073@nixpkgs.nixlore.dev>
+Message-ID: <39757.closed.1598932686@nixpkgs.nixlore.dev>
 In-Reply-To: <39757@nixpkgs.nixlore.dev>
 References: <39757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39757#issuecomment-684183073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39757
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved by #83515.
+Closed.
