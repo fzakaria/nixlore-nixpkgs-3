@@ -1,15 +1,15 @@
-From: "squillace91" <squillace91@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: datadog 5: dd-agent.service runs without enough privileges to get disk metrics
-Date: Wed, 12 Aug 2020 04:36:39 +0000
-Message-ID: <39811.c672567628@nixpkgs.nixlore.dev>
-In-Reply-To: <39811@nixpkgs.nixlore.dev>
-References: <39811@nixpkgs.nixlore.dev>
+Subject: Re: Unable to add local modifications to firejail profiles without modifying the derivation
+Date: Tue, 01 Sep 2020 03:58:06 +0000
+Message-ID: <39757.c684183073@nixpkgs.nixlore.dev>
+In-Reply-To: <39757@nixpkgs.nixlore.dev>
+References: <39757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39811#issuecomment-672567628
-X-GitHub-Login: squillace91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39757#issuecomment-684183073
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me
+Resolved by #83515.
