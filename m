@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc: Place target system libraries in a separate output
-Date: Tue, 01 Sep 2020 02:08:01 +0000
-Message-ID: <81716.c684148269@nixpkgs.nixlore.dev>
-In-Reply-To: <81716@nixpkgs.nixlore.dev>
-References: <81716@nixpkgs.nixlore.dev>
+Subject: Re: Update surf package
+Date: Tue, 01 Sep 2020 02:08:02 +0000
+Message-ID: <81629.c684148274@nixpkgs.nixlore.dev>
+In-Reply-To: <81629@nixpkgs.nixlore.dev>
+References: <81629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81716#issuecomment-684148269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81629#issuecomment-684148274
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
