@@ -1,12 +1,12 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] epgstation: init at 1.7.4
-Date: Tue, 01 Sep 2020 17:31:11 +0000
-Message-ID: <49413.rc481314601@nixpkgs.nixlore.dev>
-In-Reply-To: <49413.rc481242838@nixpkgs.nixlore.dev>
-References: <49413@nixpkgs.nixlore.dev> <49413.rc481242838@nixpkgs.nixlore.dev>
+Date: Tue, 01 Sep 2020 17:31:16 +0000
+Message-ID: <49413.rc481314641@nixpkgs.nixlore.dev>
+In-Reply-To: <49413.rc481242930@nixpkgs.nixlore.dev>
+References: <49413@nixpkgs.nixlore.dev> <49413.rc481242930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413#discussion_r481314601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413#discussion_r481314641
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,277 @@
 > [...]
 > +      };
-> +    };
 > +
-> +    database =  {
-> +      name = mkOption {
-> +        type = types.str;
-> +        default = "epgstation";
-> +        description = "Name of the database that holds EPGStation's data.";
+> +      passwordFile = mkOption {
+> +        type = types.path;
+> +        default = pkgs.writeText "epgstation-db-password" defaultPassword;
+> +        example = "/run/keys/epgstation-db-password";
+> +        description = ''
+> +          A file containing the password corresponding to the database
 
 Fixed.
