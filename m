@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change virtualization-options for nixos-rebuild build-vm
-Date: Tue, 01 Sep 2020 23:52:21 +0000
-Message-ID: <59219.c685193004@nixpkgs.nixlore.dev>
-In-Reply-To: <59219@nixpkgs.nixlore.dev>
-References: <59219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: kernel: Add kernels with rt patchset
+Date: Wed, 02 Sep 2020 02:52:42 +0000
+Message-ID: <59268.closed.1599015162@nixpkgs.nixlore.dev>
+In-Reply-To: <59268@nixpkgs.nixlore.dev>
+References: <59268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59219#issuecomment-685193004
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59268
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue.
+Closed without merging.
