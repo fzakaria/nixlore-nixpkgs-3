@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-color-manager: 3.32.0 -> 3.36.0
-Date: Wed, 02 Sep 2020 22:10:04 +0000
-Message-ID: <86917.c686055230@nixpkgs.nixlore.dev>
-In-Reply-To: <86917@nixpkgs.nixlore.dev>
-References: <86917@nixpkgs.nixlore.dev>
+Subject: Re: fontconfig: Enable color emoji as a fallback
+Date: Wed, 02 Sep 2020 22:38:29 +0000
+Message-ID: <86601.c686064936@nixpkgs.nixlore.dev>
+In-Reply-To: <86601@nixpkgs.nixlore.dev>
+References: <86601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86917#issuecomment-686055230
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86601#issuecomment-686064936
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/84734
+@ciil Issue persists for me, I've rebuild with the given commit and deleted `~/.config/fontconfig`
