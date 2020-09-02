@@ -1,27 +1,15 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python: propagate makeWrapper arguments
-Date: Sun, 30 Aug 2020 15:07:01 +0000
-Message-ID: <83321.rc479781126@nixpkgs.nixlore.dev>
-In-Reply-To: <83321.rc479758355@nixpkgs.nixlore.dev>
-References: <83321@nixpkgs.nixlore.dev> <83321.rc479758355@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2020 17:10:57 +0000
+Message-ID: <83321.c685874747@nixpkgs.nixlore.dev>
+In-Reply-To: <83321@nixpkgs.nixlore.dev>
+References: <83321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#discussion_r479781126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#issuecomment-685874747
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
-> @@ -22,29 +22,39 @@ let
-> [...]
-> +      for path in ${concatStringsSep " " paths}; do
->          if [ -d "$path/bin" ]; then
->            cd "$path/bin"
->            for prg in *; do
->              if [ -f "$prg" ]; then
->                rm -f "$out/bin/$prg"
->                if [ -x "$prg" ]; then
-> -                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONPREFIX "$out" --set NIX_PYTHONEXECUTABLE ${pythonExecutable} --set NIX_PYTHONPATH ${pythonPath} ${if permitUserSite then "" else ''--set PYTHONNOUSERSITE "true"''} ${stdenv.lib.concatStringsSep " " makeWrapperArgs}
-
-Thank you, fixed.
+@FRidh can you push your changes here? I couldn't use `git am` to pull them in because the hash of the ancestor changed while rebasing.
