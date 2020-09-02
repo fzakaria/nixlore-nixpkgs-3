@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos: initrd/luks: allow to reuse passphrases, cleanup
-Date: Sat, 29 Aug 2020 01:36:47 +0000
-Message-ID: <29441.c683214842@nixpkgs.nixlore.dev>
-In-Reply-To: <29441@nixpkgs.nixlore.dev>
-References: <29441@nixpkgs.nixlore.dev>
+Subject: Re: programs.gnupg.agent.enable = true generates warnings when .gnupg does not exist
+Date: Wed, 02 Sep 2020 04:11:59 +0000
+Message-ID: <29331.c685282396@nixpkgs.nixlore.dev>
+In-Reply-To: <29331@nixpkgs.nixlore.dev>
+References: <29331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29441#issuecomment-683214842
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29331#issuecomment-685282396
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+On current unstable too (`nixos-20.09pre239318.c59ea8b8a0e`).
 
-https://discourse.nixos.org/t/disk-encryption-on-nixos-servers-how-when-to-unlock/5030/20
+Creating `.gnupg` folder for root appears to solve the problem (`mkdir /root/.gnupg`).
+
+I am running with:
+```nix
+programs.gnupg.agent = {
+     enable = true;
+     enableSSHSupport = true;
+     pinentryFlavor = "curses";
+  };
+```
+at `configuration.nix`.
