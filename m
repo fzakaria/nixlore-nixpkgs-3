@@ -1,21 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] document nix-env bug relating to multiple output installation
-Date: Wed, 26 Aug 2020 13:30:19 +0000
-Message-ID: <76794.c680880661@nixpkgs.nixlore.dev>
-In-Reply-To: <76794@nixpkgs.nixlore.dev>
-References: <76794@nixpkgs.nixlore.dev>
+Subject: Re: Discussion: Hardened kernel flags
+Date: Thu, 03 Sep 2020 01:31:59 +0000
+Message-ID: <76850.c686178493@nixpkgs.nixlore.dev>
+In-Reply-To: <76850@nixpkgs.nixlore.dev>
+References: <76850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76794#issuecomment-680880661
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76850#issuecomment-686178493
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I see what you are saying, but I think this warrants a warning box. This is a very confusing bug from a user perspective and having a self-contained warning box describing the problem can save time for the reader. If we want to remove the warning box, the section needs to be tweaked because the warning box contains the example that is used in the following paragraph.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-Alright I see. I guess it's fine, even though the warning box contains part of what was said just before it.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-> On a related note, any idea on what can be done to push this PR past the finish line? This bug has been known for a long time, there was a TODO in the doc, I offered some content almost 8 months ago and I cannot seem to get traction to get this merged in.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-That's what I'm here for :). I can merge this PR after the commits are squashed!
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
