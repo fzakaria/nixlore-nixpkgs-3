@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mtreca" <mtreca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fonts: provide opentype files for X11 bitmap fonts
-Date: Sun, 30 Aug 2020 14:52:14 +0000
-Message-ID: <75160.c683429977@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2020 09:04:14 +0000
+Message-ID: <75160.c686357027@nixpkgs.nixlore.dev>
 In-Reply-To: <75160@nixpkgs.nixlore.dev>
 References: <75160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75160#issuecomment-683429977
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75160#issuecomment-686357027
+X-GitHub-Login: mtreca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the expression: https://gist.github.com/rnhmjoj/bfa1af90c7f0f99b730eb8d4a7f6bd32
+@rnhmjoj Thanks a lot for your on bitmap fonts, I have been using the otb output you provided for the past six months without any issues.
