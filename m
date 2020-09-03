@@ -1,15 +1,16 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC 55 - Remove inactive Nixpkgs committers
-Date: Thu, 03 Sep 2020 00:27:13 +0000
-Message-ID: <88867.c686156962@nixpkgs.nixlore.dev>
-In-Reply-To: <88867@nixpkgs.nixlore.dev>
-References: <88867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.go-dbus-factory: 0.9.0 -> 1.6.4.4
+Date: Thu, 03 Sep 2020 12:42:42 +0000
+Message-ID: <88906.c686462489@nixpkgs.nixlore.dev>
+In-Reply-To: <88906@nixpkgs.nixlore.dev>
+References: <88906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88867#issuecomment-686156962
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88906#issuecomment-686462489
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi. I have just switched back to using NixOS more frequently and will be interested in offering contributions again. Any chance I can get added back to the group with push access?
+Packaging of the Deepin Desktop Environment has been cancelled (https://github.com/NixOS/nixpkgs/issues/94870).
+Closing.
