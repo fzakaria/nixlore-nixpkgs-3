@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 71: qemu-4.0.0: 2 advisories
-Date: Mon, 31 Aug 2020 09:42:42 +0000
-Message-ID: <64184.closed.1598866962@nixpkgs.nixlore.dev>
-In-Reply-To: <64184@nixpkgs.nixlore.dev>
-References: <64184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django-maintenance-mode: init at 0.13.1
+Date: Thu, 03 Sep 2020 10:47:34 +0000
+Message-ID: <64520.c686407243@nixpkgs.nixlore.dev>
+In-Reply-To: <64520@nixpkgs.nixlore.dev>
+References: <64520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64184
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64520#issuecomment-686407243
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sorry for the late reaction. Rebased master & updated django-maintenance-mode to the latest version.
