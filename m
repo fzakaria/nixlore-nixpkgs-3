@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update surf package
-Date: Tue, 01 Sep 2020 02:08:02 +0000
-Message-ID: <81629.c684148274@nixpkgs.nixlore.dev>
-In-Reply-To: <81629@nixpkgs.nixlore.dev>
-References: <81629@nixpkgs.nixlore.dev>
+Subject: Re: Cassandra home path permission not set correctly during installation if homeDir is different from default
+Date: Thu, 03 Sep 2020 00:31:58 +0000
+Message-ID: <81910.c686158228@nixpkgs.nixlore.dev>
+In-Reply-To: <81910@nixpkgs.nixlore.dev>
+References: <81910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81629#issuecomment-684148274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81910#issuecomment-686158228
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
