@@ -1,15 +1,16 @@
-From: "bobismijnnaam" <bobismijnnaam@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could not connect to wpa_supplicant: (nil) - re-trying
-Date: Tue, 25 Aug 2020 09:40:55 +0000
-Message-ID: <59959.c679920418@nixpkgs.nixlore.dev>
-In-Reply-To: <59959@nixpkgs.nixlore.dev>
-References: <59959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] deepin.deepin-manual: init at 2.0.19
+Date: Thu, 03 Sep 2020 12:42:10 +0000
+Message-ID: <59953.c686462210@nixpkgs.nixlore.dev>
+In-Reply-To: <59953@nixpkgs.nixlore.dev>
+References: <59953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59959#issuecomment-679920418
-X-GitHub-Login: bobismijnnaam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59953#issuecomment-686462210
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That sounds like a good enhancement. I'm not sure if what we're discussing is still related to the original issue. (I think it might be fixed but I am unsure how to/not motivated enough to check) Maybe this should be continued in a separate issue?
+Packaging of the Deepin Desktop Environment has been cancelled (https://github.com/NixOS/nixpkgs/issues/94870).
+Closing.
