@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: Fix stuck login command
-Date: Fri, 04 Sep 2020 02:51:23 +0000
-Message-ID: <82009.c686869212@nixpkgs.nixlore.dev>
-In-Reply-To: <82009@nixpkgs.nixlore.dev>
-References: <82009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sia-ui: init at 1.4.3
+Date: Fri, 04 Sep 2020 02:51:25 +0000
+Message-ID: <81976.c686869222@nixpkgs.nixlore.dev>
+In-Reply-To: <81976@nixpkgs.nixlore.dev>
+References: <81976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82009#issuecomment-686869212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81976#issuecomment-686869222
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
