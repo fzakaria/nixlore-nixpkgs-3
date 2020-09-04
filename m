@@ -1,24 +1,23 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Allow overriding SSL library in Erlang
-Date: Wed, 02 Sep 2020 05:31:16 +0000
-Message-ID: <65233.c685309812@nixpkgs.nixlore.dev>
-In-Reply-To: <65233@nixpkgs.nixlore.dev>
-References: <65233@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaLegacy390 fails to build with linux_latest
+Date: Fri, 04 Sep 2020 17:35:24 +0000
+Message-ID: <65219.c687287094@nixpkgs.nixlore.dev>
+In-Reply-To: <65219@nixpkgs.nixlore.dev>
+References: <65219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65233#issuecomment-685309812
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65219#issuecomment-687287094
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, lost track of this.
-Did you test whether this works?
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-How are you overriding this? Like this?
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-```
-pkgs.erlang.override { openssl = pkgs.openssl_1_1 };
-```
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-Could you please squash the commits together?
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
