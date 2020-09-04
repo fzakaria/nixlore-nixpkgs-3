@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sia-ui: init at 1.4.3
-Date: Fri, 04 Sep 2020 02:51:25 +0000
-Message-ID: <81976.c686869222@nixpkgs.nixlore.dev>
-In-Reply-To: <81976@nixpkgs.nixlore.dev>
-References: <81976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/orangefs: fix module and build
+Date: Fri, 04 Sep 2020 12:09:21 +0000
+Message-ID: <81980.c687103637@nixpkgs.nixlore.dev>
+In-Reply-To: <81980@nixpkgs.nixlore.dev>
+References: <81980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81976#issuecomment-686869222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81980#issuecomment-687103637
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
