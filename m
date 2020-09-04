@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/orangefs: fix module and build
-Date: Fri, 04 Sep 2020 12:09:21 +0000
-Message-ID: <81980.c687103637@nixpkgs.nixlore.dev>
-In-Reply-To: <81980@nixpkgs.nixlore.dev>
-References: <81980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: Advertise the NIXPKGS_ALLOW_* environment variables
+Date: Fri, 04 Sep 2020 17:35:12 +0000
+Message-ID: <81990.c687287003@nixpkgs.nixlore.dev>
+In-Reply-To: <81990@nixpkgs.nixlore.dev>
+References: <81990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81980#issuecomment-687103637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81990#issuecomment-687287003
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
