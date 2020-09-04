@@ -1,32 +1,23 @@
-From: "v0d1ch" <v0d1ch@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplipWithPlugin: hp-setup and hp-plugin broken
-Date: Sun, 30 Aug 2020 20:25:08 +0000
-Message-ID: <21796.c683466481@nixpkgs.nixlore.dev>
-In-Reply-To: <21796@nixpkgs.nixlore.dev>
-References: <21796@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Graphical installer for NixOS
+Date: Fri, 04 Sep 2020 02:51:34 +0000
+Message-ID: <21662.c686869255@nixpkgs.nixlore.dev>
+In-Reply-To: <21662@nixpkgs.nixlore.dev>
+References: <21662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21796#issuecomment-683466481
-X-GitHub-Login: v0d1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21662#issuecomment-686869255
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried building the latest master version of hplip (6de4b96228e) and replaced the hplip version to the latest one and got the gui to start (gui also starts with 3.20.5 version btw). 
-Problem is you can't select ppd file, the console shows _Empty file passed to function_ 
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-```
-HP Linux Imaging and Printing System (ver. 3.20.6)
-Printer/Fax Setup Utility ver. 9.0
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-Copyright (c) 2001-18 HP Development Company, LP
-This software comes with ABSOLUTELY NO WARRANTY.
-This is free software, and you are welcome to distribute it
-under certain conditions. See COPYING file for more details.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
-Searching... (bus=usb, search=(None), desc=0)
-error: No PPD found for model laserjet_mfp_m28-m31 using old algorithm.
-error: No appropriate print PPD file found for model hp_laserjet_mfp_m28-m31
-Empty filename passed to function
-```
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
