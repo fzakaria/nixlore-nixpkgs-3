@@ -1,23 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GnuCash cannot connect to German banks since 2019-09-14
-Date: Sat, 05 Sep 2020 10:34:11 +0000
-Message-ID: <68880.c687587131@nixpkgs.nixlore.dev>
-In-Reply-To: <68880@nixpkgs.nixlore.dev>
-References: <68880@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 75: go-1.12.9: 1 advisory
+Date: Sat, 05 Sep 2020 10:55:53 +0000
+Message-ID: <68565.c687590250@nixpkgs.nixlore.dev>
+In-Reply-To: <68565@nixpkgs.nixlore.dev>
+References: <68565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68880#issuecomment-687587131
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68565#issuecomment-687590250
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
-
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+- CVE-2018-17075: Fixed upstream at [aaf6012](https://github.com/golang/net/commit/aaf60122140d3fcf75376d319f0554393160eb50).
+  Note: [golang.org/x/net](https://pkg.go.dev/golang.org/x/net) is not in the standard library. See also: https://github.com/NixOS/nixpkgs/issues/61955#issuecomment-686192969
