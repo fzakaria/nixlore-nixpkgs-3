@@ -1,23 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Parasrah" <Parasrah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add introspection files to the libpulseaudio package
-Date: Tue, 01 Sep 2020 02:08:01 +0000
-Message-ID: <73463.c684148270@nixpkgs.nixlore.dev>
-In-Reply-To: <73463@nixpkgs.nixlore.dev>
-References: <73463@nixpkgs.nixlore.dev>
+Subject: Re: Package elixir-ls
+Date: Sat, 05 Sep 2020 04:51:24 +0000
+Message-ID: <73231.c687549577@nixpkgs.nixlore.dev>
+In-Reply-To: <73231@nixpkgs.nixlore.dev>
+References: <73231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73463#issuecomment-684148270
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73231#issuecomment-687549577
+X-GitHub-Login: Parasrah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+Figured I'd take a crack at this myself, others can view it [here](https://github.com/NixOS/nixpkgs/compare/master...Parasrah:elixir-ls)
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+I didn't bother trying to build it from source because there is no way that I'm aware of to fetch hex dependencies for elixir projects right now that works reliably. I renamed the files to `elixir_ls_server.sh`, `elixir_ls_debugger.sh` and `elixir_ls_launch.sh`, and fixed the files to reference the correct paths given the name changes.
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+This does seem to have caused issues however, as the language server crashes after being launched and initialized by a language client. I think a potential solution is to create our own script that calls into those sh scripts so they don't have to live in `$out/bin` and therefore don't need to be renamed. That said I don't know when I'll get another chance to look into this so anyone is welcome to make their own attempt in the meantime.
