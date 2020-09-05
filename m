@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging requests: IfcOpenShell (python module)
-Date: Sun, 30 Aug 2020 23:14:29 +0000
-Message-ID: <72468.c683483283@nixpkgs.nixlore.dev>
-In-Reply-To: <72468@nixpkgs.nixlore.dev>
-References: <72468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP]: PostgreSQL declarative databases
+Date: Sat, 05 Sep 2020 12:10:29 +0000
+Message-ID: <72365.c687601643@nixpkgs.nixlore.dev>
+In-Reply-To: <72365@nixpkgs.nixlore.dev>
+References: <72365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72468#issuecomment-683483283
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72365#issuecomment-687601643
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-soft bump
+Closing, since the interest in this seems very limited and any potential implementation of this likely would have to be rewritten from scratch.
