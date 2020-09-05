@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidiaLegacy390 fails to build with linux_latest
-Date: Fri, 04 Sep 2020 17:35:24 +0000
-Message-ID: <65219.c687287094@nixpkgs.nixlore.dev>
-In-Reply-To: <65219@nixpkgs.nixlore.dev>
-References: <65219@nixpkgs.nixlore.dev>
+Subject: Re: linux depends on utillinux
+Date: Sat, 05 Sep 2020 07:44:57 +0000
+Message-ID: <65363.c687567561@nixpkgs.nixlore.dev>
+In-Reply-To: <65363@nixpkgs.nixlore.dev>
+References: <65363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65219#issuecomment-687287094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65363#issuecomment-687567561
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
