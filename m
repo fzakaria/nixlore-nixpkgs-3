@@ -1,27 +1,22 @@
-From: "a12l" <a12l@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [git] pick `ssh` from `$PATH` instead of hardcoding our own (less featureful) one
-Date: Fri, 24 Jul 2020 17:25:18 +0000
-Message-ID: <58132.c663647110@nixpkgs.nixlore.dev>
-In-Reply-To: <58132@nixpkgs.nixlore.dev>
-References: <58132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: Add plasma-phone package
+Date: Sat, 05 Sep 2020 11:29:10 +0000
+Message-ID: <58370.rc483941818@nixpkgs.nixlore.dev>
+In-Reply-To: <58370.patch.47b782b42f35@nixpkgs.nixlore.dev>
+References: <58370@nixpkgs.nixlore.dev> <58370.patch.47b782b42f35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58132#issuecomment-663647110
-X-GitHub-Login: a12l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58370#discussion_r483941818
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if it's the same problem. But when I try to clone my GH fork of Nixpkgs with the command `git clone git@github.com:inquisitiv3/nixpkgs.git` I get the error message
+> diff --git a/pkgs/desktops/plasma-5/srcs.nix b/pkgs/desktops/plasma-5/srcs.nix
+> @@ -234,6 +234,14 @@
+>        name = "plasma-browser-integration-5.14.5.tar.xz";
+>      };
+>    };
+> +  # TODO: Change to use "${mirror}" once available
 
-```
-Cloning into 'nixpkgs'...
-/etc/crypto-policies/back-ends/openssh.config: line 3: Bad configuration option: gssapikexalgorithms
-/etc/crypto-policies/back-ends/openssh.config: terminating, 1 bad configuration options
-fatal: Could not read from remote repository.
-
-Please make sure you have the correct access rights
-and the repository exists.
-```
-
-I'm running a Fedora 32 system now.
+plasma-phone-components has releases in stable since 5.18, so now that #84542 is merged, you don't need to add anything to `srcs.nix`.
