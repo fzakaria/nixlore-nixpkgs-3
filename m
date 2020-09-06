@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/terraria: allow dataDir to be configured
-Date: Sat, 05 Sep 2020 20:37:52 +0000
-Message-ID: <89033.merged.1599338272@nixpkgs.nixlore.dev>
-In-Reply-To: <89033@nixpkgs.nixlore.dev>
-References: <89033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chefdk: init chef-solo at 15.11.3
+Date: Sun, 06 Sep 2020 19:33:12 +0000
+Message-ID: <88631.c687879606@nixpkgs.nixlore.dev>
+In-Reply-To: <88631@nixpkgs.nixlore.dev>
+References: <88631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89033
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88631#issuecomment-687879606
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 854a229ae51862c43b14bbc605c5242259b66b9b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/296
