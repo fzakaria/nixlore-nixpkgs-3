@@ -1,12 +1,12 @@
 From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Vulnerability roundup 84: gcc-9.3.0: 1 advisory
-Date: Sun, 06 Sep 2020 10:54:08 +0000
-Message-ID: <88298.c687755657@nixpkgs.nixlore.dev>
-In-Reply-To: <88298@nixpkgs.nixlore.dev>
-References: <88298@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2020 10:55:04 +0000
+Message-ID: <88300.c687755886@nixpkgs.nixlore.dev>
+In-Reply-To: <88300@nixpkgs.nixlore.dev>
+References: <88300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88298#issuecomment-687755657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88300#issuecomment-687755886
 X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
