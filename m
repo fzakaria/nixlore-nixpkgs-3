@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.openssh: add banner item
-Date: Sun, 06 Sep 2020 20:15:26 +0000
-Message-ID: <68887.merged.1599423326@nixpkgs.nixlore.dev>
-In-Reply-To: <68887@nixpkgs.nixlore.dev>
-References: <68887@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 75: binutils-2.31.1: 6 advisories
+Date: Mon, 07 Sep 2020 12:38:14 +0000
+Message-ID: <68556.c688297814@nixpkgs.nixlore.dev>
+In-Reply-To: <68556@nixpkgs.nixlore.dev>
+References: <68556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68887
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68556#issuecomment-688297814
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f822080b056f7b646e8c6459c463e5c6330b6b8c.
+@omasanori thanks for the detailed analysis btw
