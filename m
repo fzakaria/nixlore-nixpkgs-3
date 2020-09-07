@@ -1,15 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc: Place target system libraries in a separate output
-Date: Mon, 07 Sep 2020 05:44:46 +0000
-Message-ID: <81716.c688049700@nixpkgs.nixlore.dev>
-In-Reply-To: <81716@nixpkgs.nixlore.dev>
-References: <81716@nixpkgs.nixlore.dev>
+Subject: Re: haskell-cryptonite does not work on older CPUs
+Date: Mon, 07 Sep 2020 07:39:22 +0000
+Message-ID: <81915.c688109680@nixpkgs.nixlore.dev>
+In-Reply-To: <81915@nixpkgs.nixlore.dev>
+References: <81915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81716#issuecomment-688049700
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81915#issuecomment-688109680
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right - that was not enough, but https://github.com/NixOS/nixpkgs/commit/e1831ebea3bcb415800a74fe458f802e63549e1c#diff-c9fb175e04caebec67031e96e3dc5f20 should be.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
