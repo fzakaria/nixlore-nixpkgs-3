@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-cryptonite does not work on older CPUs
-Date: Mon, 07 Sep 2020 08:12:08 +0000
-Message-ID: <81915.c688142745@nixpkgs.nixlore.dev>
-In-Reply-To: <81915@nixpkgs.nixlore.dev>
-References: <81915@nixpkgs.nixlore.dev>
+Subject: Re: gcc: Place target system libraries in a separate output
+Date: Mon, 07 Sep 2020 16:07:18 +0000
+Message-ID: <81716.c688413734@nixpkgs.nixlore.dev>
+In-Reply-To: <81716@nixpkgs.nixlore.dev>
+References: <81716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81915#issuecomment-688142745
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81716#issuecomment-688413734
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant, although I still haven't heard of any sort of policy in nixpkgs about what do to for these CPU flags by default.
+Yes, I can confirm that; I recently built a minimal cross-compiled NixOS system with no build arch references.
