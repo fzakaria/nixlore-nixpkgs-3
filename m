@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Vulnerability roundup 77: gcc-7.4.0: 2 advisories
-Date: Mon, 07 Sep 2020 09:25:10 +0000
-Message-ID: <73633.c688195496@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2020 10:44:56 +0000
+Message-ID: <73633.c688240778@nixpkgs.nixlore.dev>
 In-Reply-To: <73633@nixpkgs.nixlore.dev>
 References: <73633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73633#issuecomment-688195496
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73633#issuecomment-688240778
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On nixpkgs master we have these versions already; on 20.03 not yet for 9 (default) and 8 &ndash; only for the other two.  But as I wrote, POWER9 doesn't seem used at all in our case...
+@vcunat I see, then we can leave CVE-2019-15847 for some more weeks then treat it as resolved with 20.09 release, welcoming brave souls porting systems to ppc64le, I guess. Thank you for your clarification.
