@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xmage: init at 1.4.42V6
-Date: Sun, 30 Aug 2020 23:09:31 +0000
-Message-ID: <82655.c683482672@nixpkgs.nixlore.dev>
-In-Reply-To: <82655@nixpkgs.nixlore.dev>
-References: <82655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hovercraft: 2.6 -> 2.7
+Date: Mon, 07 Sep 2020 00:19:21 +0000
+Message-ID: <82641.r483186690@nixpkgs.nixlore.dev>
+In-Reply-To: <82641@nixpkgs.nixlore.dev>
+References: <82641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82655#issuecomment-683482672
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82641#pullrequestreview-483186690
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally they should have some logic like, `"write_dir=${XDG_CACHE_HOME:-$HOME/.cache}/xmage"`
+Approved.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
