@@ -1,17 +1,15 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Vulnerability roundup 77: gcc-7.4.0: 2 advisories
-Date: Sun, 06 Sep 2020 10:48:48 +0000
-Message-ID: <73633.c687754628@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2020 09:25:10 +0000
+Message-ID: <73633.c688195496@nixpkgs.nixlore.dev>
 In-Reply-To: <73633@nixpkgs.nixlore.dev>
 References: <73633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73633#issuecomment-687754628
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73633#issuecomment-688195496
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- CVE-2018-12886: Not fixed upstream yet. See [PR 85434](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=CVE-2018-12886).
-  Note: While PR 85434 states that a fix was landed in r266379 (Git commit: [89d7557](https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=89d7557202d25a393666ac4c0f7dbdab31e452a2)), it seems that the commit has been reverted from the tree.
-- CVE-2019-15847: Fixed upsteam at [e99bfdd](https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=e99bfdd2a8db732ea84cf0a6486707e5e821ad7e), released as version [7.5.0](https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/ChangeLog;h=51fed5508dcfe9a9749bb10a93e5856bc4e7053f;hb=b2d961e7342b5ba4e57adfa81cb189b738d10901#l907), [8.4.0](https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/ChangeLog;h=142499c563c8c8ce12f31379badac6f20c9be2da;hb=8cd3bffead2ed1d1998c190865694f920fbc93ab#l1458), [9.3.0](https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/ChangeLog;h=d8e53874e68611d7d4e7fc6cdb36950b1eec1490;hb=4212a6a3e44f870412d9025eeb323fd4f50a61da#l2102) and [10.1.0](https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/ChangeLog-2019;h=9f5782fd458f803833a7b91427ea2a3093818524;hb=6e6e3f144a33ae504149dc992453b4f6dea12fdb#l16404).
+On nixpkgs master we have these versions already; on 20.03 not yet for 9 (default) and 8 &ndash; only for the other two.  But as I wrote, POWER9 doesn't seem used at all in our case...
