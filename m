@@ -1,15 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dwarf Fortress: DFHack not launching automatically, loading to black screen
-Date: Fri, 21 Aug 2020 21:23:50 +0000
-Message-ID: <56013.c678522615@nixpkgs.nixlore.dev>
-In-Reply-To: <56013@nixpkgs.nixlore.dev>
-References: <56013@nixpkgs.nixlore.dev>
+Subject: Re: Allow passing compiler options to writeHaskell?
+Date: Mon, 07 Sep 2020 17:32:53 +0000
+Message-ID: <56000.c688449306@nixpkgs.nixlore.dev>
+In-Reply-To: <56000@nixpkgs.nixlore.dev>
+References: <56000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56013#issuecomment-678522615
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56000#issuecomment-688449306
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened https://github.com/NixOS/nixpkgs/pull/95934, which includes the above fix. Please check it out!
+> Can that be done via overriding `mkDerivation`?
+
+Unfortunately not (at least not without rewriting half of the derivation).
