@@ -1,16 +1,15 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: gcc-9.3.0: 1 advisory
-Date: Sun, 06 Sep 2020 10:55:04 +0000
-Message-ID: <88300.c687755886@nixpkgs.nixlore.dev>
-In-Reply-To: <88300@nixpkgs.nixlore.dev>
-References: <88300@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: binutils-2.31.1: 11 advisories
+Date: Mon, 07 Sep 2020 12:50:41 +0000
+Message-ID: <88271.c688304754@nixpkgs.nixlore.dev>
+In-Reply-To: <88271@nixpkgs.nixlore.dev>
+References: <88271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88300#issuecomment-687755886
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88271#issuecomment-688304754
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- CVE-2019-15847: Fixed upsteam at [e99bfdd](https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=e99bfdd2a8db732ea84cf0a6486707e5e821ad7e), released as version [7.5.0](https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/ChangeLog;h=51fed5508dcfe9a9749bb10a93e5856bc4e7053f;hb=b2d961e7342b5ba4e57adfa81cb189b738d10901#l907), [8.4.0](https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/ChangeLog;h=142499c563c8c8ce12f31379badac6f20c9be2da;hb=8cd3bffead2ed1d1998c190865694f920fbc93ab#l1458), [9.3.0](https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/ChangeLog;h=d8e53874e68611d7d4e7fc6cdb36950b1eec1490;hb=4212a6a3e44f870412d9025eeb323fd4f50a61da#l2102) and [10.1.0](https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/ChangeLog-2019;h=9f5782fd458f803833a7b91427ea2a3093818524;hb=6e6e3f144a33ae504149dc992453b4f6dea12fdb#l16404). See [PR 91481](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=91481).
-  nixos-unstable seems unaffected now.
+@Ericson2314 Would it be feasible to backport binutils-2.32 to NixOS 20.03? A lot of CVEs would be resolved.
