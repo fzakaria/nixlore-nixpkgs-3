@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update-users-groups.pl fails if /var/lib/nixos/*-map malformed
-Date: Sun, 06 Sep 2020 20:53:41 +0000
-Message-ID: <26788.c687898867@nixpkgs.nixlore.dev>
-In-Reply-To: <26788@nixpkgs.nixlore.dev>
-References: <26788@nixpkgs.nixlore.dev>
+Subject: Re: Why isn't Intellij community edition build from source?
+Date: Mon, 07 Sep 2020 05:49:29 +0000
+Message-ID: <26866.c688051086@nixpkgs.nixlore.dev>
+In-Reply-To: <26866@nixpkgs.nixlore.dev>
+References: <26866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26788#issuecomment-687898867
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26866#issuecomment-688051086
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This still happens.
+Arch builds it from source now: https://github.com/archlinux/svntogit-community/blob/packages/intellij-idea-community-edition/trunk/PKGBUILD
