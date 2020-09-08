@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "alevy" <alevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] installShellFiles: Enhance installShellCompletion
-Date: Mon, 31 Aug 2020 20:55:38 +0000
-Message-ID: <83630.c684034962@nixpkgs.nixlore.dev>
-In-Reply-To: <83630@nixpkgs.nixlore.dev>
-References: <83630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] lightworks: 14.0.0 -> 14.5.0
+Date: Tue, 08 Sep 2020 00:59:30 +0000
+Message-ID: <83702.c688560551@nixpkgs.nixlore.dev>
+In-Reply-To: <83702@nixpkgs.nixlore.dev>
+References: <83702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-684034962
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702#issuecomment-688560551
+X-GitHub-Login: alevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Luflosi Sorry, I haven't had time to work on this in ages. I wanted to put the tests into `passthru.tests` so they'd actually be run. I'll try to find the time to come back to this soon.
+Confirming that these changes both avert the libGL issue and results in the error in the description
