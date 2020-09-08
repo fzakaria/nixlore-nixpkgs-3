@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve callPackage error message!
-Date: Tue, 08 Sep 2020 16:56:36 +0000
-Message-ID: <79877.c689009682@nixpkgs.nixlore.dev>
-In-Reply-To: <79877@nixpkgs.nixlore.dev>
-References: <79877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [r19.09] pythonPackages.pysaml2: add patch for CVE-2020-5390
+Date: Tue, 08 Sep 2020 19:21:07 +0000
+Message-ID: <79773.c689084640@nixpkgs.nixlore.dev>
+In-Reply-To: <79773@nixpkgs.nixlore.dev>
+References: <79773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-689009682
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79773#issuecomment-689084640
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have started implementing a Nix builtin that would allow this. Work is in this branch: https://github.com/Infinisil/nix/tree/callFunctionDefaultArgs
+Closing as target branch is too old.
