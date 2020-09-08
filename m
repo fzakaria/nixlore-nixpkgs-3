@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us broken on 19.09
-Date: Sat, 05 Sep 2020 16:23:17 +0000
-Message-ID: <74273.closed.1599322997@nixpkgs.nixlore.dev>
-In-Reply-To: <74273@nixpkgs.nixlore.dev>
-References: <74273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] feat: add cinnamon
+Date: Tue, 08 Sep 2020 12:40:23 +0000
+Message-ID: <74242.c688839489@nixpkgs.nixlore.dev>
+In-Reply-To: <74242@nixpkgs.nixlore.dev>
+References: <74242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74273
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#issuecomment-688839489
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+merged with https://github.com/NixOS/nixpkgs/pull/97256
