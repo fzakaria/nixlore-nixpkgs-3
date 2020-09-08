@@ -1,19 +1,29 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wyvern: init at 1.4.1
-Date: Mon, 07 Sep 2020 00:53:42 +0000
-Message-ID: <66641.c687955404@nixpkgs.nixlore.dev>
-In-Reply-To: <66641@nixpkgs.nixlore.dev>
-References: <66641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk: Get dotnet tool install working
+Date: Tue, 08 Sep 2020 19:02:15 +0000
+Message-ID: <66618.c689075250@nixpkgs.nixlore.dev>
+In-Reply-To: <66618@nixpkgs.nixlore.dev>
+References: <66618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66641#issuecomment-687955404
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66618#issuecomment-689075250
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With the other two issues fixed, setting `DOTNET_ROOT` is the only one left.
+For the dirty work, I have added this to my profile:
 ```
-hash mismatch in fixed-output derivation '/nix/store/lvkwxxp8nskrc63c19pg6kksk9rkgxf8-wyvern-1.4.0-vendor.tar.gz':
-  wanted: sha256-ij6v3jXZtKKJYYRqzuCn4Cd+bqtTG0f2vSfOWsjyJi0=
-  got:    sha256-rHkxLCbJgW2weJAUhLxzZRRkfYwPWJtRb5WWLr4tYUo=
+# set DOTNET_ROOT
+if which dotnet > /dev/null; then
+    export DOTNET_ROOT=$(dirname $(realpath $(which dotnet)))
+fi
 ```
+
+the environment variable can also be set with nix-shell or for packaging with `wrapProgram` eg
+```
+wrapProgram $out/bin/dotnetsay --set DOTNET_ROOT ${runtimePackage}
+```
+
+It is good enough now, so I am closing this.
