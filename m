@@ -1,15 +1,15 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 83: aspell-0.60.6.1: 1 advisory
-Date: Fri, 04 Sep 2020 16:41:36 +0000
-Message-ID: <79719.c687259457@nixpkgs.nixlore.dev>
-In-Reply-To: <79719@nixpkgs.nixlore.dev>
-References: <79719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve callPackage error message!
+Date: Tue, 08 Sep 2020 16:56:36 +0000
+Message-ID: <79877.c689009682@nixpkgs.nixlore.dev>
+In-Reply-To: <79877@nixpkgs.nixlore.dev>
+References: <79877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79719#issuecomment-687259457
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-689009682
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- CVE-2019-20433: Fixed at version 0.60.8 (nixos-19.09, nixos-20.03, nixos-unstable).
+I have started implementing a Nix builtin that would allow this. Work is in this branch: https://github.com/Infinisil/nix/tree/callFunctionDefaultArgs
