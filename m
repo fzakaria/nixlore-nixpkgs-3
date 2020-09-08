@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Tue, 08 Sep 2020 12:40:24 +0000
-Message-ID: <74242.closed.1599568824@nixpkgs.nixlore.dev>
-In-Reply-To: <74242@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [19.09] openvswitch: 2.5.6 -> 2.5.9 and backports
+Date: Tue, 08 Sep 2020 19:20:51 +0000
+Message-ID: <74256.c689084532@nixpkgs.nixlore.dev>
+In-Reply-To: <74256@nixpkgs.nixlore.dev>
+References: <74256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74256#issuecomment-689084532
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm closing as the target branch is too old.
