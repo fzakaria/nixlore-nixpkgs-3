@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python: propagate makeWrapper arguments
-Date: Wed, 02 Sep 2020 17:10:57 +0000
-Message-ID: <83321.c685874747@nixpkgs.nixlore.dev>
-In-Reply-To: <83321@nixpkgs.nixlore.dev>
-References: <83321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.warpinator: init at 1.0.8
+Date: Tue, 08 Sep 2020 14:42:19 +0000
+Message-ID: <83125.merged.1599576139@nixpkgs.nixlore.dev>
+In-Reply-To: <83125@nixpkgs.nixlore.dev>
+References: <83125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#issuecomment-685874747
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83125
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh can you push your changes here? I couldn't use `git am` to pull them in because the hash of the ancestor changed while rebasing.
+Merged into master as 432f9f86aa0ca3489dc08faf1cd5d6257447e0e1.
