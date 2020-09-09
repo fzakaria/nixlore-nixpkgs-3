@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sourceRoot` requires specifing the base directory?
-Date: Sat, 05 Sep 2020 10:34:10 +0000
-Message-ID: <31172.c687587127@nixpkgs.nixlore.dev>
-In-Reply-To: <31172@nixpkgs.nixlore.dev>
-References: <31172@nixpkgs.nixlore.dev>
+Subject: Re: Failed to start Network Time Synchronization.
+Date: Wed, 09 Sep 2020 19:22:49 +0000
+Message-ID: <31540.c689766722@nixpkgs.nixlore.dev>
+In-Reply-To: <31540@nixpkgs.nixlore.dev>
+References: <31540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31172#issuecomment-687587127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31540#issuecomment-689766722
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
