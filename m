@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fontconfig: Enable color emoji as a fallback
-Date: Wed, 09 Sep 2020 11:46:28 +0000
-Message-ID: <86601.c689508622@nixpkgs.nixlore.dev>
-In-Reply-To: <86601@nixpkgs.nixlore.dev>
-References: <86601@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.rider: crash at startup with version 2020.1
+Date: Wed, 09 Sep 2020 18:33:31 +0000
+Message-ID: <86657.c689741257@nixpkgs.nixlore.dev>
+In-Reply-To: <86657@nixpkgs.nixlore.dev>
+References: <86657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86601#issuecomment-689508622
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86657#issuecomment-689741257
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed also for me (without a `local.conf`), turns out I had a typo in my `NIX_PATH` override.
-
-@jtojnar seems like the versioned config directory was indeed the issue.
+Rider seems to work for me - fixed?
