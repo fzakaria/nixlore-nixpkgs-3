@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/proxychains: init
-Date: Tue, 08 Sep 2020 11:26:17 +0000
-Message-ID: <86225.r484037627@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2020 13:16:06 +0000
+Message-ID: <86225.c689556145@nixpkgs.nixlore.dev>
 In-Reply-To: <86225@nixpkgs.nixlore.dev>
 References: <86225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86225#pullrequestreview-484037627
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86225#issuecomment-689556145
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the suggestions Infinisil, also fixed the wording of the `programs.proxychains.enable` description to be rendered nicely in manual.
