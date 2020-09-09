@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: changing part of a declarative container restarts the whole container
-Date: Tue, 08 Sep 2020 02:05:43 +0000
-Message-ID: <82217.c688576280@nixpkgs.nixlore.dev>
-In-Reply-To: <82217@nixpkgs.nixlore.dev>
-References: <82217@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant `port` doesn't do anything unless `config` is set
+Date: Wed, 09 Sep 2020 14:14:24 +0000
+Message-ID: <82076.c689591143@nixpkgs.nixlore.dev>
+In-Reply-To: <82076@nixpkgs.nixlore.dev>
+References: <82076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82217#issuecomment-688576280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82076#issuecomment-689591143
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
