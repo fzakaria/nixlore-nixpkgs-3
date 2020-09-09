@@ -1,27 +1,23 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add video recording to NixOS VM tests
-Date: Mon, 07 Sep 2020 12:17:20 +0000
-Message-ID: <41165.rc484396100@nixpkgs.nixlore.dev>
-In-Reply-To: <41165.rc479630081@nixpkgs.nixlore.dev>
-References: <41165@nixpkgs.nixlore.dev> <41165.rc479630081@nixpkgs.nixlore.dev>
+Subject: Re: Haskell Packages Versions Mismatches
+Date: Wed, 09 Sep 2020 14:14:25 +0000
+Message-ID: <41473.c689591153@nixpkgs.nixlore.dev>
+In-Reply-To: <41473@nixpkgs.nixlore.dev>
+References: <41473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165#discussion_r484396100
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41473#issuecomment-689591153
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/encode-video.c b/pkgs/applications/virtualization/qemu/encode-video.c
-> @@ -0,0 +1,737 @@
-> [...]
-> + * or implicitly).
-> + */
-> +static bool convert_endian(void *data, size_t len, uint8_t bpp)
-> +{
-> +    const uint16_t endian_test = 1;
-> +
-> +    if (*(uint8_t*)&endian_test == 0)
-> +        return true;
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-The reason why I didn't use `htons`/`htonl` was because it would recurse the whole frame even if we didn't need to convert anything.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
