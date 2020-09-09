@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us can't change pulseaudio sinks
-Date: Wed, 09 Sep 2020 18:35:05 +0000
-Message-ID: <80042.c689742028@nixpkgs.nixlore.dev>
-In-Reply-To: <80042@nixpkgs.nixlore.dev>
-References: <80042@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 83: aspell-0.60.6.1: 1 advisory
+Date: Wed, 09 Sep 2020 18:58:32 +0000
+Message-ID: <79719.closed.1599677912@nixpkgs.nixlore.dev>
+In-Reply-To: <79719@nixpkgs.nixlore.dev>
+References: <79719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80042#issuecomment-689742028
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79719
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be application code releated AFAIK since it changes it back by itself... so "works as intended"?
+Closed.
