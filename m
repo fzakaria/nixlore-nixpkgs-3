@@ -1,17 +1,16 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Wed, 09 Sep 2020 14:18:41 +0000
-Message-ID: <79370.r485058737@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2020 14:19:30 +0000
+Message-ID: <79370.c689594368@nixpkgs.nixlore.dev>
 In-Reply-To: <79370@nixpkgs.nixlore.dev>
 References: <79370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#pullrequestreview-485058737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-689594368
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Ah wait, I think this commit should be 
+`nixos/device-tree: improve support`
