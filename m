@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add proper descriptions to some `settings` option types
-Date: Tue, 08 Sep 2020 17:35:52 +0000
-Message-ID: <88828.c689030582@nixpkgs.nixlore.dev>
-In-Reply-To: <88828@nixpkgs.nixlore.dev>
-References: <88828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 15.2.2756 -> 15.5.6
+Date: Wed, 09 Sep 2020 07:29:15 +0000
+Message-ID: <89031.c689365396@nixpkgs.nixlore.dev>
+In-Reply-To: <89031@nixpkgs.nixlore.dev>
+References: <89031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88828#issuecomment-689030582
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89031#issuecomment-689365396
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil I don't know if you remember, a few months ago on IRC we chatted about improving type descriptions and this is basically my attempt at implementing the idea you suggested. Can you tell me what you think?
+> Doesn't launch with teamviewer on Ubuntu 18.04, likely due to graphical issues I've had with GUI apps before.
+
+Confirming that. I can run teamviewer with nixGL (nixGLIntel in my case): https://github.com/guibou/nixGL#usage.
