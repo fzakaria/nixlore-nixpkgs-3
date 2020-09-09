@@ -1,50 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Wi-Fi fails to work when connman is enabled with networking.connman.enable = true.
-Date: Wed, 09 Sep 2020 14:52:39 +0000
-Message-ID: <23196.c689615144@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2020 16:28:23 +0000
+Message-ID: <23196.c689674667@nixpkgs.nixlore.dev>
 In-Reply-To: <23196@nixpkgs.nixlore.dev>
 References: <23196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23196#issuecomment-689615144
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23196#issuecomment-689674667
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternative workaround (which is also nice for plain wpa supplicant use so that `wpa_gui` can be used by users in the `network` group):
+> If the problem has been fixed in unstable, unfortunately it does not make the situation any better for users that are on the stable channel.
 
-```nix
-{
-  users.groups = {
-    "network" = {};
-  };
-
-  systemd.services.wpa_supplicant_initial_cfg = {
-      description = "WPA Supplicant Initial Configuration";
-
-      before = [ "network.target" "wpa_supplicant.service" ];
-      wants = [ "network.target" ];
-      wantedBy = [ "multi-user.target" "wpa_supplicant.service" ];
-
-      path = [];
-
-      script = ''
-        if ! test -e "/etc/wpa_supplicant.conf"; then
-          printf "ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=network\nupdate_config=1\n" > /etc/wpa_supplicant.conf
-        fi
-        chmod 600 /etc/wpa_supplicant.conf
-      '';
-
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-      };
-  };
-
-  networking = {
-    wireless.enable = true;
-    connman.enable = true;
-  };
-}
-```
+I agree :grimacing: though we are near yet a 20.09 release and I sure hope whatever commit that fixed it on unstable will reach 20.09. I'll reopen as it seems others are still facing this issue on 20.03. If anyone is capable of verifying that the issue persists on 20.03 or 20.09, it'll help.
