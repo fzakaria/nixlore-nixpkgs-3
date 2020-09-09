@@ -1,17 +1,23 @@
-From: "david-janssen" <david-janssen@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: KMonad
-Date: Wed, 09 Sep 2020 06:00:54 +0000
-Message-ID: <84550.c689326136@nixpkgs.nixlore.dev>
-In-Reply-To: <84550@nixpkgs.nixlore.dev>
-References: <84550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] couchdb: add support for version 3.0.0
+Date: Wed, 09 Sep 2020 16:07:48 +0000
+Message-ID: <84246.c689662651@nixpkgs.nixlore.dev>
+In-Reply-To: <84246@nixpkgs.nixlore.dev>
+References: <84246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84550#issuecomment-689326136
-X-GitHub-Login: david-janssen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84246#issuecomment-689662651
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout Thanks for the info.
+Result of `nixpkgs-review pr 84246` [1](https://github.com/Mic92/nixpkgs-review)
 
-I will take some time to clean up the haddocks and then put everything on hackage. This might take a while though. Cheers!
+  1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- couchdb3
