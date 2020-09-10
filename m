@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tor Browser: poorly readable fonts
-Date: Thu, 10 Sep 2020 18:54:05 +0000
-Message-ID: <82600.c690620215@nixpkgs.nixlore.dev>
-In-Reply-To: <82600@nixpkgs.nixlore.dev>
-References: <82600@nixpkgs.nixlore.dev>
+Subject: Re: ndi: retrieve tarball when users have expressed consent via $NIXPKGS_CONFIG
+Date: Thu, 10 Sep 2020 22:01:31 +0000
+Message-ID: <82617.c690755137@nixpkgs.nixlore.dev>
+In-Reply-To: <82617@nixpkgs.nixlore.dev>
+References: <82617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82600#issuecomment-690620215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82617#issuecomment-690755137
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
