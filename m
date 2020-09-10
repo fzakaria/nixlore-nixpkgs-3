@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: re2c failing to compile citing "suspicious ownership or permission"
-Date: Wed, 09 Sep 2020 19:22:48 +0000
-Message-ID: <82357.c689766717@nixpkgs.nixlore.dev>
-In-Reply-To: <82357@nixpkgs.nixlore.dev>
-References: <82357@nixpkgs.nixlore.dev>
+Subject: Re: Could Google Chrome's regular requests to reinstall outdated versions of Chrome be disabled?
+Date: Thu, 10 Sep 2020 01:47:07 +0000
+Message-ID: <82464.c689922017@nixpkgs.nixlore.dev>
+In-Reply-To: <82464@nixpkgs.nixlore.dev>
+References: <82464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82357#issuecomment-689766717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82464#issuecomment-689922017
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
