@@ -1,21 +1,31 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samplv1: 0.9.13 -> 0.9.14
-Date: Sat, 29 Aug 2020 14:56:34 +0000
-Message-ID: <87487.c683301472@nixpkgs.nixlore.dev>
-In-Reply-To: <87487@nixpkgs.nixlore.dev>
-References: <87487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] realsense + examples + udev rules
+Date: Fri, 11 Sep 2020 09:17:54 +0000
+Message-ID: <87503.rc486896664@nixpkgs.nixlore.dev>
+In-Reply-To: <87503.patch.8ae6d91e17a0@nixpkgs.nixlore.dev>
+References: <87503@nixpkgs.nixlore.dev> <87503.patch.8ae6d91e17a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87487#issuecomment-683301472
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87503#discussion_r486896664
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needs some qt magic:
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+> diff --git a/nixos/modules/hardware/intel-realsense.nix b/nixos/modules/hardware/intel-realsense.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +with lib;
+> +
+> +{
+> +  options = {
+> +    hardware.intel.realsense.enable = mkOption {
+> +      type = types.boolean;
+> +      default = false;
+> +      description = '' Enable (intel) librealsense udev rules '';
 
-Aborted (core dumped)
+```suggestion
+      description = ''
+        Enable (intel) librealsense udev rules
+      '';
 ```
