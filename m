@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulip-desktop: init at 4.0.0
-Date: Thu, 10 Sep 2020 07:30:01 +0000
-Message-ID: <69423.closed.1599723001@nixpkgs.nixlore.dev>
-In-Reply-To: <69423@nixpkgs.nixlore.dev>
-References: <69423@nixpkgs.nixlore.dev>
+Subject: Re: Go fails to init a new module in nix-shell
+Date: Fri, 11 Sep 2020 16:07:24 +0000
+Message-ID: <69401.c691183324@nixpkgs.nixlore.dev>
+In-Reply-To: <69401@nixpkgs.nixlore.dev>
+References: <69401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69423
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69401#issuecomment-691183324
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I believe this has been fixed as of #87758 and #87913.
