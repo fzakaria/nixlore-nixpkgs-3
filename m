@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Plasma 5.16.5 notification area crash.
-Date: Fri, 04 Sep 2020 17:35:23 +0000
-Message-ID: <75674.c687287083@nixpkgs.nixlore.dev>
-In-Reply-To: <75674@nixpkgs.nixlore.dev>
-References: <75674@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Cryptomator
+Date: Fri, 11 Sep 2020 08:57:11 +0000
+Message-ID: <75684.c690967162@nixpkgs.nixlore.dev>
+In-Reply-To: <75684@nixpkgs.nixlore.dev>
+References: <75684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75674#issuecomment-687287083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75684#issuecomment-690967162
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
