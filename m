@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reduce some node packages technical debt
-Date: Fri, 11 Sep 2020 19:57:09 +0000
-Message-ID: <82662.c691285503@nixpkgs.nixlore.dev>
-In-Reply-To: <82662@nixpkgs.nixlore.dev>
-References: <82662@nixpkgs.nixlore.dev>
+Subject: Re: MineClone 2
+Date: Fri, 11 Sep 2020 20:57:09 +0000
+Message-ID: <82680.c691308326@nixpkgs.nixlore.dev>
+In-Reply-To: <82680@nixpkgs.nixlore.dev>
+References: <82680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82662#issuecomment-691285503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82680#issuecomment-691308326
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
