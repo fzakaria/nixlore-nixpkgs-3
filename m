@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpvScripts.autoload: init
-Date: Fri, 11 Sep 2020 12:16:40 +0000
-Message-ID: <87981.rc487005433@nixpkgs.nixlore.dev>
-In-Reply-To: <87981.patch.59e1c160302c@nixpkgs.nixlore.dev>
-References: <87981@nixpkgs.nixlore.dev> <87981.patch.59e1c160302c@nixpkgs.nixlore.dev>
+Date: Fri, 11 Sep 2020 12:29:19 +0000
+Message-ID: <87981.rc487011604@nixpkgs.nixlore.dev>
+In-Reply-To: <87981.rc487005433@nixpkgs.nixlore.dev>
+References: <87981@nixpkgs.nixlore.dev> <87981.rc487005433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87981#discussion_r487005433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87981#discussion_r487011604
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = mpv-unwrapped.version;
 > +  src = "${mpv-unwrapped.src.outPath}/TOOLS/lua/autoload.lua";
 
-Technically you don't need that anymore. You can use this value directly in `installPhase`.
+On a second thought, this is more readable.
