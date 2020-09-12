@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] androidenv: add emulator v29.3.6
-Date: Sat, 05 Sep 2020 19:53:25 +0000
-Message-ID: <78623.c687655314@nixpkgs.nixlore.dev>
-In-Reply-To: <78623@nixpkgs.nixlore.dev>
-References: <78623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: Add `buildNixShellImage`
+Date: Sat, 12 Sep 2020 21:02:44 +0000
+Message-ID: <78967.c691547838@nixpkgs.nixlore.dev>
+In-Reply-To: <78967@nixpkgs.nixlore.dev>
+References: <78967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78623#issuecomment-687655314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78967#issuecomment-691547838
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
