@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildEnv fails when merging a directory with a broken symlink
-Date: Fri, 11 Sep 2020 21:57:09 +0000
-Message-ID: <82685.c691329458@nixpkgs.nixlore.dev>
-In-Reply-To: <82685@nixpkgs.nixlore.dev>
-References: <82685@nixpkgs.nixlore.dev>
+Subject: Re: imagemagick: unable to access configure file `configure.xml'
+Date: Sat, 12 Sep 2020 21:02:48 +0000
+Message-ID: <82749.c691547849@nixpkgs.nixlore.dev>
+In-Reply-To: <82749@nixpkgs.nixlore.dev>
+References: <82749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82685#issuecomment-691329458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82749#issuecomment-691547849
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
