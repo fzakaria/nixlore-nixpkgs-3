@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: imagemagick: unable to access configure file `configure.xml'
-Date: Sat, 12 Sep 2020 21:02:48 +0000
-Message-ID: <82749.c691547849@nixpkgs.nixlore.dev>
-In-Reply-To: <82749@nixpkgs.nixlore.dev>
-References: <82749@nixpkgs.nixlore.dev>
+Subject: Re: Doc: building manual don't work as described
+Date: Sun, 13 Sep 2020 16:01:05 +0000
+Message-ID: <82783.c691689799@nixpkgs.nixlore.dev>
+In-Reply-To: <82783@nixpkgs.nixlore.dev>
+References: <82783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82749#issuecomment-691547849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82783#issuecomment-691689799
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
