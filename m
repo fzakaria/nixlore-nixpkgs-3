@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Current setup of IPFS_PATH is inconvenient.
-Date: Sun, 13 Sep 2020 21:01:02 +0000
-Message-ID: <82580.c691724728@nixpkgs.nixlore.dev>
-In-Reply-To: <82580@nixpkgs.nixlore.dev>
-References: <82580@nixpkgs.nixlore.dev>
+Subject: Re: 3rd party Kvantum themes not selectable
+Date: Sun, 13 Sep 2020 21:01:03 +0000
+Message-ID: <82769.c691724733@nixpkgs.nixlore.dev>
+In-Reply-To: <82769@nixpkgs.nixlore.dev>
+References: <82769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82580#issuecomment-691724728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82769#issuecomment-691724733
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
