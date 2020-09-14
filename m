@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swappy: Init at 1.2.1
-Date: Fri, 11 Sep 2020 20:36:01 +0000
-Message-ID: <81116.c691300381@nixpkgs.nixlore.dev>
-In-Reply-To: <81116@nixpkgs.nixlore.dev>
-References: <81116@nixpkgs.nixlore.dev>
+Subject: Re: `pkgsStatic.jemalloc` fails to build.
+Date: Mon, 14 Sep 2020 20:18:30 +0000
+Message-ID: <81197.c692290631@nixpkgs.nixlore.dev>
+In-Reply-To: <81197@nixpkgs.nixlore.dev>
+References: <81197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81116#issuecomment-691300381
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81197#issuecomment-692290631
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/219
+This builds on 20.09 and master (although not on 20.03, but also it's been 19 days since the stale reminder). Feel free to reopen if you want to discuss backporting a fix, but upgrading NixOS/Nixpkgs seems to be the way forward.
