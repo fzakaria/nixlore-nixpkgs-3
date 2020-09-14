@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.GlibObjectIntrospection: needs cairo to build test libs
-Date: Fri, 04 Sep 2020 02:51:22 +0000
-Message-ID: <68115.c686869208@nixpkgs.nixlore.dev>
-In-Reply-To: <68115@nixpkgs.nixlore.dev>
-References: <68115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pygam: init at 0.8.0
+Date: Mon, 14 Sep 2020 23:03:26 +0000
+Message-ID: <68222.c692363689@nixpkgs.nixlore.dev>
+In-Reply-To: <68222@nixpkgs.nixlore.dev>
+References: <68222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68115#issuecomment-686869208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68222#issuecomment-692363689
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
