@@ -1,15 +1,17 @@
 From: "invokesus" <invokesus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CLIHelpers: init at 1.8
-Date: Mon, 14 Sep 2020 11:47:14 +0000
-Message-ID: <84831.c692000771@nixpkgs.nixlore.dev>
-In-Reply-To: <84831@nixpkgs.nixlore.dev>
-References: <84831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.PDL and dep
+Date: Mon, 14 Sep 2020 11:49:37 +0000
+Message-ID: <85013.c692001777@nixpkgs.nixlore.dev>
+In-Reply-To: <85013@nixpkgs.nixlore.dev>
+References: <85013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84831#issuecomment-692000771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85013#issuecomment-692001777
 X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for catching that. Fixed now.
+> @invokesus pls change the commit message `perlPackages.Astro-FITS-Header: init at 3.07` to `perlPackages.AstroFITSHeader: init at 3.07`
+
+Done. :+1:
