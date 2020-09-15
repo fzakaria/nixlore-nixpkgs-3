@@ -1,23 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ebkalderon" <ebkalderon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-cli missing dependency: junixsocket
-Date: Tue, 15 Sep 2020 19:09:53 +0000
-Message-ID: <82890.c692920160@nixpkgs.nixlore.dev>
-In-Reply-To: <82890@nixpkgs.nixlore.dev>
-References: <82890@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling OpenSSL 1.1 is broken on most platforms
+Date: Tue, 15 Sep 2020 22:57:24 +0000
+Message-ID: <82924.c693021948@nixpkgs.nixlore.dev>
+In-Reply-To: <82924@nixpkgs.nixlore.dev>
+References: <82924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82890#issuecomment-692920160
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82924#issuecomment-693021948
+X-GitHub-Login: ebkalderon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
-
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+Still important to me. Still broken in `master` to this day.
