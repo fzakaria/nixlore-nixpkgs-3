@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add package for page
-Date: Tue, 15 Sep 2020 19:09:52 +0000
-Message-ID: <82948.c692920151@nixpkgs.nixlore.dev>
-In-Reply-To: <82948@nixpkgs.nixlore.dev>
-References: <82948@nixpkgs.nixlore.dev>
+Subject: Re: signal-cli missing dependency: junixsocket
+Date: Tue, 15 Sep 2020 19:09:53 +0000
+Message-ID: <82890.c692920160@nixpkgs.nixlore.dev>
+In-Reply-To: <82890@nixpkgs.nixlore.dev>
+References: <82890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82948#issuecomment-692920151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82890#issuecomment-692920160
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
