@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken .desktop file for racket
-Date: Tue, 15 Sep 2020 19:09:49 +0000
-Message-ID: <82953.c692920127@nixpkgs.nixlore.dev>
-In-Reply-To: <82953@nixpkgs.nixlore.dev>
-References: <82953@nixpkgs.nixlore.dev>
+Subject: Re: Build npm packages from source?
+Date: Tue, 15 Sep 2020 19:09:50 +0000
+Message-ID: <82935.c692920134@nixpkgs.nixlore.dev>
+In-Reply-To: <82935@nixpkgs.nixlore.dev>
+References: <82935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82953#issuecomment-692920127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82935#issuecomment-692920134
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
