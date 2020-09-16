@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Kazimazi" <Kazimazi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GPG error: No pinentry
-Date: Sat, 12 Sep 2020 19:59:00 +0000
-Message-ID: <72597.c691538157@nixpkgs.nixlore.dev>
-In-Reply-To: <72597@nixpkgs.nixlore.dev>
-References: <72597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chromium: replace update.nix with Python impl
+Date: Wed, 16 Sep 2020 00:02:00 +0000
+Message-ID: <72932.c693092085@nixpkgs.nixlore.dev>
+In-Reply-To: <72932@nixpkgs.nixlore.dev>
+References: <72932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72597#issuecomment-691538157
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72932#issuecomment-693092085
+X-GitHub-Login: Kazimazi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/yubikey-smartcard-challenge-mode-usable-on-remote-ssh/8936/16
+What does chromiumDev 87 need to start in native wayland? It always uses xwayland.
+**Edit**: might be this issue [Linux builds no longer respects --ozone-platform=wayland](https://bugs.chromium.org/p/chromium/issues/detail?id=1127623&q=xwayland&can=2)
