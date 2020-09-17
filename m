@@ -1,32 +1,23 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: esptool's espefuse.py doesn't work
-Date: Thu, 17 Sep 2020 14:41:37 +0000
-Message-ID: <82965.c694282450@nixpkgs.nixlore.dev>
-In-Reply-To: <82965@nixpkgs.nixlore.dev>
-References: <82965@nixpkgs.nixlore.dev>
+Subject: Re: Why do we have the release tagging policy that we do?
+Date: Thu, 17 Sep 2020 21:05:39 +0000
+Message-ID: <83024.c694499589@nixpkgs.nixlore.dev>
+In-Reply-To: <83024@nixpkgs.nixlore.dev>
+References: <83024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82965#issuecomment-694282450
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83024#issuecomment-694499589
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Still relevant!
-```
-> nix-shell -p esptool
-these paths will be fetched (0.13 MiB download, 0.70 MiB unpacked):
-  /nix/store/09z3hybpbsza7fs7ra4jd22wjynxy9zq-python3.8-pyaes-1.6.1
-  /nix/store/yyb51l487y3rihg2dgzlzqa6m6nwxkyc-esptool-2.7
-copying path '/nix/store/09z3hybpbsza7fs7ra4jd22wjynxy9zq-python3.8-pyaes-1.6.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/yyb51l487y3rihg2dgzlzqa6m6nwxkyc-esptool-2.7' from 'https://cache.nixos.org'...
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-[nix-shell:~]$ espefuse.py
-Traceback (most recent call last):
-  File "/nix/store/yyb51l487y3rihg2dgzlzqa6m6nwxkyc-esptool-2.7/bin/.espefuse.py-wrapped", line 27, in <module>
-    import esptool
-  File "/nix/store/yyb51l487y3rihg2dgzlzqa6m6nwxkyc-esptool-2.7/bin/esptool.py", line 2
-    export PATH='/nix/store/bs03sg8b0gq2zr4v252hh9psp780qj5q-python3-3.8.5/bin:/nix/store/yyb51l487y3rihg2dgzlzqa6m6nwxkyc-esptool-2.7/bin:/nix/store/18xk8vr4zn8xvzv03bwylrqdjz8sqjwd-python3.8-pyserial-3.4/bin'${PATH:+':'}$PATH
-           ^
-SyntaxError: invalid syntax
-```
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
