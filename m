@@ -1,29 +1,23 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cura: Re-enable OpenMP. Fixes #59901.
-Date: Wed, 16 Sep 2020 16:18:01 +0000
-Message-ID: <82820.c693513260@nixpkgs.nixlore.dev>
-In-Reply-To: <82820@nixpkgs.nixlore.dev>
-References: <82820@nixpkgs.nixlore.dev>
+Subject: Re: esptool's espefuse.py doesn't work
+Date: Thu, 17 Sep 2020 04:00:19 +0000
+Message-ID: <82965.c693794105@nixpkgs.nixlore.dev>
+In-Reply-To: <82965@nixpkgs.nixlore.dev>
+References: <82965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82820#issuecomment-693513260
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82965#issuecomment-693794105
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Still important, but knowing whether there's an associated upstream bug report would be very useful.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-I'm not aware of any upstream bug about this issue, or even what upstream is in this case:
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
- - Cura only accepts bugs that are reproducible with their appimage.  And they build openblas without openmp, thereby avoiding this bug.
- - It's possible that the bug is due to how PyQt sets up threads, who knows?
- - The other options are scipy or openblas.  However they likely want a small testcase triggering the bug (i.e. not involving cura).   I simply don't have the time to minimize this in the foreseeable future.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-> Statistically how many times do you have to try to get corruption? Just so I know how much time to spend to repro it.
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
 
-It happens more than 50% of the time, larger meshes are more likely to be corrupted.
-
-> Do you need to quit Cura in between?
-
-No.
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
