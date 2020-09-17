@@ -1,17 +1,19 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "lboklin" <lboklin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support Linux audit subsystem
-Date: Sat, 29 Aug 2020 18:26:28 +0000
-Message-ID: <11864.c683326173@nixpkgs.nixlore.dev>
-In-Reply-To: <11864@nixpkgs.nixlore.dev>
-References: <11864@nixpkgs.nixlore.dev>
+Subject: Re: Can't build working standalone executables using racket
+Date: Thu, 17 Sep 2020 12:03:03 +0000
+Message-ID: <11698.c694185231@nixpkgs.nixlore.dev>
+In-Reply-To: <11698@nixpkgs.nixlore.dev>
+References: <11698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11864#issuecomment-683326173
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11698#issuecomment-694185231
+X-GitHub-Login: lboklin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the hint @lihop, I think we should move forward with some contributions to nixpkgs to make the audit package and module work out of the box. Starting with the binary patch here: https://github.com/NixOS/nixpkgs/pull/96626
-
-Will later on contribute a configuration which should work with NixOS.
+Until this
+```
+ffi-lib: couldn't open "libglib-2.0.so.0" (libglib-2.0.so.0: cannot open shared object file: No such file or directory)
+```
+is fixed, one can run the executable with `steam-run` (rather than manually copying or running a VM).
