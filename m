@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: esptool's espefuse.py doesn't work
-Date: Thu, 17 Sep 2020 04:00:19 +0000
-Message-ID: <82965.c693794105@nixpkgs.nixlore.dev>
-In-Reply-To: <82965@nixpkgs.nixlore.dev>
-References: <82965@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: BigBlueButton
+Date: Thu, 17 Sep 2020 04:00:21 +0000
+Message-ID: <82737.c693794114@nixpkgs.nixlore.dev>
+In-Reply-To: <82737@nixpkgs.nixlore.dev>
+References: <82737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82965#issuecomment-693794105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82737#issuecomment-693794114
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
