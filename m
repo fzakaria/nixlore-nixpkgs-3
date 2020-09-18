@@ -1,20 +1,23 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirtd: impossible to add hooks
-Date: Wed, 09 Sep 2020 06:27:53 +0000
-Message-ID: <51152.c689336139@nixpkgs.nixlore.dev>
-In-Reply-To: <51152@nixpkgs.nixlore.dev>
-References: <51152@nixpkgs.nixlore.dev>
+Subject: Re: `pkgs.foobar` has no nativeDrv in nixos modules
+Date: Fri, 18 Sep 2020 09:32:26 +0000
+Message-ID: <51057.c694763530@nixpkgs.nixlore.dev>
+In-Reply-To: <51057@nixpkgs.nixlore.dev>
+References: <51057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51152#issuecomment-689336139
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51057#issuecomment-694763530
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is, you can't do that simply with configuration.nix, I believe it requires a custom builder or just manually dumping the files there.
-I could be very wrong, but I can't see anything in Nix that let's me easily make a file in configuration.nix.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-I'm also having limited success in getting the hooks to work manually, it seems you need to restart libvirt/qemu for the hooks to be detected, so just writing the files manually doesn't seem to do anything without restarting the service / system.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-Having the hooks exposed for a VM definition or libvirt globally would be helpful here.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
