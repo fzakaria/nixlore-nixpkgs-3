@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/fail2ban: Make default settings optional/changable
-Date: Sun, 13 Sep 2020 21:01:04 +0000
-Message-ID: <62734.c691724737@nixpkgs.nixlore.dev>
-In-Reply-To: <62734@nixpkgs.nixlore.dev>
-References: <62734@nixpkgs.nixlore.dev>
+Subject: Re: `__OSX_AVAILABLE_STARTING` error when building on macOS 10.14
+Date: Fri, 18 Sep 2020 09:32:24 +0000
+Message-ID: <63046.c694763513@nixpkgs.nixlore.dev>
+In-Reply-To: <63046@nixpkgs.nixlore.dev>
+References: <63046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62734#issuecomment-691724737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63046#issuecomment-694763513
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
