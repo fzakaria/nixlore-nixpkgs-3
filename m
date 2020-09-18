@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gajim: Emoji picker look broken on Pantheon Desktop
-Date: Fri, 18 Sep 2020 03:16:50 +0000
-Message-ID: <83053.c694623998@nixpkgs.nixlore.dev>
-In-Reply-To: <83053@nixpkgs.nixlore.dev>
-References: <83053@nixpkgs.nixlore.dev>
+Subject: Re: Package requests should start with "Package request:"
+Date: Fri, 18 Sep 2020 09:32:23 +0000
+Message-ID: <83031.c694763504@nixpkgs.nixlore.dev>
+In-Reply-To: <83031@nixpkgs.nixlore.dev>
+References: <83031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83053#issuecomment-694623998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83031#issuecomment-694763504
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
