@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: add liquid rescale build option
-Date: Fri, 18 Sep 2020 17:42:19 +0000
-Message-ID: <83149.c694998678@nixpkgs.nixlore.dev>
-In-Reply-To: <83149@nixpkgs.nixlore.dev>
-References: <83149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: init
+Date: Fri, 18 Sep 2020 22:39:31 +0000
+Message-ID: <83132.c695116094@nixpkgs.nixlore.dev>
+In-Reply-To: <83132@nixpkgs.nixlore.dev>
+References: <83132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83149#issuecomment-694998678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83132#issuecomment-695116094
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
