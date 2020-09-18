@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why do we have the release tagging policy that we do?
-Date: Thu, 17 Sep 2020 21:05:39 +0000
-Message-ID: <83024.c694499589@nixpkgs.nixlore.dev>
-In-Reply-To: <83024@nixpkgs.nixlore.dev>
-References: <83024@nixpkgs.nixlore.dev>
+Subject: Re: Gajim: Emoji picker look broken on Pantheon Desktop
+Date: Fri, 18 Sep 2020 03:16:50 +0000
+Message-ID: <83053.c694623998@nixpkgs.nixlore.dev>
+In-Reply-To: <83053@nixpkgs.nixlore.dev>
+References: <83053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83024#issuecomment-694499589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83053#issuecomment-694623998
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
