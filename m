@@ -1,23 +1,25 @@
-From: "Camsbury" <Camsbury@users.noreply.github.com>
+From: "zeorin" <zeorin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: slock: cannot disable the out-of-memory killer for this process
-Date: Tue, 28 Jul 2020 15:42:56 +0000
-Message-ID: <9656.c665116519@nixpkgs.nixlore.dev>
+Date: Fri, 18 Sep 2020 16:57:18 +0000
+Message-ID: <9656.c694977158@nixpkgs.nixlore.dev>
 In-Reply-To: <9656@nixpkgs.nixlore.dev>
 References: <9656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9656#issuecomment-665116519
-X-GitHub-Login: Camsbury
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9656#issuecomment-694977158
+X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How to get this working for the `xss-lock` config?
-```  security.wrappers.slock.source = "${pkgs.slock.out}/bin/slock";
+Assuming you've either set the security wrapper yourself or let the module do it for you:
+```
   programs.xss-lock = {
     enable = true;
-    lockerCommand = "${pkgs.slock.out}/bin/slock"; # also tried pkgs.slock
+    lockerCommand = "/run/wrappers/bin/slock";
   };
 ```
+This works because the suid version is accessible at that path.
+The `"${pkgs.slock}/bin/slock"` path is the non-suid wrapped binary, and therefore won't work.
 
-I have `  security.wrappers.slock.source = "${pkgs.slock.out}/bin/slock";`, but still no luck.
+Incidentally if anyone knows how to get the suid wrapped path without hard-coding it I'd love to know.
