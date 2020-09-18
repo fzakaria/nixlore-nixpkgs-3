@@ -1,22 +1,17 @@
-From: "bobismijnnaam" <bobismijnnaam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: qt + glx broken / segfault / "Could not initialize GLX"
-Date: Mon, 14 Sep 2020 07:45:47 +0000
-Message-ID: <85866.c691882579@nixpkgs.nixlore.dev>
-In-Reply-To: <85866@nixpkgs.nixlore.dev>
-References: <85866@nixpkgs.nixlore.dev>
+Subject: Re: ACME renewals fail due to DNS being unavailable during switch
+Date: Fri, 18 Sep 2020 19:03:18 +0000
+Message-ID: <85794.c695036019@nixpkgs.nixlore.dev>
+In-Reply-To: <85794@nixpkgs.nixlore.dev>
+References: <85794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85866#issuecomment-691882579
-X-GitHub-Login: bobismijnnaam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85794#issuecomment-695036019
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the suggesting. Adding `export` changes the warning to:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-QXcbIntegration: Cannot create platform OpenGL context, neither GLX nor EGL are enabled
-qt.qpa.backingstore: composeAndFlush: makeCurrent() failed
-```
-
-At least the application starts now (`ltsgraph`), but it doesn't display anything (i.e. it just shows whatever was on that part of the screen before the application started).
+https://discourse.nixos.org/t/make-acme-renew-systemd-service-depend-on-dns-nss-lookup/7412/6
