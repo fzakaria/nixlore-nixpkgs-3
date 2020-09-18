@@ -1,15 +1,15 @@
-From: "eglaysher" <eglaysher@users.noreply.github.com>
+From: "majestrate" <majestrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SUID wrappers (i.e. `sudo`) do not work in FHSEnvs
-Date: Tue, 15 Sep 2020 01:01:43 +0000
-Message-ID: <69338.c692397587@nixpkgs.nixlore.dev>
-In-Reply-To: <69338@nixpkgs.nixlore.dev>
-References: <69338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lokinet: init at 0.8.1 // loki-mq: init at 1.2.2
+Date: Fri, 18 Sep 2020 13:58:19 +0000
+Message-ID: <69175.c694884358@nixpkgs.nixlore.dev>
+In-Reply-To: <69175@nixpkgs.nixlore.dev>
+References: <69175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69338#issuecomment-692397587
-X-GitHub-Login: eglaysher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69175#issuecomment-694884358
+X-GitHub-Login: majestrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is important to me since it's in the blocking path for Steam VR stuff.
+you may want to bump the version for lokinet to `0.8.0` when that is tagged as the `0.5.x` and `0.6.x` do not work on the network currently, only `0.7.x` function at the moment and we are pretty close to tagging `0.8.0`.
