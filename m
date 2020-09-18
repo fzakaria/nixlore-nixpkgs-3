@@ -1,23 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "steve-chavez" <steve-chavez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `__OSX_AVAILABLE_STARTING` error when building on macOS 10.14
-Date: Fri, 18 Sep 2020 09:32:24 +0000
-Message-ID: <63046.c694763513@nixpkgs.nixlore.dev>
-In-Reply-To: <63046@nixpkgs.nixlore.dev>
-References: <63046@nixpkgs.nixlore.dev>
+Subject: Re: Upgrading EC2 from 18.09 to 19.03 fails
+Date: Fri, 18 Sep 2020 19:25:58 +0000
+Message-ID: <62824.c695045281@nixpkgs.nixlore.dev>
+In-Reply-To: <62824@nixpkgs.nixlore.dev>
+References: <62824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63046#issuecomment-694763513
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62824#issuecomment-695045281
+X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+Thank you so much @damianbaar, your solution worked perfectly,
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+I also got the issue on nixops. In case it helps anyone, here's how I'm appliyng the fix: https://github.com/steve-chavez/postgrest-benchmark/blob/7939c3a8e9d0fe8a011b3a6e3a18f191c97579a9/deploy.nix#L95.
