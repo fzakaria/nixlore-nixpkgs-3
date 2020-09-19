@@ -1,15 +1,23 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: add liquid rescale build option
-Date: Sat, 19 Sep 2020 07:05:22 +0000
-Message-ID: <83149.c695175789@nixpkgs.nixlore.dev>
-In-Reply-To: <83149@nixpkgs.nixlore.dev>
-References: <83149@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.HsYAML-aeson failed to build on 20.03
+Date: Sat, 19 Sep 2020 08:04:25 +0000
+Message-ID: <83176.c695181314@nixpkgs.nixlore.dev>
+In-Reply-To: <83176@nixpkgs.nixlore.dev>
+References: <83176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83149#issuecomment-695175789
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83176#issuecomment-695181314
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right, I can definitely remove the --yes part. I ran into this as a feature that I wanted when running imagemagick. Maybe this is easy thing to add in via an overlay? On gentoo, I enabled this with a useflag. Nix doesn't look like it has an equivalent to useflags, though. In any case, it seems worthwhile to take note of it somewhere in case someone else runs into this problem.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
