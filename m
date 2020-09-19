@@ -1,16 +1,21 @@
-From: "Kazimazi" <Kazimazi@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chromium: replace update.nix with Python impl
-Date: Wed, 16 Sep 2020 00:02:00 +0000
-Message-ID: <72932.c693092085@nixpkgs.nixlore.dev>
-In-Reply-To: <72932@nixpkgs.nixlore.dev>
-References: <72932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] More flexible systemd expression for minimal builds
+Date: Sat, 19 Sep 2020 17:51:14 +0000
+Message-ID: <72802.c695337602@nixpkgs.nixlore.dev>
+In-Reply-To: <72802@nixpkgs.nixlore.dev>
+References: <72802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72932#issuecomment-693092085
-X-GitHub-Login: Kazimazi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#issuecomment-695337602
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What does chromiumDev 87 need to start in native wayland? It always uses xwayland.
-**Edit**: might be this issue [Linux builds no longer respects --ozone-platform=wayland](https://bugs.chromium.org/p/chromium/issues/detail?id=1127623&q=xwayland&can=2)
+@flokli 
+
+> If someone wants to tackle `homed` or `portabled`, adding these options isn't much of work, but having those already now added (in a broken fashion) causes unnecesary pain, especially during refactorings.
+
+Would that not mean that a system closure contains to 2 systemd, one with and one without homed (the one without to build dbus, for the one with homed). Should we disable everything, except the features used for dbus?
+
+Can we maybe link dbus's systemd dependency to /run/current-system? So we only need one systemd per generation?
