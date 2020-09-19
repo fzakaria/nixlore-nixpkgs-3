@@ -1,19 +1,27 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: add liquid rescale build option
-Date: Sat, 19 Sep 2020 09:24:06 +0000
-Message-ID: <83149.c695189832@nixpkgs.nixlore.dev>
-In-Reply-To: <83149@nixpkgs.nixlore.dev>
-References: <83149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] reactivate nixos-option
+Date: Sat, 19 Sep 2020 17:55:23 +0000
+Message-ID: <83229.c695338017@nixpkgs.nixlore.dev>
+In-Reply-To: <83229@nixpkgs.nixlore.dev>
+References: <83229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83149#issuecomment-695189832
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83229#issuecomment-695338017
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks great!  IMHO packages in nixpkgs should always be built with the maximum set of features enabled.  (Because it's hard to substitute e.g. imagemagick with your own version if it is used as a dependency by something else.)
+Hello, I'm a bot and I thank you in the name of the community for your contributions.
 
-1. This changes causes a lot of rebuilds (because many packages depend on imagemagick).  Please make this PR to `staging` instead of `master`.  (You can edit this PR, no need to make a new one.)
-1. Can we also add this dependency to `imagemagick7`?
-1. Please add `liblqr1 = null;` to the overrides in the `imagemagick_light` package.  (This is in the `pkgs/top-level/all-packages.nix` file).
+Nixpkgs is a busy repository, and unfortunately sometimes PRs get left behind for too long. Nevertheless, we'd like to help committers reach the PRs that are still important. This PR has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+If this is still important to you and you'd like to remove the stale label, we ask that you leave a comment. Your comment can be as simple as "still important to me".  But there's a bit more you can do:
+
+If you received an approval by an unprivileged maintainer and you are just waiting for a merge, you can @ mention someone with merge permissions and ask them to help. You might be able to find someone relevant by using [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or via [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file). You can see if someone's a member of the [nixpkgs-committers](https://github.com/orgs/NixOS/teams/nixpkgs-committers) team, by hovering with the mouse over their username on the web interface, or by searching them directly on [the list](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+
+If your PR wasn't reviewed at all, it might help to find someone who's perhaps a user of the package or module you are changing, or alternatively, ask once more for a review by the maintainer of the package/module this is about. If you don't know any, you can use [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) to find someone who touched the relevant files in the past.
+
+If your PR has had reviews and nevertheless got stale, make sure you've responded to all of the reviewer's requests / questions. Usually when PR authors show responsibility and dedication, reviewers (privileged or not) show dedication as well. If you've pushed a change, it's possible the reviewer wasn't notified about your push via email, so you can always [officially request them for a review](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/requesting-a-pull-request-review), or just @ mention them and say you've addressed their comments.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/), or more specifically, [at this thread](https://discourse.nixos.org/t/prs-in-distress/3604) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
