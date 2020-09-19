@@ -1,15 +1,15 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.imbalanced-learn requires scikit-learn>=0.22, fails to install
-Date: Wed, 16 Sep 2020 20:16:11 +0000
-Message-ID: <78788.c693641739@nixpkgs.nixlore.dev>
-In-Reply-To: <78788@nixpkgs.nixlore.dev>
-References: <78788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidenv: add emulator v29.3.6
+Date: Sat, 19 Sep 2020 22:56:48 +0000
+Message-ID: <78623.c695364513@nixpkgs.nixlore.dev>
+In-Reply-To: <78623@nixpkgs.nixlore.dev>
+References: <78623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78788#issuecomment-693641739
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78623#issuecomment-695364513
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still important to me.
+Possibly superseded by #89775
