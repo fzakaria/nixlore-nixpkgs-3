@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package pantheon's mail client
-Date: Sun, 20 Sep 2020 01:35:25 +0000
-Message-ID: <83252.c695452951@nixpkgs.nixlore.dev>
-In-Reply-To: <83252@nixpkgs.nixlore.dev>
-References: <83252@nixpkgs.nixlore.dev>
+Subject: Re: haskell.packages.ghc882.http-media failed to build on 20.03
+Date: Sun, 20 Sep 2020 02:35:28 +0000
+Message-ID: <83186.c695538336@nixpkgs.nixlore.dev>
+In-Reply-To: <83186@nixpkgs.nixlore.dev>
+References: <83186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83252#issuecomment-695452951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83186#issuecomment-695538336
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
