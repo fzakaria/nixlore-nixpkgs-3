@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airwave: fix VST SDK and Qt plugins
-Date: Sun, 20 Sep 2020 08:35:23 +0000
-Message-ID: <82380.c695760911@nixpkgs.nixlore.dev>
-In-Reply-To: <82380@nixpkgs.nixlore.dev>
-References: <82380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pysolfc: 2.6.4 -> 2.8.0
+Date: Sun, 20 Sep 2020 18:35:22 +0000
+Message-ID: <82183.c695820362@nixpkgs.nixlore.dev>
+In-Reply-To: <82183@nixpkgs.nixlore.dev>
+References: <82183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82380#issuecomment-695760911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82183#issuecomment-695820362
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
