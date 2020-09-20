@@ -1,24 +1,17 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "nick87720z" <nick87720z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
-Date: Sun, 14 Jun 2020 12:02:52 +0000
-Message-ID: <32580.c643757278@nixpkgs.nixlore.dev>
-In-Reply-To: <32580@nixpkgs.nixlore.dev>
-References: <32580@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-sensors-plugin: hddtemp permission denied
+Date: Sun, 20 Sep 2020 19:07:28 +0000
+Message-ID: <32887.c695823750@nixpkgs.nixlore.dev>
+In-Reply-To: <32887@nixpkgs.nixlore.dev>
+References: <32887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-643757278
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32887#issuecomment-695823750
+X-GitHub-Login: nick87720z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same for me on gnome wayland, exact same graphics spec as @calbrecht.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.16, NixOS, 20.09.20200606.029a5de (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20200521_00b562c`
- - channels(root): `"nixos-20.03.1950.48723f48ab9"`
- - channels(terje.larsen): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+There is way better (sane) solution then just setuid'ing hddparm. I got same problem in ubuntu, which I installed to friend laptop. 
+Found solution mentioned here: https://askubuntu.com/questions/280440/how-to-get-xfce4-sensors-plugin-to-show-hdd-temperature-in-xfce-panel
+At my own system (gentoo) xfce4-sensors-plugin has netcat support enabled together hddparm if emerged with 'hddparm' use flag. In contrast, rules file in ubuntu package doesn't have it. As result - even if I start hddparm daemon manually with all options (as mentioned in replies at above link), it's useless.
