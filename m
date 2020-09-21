@@ -1,22 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Sun, 20 Sep 2020 22:43:55 +0000
-Message-ID: <79370.c695845768@nixpkgs.nixlore.dev>
+Date: Mon, 21 Sep 2020 10:48:24 +0000
+Message-ID: <79370.c696038723@nixpkgs.nixlore.dev>
 In-Reply-To: <79370@nixpkgs.nixlore.dev>
 References: <79370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-695845768
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-696038723
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I too am struggling with these changes. It's not clear to me how the wiki instructions for using the RPi4 GPU should be now, and separately I'm trying to apply a `dtbo` file but finding it hard. 
+During build, you should see a line saying `Applying overlay xyz to ...`. If that's not the case decompile the `.dtbo` file with `dtc -I dtb -O dts < some.dtbo` (using `dtc` from `nix-shell -p dtc`) and check its toplevel `compatible` directive which should say something like `compatible = "brcm,bcm2835";` or `compatible = "raspberrypi"`.
+
+`vc4-fkms-v3d.dtbo` looks good to me, not sure about the hyperpixel one.
+
+Setting a kernel package shouldn't be needed but I have some trouble reproducing this (wiki vp4 instructions) with `linuxPackages_rpi4` as it gives me an error during `make ... dtbs` cross compilation (kernel package itself seems to cross fine):
 ```
-  hardware.deviceTree.overlays = [{
-    name = "hyperpixel4";
-    dtboFile = "${pkgs.hyperpixel4}/share/overlays/hyperpixel4.dtbo";
-  }];
+gcc: error: unrecognized argument in option '-mabi=aapcs-linux'
+gcc: note: valid arguments to '-mabi=' are: ms sysv
+gcc: error: unrecognized command line option '-mlittle-endian'
+gcc: error: unrecognized command line option '-mfpu=vfp'
+make[1]: *** [Kbuild:21: kernel/bounds.s] Error 1
 ```
-I thought this would be sufficient (with `hardware.deviceTree.enable = true`) but the `dtbo` is _not_ applied.
+I'll try native build later.
