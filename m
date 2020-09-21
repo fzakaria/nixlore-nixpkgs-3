@@ -1,13 +1,13 @@
-From: "marvin-meller" <marvin-meller@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/factorio: add extraSettings and package options
-Date: Mon, 21 Sep 2020 17:51:39 +0000
-Message-ID: <77478.rc492242117@nixpkgs.nixlore.dev>
+Date: Mon, 21 Sep 2020 17:57:37 +0000
+Message-ID: <77478.rc492245740@nixpkgs.nixlore.dev>
 In-Reply-To: <77478.rc365500051@nixpkgs.nixlore.dev>
 References: <77478@nixpkgs.nixlore.dev> <77478.rc365500051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77478#discussion_r492242117
-X-GitHub-Login: marvin-meller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77478#discussion_r492245740
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  } // cfg.extraSettings;
 
-Great, thank you!
+that being said, do you mind making an issue on github? better way to track than a comment, and please cc me
