@@ -1,21 +1,21 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fontconfig: Enable color emoji as a fallback
-Date: Mon, 21 Sep 2020 21:49:21 +0000
-Message-ID: <86601.c696396732@nixpkgs.nixlore.dev>
+Date: Mon, 21 Sep 2020 22:16:46 +0000
+Message-ID: <86601.c696407934@nixpkgs.nixlore.dev>
 In-Reply-To: <86601@nixpkgs.nixlore.dev>
 References: <86601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86601#issuecomment-696396732
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86601#issuecomment-696407934
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(try number two on this reply)
+That is precisely what the config is supposed to do – prioritize an emoji font over the font that would be selected normally.
 
-I have tried to follow your example @petabyteboy, but it's not working for me? https://i.imgur.com/PXtWYw1.png. Most of the "numbers" on my desktop now either just don't render (or are too tiny to see), or are rendering as emoji. (This is basically the same result I'd gotten with @benley's config as well.)
+You will either need to find an emoji font that does not include those characters, remove them manually using fontforge (someone must have made a script for that already), or leave it up for applications to choose emoji. The last option should already work by default in most applications and this config will not help applications that do not support emoji.
 
-I assume it's because I have a different mix of fonts installed (or some other change somewhere I'm not accounting for).
+Really, the only reason to use the config above would be if you want to render old Unicode characters like ⏳ or ⚠ that were retrospectively made emoji to render as emoji.
 
-FWIW, I tried to be careful to stop sway, clear ~/.cache and ~/.config/fontconfig*, then re-activate, then start sway.
+**Edit:** [Looks like](https://emojipedia.org/digit-one/) twitter-color-emoji might not contain numbers so it might be safer.
