@@ -1,15 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] plymouth: attempt to make flicker-free
-Date: Wed, 16 Sep 2020 17:23:17 +0000
-Message-ID: <84158.c693548039@nixpkgs.nixlore.dev>
-In-Reply-To: <84158@nixpkgs.nixlore.dev>
-References: <84158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: add pipewire patch for wayland users
+Date: Mon, 21 Sep 2020 01:37:19 +0000
+Message-ID: <84233.r492245441@nixpkgs.nixlore.dev>
+In-Reply-To: <84233@nixpkgs.nixlore.dev>
+References: <84233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84158#issuecomment-693548039
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84233#pullrequestreview-492245441
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@berbiche you have also to enable plymouth, but then it should work.
+Approved.
+
+Yes!
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
