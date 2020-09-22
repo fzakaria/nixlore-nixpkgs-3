@@ -1,17 +1,15 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrading EC2 from 18.09 to 19.03 fails
-Date: Fri, 18 Sep 2020 19:25:58 +0000
-Message-ID: <62824.c695045281@nixpkgs.nixlore.dev>
-In-Reply-To: <62824@nixpkgs.nixlore.dev>
-References: <62824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove Voxelands package
+Date: Tue, 22 Sep 2020 01:06:29 +0000
+Message-ID: <62849.c696459865@nixpkgs.nixlore.dev>
+In-Reply-To: <62849@nixpkgs.nixlore.dev>
+References: <62849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62824#issuecomment-695045281
-X-GitHub-Login: steve-chavez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62849#issuecomment-696459865
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much @damianbaar, your solution worked perfectly,
-
-I also got the issue on nixops. In case it helps anyone, here's how I'm appliyng the fix: https://github.com/steve-chavez/postgrest-benchmark/blob/7939c3a8e9d0fe8a011b3a6e3a18f191c97579a9/deploy.nix#L95.
+There's a merge conflict now, because of some treewide changes, but this still seems relevant, since upstream is still dead and the website still redirecting _somewhere_.
