@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redshift-plasma-applet appears to add filters to the screen but never remove them
-Date: Tue, 22 Sep 2020 11:16:17 +0000
-Message-ID: <83250.c696656866@nixpkgs.nixlore.dev>
-In-Reply-To: <83250@nixpkgs.nixlore.dev>
-References: <83250@nixpkgs.nixlore.dev>
+Subject: Re: bundlerEnv app triggers an infinite stack trace in bundler.
+Date: Tue, 22 Sep 2020 11:16:18 +0000
+Message-ID: <83222.c696656873@nixpkgs.nixlore.dev>
+In-Reply-To: <83222@nixpkgs.nixlore.dev>
+References: <83222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83250#issuecomment-696656866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83222#issuecomment-696656873
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
