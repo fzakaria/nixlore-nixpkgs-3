@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: uid-map gets corrupted by Unicode usernames
-Date: Tue, 22 Sep 2020 18:09:30 +0000
-Message-ID: <80426.c696890409@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2020 18:20:11 +0000
+Message-ID: <80426.c696896322@nixpkgs.nixlore.dev>
 In-Reply-To: <80426@nixpkgs.nixlore.dev>
 References: <80426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80426#issuecomment-696890409
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80426#issuecomment-696896322
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just cc'ing some people @Mic92 @Ma27 @aanderse  @volth  as I don't know perl
+ping @stigtsp as well.
