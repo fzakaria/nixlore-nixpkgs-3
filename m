@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openmoji-black,openmoji-color: init at 12.0.0
-Date: Wed, 16 Sep 2020 09:26:14 +0000
-Message-ID: <70177.c693286979@nixpkgs.nixlore.dev>
-In-Reply-To: <70177@nixpkgs.nixlore.dev>
-References: <70177@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: libvorbis-1.3.6: 1 advisory
+Date: Tue, 22 Sep 2020 10:30:07 +0000
+Message-ID: <70109.c696637852@nixpkgs.nixlore.dev>
+In-Reply-To: <70109@nixpkgs.nixlore.dev>
+References: <70109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177#issuecomment-693286979
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70109#issuecomment-696637852
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried but it doesn't seem to build for me. Maybe I missed something though. Let's see what ofborg says
+Sounds good, so we can consider this specific one as done. Updating libvorbis to 1.3.7 on master anyway.
+
+@omasanori Thank you again for your super-accurate analysis. This is really helpful.
