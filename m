@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package gvls
-Date: Tue, 22 Sep 2020 11:16:20 +0000
-Message-ID: <83118.c696656889@nixpkgs.nixlore.dev>
-In-Reply-To: <83118@nixpkgs.nixlore.dev>
-References: <83118@nixpkgs.nixlore.dev>
+Subject: Re: Weechat declarative scripts cannot be reloaded
+Date: Tue, 22 Sep 2020 11:16:21 +0000
+Message-ID: <83137.c696656892@nixpkgs.nixlore.dev>
+In-Reply-To: <83137@nixpkgs.nixlore.dev>
+References: <83137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83118#issuecomment-696656889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83137#issuecomment-696656892
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
