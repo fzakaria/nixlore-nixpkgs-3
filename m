@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow installShellCompletion to read from stdin or program output
-Date: Tue, 22 Sep 2020 11:16:15 +0000
-Message-ID: <83284.c696656845@nixpkgs.nixlore.dev>
-In-Reply-To: <83284@nixpkgs.nixlore.dev>
-References: <83284@nixpkgs.nixlore.dev>
+Subject: Re: SDDM black screen after second reboot
+Date: Tue, 22 Sep 2020 11:16:16 +0000
+Message-ID: <83269.c696656854@nixpkgs.nixlore.dev>
+In-Reply-To: <83269@nixpkgs.nixlore.dev>
+References: <83269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83284#issuecomment-696656845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83269#issuecomment-696656854
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
