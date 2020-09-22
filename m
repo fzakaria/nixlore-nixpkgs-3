@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tootle - has no icons , crash on startup after add account
-Date: Sun, 20 Sep 2020 23:35:25 +0000
-Message-ID: <63089.c695851079@nixpkgs.nixlore.dev>
-In-Reply-To: <63089@nixpkgs.nixlore.dev>
-References: <63089@nixpkgs.nixlore.dev>
+Subject: Re: option request: services.baloo.enable
+Date: Tue, 22 Sep 2020 11:16:19 +0000
+Message-ID: <63489.c696656883@nixpkgs.nixlore.dev>
+In-Reply-To: <63489@nixpkgs.nixlore.dev>
+References: <63489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63089#issuecomment-695851079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-696656883
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
