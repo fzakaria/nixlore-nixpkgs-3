@@ -1,23 +1,18 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Remarkable
-Date: Tue, 22 Sep 2020 11:16:23 +0000
-Message-ID: <83366.c696656907@nixpkgs.nixlore.dev>
-In-Reply-To: <83366@nixpkgs.nixlore.dev>
-References: <83366@nixpkgs.nixlore.dev>
+Subject: Re: bundlerEnv app triggers an infinite stack trace in bundler.
+Date: Tue, 22 Sep 2020 16:38:15 +0000
+Message-ID: <83222.c696839194@nixpkgs.nixlore.dev>
+In-Reply-To: <83222@nixpkgs.nixlore.dev>
+References: <83222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83366#issuecomment-696656907
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83222#issuecomment-696839194
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+I found a hacky workaround, but would be interested in the proper fix.
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+Here I delete the `bundle` & `bundler` executables from the bundlerEnv output.  It seems like they conflict in weird ways with the ones that the `wrappedRuby` derivation supplies.
+https://github.com/jdelStrother/nix-bundler/commit/edd53369dd87bfec043638ddc081e34e76a6686b
