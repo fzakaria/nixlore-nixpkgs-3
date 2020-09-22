@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bundlerEnv app triggers an infinite stack trace in bundler.
-Date: Tue, 22 Sep 2020 11:16:18 +0000
-Message-ID: <83222.c696656873@nixpkgs.nixlore.dev>
-In-Reply-To: <83222@nixpkgs.nixlore.dev>
-References: <83222@nixpkgs.nixlore.dev>
+Subject: Re: Package gvls
+Date: Tue, 22 Sep 2020 11:16:20 +0000
+Message-ID: <83118.c696656889@nixpkgs.nixlore.dev>
+In-Reply-To: <83118@nixpkgs.nixlore.dev>
+References: <83118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83222#issuecomment-696656873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83118#issuecomment-696656889
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
