@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weechat declarative scripts cannot be reloaded
-Date: Tue, 22 Sep 2020 11:16:21 +0000
-Message-ID: <83137.c696656892@nixpkgs.nixlore.dev>
-In-Reply-To: <83137@nixpkgs.nixlore.dev>
-References: <83137@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cwtch.im
+Date: Tue, 22 Sep 2020 11:16:22 +0000
+Message-ID: <83376.c696656898@nixpkgs.nixlore.dev>
+In-Reply-To: <83376@nixpkgs.nixlore.dev>
+References: <83376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83137#issuecomment-696656892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83376#issuecomment-696656898
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
