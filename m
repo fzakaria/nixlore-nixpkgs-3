@@ -1,23 +1,26 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to add further targets to rustc?
-Date: Tue, 22 Sep 2020 11:16:24 +0000
-Message-ID: <70238.c696656918@nixpkgs.nixlore.dev>
-In-Reply-To: <70238@nixpkgs.nixlore.dev>
-References: <70238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openmoji-black,openmoji-color: init at 12.0.0
+Date: Tue, 22 Sep 2020 12:27:11 +0000
+Message-ID: <70177.c696688156@nixpkgs.nixlore.dev>
+In-Reply-To: <70177@nixpkgs.nixlore.dev>
+References: <70177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70238#issuecomment-696656918
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177#issuecomment-696688156
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+I bumped those versions without rebasing before, but now I see the crash you were mentioning. I've debugged this down to a problem in `fontforge`:
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+> ```
+> malloc_consolidate(): invalid chunk size
+> 
+> Program received signal SIGSEGV, Segmentation fault.
+> 0x00007ffff6af63c0 in SplineSetStroke () from /nix/store/1k5kvnxjfrvpqgwbadmisjpygnbbamfh-fontforge-20200314/lib/libfontforge.so.4
+> ```
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+Upstream issue https://github.com/fontforge/fontforge/issues/4315 seems related, should we chime in there with this "real world" example of that crash?
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+In the meantime, we could either try downgrading fontforge for this font's scfbuild or admit defeat and use the prebuilt TTFs.
