@@ -1,27 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audiality2, koboredux: init
-Date: Wed, 23 Sep 2020 16:47:03 +0000
-Message-ID: <85203.rc493740554@nixpkgs.nixlore.dev>
-In-Reply-To: <85203.rc473947328@nixpkgs.nixlore.dev>
-References: <85203@nixpkgs.nixlore.dev> <85203.rc473947328@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2020 17:34:31 +0000
+Message-ID: <85203.rc493769567@nixpkgs.nixlore.dev>
+In-Reply-To: <85203.patch.130ce6de1c1b@nixpkgs.nixlore.dev>
+References: <85203@nixpkgs.nixlore.dev> <85203.patch.130ce6de1c1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85203#discussion_r493740554
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85203#discussion_r493769567
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/games/koboredux/default.nix b/pkgs/games/koboredux/default.nix
-> @@ -0,0 +1,78 @@
+> @@ -0,0 +1,87 @@
 > [...]
+> +  buildInputs = [
+> +    SDL2
 > +    SDL2_image
 > +    audiality2
 > +  ];
 > +
 > +  meta = {
-> +    description = "A frantic 80's style 2D shooter, inspired by the look and feel of 90's arcade cabinets" +
-> +      optionalString (!useProprietaryAssets)
-> +        " (This version replaces the official proprietary assets with placeholders. Consider installing \"koboredux\" instead)";
+> +    description = "A frantic 80's style 2D shooter, similar to XKobo and Kobo Deluxe" +
 
-Reworked the description
+This is missing the semi-colon at the end. Also the short description [should](https://nixos.org/manual/nixpkgs/stable/#sec-standard-meta-attributes) end with a period.
