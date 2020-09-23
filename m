@@ -1,17 +1,22 @@
-From: "anka-213" <anka-213@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell's lib/links causes conflicts on Darwin
-Date: Wed, 15 Jul 2020 13:43:17 +0000
-Message-ID: <41069.c658775882@nixpkgs.nixlore.dev>
-In-Reply-To: <41069@nixpkgs.nixlore.dev>
-References: <41069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warn differently about collisions of identical paths
+Date: Wed, 23 Sep 2020 21:10:34 +0000
+Message-ID: <41144.rc493897393@nixpkgs.nixlore.dev>
+In-Reply-To: <41144.rc210483838@nixpkgs.nixlore.dev>
+References: <41144@nixpkgs.nixlore.dev> <41144.rc210483838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41069#issuecomment-658775882
-X-GitHub-Login: anka-213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41144#discussion_r493897393
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xave Both of those are libraries without executables and should be installed with `haskellPackages.ghcWithPackages (p: [ p.regex-base p.regex-posix ])`, otherwise ghc won't detect them anyways. For executables, the trick is to use `haskell.lib.justStaticExecutables haskellPackages.programName` as mentioned above.
+> diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
+> @@ -111,7 +111,11 @@ sub findFiles {
+>  
+>      unless (-d $target && ($oldTarget eq "" || -d $oldTarget)) {
+>          if ($ignoreCollisions) {
+> -            warn "collision between `$target' and `$oldTarget'\n" if $ignoreCollisions == 1;
 
-But yes, I agree that it is a bit annoying.
+It would be great to have a comment clarifying this.
