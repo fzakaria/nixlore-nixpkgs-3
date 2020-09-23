@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using bundlerEnv with the gem kubeclient fails with a NameError
-Date: Wed, 23 Sep 2020 11:52:12 +0000
-Message-ID: <83442.c697313373@nixpkgs.nixlore.dev>
-In-Reply-To: <83442@nixpkgs.nixlore.dev>
-References: <83442@nixpkgs.nixlore.dev>
+Subject: Re: compiling Cuda >=9.2 fails, because of hardening flags
+Date: Wed, 23 Sep 2020 22:56:06 +0000
+Message-ID: <83348.c698013286@nixpkgs.nixlore.dev>
+In-Reply-To: <83348@nixpkgs.nixlore.dev>
+References: <83348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83442#issuecomment-697313373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83348#issuecomment-698013286
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
