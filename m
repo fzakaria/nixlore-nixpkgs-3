@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell Package beam-core is broken
+Subject: Re: Enable GoogleDrive support in LibreOffice
 Date: Wed, 23 Sep 2020 01:23:58 +0000
-Message-ID: <83380.c697066934@nixpkgs.nixlore.dev>
-In-Reply-To: <83380@nixpkgs.nixlore.dev>
-References: <83380@nixpkgs.nixlore.dev>
+Message-ID: <83388.c697066938@nixpkgs.nixlore.dev>
+In-Reply-To: <83388@nixpkgs.nixlore.dev>
+References: <83388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83380#issuecomment-697066934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83388#issuecomment-697066938
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
