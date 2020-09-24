@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hardware.deviceTree: new module
-Date: Wed, 23 Sep 2020 23:13:50 +0000
-Message-ID: <60422.c698019099@nixpkgs.nixlore.dev>
-In-Reply-To: <60422@nixpkgs.nixlore.dev>
-References: <60422@nixpkgs.nixlore.dev>
+Subject: Re: Teamviewer cannot be linked to an account
+Date: Thu, 24 Sep 2020 11:58:52 +0000
+Message-ID: <60411.c698298203@nixpkgs.nixlore.dev>
+In-Reply-To: <60411@nixpkgs.nixlore.dev>
+References: <60411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60422#issuecomment-698019099
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60411#issuecomment-698298203
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The service declaration seems to work,
 
-https://discourse.nixos.org/t/enabling-spi-on-the-raspberry-pi-3/9122/3
+the following works as expected:
+``` nix
+services.teamviewer.enable = true;
+```
