@@ -1,17 +1,32 @@
-From: "nick87720z" <nick87720z@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-sensors-plugin: hddtemp permission denied
-Date: Sun, 20 Sep 2020 19:07:28 +0000
-Message-ID: <32887.c695823750@nixpkgs.nixlore.dev>
-In-Reply-To: <32887@nixpkgs.nixlore.dev>
-References: <32887@nixpkgs.nixlore.dev>
+Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
+Date: Thu, 24 Sep 2020 01:19:08 +0000
+Message-ID: <32580.c698055137@nixpkgs.nixlore.dev>
+In-Reply-To: <32580@nixpkgs.nixlore.dev>
+References: <32580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32887#issuecomment-695823750
-X-GitHub-Login: nick87720z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-698055137
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is way better (sane) solution then just setuid'ing hddparm. I got same problem in ubuntu, which I installed to friend laptop. 
-Found solution mentioned here: https://askubuntu.com/questions/280440/how-to-get-xfce4-sensors-plugin-to-show-hdd-temperature-in-xfce-panel
-At my own system (gentoo) xfce4-sensors-plugin has netcat support enabled together hddparm if emerged with 'hddparm' use flag. In contrast, rules file in ubuntu package doesn't have it. As result - even if I start hddparm daemon manually with all options (as mentioned in replies at above link), it's useless.
+Happens on Gnome wayland, nixos-unstable.
+
+```
+  Model: "Intel UHD Graphics"
+  Vendor: pci 0x8086 "Intel Corporation"
+  Device: pci 0x9b41 "UHD Graphics"
+```
+
+```
+$ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.0-rc5, NixOS, 21.03pre244365.06b27898a45 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-21.03pre244365.06b27898a45, home-manager, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
