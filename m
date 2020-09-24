@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obitools3: init at 3.0.0-beta14
-Date: Thu, 24 Sep 2020 01:52:52 +0000
-Message-ID: <69644.rc493993208@nixpkgs.nixlore.dev>
-In-Reply-To: <69644.patch.db4839355241@nixpkgs.nixlore.dev>
-References: <69644@nixpkgs.nixlore.dev> <69644.patch.db4839355241@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2020 01:54:23 +0000
+Message-ID: <69644.rc493993569@nixpkgs.nixlore.dev>
+In-Reply-To: <69644.rc493993208@nixpkgs.nixlore.dev>
+References: <69644@nixpkgs.nixlore.dev> <69644.rc493993208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69644#discussion_r493993208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69644#discussion_r493993569
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +pythonPackages.buildPythonApplication rec {
 > +  pname = "obitools3";
 
-Is obitools3 a separate program than "obitools" https://repology.org/project/obitools/versions ?
+I confirmed for myself that it is on your gitlab instance.
