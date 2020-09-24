@@ -1,23 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "NEMS1996" <NEMS1996@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spellchecking - Hyphenation - Thesaurus
-Date: Sat, 15 Aug 2020 17:57:17 +0000
-Message-ID: <14430.c674429710@nixpkgs.nixlore.dev>
-In-Reply-To: <14430@nixpkgs.nixlore.dev>
-References: <14430@nixpkgs.nixlore.dev>
+Subject: Re: Build failure on using haskell.compiler.ghcHEAD environment
+Date: Thu, 24 Sep 2020 12:45:30 +0000
+Message-ID: <14333.c698320876@nixpkgs.nixlore.dev>
+In-Reply-To: <14333@nixpkgs.nixlore.dev>
+References: <14333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14430#issuecomment-674429710
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14333#issuecomment-698320876
+X-GitHub-Login: NEMS1996
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+> Managed to get the build to succeed by editing the Makefiles, not nixpkgs's problem.
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+Could you please tell me what changes have you done in your Makefile related to this.I am facing similar undefined reference errors which is making my work tedious.I am new to Makefiles too.Please dont mind if its a silly question.
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+Is there any heirarchy for -lrt,-lpthread and -lc flags to be followed in Makefile ?
