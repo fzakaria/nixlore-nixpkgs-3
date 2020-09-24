@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: compiling Cuda >=9.2 fails, because of hardening flags
-Date: Wed, 23 Sep 2020 22:56:06 +0000
-Message-ID: <83348.c698013286@nixpkgs.nixlore.dev>
-In-Reply-To: <83348@nixpkgs.nixlore.dev>
-References: <83348@nixpkgs.nixlore.dev>
+Subject: Re: earlyoom service: Cannot configure second part of -m/-s parameters
+Date: Thu, 24 Sep 2020 03:24:08 +0000
+Message-ID: <83504.c698088250@nixpkgs.nixlore.dev>
+In-Reply-To: <83504@nixpkgs.nixlore.dev>
+References: <83504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83348#issuecomment-698013286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83504#issuecomment-698088250
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
