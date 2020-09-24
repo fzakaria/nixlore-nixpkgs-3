@@ -1,26 +1,17 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obitools3: init at 3.0.0-beta14
-Date: Thu, 24 Sep 2020 01:54:23 +0000
-Message-ID: <69644.rc493993569@nixpkgs.nixlore.dev>
-In-Reply-To: <69644.rc493993208@nixpkgs.nixlore.dev>
-References: <69644@nixpkgs.nixlore.dev> <69644.rc493993208@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2020 01:54:34 +0000
+Message-ID: <69644.r495167498@nixpkgs.nixlore.dev>
+In-Reply-To: <69644@nixpkgs.nixlore.dev>
+References: <69644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69644#discussion_r493993569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69644#pullrequestreview-495167498
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/obitools/obitools3.nix b/pkgs/applications/science/biology/obitools/obitools3.nix
-> @@ -0,0 +1,38 @@
-> +{ stdenv, fetchurl, python3Packages, cmake, python3 }:
-> +
-> +let
-> +  pythonPackages = python3Packages;
-> +in
-> +
-> +pythonPackages.buildPythonApplication rec {
-> +  pname = "obitools3";
+Approved.
 
-I confirmed for myself that it is on your gitlab instance.
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
