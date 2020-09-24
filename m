@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo: allow caller to override CARGO_HTTP_CAINFO
-Date: Sat, 12 Sep 2020 22:02:43 +0000
-Message-ID: <82496.c691557976@nixpkgs.nixlore.dev>
-In-Reply-To: <82496@nixpkgs.nixlore.dev>
-References: <82496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/atlassian-jira: Drop postgres requirement and fix capitalization
+Date: Thu, 24 Sep 2020 17:08:54 +0000
+Message-ID: <82486.c698472581@nixpkgs.nixlore.dev>
+In-Reply-To: <82486@nixpkgs.nixlore.dev>
+References: <82486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82496#issuecomment-691557976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82486#issuecomment-698472581
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
