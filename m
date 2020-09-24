@@ -1,15 +1,26 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotty: 0.14.0-RC1 -> 0.19.0-RC1
-Date: Mon, 07 Sep 2020 00:57:12 +0000
-Message-ID: <70037.closed.1599440232@nixpkgs.nixlore.dev>
-In-Reply-To: <70037@nixpkgs.nixlore.dev>
-References: <70037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obitools3: init at 3.0.0-beta14
+Date: Thu, 24 Sep 2020 01:52:52 +0000
+Message-ID: <69644.rc493993208@nixpkgs.nixlore.dev>
+In-Reply-To: <69644.patch.db4839355241@nixpkgs.nixlore.dev>
+References: <69644@nixpkgs.nixlore.dev> <69644.patch.db4839355241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70037
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69644#discussion_r493993208
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/science/biology/obitools/obitools3.nix b/pkgs/applications/science/biology/obitools/obitools3.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchurl, python3Packages, cmake, python3 }:
+> +
+> +let
+> +  pythonPackages = python3Packages;
+> +in
+> +
+> +pythonPackages.buildPythonApplication rec {
+> +  pname = "obitools3";
+
+Is obitools3 a separate program than "obitools" https://repology.org/project/obitools/versions ?
