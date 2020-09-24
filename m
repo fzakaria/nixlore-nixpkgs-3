@@ -1,21 +1,23 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Thu, 24 Sep 2020 08:35:21 +0000
-Message-ID: <79370.c698201862@nixpkgs.nixlore.dev>
-In-Reply-To: <79370@nixpkgs.nixlore.dev>
-References: <79370@nixpkgs.nixlore.dev>
+Subject: Re: i3status-rust: Potentially missing optional dependencies
+Date: Thu, 24 Sep 2020 17:09:01 +0000
+Message-ID: <79140.c698472642@nixpkgs.nixlore.dev>
+In-Reply-To: <79140@nixpkgs.nixlore.dev>
+References: <79140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-698201862
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79140#issuecomment-698472642
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tmplt If there's no specific reason to use `linuxPackages_rpi3` you can use my SPI overlay with upstream kernel:
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-- https://github.com/hexamon-tech/nixos-lorawan-gateway/blob/master/modules/dts/spi.dts
-- https://github.com/hexamon-tech/nixos-lorawan-gateway/blob/master/modules/kernel.nix#L11
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-If you switch compatible of the overlay to "raspberrypi" or "brcm,bcm2837" it would apply it.
-I'm now a bit worried we need some fallback way to handle these unfortunate rpi foundation kernels and overlays.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
