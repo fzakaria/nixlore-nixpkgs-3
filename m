@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandem: init at 1.5.0 (help needed!)
-Date: Thu, 24 Sep 2020 17:08:53 +0000
-Message-ID: <83584.c698472572@nixpkgs.nixlore.dev>
-In-Reply-To: <83584@nixpkgs.nixlore.dev>
-References: <83584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.coc-spell-checker: Add override and node dependency
+Date: Fri, 25 Sep 2020 09:59:56 +0000
+Message-ID: <83661.c698841368@nixpkgs.nixlore.dev>
+In-Reply-To: <83661@nixpkgs.nixlore.dev>
+References: <83661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83584#issuecomment-698472572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83661#issuecomment-698841368
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
