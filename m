@@ -1,19 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix several broken python packages
-Date: Tue, 22 Sep 2020 17:14:09 +0000
-Message-ID: <76661.c696858627@nixpkgs.nixlore.dev>
-In-Reply-To: <76661@nixpkgs.nixlore.dev>
-References: <76661@nixpkgs.nixlore.dev>
+Subject: Re: add shared-mime-info to pcmanfm-qt
+Date: Fri, 25 Sep 2020 05:11:48 +0000
+Message-ID: <76901.c698723535@nixpkgs.nixlore.dev>
+In-Reply-To: <76901@nixpkgs.nixlore.dev>
+References: <76901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76661#issuecomment-696858627
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76901#issuecomment-698723535
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bumped means updated or brought attention to
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-they have not been removed
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-also, this PR is very old by python standards. We should probably close
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
