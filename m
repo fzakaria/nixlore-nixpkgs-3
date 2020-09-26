@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.slither-analyzer: fixed dependencies (+1 package)
-Date: Fri, 25 Sep 2020 16:36:30 +0000
-Message-ID: <82346.c699030323@nixpkgs.nixlore.dev>
-In-Reply-To: <82346@nixpkgs.nixlore.dev>
-References: <82346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/opendkim: Deprecate configFile in favor of settings option
+Date: Sat, 26 Sep 2020 02:34:12 +0000
+Message-ID: <82379.c699279636@nixpkgs.nixlore.dev>
+In-Reply-To: <82379@nixpkgs.nixlore.dev>
+References: <82379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346#issuecomment-699030323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82379#issuecomment-699279636
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
