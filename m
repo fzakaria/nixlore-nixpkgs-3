@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/filesender init
-Date: Sat, 26 Sep 2020 02:34:08 +0000
-Message-ID: <83077.c699279618@nixpkgs.nixlore.dev>
-In-Reply-To: <83077@nixpkgs.nixlore.dev>
-References: <83077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] WIP: xrdesktop packages & gnome-shell xrdesktop
+Date: Sat, 26 Sep 2020 02:34:09 +0000
+Message-ID: <83527.c699279625@nixpkgs.nixlore.dev>
+In-Reply-To: <83527@nixpkgs.nixlore.dev>
+References: <83527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83077#issuecomment-699279618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83527#issuecomment-699279625
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
