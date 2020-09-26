@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: fix incorrect dependency version of tomlkit
-Date: Fri, 25 Sep 2020 16:36:31 +0000
-Message-ID: <81826.c699030330@nixpkgs.nixlore.dev>
-In-Reply-To: <81826@nixpkgs.nixlore.dev>
-References: <81826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mpd: allow autostart when listening for unix socket
+Date: Sat, 26 Sep 2020 02:34:10 +0000
+Message-ID: <82005.c699279628@nixpkgs.nixlore.dev>
+In-Reply-To: <82005@nixpkgs.nixlore.dev>
+References: <82005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81826#issuecomment-699030330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82005#issuecomment-699279628
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
