@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] {python{Full,Packages},pypyPackages}: move unversioned aliases to aliases.nix
-Date: Sun, 27 Sep 2020 02:45:39 +0000
-Message-ID: <77535.c699576201@nixpkgs.nixlore.dev>
-In-Reply-To: <77535@nixpkgs.nixlore.dev>
-References: <77535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/customisation.nix: add addToPassthru
+Date: Sun, 27 Sep 2020 02:45:43 +0000
+Message-ID: <77466.c699576208@nixpkgs.nixlore.dev>
+In-Reply-To: <77466@nixpkgs.nixlore.dev>
+References: <77466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535#issuecomment-699576201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77466#issuecomment-699576208
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
