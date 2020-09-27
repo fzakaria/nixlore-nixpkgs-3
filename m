@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler_2: init at version 2.1.3
-Date: Fri, 25 Sep 2020 16:36:28 +0000
-Message-ID: <77328.c699030307@nixpkgs.nixlore.dev>
-In-Reply-To: <77328@nixpkgs.nixlore.dev>
-References: <77328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] {python{Full,Packages},pypyPackages}: move unversioned aliases to aliases.nix
+Date: Sun, 27 Sep 2020 02:45:39 +0000
+Message-ID: <77535.c699576201@nixpkgs.nixlore.dev>
+In-Reply-To: <77535@nixpkgs.nixlore.dev>
+References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77328#issuecomment-699030307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535#issuecomment-699576201
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
