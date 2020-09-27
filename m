@@ -1,39 +1,23 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java: multiple variations to install zulu on darwin and linux
-Date: Tue, 15 Sep 2020 22:56:59 +0000
-Message-ID: <56549.c693021825@nixpkgs.nixlore.dev>
-In-Reply-To: <56549@nixpkgs.nixlore.dev>
-References: <56549@nixpkgs.nixlore.dev>
+Subject: Re: Powertop no longer shows cpufreq_stats ( CPU_FREQ_STATS is turned off in kernel )
+Date: Sun, 27 Sep 2020 19:15:07 +0000
+Message-ID: <56102.c699676100@nixpkgs.nixlore.dev>
+In-Reply-To: <56102@nixpkgs.nixlore.dev>
+References: <56102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56549#issuecomment-693021825
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56102#issuecomment-699676100
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently on unstable, `zulu8` refuses to install, while `jdk` seems to work fine.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-```
-❯ nix-shell -p zulu8
-error: Package ‘libpciaccess-0.16’ in /nix/store/5ihk0s5j4jlixwn282lpv9561q8xhcs4-nixpkgs-21.03pre243353.6d4b93323e7/nixpkgs/pkgs/servers/x11/xorg/default.nix:1135 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
 
-(use '--show-trace' to show detailed location information)
-```
-
-Yet `jdk` seem to in fact _be_ Zulu...
-
-```
-[nix-shell:~]$ java -version
-openjdk version "1.8.0_202"
-OpenJDK Runtime Environment (Zulu 8.36.0.1-CA-macosx) (build 1.8.0_202-b05)
-OpenJDK 64-Bit Server VM (Zulu 8.36.0.1-CA-macosx) (build 25.202-b05, mixed mode)
-```
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
