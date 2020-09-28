@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package elementary tasks
-Date: Mon, 28 Sep 2020 13:34:17 +0000
-Message-ID: <83916.c700010151@nixpkgs.nixlore.dev>
-In-Reply-To: <83916@nixpkgs.nixlore.dev>
-References: <83916@nixpkgs.nixlore.dev>
+Subject: Re: Package wingpanel-indicator-a11y
+Date: Mon, 28 Sep 2020 13:34:18 +0000
+Message-ID: <83917.c700010159@nixpkgs.nixlore.dev>
+In-Reply-To: <83917@nixpkgs.nixlore.dev>
+References: <83917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83916#issuecomment-700010151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83917#issuecomment-700010159
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
