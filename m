@@ -1,24 +1,23 @@
-From: "toothbrush" <toothbrush@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add libinput xorg configuration for mouse pointers (in addition to touchpad).
-Date: Sat, 26 Sep 2020 12:54:07 +0000
-Message-ID: <63633.c699491939@nixpkgs.nixlore.dev>
-In-Reply-To: <63633@nixpkgs.nixlore.dev>
-References: <63633@nixpkgs.nixlore.dev>
+Subject: Re: Ring was renamed to Jami
+Date: Mon, 28 Sep 2020 23:14:58 +0000
+Message-ID: <64009.c700331585@nixpkgs.nixlore.dev>
+In-Reply-To: <64009@nixpkgs.nixlore.dev>
+References: <64009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63633#issuecomment-699491939
-X-GitHub-Login: toothbrush
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64009#issuecomment-700331585
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this is the right place to post, but i'd love something like this too.  I've been struggling to get my Thinkpad touchpad and "red dot" trackpoint to be tolerable (i'm a convert from MacBook, which for all its faults has a great touchpad and scrolling experience).  What i currently use, is:
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-```
-  services.xserver.displayManager.sessionCommands = ''
-    ${pkgs.xorg.xinput} --set-prop 'SynPS/2 Synaptics TouchPad' 'libinput Accel Speed' 0.6
-    ${pkgs.xorg.xinput} --set-prop 'TPPS/2 Elan TrackPoint' 'libinput Accel Speed' -0.5
-  '';
-```
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-but the disadvantage of this is that it seems to sometimes "forget" my config and revert to default speeds.  Is `services.xserver.libinput.accelSpeed` the recommended mechanism to set, declaratively, a different speed for trackpoints and touchpads on a Thinkpad?
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
