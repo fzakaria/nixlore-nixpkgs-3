@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] modules/hyperv-guest: improvements
-Date: Mon, 28 Sep 2020 23:14:51 +0000
-Message-ID: <83928.c700331547@nixpkgs.nixlore.dev>
-In-Reply-To: <83928@nixpkgs.nixlore.dev>
-References: <83928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modules/xrdp: refactor
+Date: Mon, 28 Sep 2020 23:14:52 +0000
+Message-ID: <83927.c700331553@nixpkgs.nixlore.dev>
+In-Reply-To: <83927@nixpkgs.nixlore.dev>
+References: <83927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83928#issuecomment-700331547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83927#issuecomment-700331553
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
