@@ -1,23 +1,53 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package wingpanel-indicator-a11y
-Date: Mon, 28 Sep 2020 13:34:18 +0000
-Message-ID: <83917.c700010159@nixpkgs.nixlore.dev>
-In-Reply-To: <83917@nixpkgs.nixlore.dev>
-References: <83917@nixpkgs.nixlore.dev>
+Subject: Re: zfs pulls in mailutils, mariadb-connector and openssl-dev
+Date: Mon, 28 Sep 2020 17:34:55 +0000
+Message-ID: <83865.c700178820@nixpkgs.nixlore.dev>
+In-Reply-To: <83865@nixpkgs.nixlore.dev>
+References: <83865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83917#issuecomment-700010159
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83865#issuecomment-700178820
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+Seems still important:
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+```
+$ nix why-depends -f. zfs mariadb-connector-c
+/nix/store/q9rfl32v8pg5ds04vihjnxc66kgg1vhf-zfs-user-0.8.4
+╚═══libexec/zfs/zpool.d/ata_err: …l-linux-2.36-bin/bin:/nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1/bin:/nix/stor…
+    => /nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1
+    ╚═══bin/smartctl: …' '--with-scriptpath=/nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9/bin:/nix/store/6l…
+        => /nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9
+        ╚═══bin/comsatd: …mb-mailutils-3.9/lib:/nix/store/lkf7z47kn3xizjarhs2b61qk07fw5yfy-mariadb-connector-c-3.1.8/lib/m…
+            => /nix/store/lkf7z47kn3xizjarhs2b61qk07fw5yfy-mariadb-connector-c-3.1.8
+```
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+And:
 
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+```
+$ nix why-depends -f. zfs openssl.dev
+/nix/store/q9rfl32v8pg5ds04vihjnxc66kgg1vhf-zfs-user-0.8.4
+╚═══libexec/zfs/zpool.d/ata_err: …l-linux-2.36-bin/bin:/nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1/bin:/nix/stor…
+    => /nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1
+    ╚═══bin/smartctl: …' '--with-scriptpath=/nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9/bin:/nix/store/6l…
+        => /nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9
+        ╚═══bin/comsatd: …mb-mailutils-3.9/lib:/nix/store/lkf7z47kn3xizjarhs2b61qk07fw5yfy-mariadb-connector-c-3.1.8/lib/m…
+            => /nix/store/lkf7z47kn3xizjarhs2b61qk07fw5yfy-mariadb-connector-c-3.1.8
+            ╚═══nix-support/propagated-build-inputs: …rija-curl-7.72.0-dev /nix/store/lwcrmj44j6s5ww3j0ybar2jc7kf9ddzq-openssl-1.1.1g-dev /nix/store/y…
+                => /nix/store/lwcrmj44j6s5ww3j0ybar2jc7kf9ddzq-openssl-1.1.1g-dev
+```
+
+And:
+
+```
+$ nix why-depends -f. zfs mailutils
+/nix/store/q9rfl32v8pg5ds04vihjnxc66kgg1vhf-zfs-user-0.8.4
+╚═══libexec/zfs/zpool.d/ata_err: …l-linux-2.36-bin/bin:/nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1/bin:/nix/stor…
+    => /nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1
+    ╚═══bin/smartctl: …' '--with-scriptpath=/nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9/bin:/nix/store/6l…
+        => /nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9
+```
