@@ -1,53 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs pulls in mailutils, mariadb-connector and openssl-dev
-Date: Mon, 28 Sep 2020 17:34:55 +0000
-Message-ID: <83865.c700178820@nixpkgs.nixlore.dev>
-In-Reply-To: <83865@nixpkgs.nixlore.dev>
-References: <83865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: 0.9.9 -> 0.9.12, refactor
+Date: Mon, 28 Sep 2020 23:14:50 +0000
+Message-ID: <83922.c700331542@nixpkgs.nixlore.dev>
+In-Reply-To: <83922@nixpkgs.nixlore.dev>
+References: <83922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83865#issuecomment-700178820
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83922#issuecomment-700331542
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems still important:
+Hello, I'm a bot and I thank you in the name of the community for your contributions.
 
-```
-$ nix why-depends -f. zfs mariadb-connector-c
-/nix/store/q9rfl32v8pg5ds04vihjnxc66kgg1vhf-zfs-user-0.8.4
-╚═══libexec/zfs/zpool.d/ata_err: …l-linux-2.36-bin/bin:/nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1/bin:/nix/stor…
-    => /nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1
-    ╚═══bin/smartctl: …' '--with-scriptpath=/nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9/bin:/nix/store/6l…
-        => /nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9
-        ╚═══bin/comsatd: …mb-mailutils-3.9/lib:/nix/store/lkf7z47kn3xizjarhs2b61qk07fw5yfy-mariadb-connector-c-3.1.8/lib/m…
-            => /nix/store/lkf7z47kn3xizjarhs2b61qk07fw5yfy-mariadb-connector-c-3.1.8
-```
+Nixpkgs is a busy repository, and unfortunately sometimes PRs get left behind for too long. Nevertheless, we'd like to help committers reach the PRs that are still important. This PR has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
+If this is still important to you and you'd like to remove the stale label, we ask that you leave a comment. Your comment can be as simple as "still important to me".  But there's a bit more you can do:
 
-And:
+If you received an approval by an unprivileged maintainer and you are just waiting for a merge, you can @ mention someone with merge permissions and ask them to help. You might be able to find someone relevant by using [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or via [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file). You can see if someone's a member of the [nixpkgs-committers](https://github.com/orgs/NixOS/teams/nixpkgs-committers) team, by hovering with the mouse over their username on the web interface, or by searching them directly on [the list](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 
-```
-$ nix why-depends -f. zfs openssl.dev
-/nix/store/q9rfl32v8pg5ds04vihjnxc66kgg1vhf-zfs-user-0.8.4
-╚═══libexec/zfs/zpool.d/ata_err: …l-linux-2.36-bin/bin:/nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1/bin:/nix/stor…
-    => /nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1
-    ╚═══bin/smartctl: …' '--with-scriptpath=/nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9/bin:/nix/store/6l…
-        => /nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9
-        ╚═══bin/comsatd: …mb-mailutils-3.9/lib:/nix/store/lkf7z47kn3xizjarhs2b61qk07fw5yfy-mariadb-connector-c-3.1.8/lib/m…
-            => /nix/store/lkf7z47kn3xizjarhs2b61qk07fw5yfy-mariadb-connector-c-3.1.8
-            ╚═══nix-support/propagated-build-inputs: …rija-curl-7.72.0-dev /nix/store/lwcrmj44j6s5ww3j0ybar2jc7kf9ddzq-openssl-1.1.1g-dev /nix/store/y…
-                => /nix/store/lwcrmj44j6s5ww3j0ybar2jc7kf9ddzq-openssl-1.1.1g-dev
-```
+If your PR wasn't reviewed at all, it might help to find someone who's perhaps a user of the package or module you are changing, or alternatively, ask once more for a review by the maintainer of the package/module this is about. If you don't know any, you can use [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) to find someone who touched the relevant files in the past.
 
-And:
+If your PR has had reviews and nevertheless got stale, make sure you've responded to all of the reviewer's requests / questions. Usually when PR authors show responsibility and dedication, reviewers (privileged or not) show dedication as well. If you've pushed a change, it's possible the reviewer wasn't notified about your push via email, so you can always [officially request them for a review](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/requesting-a-pull-request-review), or just @ mention them and say you've addressed their comments.
 
-```
-$ nix why-depends -f. zfs mailutils
-/nix/store/q9rfl32v8pg5ds04vihjnxc66kgg1vhf-zfs-user-0.8.4
-╚═══libexec/zfs/zpool.d/ata_err: …l-linux-2.36-bin/bin:/nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1/bin:/nix/stor…
-    => /nix/store/199wsmgs0r2q5gkwmvvs1r5pj7k0gvdx-smartmontools-7.1
-    ╚═══bin/smartctl: …' '--with-scriptpath=/nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9/bin:/nix/store/6l…
-        => /nix/store/0ghjrxb72cgy1632bk3y06675n02qnmb-mailutils-3.9
-```
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/), or more specifically, [at this thread](https://discourse.nixos.org/t/prs-in-distress/3604) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
