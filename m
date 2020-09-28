@@ -1,19 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] sapmachine: init at 13.0.1
-Date: Thu, 24 Sep 2020 04:39:53 +0000
-Message-ID: <72385.c698107437@nixpkgs.nixlore.dev>
-In-Reply-To: <72385@nixpkgs.nixlore.dev>
-References: <72385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/qemu-vm: Option to use squashfs Nix store closure instead of virtfs access to host's store
+Date: Mon, 28 Sep 2020 08:12:52 +0000
+Message-ID: <72354.rc495762546@nixpkgs.nixlore.dev>
+In-Reply-To: <72354.rc450487130@nixpkgs.nixlore.dev>
+References: <72354@nixpkgs.nixlore.dev> <72354.rc450487130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72385#issuecomment-698107437
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72354#discussion_r495762546
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build this successfully build `sapmachine` on NixOS, but when I tried to run `javac` I noticed it has an interpreter set to `/lib64/ld-linux-x86-64.so.2` so something needs to be fixed with the interpreter:
-```
-$ file ./result/bin/javac
-./result/bin/javac: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.4, not stripped
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -348,16 +352,41 @@ in
+> [...]
+> +    virtualisation.shareExchangeDir =
+> +      mkOption {
+> +        default = true;
+> +        type = types.bool;
+> +        description =
+> +          ''
+> +            Share /tmp/shared and /tmp/xchg with the host.  These are used
+> +            for runInMachine, copy_from_{host,vm}, and coverage-data.
+
+@nh2: ... or go even further and use `<filename/>` and `<function/>`:
+```suggestion
+            Share <filename class="directory">/tmp/shared</filename> and
+            <filename class="directory">/tmp/xchg</filename> with the host.
+            These are used for <function>runInMachine</function>,
+            <literal>copy_from_{host,vm}</literal>, and
+            <literal>coverage-data</literal>.
 ```
