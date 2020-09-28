@@ -1,114 +1,25 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotifyd service doesn't work
-Date: Sun, 27 Sep 2020 10:45:18 +0000
-Message-ID: <71362.c699618423@nixpkgs.nixlore.dev>
-In-Reply-To: <71362@nixpkgs.nixlore.dev>
-References: <71362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: don't conflict with plymouth-quit
+Date: Mon, 28 Sep 2020 12:11:33 +0000
+Message-ID: <71065.c699967693@nixpkgs.nixlore.dev>
+In-Reply-To: <71065@nixpkgs.nixlore.dev>
+References: <71065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71362#issuecomment-699618423
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71065#issuecomment-699967693
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+I tried to figure out what was really going on here:
 
-I have a working configurations !
+`switch-to-configuration` tries to start all active targets with a command like `systemctl start -- basic.target bluetooth.target cryptsetup.target getty.target graphical.target local-fs.target machines.target multi-user.target network-interfaces.target network-online.target paths.target remote-fs.target slices.target sockets.target sound.target swap.target sysinit.target timers.target virt-guest-shutdown.target`.
 
-### SpotifyD with PulseAudio in system wide mode
+Because `multi-user.target` wants `plymouth-quit.service`, and `display-manager.service` conflicts `plymouth-quit.service`, this results in `display-manager.service` being stopped so `plymouth-quit.service` can start. This happens even though `graphical.target` wants `display-manager.service`.
 
-```nix
-{ config, pkgs, ... }:
+The same catastrophe can be reproduced on Fedora: `systemctl start graphical.target multi-user.target` destroys the graphical session. This questionable behavior was noted in a [comment on RHBZ #708537](https://bugzilla.redhat.com/show_bug.cgi?id=708537#c18), with no apparent resolution.
 
-{
-  hardware.pulseaudio = {
-    enable = true;
-    package = pkgs.pulseaudioFull;
+This feels like a systemd bug. But I also wonder if `switch-to-configuration` really wants to be trying to start so many targets in the first place?
 
-    # there is no real user on the Raspberry Pi
-    # running daemon system wide should be safe this allow some services (such as: SpotifyD)
-    systemWide = true;
-  };
-
-  services.spotifyd = {
-    # don't use SpotifyD service from nixpkgs
-    # * PulseAudio seems to not work with DynamicUser
-    # * cache's directory is forced
-    enable = false;
-  };
-
-  # put configuration file on the default location for SpotifyD as per the documentation https://github.com/Spotifyd/spotifyd/blob/cfef0ad92f/README.md#L172
-  environment.etc."xdg/spotifyd/spotifyd.conf".text = ''
-    [global]
-    username = pinage404
-    password = ${builtins.readFile ./spotifyd.pass}
-
-    backend = pulseaudio
-
-    cache_path = ${config.users.users.spotifyd.home}/.cache/spotifyd/
-  '';
-
-  users = {
-    users.spotifyd = {
-      isSystemUser = true;
-      home = "/home/spotifyd";
-      createHome = true;
-      description = "spotifyd";
-      group = "spotifyd";
-      shell = pkgs.bash;
-      extraGroups = [ "audio" ];
-    };
-    groups.spotifyd = {};
-  };
-
-  systemd.services.spotifyd = {
-    wantedBy = [ "multi-user.target" ];
-    after = [ "network-online.target" "sound.target" ];
-    description = "spotifyd, a Spotify playing daemon";
-    serviceConfig = {
-      ExecStart = "${pkgs.spotifyd}/bin/spotifyd --no-daemon";
-      Restart = "always";
-      RestartSec = 12;
-      DynamicUser = false;
-      User = "spotifyd";
-      SupplementaryGroups = [ "audio" ];
-    };
-  };
-}
-```
-
-Full and real configuration can be found here :
-
-* [general configuration](https://gitlab.com/pinage404/nixos_config/-/blob/eaf01d9782ef1b0462427d8940bb63d1c9ea911f/machine/raspberry_pi_3_b/configuration.nix)
-* [Alsa + PulseAudio](https://gitlab.com/pinage404/nixos_config/-/blob/eaf01d9782ef1b0462427d8940bb63d1c9ea911f/hardware/audio.nix)
-* [Alsa](https://gitlab.com/pinage404/nixos_config/-/blob/eaf01d9782ef1b0462427d8940bb63d1c9ea911f/machine/raspberry_pi_3_b/audio_sound_alsa_config.nix)
-* [PulseAudio](https://gitlab.com/pinage404/nixos_config/-/blob/eaf01d9782ef1b0462427d8940bb63d1c9ea911f/machine/raspberry_pi_3_b/audio_sound_pulseaudio_config.nix)
-* [SpotifyD](https://gitlab.com/pinage404/nixos_config/-/blob/eaf01d9782ef1b0462427d8940bb63d1c9ea911f/service/spotifyd.nix)
-
-### SpotifyD with ALSA
-
-```nix
-{
-	sound.enable = true;
-
-	services.spotifyd = {
-		enable = true;
-		config = ''
-			[global]
-			username = pinage404
-			password = ${builtins.readFile ./spotifyd.pass}
-
-			backend = alsa
-
-			#cache_path = NixOS' service force it to /var/cache/spotifyd/
-		'';
-	};
-}
-```
-
-Full and real configuration can be found here :
-
-* [General configuration with Alsa](https://gitlab.com/pinage404/nixos_config/-/blob/9a91afdd4e47e569fe23af77f061a3e1dbe4eb2a/machine/raspberry_pi_3_b/configuration.nix)
-* [Alsa](https://gitlab.com/pinage404/nixos_config/-/blob/9a91afdd4e47e569fe23af77f061a3e1dbe4eb2a/machine/raspberry_pi_3_b/audio_sound_alsa_config.nix)
-* [SpotifyD](https://gitlab.com/pinage404/nixos_config/-/blob/9a91afdd4e47e569fe23af77f061a3e1dbe4eb2a/service/spotifyd.nix)
+One workaround would be for `nixos/gdm` to remove `plymouth-quit.service` from `multi-user.target` (`systemd.services.plymouth-quit.wantedBy = lib.mkForce []`).
