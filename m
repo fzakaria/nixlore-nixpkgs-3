@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package elementary tasks
-Date: Tue, 29 Sep 2020 14:44:26 +0000
-Message-ID: <83916.c700754683@nixpkgs.nixlore.dev>
-In-Reply-To: <83916@nixpkgs.nixlore.dev>
-References: <83916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.coc-spell-checker: Add override and node dependency
+Date: Tue, 29 Sep 2020 16:45:56 +0000
+Message-ID: <83661.c700840052@nixpkgs.nixlore.dev>
+In-Reply-To: <83661@nixpkgs.nixlore.dev>
+References: <83661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83916#issuecomment-700754683
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83661#issuecomment-700840052
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, I think it's coming when they release 6.0
+conflicts
+
+I'm closing this PR due to lack of activity, if the PR author would like to pursue this matter again, please re-open the PR and address the concerns.
