@@ -1,23 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jasom" <jasom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS evaluation speed regression
-Date: Tue, 29 Sep 2020 05:02:48 +0000
-Message-ID: <79943.c700427925@nixpkgs.nixlore.dev>
-In-Reply-To: <79943@nixpkgs.nixlore.dev>
-References: <79943@nixpkgs.nixlore.dev>
+Subject: Re: systemd: improve our downstream patch situation
+Date: Tue, 29 Sep 2020 21:04:24 +0000
+Message-ID: <80038.c700985950@nixpkgs.nixlore.dev>
+In-Reply-To: <80038@nixpkgs.nixlore.dev>
+References: <80038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79943#issuecomment-700427925
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80038#issuecomment-700985950
+X-GitHub-Login: jasom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+@doronbehar 
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+`systemctl --user show -p UnitPath --value` lists `/home/aidenn/.nix-profile/share/systemd/user` under search paths; but that directory doesn't exist in my profile?  I suspect something is confused between the user profile systemd configuration and packages that install user services.  In 20.03 gnome3.evolution worked, but in 20.09 it required me to make a symlink as you suggested for it to work properly; not sure if something changed in systemd, evolution, or nixpkgs in that time period.
