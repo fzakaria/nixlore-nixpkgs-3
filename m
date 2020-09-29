@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: build NixOS/Nixpkgs manuals
-Date: Wed, 23 Sep 2020 06:36:05 +0000
-Message-ID: <88488.c697164379@nixpkgs.nixlore.dev>
-In-Reply-To: <88488@nixpkgs.nixlore.dev>
-References: <88488@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: ed-1.15: 1 advisory
+Date: Tue, 29 Sep 2020 11:18:25 +0000
+Message-ID: <88280.c700636930@nixpkgs.nixlore.dev>
+In-Reply-To: <88280@nixpkgs.nixlore.dev>
+References: <88280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88488#issuecomment-697164379
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88280#issuecomment-700636930
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq ok, but you likely need to give the credentials to someone who has administrative rights in nixpkgs like @domenkozar so its accessible from the NixOS org when starting actions from master.
+- CVE-2015-2987: Not applicable as the software described in the CVE is not one packaged in nixpkgs as `ed`.
