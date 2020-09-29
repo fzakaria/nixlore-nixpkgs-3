@@ -1,23 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to start Network Time Synchronization.
-Date: Wed, 09 Sep 2020 19:22:49 +0000
-Message-ID: <31540.c689766722@nixpkgs.nixlore.dev>
-In-Reply-To: <31540@nixpkgs.nixlore.dev>
-References: <31540@nixpkgs.nixlore.dev>
+Subject: Re: Salt-master: external_auth with pam authentication fails
+Date: Tue, 29 Sep 2020 05:08:14 +0000
+Message-ID: <31330.c700429389@nixpkgs.nixlore.dev>
+In-Reply-To: <31330@nixpkgs.nixlore.dev>
+References: <31330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31540#issuecomment-689766722
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31330#issuecomment-700429389
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
-
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+I no longer use Salt and this issue was last updated 3 years ago, going to close as stale.
