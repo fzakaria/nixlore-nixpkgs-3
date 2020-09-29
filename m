@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonmail-bridge 1.1.3-1 goroutine abort on main start
-Date: Sun, 27 Sep 2020 23:50:12 +0000
-Message-ID: <60079.c699705073@nixpkgs.nixlore.dev>
-In-Reply-To: <60079@nixpkgs.nixlore.dev>
-References: <60079@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon session crash after lock or suspend with multi-monitors
+Date: Tue, 29 Sep 2020 04:02:28 +0000
+Message-ID: <60082.c700412248@nixpkgs.nixlore.dev>
+In-Reply-To: <60082@nixpkgs.nixlore.dev>
+References: <60082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60079#issuecomment-699705073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60082#issuecomment-700412248
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
