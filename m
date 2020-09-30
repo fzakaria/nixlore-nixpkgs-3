@@ -1,18 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Add peertube
-Date: Wed, 30 Sep 2020 08:56:24 +0000
-Message-ID: <84189.c701258817@nixpkgs.nixlore.dev>
-In-Reply-To: <84189@nixpkgs.nixlore.dev>
-References: <84189@nixpkgs.nixlore.dev>
+Subject: Re: Python: faust
+Date: Wed, 30 Sep 2020 13:00:46 +0000
+Message-ID: <84109.c701375160@nixpkgs.nixlore.dev>
+In-Reply-To: <84109@nixpkgs.nixlore.dev>
+References: <84109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189#issuecomment-701258817
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84109#issuecomment-701375160
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @samlich for the patches.
-I splitted them into proper commits. I did not take the last one because the patches added were not used anywhere.
-
-Please commit properly next time, so I can simply cherry-pick your patches :wink: !
+This is still relevant
