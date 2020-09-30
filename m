@@ -1,23 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `stdenv.isStatic` to check whether we're creating a static build?
-Date: Wed, 30 Sep 2020 02:37:29 +0000
-Message-ID: <83664.c701122793@nixpkgs.nixlore.dev>
-In-Reply-To: <83664@nixpkgs.nixlore.dev>
-References: <83664@nixpkgs.nixlore.dev>
+Subject: Re: zfs pulls in mailutils, mariadb-connector and openssl-dev
+Date: Wed, 30 Sep 2020 18:34:18 +0000
+Message-ID: <83865.c701568516@nixpkgs.nixlore.dev>
+In-Reply-To: <83865@nixpkgs.nixlore.dev>
+References: <83865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83664#issuecomment-701122793
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83865#issuecomment-701568516
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
-
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+Adjusted to milestone 21.03. BTW, If someone wants to backport the fix it shouldn't cause any issues.
