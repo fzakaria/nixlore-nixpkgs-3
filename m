@@ -1,23 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "samlich" <samlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: faust
-Date: Wed, 30 Sep 2020 02:37:32 +0000
-Message-ID: <84109.c701122806@nixpkgs.nixlore.dev>
-In-Reply-To: <84109@nixpkgs.nixlore.dev>
-References: <84109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Add peertube
+Date: Wed, 30 Sep 2020 08:05:23 +0000
+Message-ID: <84189.c701232735@nixpkgs.nixlore.dev>
+In-Reply-To: <84189@nixpkgs.nixlore.dev>
+References: <84189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84109#issuecomment-701122806
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189#issuecomment-701232735
+X-GitHub-Login: samlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+Reverting to v2.1.1 and changing to nodejs version 12 fixes the SCSS issue for me. This also requires changing `bcrypt_lib`'s download url from v64 to v72.
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+Also, is the server-yarn-packages.nix generated from the yarn.lock in the root of PeerTube? I'm having difficulty regenerating it to update PeerTube.  I think yarn-packages.nix can be removed.
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+The only other changes are to enable Postgres and Redis and create the Postgres database. It runs, but I haven't tested much more than that.
