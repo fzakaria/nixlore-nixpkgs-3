@@ -1,23 +1,26 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "sneak" <sneak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: yuzu
-Date: Wed, 30 Sep 2020 02:37:31 +0000
-Message-ID: <58176.c701122802@nixpkgs.nixlore.dev>
-In-Reply-To: <58176@nixpkgs.nixlore.dev>
-References: <58176@nixpkgs.nixlore.dev>
+Subject: Re: Installation over serial via syslinux is unecessarily fiddly
+Date: Wed, 30 Sep 2020 09:08:50 +0000
+Message-ID: <58198.c701265223@nixpkgs.nixlore.dev>
+In-Reply-To: <58198@nixpkgs.nixlore.dev>
+References: <58198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58176#issuecomment-701122802
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58198#issuecomment-701265223
+X-GitHub-Login: sneak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+> FWIW, I think the installer already does this. 
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+It does not.  VNCing in and running `systemctl start serial-getty@ttyS0` makes it show up, though.  
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+The only output from the system via serial is:
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+```
+Loading /boot/bzImage... ok
+Loading /boot/initrd...ok
+```
 
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+...and that's it.
