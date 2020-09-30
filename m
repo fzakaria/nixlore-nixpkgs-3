@@ -1,47 +1,27 @@
-From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xrdp server missing KDE option
-Date: Thu, 24 Sep 2020 11:58:21 +0000
-Message-ID: <57717.c698297970@nixpkgs.nixlore.dev>
-In-Reply-To: <57717@nixpkgs.nixlore.dev>
-References: <57717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adr-tools: init at 3.0.0
+Date: Wed, 30 Sep 2020 02:37:20 +0000
+Message-ID: <57901.c701122751@nixpkgs.nixlore.dev>
+In-Reply-To: <57901@nixpkgs.nixlore.dev>
+References: <57901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57717#issuecomment-698297970
-X-GitHub-Login: Coda-Coda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57901#issuecomment-701122751
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to get KDE+xrdp working!
-I have it working on NixOS on AWS. Here is my configuration.nix:
-```nix
-{ config, pkgs, ... }:
-{
-  imports = [ <nixpkgs/nixos/modules/virtualisation/amazon-image.nix> ];
-  ec2.hvm = true;
-  time.timeZone = "Pacific/Auckland";
-   users.users.daniel = {
-     isNormalUser = true;
-     extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-   };
+Hello, I'm a bot and I thank you in the name of the community for your contributions.
 
-  environment.systemPackages = with pkgs; [
-      plasma-desktop
-      sddm
-  ];
+Nixpkgs is a busy repository, and unfortunately sometimes PRs get left behind for too long. Nevertheless, we'd like to help committers reach the PRs that are still important. This PR has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-  services.udisks2.enable = pkgs.lib.mkForce true; # Necessary to override this from amazon-image.nix because it is set to true as a part of KDE
-  services.xserver.enable = true;
-  services.xserver.displayManager.sddm.enable = true;
-  services.xserver.desktopManager.plasma5.enable = true;
+If this is still important to you and you'd like to remove the stale label, we ask that you leave a comment. Your comment can be as simple as "still important to me".  But there's a bit more you can do:
 
+If you received an approval by an unprivileged maintainer and you are just waiting for a merge, you can @ mention someone with merge permissions and ask them to help. You might be able to find someone relevant by using [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or via [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file). You can see if someone's a member of the [nixpkgs-committers](https://github.com/orgs/NixOS/teams/nixpkgs-committers) team, by hovering with the mouse over their username on the web interface, or by searching them directly on [the list](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 
-  services.xrdp.enable = true;
-  services.xrdp.defaultWindowManager = "startplasma-x11";
-  networking.firewall.allowedTCPPorts = [ 3389 ];
-  
-}
-```
-[This](https://git.sene.ovh/victor/nixos-config/src/commit/918456cea417fee8023d35bc679543ea565f3c8b/systems/SENLTP-VIC01/configuration.nix?lang=de-DE) and [this](https://www.reddit.com/r/kde/comments/div2vq/apparently_startkde_changed_to_startplasmax11_and/) turned out to be the most useful while figuring this out.
+If your PR wasn't reviewed at all, it might help to find someone who's perhaps a user of the package or module you are changing, or alternatively, ask once more for a review by the maintainer of the package/module this is about. If you don't know any, you can use [Git blame](https://git-scm.com/docs/git-blame) on the relevant files, or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) to find someone who touched the relevant files in the past.
 
-Note: weirdly, when "share clipboard" is on (using Microsoft Remote Desktop on MacOS) it fails to connect successfully.
+If your PR has had reviews and nevertheless got stale, make sure you've responded to all of the reviewer's requests / questions. Usually when PR authors show responsibility and dedication, reviewers (privileged or not) show dedication as well. If you've pushed a change, it's possible the reviewer wasn't notified about your push via email, so you can always [officially request them for a review](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/requesting-a-pull-request-review), or just @ mention them and say you've addressed their comments.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/), or more specifically, [at this thread](https://discourse.nixos.org/t/prs-in-distress/3604) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
