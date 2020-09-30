@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prosody encrypted s2s requires specifying cafile in virtualhost
-Date: Sun, 27 Sep 2020 17:15:04 +0000
-Message-ID: <57086.c699662112@nixpkgs.nixlore.dev>
-In-Reply-To: <57086@nixpkgs.nixlore.dev>
-References: <57086@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild --switch` too slow, tracking issue
+Date: Wed, 30 Sep 2020 23:01:43 +0000
+Message-ID: <57477.c701690890@nixpkgs.nixlore.dev>
+In-Reply-To: <57477@nixpkgs.nixlore.dev>
+References: <57477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57086#issuecomment-699662112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57477#issuecomment-701690890
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
