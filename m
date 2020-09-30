@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: switch-to-configuration script does not correctly add a boot entry when executed standalone
-Date: Sat, 26 Sep 2020 23:09:42 +0000
-Message-ID: <82851.c699559269@nixpkgs.nixlore.dev>
-In-Reply-To: <82851@nixpkgs.nixlore.dev>
-References: <82851@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tor: authorizeClient is deprecated for v3 hidden services
+Date: Wed, 30 Sep 2020 02:37:30 +0000
+Message-ID: <82790.c701122797@nixpkgs.nixlore.dev>
+In-Reply-To: <82790@nixpkgs.nixlore.dev>
+References: <82790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82851#issuecomment-699559269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82790#issuecomment-701122797
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
