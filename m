@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clight module doesn't assert latitude and longitude are set
-Date: Wed, 30 Sep 2020 02:37:27 +0000
-Message-ID: <83923.c701122784@nixpkgs.nixlore.dev>
-In-Reply-To: <83923@nixpkgs.nixlore.dev>
-References: <83923@nixpkgs.nixlore.dev>
+Subject: Re: `stdenv.isStatic` to check whether we're creating a static build?
+Date: Wed, 30 Sep 2020 02:37:29 +0000
+Message-ID: <83664.c701122793@nixpkgs.nixlore.dev>
+In-Reply-To: <83664@nixpkgs.nixlore.dev>
+References: <83664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83923#issuecomment-701122784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83664#issuecomment-701122793
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
