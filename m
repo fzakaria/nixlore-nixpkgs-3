@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bburdette" <bburdette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: properly disable sound by default, if stateVersion > 18.03
-Date: Tue, 04 Aug 2020 11:59:51 +0000
-Message-ID: <35366.closed.1596542391@nixpkgs.nixlore.dev>
-In-Reply-To: <35366@nixpkgs.nixlore.dev>
-References: <35366@nixpkgs.nixlore.dev>
+Subject: Re: GPG: No pinentry
+Date: Wed, 30 Sep 2020 14:52:17 +0000
+Message-ID: <35464.c701442465@nixpkgs.nixlore.dev>
+In-Reply-To: <35464@nixpkgs.nixlore.dev>
+References: <35464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35366
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35464#issuecomment-701442465
+X-GitHub-Login: bburdette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is still broken for me; the `gpgconf --reload gpg-agent` trick works but that shouldn't be necessary.
