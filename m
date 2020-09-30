@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.liquidhaksell: broken on master
-Date: Wed, 30 Sep 2020 23:01:42 +0000
-Message-ID: <84086.c701690875@nixpkgs.nixlore.dev>
-In-Reply-To: <84086@nixpkgs.nixlore.dev>
-References: <84086@nixpkgs.nixlore.dev>
+Subject: Re: vsftpd: mistake in module help text. 'sslEnable' doesn't exist
+Date: Wed, 30 Sep 2020 23:01:47 +0000
+Message-ID: <84188.c701690902@nixpkgs.nixlore.dev>
+In-Reply-To: <84188@nixpkgs.nixlore.dev>
+References: <84188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84086#issuecomment-701690875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84188#issuecomment-701690902
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
