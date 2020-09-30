@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant/ha-ffmpeg: try to use ffmpeg from PATH
-Date: Wed, 30 Sep 2020 02:37:26 +0000
-Message-ID: <84140.c701122778@nixpkgs.nixlore.dev>
-In-Reply-To: <84140@nixpkgs.nixlore.dev>
-References: <84140@nixpkgs.nixlore.dev>
+Subject: Re: Python: faust
+Date: Wed, 30 Sep 2020 02:37:32 +0000
+Message-ID: <84109.c701122806@nixpkgs.nixlore.dev>
+In-Reply-To: <84109@nixpkgs.nixlore.dev>
+References: <84109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84140#issuecomment-701122778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84109#issuecomment-701122806
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
