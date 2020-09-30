@@ -1,112 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel: shrink output size / closure
-Date: Wed, 30 Sep 2020 04:47:58 +0000
-Message-ID: <43813.c701154007@nixpkgs.nixlore.dev>
-In-Reply-To: <43813@nixpkgs.nixlore.dev>
-References: <43813@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Wed, 30 Sep 2020 14:56:33 +0000
+Message-ID: <43795.c701445121@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43813#issuecomment-701154007
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-701445121
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still revelant:
+@nh2 How do people distribute binaries of Haskell app for macOS normally? In particular, dhall has macOS binaries: https://github.com/dhall-lang/dhall-haskell/releases
 
-```
-> du -shc (nix-store -qR /nix/store/5pml7q400msg64idgl6708gjmni6w7zg-bazel-3.3.1) | sort -h
-  0B	/nix/store/ip78z0sjkhafnqq6zckm3zx4n3lcf3q3-cctools-binutils-darwin-927.0.2
-4.0K	/nix/store/4ygqr4w06zwcd2kcxa6w3441jijv0pvx-strip.sh
-4.0K	/nix/store/cickvswrvann041nqxb0rxilc46svw1n-prune-libtool-files.sh
-4.0K	/nix/store/fyaryjvghbkpfnsyw97hb3lyb37s1pd6-move-lib64.sh
-4.0K	/nix/store/ggalj2rbpkrfhsyc25ji0ai8kslkg8ka-hook
-4.0K	/nix/store/kd4xwxjpjxi71jkm6ka0np72if9rm3y0-move-sbin.sh
-4.0K	/nix/store/kxw6q8v6isaqjm702d71n2421cxamq68-make-symlinks-relative.sh
-4.0K	/nix/store/li3nal12j4l4qypwvxkyw8nm200ipj4c-bazel-rc
-4.0K	/nix/store/mjjy30kxz775bhhi6j9phw81qh6dsbrf-move-docs.sh
-4.0K	/nix/store/ngg1cv31c8c7bcm2n8ww4g06nq7s4zhm-set-source-date-epoch-to-latest.sh
-4.0K	/nix/store/rvg5a5nwa7cihpmbzlwzh931w3g4q108-compress-man-pages.sh
-8.0K	/nix/store/1i5y55x4b4m9qkx5dqbmr1r6bvrqbanw-multiple-outputs.sh
-8.0K	/nix/store/60wapxrdcmf2nrs3q4admry485kzgarg-auto-patchelf-hook
-8.0K	/nix/store/6k829xz9v508ncxfcf2p1b8g1wq54946-patch-shebangs.sh
- 12K	/nix/store/hj445avh81v7ymydvi3xin9nfc8q7v89-expand-response-params
- 12K	/nix/store/mi7i65p00hgvfzxyx6y0kzzzjkjhyygq-expand-response-params
- 12K	/nix/store/wa3mca8ixs2llzdcl0xhjxcisn8aak79-bash
- 40K	/nix/store/5wg1d0rd6b5xl91si1i5brlylb348bkr-stdenv-darwin
- 40K	/nix/store/yn0n6sirg3d3x2by9ynvwjrhpf2npiip-which-2.21
- 44K	/nix/store/1d3laa1r1vv04wydp5zgkc80ay4ysrqi-libffi-3.3
- 56K	/nix/store/igxxil6llh8sz3wg4mm19hja98sfd7ms-cctools-binutils-darwin-wrapper-927.0.2
- 68K	/nix/store/wdrrx3gkbljwq1v1wywdpdaihbc7mblj-bzip2-1.0.6.0.1-bin
- 80K	/nix/store/bafwypxc11wp51phssmh9h6vqmwzmnxf-bzip2-1.0.6.0.1
- 88K	/nix/store/z5fnc4yx39kasncdz08dzv8sdpd58gzx-clang-wrapper-6.0.1
-100K	/nix/store/ilrm722frr4fb3096wjc6wbspdf7pgyr-zlib-1.2.11
-120K	/nix/store/li3hxwxsljalx0y7yvvw21kkz6q97yxx-zlib-1.2.11-dev
-132K	/nix/store/ydairwanls4gjkalyab3b3h5sj53jv47-ed-1.16
-144K	/nix/store/cfbxf47rvwff3mj94b35m8j6mdl9nv57-xz-5.2.5-bin
-152K	/nix/store/6xqpvdkp16vq17rgp300sa83hwwkgmmw-xz-5.2.5
-164K	/nix/store/6zqj4cq0dlnw2212hfqb5h79c2jqyca5-nghttp2-1.41.0-lib
-180K	/nix/store/rv4c0bc8amcrxdahnbqafr1wd30f1sim-gzip-1.10
-200K	/nix/store/9a93ycw78s472h3cw15ijhz73vx28cad-libmpc-1.2.0
-208K	/nix/store/cjflr1cvpkq74ln7j2qndri3a5513797-expat-2.2.8
-216K	/nix/store/rqjf0pgm9n9xn0844xprxnqp2slg35mb-gnused-4.8
-220K	/nix/store/zrgd2dyrny2il2zwv593karmrnzvcslw-gnumake-4.3
-228K	/nix/store/5xim5vyzv20wb6z06nn7l6fm01ir43l8-patch-2.7.6
-236K	/nix/store/myqr5s2aiz55nf5pg6labf3y9zz1ihzi-libssh2-1.9.0
-280K	/nix/store/qczfddpm9038gk00in28b19x58zh37jq-readline-6.3p08
-280K	/nix/store/sr8lgii6aslxxjv3h33za80ni305k6np-gnugrep-3.4
-304K	/nix/store/8yhdhkig2w1yzlg859lq33k0k7fl4vn4-compiler-rt-6.0.1-dev
-376K	/nix/store/pcr57a7awj7y3a33giwrmvc1s6r67cvj-diffutils-3.7
-408K	/nix/store/5sljvp3yjl8d3hhdpmvh48iilfvc91yz-gdbm-1.18.1
-432K	/nix/store/hfkh7680z5wm0kpsqglkw5diysdsrrpk-ncurses-6.2-dev
-456K	/nix/store/sfppw36j1y5yr3pjp48nzca004rxrqdg-mpfr-4.1.0
-500K	/nix/store/k0ws65jj21wyq297pv8ammljh7aywyvw-unzip-6.0
-524K	/nix/store/5yvd7mxwdzd287ar3gh6scl9z8w9dnww-libc++abi-6.0.1
-532K	/nix/store/l1zifrb5i2w4jhag760xckmcm48b50fx-libc++abi-7.1.0
-532K	/nix/store/yqbfysnlz9irkn2r1xrh2nig41sw90nw-curl-7.72.0
-544K	/nix/store/40rbdr2chhsx3fqsr6v9li1lkxaix3ww-pcre-8.44
-568K	/nix/store/vx92f3649cwh35ljanpz7352qq035i5g-zip-3.0
-668K	/nix/store/9y1lgfkzi22jnw5x3blmi1nycrlj7hmf-ncurses-6.2-man
-668K	/nix/store/xg4310nmfd8a1gkwgn1g178v0jp7913k-findutils-4.7.0
-692K	/nix/store/p20ys2ryai7h3hm2bihbk137is598k9z-gmp-6.2.0
-968K	/nix/store/im427hd05ck38dyi6rwcyslw8z3n82ip-gawk-5.1.0
-1.1M	/nix/store/dkyh7ygmqglmvscn9ikx7b64l1hcnxjq-configd-osx-10.8.5
-1.1M	/nix/store/m0a4283w5mzspfcx353633262kaqn5d6-bash-4.4-p23
-1.1M	/nix/store/yx90ay96pjn5vckwivzmbiqyxlyymgml-libiconv-osx-10.12.6
-1.2M	/nix/store/yal84bhmgpqw4fqsyxv6yh8nb37cf019-coreutils-8.31
-1.3M	/nix/store/s3hxlbhkr5b3kr63x82ssl23yygiv3wn-Security-osx-10.9.5
-1.4M	/nix/store/z08x4fwkv7r7gjvzb8svvmrhskrwzzb0-libxml2-2.9.10
-1.6M	/nix/store/b6fhlbpyyn05wgl82876vpnbv3mhi8m0-sqlite-3.33.0
-1.7M	/nix/store/0p56hc1phcdw0i33zfr9x8hy3pqsx87f-libkrb5-1.18
-2.3M	/nix/store/7jmm1dbx81l95vrzqqsnp5ls23l75046-adv_cmds-osx-10.5.8-locale
-2.7M	/nix/store/8dh1f9qfd554dzpbm748lmxy5vihv9rk-gnutar-1.32
-2.7M	/nix/store/mblj5njr6ja3y3815clvq4ny3s61nngs-gnutar-1.32
-3.1M	/nix/store/3g5405skrdb1ajsvaix4al1v2jsy49zf-openssl-1.1.1g
-3.1M	/nix/store/whmwp70qvfhl4yf2vgrcxpld20h3nyxq-openssl-1.1.1g
-3.5M	/nix/store/rc7bjj6rq9hi3p3ylpxvcx5yv3qn0hfk-swift-corefoundation
-4.2M	/nix/store/vpgdckiiiyw43pvlqhqzs36i70shbhlm-gcc-9.3.0-lib
-6.6M	/nix/store/wzina4gcrg38pq5k5j0pv4p254wwc4nk-file-5.39
-6.9M	/nix/store/7pcrpzwhqpm9w2lfzrxx40g7p7j90yx4-libc++-6.0.1
-6.9M	/nix/store/dp5wz79759zxa94k29bdw3arvpkbbhjv-ICU-osx-10.10.5
-7.0M	/nix/store/fxynv58g4w6fha7yamkk13cnkcdymc4b-libc++-7.1.0
-7.5M	/nix/store/wcx8ps9hpaprs82wwfi518rvqrxrv04y-ncurses-6.2
-7.6M	/nix/store/d0mp55cyqs5a0rmg3wp8zn3f1g6jn43x-compiler-rt-6.0.1
-8.5M	/nix/store/vrxrz8fqi2cmv0z7kxfza2nycbbbkh1k-gettext-0.21
-8.6M	/nix/store/k76hy0421bdillj1q97hal0nc1q9akc4-gettext-0.21
-8.9M	/nix/store/adz1mhlaj4jg7zf7qlpqq34m7yk18s4n-cctools-port
- 11M	/nix/store/yznnkkmpvw9860khghck3839dbs26j1c-binutils-2.31.1
- 20M	/nix/store/hw4x6gakgd43f13zys92ng0hj0acisls-Libsystem-osx-10.12.6
- 27M	/nix/store/5pml7q400msg64idgl6708gjmni6w7zg-bazel-3.3.1
- 48M	/nix/store/0mc2149zvgcqaqkfakxm5rl0pz45mc63-java_tools_javac11_darwin-v8.0.zip
- 53M	/nix/store/xifgh5qz2pvafhxcfvldgpa44yk7mppw-python-2.7.18
- 61M	/nix/store/p0pgpgr0jgl4sx0dnai9cr2bjqfzq615-llvm-7.1.0-lib
- 66M	/nix/store/np0b7p04kbhl244yv65d2sc37kk7wcqf-python3-3.8.5
- 68M	/nix/store/33zz58h6fv1pmvmnrs2f5s6br052njdq-remote_java_tools_darwin
- 81M	/nix/store/989w0fxszx13jka49hbjqbsdj253vbya-clang-6.0.1-lib
- 89M	/nix/store/klr182h3snlfzhrxvam4099n98308cng-bazel-deps
-130M	/nix/store/df471kxb4l71y4fvjcj8q5naqvnzi519-llvm-7.1.0
-173M	/nix/store/gp8fsq6c1bsjxxiag15zci0x84g7pnj1-gcc-9.3.0
-308M	/nix/store/h6kh5nhcqp4snxv3xzkx7z632h2n0f5q-zulu11.2.3-jdk11.0.1
-507M	/nix/store/3z6c3qmsqjmy8vdgfb3wi3j2mkgvj3zn-clang-6.0.1
-1.7G	total
-```
+Is this something we can officially support in nixpkgs?
