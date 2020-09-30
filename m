@@ -1,21 +1,23 @@
-From: "chreekat" <chreekat@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "haskellPackages.extend" and "haskellPackages.override" are incompatible
-Date: Sat, 19 Sep 2020 13:57:06 +0000
-Message-ID: <26561.c695216667@nixpkgs.nixlore.dev>
-In-Reply-To: <26561@nixpkgs.nixlore.dev>
-References: <26561@nixpkgs.nixlore.dev>
+Subject: Re: Plymouth does not show password prompt with encrypted root
+Date: Wed, 30 Sep 2020 23:01:45 +0000
+Message-ID: <26722.c701690895@nixpkgs.nixlore.dev>
+In-Reply-To: <26722@nixpkgs.nixlore.dev>
+References: <26722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26561#issuecomment-695216667
-X-GitHub-Login: chreekat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26722#issuecomment-701690895
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So what would the patch look like? 
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-This issue starts off suggesting that haskellPackages shouldn't make its own `extend`, but if I'm following correctly, it's the other way around: haskellPackages doesn't provide a custom `extend`, but it *should*.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-I flailed feebly to attempt this, but never managed to succeed. As far as I can tell, whatever I was doing just got overridden, and I ended up back at `error: attribute 'override' missing,`
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-(Pun not intended!)
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
