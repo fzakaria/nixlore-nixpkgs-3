@@ -1,15 +1,21 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plymouth shows NixOS version only at shutdown, not at start (when GRUB is used)
-Date: Mon, 28 Sep 2020 14:08:10 +0000
-Message-ID: <59992.c700031094@nixpkgs.nixlore.dev>
-In-Reply-To: <59992@nixpkgs.nixlore.dev>
-References: <59992@nixpkgs.nixlore.dev>
+Subject: Re: xbacklight reports "No outputs have backlight property"
+Date: Thu, 01 Oct 2020 04:52:43 +0000
+Message-ID: <59927.c701882850@nixpkgs.nixlore.dev>
+In-Reply-To: <59927@nixpkgs.nixlore.dev>
+References: <59927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59992#issuecomment-700031094
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59927#issuecomment-701882850
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is because the Plymouth `label` plugin is missing from the initrd, along with a font with which to render the text. See #99011.
+For future searchers... @Luis-Hebendanz 's [comment above](https://github.com/NixOS/nixpkgs/issues/59927#issuecomment-485141310) got me 90% there, but I initially received the error:
+
+```
+/run/current-system/sw/bin/xbacklight: [Errno 13] Permission denied: '/sys/class/backlight/intel_backlight/brightness'
+```
+
+It was easy enough to `chown` the file to `root:video` and `chmod` it to `0664`. This, combined with the above, solved the problem for me.
