@@ -1,15 +1,15 @@
-From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
+From: "jigpu" <jigpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support network-namespace based wireguard vpn setup [feature request]
-Date: Mon, 27 Jul 2020 08:46:42 +0000
-Message-ID: <52411.c664208385@nixpkgs.nixlore.dev>
-In-Reply-To: <52411@nixpkgs.nixlore.dev>
-References: <52411@nixpkgs.nixlore.dev>
+Subject: Re: libwacom udev rules missing
+Date: Thu, 01 Oct 2020 19:32:55 +0000
+Message-ID: <52490.c702352276@nixpkgs.nixlore.dev>
+In-Reply-To: <52490@nixpkgs.nixlore.dev>
+References: <52490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52411#issuecomment-664208385
-X-GitHub-Login: Zhen-hao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52490#issuecomment-702352276
+X-GitHub-Login: jigpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tpanum thank you! I had some trouble on the server-side because I forgot to reboot after setting `"net.ipv4.ip_forward" = 1;`
+I *believe* this issue is resolved. I still have no idea how to use NixOS, but I see that a 65-libwacom.rules file can be found on the filesystem when the libwacom package is installed. Furthermore, adding `services.udev.packages = [ pkgs.libwacom ];` to my `/etc/nixos/configuration.nix` file and rebuilding / rebooting seems to be sufficient to to have udev actually read and process these rules (verified by checking that the `ID_INPUT_TABLET_PAD=1` is found in the output of `udevadm info -n <path to path device>`
