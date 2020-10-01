@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove Python 3.5 for 20.09
-Date: Mon, 28 Sep 2020 20:49:58 +0000
-Message-ID: <79322.c700273913@nixpkgs.nixlore.dev>
-In-Reply-To: <79322@nixpkgs.nixlore.dev>
-References: <79322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve device-tree overlay support
+Date: Thu, 01 Oct 2020 14:36:50 +0000
+Message-ID: <79370.c702179910@nixpkgs.nixlore.dev>
+In-Reply-To: <79370@nixpkgs.nixlore.dev>
+References: <79370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79322#issuecomment-700273913
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-702179910
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yea, forgot to clean this up. Thanks @schmittlauch
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cross-compiling-problem-with-devicetree-on-armv6/9254/1
