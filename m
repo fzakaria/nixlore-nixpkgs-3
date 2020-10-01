@@ -1,29 +1,18 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.mermaid-cli: init 8.4.8
-Date: Wed, 30 Sep 2020 18:00:46 +0000
-Message-ID: <87766.c701550290@nixpkgs.nixlore.dev>
-In-Reply-To: <87766@nixpkgs.nixlore.dev>
-References: <87766@nixpkgs.nixlore.dev>
+Subject: Re: firefox-wayland cannot be started if it is already running
+Date: Thu, 01 Oct 2020 18:51:06 +0000
+Message-ID: <87895.c702330513@nixpkgs.nixlore.dev>
+In-Reply-To: <87895@nixpkgs.nixlore.dev>
+References: <87895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87766#issuecomment-701550290
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87895#issuecomment-702330513
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you once again @ysndr. Looks good to me!
+i don't think i'm disabling Xwayland,  
+i've got `vlc` running, and other Xwayland stuff
 
-![merge](https://user-images.githubusercontent.com/6801001/94722396-41f23e00-0325-11eb-9eb4-670fd344752a.png)
-
-
-```mermaid
-graph TD
-    A[Mermaid PR] --> B{{Merge Conflict?}};
-    B -->|Yes| C[Resolve];
-    C --> B;
-    B --> |No| E{{Wait for Merge}};
-    E --> |Merged| S[Success!]:::success;
-    classDef success fill:#3e3;
-    E --> |Too Slow| B;
-```
+maybe relevant, i've got firefox installed via `nix-env`
