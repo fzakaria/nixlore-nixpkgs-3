@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Package request] mjml-app
-Date: Thu, 01 Oct 2020 10:45:45 +0000
-Message-ID: <84244.c702050707@nixpkgs.nixlore.dev>
-In-Reply-To: <84244@nixpkgs.nixlore.dev>
-References: <84244@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Salus
+Date: Thu, 01 Oct 2020 10:45:46 +0000
+Message-ID: <84132.c702050714@nixpkgs.nixlore.dev>
+In-Reply-To: <84132@nixpkgs.nixlore.dev>
+References: <84132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84244#issuecomment-702050707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84132#issuecomment-702050714
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
