@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk-doc cross-refs are often broken
-Date: Fri, 02 Oct 2020 07:06:32 +0000
-Message-ID: <84308.c702565577@nixpkgs.nixlore.dev>
-In-Reply-To: <84308@nixpkgs.nixlore.dev>
-References: <84308@nixpkgs.nixlore.dev>
+Subject: Re: git-remote-hg has python import problem
+Date: Fri, 02 Oct 2020 08:02:26 +0000
+Message-ID: <84249.c702587283@nixpkgs.nixlore.dev>
+In-Reply-To: <84249@nixpkgs.nixlore.dev>
+References: <84249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84308#issuecomment-702565577
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84249#issuecomment-702587283
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still a problem.
+This is still relevant.
