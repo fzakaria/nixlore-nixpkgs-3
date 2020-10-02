@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: Fix python path for DNS tools
-Date: Thu, 24 Sep 2020 19:59:45 +0000
-Message-ID: <86002.c698558274@nixpkgs.nixlore.dev>
-In-Reply-To: <86002@nixpkgs.nixlore.dev>
-References: <86002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claws-mail: add the litehtml_viewer plugin
+Date: Fri, 02 Oct 2020 17:56:57 +0000
+Message-ID: <86030.merged.1601661417@nixpkgs.nixlore.dev>
+In-Reply-To: <86030@nixpkgs.nixlore.dev>
+References: <86030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86002#issuecomment-698558274
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86030
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasJ this change seem reasonable and needed. Did you try to use `wrapPython`?
+Merged into master as aa7f3210522f99d13b35a54ac761a8436f8c60a5.
