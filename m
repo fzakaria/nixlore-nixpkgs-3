@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: rebuild does not change adminpass
-Date: Fri, 02 Oct 2020 13:51:10 +0000
-Message-ID: <84256.c702745871@nixpkgs.nixlore.dev>
-In-Reply-To: <84256@nixpkgs.nixlore.dev>
-References: <84256@nixpkgs.nixlore.dev>
+Subject: Re: package request: musikcube
+Date: Fri, 02 Oct 2020 13:51:13 +0000
+Message-ID: <84318.c702745898@nixpkgs.nixlore.dev>
+In-Reply-To: <84318@nixpkgs.nixlore.dev>
+References: <84318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84256#issuecomment-702745871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84318#issuecomment-702745898
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
