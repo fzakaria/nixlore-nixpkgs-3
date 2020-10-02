@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/workflows: build NixOS/Nixpkgs manuals
-Date: Thu, 01 Oct 2020 23:48:33 +0000
-Message-ID: <88488.c702453684@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2020 09:24:45 +0000
+Message-ID: <88488.r500985747@nixpkgs.nixlore.dev>
 In-Reply-To: <88488@nixpkgs.nixlore.dev>
 References: <88488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88488#issuecomment-702453684
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88488#pullrequestreview-500985747
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @zimbatm.
+Approved.
 
-I've split this into two separate actions so that the entire job is conditional on its path being modified.
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
