@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [WIP] python3Packages.pulumi-* init
-Date: Fri, 02 Oct 2020 01:49:21 +0000
-Message-ID: <84258.c702484260@nixpkgs.nixlore.dev>
-In-Reply-To: <84258@nixpkgs.nixlore.dev>
-References: <84258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/heartbeat: Bring heartbeat in-line with other ELK stack modules
+Date: Fri, 02 Oct 2020 01:49:23 +0000
+Message-ID: <84250.c702484272@nixpkgs.nixlore.dev>
+In-Reply-To: <84250@nixpkgs.nixlore.dev>
+References: <84250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84258#issuecomment-702484260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84250#issuecomment-702484272
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
