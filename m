@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gvls: init at 0.20
-Date: Fri, 02 Oct 2020 10:53:53 +0000
-Message-ID: <83386.rc498752210@nixpkgs.nixlore.dev>
-In-Reply-To: <83386.patch.f191c19761d5@nixpkgs.nixlore.dev>
-References: <83386@nixpkgs.nixlore.dev> <83386.patch.f191c19761d5@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2020 17:31:17 +0000
+Message-ID: <83386.rc498955782@nixpkgs.nixlore.dev>
+In-Reply-To: <83386.rc498752210@nixpkgs.nixlore.dev>
+References: <83386@nixpkgs.nixlore.dev> <83386.rc498752210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83386#discussion_r498752210
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83386#discussion_r498955782
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "gvls";
 > +  version = "0.14.3";
 
-Should be updated to 0.16.0: https://gitlab.gnome.org/esodan/gvls/-/tags
+Yep, was planned.
