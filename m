@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix FreeBSD support
-Date: Fri, 02 Oct 2020 09:21:33 +0000
-Message-ID: <81459.c702621922@nixpkgs.nixlore.dev>
-In-Reply-To: <81459@nixpkgs.nixlore.dev>
-References: <81459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kent: init at 394
+Date: Fri, 02 Oct 2020 16:02:07 +0000
+Message-ID: <81550.c702817851@nixpkgs.nixlore.dev>
+In-Reply-To: <81550@nixpkgs.nixlore.dev>
+References: <81550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81459#issuecomment-702621922
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81550#issuecomment-702817851
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that nix is in ports, can someone else have a look at this again?
+@ryantm is everything ok with this PR? I see there is one changes requested, but I am not able to find out what it is. I guess it is the change of license, and that this disappeared when I force pushed. I messed up a bit with the history, so had to fix it.
