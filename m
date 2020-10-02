@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hfsprogs: 332.25 -> 540.1.linux3
-Date: Sat, 26 Sep 2020 23:09:36 +0000
-Message-ID: <77867.c699559257@nixpkgs.nixlore.dev>
-In-Reply-To: <77867@nixpkgs.nixlore.dev>
-References: <77867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/snapper: automatically create the .snapshots subvolume with correct permissions
+Date: Fri, 02 Oct 2020 01:49:22 +0000
+Message-ID: <78046.c702484269@nixpkgs.nixlore.dev>
+In-Reply-To: <78046@nixpkgs.nixlore.dev>
+References: <78046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77867#issuecomment-699559257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78046#issuecomment-702484269
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
