@@ -1,25 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: TZDIR not set in gnome3 session
-Date: Wed, 30 Sep 2020 18:54:39 +0000
-Message-ID: <86730.c701579385@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2020 13:02:37 +0000
+Message-ID: <86730.c702721361@nixpkgs.nixlore.dev>
 In-Reply-To: <86730@nixpkgs.nixlore.dev>
 References: <86730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86730#issuecomment-701579385
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86730#issuecomment-702721361
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just had to fix this issue since the variable is called `TZDIR`.
-I just checked in my session and 
-```
-printenv TZDIR 
-/etc/zoneinfo
-```
+@worldofpeace How are you launching your terminal? I've found that terminals launched via a keyboard shortcut inherit from the systemd user service, and thus gain the appropriate environment variables. Launching via Gnome's application launcher inherits from gnome-shell, which does not have the envvar.
 
-and I have the experimental feature on the wayland session.
-
-I'm also considering, maybe it just isn't working and that's why I can't reproduce it?
-Does anyone remember how to check the capabilities?
+See https://github.com/NixOS/nixpkgs/issues/99221#issuecomment-702408038
