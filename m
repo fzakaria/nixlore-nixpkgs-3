@@ -1,48 +1,23 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxappearance-gtk3 crashes under wayland: invalid cast from 'GdkWaylandDisplay' to 'GdkX11Display'
-Date: Sun, 27 Sep 2020 19:44:26 +0000
-Message-ID: <67697.c699679481@nixpkgs.nixlore.dev>
-In-Reply-To: <67697@nixpkgs.nixlore.dev>
-References: <67697@nixpkgs.nixlore.dev>
+Subject: Re: virt-manager doesn't save config
+Date: Sat, 03 Oct 2020 17:48:21 +0000
+Message-ID: <67736.c703139719@nixpkgs.nixlore.dev>
+In-Reply-To: <67736@nixpkgs.nixlore.dev>
+References: <67736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67697#issuecomment-699679481
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67736#issuecomment-703139719
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens @primeos I spent some time looking into this and it looks like the crash is occurring in libX11, specifically when calling `XInternAtom` in `check_lxsession`:
-```c
-static void check_lxsession()
-{
-    lxsession_atom = XInternAtom( GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), "_LXSESSION", True );
-    if( lxsession_atom != None )
-    {
-        XGrabServer( GDK_DISPLAY_XDISPLAY(gdk_display_get_default()) );
-        if( XGetSelectionOwner( GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), lxsession_atom ) )
-        {
-            app.use_lxsession = TRUE;
-            lxsession_name = g_getenv("DESKTOP_SESSION");
-        }
-        XUngrabServer( GDK_DISPLAY_XDISPLAY(gdk_display_get_default()) );
-    }
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-    /* Check Lxsession also with dbus */
-    if (check_lxde_dbus())
-    {
-        app.use_lxsession = TRUE;
-        lxsession_name = g_getenv("DESKTOP_SESSION");
-    }
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-}
-```
-**Backtrace**:
-```
-#0  0x00007ffff6fab91c in XInternAtom () from /nix/store/5cgzrk1cyq1sr218xvjgw05z0jcyki92-libX11-1.6.8/lib/libX11.so.6
-#1  0x0000000000406b1e in check_lxsession () at lxappearance.c:89
-#2  0x000000000040701f in main (argc=<optimized out>, argv=<optimized out>) at lxappearance.c:643
-```
-`GDK_DISPLAY_XDISPLAY(gdk_display_get_default())` returns a valid pointer, so I assume there's something wrong in the implementation of XWayland that's causing libX11 to crash.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
 
-If I comment out `check_lxsession` in `main`, I'm able to run lxappearance without running into the SEGFAULT.
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
