@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Thu, 01 Oct 2020 14:36:50 +0000
-Message-ID: <79370.c702179910@nixpkgs.nixlore.dev>
-In-Reply-To: <79370@nixpkgs.nixlore.dev>
-References: <79370@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Teedy
+Date: Sun, 04 Oct 2020 14:20:53 +0000
+Message-ID: <79285.c703262859@nixpkgs.nixlore.dev>
+In-Reply-To: <79285@nixpkgs.nixlore.dev>
+References: <79285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-702179910
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79285#issuecomment-703262859
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cross-compiling-problem-with-devicetree-on-armv6/9254/1
+@deliciouslytyped Have you made any more progress with this? If not, I think that packaging teedy from the [GitHub releases](https://github.com/sismics/docs/releases) might be an easier starting point.
