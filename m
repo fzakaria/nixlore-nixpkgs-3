@@ -1,23 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fail loudly when importing pkgs.lib inside the module system
-Date: Tue, 29 Sep 2020 10:41:12 +0000
-Message-ID: <19899.c700620068@nixpkgs.nixlore.dev>
-In-Reply-To: <19899@nixpkgs.nixlore.dev>
-References: <19899@nixpkgs.nixlore.dev>
+Subject: Re: Synaptics touchpad enabled even though I explicitly configured it not to be
+Date: Sun, 04 Oct 2020 08:14:13 +0000
+Message-ID: <19560.c703220111@nixpkgs.nixlore.dev>
+In-Reply-To: <19560@nixpkgs.nixlore.dev>
+References: <19560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19899#issuecomment-700620068
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19560#issuecomment-703220111
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
-
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+This issue still is not resolved btw
+It's possible to disable in BIOS config. but not on coreboot
+inputClassSections works.
