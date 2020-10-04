@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vmware-horizon-client: init at 4.10.0-11053294
-Date: Mon, 31 Aug 2020 17:13:24 +0000
-Message-ID: <54260.c683911912@nixpkgs.nixlore.dev>
-In-Reply-To: <54260@nixpkgs.nixlore.dev>
-References: <54260@nixpkgs.nixlore.dev>
+Subject: Re: services.samba.syncPasswordsByPam broken because pam_smbpass.so doesn't exist
+Date: Sun, 04 Oct 2020 08:29:57 +0000
+Message-ID: <54492.closed.1601800197@nixpkgs.nixlore.dev>
+In-Reply-To: <54492@nixpkgs.nixlore.dev>
+References: <54492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54260#issuecomment-683911912
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54492
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabianhauser  @das-g  https://github.com/NixOS/nixpkgs/pull/96849
+Closed.
