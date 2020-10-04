@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rasm: remove -march=native from compilation flags
-Date: Sun, 04 Oct 2020 16:24:55 +0000
-Message-ID: <84617.c703279885@nixpkgs.nixlore.dev>
-In-Reply-To: <84617@nixpkgs.nixlore.dev>
-References: <84617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waitron: init at 2020-01-24
+Date: Sun, 04 Oct 2020 18:24:56 +0000
+Message-ID: <84572.c703295627@nixpkgs.nixlore.dev>
+In-Reply-To: <84572@nixpkgs.nixlore.dev>
+References: <84572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84617#issuecomment-703279885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84572#issuecomment-703295627
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
