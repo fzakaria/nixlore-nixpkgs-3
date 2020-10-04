@@ -1,15 +1,17 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.mermaid-cli: init 8.4.8
-Date: Sat, 03 Oct 2020 16:27:22 +0000
-Message-ID: <87766.c703128860@nixpkgs.nixlore.dev>
-In-Reply-To: <87766@nixpkgs.nixlore.dev>
-References: <87766@nixpkgs.nixlore.dev>
+Subject: Re: firefox-wayland cannot be started if it is already running
+Date: Sun, 04 Oct 2020 14:59:24 +0000
+Message-ID: <87895.c703267798@nixpkgs.nixlore.dev>
+In-Reply-To: <87895@nixpkgs.nixlore.dev>
+References: <87895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87766#issuecomment-703128860
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87895#issuecomment-703267798
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @7c6f434c @lheckemann!! It's wonderful to have this hit master.
+@evils: There are various ways `nix-env` might cause you to run an outdated or modified version of Firefox, especially if you do not update your `nix-env` with every channel/flake update.
+
+On my end, after updating to 20.09, the issue is gone again, so as far as I am concerned this can be closed as fixed.
