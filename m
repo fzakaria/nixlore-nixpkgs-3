@@ -1,19 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia_13 doesn't build
-Date: Sun, 04 Oct 2020 07:20:55 +0000
-Message-ID: <82008.c703214644@nixpkgs.nixlore.dev>
-In-Reply-To: <82008@nixpkgs.nixlore.dev>
-References: <82008@nixpkgs.nixlore.dev>
+Subject: Re: Nixos as virtualbox guest does not support 3d acceleration, no more?
+Date: Sun, 04 Oct 2020 16:24:59 +0000
+Message-ID: <81850.c703279895@nixpkgs.nixlore.dev>
+In-Reply-To: <81850@nixpkgs.nixlore.dev>
+References: <81850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82008#issuecomment-703214644
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81850#issuecomment-703279895
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Oh interesting. Have we filed issues on the julia project for these failures? I'd be interested in working towards getting a working julia 1.5 derivation up.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-Nope, there were already some…
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-Probably some of the issues were fixed after 1.5
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
