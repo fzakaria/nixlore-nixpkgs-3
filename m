@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 61: flex-2.6.4: 1 advisory
-Date: Thu, 03 Sep 2020 09:20:30 +0000
-Message-ID: <55386.closed.1599124830@nixpkgs.nixlore.dev>
-In-Reply-To: <55386@nixpkgs.nixlore.dev>
-References: <55386@nixpkgs.nixlore.dev>
+Subject: Re: Can't install libgcc on OSX
+Date: Mon, 05 Oct 2020 06:14:33 +0000
+Message-ID: <55197.c703420537@nixpkgs.nixlore.dev>
+In-Reply-To: <55197@nixpkgs.nixlore.dev>
+References: <55197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55386
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55197#issuecomment-703420537
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+addressed by https://github.com/NixOS/nixpkgs/pull/56219
