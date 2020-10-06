@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doc: Clearify filesystem support
-Date: Tue, 06 Oct 2020 10:22:57 +0000
-Message-ID: <84722.c704176009@nixpkgs.nixlore.dev>
-In-Reply-To: <84722@nixpkgs.nixlore.dev>
-References: <84722@nixpkgs.nixlore.dev>
+Subject: Re: obs-studio crashes when launched from the application launcher or krunner on Plasma
+Date: Tue, 06 Oct 2020 10:22:58 +0000
+Message-ID: <84692.c704176018@nixpkgs.nixlore.dev>
+In-Reply-To: <84692@nixpkgs.nixlore.dev>
+References: <84692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84722#issuecomment-704176009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84692#issuecomment-704176018
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
