@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.xserver.extraLayouts option does not play well with startx command
-Date: Tue, 06 Oct 2020 10:22:55 +0000
-Message-ID: <84726.c704175996@nixpkgs.nixlore.dev>
-In-Reply-To: <84726@nixpkgs.nixlore.dev>
-References: <84726@nixpkgs.nixlore.dev>
+Subject: Re: Document experimental bcachefs usage
+Date: Tue, 06 Oct 2020 10:22:56 +0000
+Message-ID: <84725.c704176004@nixpkgs.nixlore.dev>
+In-Reply-To: <84725@nixpkgs.nixlore.dev>
+References: <84725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84726#issuecomment-704175996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84725#issuecomment-704176004
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
