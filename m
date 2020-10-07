@@ -1,23 +1,29 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Too many Lutris packages
-Date: Wed, 07 Oct 2020 01:06:56 +0000
-Message-ID: <84647.c704633003@nixpkgs.nixlore.dev>
-In-Reply-To: <84647@nixpkgs.nixlore.dev>
-References: <84647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prevo: init at 0.2
+Date: Wed, 07 Oct 2020 04:26:37 +0000
+Message-ID: <85040.rc500730015@nixpkgs.nixlore.dev>
+In-Reply-To: <85040.patch.905cf1555c59@nixpkgs.nixlore.dev>
+References: <85040@nixpkgs.nixlore.dev> <85040.patch.905cf1555c59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84647#issuecomment-704633003
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85040#discussion_r500730015
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+> diff --git a/pkgs/applications/misc/prevo/tools.nix b/pkgs/applications/misc/prevo/tools.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +      of the Esperanto dictionary Reta Vortaro.
+> +
+> +      This package provides the command line application prevo to query a local
+> +      ReVo database, as well as the command line tool revodb to create such a
+> +      database for this application or for the Android app of the same name.
+> +    '';
+> +    homepage = "https://github.com/bpeel/prevodb";
+> +    license = licenses.gpl2;
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+The gpl license variants without the `Plus` or `Only` suffix are deprecated, because they do not specify the license well enough. Use `Plus` if the project has "or later" sections in the actual source code files (not the license). Otherwise, use the `Only` suffix.
+ 
+See https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206 for more details.
