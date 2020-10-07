@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [VirtualBox][Upstream] host/kmod compilation issues on 20.03pre with latest linux kernel
-Date: Wed, 07 Oct 2020 05:15:49 +0000
-Message-ID: <84768.c704697231@nixpkgs.nixlore.dev>
-In-Reply-To: <84768@nixpkgs.nixlore.dev>
-References: <84768@nixpkgs.nixlore.dev>
+Subject: Re: plex-mpv-shim user service
+Date: Wed, 07 Oct 2020 05:15:50 +0000
+Message-ID: <84752.c704697236@nixpkgs.nixlore.dev>
+In-Reply-To: <84752@nixpkgs.nixlore.dev>
+References: <84752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84768#issuecomment-704697231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84752#issuecomment-704697236
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
