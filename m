@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use builtins.unsafeGetAttrPos or similar to provide better module system locations
-Date: Tue, 29 Sep 2020 05:02:48 +0000
-Message-ID: <15417.c700427928@nixpkgs.nixlore.dev>
-In-Reply-To: <15417@nixpkgs.nixlore.dev>
-References: <15417@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: Handle lvm cached volumes properly
+Date: Wed, 07 Oct 2020 01:06:51 +0000
+Message-ID: <15516.c704632980@nixpkgs.nixlore.dev>
+In-Reply-To: <15516@nixpkgs.nixlore.dev>
+References: <15516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15417#issuecomment-700427928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15516#issuecomment-704632980
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
