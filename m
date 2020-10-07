@@ -1,19 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3: switch to python38 for 20.09
-Date: Mon, 05 Oct 2020 00:45:05 +0000
-Message-ID: <71220.c703341654@nixpkgs.nixlore.dev>
-In-Reply-To: <71220@nixpkgs.nixlore.dev>
-References: <71220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Qt: Do not require mkDerivation
+Date: Wed, 07 Oct 2020 15:48:18 +0000
+Message-ID: <71089.c705026508@nixpkgs.nixlore.dev>
+In-Reply-To: <71089@nixpkgs.nixlore.dev>
+References: <71089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71220#issuecomment-703341654
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71089#issuecomment-705026508
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh From the 20.03 changelog:
-
-> Python 3 now defaults to Python 3.8 instead of 3.7. 
-
-So I guess this can be closed.
+How is the debug flag related to `mkDerivation`?
