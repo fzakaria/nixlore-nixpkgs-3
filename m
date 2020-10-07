@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocrfeeder: init at 0.8.3
-Date: Wed, 07 Oct 2020 21:25:39 +0000
-Message-ID: <84939.c705202722@nixpkgs.nixlore.dev>
-In-Reply-To: <84939@nixpkgs.nixlore.dev>
-References: <84939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hobbits: init at 0.52.0
+Date: Wed, 07 Oct 2020 21:25:40 +0000
+Message-ID: <84856.c705202730@nixpkgs.nixlore.dev>
+In-Reply-To: <84856@nixpkgs.nixlore.dev>
+References: <84856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84939#issuecomment-705202722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84856#issuecomment-705202730
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
