@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: webcamoid
-Date: Wed, 07 Oct 2020 09:48:50 +0000
-Message-ID: <84890.c704824208@nixpkgs.nixlore.dev>
-In-Reply-To: <84890@nixpkgs.nixlore.dev>
-References: <84890@nixpkgs.nixlore.dev>
+Subject: Re: akvcam: alternative to v4l2loopback?
+Date: Wed, 07 Oct 2020 09:48:51 +0000
+Message-ID: <84889.c704824215@nixpkgs.nixlore.dev>
+In-Reply-To: <84889@nixpkgs.nixlore.dev>
+References: <84889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84890#issuecomment-704824208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84889#issuecomment-704824215
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
