@@ -1,27 +1,21 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: programs.gnupg.agent.enable = true generates warnings when .gnupg does not exist
-Date: Wed, 02 Sep 2020 04:11:59 +0000
-Message-ID: <29331.c685282396@nixpkgs.nixlore.dev>
-In-Reply-To: <29331@nixpkgs.nixlore.dev>
-References: <29331@nixpkgs.nixlore.dev>
+Subject: Re: pam_u2f: also require first factor?
+Date: Thu, 08 Oct 2020 18:33:29 +0000
+Message-ID: <29172.c705748959@nixpkgs.nixlore.dev>
+In-Reply-To: <29172@nixpkgs.nixlore.dev>
+References: <29172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29331#issuecomment-685282396
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29172#issuecomment-705748959
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On current unstable too (`nixos-20.09pre239318.c59ea8b8a0e`).
+It looks like this is configurable now, with:
 
-Creating `.gnupg` folder for root appears to solve the problem (`mkdir /root/.gnupg`).
-
-I am running with:
 ```nix
-programs.gnupg.agent = {
-     enable = true;
-     enableSSHSupport = true;
-     pinentryFlavor = "curses";
-  };
+{
+  security.pam.u2f.control = "required";
+}
 ```
-at `configuration.nix`.
