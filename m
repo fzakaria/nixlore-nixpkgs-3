@@ -1,15 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypi-eeprom: Init at 2020-10-05
-Date: Wed, 07 Oct 2020 12:13:07 +0000
-Message-ID: <88825.c704893640@nixpkgs.nixlore.dev>
-In-Reply-To: <88825@nixpkgs.nixlore.dev>
-References: <88825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 1.0.M1l-alpha -> 1.0.M1m-alpha
+Date: Thu, 08 Oct 2020 02:35:01 +0000
+Message-ID: <88611.c705294415@nixpkgs.nixlore.dev>
+In-Reply-To: <88611@nixpkgs.nixlore.dev>
+References: <88611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88825#issuecomment-704893640
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88611#issuecomment-705294415
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cleverca22 @samueldr Is it better this way?
+What's the best process for getting these unison-ucm changes merged?
+
+@worldofpeace I see that you merged #86150. Any tips?
