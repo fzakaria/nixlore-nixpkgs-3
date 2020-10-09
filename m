@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xsane fails to start with segmentation fault
-Date: Fri, 09 Oct 2020 11:34:24 +0000
-Message-ID: <84753.c706129281@nixpkgs.nixlore.dev>
-In-Reply-To: <84753@nixpkgs.nixlore.dev>
-References: <84753@nixpkgs.nixlore.dev>
+Subject: Re: Powerline git support is broken
+Date: Fri, 09 Oct 2020 11:34:25 +0000
+Message-ID: <85022.c706129287@nixpkgs.nixlore.dev>
+In-Reply-To: <85022@nixpkgs.nixlore.dev>
+References: <85022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84753#issuecomment-706129281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85022#issuecomment-706129287
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
