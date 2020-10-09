@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] installShellFiles: Enhance installShellCompletion
-Date: Thu, 08 Oct 2020 22:11:54 +0000
-Message-ID: <83630.c705850506@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2020 12:20:00 +0000
+Message-ID: <83630.c706148315@nixpkgs.nixlore.dev>
 In-Reply-To: <83630@nixpkgs.nixlore.dev>
 References: <83630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-705850506
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-706148315
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased onto `staging`, fixed the merge conflict, and added `passthru.tests`. For the tests I had to use `overrideAttrs` as `makeSetupHook` has no direct support for this; I can't test locally because of the mass rebuild but I'm assuming it will work.
+It has tests, it adds some features, doesn’t seem to break the existing stuff, LGTM!
