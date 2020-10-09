@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: Handle lvm cached volumes properly
-Date: Wed, 07 Oct 2020 01:06:51 +0000
-Message-ID: <15516.c704632980@nixpkgs.nixlore.dev>
-In-Reply-To: <15516@nixpkgs.nixlore.dev>
-References: <15516@nixpkgs.nixlore.dev>
+Subject: Re: quvi doesn't work
+Date: Fri, 09 Oct 2020 11:34:30 +0000
+Message-ID: <15554.c706129324@nixpkgs.nixlore.dev>
+In-Reply-To: <15554@nixpkgs.nixlore.dev>
+References: <15554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15516#issuecomment-704632980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15554#issuecomment-706129324
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
