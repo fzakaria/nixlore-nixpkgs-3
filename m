@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam / steam-run: make it possible / document how to override steamrt dependencies
-Date: Wed, 30 Sep 2020 23:01:42 +0000
-Message-ID: <32881.c701690879@nixpkgs.nixlore.dev>
-In-Reply-To: <32881@nixpkgs.nixlore.dev>
-References: <32881@nixpkgs.nixlore.dev>
+Subject: Re: Patch gobjectIntrospection to use GI_GIR_PATH
+Date: Fri, 09 Oct 2020 11:34:28 +0000
+Message-ID: <32790.c706129314@nixpkgs.nixlore.dev>
+In-Reply-To: <32790@nixpkgs.nixlore.dev>
+References: <32790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32881#issuecomment-701690879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32790#issuecomment-706129314
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
