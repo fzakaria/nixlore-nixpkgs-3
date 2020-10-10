@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM crashes in nixos-unstable
-Date: Tue, 06 Oct 2020 10:22:54 +0000
-Message-ID: <61840.c704175989@nixpkgs.nixlore.dev>
-In-Reply-To: <61840@nixpkgs.nixlore.dev>
-References: <61840@nixpkgs.nixlore.dev>
+Subject: Re: kodi blanks display after a few minutes idle
+Date: Sat, 10 Oct 2020 11:25:57 +0000
+Message-ID: <61719.c706533743@nixpkgs.nixlore.dev>
+In-Reply-To: <61719@nixpkgs.nixlore.dev>
+References: <61719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61840#issuecomment-704175989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61719#issuecomment-706533743
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
