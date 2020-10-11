@@ -1,13 +1,13 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "nuxeh" <nuxeh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] domoticz: init at 2020.2
-Date: Sat, 10 Oct 2020 15:06:40 +0000
-Message-ID: <86404.rc502799907@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2020 11:44:53 +0000
+Message-ID: <86404.rc502904549@nixpkgs.nixlore.dev>
 In-Reply-To: <86404.rc502794568@nixpkgs.nixlore.dev>
 References: <86404@nixpkgs.nixlore.dev> <86404.rc502794568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86404#discussion_r502799907
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86404#discussion_r502904549
+X-GitHub-Login: nuxeh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      user = mkOption {
 
-https://github.com/nuxeh/nixpkgs/pull/1/files made a PR against your branch that changes it to use StateDirectory/DynamicUser check it out!
+Interesting, hadn't heard about this, and previously thought having a configuration option for state dir was a bit clunky.
+
+But thanks, merged.
