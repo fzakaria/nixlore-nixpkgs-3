@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemctl mask does not work
-Date: Wed, 07 Oct 2020 01:06:52 +0000
-Message-ID: <79437.c704632986@nixpkgs.nixlore.dev>
-In-Reply-To: <79437@nixpkgs.nixlore.dev>
-References: <79437@nixpkgs.nixlore.dev>
+Subject: Re: Sound broken in Firefox 72 (ALSA)
+Date: Sun, 11 Oct 2020 21:44:38 +0000
+Message-ID: <79310.c706772441@nixpkgs.nixlore.dev>
+In-Reply-To: <79310@nixpkgs.nixlore.dev>
+References: <79310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79437#issuecomment-704632986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79310#issuecomment-706772441
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
