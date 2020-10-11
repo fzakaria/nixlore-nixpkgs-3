@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: rocket.chat
-Date: Sat, 03 Oct 2020 03:36:40 +0000
-Message-ID: <74686.c703039967@nixpkgs.nixlore.dev>
-In-Reply-To: <74686@nixpkgs.nixlore.dev>
-References: <74686@nixpkgs.nixlore.dev>
+Subject: Re: display-manager.service fails to start #2
+Date: Sun, 11 Oct 2020 21:44:37 +0000
+Message-ID: <74736.c706772439@nixpkgs.nixlore.dev>
+In-Reply-To: <74736@nixpkgs.nixlore.dev>
+References: <74736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74686#issuecomment-703039967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74736#issuecomment-706772439
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
