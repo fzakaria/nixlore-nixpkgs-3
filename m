@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terminus needs a maintainer
-Date: Sun, 11 Oct 2020 23:44:39 +0000
-Message-ID: <85232.c706787197@nixpkgs.nixlore.dev>
-In-Reply-To: <85232@nixpkgs.nixlore.dev>
-References: <85232@nixpkgs.nixlore.dev>
+Subject: Re: Add libedit to clang-tools-extra
+Date: Mon, 12 Oct 2020 11:44:37 +0000
+Message-ID: <85217.c707069589@nixpkgs.nixlore.dev>
+In-Reply-To: <85217@nixpkgs.nixlore.dev>
+References: <85217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85232#issuecomment-706787197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85217#issuecomment-707069589
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
