@@ -1,15 +1,17 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs package clang-format can't be installed (disappeared from archived versions).
-Date: Mon, 12 Oct 2020 10:15:23 +0000
-Message-ID: <71433.closed.1602497723@nixpkgs.nixlore.dev>
-In-Reply-To: <71433@nixpkgs.nixlore.dev>
-References: <71433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Qt: Do not require mkDerivation
+Date: Mon, 12 Oct 2020 10:40:04 +0000
+Message-ID: <71089.c707040070@nixpkgs.nixlore.dev>
+In-Reply-To: <71089@nixpkgs.nixlore.dev>
+References: <71089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71433
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71089#issuecomment-707040070
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> How is the debug flag related to `mkDerivation`?
+
+We have to set certain `CFLAGS` in all dependencies, based on the `debug` flag.
