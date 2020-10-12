@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add libedit to clang-tools-extra
-Date: Mon, 12 Oct 2020 11:44:37 +0000
-Message-ID: <85217.c707069589@nixpkgs.nixlore.dev>
-In-Reply-To: <85217@nixpkgs.nixlore.dev>
-References: <85217@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install/nixos-rebuild fails with "Out of memory" on systems with 512MB RAM
+Date: Mon, 12 Oct 2020 16:44:37 +0000
+Message-ID: <85148.c707229617@nixpkgs.nixlore.dev>
+In-Reply-To: <85148@nixpkgs.nixlore.dev>
+References: <85148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85217#issuecomment-707069589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85148#issuecomment-707229617
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
