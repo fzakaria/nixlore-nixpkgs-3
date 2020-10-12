@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: function to remove requirements.txt/setup.py constraints
-Date: Sun, 16 Aug 2020 10:28:52 +0000
-Message-ID: <21278.c674509194@nixpkgs.nixlore.dev>
-In-Reply-To: <21278@nixpkgs.nixlore.dev>
-References: <21278@nixpkgs.nixlore.dev>
+Subject: Re: Crazy idea: run ShellCheck on scripts, mkDerivation, runCommand, etc.
+Date: Mon, 12 Oct 2020 06:44:38 +0000
+Message-ID: <21166.c706907256@nixpkgs.nixlore.dev>
+In-Reply-To: <21166@nixpkgs.nixlore.dev>
+References: <21166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21278#issuecomment-674509194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21166#issuecomment-706907256
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
