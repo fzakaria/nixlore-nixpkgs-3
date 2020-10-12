@@ -1,23 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "evelant" <evelant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sia-ui: init at 1.4.3
-Date: Mon, 12 Oct 2020 18:16:57 +0000
-Message-ID: <81976.r506826492@nixpkgs.nixlore.dev>
-In-Reply-To: <81976@nixpkgs.nixlore.dev>
-References: <81976@nixpkgs.nixlore.dev>
+Subject: Re: Nixos as virtualbox guest does not support 3d acceleration, no more?
+Date: Mon, 12 Oct 2020 19:23:44 +0000
+Message-ID: <81850.c707302718@nixpkgs.nixlore.dev>
+In-Reply-To: <81850@nixpkgs.nixlore.dev>
+References: <81850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81976#pullrequestreview-506826492
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81850#issuecomment-707302718
+X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hey and sorry for this to have been waiting so long, I hope you are still interested.
-
-your PR should have eventually two commits:
-```
-maintainers: add <me>
-<package-name>: init at <version>
-```
+I haven't tested it but it seems this is fixed by https://github.com/NixOS/nixpkgs/pull/86473
