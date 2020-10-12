@@ -1,16 +1,15 @@
-From: "stephane-rolland" <stephane-rolland@users.noreply.github.com>
+From: "ymarco" <ymarco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging up CLING (or dealing with multiple external sources in a single package)
-Date: Mon, 07 Sep 2020 18:22:03 +0000
-Message-ID: <29661.c688464748@nixpkgs.nixlore.dev>
-In-Reply-To: <29661@nixpkgs.nixlore.dev>
-References: <29661@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Error_updating_nix_store_on_NFS:_removing_extended_attribut?= =?utf-8?q?e_=E2=80=98system.nfs4=5Facl=E2=80=99?=
+Date: Mon, 12 Oct 2020 09:29:39 +0000
+Message-ID: <29778.c707002094@nixpkgs.nixlore.dev>
+In-Reply-To: <29778@nixpkgs.nixlore.dev>
+References: <29778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29661#issuecomment-688464748
-X-GitHub-Login: stephane-rolland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29778#issuecomment-707002094
+X-GitHub-Login: ymarco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got stuck from the start: I have asked the question about the url which gives me a 404 error for retrieveing cling patches:
-https://github.com/root-project/cling/issues/356
+Still important to me. I have the same issue but with `btrfs.compression`.
