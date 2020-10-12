@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kicad: add option to override footprint, symbol and 3d model locations
-Date: Mon, 12 Oct 2020 21:07:33 +0000
-Message-ID: <85456.rc503532685@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2020 21:29:11 +0000
+Message-ID: <85456.rc503541077@nixpkgs.nixlore.dev>
 In-Reply-To: <85456.rc503524967@nixpkgs.nixlore.dev>
 References: <85456@nixpkgs.nixlore.dev> <85456.rc503524967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85456#discussion_r503532685
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85456#discussion_r503541077
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # Use user-provided symbol, footprint and 3D package locations if set.
 > +      symbols = if symbolsPath != null then symbolsPath else symbols;
 
-That's why `with` is an anti pattern. Get rid of it, and put in `passthru.libraries.symbols` the real value according to the override.
+Ok I've made a change. I'm not confident I've achieved what you're asking for. Would you prefer that I change `libraries.nix` so that symbols can be defined directly in `passthru.libraries`?
