@@ -1,13 +1,13 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kicad: add option to override footprint, symbol and 3d model locations
-Date: Mon, 12 Oct 2020 20:53:19 +0000
-Message-ID: <85456.rc503526657@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2020 21:07:33 +0000
+Message-ID: <85456.rc503532685@nixpkgs.nixlore.dev>
 In-Reply-To: <85456.rc503524967@nixpkgs.nixlore.dev>
 References: <85456@nixpkgs.nixlore.dev> <85456.rc503524967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85456#discussion_r503526657
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85456#discussion_r503532685
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # Use user-provided symbol, footprint and 3D package locations if set.
 > +      symbols = if symbolsPath != null then symbolsPath else symbols;
 
-Actually my commit shouldn't work because `symbols` etc aren't defined here. I need `passthru.libraries.symbols`. But won't this prevent doing this in the upper let? That's why I placed this here.
+That's why `with` is an anti pattern. Get rid of it, and put in `passthru.libraries.symbols` the real value according to the override.
