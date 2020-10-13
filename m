@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: man cmake/man ctest don't work
-Date: Mon, 28 Sep 2020 13:34:16 +0000
-Message-ID: <30561.c700010143@nixpkgs.nixlore.dev>
-In-Reply-To: <30561@nixpkgs.nixlore.dev>
-References: <30561@nixpkgs.nixlore.dev>
+Subject: Re: Accessibility: blind user unable to install nixos
+Date: Tue, 13 Oct 2020 22:46:35 +0000
+Message-ID: <30760.c708050011@nixpkgs.nixlore.dev>
+In-Reply-To: <30760@nixpkgs.nixlore.dev>
+References: <30760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30561#issuecomment-700010143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30760#issuecomment-708050011
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
