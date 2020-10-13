@@ -1,15 +1,23 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Freeform modules
-Date: Tue, 13 Oct 2020 18:42:00 +0000
-Message-ID: <82743.c707935347@nixpkgs.nixlore.dev>
-In-Reply-To: <82743@nixpkgs.nixlore.dev>
-References: <82743@nixpkgs.nixlore.dev>
+Subject: Re: APL keyboard layout not accessible
+Date: Tue, 13 Oct 2020 22:46:34 +0000
+Message-ID: <82763.c708050005@nixpkgs.nixlore.dev>
+In-Reply-To: <82763@nixpkgs.nixlore.dev>
+References: <82763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82743#issuecomment-707935347
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82763#issuecomment-708050005
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There doesn't seem to be any way to define typing for an optional setting, I was looking to set  `default = unset` in some way, since some configuration handle `null` and "not set" differently.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
