@@ -1,23 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declare Syncthing GUI password option
-Date: Tue, 13 Oct 2020 00:06:25 +0000
-Message-ID: <85336.c707406926@nixpkgs.nixlore.dev>
-In-Reply-To: <85336@nixpkgs.nixlore.dev>
-References: <85336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: add option to override footprint, symbol and 3d model locations
+Date: Tue, 13 Oct 2020 11:05:58 +0000
+Message-ID: <85456.c707666109@nixpkgs.nixlore.dev>
+In-Reply-To: <85456@nixpkgs.nixlore.dev>
+References: <85456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85336#issuecomment-707406926
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85456#issuecomment-707666109
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+ @matthuszagh, this is all wrong, because `makeWrapper` supports:
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+https://github.com/NixOS/nixpkgs/blob/62e614262ad4b9df3d40693350f516794e95ecda/pkgs/build-support/setup-hooks/make-wrapper.sh#L18-L19
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+So I'd suggest to make this PR do nothing besides switching the `--set` arguments to `--set-default`. Please explain your use case in the commit message.
