@@ -1,27 +1,23 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: add option to override footprint, symbol and 3d model locations
-Date: Mon, 12 Oct 2020 21:30:21 +0000
-Message-ID: <85456.rc503541528@nixpkgs.nixlore.dev>
-In-Reply-To: <85456.rc503524967@nixpkgs.nixlore.dev>
-References: <85456@nixpkgs.nixlore.dev> <85456.rc503524967@nixpkgs.nixlore.dev>
+Subject: Re: Declare Syncthing GUI password option
+Date: Tue, 13 Oct 2020 00:06:25 +0000
+Message-ID: <85336.c707406926@nixpkgs.nixlore.dev>
+In-Reply-To: <85336@nixpkgs.nixlore.dev>
+References: <85336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85456#discussion_r503541528
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85336#issuecomment-707406926
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-> @@ -187,27 +190,34 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "--prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
-> -    # wrapGAppsHook did these two as well, no idea if it matters...
-> -    "--prefix XDG_DATA_DIRS : ${cups}/share"
-> -    "--prefix GIO_EXTRA_MODULES : ${gnome3.dconf}/lib/gio/modules"
-> +  makeWrapperArgs =
-> +    let
-> +      # Use user-provided symbol, footprint and 3D package locations if set.
-> +      symbols = if symbolsPath != null then symbolsPath else symbols;
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-I think changing `libraries.nix` is the only way to be able to define `passthru.libraries.symbols=...` to incorporate the override, but maybe I'm missing something?
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
