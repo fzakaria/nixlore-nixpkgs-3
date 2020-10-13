@@ -1,19 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Qt: Do not require mkDerivation
-Date: Mon, 12 Oct 2020 12:42:39 +0000
-Message-ID: <71089.r506583947@nixpkgs.nixlore.dev>
-In-Reply-To: <71089@nixpkgs.nixlore.dev>
-References: <71089@nixpkgs.nixlore.dev>
+Subject: Re: Merge nixpkgs-channels repo into nixpkgs
+Date: Tue, 13 Oct 2020 23:43:24 +0000
+Message-ID: <71176.c708068082@nixpkgs.nixlore.dev>
+In-Reply-To: <71176@nixpkgs.nixlore.dev>
+References: <71176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71089#pullrequestreview-506583947
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71176#issuecomment-708068082
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Let's try it out in staging
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+https://discourse.nixos.org/t/github-com-nixos-nixpkgs-channels-deprecated/9455/3
