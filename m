@@ -1,15 +1,15 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texmacs: 1.99.11 -> 1.99.13
-Date: Mon, 12 Oct 2020 21:22:20 +0000
-Message-ID: <84816.c707352185@nixpkgs.nixlore.dev>
-In-Reply-To: <84816@nixpkgs.nixlore.dev>
-References: <84816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/httpd: modernize module standards
+Date: Tue, 13 Oct 2020 12:08:56 +0000
+Message-ID: <85043.c707695134@nixpkgs.nixlore.dev>
+In-Reply-To: <85043@nixpkgs.nixlore.dev>
+References: <85043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84816#issuecomment-707352185
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043#issuecomment-707695134
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was just as surprised. But they do not use CMake for the official release and this only effect CMake builds. Anyhow, I included aforementioned commit/patch as well.
+I noticed that Apache now starts as the wwwrun user, which means that SSL private keys now need to be readable by wwwrun. Isn't this *less* secure than the previous situation, where they only had to be readable by root?
