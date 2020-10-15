@@ -1,24 +1,23 @@
-From: "sneak" <sneak@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difficulties installing kdeApps_latest or kdeApps_stable
-Date: Sat, 10 Oct 2020 13:55:19 +0000
-Message-ID: <6899.c706552795@nixpkgs.nixlore.dev>
-In-Reply-To: <6899@nixpkgs.nixlore.dev>
-References: <6899@nixpkgs.nixlore.dev>
+Subject: Re: alsa-lib looking for plugin .so in the wong derivation
+Date: Thu, 15 Oct 2020 17:00:06 +0000
+Message-ID: <6860.c709460404@nixpkgs.nixlore.dev>
+In-Reply-To: <6860@nixpkgs.nixlore.dev>
+References: <6860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6899#issuecomment-706552795
-X-GitHub-Login: sneak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6860#issuecomment-709460404
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  config.environment.systemPackages = with pkgs; [
-    ...
-  ]
-   ++ builtins.filter (p: lib.isDerivation p && !(p.meta.broken or false)) (builtins.attrValues kdeApplications)
-   ++ builtins.filter (p: lib.isDerivation p && !(p.meta.broken or false)) (builtins.attrValues kdeFrameworks)
-   ++ builtins.filter (p: lib.isDerivation p && !(p.meta.broken or false)) (builtins.attrValues plasma5);
-```
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-This is what I've used presently.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
