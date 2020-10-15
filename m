@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gvim crashes with Got X error "BadMatch (invalid parameter attributes)"
-Date: Tue, 13 Oct 2020 22:46:31 +0000
-Message-ID: <73174.c708049988@nixpkgs.nixlore.dev>
-In-Reply-To: <73174@nixpkgs.nixlore.dev>
-References: <73174@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: Sign In with SSO hangs on "Connecting..."
+Date: Thu, 15 Oct 2020 14:21:24 +0000
+Message-ID: <73532.c709359300@nixpkgs.nixlore.dev>
+In-Reply-To: <73532@nixpkgs.nixlore.dev>
+References: <73532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73174#issuecomment-708049988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73532#issuecomment-709359300
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
