@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package requests: FormScanner
-Date: Wed, 14 Oct 2020 23:24:16 +0000
-Message-ID: <85450.c708712122@nixpkgs.nixlore.dev>
-In-Reply-To: <85450@nixpkgs.nixlore.dev>
-References: <85450@nixpkgs.nixlore.dev>
+Subject: Re: services.calibre-server: Support more than one library
+Date: Thu, 15 Oct 2020 02:30:03 +0000
+Message-ID: <85459.c708855196@nixpkgs.nixlore.dev>
+In-Reply-To: <85459@nixpkgs.nixlore.dev>
+References: <85459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85450#issuecomment-708712122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85459#issuecomment-708855196
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
