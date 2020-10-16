@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Terminal plots with sgreben/jp
-Date: Fri, 16 Oct 2020 01:41:43 +0000
-Message-ID: <85479.c709678936@nixpkgs.nixlore.dev>
-In-Reply-To: <85479@nixpkgs.nixlore.dev>
-References: <85479@nixpkgs.nixlore.dev>
+Subject: Re: lektor: JavaScript files (and maybe other "static" files) missing
+Date: Fri, 16 Oct 2020 01:41:44 +0000
+Message-ID: <85476.c709678940@nixpkgs.nixlore.dev>
+In-Reply-To: <85476@nixpkgs.nixlore.dev>
+References: <85476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85479#issuecomment-709678936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85476#issuecomment-709678940
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
