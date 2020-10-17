@@ -1,21 +1,21 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: sway: Optimal NixOS integration
-Date: Fri, 16 Oct 2020 23:26:21 +0000
-Message-ID: <57602.c710695227@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2020 09:22:34 +0000
+Message-ID: <57602.c710782666@nixpkgs.nixlore.dev>
 In-Reply-To: <57602@nixpkgs.nixlore.dev>
 References: <57602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57602#issuecomment-710695227
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57602#issuecomment-710782666
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos, thank you for the reply it was really helpful to me to understand what I can expect to work.
+> Probably having options that move individual parts ot the desktop into user units directly in NixOS is prone to leave you with one foot inside of your configuration.nix file and the other one inside your ~/.config/sway/config file
 
-**About getting a nice default sway setup to work:**
-@primeos's post makes me think it might be better to not use a display manager at all or get a really minimal one working instead of GDM. I have the suspicion that configuring GDM to not do any power-managment would help, but it looks like right now that would also still be quite complicated to configure, I am not sure (does #54150 apply when I try to [disable GDM's power manamgent](https://askubuntu.com/a/1170831/569366)?). I will also try to run kanshi directly from sway and see if that fixes it.
+To avoid this situation I declare the content of global `/etc/sway/config` via `environment.etc."sway/config"` and intentionally have no file in `~/.config/sway/`. Works only for single user setups of course.
 
-**About using systemd units:**
-I have not used home-manager at all yet (I'm going one step at a time), but it seems like home-manager would be a way better fit to optinally integrate specific services as systemd user units instead of starting them from the sway config. Probably having options that move individual parts ot the desktop into user units directly in NixOS is prone to leave you with one foot inside of your `configuration.nix` file and the other one inside your `~/.config/sway/config` file, because things you change in `configuration.nix` will mean you always also have make the corresponding changes in your sway config file correctly. So maybe home-manager would be a better place to do that kind of thing and maybe to do heavier customization in general.
+Regarding the discussion wether to put sway logic into home-manager I'd like to add that this would leave us without the possibility to test sway integration via NixOS tests, like pretty much all X display-manager do and also cage.
+
+Half a year ago I started bringing my Sway systemd user modules upstream, but never finished it. Here is my progress: https://github.com/erictapen/nixpkgs/tree/sway-systemd-integration (heavily WiP). My goal was to make the proposed systemd user integration described in the [Wiki article I wrote](https://nixos.wiki/wiki/Sway) easier for the end user. I'm still using this setup, but felt that it'd be better to wait with the PR until the discussion about where to put sway and how to integrate it into NixOS is solved.
