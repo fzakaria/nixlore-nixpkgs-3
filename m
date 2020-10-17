@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add package for kwin-lowlatency
-Date: Sat, 17 Oct 2020 01:25:23 +0000
-Message-ID: <85541.c710720117@nixpkgs.nixlore.dev>
-In-Reply-To: <85541@nixpkgs.nixlore.dev>
-References: <85541@nixpkgs.nixlore.dev>
+Subject: Re: Cannot override options with type of `attrs`
+Date: Sat, 17 Oct 2020 01:25:24 +0000
+Message-ID: <85508.c710720120@nixpkgs.nixlore.dev>
+In-Reply-To: <85508@nixpkgs.nixlore.dev>
+References: <85508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85541#issuecomment-710720117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85508#issuecomment-710720120
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
