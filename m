@@ -1,23 +1,39 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Patch gobjectIntrospection to use GI_GIR_PATH
-Date: Fri, 09 Oct 2020 11:34:28 +0000
-Message-ID: <32790.c706129314@nixpkgs.nixlore.dev>
-In-Reply-To: <32790@nixpkgs.nixlore.dev>
-References: <32790@nixpkgs.nixlore.dev>
+Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
+Date: Sun, 18 Oct 2020 05:05:09 +0000
+Message-ID: <32580.c711117323@nixpkgs.nixlore.dev>
+In-Reply-To: <32580@nixpkgs.nixlore.dev>
+References: <32580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32790#issuecomment-706129314
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-711117323
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+Also getting the blank screen on hangouts.google.com and messenger.com. `env WEBKIT_DISABLE_COMPOSITING_MODE=1 epiphany` works.
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+```
+❯ lspci | grep -i graphics
+00:02.0 VGA compatible controller: Intel Corporation Skylake GT2 [HD Graphics 520] (rev 07)
+```
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+```
+❯ nix-info -m                                   
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.8.14, NixOS, 21.03pre246543.24c9b05ac53 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-21.03pre246543.24c9b05ac53, home-manager"`
+ - channels(austin): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+```
+❯ epiphany                                      
+Cannot get default EGL display: EGL_BAD_PARAMETER
+Cannot get default EGL display: EGL_BAD_PARAMETER
+Cannot create EGL context: invalid display (last error: EGL_SUCCESS)
+```
