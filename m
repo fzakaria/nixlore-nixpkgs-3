@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: incompatible chrome and chromedriver
-Date: Sat, 17 Oct 2020 19:06:57 +0000
-Message-ID: <85629.c711066170@nixpkgs.nixlore.dev>
-In-Reply-To: <85629@nixpkgs.nixlore.dev>
-References: <85629@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ns-usbloader
+Date: Sun, 18 Oct 2020 04:03:01 +0000
+Message-ID: <85652.c711113287@nixpkgs.nixlore.dev>
+In-Reply-To: <85652@nixpkgs.nixlore.dev>
+References: <85652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85629#issuecomment-711066170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85652#issuecomment-711113287
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
