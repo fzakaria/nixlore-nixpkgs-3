@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uniutils: init @ 2.27
-Date: Sun, 18 Oct 2020 09:35:34 +0000
-Message-ID: <85540.c711141961@nixpkgs.nixlore.dev>
-In-Reply-To: <85540@nixpkgs.nixlore.dev>
-References: <85540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromGitHub: add possibility to fetch release assets
+Date: Sun, 18 Oct 2020 12:42:56 +0000
+Message-ID: <85289.c711162622@nixpkgs.nixlore.dev>
+In-Reply-To: <85289@nixpkgs.nixlore.dev>
+References: <85289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85540#issuecomment-711141961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85289#issuecomment-711162622
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
