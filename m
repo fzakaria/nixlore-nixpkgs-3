@@ -1,23 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: compilation with stack fails because argument list to hsc2hs is too long
-Date: Fri, 18 Sep 2020 09:32:29 +0000
-Message-ID: <49206.c694763542@nixpkgs.nixlore.dev>
-In-Reply-To: <49206@nixpkgs.nixlore.dev>
-References: <49206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qemu_test: disable features that are not needed for tests (closure 641 -> 335.3M)
+Date: Mon, 19 Oct 2020 15:32:27 +0000
+Message-ID: <49403.c712248049@nixpkgs.nixlore.dev>
+In-Reply-To: <49403@nixpkgs.nixlore.dev>
+References: <49403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49206#issuecomment-694763542
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49403#issuecomment-712248049
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+I've updated this PR to my latest work in this area.
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+The current `qemu_test` size is now ~~340.9M~~ 338.7M down from 641.M before this PR. I'll look into reducing the size of qemu closure further now.
