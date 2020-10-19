@@ -1,15 +1,15 @@
-From: "hpfr" <hpfr@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fontconfig: Enable color emoji as a fallback
-Date: Thu, 15 Oct 2020 21:26:48 +0000
-Message-ID: <86601.c709599826@nixpkgs.nixlore.dev>
-In-Reply-To: <86601@nixpkgs.nixlore.dev>
-References: <86601@nixpkgs.nixlore.dev>
+Subject: Re: Some packages will no longer build with Inkscape 1.0
+Date: Mon, 19 Oct 2020 20:21:39 +0000
+Message-ID: <86930.c712419778@nixpkgs.nixlore.dev>
+In-Reply-To: <86930@nixpkgs.nixlore.dev>
+References: <86930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86601#issuecomment-709599826
-X-GitHub-Login: hpfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86930#issuecomment-712419778
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I looked at the [docs](https://www.freedesktop.org/software/fontconfig/fontconfig-user.html) and it looks like `binding` has something to do with language. I removed that and it still seemed to work, so I don't even know if that affects anything.
+`plata-theme` seems to build fine at least since 0.9.7, so I think it can be checked off.
