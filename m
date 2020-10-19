@@ -1,17 +1,15 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texmacs: 1.99.11 -> 1.99.13
-Date: Sat, 17 Oct 2020 19:25:14 +0000
-Message-ID: <84816.c711068268@nixpkgs.nixlore.dev>
-In-Reply-To: <84816@nixpkgs.nixlore.dev>
-References: <84816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waitron: init at 2020-01-24
+Date: Mon, 19 Oct 2020 01:25:01 +0000
+Message-ID: <84572.merged.1603070701@nixpkgs.nixlore.dev>
+In-Reply-To: <84572@nixpkgs.nixlore.dev>
+References: <84572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84816#issuecomment-711068268
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84572
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot that `nix-build`, `nix-env` and `nix-shell` all work slightly different and that resulted in me overriding the shell incorrectly. :facepalm: 
-
-With your fix it now also works in a pure `nix-shell` (i.e. without impure access to my systems qtwayland). Thank you for all your input.
+Merged into master as 597a1e7f2d9a1252266191cbad67e5ae01cf9417.
