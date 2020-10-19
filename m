@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: display-manager.service fails to start #2
-Date: Sun, 11 Oct 2020 21:44:37 +0000
-Message-ID: <74736.c706772439@nixpkgs.nixlore.dev>
-In-Reply-To: <74736@nixpkgs.nixlore.dev>
-References: <74736@nixpkgs.nixlore.dev>
+Subject: Re: Jupyter nbextensions stopped working in 19.09
+Date: Mon, 19 Oct 2020 09:36:41 +0000
+Message-ID: <74746.c711926763@nixpkgs.nixlore.dev>
+In-Reply-To: <74746@nixpkgs.nixlore.dev>
+References: <74746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74736#issuecomment-706772439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74746#issuecomment-711926763
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
