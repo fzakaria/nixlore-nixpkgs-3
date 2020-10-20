@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub: Font setting controls graphical mode
-Date: Tue, 20 Oct 2020 02:29:19 +0000
-Message-ID: <85828.c712548317@nixpkgs.nixlore.dev>
-In-Reply-To: <85828@nixpkgs.nixlore.dev>
-References: <85828@nixpkgs.nixlore.dev>
+Subject: Re: The glibc locale patch breaks `localedef --list` (and possibly other tools)
+Date: Tue, 20 Oct 2020 02:29:20 +0000
+Message-ID: <85819.c712548320@nixpkgs.nixlore.dev>
+In-Reply-To: <85819@nixpkgs.nixlore.dev>
+References: <85819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85828#issuecomment-712548317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85819#issuecomment-712548320
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
