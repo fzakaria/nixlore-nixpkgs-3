@@ -1,21 +1,29 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.manticore: init at 0.3.5
-Date: Tue, 20 Oct 2020 12:49:01 +0000
-Message-ID: <85810.r512629384@nixpkgs.nixlore.dev>
-In-Reply-To: <85810@nixpkgs.nixlore.dev>
-References: <85810@nixpkgs.nixlore.dev>
+Subject: Re: ACME renewals fail due to DNS being unavailable during switch
+Date: Tue, 20 Oct 2020 19:22:47 +0000
+Message-ID: <85794.c713085557@nixpkgs.nixlore.dev>
+In-Reply-To: <85794@nixpkgs.nixlore.dev>
+References: <85794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810#pullrequestreview-512629384
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85794#issuecomment-713085557
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This seems to be fixed on 20.09.
 
-* [ ] Few more minor text comments
-* [x] Commits LGTM
-* [x] Builds via ``nix-review`` locally.
+On 20.03, when using [`simple-nixos-mailserver`](https://nixos-mailserver.readthedocs.io) (which installs `kresd`, the `knot-resolver`), I got the 
 
-HOWEVER, ``manticore`` takes a really long time to test (~20 mins). Did you see the same? Would you be able to disable some unused tests or whatever is needed to shorten the test time? There's no reason for it to take longer than ~5-10 mins to test. As a rule of thumb, I tend to disable any tests that last longer than 5-10 seconds (checked by building with ``pytestFlagsArray = [ ... "--durations=20"];``
+> ```
+> Get "https://acme-v02.api.letsencrypt.org/directory": dial tcp: lookup acme-v02.api.letsencrypt.org: device or resource busy
+> ```
+
+and I couldn't `curl https://acme-v02.api.letsencrypt.org/directory` either there.
+
+I found that according to https://logs.nix.samueldr.com/nixos/2020-02-23#3099629; @Infinisil had a very similar problem with a server that ran its own DNS server.
+
+For me the upgrade to 20.09 on the same machine fixes it.
+
+But I'm not sure which concrete nixpkgs change fixed it.
