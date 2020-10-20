@@ -1,17 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipit: enable appindicator support
-Date: Tue, 13 Oct 2020 15:45:44 +0000
-Message-ID: <88786.r507581623@nixpkgs.nixlore.dev>
-In-Reply-To: <88786@nixpkgs.nixlore.dev>
-References: <88786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspberrypi-eeprom: Init at 2020-10-05
+Date: Tue, 20 Oct 2020 14:13:48 +0000
+Message-ID: <88825.merged.1603203228@nixpkgs.nixlore.dev>
+In-Reply-To: <88825@nixpkgs.nixlore.dev>
+References: <88825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88786#pullrequestreview-507581623
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88825
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
+Merged into master as 038afc6906b71d3d4a8dc9fea271b68b01cffd5f.
