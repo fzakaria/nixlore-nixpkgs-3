@@ -1,17 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texmacs: 1.99.11 -> 1.99.13
-Date: Tue, 20 Oct 2020 17:17:17 +0000
-Message-ID: <84816.r512961965@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2020 17:17:27 +0000
+Message-ID: <84816.merged.1603214247@nixpkgs.nixlore.dev>
 In-Reply-To: <84816@nixpkgs.nixlore.dev>
 References: <84816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84816#pullrequestreview-512961965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84816
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Merged into master as 0f3d40ef68febfc148de94225503ad7da70039fe.
