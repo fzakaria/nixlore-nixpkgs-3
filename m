@@ -1,15 +1,23 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.manticore: init at 0.3.5
-Date: Mon, 19 Oct 2020 23:45:10 +0000
-Message-ID: <85810.c712501317@nixpkgs.nixlore.dev>
-In-Reply-To: <85810@nixpkgs.nixlore.dev>
-References: <85810@nixpkgs.nixlore.dev>
+Subject: Re: grub: Font setting controls graphical mode
+Date: Tue, 20 Oct 2020 02:29:19 +0000
+Message-ID: <85828.c712548317@nixpkgs.nixlore.dev>
+In-Reply-To: <85828@nixpkgs.nixlore.dev>
+References: <85828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810#issuecomment-712501317
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85828#issuecomment-712548317
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drewrisinger I've addressed the issues and run `nixpkgs-review`
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
