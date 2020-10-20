@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME renewals fail due to DNS being unavailable during switch
-Date: Tue, 20 Oct 2020 20:04:47 +0000
-Message-ID: <85794.c713107470@nixpkgs.nixlore.dev>
-In-Reply-To: <85794@nixpkgs.nixlore.dev>
-References: <85794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.manticore: init at 0.3.5
+Date: Tue, 20 Oct 2020 23:18:06 +0000
+Message-ID: <85810.rc508895261@nixpkgs.nixlore.dev>
+In-Reply-To: <85810.rc508442290@nixpkgs.nixlore.dev>
+References: <85810@nixpkgs.nixlore.dev> <85810.rc508442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85794#issuecomment-713107470
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810#discussion_r508895261
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 Probably https://github.com/NixOS/nixpkgs/pull/99901
+> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +, lib
+> +, pysha3
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "crytic-compile";
+> +  version = "0.1.9";
+> +  disabled = isPy27;
+
+it doesn't compile on python 2
