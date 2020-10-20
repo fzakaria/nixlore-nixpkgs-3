@@ -1,15 +1,18 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypi-eeprom: Init at 2020-10-05
-Date: Tue, 20 Oct 2020 14:13:48 +0000
-Message-ID: <88825.merged.1603203228@nixpkgs.nixlore.dev>
-In-Reply-To: <88825@nixpkgs.nixlore.dev>
-References: <88825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keeweb: init at 1.15.7
+Date: Tue, 20 Oct 2020 17:44:11 +0000
+Message-ID: <88921.c713029465@nixpkgs.nixlore.dev>
+In-Reply-To: <88921@nixpkgs.nixlore.dev>
+References: <88921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88825
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88921#issuecomment-713029465
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 038afc6906b71d3d4a8dc9fea271b68b01cffd5f.
+Result of `nixpkgs-review pr 88921` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- keeweb
