@@ -1,18 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wshowkeys: init at 2020-03-29
-Date: Sun, 18 Oct 2020 20:18:03 +0000
-Message-ID: <83687.c711416314@nixpkgs.nixlore.dev>
-In-Reply-To: <83687@nixpkgs.nixlore.dev>
-References: <83687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rework iso boot: Use only grub2 and make it easer to add boot menu items
+Date: Tue, 20 Oct 2020 16:13:15 +0000
+Message-ID: <83585.c712965116@nixpkgs.nixlore.dev>
+In-Reply-To: <83585@nixpkgs.nixlore.dev>
+References: <83585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83687#issuecomment-711416314
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83585#issuecomment-712965116
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll reopen this PR for now but it's probably a good idea to quickly ask Drew first if it's ok to package this already.
+> copytoram option doesn't boot on both UEFI and Legacy boot (see imgur.com/a/qx1JrDt).
 
-Ok, I finally asked Drew via IRC and he's fine with it :)
-So this is now ready for a final review and merging (if there aren't any objections).
+there's a "no space left" error so it's possible that the image is a bit bigger and therefore there's not enough ram.
