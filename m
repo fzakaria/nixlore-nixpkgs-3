@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The glibc locale patch breaks `localedef --list` (and possibly other tools)
-Date: Tue, 20 Oct 2020 02:29:20 +0000
-Message-ID: <85819.c712548320@nixpkgs.nixlore.dev>
-In-Reply-To: <85819@nixpkgs.nixlore.dev>
-References: <85819@nixpkgs.nixlore.dev>
+Subject: Re: rstudio's wrapper breaks loading of .Rprofile and use of R_USER_PROFILE
+Date: Tue, 20 Oct 2020 05:42:55 +0000
+Message-ID: <85840.c712605773@nixpkgs.nixlore.dev>
+In-Reply-To: <85840@nixpkgs.nixlore.dev>
+References: <85840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85819#issuecomment-712548320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85840#issuecomment-712605773
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
