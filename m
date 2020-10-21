@@ -1,15 +1,23 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Theming options for Gtk and Qt
-Date: Sun, 18 Oct 2020 18:15:13 +0000
-Message-ID: <71079.c711351122@nixpkgs.nixlore.dev>
-In-Reply-To: <71079@nixpkgs.nixlore.dev>
-References: <71079@nixpkgs.nixlore.dev>
+Subject: Re: rustc with musl target
+Date: Wed, 21 Oct 2020 16:25:38 +0000
+Message-ID: <71195.c713697666@nixpkgs.nixlore.dev>
+In-Reply-To: <71195@nixpkgs.nixlore.dev>
+References: <71195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71079#issuecomment-711351122
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71195#issuecomment-713697666
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pinpox That looks quite nice. Under which license is your configuration? I'd like to include a setup like yours in my [`gtk.nix`](https://gitlab.com/rycee/nur-expressions/-/blob/master/hm-modules/theme-base16/gtk.nix) file but need it to be compatible with MIT.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
