@@ -1,19 +1,23 @@
-From: "kennyballou" <kennyballou@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: Sign In with SSO hangs on "Connecting..."
-Date: Mon, 19 Oct 2020 16:52:19 +0000
-Message-ID: <73532.c712296403@nixpkgs.nixlore.dev>
-In-Reply-To: <73532@nixpkgs.nixlore.dev>
-References: <73532@nixpkgs.nixlore.dev>
+Subject: Re: systemd-udev-settle.service is overused
+Date: Wed, 21 Oct 2020 16:25:44 +0000
+Message-ID: <73095.c713697733@nixpkgs.nixlore.dev>
+In-Reply-To: <73095@nixpkgs.nixlore.dev>
+References: <73095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73532#issuecomment-712296403
-X-GitHub-Login: kennyballou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73095#issuecomment-713697733
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still having this issue with the zoom-us version 5.3.469451.0927 and the work around using `xdg-open` is not working either.
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-In the latter case, I receive the following error after my token address: "The specified location is not supported".
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-I have not tried creating a custom override for `zoom`, but I may try that later.
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
