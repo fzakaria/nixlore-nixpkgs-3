@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling dconf doesn't create /etc/dconf/db
-Date: Tue, 20 Oct 2020 02:29:18 +0000
-Message-ID: <85546.c712548311@nixpkgs.nixlore.dev>
-In-Reply-To: <85546@nixpkgs.nixlore.dev>
-References: <85546@nixpkgs.nixlore.dev>
+Subject: Re: qt5.qttools binaries are not wrapped
+Date: Thu, 22 Oct 2020 20:08:05 +0000
+Message-ID: <85306.c714732283@nixpkgs.nixlore.dev>
+In-Reply-To: <85306@nixpkgs.nixlore.dev>
+References: <85306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85546#issuecomment-712548311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85306#issuecomment-714732283
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
