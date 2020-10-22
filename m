@@ -1,15 +1,25 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitk does not run
-Date: Thu, 22 Oct 2020 19:51:37 +0000
-Message-ID: <86003.c714724127@nixpkgs.nixlore.dev>
-In-Reply-To: <86003@nixpkgs.nixlore.dev>
-References: <86003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.manticore: init at 0.3.5
+Date: Thu, 22 Oct 2020 20:20:06 +0000
+Message-ID: <85810.rc510432751@nixpkgs.nixlore.dev>
+In-Reply-To: <85810.rc510196933@nixpkgs.nixlore.dev>
+References: <85810@nixpkgs.nixlore.dev> <85810.rc510196933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86003#issuecomment-714724127
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810#discussion_r510432751
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, I can confirm that the issue still persists, even on current unstable. I [escalated this bug](https://public-inbox.org/git/20201022195033.GA29199@quasicoherent/T/#u) to the git developer mailing list.
+> diff --git a/pkgs/development/python-modules/manticore/default.nix b/pkgs/development/python-modules/manticore/default.nix
+> @@ -0,0 +1,111 @@
+> +{ lib
+> +, buildPythonPackage
+> +, capstone
+> +, crytic-compile
+> +, fetchFromGitHub
+> +, pkgs
+
+In the ``python-packages.nix``, write
+``manticore = callPackage ... { inherit (pkgs) z3; };``
