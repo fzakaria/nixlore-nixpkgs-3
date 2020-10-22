@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doc: missing for writeScriptBin etc.
-Date: Thu, 22 Oct 2020 02:31:22 +0000
-Message-ID: <85885.c714182131@nixpkgs.nixlore.dev>
-In-Reply-To: <85885@nixpkgs.nixlore.dev>
-References: <85885@nixpkgs.nixlore.dev>
+Subject: Re: initrd secrets should be per-generation
+Date: Thu, 22 Oct 2020 02:31:25 +0000
+Message-ID: <85563.c714182146@nixpkgs.nixlore.dev>
+In-Reply-To: <85563@nixpkgs.nixlore.dev>
+References: <85563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85885#issuecomment-714182131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85563#issuecomment-714182146
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
