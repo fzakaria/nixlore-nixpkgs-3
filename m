@@ -1,13 +1,13 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sia-ui: init at 1.4.3
-Date: Thu, 22 Oct 2020 19:40:10 +0000
-Message-ID: <81976.rc510411095@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2020 20:33:58 +0000
+Message-ID: <81976.rc510439997@nixpkgs.nixlore.dev>
 In-Reply-To: <81976.rc503459400@nixpkgs.nixlore.dev>
 References: <81976@nixpkgs.nixlore.dev> <81976.rc503459400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81976#discussion_r510411095
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81976#discussion_r510439997
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://sia.tech/";
 > +    license = licenses.mit;
 
-The source code is here: https://gitlab.com/NebulousLabs/Sia-UI
+Would it be too much to ask this to be build from source? Considering this is an application that deals with crypto currency...
