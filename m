@@ -1,25 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dafny: pin z3 and Boogie version
-Date: Sun, 18 Oct 2020 20:24:42 +0000
-Message-ID: <81608.rc507209079@nixpkgs.nixlore.dev>
-In-Reply-To: <81608.patch.7b7efa47e769@nixpkgs.nixlore.dev>
-References: <81608@nixpkgs.nixlore.dev> <81608.patch.7b7efa47e769@nixpkgs.nixlore.dev>
+Subject: Re: R arrow package
+Date: Thu, 22 Oct 2020 18:08:08 +0000
+Message-ID: <81761.c714666832@nixpkgs.nixlore.dev>
+In-Reply-To: <81761@nixpkgs.nixlore.dev>
+References: <81761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81608#discussion_r507209079
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81761#issuecomment-714666832
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-> @@ -326,14 +326,14 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
->  
->    Boogie = buildDotnetPackage rec {
->      baseName = "Boogie";
-> -    version = "2019-06-20";
-> -    name = "${baseName}-unstable-${version}";
-> +    version = "2.4.1";
-> +    name = "${baseName}-${version}";
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-`pname`, maybe?
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
