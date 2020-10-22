@@ -1,40 +1,23 @@
-From: "yaya1910" <yaya1910@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: API_ID_PUBLISHED_FLOOD at Telegram Desktop (api_id override?)
-Date: Wed, 14 Oct 2020 16:00:37 +0000
-Message-ID: <55271.c708499488@nixpkgs.nixlore.dev>
-In-Reply-To: <55271@nixpkgs.nixlore.dev>
-References: <55271@nixpkgs.nixlore.dev>
+Subject: Re: Creating new user during installation via configuration.nix can't log in after installation
+Date: Thu, 22 Oct 2020 02:31:20 +0000
+Message-ID: <55424.c714182124@nixpkgs.nixlore.dev>
+In-Reply-To: <55424@nixpkgs.nixlore.dev>
+References: <55424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55271#issuecomment-708499488
-X-GitHub-Login: yaya1910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55424#issuecomment-714182124
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## Issue description
-> The issue and not nixos-related solution are described here in detail: [telegramdesktop/tdesktop#4717](https://github.com/telegramdesktop/tdesktop/issues/4717)
-> 
-> The problem is an `API_ID_PUBLISHED_FLOOD` error on any login, which is caused by 'compromised' `api_id`, which AFAIK is being produced at per-user basis and not intended to be used by distro maintainers.
-> 
-> There's not much disk space and confidence to keep unstable channel constantly upgraded just because of one particular parameter.
-> 
-> I suggest implementing an override for the `tdesktop` package, which enables for users to provide their own `api_id` and `api_hash` just to comply with Telegram's terms of use.
-> 
-> ### Steps to reproduce
-> * install `tdesktop` from stable or unstable channel
-> * try logging in with your phone number
-> 
-> ## Technical details
-> Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-> results.
-> 
-> * system: `"x86_64-linux"`
-> * host os: `Linux 4.19.14, NixOS, 19.03pre166331.f9bd1533773 (Koi)`
-> * multi-user?: `yes`
-> * sandbox: `yes`
-> * version: `nix-env (Nix) 2.2`
-> * channels(root): `"nixos-18.09.1922.97e0d53d669, nixpkgs-19.03pre166331.f9bd1533773"`
-> * nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-I just had this issue occur to me. Where can I get the 'tdesktop' please? Thank you.
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
