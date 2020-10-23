@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whitebophir: init at 1.7.0 (package and service)
-Date: Fri, 23 Oct 2020 12:27:04 +0000
-Message-ID: <85842.rc510847678@nixpkgs.nixlore.dev>
-In-Reply-To: <85842.rc430678532@nixpkgs.nixlore.dev>
-References: <85842@nixpkgs.nixlore.dev> <85842.rc430678532@nixpkgs.nixlore.dev>
+Subject: Re: The glibc locale patch breaks `localedef --list` (and possibly other tools)
+Date: Fri, 23 Oct 2020 14:59:28 +0000
+Message-ID: <85819.c715395337@nixpkgs.nixlore.dev>
+In-Reply-To: <85819@nixpkgs.nixlore.dev>
+References: <85819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85842#discussion_r510847678
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85819#issuecomment-715395337
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/whitebophir.nix b/nixos/modules/services/web-apps/whitebophir.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +        description = ''
-> +          If enabled, start the online collaborative whiteboard server
-> +          whitebophir. Persistent state will be maintained under
-> +          <filename>/var/lib/whitebophir</filename>.
-> +        '';
-> +      };
-> +
-> +      package = mkOption {
-
-Overlays still take care of this, but please feel free to keep the option if you find it valuable. As you mentioned it is a fairly common option :+1:
+This is still an issue IMO.
