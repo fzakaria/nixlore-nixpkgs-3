@@ -1,31 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forked-daapd: init at 27.2
-Date: Fri, 23 Oct 2020 03:19:07 +0000
-Message-ID: <85550.rc510571422@nixpkgs.nixlore.dev>
-In-Reply-To: <85550.rc502773240@nixpkgs.nixlore.dev>
-References: <85550@nixpkgs.nixlore.dev> <85550.rc502773240@nixpkgs.nixlore.dev>
+Subject: Re: Adding a host to the `serverAliases` does not cause a refetch of the let's encrypt certificate.
+Date: Fri, 23 Oct 2020 16:18:09 +0000
+Message-ID: <85437.c715439950@nixpkgs.nixlore.dev>
+In-Reply-To: <85437@nixpkgs.nixlore.dev>
+References: <85437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85550#discussion_r510571422
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85437#issuecomment-715439950
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/forked-daapd/default.nix b/pkgs/servers/forked-daapd/default.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +  spotifySupport ? false, libspotify ? null
-> +}:
-> +
-> +let
-> +  version = "27.2";
-> +  name = "forked-daapd";
-> +in stdenv.mkDerivation {
-> +  inherit name;
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
 
-It also needs to be a recursive attrset:
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
 
-```
-stdenv.mkDerivation rec {
-```
+The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
