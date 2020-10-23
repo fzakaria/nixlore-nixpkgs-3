@@ -1,17 +1,18 @@
-From: "maksar" <maksar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruby: export generic builder
-Date: Thu, 15 Oct 2020 10:48:49 +0000
-Message-ID: <55636.c709162467@nixpkgs.nixlore.dev>
-In-Reply-To: <55636@nixpkgs.nixlore.dev>
-References: <55636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar-scanner-bin: init at 3.3.0.1492
+Date: Fri, 23 Oct 2020 13:21:16 +0000
+Message-ID: <55558.c715336908@nixpkgs.nixlore.dev>
+In-Reply-To: <55558@nixpkgs.nixlore.dev>
+References: <55558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55636#issuecomment-709162467
-X-GitHub-Login: maksar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55558#issuecomment-715336908
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> because I don't have lots of dedicated computer volunteer time and so I couldn't support it
+Result of `nixpkgs-review pr 55558` [1](https://github.com/Mic92/nixpkgs-review)
 
-Got it ;) Maybe I'll continue a bit later. Will use your fork, thanks.
+  1 package built:
+- sonar-scanner-bin
