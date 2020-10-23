@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: System sound and pop-up notifications broken on 20.03 Beta
-Date: Fri, 23 Oct 2020 06:11:58 +0000
-Message-ID: <85559.c714937788@nixpkgs.nixlore.dev>
-In-Reply-To: <85559@nixpkgs.nixlore.dev>
-References: <85559@nixpkgs.nixlore.dev>
+Subject: Re: package request: hastebin server (`haste-server`)
+Date: Fri, 23 Oct 2020 11:00:45 +0000
+Message-ID: <86042.c715270603@nixpkgs.nixlore.dev>
+In-Reply-To: <86042@nixpkgs.nixlore.dev>
+References: <86042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85559#issuecomment-714937788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86042#issuecomment-715270603
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
