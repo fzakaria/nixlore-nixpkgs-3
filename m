@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keeweb: init at 1.15.7
-Date: Tue, 20 Oct 2020 17:44:56 +0000
-Message-ID: <88921.merged.1603215896@nixpkgs.nixlore.dev>
-In-Reply-To: <88921@nixpkgs.nixlore.dev>
-References: <88921@nixpkgs.nixlore.dev>
+Subject: Re: bump mongodb-compass from 1.17 -> 1.21 (crashes on nixos-unstable)
+Date: Fri, 23 Oct 2020 09:14:54 +0000
+Message-ID: <88971.c715214066@nixpkgs.nixlore.dev>
+In-Reply-To: <88971@nixpkgs.nixlore.dev>
+References: <88971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88921
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88971#issuecomment-715214066
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72ac8255dc57c8a58108351f0d0c2d0b33263183.
+PR #98198 closes this issue.
