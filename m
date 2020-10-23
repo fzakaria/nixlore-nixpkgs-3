@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suggestion: add an aarch64 channel
-Date: Wed, 21 Oct 2020 17:23:40 +0000
-Message-ID: <83049.c713731964@nixpkgs.nixlore.dev>
-In-Reply-To: <83049@nixpkgs.nixlore.dev>
-References: <83049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: init at 0.132.0
+Date: Fri, 23 Oct 2020 06:33:21 +0000
+Message-ID: <82986.closed.1603434801@nixpkgs.nixlore.dev>
+In-Reply-To: <82986@nixpkgs.nixlore.dev>
+References: <82986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83049#issuecomment-713731964
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82986
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should just add some aarch64 tests to those tested for `nixos-unstable` updates.
+Closed without merging.
