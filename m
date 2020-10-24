@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash vs bashInteractive not discoverable
-Date: Sun, 18 Oct 2020 12:43:00 +0000
-Message-ID: <59209.c711162635@nixpkgs.nixlore.dev>
-In-Reply-To: <59209@nixpkgs.nixlore.dev>
-References: <59209@nixpkgs.nixlore.dev>
+Subject: Re: Add mirror for Flash Player plugin files
+Date: Sat, 24 Oct 2020 01:34:44 +0000
+Message-ID: <59276.c715652670@nixpkgs.nixlore.dev>
+In-Reply-To: <59276@nixpkgs.nixlore.dev>
+References: <59276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59209#issuecomment-711162635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59276#issuecomment-715652670
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
