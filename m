@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-zwave: built version is too specific
-Date: Sat, 24 Oct 2020 19:47:39 +0000
-Message-ID: <86125.c716045929@nixpkgs.nixlore.dev>
-In-Reply-To: <86125@nixpkgs.nixlore.dev>
-References: <86125@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option: --help fails to open the existing man page
+Date: Sat, 24 Oct 2020 23:00:49 +0000
+Message-ID: <86120.c716066201@nixpkgs.nixlore.dev>
+In-Reply-To: <86120@nixpkgs.nixlore.dev>
+References: <86120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86125#issuecomment-716045929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86120#issuecomment-716066201
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
