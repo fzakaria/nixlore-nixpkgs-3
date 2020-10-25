@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option: --help fails to open the existing man page
-Date: Sat, 24 Oct 2020 23:00:49 +0000
-Message-ID: <86120.c716066201@nixpkgs.nixlore.dev>
-In-Reply-To: <86120@nixpkgs.nixlore.dev>
-References: <86120@nixpkgs.nixlore.dev>
+Subject: Re: How to build own build of package
+Date: Sun, 25 Oct 2020 01:00:49 +0000
+Message-ID: <86149.c716076691@nixpkgs.nixlore.dev>
+In-Reply-To: <86149@nixpkgs.nixlore.dev>
+References: <86149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86120#issuecomment-716066201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86149#issuecomment-716076691
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
