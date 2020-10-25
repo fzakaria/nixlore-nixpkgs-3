@@ -1,33 +1,18 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve callPackage error message!
-Date: Tue, 13 Oct 2020 16:47:36 +0000
-Message-ID: <79877.c707872863@nixpkgs.nixlore.dev>
-In-Reply-To: <79877@nixpkgs.nixlore.dev>
-References: <79877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncoid: automatically setup privilege delegation
+Date: Sun, 25 Oct 2020 14:40:31 +0000
+Message-ID: <79759.c716158919@nixpkgs.nixlore.dev>
+In-Reply-To: <79759@nixpkgs.nixlore.dev>
+References: <79759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-707872863
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79759#issuecomment-716158919
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So let’s get rid of the generic levenshtein function in this PR and only
-add the specialized version for now, it seems like this was the only
-objection left.
+Result of `nixpkgs-review pr 79759` [1](https://github.com/Mic92/nixpkgs-review)
 
-On Sat, Oct 10, 2020 at 12:17 AM Silvan Mosberger <notifications@github.com>
-wrote:
-
-> I wouldn't mind this being merged, though I might continue my attempt at
-> implementing this in Nix directly soon, which then would make this PR
-> redundant.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-706420403>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAYB5ZQVTCVKXVDZALGQGILSJ6DV5ANCNFSM4KTNQRHQ>
-> .
->
+  1 package blacklisted:
+- tests.nixos-functions.nixos-test
