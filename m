@@ -1,15 +1,15 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils override withAllTargets does not work
-Date: Sat, 24 Oct 2020 18:13:43 +0000
-Message-ID: <82792.c716033694@nixpkgs.nixlore.dev>
-In-Reply-To: <82792@nixpkgs.nixlore.dev>
-References: <82792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xfce4-netload-plugin wrong decription patch
+Date: Sun, 25 Oct 2020 14:41:23 +0000
+Message-ID: <82818.merged.1603636883@nixpkgs.nixlore.dev>
+In-Reply-To: <82818@nixpkgs.nixlore.dev>
+References: <82818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82792#issuecomment-716033694
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82818
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe i am completely wrong about this, but I think since this works with `enableShared = false` the issue most likely comes from [here](https://github.com/NixOS/nixpkgs/blob/ec352ccff6be1f03fa07a1452d4781cd51966008/pkgs/development/tools/misc/binutils/default.nix#L140).
+Merged into master as e8268c7627229a100e8442b69ea8b31e95cabf39.
