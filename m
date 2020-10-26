@@ -1,15 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: readline does not install pkgconfig files.
-Date: Thu, 22 Oct 2020 08:02:03 +0000
-Message-ID: <61750.c714310017@nixpkgs.nixlore.dev>
-In-Reply-To: <61750@nixpkgs.nixlore.dev>
-References: <61750@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pi-hole
+Date: Mon, 26 Oct 2020 12:52:59 +0000
+Message-ID: <61617.c716526126@nixpkgs.nixlore.dev>
+In-Reply-To: <61617@nixpkgs.nixlore.dev>
+References: <61617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61750#issuecomment-714310017
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61617#issuecomment-716526126
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`readline80` is the only version of `readline` that contains the `readline.pc` file.
+@nuxeh Have you had a chance to create a branch for your work?
