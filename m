@@ -1,17 +1,29 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "bundle359" <bundle359@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Documentation fix: installing-pxe.xml now has a bullet list
-Date: Sun, 25 Oct 2020 15:05:07 +0000
-Message-ID: <64254.r516368080@nixpkgs.nixlore.dev>
-In-Reply-To: <64254@nixpkgs.nixlore.dev>
-References: <64254@nixpkgs.nixlore.dev>
+Subject: Re: Plex can't utilize hardware acceleration
+Date: Mon, 26 Oct 2020 13:35:53 +0000
+Message-ID: <64098.c716549935@nixpkgs.nixlore.dev>
+In-Reply-To: <64098@nixpkgs.nixlore.dev>
+References: <64098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64254#pullrequestreview-516368080
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64098#issuecomment-716549935
+X-GitHub-Login: bundle359
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Also not seeing hardware acceleration using plex. I'm using the configuration below
 
-Ahh XML syntax errors . . . looking forward to [RFC 72](https://github.com/NixOS/rfcs/pull/72)!
+```
+  hardware.opengl = {
+    driSupport32Bit = true;
+    extraPackages = with pkgs; [ vaapiIntel libvdpau-va-gl vaapiVdpau intel-ocl ];
+    extraPackages32 = with pkgs.pkgsi686Linux; [ libva vaapiIntel libvdpau-va-gl vaapiVdpau ];
+  };
+  services.plex = {
+    enable = true;
+    openFirewall = true;
+  };
+```
+
+I have a 970gtx which should be capable of NVENC
