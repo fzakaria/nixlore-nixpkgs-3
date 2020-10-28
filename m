@@ -1,19 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "JeffreyBenjaminBrown" <JeffreyBenjaminBrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [WIP]: NixOS: (Jack / Pro) Audio Infrastructure
-Date: Wed, 28 Oct 2020 16:35:50 +0000
-Message-ID: <71283.c718056907@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2020 16:41:45 +0000
+Message-ID: <71283.c718060536@nixpkgs.nixlore.dev>
 In-Reply-To: <71283@nixpkgs.nixlore.dev>
 References: <71283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71283#issuecomment-718056907
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71283#issuecomment-718060536
+X-GitHub-Login: JeffreyBenjaminBrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JeffreyBenjaminBrown 
+> `pasuspender qjackctl` ... should stop PulseAudio, and restart it as soon as qjackctl is stopped.
 
->  I have to switch between PulseAudio to JACK manually by starting and stopping QjackCtl, which application I open manually each time I boot. I don't know if that's optimal but it works.
-
-Have you ever tried starting QjackCtl as `pasuspender qjackctl`? It should stop PulseAudio, and restart it as soon as qjackctl is stopped.
+That's already what happens. I launch `qjackctl` from KDE's launcher in the corner, and nothing changes until I press play on QJackCtl, at which point JACK is on and PulseAudio is off, and then when I stop QJackCtl the reverse happens.
