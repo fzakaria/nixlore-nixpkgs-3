@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-staging: a release set for the staging branch
-Date: Mon, 26 Oct 2020 07:38:20 +0000
-Message-ID: <43618.c716368661@nixpkgs.nixlore.dev>
-In-Reply-To: <43618@nixpkgs.nixlore.dev>
-References: <43618@nixpkgs.nixlore.dev>
+Subject: Re: Plasma Wayland
+Date: Wed, 28 Oct 2020 21:14:11 +0000
+Message-ID: <43757.c718212451@nixpkgs.nixlore.dev>
+In-Reply-To: <43757@nixpkgs.nixlore.dev>
+References: <43757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43618#issuecomment-716368661
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43757#issuecomment-718212451
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/fixing-the-staging-staging-next-workflow/9643/2
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
