@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedpkg: fix build
-Date: Sun, 25 Oct 2020 14:57:44 +0000
-Message-ID: <69128.closed.1603637864@nixpkgs.nixlore.dev>
-In-Reply-To: <69128@nixpkgs.nixlore.dev>
-References: <69128@nixpkgs.nixlore.dev>
+Subject: Re: Emoji Fonts Crash st
+Date: Wed, 28 Oct 2020 04:25:51 +0000
+Message-ID: <69073.c717687098@nixpkgs.nixlore.dev>
+In-Reply-To: <69073@nixpkgs.nixlore.dev>
+References: <69073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69128
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69073#issuecomment-717687098
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
