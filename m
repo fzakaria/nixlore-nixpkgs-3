@@ -1,27 +1,15 @@
-From: "flyfloh" <flyfloh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forked-daapd: init at 27.2
-Date: Sun, 25 Oct 2020 14:51:08 +0000
-Message-ID: <85550.rc511606898@nixpkgs.nixlore.dev>
-In-Reply-To: <85550.rc502773240@nixpkgs.nixlore.dev>
-References: <85550@nixpkgs.nixlore.dev> <85550.rc502773240@nixpkgs.nixlore.dev>
+Subject: Re: elixir's setupHook causes compiler to emit warnings for all code
+Date: Wed, 28 Oct 2020 21:14:15 +0000
+Message-ID: <85265.c718212487@nixpkgs.nixlore.dev>
+In-Reply-To: <85265@nixpkgs.nixlore.dev>
+References: <85265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85550#discussion_r511606898
-X-GitHub-Login: flyfloh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85265#issuecomment-718212487
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/forked-daapd/default.nix b/pkgs/servers/forked-daapd/default.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +  spotifySupport ? false, libspotify ? null
-> +}:
-> +
-> +let
-> +  version = "27.2";
-> +  name = "forked-daapd";
-> +in stdenv.mkDerivation {
-> +  inherit name;
-
-Thanks. That works.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
