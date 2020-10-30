@@ -1,18 +1,30 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ninja: make reproducible
-Date: Thu, 29 Oct 2020 12:32:19 +0000
-Message-ID: <55421.c718722521@nixpkgs.nixlore.dev>
-In-Reply-To: <55421@nixpkgs.nixlore.dev>
-References: <55421@nixpkgs.nixlore.dev>
+Subject: Re: NIX_PATH is polluted when setting nix.nixPath
+Date: Fri, 30 Oct 2020 17:38:52 +0000
+Message-ID: <55273.c719697278@nixpkgs.nixlore.dev>
+In-Reply-To: <55273@nixpkgs.nixlore.dev>
+References: <55273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55421#issuecomment-718722521
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55273#issuecomment-719697278
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 12:29 <qyliss> gchristensen: do you still agree with https://github.com/NixOS/nixpkgs/pull/55421#issuecomment-461623918, considering it's been over a year and 2 of the 20 broken packages on r13y.com are Nix and the Nix manual?
-> 12:29 <qyliss> *NixOS manual
-> 12:30 <gchristensen> well...yes, because the IDs are really bad. I'd rather a build-time test that looks for bad IDs and fails
-> 12:30 <gchristensen> following the principle of https://www.w3.org/Provider/Style/URI
+Hmm, I may have misunderstood your issue I'm sorry.
+
+The ability to explicitly set exactly what NIX_PATH ends up as.. seems like a reasonable offering! :smile_cat: 
+
+If I understand the problem is that now NIX_PATH gets values both when setting `nix.nixPath` explicitly as well as when `nix.nixPath` is empty.
+
+It seems fixing this is straightforward enough, the question is what is the desired/expected behavior.
+I guess at this point I'd suggest leaving the current behavior to avoid more breakage, but would be good to have an intentional decision here.
+
+And the documentation should likely clarify either way :).
+
+Also, sorry any of this broke things for you!
+
+---
+
+Thoughts? :)
