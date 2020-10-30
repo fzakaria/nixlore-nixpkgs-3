@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/acme: force-renewing certificates is unreasonably difficult
-Date: Fri, 30 Oct 2020 06:39:21 +0000
-Message-ID: <81634.c719290789@nixpkgs.nixlore.dev>
-In-Reply-To: <81634@nixpkgs.nixlore.dev>
-References: <81634@nixpkgs.nixlore.dev>
+Subject: Re: meta.timeout has no effect with nix-build
+Date: Fri, 30 Oct 2020 06:39:25 +0000
+Message-ID: <81963.c719290890@nixpkgs.nixlore.dev>
+In-Reply-To: <81963@nixpkgs.nixlore.dev>
+References: <81963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81634#issuecomment-719290789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81963#issuecomment-719290890
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
