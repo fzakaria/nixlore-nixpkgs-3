@@ -1,20 +1,33 @@
-From: "raphant" <raphant@users.noreply.github.com>
+From: "insaner" <insaner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
-Date: Sat, 03 Oct 2020 19:01:55 +0000
-Message-ID: <44307.c703150393@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2020 10:53:29 +0000
+Message-ID: <44307.c719483661@nixpkgs.nixlore.dev>
 In-Reply-To: <44307@nixpkgs.nixlore.dev>
 References: <44307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307#issuecomment-703150393
-X-GitHub-Login: raphant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307#issuecomment-719483661
+X-GitHub-Login: insaner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happened to me after I updated Teamviewer.
-I was able to get Teamviewer working using `systemctl daemon-reload` followed by `systemctl restart teamviewerd`.
-The PID error still persisted in the logs even though Teamviewer worked.
+Found this issue via a search when facing the same issue on Fedora 30 x86_64.
 
-5.7.17-2-MANJARO KDE
-Teamviewer v15.10.5
+Solution for me was to edit `/etc/systemd/system/teamviewerd.service` and **comment out** the line that says:
+
+`PIDFile = /run/teamviewerd.pid` 
+
+So it reads:
+
+`# PIDFile = /run/teamviewerd.pid`
+
+(or whatever `PIDFile` it specifies)
+
+then run:
+
+```
+systemctl daemon-reload
+systemctl start teamviewerd
+systemctl status teamviewerd
+```
