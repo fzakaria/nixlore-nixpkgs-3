@@ -1,15 +1,15 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages will no longer build with Inkscape 1.0
-Date: Mon, 19 Oct 2020 20:21:39 +0000
-Message-ID: <86930.c712419778@nixpkgs.nixlore.dev>
-In-Reply-To: <86930@nixpkgs.nixlore.dev>
-References: <86930@nixpkgs.nixlore.dev>
+Subject: Re: libguestfs-with-appliance does a build while it can wrap
+Date: Fri, 30 Oct 2020 17:25:15 +0000
+Message-ID: <86633.c719688804@nixpkgs.nixlore.dev>
+In-Reply-To: <86633@nixpkgs.nixlore.dev>
+References: <86633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86930#issuecomment-712419778
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86633#issuecomment-719688804
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`plata-theme` seems to build fine at least since 0.9.7, so I think it can be checked off.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
