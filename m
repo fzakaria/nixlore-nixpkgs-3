@@ -1,18 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Rudimentary documentation for Subversion-inside-Apache HTTP.
-Date: Fri, 30 Oct 2020 15:33:45 +0000
-Message-ID: <78168.c719624018@nixpkgs.nixlore.dev>
-In-Reply-To: <78168@nixpkgs.nixlore.dev>
-References: <78168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add hledger-web service/ module
+Date: Fri, 30 Oct 2020 15:59:47 +0000
+Message-ID: <78096.rc515205267@nixpkgs.nixlore.dev>
+In-Reply-To: <78096.rc376331881@nixpkgs.nixlore.dev>
+References: <78096@nixpkgs.nixlore.dev> <78096.rc376331881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78168#issuecomment-719624018
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78096#discussion_r515205267
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mikesperber you're very right. I'll review this again, familiarize myself with the documentation format, and merge it in the next few days. I'm very sorry for the delay.
+> diff --git a/nixos/modules/services/web-apps/hledger-web.nix b/nixos/modules/services/web-apps/hledger-web.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +      description = ''
+> +        Port to listen on.
+> +      '';
+> +    };
+> +
+> +    capabilities = mkOption {
+> +      type = types.commas;
+> +      default = "view,add";
 
-Maybe @Ma27 could find a few spare minutes to help me out by looking for any documentation format issues.
-Maybe @davidak could find a few spare minutes to look over the wording and see if there are any suggestions.
+removed the add capability
