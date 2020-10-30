@@ -1,17 +1,15 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ring was renamed to Jami
-Date: Wed, 28 Oct 2020 19:59:17 +0000
-Message-ID: <64009.c718174741@nixpkgs.nixlore.dev>
-In-Reply-To: <64009@nixpkgs.nixlore.dev>
-References: <64009@nixpkgs.nixlore.dev>
+Subject: Re: PYTHONPATH handling in neovim breaks YouCompleteMe
+Date: Fri, 30 Oct 2020 23:51:45 +0000
+Message-ID: <64048.c719848473@nixpkgs.nixlore.dev>
+In-Reply-To: <64048@nixpkgs.nixlore.dev>
+References: <64048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64009#issuecomment-718174741
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64048#issuecomment-719848473
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant to me, too
-
-See #83411
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
