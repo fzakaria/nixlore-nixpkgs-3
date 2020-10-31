@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libguestfs-with-appliance does a build while it can wrap
-Date: Fri, 30 Oct 2020 17:25:15 +0000
-Message-ID: <86633.c719688804@nixpkgs.nixlore.dev>
-In-Reply-To: <86633@nixpkgs.nixlore.dev>
-References: <86633@nixpkgs.nixlore.dev>
+Subject: Re: request: GitQlient
+Date: Sat, 31 Oct 2020 02:39:27 +0000
+Message-ID: <86702.c719872049@nixpkgs.nixlore.dev>
+In-Reply-To: <86702@nixpkgs.nixlore.dev>
+References: <86702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86633#issuecomment-719688804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86702#issuecomment-719872049
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
