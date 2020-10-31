@@ -1,23 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QSql drivers missing
-Date: Fri, 02 Oct 2020 13:51:12 +0000
-Message-ID: <66547.c702745887@nixpkgs.nixlore.dev>
-In-Reply-To: <66547@nixpkgs.nixlore.dev>
-References: <66547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autogen: fix build reproducibility issues
+Date: Sat, 31 Oct 2020 07:45:36 +0000
+Message-ID: <66552.c719898730@nixpkgs.nixlore.dev>
+In-Reply-To: <66552@nixpkgs.nixlore.dev>
+References: <66552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66547#issuecomment-702745887
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66552#issuecomment-719898730
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
-
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+I think it would be great to fix this reproducibility issue. Am I correct that the tar issue was fixed in autogen 5.18.14 so that patch is no longer needed?
+https://salsa.debian.org/debian/autogen/-/commit/e430285604ad57ab7fcde89369727864c7ff6355#4481a1b92971c5a17cc30bdc3c5c120f22a2e8f5
+If so, then I think the timeout configure flag alone will make this reproducible!
