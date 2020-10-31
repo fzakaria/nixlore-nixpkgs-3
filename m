@@ -1,20 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-tweak: init at 20.10.0
-Date: Fri, 30 Oct 2020 23:27:52 +0000
-Message-ID: <85955.c719843152@nixpkgs.nixlore.dev>
-In-Reply-To: <85955@nixpkgs.nixlore.dev>
-References: <85955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p7zip: remove non-free RAR support
+Date: Sat, 31 Oct 2020 05:39:49 +0000
+Message-ID: <85780.c719888347@nixpkgs.nixlore.dev>
+In-Reply-To: <85780@nixpkgs.nixlore.dev>
+References: <85780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85955#issuecomment-719843152
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85780#issuecomment-719888347
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mkg20001 I tried on mate in a VM, and on i3wm where I believe I have nothing installed that is related to mate.
-> Anyway, I don't see why someone who is not using mate would use mate-tweak.
+The license of the relevant code is non‐free (see the Fedora wiki page I linked in the original post for corroboration; Debian also regards it as non‐free), but the package was marked as free; the two possible resolutions were to adjust the license of the package, or to remove the non‐free functionality. I adopted for the latter, as I prefer to run free software and it is the approach adopted by the other distributions I checked. #85782 later reintroduced the functionality behind an option, so you can still use it if you wish (though as p7zip has been essentially unmaintained for years and had multiple unaddressed security vulnerabilities at the time of this PR, I would advise against it).
 
-It's not to cater to people not using mate, it is simply improper packaging as @mkg20001 mentioned. In nixos we don't have FHS `/usr` so gsettings-schemas are not installed globally. If you don't add the packages that have them in `buildInputs` for `wrapGAppsHook` everything will be broken. 
-
-I've actually just investigated why this happens, https://github.com/ubuntu-mate/mate-tweak/blob/f001d41fca81d80a5b9ca27a113696634a16c290/mate-tweak#L992, I'm using plank so I trigger this code. Several other places need this key so we need to add it to buildInputs. I would check if other code is needing a schema that isn't in buildInputs by checking `self.get_string(` in the code.
+There is no suggestion that nixpkgs itself is or was in violation of the license (beyond previously misrepresenting it); nixpkgs has plenty of packages marked as `unfree` or `unfreeRedistributable` that pose no legal issue. Please let me know if you need anything more about software licensing explained, though I likely won’t bother if you keep up the pejoratives.
