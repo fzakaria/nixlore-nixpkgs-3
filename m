@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AIDungeon 2
-Date: Wed, 28 Oct 2020 21:14:14 +0000
-Message-ID: <75431.c718212474@nixpkgs.nixlore.dev>
-In-Reply-To: <75431@nixpkgs.nixlore.dev>
-References: <75431@nixpkgs.nixlore.dev>
+Subject: Re: Undeprecate networking.useDHCP
+Date: Sat, 31 Oct 2020 04:45:49 +0000
+Message-ID: <75515.c719884044@nixpkgs.nixlore.dev>
+In-Reply-To: <75515@nixpkgs.nixlore.dev>
+References: <75515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75431#issuecomment-718212474
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75515#issuecomment-719884044
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@fpletz When you mention network manager, are you saying that the global `useDHCP = true` isn't needed when network manager is used?
