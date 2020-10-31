@@ -1,15 +1,15 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PYTHONPATH is not available in environment when using python.buildEnv or python.withPackages
-Date: Sat, 17 Oct 2020 05:03:41 +0000
-Message-ID: <61144.c710750466@nixpkgs.nixlore.dev>
-In-Reply-To: <61144@nixpkgs.nixlore.dev>
-References: <61144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scopes: init
+Date: Sat, 31 Oct 2020 17:00:05 +0000
+Message-ID: <61209.c719960218@nixpkgs.nixlore.dev>
+In-Reply-To: <61209@nixpkgs.nixlore.dev>
+References: <61209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61144#issuecomment-710750466
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61209#issuecomment-719960218
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is important to my use case.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
