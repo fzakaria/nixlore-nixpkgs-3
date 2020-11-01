@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtc,python.pkgs.libfdt: drop python buildInput
-Date: Sun, 25 Oct 2020 14:55:53 +0000
-Message-ID: <72744.merged.1603637753@nixpkgs.nixlore.dev>
-In-Reply-To: <72744@nixpkgs.nixlore.dev>
-References: <72744@nixpkgs.nixlore.dev>
+Subject: Re: NixOS manual: Running Tests example fails
+Date: Sun, 01 Nov 2020 23:30:35 +0000
+Message-ID: <72902.c720169244@nixpkgs.nixlore.dev>
+In-Reply-To: <72902@nixpkgs.nixlore.dev>
+References: <72902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72744
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72902#issuecomment-720169244
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f20b89d1d412d7aac217ab81d20a81ceca3264e2.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
