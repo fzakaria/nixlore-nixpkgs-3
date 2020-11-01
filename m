@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: network-setup.service failed during boot with RTNETLINK answers: Network is down
-Date: Sun, 01 Nov 2020 15:27:03 +0000
-Message-ID: <86711.c720105758@nixpkgs.nixlore.dev>
-In-Reply-To: <86711@nixpkgs.nixlore.dev>
-References: <86711@nixpkgs.nixlore.dev>
+Subject: Re: gnome-keyring module not unlocking login keyring on Plasma
+Date: Sun, 01 Nov 2020 16:26:59 +0000
+Message-ID: <86884.c720114169@nixpkgs.nixlore.dev>
+In-Reply-To: <86884@nixpkgs.nixlore.dev>
+References: <86884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86711#issuecomment-720105758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86884#issuecomment-720114169
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
