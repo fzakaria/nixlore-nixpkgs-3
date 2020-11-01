@@ -1,15 +1,17 @@
-From: "jmercouris" <jmercouris@users.noreply.github.com>
+From: "dm17" <dm17@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt applications fail due to xcb plugin mismatch
-Date: Wed, 28 Oct 2020 11:02:58 +0000
-Message-ID: <24256.c717858779@nixpkgs.nixlore.dev>
-In-Reply-To: <24256@nixpkgs.nixlore.dev>
-References: <24256@nixpkgs.nixlore.dev>
+Subject: Re: Can I replace systemd with OpenRC or runit on NixOS?
+Date: Sun, 01 Nov 2020 13:56:45 +0000
+Message-ID: <24346.c720092646@nixpkgs.nixlore.dev>
+In-Reply-To: <24346@nixpkgs.nixlore.dev>
+References: <24346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24256#issuecomment-717858779
-X-GitHub-Login: jmercouris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24346#issuecomment-720092646
+X-GitHub-Login: dm17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just upgraded to 20.09 and am running into this issue with my KDE applications. How to fix?
+> I moved to gentoo a few months ago. I am grateful for freedom and customization options it gives me.
+
+@crocket How do you do reproducibility on it? Darch (godarch.com)? Figure it is OK to ask you since this thread is closed :)
