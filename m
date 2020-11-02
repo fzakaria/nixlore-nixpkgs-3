@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS manual: Running Tests example fails
-Date: Sun, 01 Nov 2020 23:30:35 +0000
-Message-ID: <72902.c720169244@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2020 01:02:01 +0000
+Message-ID: <72902.c720184790@nixpkgs.nixlore.dev>
 In-Reply-To: <72902@nixpkgs.nixlore.dev>
 References: <72902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72902#issuecomment-720169244
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72902#issuecomment-720184790
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@alexfmpe i might had a virtualbox VM running.
