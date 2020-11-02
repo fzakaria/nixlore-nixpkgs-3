@@ -1,17 +1,15 @@
-From: "mwilsoncoding" <mwilsoncoding@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: utsushi fails to scan with ES-60W
-Date: Mon, 02 Nov 2020 14:54:11 +0000
-Message-ID: <71070.c720520510@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2020 21:27:33 +0000
+Message-ID: <71070.c720734348@nixpkgs.nixlore.dev>
 In-Reply-To: <71070@nixpkgs.nixlore.dev>
 References: <71070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71070#issuecomment-720520510
-X-GitHub-Login: mwilsoncoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71070#issuecomment-720734348
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welp- I looked into contacting Epson proper, but according to [the product support page](https://epson.com/Support/Scanners/WorkForce-Series/Epson-WorkForce-DS-40/s/SPT_B11B225201?review-filter=Linux):
-
->**Important**: Epson does not provide support for Linux drivers.
+IIRC Olaf Meeuwissen, the maintainer of the utsushi community repo, stated that he successfully got in touch with epson for a couple of issues in utsushi
