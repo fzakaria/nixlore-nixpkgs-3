@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimUtils: customize accepts alternate {g}vimExecutable value
-Date: Sun, 01 Nov 2020 23:01:42 +0000
-Message-ID: <87639.c720165529@nixpkgs.nixlore.dev>
-In-Reply-To: <87639@nixpkgs.nixlore.dev>
-References: <87639@nixpkgs.nixlore.dev>
+Subject: Re: module request: keycloak
+Date: Tue, 03 Nov 2020 17:31:20 +0000
+Message-ID: <87673.closed.1604424680@nixpkgs.nixlore.dev>
+In-Reply-To: <87673@nixpkgs.nixlore.dev>
+References: <87673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87639#issuecomment-720165529
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87673
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-totally forgot about dealing with the 20.09 release.
+Closed.
