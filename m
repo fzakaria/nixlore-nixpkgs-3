@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elixir's setupHook causes compiler to emit warnings for all code
-Date: Wed, 28 Oct 2020 21:14:15 +0000
-Message-ID: <85265.c718212487@nixpkgs.nixlore.dev>
-In-Reply-To: <85265@nixpkgs.nixlore.dev>
-References: <85265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix: ulauncher paths finding
+Date: Tue, 03 Nov 2020 03:35:42 +0000
+Message-ID: <85350.c720886835@nixpkgs.nixlore.dev>
+In-Reply-To: <85350@nixpkgs.nixlore.dev>
+References: <85350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85265#issuecomment-718212487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85350#issuecomment-720886835
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
