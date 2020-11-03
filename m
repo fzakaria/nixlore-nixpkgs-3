@@ -1,15 +1,22 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-mfa: init at v0.0.12
-Date: Fri, 30 Oct 2020 16:36:09 +0000
-Message-ID: <80686.c719660318@nixpkgs.nixlore.dev>
-In-Reply-To: <80686@nixpkgs.nixlore.dev>
-References: <80686@nixpkgs.nixlore.dev>
+Subject: Re: Kitty does not start more
+Date: Tue, 03 Nov 2020 11:52:55 +0000
+Message-ID: <80936.c721071045@nixpkgs.nixlore.dev>
+In-Reply-To: <80936@nixpkgs.nixlore.dev>
+References: <80936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80686#issuecomment-719660318
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-721071045
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i would use this.
+I'm experiencing this with Julia / Makie.jl as well.
+
+```
+using ModernGL, GLFW
+window = GLFW.Window(resolution = (10, 10), major = 3, minor = 3, visible = false, focus = false)
+```
+
+Edit: to be precise, I get ` GLFWError (API_UNAVAILABLE): GLX: No GLXFBConfigs returned`
