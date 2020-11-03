@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vvs-" <vvs-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python test driver does not handle incomplete shell syntax
-Date: Sat, 31 Oct 2020 18:35:51 +0000
-Message-ID: <73141.c719971374@nixpkgs.nixlore.dev>
-In-Reply-To: <73141@nixpkgs.nixlore.dev>
-References: <73141@nixpkgs.nixlore.dev>
+Subject: Re: Lean can't be built on i686
+Date: Tue, 03 Nov 2020 19:54:10 +0000
+Message-ID: <73493.c721342752@nixpkgs.nixlore.dev>
+In-Reply-To: <73493@nixpkgs.nixlore.dev>
+References: <73493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73141#issuecomment-719971374
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73493#issuecomment-721342752
+X-GitHub-Login: vvs-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still an issue for me.
+Builds without override on 20.09.
