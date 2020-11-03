@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Frappe Books (looking for maintainer)
-Date: Tue, 03 Nov 2020 03:35:52 +0000
-Message-ID: <87160.c720886875@nixpkgs.nixlore.dev>
-In-Reply-To: <87160@nixpkgs.nixlore.dev>
-References: <87160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnijfilter-common: add generic build method for Canon printer drivers (help needed)
+Date: Tue, 03 Nov 2020 13:59:12 +0000
+Message-ID: <87083.c721132260@nixpkgs.nixlore.dev>
+In-Reply-To: <87083@nixpkgs.nixlore.dev>
+References: <87083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87160#issuecomment-720886875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87083#issuecomment-721132260
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
