@@ -1,15 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SrTobi" <SrTobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to override "disabled" attribute with overridePythonAttrs
-Date: Tue, 03 Nov 2020 13:33:56 +0000
-Message-ID: <48663.c721118066@nixpkgs.nixlore.dev>
-In-Reply-To: <48663@nixpkgs.nixlore.dev>
-References: <48663@nixpkgs.nixlore.dev>
+Subject: Re: light is not working withough root
+Date: Tue, 03 Nov 2020 22:29:16 +0000
+Message-ID: <48623.c721407471@nixpkgs.nixlore.dev>
+In-Reply-To: <48623@nixpkgs.nixlore.dev>
+References: <48623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48663#issuecomment-721118066
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48623#issuecomment-721407471
+X-GitHub-Login: SrTobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should add a `meta.disabledBecause` to `stdenv` which is a string, or perhaps even a list of string. Usages such as Python's `disabled` could be replaced with that.
+I have this problem at the moment. Light is working with sudo, but does nothing without.
+`groups` command shows `users wheel disk audio video networkmanager` for my user.
+
+Has something changed? or is there something I can do to investigate further?
