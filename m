@@ -1,22 +1,19 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: AWS ARM A1 instances
-Date: Wed, 04 Nov 2020 03:11:26 +0000
-Message-ID: <52779.c721487371@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2020 07:23:38 +0000
+Message-ID: <52779.c721559374@nixpkgs.nixlore.dev>
 In-Reply-To: <52779@nixpkgs.nixlore.dev>
 References: <52779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52779#issuecomment-721487371
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52779#issuecomment-721559374
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe I'm missing something, but it appears it's not possible to use `aws ec2 import-image --architecture arm64` directly. It complains with `Parameter architecture=arm64 has an invalid format`, despite the manpage saying it should work. Instead, import-snapshot + register-image is what you want.
+Ah, thanks for the pointer! I should've just grepped for those commands. 🙂
 
-@kirelagin has also run into this, see https://github.com/NixOS/nixpkgs/pull/62042#issuecomment-546388152. I only just noticed that he was talking about `import-image`. The script in nixpkgs uses `import-snapshot` + `register-image`.
+But looks like a dead end for me. The script is fine, it just needs to be run against the aarch64 build output, looks like. But I can't find any reference to the script in the NixOS org here on GitHub, so no clue how it is connected.
 
-> I'm not sure if the code that pushes the existing x86 images is public somewhere. I'd be happy to take a look, at least.
-
-
-The script lives in nixpkgs at [nixos/maintainers/scripts/ec2/create-amis.sh](https://github.com/NixOS/nixpkgs/blob/master/nixos/maintainers/scripts/ec2/create-amis.sh).
+Looking at the way `nixos/modules/virtualisation/ec2-amis.nix` is updated, I'm thinking this is possibly a manual process?
