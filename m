@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: language package management tooling missing hashes
-Date: Thu, 05 Nov 2020 00:53:50 +0000
-Message-ID: <65275.c722056898@nixpkgs.nixlore.dev>
-In-Reply-To: <65275@nixpkgs.nixlore.dev>
-References: <65275@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build ios-deploy on macos 10.14
+Date: Thu, 05 Nov 2020 18:32:31 +0000
+Message-ID: <65387.c722560645@nixpkgs.nixlore.dev>
+In-Reply-To: <65387@nixpkgs.nixlore.dev>
+References: <65387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65275#issuecomment-722056898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65387#issuecomment-722560645
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
