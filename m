@@ -1,15 +1,15 @@
-From: "Slabity" <Slabity@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Add plasma-phone package
-Date: Wed, 04 Nov 2020 16:37:01 +0000
-Message-ID: <58370.closed.1604507821@nixpkgs.nixlore.dev>
-In-Reply-To: <58370@nixpkgs.nixlore.dev>
-References: <58370@nixpkgs.nixlore.dev>
+Subject: Re: terraform and terragrunt fail to build on darwin
+Date: Thu, 05 Nov 2020 18:32:45 +0000
+Message-ID: <58297.c722560774@nixpkgs.nixlore.dev>
+In-Reply-To: <58297@nixpkgs.nixlore.dev>
+References: <58297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58370
-X-GitHub-Login: Slabity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58297#issuecomment-722560774
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
