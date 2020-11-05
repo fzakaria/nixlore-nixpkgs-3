@@ -1,15 +1,15 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: 2020.04.05 -> 2020.06.12
-Date: Thu, 05 Nov 2020 09:44:53 +0000
-Message-ID: <86592.closed.1604569493@nixpkgs.nixlore.dev>
-In-Reply-To: <86592@nixpkgs.nixlore.dev>
-References: <86592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: add avr-size patch
+Date: Thu, 05 Nov 2020 18:32:17 +0000
+Message-ID: <86812.c722560515@nixpkgs.nixlore.dev>
+In-Reply-To: <86812@nixpkgs.nixlore.dev>
+References: <86812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86592
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86812#issuecomment-722560515
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
