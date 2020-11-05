@@ -1,15 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] u-boot: Add Raspberry Pi 4 build
-Date: Sun, 04 Oct 2020 19:27:38 +0000
-Message-ID: <70796.closed.1601839658@nixpkgs.nixlore.dev>
-In-Reply-To: <70796@nixpkgs.nixlore.dev>
-References: <70796@nixpkgs.nixlore.dev>
+Subject: Re: LXQt has wrong/invalid defaults
+Date: Thu, 05 Nov 2020 23:37:13 +0000
+Message-ID: <70780.c722706671@nixpkgs.nixlore.dev>
+In-Reply-To: <70780@nixpkgs.nixlore.dev>
+References: <70780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70796
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70780#issuecomment-722706671
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Have you discovered a way to fix this? The issue also applies using lightdm.
