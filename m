@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome3 on Wayland sets `SSH_AUTH_SOCK` which breaks stuff
-Date: Mon, 07 Sep 2020 02:10:08 +0000
-Message-ID: <42291.closed.1599444608@nixpkgs.nixlore.dev>
-In-Reply-To: <42291@nixpkgs.nixlore.dev>
-References: <42291@nixpkgs.nixlore.dev>
+Subject: Re: NixOS setuid wrapper prevent running sudo in user namespace
+Date: Thu, 05 Nov 2020 08:25:21 +0000
+Message-ID: <42117.c722222916@nixpkgs.nixlore.dev>
+In-Reply-To: <42117@nixpkgs.nixlore.dev>
+References: <42117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42291
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-722222916
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still a problem, just hit this on 20.03 when trying to use Gitea with nullmailer.
