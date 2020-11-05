@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbill: install desktop file
-Date: Thu, 05 Nov 2020 06:05:43 +0000
-Message-ID: <86831.rc517810919@nixpkgs.nixlore.dev>
-In-Reply-To: <86831.patch.e7db46ccafd3@nixpkgs.nixlore.dev>
-References: <86831@nixpkgs.nixlore.dev> <86831.patch.e7db46ccafd3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2020.04.05 -> 2020.06.12
+Date: Thu, 05 Nov 2020 09:44:53 +0000
+Message-ID: <86592.c722265035@nixpkgs.nixlore.dev>
+In-Reply-To: <86592@nixpkgs.nixlore.dev>
+References: <86592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86831#discussion_r517810919
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86592#issuecomment-722265035
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/xbill/default.nix b/pkgs/games/xbill/default.nix
-> @@ -17,6 +17,24 @@ stdenv.mkDerivation rec {
-> [...]
-> +    Comment[de]=Werden Sie diese Wingdows-Viren los!
-> +    Comment[it]=Fai piazza pulita dai virus Wingdows!
-> +    Icon=xbill
-> +    Exec=$out/bin/xbill
-> +    Terminal=false
-> +    Categories=Game;ArcadeGame;
-> +    Keywords=Game;Bill;Viruses
-> +    EOF
+I will close this. We've updated to graalvm-ce and it doesn't work right now with the latest 2010.10.10 version. I'm upstreaming a change in how the standalone.jar is built that we consume.
 
-please switch to using makeDesktopItem. examples in nixpkgs, and see the builder
+I will update after the next release.
