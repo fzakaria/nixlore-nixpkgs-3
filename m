@@ -1,15 +1,15 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xsession file generated for xmonad blocks on xmonad if the configuration is set
-Date: Sat, 31 Oct 2020 12:22:32 +0000
-Message-ID: <81873.closed.1604146952@nixpkgs.nixlore.dev>
-In-Reply-To: <81873@nixpkgs.nixlore.dev>
-References: <81873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: Advertise the NIXPKGS_ALLOW_* environment variables
+Date: Thu, 05 Nov 2020 14:12:29 +0000
+Message-ID: <81990.closed.1604585549@nixpkgs.nixlore.dev>
+In-Reply-To: <81990@nixpkgs.nixlore.dev>
+References: <81990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81873
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81990
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
