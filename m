@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Including llvm/Pass.h leads to compilation error on Darwin
+Subject: Re: Why does `gcc` from `gcc-wrapper-7.4.0` not accept `-no-pie`? (darwin)
 Date: Thu, 05 Nov 2020 18:32:41 +0000
-Message-ID: <54588.c722560740@nixpkgs.nixlore.dev>
-In-Reply-To: <54588@nixpkgs.nixlore.dev>
-References: <54588@nixpkgs.nixlore.dev>
+Message-ID: <55006.c722560748@nixpkgs.nixlore.dev>
+In-Reply-To: <55006@nixpkgs.nixlore.dev>
+References: <55006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54588#issuecomment-722560740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55006#issuecomment-722560748
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
