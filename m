@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Bombadillo
-Date: Tue, 03 Nov 2020 14:50:00 +0000
-Message-ID: <87780.c721162008@nixpkgs.nixlore.dev>
-In-Reply-To: <87780@nixpkgs.nixlore.dev>
-References: <87780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] todoman: Make it not reference glibLocale which is ~210Mb in closure size
+Date: Thu, 05 Nov 2020 11:15:12 +0000
+Message-ID: <87864.c722312668@nixpkgs.nixlore.dev>
+In-Reply-To: <87864@nixpkgs.nixlore.dev>
+References: <87864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87780#issuecomment-721162008
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87864#issuecomment-722312668
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.sr.ht/~ehmry/gemini-flake/commit/47a915de5f13fb26b426c8dc034bd23b699d0417
+It builds and it runs, and there is no official maintainer that objects this, so I'm merging.
