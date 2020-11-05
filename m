@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jabref: 3.8.1 -> 4.3.1
-Date: Sat, 31 Oct 2020 10:19:13 +0000
-Message-ID: <72423.c719913788@nixpkgs.nixlore.dev>
-In-Reply-To: <72423@nixpkgs.nixlore.dev>
-References: <72423@nixpkgs.nixlore.dev>
+Subject: Re: amazon-image.nix does not take in account for NVMe-only EC2
+Date: Thu, 05 Nov 2020 00:53:49 +0000
+Message-ID: <72274.c722056891@nixpkgs.nixlore.dev>
+In-Reply-To: <72274@nixpkgs.nixlore.dev>
+References: <72274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72423#issuecomment-719913788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72274#issuecomment-722056891
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
