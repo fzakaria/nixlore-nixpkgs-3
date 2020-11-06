@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: System switching overwrites user-set autorepeat
-Date: Fri, 05 Jun 2020 15:47:47 +0000
-Message-ID: <9364.closed.1591372067@nixpkgs.nixlore.dev>
-In-Reply-To: <9364@nixpkgs.nixlore.dev>
-References: <9364@nixpkgs.nixlore.dev>
+Subject: Re: libGL not working on non-NixOS (without setting up)
+Date: Fri, 06 Nov 2020 01:41:28 +0000
+Message-ID: <9415.c722753634@nixpkgs.nixlore.dev>
+In-Reply-To: <9415@nixpkgs.nixlore.dev>
+References: <9415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9364
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-722753634
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
