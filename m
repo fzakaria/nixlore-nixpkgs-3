@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mindustry: init
-Date: Thu, 05 Nov 2020 18:32:16 +0000
-Message-ID: <85634.c722560504@nixpkgs.nixlore.dev>
-In-Reply-To: <85634@nixpkgs.nixlore.dev>
-References: <85634@nixpkgs.nixlore.dev>
+Subject: Re: Touchpad broken in mysterious ways on 20.03
+Date: Fri, 06 Nov 2020 06:29:01 +0000
+Message-ID: <85707.c722895442@nixpkgs.nixlore.dev>
+In-Reply-To: <85707@nixpkgs.nixlore.dev>
+References: <85707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85634#issuecomment-722560504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85707#issuecomment-722895442
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
