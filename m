@@ -1,18 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python: propagate makeWrapper arguments
-Date: Fri, 06 Nov 2020 11:44:42 +0000
-Message-ID: <83321.c723037576@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2020 16:29:31 +0000
+Message-ID: <83321.c723172906@nixpkgs.nixlore.dev>
 In-Reply-To: <83321@nixpkgs.nixlore.dev>
 References: <83321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#issuecomment-723037576
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#issuecomment-723172906
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My apologies for not following up with this. I understand the need for this feature, but I am not happy with the eventual approach. 
-I am of the opinion the specific hooks should propagate a generic hook that does the final wrapping, and to get there that takes more effort. I started this off in https://github.com/NixOS/nixpkgs/pull/102949. Once that is in, it would be trivial to add this feature.
+No problem, I very well knew this approach wasn't the ultimate solution. I hoped it could be used as a stop gap to quickly fix python packages with Qt dependencies, but it seems there isn't much of an interest: there are only a couple open issues in Nixpkgs. 
 
-Declarative wrappers is just so much more work, that is definitely not something to wait for.
+Thank you for starting the work on unifying the wrapper hooks. There was much talk about this situation but nothing material had been proposed.
