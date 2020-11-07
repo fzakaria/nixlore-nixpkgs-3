@@ -1,25 +1,17 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scilab-bin plot() function fails with Java Exception
-Date: Fri, 06 Nov 2020 12:02:58 +0000
-Message-ID: <51173.c723044947@nixpkgs.nixlore.dev>
-In-Reply-To: <51173@nixpkgs.nixlore.dev>
-References: <51173@nixpkgs.nixlore.dev>
+Subject: Re: Haskell mkDerivation env attribute sucks in the source
+Date: Sat, 07 Nov 2020 08:55:18 +0000
+Message-ID: <51079.c723420178@nixpkgs.nixlore.dev>
+In-Reply-To: <51079@nixpkgs.nixlore.dev>
+References: <51079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51173#issuecomment-723044947
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51079#issuecomment-723420178
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Under Ubuntu i could work around a similar issue by setting either `LIBGL_ALWAYS_SOFTWARE=1` or `MESA_GL_VERSION_OVERRIDE=3.0`:
-```console
-$ LIBGL_ALWAYS_SOFTWARE=1 scilab
-```
-and
-```console
-$ MESA_GL_VERSION_OVERRIDE=3.0 scilab
-```
-both worked (the first one disabled hardware acceleration, i suppose).
+This has reoccurred, in fact I opened a duplicate issue I think some months ago: https://github.com/NixOS/nixpkgs/issues/86775
 
-I cannot test this on NixOS because `scilab-bin` is currently broken: #70319.
+I also have a minimal reproducer https://github.com/expipiplus1/nix-repro-86775
