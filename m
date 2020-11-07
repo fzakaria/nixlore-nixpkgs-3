@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyvips
+Subject: Re: RclusTool installation freezes
 Date: Sat, 07 Nov 2020 16:40:34 +0000
-Message-ID: <87596.c723467069@nixpkgs.nixlore.dev>
-In-Reply-To: <87596@nixpkgs.nixlore.dev>
-References: <87596@nixpkgs.nixlore.dev>
+Message-ID: <87598.c723467066@nixpkgs.nixlore.dev>
+In-Reply-To: <87598@nixpkgs.nixlore.dev>
+References: <87598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87596#issuecomment-723467069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87598#issuecomment-723467066
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
