@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shellFor with callCabal2nix puts all the package's src into the store instead of just package.yaml
-Date: Sat, 07 Nov 2020 08:54:28 +0000
-Message-ID: <86775.c723420096@nixpkgs.nixlore.dev>
-In-Reply-To: <86775@nixpkgs.nixlore.dev>
-References: <86775@nixpkgs.nixlore.dev>
+Subject: Re: loginctl attach fails with "Could not attach device: Read-only file system" message
+Date: Sat, 07 Nov 2020 16:40:32 +0000
+Message-ID: <86581.c723467064@nixpkgs.nixlore.dev>
+In-Reply-To: <86581@nixpkgs.nixlore.dev>
+References: <86581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86775#issuecomment-723420096
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86581#issuecomment-723467064
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated my reproducer: https://github.com/expipiplus1/nix-repro-86775
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
