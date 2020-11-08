@@ -1,15 +1,17 @@
-From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
+From: "Rjected" <Rjected@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add mirror for Flash Player plugin files
-Date: Fri, 30 Oct 2020 19:11:18 +0000
-Message-ID: <59276.c719744688@nixpkgs.nixlore.dev>
-In-Reply-To: <59276@nixpkgs.nixlore.dev>
-References: <59276@nixpkgs.nixlore.dev>
+Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
+Date: Sun, 08 Nov 2020 23:34:20 +0000
+Message-ID: <59364.c723683171@nixpkgs.nixlore.dev>
+In-Reply-To: <59364@nixpkgs.nixlore.dev>
+References: <59364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59276#issuecomment-719744688
-X-GitHub-Login: AleXoundOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-723683171
+X-GitHub-Login: Rjected
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important for me.
+~~I'm still having this issue and haven't been able to fix it, really curious if there is any progress.~~
+
+EDIT: I did what @cawilliamson suggested but had to rebuild three times to get it to work - I have no idea why it worked
