@@ -1,17 +1,21 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "pstch" <pstch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osu-lazer: init at 2020.714.0
-Date: Thu, 05 Nov 2020 15:54:07 +0000
-Message-ID: <85021.c722465430@nixpkgs.nixlore.dev>
-In-Reply-To: <85021@nixpkgs.nixlore.dev>
-References: <85021@nixpkgs.nixlore.dev>
+Subject: Re: Several issues in ACME certificates
+Date: Sun, 08 Nov 2020 19:27:11 +0000
+Message-ID: <84633.c723654324@nixpkgs.nixlore.dev>
+In-Reply-To: <84633@nixpkgs.nixlore.dev>
+References: <84633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85021#issuecomment-722465430
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84633#issuecomment-723654324
+X-GitHub-Login: pstch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm mentioning this here because maybe it's a packaging bug, it looks like none of the networked functionality of osu is working - downloading beatmaps, making an osu account, etc. Anyone else observing this? I'm guessing this might be because of the disabled tamper-detection?
+Thanks a lot for your work @m1cr0man ! I've been using the new module for three weeks now, mostly without any problem. I think the changes are really good. However, I've find a (minor) problem : switching to wildcard certificates fails because the old domain names are still requested, and the request fails because although these names are already validated, LE refuses certificate certificate requests with both a wildcard and subdomains.
 
-Kind of makes it unusable since you need to have osu to even make an osu account, which is necessary even to download beatmaps out-of-band :)
+```
+Nov 08 19:54:49 example acme-example.com-start[32187]: 2020/11/08 19:54:49 acme: error: 400 :: POST :: https://acme-staging-v02.api.letsencrypt.org/acme/new-order :: urn:ietf:params:acme:error:malformed :: Error creating new order :: Domain name "sub.example.com" is redundant with a wildcard domain in the same request. Remove one or the other from the certificate request., url:
+```
+
+Using `systemctl clean acme-example.com.service` fixed the problem.
