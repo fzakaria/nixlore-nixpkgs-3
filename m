@@ -1,24 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
-Date: Mon, 12 Oct 2020 12:03:53 +0000
-Message-ID: <22789.rc503248414@nixpkgs.nixlore.dev>
-In-Reply-To: <22789.patch.f39db69d2099@nixpkgs.nixlore.dev>
-References: <22789@nixpkgs.nixlore.dev> <22789.patch.f39db69d2099@nixpkgs.nixlore.dev>
+Subject: Re: Inconsistent and sprawly NixOS image/system builder scripts
+Date: Sun, 08 Nov 2020 09:16:21 +0000
+Message-ID: <23052.c723550257@nixpkgs.nixlore.dev>
+In-Reply-To: <23052@nixpkgs.nixlore.dev>
+References: <23052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#discussion_r503248414
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23052#issuecomment-723550257
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libverto/default.nix b/pkgs/development/libraries/libverto/default.nix
-> @@ -0,0 +1,38 @@
-> +{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, glib, libev, libevent, tevent, talloc }:
-> +
-> +let
-> +  name = "libverto-${version}";
+Still important, stale bot :)
 
-```suggestion
-  pname = "libverto";
-```
+@copumpkin I'm the maintainer of the [builds.sr.ht](https://builds.sr.ht/) [NixOS image](https://man.sr.ht/builds.sr.ht/compatibility.md#nixos), and we need UID/GID/mode support in `contents` to set some user configuration files. I could send a patch to fix annoyance n°1 for the `make-disk-image.nix` script. Would you accept such a change? Or would you prefer all the builders to be unified first?
