@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: lightdm-gtk-greeter background stays in i3 session
-Date: Tue, 03 Nov 2020 14:21:01 +0000
-Message-ID: <80040.closed.1604413261@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2020 14:50:22 +0000
+Message-ID: <80040.reopened.1604847022@nixpkgs.nixlore.dev>
 In-Reply-To: <80040@nixpkgs.nixlore.dev>
 References: <80040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
