@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libgcc_s is from bootstrap tools??
-Date: Mon, 31 Aug 2020 09:01:21 +0000
-Message-ID: <36947.c683658236@nixpkgs.nixlore.dev>
-In-Reply-To: <36947@nixpkgs.nixlore.dev>
-References: <36947@nixpkgs.nixlore.dev>
+Subject: Re: ati_unfree: don't build with kernel 4.14
+Date: Sun, 08 Nov 2020 17:57:46 +0000
+Message-ID: <36802.c723644360@nixpkgs.nixlore.dev>
+In-Reply-To: <36802@nixpkgs.nixlore.dev>
+References: <36802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36947#issuecomment-683658236
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36802#issuecomment-723644360
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aargh, I seem to have used the wrong keyword. Sorry for closing :grin:
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
