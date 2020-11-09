@@ -1,70 +1,49 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: qtwebengine does not build on darwin
-Date: Mon, 09 Nov 2020 05:19:22 +0000
-Message-ID: <36932.c723761162@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2020 11:21:25 +0000
+Message-ID: <36932.c723950669@nixpkgs.nixlore.dev>
 In-Reply-To: <36932@nixpkgs.nixlore.dev>
 References: <36932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36932#issuecomment-723761162
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36932#issuecomment-723950669
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this should have been fixed, than unfortunately this seems not to work, at least on macOS 10.15.7. I'm getting this on ``nixpkgs-unstable``:
+On latest unstable I'm also still seeing this, my log continues like this from where kfiz's stopped:
 ```
-Configure summary:
-
-Qt WebEngine:
-  Embedded build ......................... no
-  Full debug information ................. no
-  Pepper Plugins ......................... yes
-  Printing and PDF ....................... yes
-  Proprietary Codecs ..................... yes
-  Spellchecker ........................... yes
-  Native Spellchecker .................... no
-  WebRTC ................................. yes
-  Use System Ninja ....................... no
-  Geolocation ............................ yes
-  WebChannel support ..................... yes
-  Use v8 snapshot ........................ yes
-  Kerberos Authentication ................ no
-  Support qpa-xcb ........................ no
-  Use ALSA ............................... no
-  Use PulseAudio ......................... no
-  Clang version .......................... clang version 7.1.0 (tags/RELEASE_710/final)
-  macOS SDK version ...................... 10.15.6
-  macOS minimum deployment target ........ 10.12
-  Optional system libraries used:
-    re2 .................................. no
-    icu .................................. no
-    libwebp, libwebpmux and libwebpdemux . yes
-    opus ................................. yes
-    ffmpeg ............................... no
-    libvpx ............................... no
-    snappy ............................... no
-    glib ................................. no
-    zlib ................................. yes
-    minizip .............................. no
-    libevent ............................. yes
-    jsoncpp .............................. no
-    protobuf ............................. no
-    libxml2 and libxslt .................. no
-    lcms2 ................................ no
-    png .................................. no
-    JPEG ................................. yes
-    harfbuzz ............................. yes
-    freetype ............................. no
-
-Qt is now configured for building. Just run 'make'.
-Once everything is built, you must run 'make install'.
-Qt will be installed into '/nix/store/70bh7ksvx8xb522q3salvd5n19fhqbkr-qtbase-5.12.7'.
-
-Prior to reconfiguration, make sure you remove any leftovers from
-the previous build.
-
-
-Using Xcode version , but at least version 8.3.3 is required to build Qt WebEngine.
-QtWebEngine will not be built.
+/nix/store/ng34kqybg1478g13i1kfa7328bx8q0mm-qtbase-5.12.7-dev/mkspecs/features/mac/default_post.prf:5: 'xcodeSDKInfo' is not a recognized replace function.
+building
+build flags: -j8 -l8 SHELL=/nix/store/8i9kyqfxhk2s9dzx32x0sgdk7kyx9wjc-bash-4.4-p23/bin/bash
+make: Nothing to be done for 'first'.
+running tests
+no test target found in ninja, doing nothing
+installing
+install flags: SHELL=/nix/store/8i9kyqfxhk2s9dzx32x0sgdk7kyx9wjc-bash-4.4-p23/bin/bash install
+make: Nothing to be done for 'install'.
+post-installation fixup
+find: '/nix/store/g42srfws3x5k8qqljfnrv5xq4w88fqjr-qtwebengine-5.12.7-bin': No such file or directory
+[repeated many times]
+find: '/nix/store/g42srfws3x5k8qqljfnrv5xq4w88fqjr-qtwebengine-5.12.7-bin': No such file or directory
+strip is /nix/store/abvn3wi9va3p9djgjw214a1ggrxc4m69-Toolchains/XcodeDefault.xctoolchain/bin/strip
+find: '/nix/store/g42srfws3x5k8qqljfnrv5xq4w88fqjr-qtwebengine-5.12.7-bin': No such file or directory
+[repeated many times]
+find: '/nix/store/g42srfws3x5k8qqljfnrv5xq4w88fqjr-qtwebengine-5.12.7-bin': No such file or directory
+find: '/nix/store/v2jzh3nch9v0i6navkvdkhgpamsp0q6n-qtwebengine-5.12.7-dev': No such file or directory
+[repeated many times]
+find: '/nix/store/v2jzh3nch9v0i6navkvdkhgpamsp0q6n-qtwebengine-5.12.7-dev': No such file or directory
+strip is /nix/store/abvn3wi9va3p9djgjw214a1ggrxc4m69-Toolchains/XcodeDefault.xctoolchain/bin/strip
+find: '/nix/store/v2jzh3nch9v0i6navkvdkhgpamsp0q6n-qtwebengine-5.12.7-dev': No such file or directory
+[repeated many times]
+find: '/nix/store/v2jzh3nch9v0i6navkvdkhgpamsp0q6n-qtwebengine-5.12.7-dev': No such file or directory
+strip is /nix/store/abvn3wi9va3p9djgjw214a1ggrxc4m69-Toolchains/XcodeDefault.xctoolchain/bin/strip
+patching script interpreter paths in /nix/store/2h2cfmckjy2lg4fbrl32accsr95i0y89-qtwebengine-5.12.7
+postPatchMkspecs
+postPatchMkspecs
+builder for '/nix/store/4r0bmabwqq7ink82gima3kwa4gf0jhw4-qtwebengine-5.12.7.drv' failed to produce output path '/nix/store/g42srfws3x5k8qqljfnrv5xq4w88fqjr-qtwebengine-5.12.7-bin'
+cannot build derivation '/nix/store/yjmp0mwabsbf9fzp3dkcyhzxf1g1x0rk-python3.8-PyQtWebEngine-5.15.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7vcilarzdy1nz7akf8fy8311nnymmv5s-anki-2.1.15.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/7vcilarzdy1nz7akf8fy8311nnymmv5s-anki-2.1.15.drv' failed
 ```
