@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS is not overriding/specializing a systemd template unit file
-Date: Sun, 08 Nov 2020 10:40:45 +0000
-Message-ID: <80933.c723558990@nixpkgs.nixlore.dev>
-In-Reply-To: <80933@nixpkgs.nixlore.dev>
-References: <80933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.03] blender: 2.81a -> 2.82
+Date: Mon, 09 Nov 2020 13:09:16 +0000
+Message-ID: <81036.c724001933@nixpkgs.nixlore.dev>
+In-Reply-To: <81036@nixpkgs.nixlore.dev>
+References: <81036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80933#issuecomment-723558990
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81036#issuecomment-724001933
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/use-old-pinned-version-of-3d-software/9908/2
