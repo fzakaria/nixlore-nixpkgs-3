@@ -1,57 +1,24 @@
-From: "nuxeh" <nuxeh@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pi-hole
-Date: Sun, 01 Nov 2020 16:19:32 +0000
-Message-ID: <61617.c720113138@nixpkgs.nixlore.dev>
-In-Reply-To: <61617@nixpkgs.nixlore.dev>
-References: <61617@nixpkgs.nixlore.dev>
+Subject: Re: Provide middle-ground overlay between pkgsMusl and pkgsStatic
+Date: Mon, 09 Nov 2020 15:57:15 +0000
+Message-ID: <61575.c724103098@nixpkgs.nixlore.dev>
+In-Reply-To: <61575@nixpkgs.nixlore.dev>
+References: <61575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61617#issuecomment-720113138
-X-GitHub-Login: nuxeh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-724103098
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @JamieMagee, apologies, I've had some difficulty getting a chance to look a this again, but here is a branch for the original work I did on it.
-
-https://github.com/nuxeh/nixpkgs/tree/add-pi-hole
-
-I was planning to upgrade all the packages, but they changed the `pihole-FTL` to using CMake recently, so that turned out to be a non-trivial change, and since I did a certain amount of testing with the 5.0 I thought it could be better to share it with that "working" version.
-
-Here is a `vm.nix` for testing with [nixos-shell](https://github.com/Mic92/nixos-shell):
-
-```nix
-{ config, pkgs, ... }:
-
-{
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-  services.openssh.enable = true;
-
-  virtualisation.qemu.networkingOptions = [
-    "-net nic,netdev=user.0,model=virtio"
-    "-netdev user,id=user.0,hostfwd=tcp::8888-:80"
-  ];
-
-  services.pihole = {
-    enable = true;
-    interface = "eth0";
-    webInterface = true;
-  };
-
-  networking.firewall.enable = false;
-}
-```
-
-Which can be run with the following from a checked out nixpkgs tree:
+By far the most common error I run into when using the current `pkgsStatic` is build systems trying to build a shared library and ld barfing, an example:
 
 ```
-NIX_PATH=nixpkgs=. nixos-shell
+/nix/store/gz6ialhn1hv1ripmkbda7ar6gjb2mksy-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/m6lh77b8wvaldbir2vwzfckrn7gwibx2-x86_64-unknown-linux-musl-stage-final-gcc-debug-9.3.0/lib/gcc/x86_64-unknown-linux-musl/9.3.0/crtbeginT.o: relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a shared object
+/nix/store/gz6ialhn1hv1ripmkbda7ar6gjb2mksy-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/m6lh77b8wvaldbir2vwzfckrn7gwibx2-x86_64-unknown-linux-musl-stage-final-gcc-debug-9.3.0/lib/gcc/x86_64-unknown-linux-musl/9.3.0/crtend.o: relocation R_X86_64_32 against `.ctors' can not be used when making a shared object; recompile with -fPIC
+/nix/store/gz6ialhn1hv1ripmkbda7ar6gjb2mksy-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: final link failed: nonrepresentable section on output
+collect2: error: ld returned 1 exit status
 ```
 
-From there, you can access the port-forwarded web UI at [http://localhost:8888/pihole/](http://localhost:8888/pihole/).
-
-Generally regarding my original progress on this, I got the `pihole-FTL` service to build and run, and the web interface hosted with `lighttpd`, but after that point, since I haven't actually used pihole before, I wasn't very sure what a "working" install would look like, so I lost some momentum.
-
-The pihole core is a bunch of bash scripts with hard-coded paths, I took a naive approach of attempting to patch all those paths, but somehow feel that there might be a better way to get it working.
-
-Hope this helps!
+Hopefully the new proposed `pkgsStatic` wouldn't have this problem
