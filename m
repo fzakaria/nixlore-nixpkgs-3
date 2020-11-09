@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cortextool: init at version 0.1.4
-Date: Mon, 09 Nov 2020 19:06:54 +0000
-Message-ID: <87627.c724215045@nixpkgs.nixlore.dev>
-In-Reply-To: <87627@nixpkgs.nixlore.dev>
-References: <87627@nixpkgs.nixlore.dev>
+Subject: Re: builder for '/nix/store/dhgw6r3yyglkirlf2blq35bdphfvczz1-rofi-unwrapped-1.5.4.drv' failed with exit code 1
+Date: Mon, 09 Nov 2020 20:06:57 +0000
+Message-ID: <87741.c724248886@nixpkgs.nixlore.dev>
+In-Reply-To: <87741@nixpkgs.nixlore.dev>
+References: <87741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87627#issuecomment-724215045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87741#issuecomment-724248886
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
