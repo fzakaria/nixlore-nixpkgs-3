@@ -1,27 +1,25 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "mmgithub123" <mmgithub123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Icecream support
-Date: Sun, 01 Nov 2020 07:13:37 +0000
-Message-ID: <84324.rc515585756@nixpkgs.nixlore.dev>
-In-Reply-To: <84324.rc508839134@nixpkgs.nixlore.dev>
-References: <84324@nixpkgs.nixlore.dev> <84324.rc508839134@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.apache-airflow: Webserver fails to start with "No module named 'airflow'"
+Date: Mon, 09 Nov 2020 10:18:27 +0000
+Message-ID: <84512.c723916506@nixpkgs.nixlore.dev>
+In-Reply-To: <84512@nixpkgs.nixlore.dev>
+References: <84512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84324#discussion_r515585756
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84512#issuecomment-723916506
+X-GitHub-Login: mmgithub123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/icecream/daemon.nix b/nixos/modules/services/networking/icecream/daemon.nix
-> @@ -0,0 +1,149 @@
-> [...]
-> +        default = 256;
-> +        description = ''
-> +          Maximum size in Megabytes of cache used to store compile environments of compile clients.
-> +        '';
-> +      };
-> +
-> +      netName = mkOption {
-> +        type = types.nullOr types.str;
+maybe  you  use the wrong python version.
+use command:
+which python 
+see where the python command location ,and use command:
+python --version
+see which version python you used
 
-Done.
+it must be the same with you airflow installed(for example，if you install airflow used pip3 install apache-airflow, you must run
+your python script use python3 xxx.py
+
+good luck
