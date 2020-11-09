@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: How to use Pipewire to replace PulseAudio?
-Date: Sat, 07 Nov 2020 01:45:47 +0000
-Message-ID: <88596.c723371477@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2020 03:36:20 +0000
+Message-ID: <88596.c723734761@nixpkgs.nixlore.dev>
 In-Reply-To: <88596@nixpkgs.nixlore.dev>
 References: <88596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88596#issuecomment-723371477
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88596#issuecomment-723734761
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I'm understanding, the solution you want depends on the upstream to support it, stemming from the fact that you are redirecting the ALSA output to Pulseaudio, which Pipewire does not have full compatibility with. If you're trying to mainly use Pipewire, I would recommend redirecting the output to Pipewire and using the library shims to run Pulseaudio/Jack applications, or manually executing workarounds for the applications (probably something like `PIPEWIRE_PROPS`) to force a sink to become available and direct it's input/output to your capture output or audio output.
+Upstream does have a module to let the pipewire server act as a fake pulseaudio server (pulse-bridge). I tried starting pipewire manually with that module enabled and lo and behold, discord, steam and all steam games I tried worked without any further involvement. ~~So what needs to be done is as described in #102514 : we need a nixos option that generates a pipewire config that enables pulse-bridge.~~
