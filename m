@@ -1,15 +1,15 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam's "Steam Play" feature does not work on NixOS
-Date: Thu, 05 Nov 2020 12:55:05 +0000
-Message-ID: <45492.closed.1604580905@nixpkgs.nixlore.dev>
-In-Reply-To: <45492@nixpkgs.nixlore.dev>
-References: <45492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spdlib: init at 3.3.0
+Date: Tue, 10 Nov 2020 01:14:28 +0000
+Message-ID: <45446.c724384994@nixpkgs.nixlore.dev>
+In-Reply-To: <45446@nixpkgs.nixlore.dev>
+References: <45446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45492
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45446#issuecomment-724384994
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@mpickering (and others)... I picked up the LAStools portion of this in https://github.com/NixOS/nixpkgs/pull/103253. Please take a look.
