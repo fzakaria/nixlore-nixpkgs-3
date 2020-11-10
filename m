@@ -1,24 +1,23 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "TheDudeFromCI" <TheDudeFromCI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide middle-ground overlay between pkgsMusl and pkgsStatic
-Date: Mon, 09 Nov 2020 15:57:15 +0000
-Message-ID: <61575.c724103098@nixpkgs.nixlore.dev>
-In-Reply-To: <61575@nixpkgs.nixlore.dev>
-References: <61575@nixpkgs.nixlore.dev>
+Subject: Re: system regularly freezing
+Date: Tue, 10 Nov 2020 07:32:51 +0000
+Message-ID: <61851.c724519958@nixpkgs.nixlore.dev>
+In-Reply-To: <61851@nixpkgs.nixlore.dev>
+References: <61851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-724103098
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61851#issuecomment-724519958
+X-GitHub-Login: TheDudeFromCI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By far the most common error I run into when using the current `pkgsStatic` is build systems trying to build a shared library and ld barfing, an example:
+I'm having this issue too  after a fresh install of NixOS. I am not on a Macbook.
 
-```
-/nix/store/gz6ialhn1hv1ripmkbda7ar6gjb2mksy-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/m6lh77b8wvaldbir2vwzfckrn7gwibx2-x86_64-unknown-linux-musl-stage-final-gcc-debug-9.3.0/lib/gcc/x86_64-unknown-linux-musl/9.3.0/crtbeginT.o: relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a shared object
-/nix/store/gz6ialhn1hv1ripmkbda7ar6gjb2mksy-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/m6lh77b8wvaldbir2vwzfckrn7gwibx2-x86_64-unknown-linux-musl-stage-final-gcc-debug-9.3.0/lib/gcc/x86_64-unknown-linux-musl/9.3.0/crtend.o: relocation R_X86_64_32 against `.ctors' can not be used when making a shared object; recompile with -fPIC
-/nix/store/gz6ialhn1hv1ripmkbda7ar6gjb2mksy-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: final link failed: nonrepresentable section on output
-collect2: error: ld returned 1 exit status
-```
+In the 8 or so hours I've had this OS installed, it's frozen twice. The effects are basically freeze for 20 seconds, normal for about 1 second, then repeat.
 
-Hopefully the new proposed `pkgsStatic` wouldn't have this problem
+Closing all applications doesn't help. This is already a bre minimum install as is.
+
+Only way to fix was a hard reset, bot times, since logging out didn't have any effect.
+
+Edit: I'm using an Nvidia GPU if that's relevant.
