@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Named Data Networking (NDN) Tools
-Date: Tue, 10 Nov 2020 17:09:35 +0000
-Message-ID: <26923.c724839560@nixpkgs.nixlore.dev>
-In-Reply-To: <26923@nixpkgs.nixlore.dev>
-References: <26923@nixpkgs.nixlore.dev>
+Subject: Re: Add some documentation for quicklisp packages
+Date: Tue, 10 Nov 2020 20:17:44 +0000
+Message-ID: <26747.c724942733@nixpkgs.nixlore.dev>
+In-Reply-To: <26747@nixpkgs.nixlore.dev>
+References: <26747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26923#issuecomment-724839560
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26747#issuecomment-724942733
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ndn-cxx has been updated to 0.7.1 in master. You could rebase `-i` and omit the update, then add yourself to the maintainers in a new commit.
+still important to me
