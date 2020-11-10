@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpsd 3.17
-Date: Wed, 21 Oct 2020 15:55:42 +0000
-Message-ID: <35604.c713678146@nixpkgs.nixlore.dev>
-In-Reply-To: <35604@nixpkgs.nixlore.dev>
-References: <35604@nixpkgs.nixlore.dev>
+Subject: Re: devmon as distributed with udevil 0.4.4 is broken
+Date: Tue, 10 Nov 2020 23:39:38 +0000
+Message-ID: <35650.c725033161@nixpkgs.nixlore.dev>
+In-Reply-To: <35650@nixpkgs.nixlore.dev>
+References: <35650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35604#issuecomment-713678146
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35650#issuecomment-725033161
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant. gpsd upstream is on 3.21 by now, but nixpkgs is still on 3.16.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
