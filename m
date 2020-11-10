@@ -1,15 +1,27 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why does `gcc` from `gcc-wrapper-7.4.0` not accept `-no-pie`? (darwin)
-Date: Thu, 05 Nov 2020 18:32:41 +0000
-Message-ID: <55006.c722560748@nixpkgs.nixlore.dev>
-In-Reply-To: <55006@nixpkgs.nixlore.dev>
-References: <55006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk: 2.1.403 -> 2.1.503 and add dotnet: 2.1.7
+Date: Tue, 10 Nov 2020 17:35:12 +0000
+Message-ID: <55013.c724855039@nixpkgs.nixlore.dev>
+In-Reply-To: <55013@nixpkgs.nixlore.dev>
+References: <55013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55006#issuecomment-722560748
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55013#issuecomment-724855039
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+
+> dotnet-sdk: 2.1.403 -> 2.1.503 is ready for review
+> dotnet: 2.1.7 is ready for review
+
+These are available. NixOS 20.09 has
+
+```
+nix-repl> dotnet-sdk.version
+"2.1.804"
+
+nix-repl> dotnet-aspnetcore.version
+"2.1.16"
+```
