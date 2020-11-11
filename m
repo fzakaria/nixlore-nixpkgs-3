@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox: fails to start, Qt error
-Date: Wed, 11 Nov 2020 10:30:15 +0000
-Message-ID: <66200.c725342229@nixpkgs.nixlore.dev>
-In-Reply-To: <66200@nixpkgs.nixlore.dev>
-References: <66200@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.gnu64.stdenv does not build
+Date: Wed, 11 Nov 2020 15:48:53 +0000
+Message-ID: <66288.c725499528@nixpkgs.nixlore.dev>
+In-Reply-To: <66288@nixpkgs.nixlore.dev>
+References: <66288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66200#issuecomment-725342229
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66288#issuecomment-725499528
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace @angristan This issue is open for me again at least since b839d4a8557adc80e522f674529e586ab2a88d23.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
