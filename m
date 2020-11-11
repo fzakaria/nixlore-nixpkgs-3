@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fusermount suid wrapper not in PATH in builds
-Date: Tue, 11 Aug 2020 19:06:09 +0000
-Message-ID: <5654.c672202128@nixpkgs.nixlore.dev>
-In-Reply-To: <5654@nixpkgs.nixlore.dev>
-References: <5654@nixpkgs.nixlore.dev>
+Subject: Re: NixOS base images seem awfully big
+Date: Wed, 11 Nov 2020 05:12:10 +0000
+Message-ID: <5581.c725202625@nixpkgs.nixlore.dev>
+In-Reply-To: <5581@nixpkgs.nixlore.dev>
+References: <5581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5654#issuecomment-672202128
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5581#issuecomment-725202625
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Ouch. Somehow, despite multiple output support, this appears to be getting worse... :grimacing: 
 
-https://discourse.nixos.org/t/using-fuse-inside-nix-derivation/8534/1
+* 14.12 - 315 MB minimal image
+...
+* 20.09 - 571 MB minimal image
