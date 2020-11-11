@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclreadline: init at 2.3.8
-Date: Thu, 05 Nov 2020 00:53:38 +0000
-Message-ID: <66830.c722056843@nixpkgs.nixlore.dev>
-In-Reply-To: <66830@nixpkgs.nixlore.dev>
-References: <66830@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build openssl for aarch64 on Darwin
+Date: Wed, 11 Nov 2020 15:48:52 +0000
+Message-ID: <66851.c725499511@nixpkgs.nixlore.dev>
+In-Reply-To: <66851@nixpkgs.nixlore.dev>
+References: <66851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66830#issuecomment-722056843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66851#issuecomment-725499511
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
