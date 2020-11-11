@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sdrangel broken
-Date: Sat, 07 Nov 2020 16:40:35 +0000
-Message-ID: <87511.c723467071@nixpkgs.nixlore.dev>
-In-Reply-To: <87511@nixpkgs.nixlore.dev>
-References: <87511@nixpkgs.nixlore.dev>
+Subject: Re: Setting libglvnd as a opengl driver does not put other OpenGL drivers in /run/opengl-driver
+Date: Wed, 11 Nov 2020 03:36:43 +0000
+Message-ID: <87470.c725130473@nixpkgs.nixlore.dev>
+In-Reply-To: <87470@nixpkgs.nixlore.dev>
+References: <87470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87511#issuecomment-723467071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87470#issuecomment-725130473
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
