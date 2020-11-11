@@ -1,25 +1,15 @@
-From: "mmgithub123" <mmgithub123@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.apache-airflow: Webserver fails to start with "No module named 'airflow'"
-Date: Mon, 09 Nov 2020 10:18:27 +0000
-Message-ID: <84512.c723916506@nixpkgs.nixlore.dev>
-In-Reply-To: <84512@nixpkgs.nixlore.dev>
-References: <84512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clight: include location assertion
+Date: Wed, 11 Nov 2020 03:36:39 +0000
+Message-ID: <84154.c725130374@nixpkgs.nixlore.dev>
+In-Reply-To: <84154@nixpkgs.nixlore.dev>
+References: <84154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84512#issuecomment-723916506
-X-GitHub-Login: mmgithub123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84154#issuecomment-725130374
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe  you  use the wrong python version.
-use command:
-which python 
-see where the python command location ,and use command:
-python --version
-see which version python you used
-
-it must be the same with you airflow installed(for example，if you install airflow used pip3 install apache-airflow, you must run
-your python script use python3 xxx.py
-
-good luck
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
