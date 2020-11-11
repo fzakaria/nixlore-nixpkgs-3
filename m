@@ -1,15 +1,15 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser: remove --no-remote option
-Date: Sun, 01 Nov 2020 09:49:09 +0000
-Message-ID: <63527.closed.1604224149@nixpkgs.nixlore.dev>
-In-Reply-To: <63527@nixpkgs.nixlore.dev>
-References: <63527@nixpkgs.nixlore.dev>
+Subject: Re: Qt macdeploytool complains about not finding qmlimportscanner
+Date: Wed, 11 Nov 2020 15:48:55 +0000
+Message-ID: <63093.c725499537@nixpkgs.nixlore.dev>
+In-Reply-To: <63093@nixpkgs.nixlore.dev>
+References: <63093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63527
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63093#issuecomment-725499537
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
