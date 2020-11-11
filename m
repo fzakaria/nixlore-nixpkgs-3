@@ -1,36 +1,33 @@
-From: "mwilsoncoding" <mwilsoncoding@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: utsushi fails to scan with ES-60W
-Date: Tue, 10 Nov 2020 19:21:25 +0000
-Message-ID: <71070.c724913288@nixpkgs.nixlore.dev>
-In-Reply-To: <71070@nixpkgs.nixlore.dev>
-References: <71070@nixpkgs.nixlore.dev>
+Subject: Re: chromium versions that match `puppeteer` release versions.
+Date: Wed, 11 Nov 2020 23:25:29 +0000
+Message-ID: <71179.c725718939@nixpkgs.nixlore.dev>
+In-Reply-To: <71179@nixpkgs.nixlore.dev>
+References: <71179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71070#issuecomment-724913288
-X-GitHub-Login: mwilsoncoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71179#issuecomment-725718939
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's some additional context in [gitlab/utsushi/utsushi#98](https://gitlab.com/utsushi/utsushi/-/issues/98), but I felt it useful to mention here for any other NixOS people stumbling on this repo.
+Mermaid has since been merged which appears to use an arbitrary chromium version with puppeteer. Mermaid probably doesn't make very extensive use of puppeteer but it's notable that there's now an instance of using puppeteer with an unsupported chromium version in nixpkgs.
 
-I'm trying to recompile with debug output according to https://gitlab.com/utsushi/utsushi/-/issues/10.
+From `pkgs/development/node-packages/default.nix`:
 
-[Here's my patch](https://gist.githubusercontent.com/mwilsoncoding/ffdd83503ed3e34d5e7d6ee43e8f090b/raw/6c8e3765fc488fcaeb83e13214da9a5f4e8f46df/log.cpp.debug-patch).
-
-And I apply it like so:
+```nix
+    mermaid-cli = super."@mermaid-js/mermaid-cli".override (
+    if stdenv.isDarwin
+    then {}
+    else {
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      prePatch = ''
+        export PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1
+      '';
+      postInstall = ''
+        wrapProgram $out/bin/mmdc \
+        --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
+      '';
+    });
 ```
-hardware.sane.extraBackends = with pkgs: [
-  (utsushi.overrideAttrs (oldAttrs: rec {
-    patches = [
-      (fetchpatch {
-        url = "https://gist.githubusercontent.com/mwilsoncoding/ffdd83503ed3e34d5e7d6ee43e8f090b/raw/6c8e3765fc488fcaeb83e13214da9a5f4e8f46df/log.cpp.debug-patch";
-        sha256 = "1mzss9f0a98zvzal3pxrcix3g7h4kyr34p7lblqk0359hsprrq7s";
-      })
-    ];
-  }))
-];
-```
-It's failing at the moment, but, to save myself more duplicate keystrokes, you can check the output in the gitlab issue above.
-
-Also, ~not sure if hugely important or not~ (it is), but nixpkgs is currently set up to utilize the `gitlab/utsushi/imagescan` source btw, not `gitlab/utsushi/utsushi` <- for anyone curious about where the code actually comes from.
