@@ -1,15 +1,15 @@
-From: "ldeck" <ldeck@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: incompatible chrome and chromedriver
-Date: Mon, 09 Nov 2020 06:05:15 +0000
-Message-ID: <85629.c723780201@nixpkgs.nixlore.dev>
-In-Reply-To: <85629@nixpkgs.nixlore.dev>
-References: <85629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/programs.npm: Fix rebuild of nixos system
+Date: Wed, 11 Nov 2020 19:03:43 +0000
+Message-ID: <85581.c725603922@nixpkgs.nixlore.dev>
+In-Reply-To: <85581@nixpkgs.nixlore.dev>
+References: <85581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85629#issuecomment-723780201
-X-GitHub-Login: ldeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85581#issuecomment-725603922
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is possible to make your own derivations to solve this (which I’ve done locally), following the instructions from https://www.chromium.org/getting-involved/download-chromium. It’s laborious to do so, however, so this would definitely be a welcome option.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
