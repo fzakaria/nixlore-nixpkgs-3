@@ -1,12 +1,12 @@
 From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 77: gvfs-1.40.2: 3 advisories
-Date: Thu, 12 Nov 2020 07:29:22 +0000
-Message-ID: <73649.closed.1605166162@nixpkgs.nixlore.dev>
-In-Reply-To: <73649@nixpkgs.nixlore.dev>
-References: <73649@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 77: opencv-3.4.8: 2 advisories
+Date: Thu, 12 Nov 2020 07:30:35 +0000
+Message-ID: <73671.closed.1605166235@nixpkgs.nixlore.dev>
+In-Reply-To: <73671@nixpkgs.nixlore.dev>
+References: <73671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73671
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
