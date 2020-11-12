@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fontconfig: 2.12.6 -> 2.13.92
-Date: Tue, 10 Nov 2020 09:55:27 +0000
-Message-ID: <73795.c724594329@nixpkgs.nixlore.dev>
-In-Reply-To: <73795@nixpkgs.nixlore.dev>
-References: <73795@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 77: libsndfile-1.0.28: 4 advisories
+Date: Thu, 12 Nov 2020 06:31:48 +0000
+Message-ID: <73661.c725869759@nixpkgs.nixlore.dev>
+In-Reply-To: <73661@nixpkgs.nixlore.dev>
+References: <73661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73795#issuecomment-724594329
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73661#issuecomment-725869759
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/thunderbird-crash-after-upgrade-to-20-09/9915/4
+master being tracked on #88346
