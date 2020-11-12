@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mprime build failure on macos 10.14.1
-Date: Thu, 05 Nov 2020 18:32:31 +0000
-Message-ID: <52933.c722560633@nixpkgs.nixlore.dev>
-In-Reply-To: <52933@nixpkgs.nixlore.dev>
-References: <52933@nixpkgs.nixlore.dev>
+Subject: Re: GitLab does not include Rails console (gitlab-rails)
+Date: Thu, 12 Nov 2020 07:38:27 +0000
+Message-ID: <52656.c725898727@nixpkgs.nixlore.dev>
+In-Reply-To: <52656@nixpkgs.nixlore.dev>
+References: <52656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52933#issuecomment-722560633
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52656#issuecomment-725898727
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I think this was fixed (by you) in https://github.com/NixOS/nixpkgs/pull/58284 :)
