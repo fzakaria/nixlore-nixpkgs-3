@@ -1,15 +1,22 @@
-From: "karthikiyengar" <karthikiyengar@users.noreply.github.com>
+From: "vdot0x23" <vdot0x23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.xserver.libinput: Allow configuration by input type
-Date: Wed, 04 Nov 2020 22:02:33 +0000
-Message-ID: <75007.c721998986@nixpkgs.nixlore.dev>
-In-Reply-To: <75007@nixpkgs.nixlore.dev>
-References: <75007@nixpkgs.nixlore.dev>
+Subject: Re: kodiPlugins not working
+Date: Thu, 12 Nov 2020 20:49:07 +0000
+Message-ID: <74937.c726334226@nixpkgs.nixlore.dev>
+In-Reply-To: <74937@nixpkgs.nixlore.dev>
+References: <74937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75007#issuecomment-721998986
-X-GitHub-Login: karthikiyengar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74937#issuecomment-726334226
+X-GitHub-Login: vdot0x23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on 20.09 and @zackelan's workaround doesn't seem to work for me. Actually, I'm in this weird spot where I have naturalScrolling enabled regardless of whether I set it to true or not :-(
+As of 20.09 I got it working with e.g.:
+```
+ nixpkgs.config = {
+    kodi.osmc-skin = true;
+  };
+```
+
+rebuild and reboot :)
