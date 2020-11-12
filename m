@@ -1,15 +1,16 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.google_cloud_storage: propagate setuptools
-Date: Sun, 25 Oct 2020 14:49:46 +0000
-Message-ID: <77744.closed.1603637386@nixpkgs.nixlore.dev>
-In-Reply-To: <77744@nixpkgs.nixlore.dev>
-References: <77744@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 81: glib-2.60.7: 1 advisory
+Date: Thu, 12 Nov 2020 07:56:12 +0000
+Message-ID: <77933.c725906759@nixpkgs.nixlore.dev>
+In-Reply-To: <77933@nixpkgs.nixlore.dev>
+References: <77933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77744
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77933#issuecomment-725906759
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+19.09 is EOL
+Closing
