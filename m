@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] xonotic: split glx, sdl, dedicated, data (#83461)
-Date: Thu, 12 Nov 2020 10:55:27 +0000
-Message-ID: <87817.closed.1605178527@nixpkgs.nixlore.dev>
-In-Reply-To: <87817@nixpkgs.nixlore.dev>
-References: <87817@nixpkgs.nixlore.dev>
+Subject: Re: dosfstools broken on staging
+Date: Thu, 12 Nov 2020 11:58:00 +0000
+Message-ID: <87930.c726033965@nixpkgs.nixlore.dev>
+In-Reply-To: <87930@nixpkgs.nixlore.dev>
+References: <87930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87817
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87930#issuecomment-726033965
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hydra builds seem to indicate this is fixed.
