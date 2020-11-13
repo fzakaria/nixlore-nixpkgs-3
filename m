@@ -1,30 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIX_PATH is polluted when setting nix.nixPath
-Date: Fri, 30 Oct 2020 17:38:52 +0000
-Message-ID: <55273.c719697278@nixpkgs.nixlore.dev>
-In-Reply-To: <55273@nixpkgs.nixlore.dev>
-References: <55273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hetzner-kube: support for bash completion
+Date: Fri, 13 Nov 2020 01:05:45 +0000
+Message-ID: <55404.c726439681@nixpkgs.nixlore.dev>
+In-Reply-To: <55404@nixpkgs.nixlore.dev>
+References: <55404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55273#issuecomment-719697278
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55404#issuecomment-726439681
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I may have misunderstood your issue I'm sorry.
-
-The ability to explicitly set exactly what NIX_PATH ends up as.. seems like a reasonable offering! :smile_cat: 
-
-If I understand the problem is that now NIX_PATH gets values both when setting `nix.nixPath` explicitly as well as when `nix.nixPath` is empty.
-
-It seems fixing this is straightforward enough, the question is what is the desired/expected behavior.
-I guess at this point I'd suggest leaving the current behavior to avoid more breakage, but would be good to have an intentional decision here.
-
-And the documentation should likely clarify either way :).
-
-Also, sorry any of this broke things for you!
-
----
-
-Thoughts? :)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
