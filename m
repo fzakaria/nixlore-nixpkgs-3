@@ -1,17 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS image generation tests
-Date: Sun, 08 Nov 2020 09:31:01 +0000
-Message-ID: <24973.c723551746@nixpkgs.nixlore.dev>
-In-Reply-To: <24973@nixpkgs.nixlore.dev>
-References: <24973@nixpkgs.nixlore.dev>
+Subject: Re: Link to libraries through absolute paths?
+Date: Fri, 13 Nov 2020 16:07:29 +0000
+Message-ID: <24844.c726849654@nixpkgs.nixlore.dev>
+In-Reply-To: <24844@nixpkgs.nixlore.dev>
+References: <24844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24973#issuecomment-723551746
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-726849654
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd say this is still important!
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-FWIW, in builds.sr.ht, we [do test](https://git.sr.ht/~sircmpwn/builds.sr.ht/tree/8d236e839b01a5356f8c8882c86591866f9aab94/images/nixos/functions#L31-49) the [NixOS images](https://git.sr.ht/~sircmpwn/builds.sr.ht/tree/8d236e839b01a5356f8c8882c86591866f9aab94/images/nixos) as part of the daily image refresh, so that's another way `make-disk-image.nix` gets indirectly tested
+https://discourse.nixos.org/t/genodepkgs-extending-nixpkgs-nixos-to-genode/8779/2
