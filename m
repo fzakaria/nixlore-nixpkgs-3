@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu-pro don't work with mainline linux kernel
-Date: Fri, 13 Nov 2020 01:05:51 +0000
-Message-ID: <87986.c726439713@nixpkgs.nixlore.dev>
-In-Reply-To: <87986@nixpkgs.nixlore.dev>
-References: <87986@nixpkgs.nixlore.dev>
+Subject: Re: Add hooks for snapshots in tarsnap
+Date: Fri, 13 Nov 2020 01:05:52 +0000
+Message-ID: <87970.c726439719@nixpkgs.nixlore.dev>
+In-Reply-To: <87970@nixpkgs.nixlore.dev>
+References: <87970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87986#issuecomment-726439713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87970#issuecomment-726439719
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
