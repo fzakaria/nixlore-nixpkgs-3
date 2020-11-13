@@ -1,17 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell mkDerivation env attribute sucks in the source
-Date: Sat, 07 Nov 2020 08:55:18 +0000
-Message-ID: <51079.c723420178@nixpkgs.nixlore.dev>
-In-Reply-To: <51079@nixpkgs.nixlore.dev>
-References: <51079@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Bitwarden Client (GUI & CLI) & Server
+Date: Fri, 13 Nov 2020 16:51:54 +0000
+Message-ID: <51212.c726873252@nixpkgs.nixlore.dev>
+In-Reply-To: <51212@nixpkgs.nixlore.dev>
+References: <51212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51079#issuecomment-723420178
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51212#issuecomment-726873252
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has reoccurred, in fact I opened a duplicate issue I think some months ago: https://github.com/NixOS/nixpkgs/issues/86775
-
-I also have a minimal reproducer https://github.com/expipiplus1/nix-repro-86775
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
