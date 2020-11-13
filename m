@@ -1,23 +1,57 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: depmod could not open directory /lib/modules/4.13.3
-Date: Mon, 14 Sep 2020 11:01:02 +0000
-Message-ID: <30142.c691980153@nixpkgs.nixlore.dev>
-In-Reply-To: <30142@nixpkgs.nixlore.dev>
-References: <30142@nixpkgs.nixlore.dev>
+Subject: Re: Incredibly ugly font rendering in NixOS when anti-aliasing is disabled
+Date: Fri, 13 Nov 2020 10:55:40 +0000
+Message-ID: <30085.c726697973@nixpkgs.nixlore.dev>
+In-Reply-To: <30085@nixpkgs.nixlore.dev>
+References: <30085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30142#issuecomment-691980153
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30085#issuecomment-726697973
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+i have:
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+```nix
+  fonts = {
+    fonts = with pkgs; [
+      (nerdfonts.override { fonts = [ "Hack" ]; })
+      noto-fonts
+      noto-fonts-cjk
+      noto-fonts-emoji
+      noto-fonts-extra
+    ];
+  };
+```
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+nixos-unstable
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+google-chrome:
 
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+```nix
+    chromium = {
+      enable = true;
+
+      extensions = [
+        "ecabifbgmdmgdllomnfinbmaellmclnh" # reader view
+        "madlgmccpddkhohkdobabokeecnjonhl" # krypton
+        "nngceckbapebfimnlniiiahkandclblb" # bitwarden
+        "cjpalhdlnbpafiamejdnhcphjbkeiagm" # ublock origin
+        "gcbommkclmclpchllfjekcdonpmejbdp" # https everywhere
+        "bkdgflcldnnnapblkhphbgpggdiikppg" # ddg
+      ];
+
+      extraOpts = {
+        "BrowserSignin" = 0;
+        "SyncDisabled" = true;
+        "PasswordManagerEnabled" = false;
+      };
+    };
+  };
+```
+
+and when unfocused this looks so horrible:
+
+![image](https://user-images.githubusercontent.com/75213/99064991-65103e80-25af-11eb-83c6-19d10a62ac97.png)
