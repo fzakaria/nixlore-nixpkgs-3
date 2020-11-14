@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Merge pull request #78392 from Mic92/kresd-doh
-Date: Thu, 12 Nov 2020 18:36:25 +0000
-Message-ID: <78392.c726261946@nixpkgs.nixlore.dev>
-In-Reply-To: <78392@nixpkgs.nixlore.dev>
-References: <78392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: Rudimentary documentation for Subversion-inside-Apache HTTP.
+Date: Sat, 14 Nov 2020 01:54:37 +0000
+Message-ID: <78168.c727119367@nixpkgs.nixlore.dev>
+In-Reply-To: <78168@nixpkgs.nixlore.dev>
+References: <78168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78392#issuecomment-726261946
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78168#issuecomment-727119367
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`.listenDoH` is now being switched to new implementation: https://github.com/NixOS/nixpkgs/pull/103633
+@mikesperber I hope this isn't getting too tiring for you... now the validation fails because it wants spaces, not tabs.
+
+Thanks again for your patience on this.
