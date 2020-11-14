@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BOINC use local config only after restart
-Date: Sat, 14 Nov 2020 03:47:54 +0000
-Message-ID: <88000.c727138474@nixpkgs.nixlore.dev>
-In-Reply-To: <88000@nixpkgs.nixlore.dev>
-References: <88000@nixpkgs.nixlore.dev>
+Subject: Re: Stepmania: missing icon
+Date: Sat, 14 Nov 2020 03:47:55 +0000
+Message-ID: <88030.c727138475@nixpkgs.nixlore.dev>
+In-Reply-To: <88030@nixpkgs.nixlore.dev>
+References: <88030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88000#issuecomment-727138474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88030#issuecomment-727138475
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
