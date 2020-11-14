@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tor Browser: add-ons disabled on start
-Date: Thu, 12 Nov 2020 23:32:15 +0000
-Message-ID: <83096.closed.1605223935@nixpkgs.nixlore.dev>
-In-Reply-To: <83096@nixpkgs.nixlore.dev>
-References: <83096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pxe: init (WIP, do not merge)
+Date: Sat, 14 Nov 2020 17:46:14 +0000
+Message-ID: <83443.c727241512@nixpkgs.nixlore.dev>
+In-Reply-To: <83443@nixpkgs.nixlore.dev>
+References: <83443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83096
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83443#issuecomment-727241512
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
