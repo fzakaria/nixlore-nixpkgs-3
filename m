@@ -1,19 +1,17 @@
 From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package/Service: Pleroma
-Date: Sun, 08 Nov 2020 15:05:41 +0000
-Message-ID: <62820.c723589692@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2020 12:49:04 +0000
+Message-ID: <62820.c727202809@nixpkgs.nixlore.dev>
 In-Reply-To: <62820@nixpkgs.nixlore.dev>
 References: <62820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62820#issuecomment-723589692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62820#issuecomment-727202809
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, procrastination has been overcome.
+For posterity sake, @petabyteboy has a source build there: https://git.petabyte.dev/petabyteboy/nixfiles/src/branch/master/pkgs/pleroma
 
-Writing the test was more painful than expected.
-
-The PR is ready for review: https://github.com/NixOS/nixpkgs/pull/103138
+See https://github.com/NixOS/nixpkgs/pull/103138#issuecomment-726503350 where they explain why they couldn't upstream that to nixpkgs yet. Help welcome!
