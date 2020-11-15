@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mveytsman" <mveytsman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stdenv: always pass --build, --host to configure
-Date: Sun, 15 Nov 2020 05:16:43 +0000
-Message-ID: <87909.c727516907@nixpkgs.nixlore.dev>
-In-Reply-To: <87909@nixpkgs.nixlore.dev>
-References: <87909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] htmlbeautifier: init at 1.3.1
+Date: Sun, 15 Nov 2020 19:39:34 +0000
+Message-ID: <87928.c727624728@nixpkgs.nixlore.dev>
+In-Reply-To: <87928@nixpkgs.nixlore.dev>
+References: <87928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87909#issuecomment-727516907
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87928#issuecomment-727624728
+X-GitHub-Login: mveytsman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gaelan I'm not up to date myself, but I think the idea is that things will be merged into `staging-next` which is CI'd more.
+@manveru I'm really sorry I somehow missed this PR was still open with feedback from you until now :frowning_face: 
+
+I went back and addressed your feedback. Is this good to be accepted now?
+
+Sorry again for the hiatus!
