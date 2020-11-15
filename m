@@ -1,17 +1,17 @@
-From: "arapov" <arapov@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fetchpatch: ignores file renames
-Date: Sat, 14 Nov 2020 23:47:22 +0000
-Message-ID: <32084.c727282128@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2020 00:32:11 +0000
+Message-ID: <32084.c727286714@nixpkgs.nixlore.dev>
 In-Reply-To: <32084@nixpkgs.nixlore.dev>
 References: <32084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32084#issuecomment-727282128
-X-GitHub-Login: arapov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32084#issuecomment-727286714
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @arapov Using `fetchurl` for dynamically generated patches (e.g. those from GitHub) is not safe since the file can change in the future. You might be better just inlining the patch into the source tree (or re-adding the renames in `fetchpatch`’s `postFetch` attribute).
+@arapov We would need a `fetchpatch2` in order not to break the old hashes. And we would also need to change `patchutils` to support renames, 0.3.4 does not support it according to https://github.com/NixOS/nixpkgs/issues/32084#issuecomment-347094462, even though it is supposed to preserve some `git` metadata. Looking at the [changelogs of the newer version](https://github.com/twaugh/patchutils/releases) they did not add that either.
 
-@jtojnar, why `fetchpatch` is not fixed the way it respects moves/renames?
+**Edit:** There is a long-standing issue open https://github.com/twaugh/patchutils/issues/22, no-one probably found time to implement it yet. Nor implement a custom, more fitting tool as proposed above.
