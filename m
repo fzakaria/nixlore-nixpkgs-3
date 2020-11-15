@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build error with firebird-2.5.7 on nixos 20.09
-Date: Sat, 14 Nov 2020 15:07:39 +0000
-Message-ID: <88048.c727220313@nixpkgs.nixlore.dev>
-In-Reply-To: <88048@nixpkgs.nixlore.dev>
-References: <88048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: always pass --build, --host to configure
+Date: Sun, 15 Nov 2020 05:16:43 +0000
+Message-ID: <87909.c727516907@nixpkgs.nixlore.dev>
+In-Reply-To: <87909@nixpkgs.nixlore.dev>
+References: <87909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88048#issuecomment-727220313
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87909#issuecomment-727516907
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@Gaelan I'm not up to date myself, but I think the idea is that things will be merged into `staging-next` which is CI'd more.
