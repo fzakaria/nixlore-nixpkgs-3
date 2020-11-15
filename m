@@ -1,28 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "placeybordeaux" <placeybordeaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] IPv6 containers and NAT
-Date: Thu, 12 Nov 2020 19:41:22 +0000
-Message-ID: <6208.c726298989@nixpkgs.nixlore.dev>
-In-Reply-To: <6208@nixpkgs.nixlore.dev>
-References: <6208@nixpkgs.nixlore.dev>
+Subject: Re: Cannot boot live cd
+Date: Sun, 15 Nov 2020 19:55:34 +0000
+Message-ID: <6265.c727626752@nixpkgs.nixlore.dev>
+In-Reply-To: <6265@nixpkgs.nixlore.dev>
+References: <6265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6208#issuecomment-726298989
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6265#issuecomment-727626752
+X-GitHub-Login: placeybordeaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would still be useful to me. I am routing all my v4 and v6 traffic through my server via WireGuard, and I'd like to use masquerading for both protocols.
+I tried to use unetbootin with 20.09. I only had a windows OS booting so I figured it was the best path.
 
-Currently I'm doing something like
-```nix
-{ # networking.nat
-  enable = true;
-  externalInterface = "ens3";
-  internalIPs = [ "10.42.0.0/16" ];
-  extraCommands = "ip6tables -w -t nat -A nixos-nat-post -s fd42::/16 -o ens3 -j MASQUERADE";
-}
-```
-which is not very symmetrical.
+It booted fine via BIOS, it failed to mount /dev/root in UEFI mode.
 
-Should I open a new issue/PR?
+I needed to both rename the USB drive to `NIXOS_ISO` as well as edit the grub boot label to `NIXOS_ISO` then it booted fine.
