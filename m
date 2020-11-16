@@ -1,15 +1,15 @@
-From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix: ulauncher paths finding
-Date: Fri, 13 Nov 2020 11:41:01 +0000
-Message-ID: <85350.closed.1605267661@nixpkgs.nixlore.dev>
-In-Reply-To: <85350@nixpkgs.nixlore.dev>
-References: <85350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/installer: test full disk encryption with both luks formats
+Date: Mon, 16 Nov 2020 17:19:31 +0000
+Message-ID: <85154.c728204717@nixpkgs.nixlore.dev>
+In-Reply-To: <85154@nixpkgs.nixlore.dev>
+References: <85154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85350
-X-GitHub-Login: gytis-ivaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85154#issuecomment-728204717
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
