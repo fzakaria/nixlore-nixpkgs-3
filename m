@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "shadowrylander" <shadowrylander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Add_note_about_installing_NixOS_from_distributi?= =?utf-8?q?ons_with_/usr/sbin_and=E2=80=A6?=
-Date: Fri, 13 Nov 2020 08:50:33 +0000
-Message-ID: <75615.merged.1605257433@nixpkgs.nixlore.dev>
-In-Reply-To: <75615@nixpkgs.nixlore.dev>
-References: <75615@nixpkgs.nixlore.dev>
+Subject: Re: Can't install xonsh modules
+Date: Mon, 16 Nov 2020 20:18:40 +0000
+Message-ID: <75786.c728301040@nixpkgs.nixlore.dev>
+In-Reply-To: <75786@nixpkgs.nixlore.dev>
+References: <75786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75615
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75786#issuecomment-728301040
+X-GitHub-Login: shadowrylander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8769c817f4f0af85f0ee1f166872ba7db9b2ed55.
+I actually use this mach-nix overlay: https://github.com/shadowrylander/shadowrylander/blob/system/etc/nixos/shared/global/_overlays/xonsh.nix 
+
+Unfortunately at the moment, there seems to be an infinite recursion error with the `newPkgs` statement; it works when using a flake, however!
