@@ -1,12 +1,12 @@
 From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Mon, 16 Nov 2020 15:03:37 +0000
-Message-ID: <64319.rc524334076@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2020 15:49:37 +0000
+Message-ID: <64319.rc524369428@nixpkgs.nixlore.dev>
 In-Reply-To: <64319.rc523931538@nixpkgs.nixlore.dev>
 References: <64319@nixpkgs.nixlore.dev> <64319.rc523931538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r524334076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r524369428
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  "-L" "${llvmPackages_5.libcxx}/lib"
 > +  "-l" "${llvmPackages_5.libcxx}/lib/libc++.so"
 
-Hmm. I'm using Nix's `clangStdenv` to build everything, so I'm assuming it's built against `libc++`. I'll double-check that. What makes you think it's linked against `libstdc++`? Can you tell that from the name mangling?
+Aha, I think I confirmed it. When I pass the C++ headers that ship with GCC instead, then it works without any `-l` line. Thanks!
 
-When I run `ldd cling`, I actually don't see any `*c++` library linked against it. I only see `libncursesw` and several `glibc` dependencies. So I guess the C++ lib is statically linked?
-
-EDIT: you know what, looking at where `clangStdenv` comes from I think you're right and it's still using `libstdc++`. Let me try using this other thing I see called `libcxxStdenv`...
+I guess the next question is, *should* I link against `libc++` instead? It seems weird to have everything be LLVM except the C++ lib. But when I tried to switch to `libcxxStdenv` I got linker errors when building Cling. Is one or the other preferred?
