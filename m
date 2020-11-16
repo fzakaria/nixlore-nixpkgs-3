@@ -1,15 +1,24 @@
-From: "saltmade" <saltmade@users.noreply.github.com>
+From: "Mazurel" <Mazurel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RaspberryPi 3 aarch64 image doesn't boot
-Date: Sun, 15 Nov 2020 17:08:21 +0000
-Message-ID: <70320.c727602989@nixpkgs.nixlore.dev>
-In-Reply-To: <70320@nixpkgs.nixlore.dev>
-References: <70320@nixpkgs.nixlore.dev>
+Subject: Re: scilab-bin: error while loading shared library libstdc++.so.6
+Date: Mon, 16 Nov 2020 10:57:46 +0000
+Message-ID: <70319.c727904101@nixpkgs.nixlore.dev>
+In-Reply-To: <70319@nixpkgs.nixlore.dev>
+References: <70319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70320#issuecomment-727602989
-X-GitHub-Login: saltmade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70319#issuecomment-727904101
+X-GitHub-Login: Mazurel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vourhey Did you change the location of `console=ttyS1,115200n8`? I'm having the same problem with the latest release (nixos-sd-image-20.03.3244.3b28e23a04c-aarch64-linux.img). I see it's already in your output above, at the end of "append" so I'm curious what changed.
+For now if you want to run scilab you can use:
+```bash
+LD_LIBRARY_PATH=$(nix eval --raw nixpkgs.stdenv.cc.cc.lib)/lib scilab
+```
+It will fix the issue with libstdc++, although personally I am still having issue with viewing the gui.
+Also if you are having issue with Look and feel it is due to gtk2 missing, you can temporarily fix it by 
+```bash
+LD_LIBRARY_PATH=$(nix eval --raw nixpkgs.stdenv.cc.cc.lib)/lib:$(nix eval --raw nixpkgs.gtk2)/lib scilab
+```
+Didn't really help me but I hope someone will find it useful.
