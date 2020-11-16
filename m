@@ -1,13 +1,13 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Axel-Naumann" <Axel-Naumann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Mon, 16 Nov 2020 15:49:37 +0000
-Message-ID: <64319.rc524369428@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2020 16:21:05 +0000
+Message-ID: <64319.rc524393565@nixpkgs.nixlore.dev>
 In-Reply-To: <64319.rc523931538@nixpkgs.nixlore.dev>
 References: <64319@nixpkgs.nixlore.dev> <64319.rc523931538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r524369428
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r524393565
+X-GitHub-Login: Axel-Naumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  "-L" "${llvmPackages_5.libcxx}/lib"
 > +  "-l" "${llvmPackages_5.libcxx}/lib/libc++.so"
 
-Aha, I think I confirmed it. When I pass the C++ headers that ship with GCC instead, then it works without any `-l` line. Thanks!
-
-I guess the next question is, *should* I link against `libc++` instead? It seems weird to have everything be LLVM except the C++ lib. But when I tried to switch to `libcxxStdenv` I got linker errors when building Cling. Is one or the other preferred?
+Well, there's lldb coming with llvm, but that's not necessarily a reason to use it with cling :-) If you build cling with libstdc++ (GCC's standard lib) then you should also use its headers. Problem solved?
