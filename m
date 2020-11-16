@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Mon, 16 Nov 2020 17:17:05 +0000
-Message-ID: <64319.rc524437636@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2020 17:20:15 +0000
+Message-ID: <64319.rc524439795@nixpkgs.nixlore.dev>
 In-Reply-To: <64319.patch.8c36b50a23bd@nixpkgs.nixlore.dev>
 References: <64319@nixpkgs.nixlore.dev> <64319.patch.8c36b50a23bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r524437636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r524439795
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
 > @@ -0,0 +1,101 @@
 > [...]
-> +
 > +in
 > +
 > +if isolate then
@@ -23,8 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    buildInputs = [makeWrapper];
 > +  } ''
 > +    makeWrapper ${baseCling}/bin/cling $out/bin/cling \
+> +      --add-flags "${clangStdenv.lib.concatStringsSep " " (callPackage ./flags.nix {cling = baseCling;})}"
 
-```suggestion
-    makeWrapper $baseCling/bin/cling $out/bin/cling \
-```
-And put `inherit baseCling` two lines above
+Why do we need a separate "flags" file?
