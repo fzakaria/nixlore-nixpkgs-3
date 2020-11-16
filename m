@@ -1,15 +1,17 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sanoid: fix sanoid.conf generation
-Date: Mon, 16 Nov 2020 02:20:23 +0000
-Message-ID: <83904.c727693733@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2020 02:33:53 +0000
+Message-ID: <83904.c727697078@nixpkgs.nixlore.dev>
 In-Reply-To: <83904@nixpkgs.nixlore.dev>
 References: <83904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83904#issuecomment-727693733
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83904#issuecomment-727697078
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lopsided98 I've rebased against current `master`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/372
