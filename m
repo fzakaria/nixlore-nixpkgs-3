@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fprintd, libfprint : update to 1.90.1
-Date: Sat, 14 Nov 2020 13:44:05 +0000
-Message-ID: <75435.c727209309@nixpkgs.nixlore.dev>
-In-Reply-To: <75435@nixpkgs.nixlore.dev>
-References: <75435@nixpkgs.nixlore.dev>
+Subject: Re: PyGTK deprecation tracking issue
+Date: Mon, 16 Nov 2020 01:47:16 +0000
+Message-ID: <75478.c727685669@nixpkgs.nixlore.dev>
+In-Reply-To: <75478@nixpkgs.nixlore.dev>
+References: <75478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75435#issuecomment-727209309
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75478#issuecomment-727685669
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See regression reported in #103739
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
