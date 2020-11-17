@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: allow static compilation
-Date: Tue, 27 Oct 2020 22:29:33 +0000
-Message-ID: <70024.c717578323@nixpkgs.nixlore.dev>
-In-Reply-To: <70024@nixpkgs.nixlore.dev>
-References: <70024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netcdfcxx4: 4.3.0 -> 4.3.1
+Date: Tue, 17 Nov 2020 04:47:56 +0000
+Message-ID: <69692.c728683493@nixpkgs.nixlore.dev>
+In-Reply-To: <69692@nixpkgs.nixlore.dev>
+References: <69692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70024#issuecomment-717578323
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69692#issuecomment-728683493
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not obvious at all. It just so happened that I've seen it there and I was subscribed to this thread.
+@GrahamcOfBorg eval
