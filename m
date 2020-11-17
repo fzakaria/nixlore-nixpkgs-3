@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlflow-server: support additional packages for other database backends
-Date: Sat, 07 Nov 2020 21:39:08 +0000
-Message-ID: <87428.c723498489@nixpkgs.nixlore.dev>
-In-Reply-To: <87428@nixpkgs.nixlore.dev>
-References: <87428@nixpkgs.nixlore.dev>
+Subject: Re: gccemacs packaging
+Date: Tue, 17 Nov 2020 03:40:58 +0000
+Message-ID: <87400.c728666491@nixpkgs.nixlore.dev>
+In-Reply-To: <87400@nixpkgs.nixlore.dev>
+References: <87400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87428#issuecomment-723498489
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400#issuecomment-728666491
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+The existing Emacs package builder doesn't seem to work, as `comp-eln-load-path` isn't populated in the builder sandbox. Here's a PR toward making it work again: https://github.com/NixOS/nixpkgs/pull/104010
