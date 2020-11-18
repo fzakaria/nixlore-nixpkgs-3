@@ -1,15 +1,15 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gccemacs packaging
-Date: Tue, 17 Nov 2020 03:40:58 +0000
-Message-ID: <87400.c728666491@nixpkgs.nixlore.dev>
-In-Reply-To: <87400@nixpkgs.nixlore.dev>
-References: <87400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.logilab_common: 1.5.2 -> 1.6.1
+Date: Wed, 18 Nov 2020 05:23:25 +0000
+Message-ID: <87380.c729436129@nixpkgs.nixlore.dev>
+In-Reply-To: <87380@nixpkgs.nixlore.dev>
+References: <87380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400#issuecomment-728666491
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87380#issuecomment-729436129
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The existing Emacs package builder doesn't seem to work, as `comp-eln-load-path` isn't populated in the builder sandbox. Here's a PR toward making it work again: https://github.com/NixOS/nixpkgs/pull/104010
+@GrahamcOfBorg eval
