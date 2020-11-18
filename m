@@ -1,13 +1,13 @@
-From: "Axel-Naumann" <Axel-Naumann@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Wed, 18 Nov 2020 20:05:39 +0000
-Message-ID: <64319.rc526385008@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2020 21:32:47 +0000
+Message-ID: <64319.rc526434943@nixpkgs.nixlore.dev>
 In-Reply-To: <64319.rc526360719@nixpkgs.nixlore.dev>
 References: <64319@nixpkgs.nixlore.dev> <64319.rc526360719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r526385008
-X-GitHub-Login: Axel-Naumann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r526434943
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-nostdinc++"
 > +    "-I" "${gcc-unwrapped}/include/c++/9.3.0"
 
-I don't understand why any of these arguments are needed. cling will query the g++ that was used to build it for its C and C++ stdlib include paths. So if g++ is around, no need to specify any of these flags here (`-I`, `-nostdinc(++)`).
+@Axel-Naumann Could you please point to the code in cling where that happens?
