@@ -1,17 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package/Service: Pleroma
-Date: Sat, 14 Nov 2020 12:49:04 +0000
-Message-ID: <62820.c727202809@nixpkgs.nixlore.dev>
-In-Reply-To: <62820@nixpkgs.nixlore.dev>
-References: <62820@nixpkgs.nixlore.dev>
+Subject: Re: systemd: systemd-journal-gatewayd.socket exists but is invalid when services.journald.enableHttpGateway = false
+Date: Thu, 19 Nov 2020 01:38:07 +0000
+Message-ID: <62766.c730066712@nixpkgs.nixlore.dev>
+In-Reply-To: <62766@nixpkgs.nixlore.dev>
+References: <62766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62820#issuecomment-727202809
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62766#issuecomment-730066712
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For posterity sake, @petabyteboy has a source build there: https://git.petabyte.dev/petabyteboy/nixfiles/src/branch/master/pkgs/pleroma
-
-See https://github.com/NixOS/nixpkgs/pull/103138#issuecomment-726503350 where they explain why they couldn't upstream that to nixpkgs yet. Help welcome!
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
