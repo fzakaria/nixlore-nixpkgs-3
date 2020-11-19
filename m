@@ -1,15 +1,15 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Preserving gpg-agent between user and sudo invocations
-Date: Wed, 11 Nov 2020 13:41:44 +0000
-Message-ID: <57779.c725429513@nixpkgs.nixlore.dev>
-In-Reply-To: <57779@nixpkgs.nixlore.dev>
-References: <57779@nixpkgs.nixlore.dev>
+Subject: Re: darwin: telepresence doesn't build due to fuse dependency
+Date: Thu, 19 Nov 2020 01:38:10 +0000
+Message-ID: <57680.c730066724@nixpkgs.nixlore.dev>
+In-Reply-To: <57680@nixpkgs.nixlore.dev>
+References: <57680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57779#issuecomment-725429513
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57680#issuecomment-730066724
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
