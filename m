@@ -1,29 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Thu, 19 Nov 2020 18:04:38 +0000
-Message-ID: <64319.rc527091922@nixpkgs.nixlore.dev>
-In-Reply-To: <64319.patch.8c36b50a23bd@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev> <64319.patch.8c36b50a23bd@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2020 18:04:44 +0000
+Message-ID: <64319.rc527092001@nixpkgs.nixlore.dev>
+In-Reply-To: <64319.rc526360719@nixpkgs.nixlore.dev>
+References: <64319@nixpkgs.nixlore.dev> <64319.rc526360719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r527091922
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r527092001
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
-> @@ -0,0 +1,101 @@
+> @@ -0,0 +1,93 @@
 > [...]
+> +  # libclingJupyter.so, so the makeWrapper approach to wrapping the binary doesn't work.
+> +  # Thus, if you're packaging a Jupyter kernel, you either need to pass these flags as extra
+> +  # args to xcpp (for xeus-cling) or put them in the environment variable CLING_OPTS
+> +  # (for jupyter-cling-kernel)
+> +  flags = [
+> +    "-nostdinc"
 > +    "-nostdinc++"
-> +    "-isystem" "${glibc.dev}/include"
-> +    "-I" "${unwrapped}/include"
-> +    "-I" "${unwrapped}/lib/clang/5.0.2/include"
-> +  ];
-> +
-> +  # Autodetect the include paths for the compiler used to build Cling, in the same way Cling does at
-> +  # https://github.com/root-project/cling/blob/master/lib/Interpreter/CIFactory.cpp#L108:L112
+> +    "-I" "${gcc-unwrapped}/include/c++/9.3.0"
 
-```suggestion
-  # https://github.com/root-project/cling/blob/3d789b131ae6cb41686fb799f35f8f4760eb2cea/lib/Interpreter/CIFactory.cpp#L108:L112
-```
+Great! To make this more robust I just brought the gnarly compiler/sed command over directly so the include paths should always match. Going to resolve this now.
