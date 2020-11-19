@@ -1,13 +1,13 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Axel-Naumann" <Axel-Naumann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Thu, 19 Nov 2020 13:19:42 +0000
-Message-ID: <64319.rc526873768@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2020 17:14:44 +0000
+Message-ID: <64319.rc527058937@nixpkgs.nixlore.dev>
 In-Reply-To: <64319.rc526360719@nixpkgs.nixlore.dev>
 References: <64319@nixpkgs.nixlore.dev> <64319.rc526360719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r526873768
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#discussion_r527058937
+X-GitHub-Login: Axel-Naumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-nostdinc++"
 > +    "-I" "${gcc-unwrapped}/include/c++/9.3.0"
 
-Thanks @Axel-Naumann!
-
-I tried adding the compiler in question to Cling's `PATH`, via an argument `--prefix PATH ':' ${stdenv.cc}/bin` to `makeWrapper`. It worked, Cling then picked up the include paths for the compiler.
-
-However, we need to pass `-nostdinc` and `-nostdinc++` for isolation. It's important for Nix packages to have reproducible behavior no matter what else is on the system. If I don't pass these flags on my Ubuntu machine, then Cling also picks up paths under `/usr/*`. 
-
-I think the problem is that `-nostdinc(++)` disables not only the "standard system include paths," but also disables the logic you linked where it queries the compiler for paths. See here: https://github.com/root-project/cling/blob/master/lib/Interpreter/CIFactory.cpp#L273-L296
-
-Maybe Cling could be patched to give more fine-grained control over detecting "system include paths" vs "compiler-queried include paths" ?
+Thanks for explaining. If you want to avoid the standard paths and know the correct ones at packaging time then indeed, passing -nostd...  and the correct -isystem... to cling makes sense!
