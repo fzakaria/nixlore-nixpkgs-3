@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hardware.printers.ensurePrinters.model example have 2 typos
-Date: Tue, 17 Nov 2020 15:05:18 +0000
-Message-ID: <88243.closed.1605625518@nixpkgs.nixlore.dev>
-In-Reply-To: <88243@nixpkgs.nixlore.dev>
-References: <88243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual/abstractions.xml add missing enablePHP = true;
+Date: Thu, 19 Nov 2020 01:37:51 +0000
+Message-ID: <88505.c730066639@nixpkgs.nixlore.dev>
+In-Reply-To: <88505@nixpkgs.nixlore.dev>
+References: <88505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88243
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88505#issuecomment-730066639
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
