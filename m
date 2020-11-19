@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.portalocker: 1.5.2 -> 1.7.0
-Date: Wed, 18 Nov 2020 05:31:10 +0000
-Message-ID: <87399.closed.1605677470@nixpkgs.nixlore.dev>
-In-Reply-To: <87399@nixpkgs.nixlore.dev>
-References: <87399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [20.03] Mlflow backport
+Date: Thu, 19 Nov 2020 01:37:49 +0000
+Message-ID: <87423.c730066628@nixpkgs.nixlore.dev>
+In-Reply-To: <87423@nixpkgs.nixlore.dev>
+References: <87423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87399
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87423#issuecomment-730066628
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
