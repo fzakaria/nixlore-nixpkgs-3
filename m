@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: determinism of the interpreters and bytecode (pyc) files
-Date: Mon, 16 Nov 2020 11:41:41 +0000
-Message-ID: <22570.c727926459@nixpkgs.nixlore.dev>
-In-Reply-To: <22570@nixpkgs.nixlore.dev>
-References: <22570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Apps out of ocaml packages
+Date: Thu, 19 Nov 2020 20:33:14 +0000
+Message-ID: <22996.closed.1605817994@nixpkgs.nixlore.dev>
+In-Reply-To: <22996@nixpkgs.nixlore.dev>
+References: <22996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22570#issuecomment-727926459
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22996
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python packages are mostly reproducible again on master. An exception is pytest, which generates its own bytecode. The interpreters are not yet.
+Closed without merging.
