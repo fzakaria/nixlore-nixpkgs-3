@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: systemd: systemd-journal-gatewayd.socket exists but is invalid when services.journald.enableHttpGateway = false
-Date: Thu, 19 Nov 2020 01:38:07 +0000
-Message-ID: <62766.c730066712@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2020 12:16:46 +0000
+Message-ID: <62766.c730336285@nixpkgs.nixlore.dev>
 In-Reply-To: <62766@nixpkgs.nixlore.dev>
 References: <62766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62766#issuecomment-730066712
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62766#issuecomment-730336285
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@arianvp poke ;-)
