@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki: "Segmentation fault: 11" on macOS
-Date: Thu, 05 Nov 2020 18:32:29 +0000
-Message-ID: <40956.c722560616@nixpkgs.nixlore.dev>
-In-Reply-To: <40956@nixpkgs.nixlore.dev>
-References: <40956@nixpkgs.nixlore.dev>
+Subject: Re: Guidance for packaging packages providing Python bindings
+Date: Fri, 20 Nov 2020 16:06:30 +0000
+Message-ID: <40835.c731257248@nixpkgs.nixlore.dev>
+In-Reply-To: <40835@nixpkgs.nixlore.dev>
+References: <40835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40956#issuecomment-722560616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40835#issuecomment-731257248
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
