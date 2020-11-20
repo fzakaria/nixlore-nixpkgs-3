@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [20.03] Mlflow backport
-Date: Thu, 19 Nov 2020 08:06:48 +0000
-Message-ID: <87423.c730201845@nixpkgs.nixlore.dev>
-In-Reply-To: <87423@nixpkgs.nixlore.dev>
-References: <87423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-opengl: fix dynamic loading of libraries
+Date: Fri, 20 Nov 2020 01:31:51 +0000
+Message-ID: <87281.c730787998@nixpkgs.nixlore.dev>
+In-Reply-To: <87281@nixpkgs.nixlore.dev>
+References: <87281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87423#issuecomment-730201845
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87281#issuecomment-730787998
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tbenst do you still have any interest in this?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
