@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dstat: fix pluginpath
-Date: Sun, 25 Oct 2020 14:48:54 +0000
-Message-ID: <80151.merged.1603637334@nixpkgs.nixlore.dev>
-In-Reply-To: <80151@nixpkgs.nixlore.dev>
-References: <80151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Xerox Phaser P3250 cups driver
+Date: Fri, 20 Nov 2020 01:31:52 +0000
+Message-ID: <80202.c730788026@nixpkgs.nixlore.dev>
+In-Reply-To: <80202@nixpkgs.nixlore.dev>
+References: <80202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80151
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80202#issuecomment-730788026
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d53dd036d2bf2fec44bbac33dd853bd96fbe5117.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
