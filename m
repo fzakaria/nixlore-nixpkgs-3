@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wings: 2.2.4 -> 2.2.5
-Date: Tue, 17 Nov 2020 04:51:23 +0000
-Message-ID: <76457.closed.1605588683@nixpkgs.nixlore.dev>
-In-Reply-To: <76457@nixpkgs.nixlore.dev>
-References: <76457@nixpkgs.nixlore.dev>
+Subject: Re: All options should have types
+Date: Sat, 21 Nov 2020 20:00:37 +0000
+Message-ID: <76184.closed.1605988837@nixpkgs.nixlore.dev>
+In-Reply-To: <76184@nixpkgs.nixlore.dev>
+References: <76184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76457
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76184
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
