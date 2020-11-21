@@ -1,22 +1,15 @@
-From: "flyfloh" <flyfloh@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forked-daapd: init at 27.2
-Date: Fri, 20 Nov 2020 18:34:27 +0000
-Message-ID: <85550.rc527897964@nixpkgs.nixlore.dev>
-In-Reply-To: <85550.rc527660535@nixpkgs.nixlore.dev>
-References: <85550@nixpkgs.nixlore.dev> <85550.rc527660535@nixpkgs.nixlore.dev>
+Subject: Re: ACME test is nondeterministic
+Date: Sat, 21 Nov 2020 07:05:06 +0000
+Message-ID: <85376.c731520344@nixpkgs.nixlore.dev>
+In-Reply-To: <85376@nixpkgs.nixlore.dev>
+References: <85376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85550#discussion_r527897964
-X-GitHub-Login: flyfloh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85376#issuecomment-731520344
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/forked-daapd.nix b/nixos/tests/forked-daapd.nix
-> @@ -0,0 +1,44 @@
-> +import ./make-test-python.nix ({ pkgs, ... }:
-> +
-> +let
-> +  configDir = "/var/lib/foobar";
-
-Fixed
+No idea if this still happens. cc @NixOS/acme
