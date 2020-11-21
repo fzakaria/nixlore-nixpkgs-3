@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pim6sd: init at unstable-2019-05-31
-Date: Sat, 21 Nov 2020 01:55:00 +0000
-Message-ID: <88822.c731488716@nixpkgs.nixlore.dev>
-In-Reply-To: <88822@nixpkgs.nixlore.dev>
-References: <88822@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon DE: dock disappears when on-screen keyboard is used
+Date: Sat, 21 Nov 2020 01:55:04 +0000
+Message-ID: <88813.c731488719@nixpkgs.nixlore.dev>
+In-Reply-To: <88813@nixpkgs.nixlore.dev>
+References: <88813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88822#issuecomment-731488716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88813#issuecomment-731488719
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
