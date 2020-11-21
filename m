@@ -1,17 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 4 support
-Date: Fri, 20 Nov 2020 02:05:13 +0000
-Message-ID: <63720.c730798330@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2020 05:34:40 +0000
+Message-ID: <63720.c731512365@nixpkgs.nixlore.dev>
 In-Reply-To: <63720@nixpkgs.nixlore.dev>
 References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-730798330
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-731512365
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the current status of loading from usb support? I've just ordered an USB-to-sata adapter and wonder if I could boot from SSD using it
-
-I booted my rpi4 from raspbian recently and updated the firmware, and now it happily boots nixos off USB. Unsure if there's a way to update the firmware from nixos, but this was good enough for me.
+@Renha: you can also get the firmware of your RPi 4 updated, as well as resetting the config to the factory defaults, with the released images available here: https://github.com/raspberrypi/rpi-eeprom. The flash process is quite quick, almost instant, and you get a green image when the process finishes OK.
