@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: add vpnserver.settings option
-Date: Sat, 21 Nov 2020 06:58:08 +0000
-Message-ID: <72296.c731519683@nixpkgs.nixlore.dev>
-In-Reply-To: <72296@nixpkgs.nixlore.dev>
-References: <72296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-twitch: init a unstable-2019-05-20
+Date: Sat, 21 Nov 2020 13:47:23 +0000
+Message-ID: <72217.c731581894@nixpkgs.nixlore.dev>
+In-Reply-To: <72217@nixpkgs.nixlore.dev>
+References: <72217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72296#issuecomment-731519683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72217#issuecomment-731581894
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
