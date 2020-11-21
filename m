@@ -1,15 +1,15 @@
-From: "kpritam" <kpritam@users.noreply.github.com>
+From: "ylluminate" <ylluminate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: parallels-guest.nix is broken
-Date: Fri, 20 Nov 2020 15:00:48 +0000
-Message-ID: <31882.c731220315@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2020 17:01:03 +0000
+Message-ID: <31882.c731605503@nixpkgs.nixlore.dev>
 In-Reply-To: <31882@nixpkgs.nixlore.dev>
 References: <31882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31882#issuecomment-731220315
-X-GitHub-Login: kpritam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31882#issuecomment-731605503
+X-GitHub-Login: ylluminate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this fixed, any workaround?
+Still waiting here too.
