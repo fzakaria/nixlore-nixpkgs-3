@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "vbrandl" <vbrandl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-sandbox: A generic sandboxing module
-Date: Sat, 21 Nov 2020 18:51:56 +0000
-Message-ID: <87661.closed.1605984716@nixpkgs.nixlore.dev>
-In-Reply-To: <87661@nixpkgs.nixlore.dev>
-References: <87661@nixpkgs.nixlore.dev>
+Subject: Re: Our `element-desktop` is not built with encrypted chat search support
+Date: Sun, 22 Nov 2020 11:44:44 +0000
+Message-ID: <87752.c731735166@nixpkgs.nixlore.dev>
+In-Reply-To: <87752@nixpkgs.nixlore.dev>
+References: <87752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87661
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87752#issuecomment-731735166
+X-GitHub-Login: vbrandl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Just stumbled across this myself. What's the current state on this? What needs to be done before this can be fixed?
