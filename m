@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librsvg-2.45.5 broken on darwin
-Date: Thu, 05 Nov 2020 18:32:46 +0000
-Message-ID: <59944.c722560783@nixpkgs.nixlore.dev>
-In-Reply-To: <59944@nixpkgs.nixlore.dev>
-References: <59944@nixpkgs.nixlore.dev>
+Subject: Re: Fix broken homepage URLs
+Date: Sun, 22 Nov 2020 09:36:01 +0000
+Message-ID: <60004.c731721593@nixpkgs.nixlore.dev>
+In-Reply-To: <60004@nixpkgs.nixlore.dev>
+References: <60004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59944#issuecomment-722560783
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60004#issuecomment-731721593
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+What's the status of this? Has automation been put in place to detect broken homepage URLs?
