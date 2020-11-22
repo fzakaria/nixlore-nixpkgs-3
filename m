@@ -1,15 +1,15 @@
-From: "mikesperber" <mikesperber@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Rudimentary documentation for Subversion-inside-Apache HTTP.
-Date: Sun, 22 Nov 2020 09:37:16 +0000
-Message-ID: <78168.c731721761@nixpkgs.nixlore.dev>
-In-Reply-To: <78168@nixpkgs.nixlore.dev>
-References: <78168@nixpkgs.nixlore.dev>
+Subject: Re: pick-colour-picker: icon missing
+Date: Sun, 22 Nov 2020 15:51:34 +0000
+Message-ID: <78484.c731768015@nixpkgs.nixlore.dev>
+In-Reply-To: <78484@nixpkgs.nixlore.dev>
+References: <78484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78168#issuecomment-731721761
-X-GitHub-Login: mikesperber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78484#issuecomment-731768015
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse Thanks for the review & *your* patience!
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
