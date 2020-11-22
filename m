@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add BLAS/LAPACK switching mechanism
-Date: Tue, 17 Nov 2020 00:17:17 +0000
-Message-ID: <83888.c728480627@nixpkgs.nixlore.dev>
-In-Reply-To: <83888@nixpkgs.nixlore.dev>
-References: <83888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sanoid: fix sanoid.conf generation
+Date: Sun, 22 Nov 2020 17:20:33 +0000
+Message-ID: <83904.r536083010@nixpkgs.nixlore.dev>
+In-Reply-To: <83904@nixpkgs.nixlore.dev>
+References: <83904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83888#issuecomment-728480627
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83904#pullrequestreview-536083010
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/improving-nixos-data-science-infrastructure-ci-for-mkl-cuda/5074/50
+I just realized this needs to update the NixOS test with the new option names.
