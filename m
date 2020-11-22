@@ -1,13 +1,13 @@
-From: "louisblin" <louisblin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Staging next that includes gcc8
-Date: Fri, 20 Nov 2020 13:32:05 +0000
-Message-ID: <68244.rc527692016@nixpkgs.nixlore.dev>
-In-Reply-To: <68244@nixpkgs.nixlore.dev>
-References: <68244@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2020 08:13:29 +0000
+Message-ID: <68244.rc528299477@nixpkgs.nixlore.dev>
+In-Reply-To: <68244.rc527692016@nixpkgs.nixlore.dev>
+References: <68244@nixpkgs.nixlore.dev> <68244.rc527692016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244#discussion_r527692016
-X-GitHub-Login: louisblin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68244#discussion_r528299477
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,14 @@ Content-Transfer-Encoding: 8bit
 > -  installCheckInputs = checkInputs;
 > +  doInstallCheck = attrs.doCheck or true;
 
-After that change, when setting `doCheck = false` you get `doInstallCheck = false or true = true` and tests will still run. As far as I can tell, the python docs still recommend using `doCheck` to control whether tests run, so this looks like a regression.
+Nitpick: Nix's "or" works for missing attributes, not for null or "falsy values".
 
-Should this instead be ?
 ```
-  doInstallCheck = attrs.doCheck or false;
+nix-repl> a = { x = null; }     
+
+nix-repl> a
+{ x = null; }
+
+nix-repl> a.x or false
+null
 ```
-That way you get `doInstallCheck = false` if a falsy value other than a bool was set on `doCheck`, such as `doCheck = null`.
