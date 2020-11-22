@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 1.10.45 -> 5.3.5
-Date: Tue, 17 Nov 2020 04:53:03 +0000
-Message-ID: <79472.closed.1605588783@nixpkgs.nixlore.dev>
-In-Reply-To: <79472@nixpkgs.nixlore.dev>
-References: <79472@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Sandstorm.io
+Date: Sun, 22 Nov 2020 11:18:29 +0000
+Message-ID: <79204.c731732173@nixpkgs.nixlore.dev>
+In-Reply-To: <79204@nixpkgs.nixlore.dev>
+References: <79204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79472
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79204#issuecomment-731732173
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
