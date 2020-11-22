@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Implicit behavior of nixos-install --no-root-password is unexpected
-Date: Thu, 05 Nov 2020 00:53:52 +0000
-Message-ID: <64569.c722056913@nixpkgs.nixlore.dev>
-In-Reply-To: <64569@nixpkgs.nixlore.dev>
-References: <64569@nixpkgs.nixlore.dev>
+Subject: Re: Add patool package
+Date: Sun, 22 Nov 2020 18:22:34 +0000
+Message-ID: <64778.c731804567@nixpkgs.nixlore.dev>
+In-Reply-To: <64778@nixpkgs.nixlore.dev>
+References: <64778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64569#issuecomment-722056913
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64778#issuecomment-731804567
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+patool has been packaged as a depencies of portmod: https://github.com/NixOS/nixpkgs/pull/98093
