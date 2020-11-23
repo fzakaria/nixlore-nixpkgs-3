@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/atlassian-jira: Drop postgres requirement and fix capitalization
-Date: Sat, 21 Nov 2020 18:30:35 +0000
-Message-ID: <82486.closed.1605983435@nixpkgs.nixlore.dev>
-In-Reply-To: <82486@nixpkgs.nixlore.dev>
-References: <82486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] development/libraries/bwidget: bump sha256 hash
+Date: Mon, 23 Nov 2020 13:11:11 +0000
+Message-ID: <82518.c732152212@nixpkgs.nixlore.dev>
+In-Reply-To: <82518@nixpkgs.nixlore.dev>
+References: <82518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82486
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82518#issuecomment-732152212
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Package is marked broken. Would this PR unbreak it? If so please mark it unbroken.
