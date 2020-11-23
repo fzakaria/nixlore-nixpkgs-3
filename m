@@ -1,31 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofree: install manpage and COPYING file
-Date: Mon, 23 Nov 2020 08:11:11 +0000
-Message-ID: <88927.rc528525191@nixpkgs.nixlore.dev>
-In-Reply-To: <88927.patch.d80115a09b4a@nixpkgs.nixlore.dev>
-References: <88927@nixpkgs.nixlore.dev> <88927.patch.d80115a09b4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gpa: init at 20.1.1585397060
+Date: Mon, 23 Nov 2020 10:08:59 +0000
+Message-ID: <88851.rc528590966@nixpkgs.nixlore.dev>
+In-Reply-To: <88851.patch.94a743d3e0ea@nixpkgs.nixlore.dev>
+References: <88851@nixpkgs.nixlore.dev> <88851.patch.94a743d3e0ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88927#discussion_r528525191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88851#discussion_r528590966
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/zerofree/default.nix b/pkgs/tools/filesystems/zerofree/default.nix
-> @@ -9,12 +14,14 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/intel-gpa/default.nix b/pkgs/development/tools/intel-gpa/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +  buildInputs = [ e2fsprogs installShellFiles ];
->  
->    installPhase = ''
-> -    mkdir -p $out/bin
-> +    mkdir -p $out/bin $out/share/zerofree
->      cp zerofree $out/bin
-> -'';
-> +    cp COPYING $out/share/zerofree
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p "$out"
+> +    mv opt "$out"
+> +    mv usr/share "$out"
+> +    mkdir -p "$out/bin"
 
 ```suggestion
-    cp COPYING $out/share/zerofree/COPYING
+    mkdir -p "$out/bin"
+    mv opt "$out"
+    mv usr/share "$out"
 ```
-
-Did you mean this? Also I don't feel comfortable to fetch a manpage from Ubuntu.
