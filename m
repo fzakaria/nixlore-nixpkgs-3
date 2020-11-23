@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-soundcloud: 2.1.0 -> 3.0.0
+Subject: Re: [PATCH 0/1] ocamlPackages.ctypes: 0.16.0 -> 0.17.1
 Date: Mon, 23 Nov 2020 19:54:14 +0000
-Message-ID: <87020.closed.1606161254@nixpkgs.nixlore.dev>
-In-Reply-To: <87020@nixpkgs.nixlore.dev>
-References: <87020@nixpkgs.nixlore.dev>
+Message-ID: <87051.closed.1606161254@nixpkgs.nixlore.dev>
+In-Reply-To: <87051@nixpkgs.nixlore.dev>
+References: <87051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87051
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
