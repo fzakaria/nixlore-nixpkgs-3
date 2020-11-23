@@ -1,13 +1,13 @@
-From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Herbstluftwm: 0.8.1 -> 0.8.2 + add test
-Date: Mon, 23 Nov 2020 14:28:40 +0000
-Message-ID: <87003.closed.1606141720@nixpkgs.nixlore.dev>
-In-Reply-To: <87003@nixpkgs.nixlore.dev>
-References: <87003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlopt: 2.6.1 -> 2.6.2
+Date: Mon, 23 Nov 2020 19:54:12 +0000
+Message-ID: <86700.closed.1606161252@nixpkgs.nixlore.dev>
+In-Reply-To: <86700@nixpkgs.nixlore.dev>
+References: <86700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87003
-X-GitHub-Login: ThibautMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86700
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
