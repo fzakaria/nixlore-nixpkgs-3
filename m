@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parcellite: enable appindicator support
-Date: Mon, 23 Nov 2020 19:09:28 +0000
-Message-ID: <88785.c732365861@nixpkgs.nixlore.dev>
-In-Reply-To: <88785@nixpkgs.nixlore.dev>
-References: <88785@nixpkgs.nixlore.dev>
+Subject: Re: postfix: Server certificate is used as client certificate too
+Date: Mon, 23 Nov 2020 19:09:34 +0000
+Message-ID: <88817.c732365912@nixpkgs.nixlore.dev>
+In-Reply-To: <88817@nixpkgs.nixlore.dev>
+References: <88817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88785#issuecomment-732365861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88817#issuecomment-732365912
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
