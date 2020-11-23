@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencc: 1.0.6 -> 1.1.0
+Subject: Re: [PATCH 0/1] python27Packages.flask_assets: 0.12 -> 2.0
 Date: Mon, 23 Nov 2020 19:54:17 +0000
-Message-ID: <88647.closed.1606161257@nixpkgs.nixlore.dev>
-In-Reply-To: <88647@nixpkgs.nixlore.dev>
-References: <88647@nixpkgs.nixlore.dev>
+Message-ID: <88672.closed.1606161257@nixpkgs.nixlore.dev>
+In-Reply-To: <88672@nixpkgs.nixlore.dev>
+References: <88672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88672
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
