@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect Home Directory Permissions
-Date: Fri, 05 Jun 2020 06:23:18 +0000
-Message-ID: <10888.closed.1591338198@nixpkgs.nixlore.dev>
-In-Reply-To: <10888@nixpkgs.nixlore.dev>
-References: <10888@nixpkgs.nixlore.dev>
+Subject: Re: python: can not use imperatively installed packages as libraries
+Date: Mon, 23 Nov 2020 20:09:31 +0000
+Message-ID: <10597.c732398468@nixpkgs.nixlore.dev>
+In-Reply-To: <10597@nixpkgs.nixlore.dev>
+References: <10597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10888
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10597#issuecomment-732398468
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
