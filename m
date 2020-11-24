@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Our `element-desktop` is not built with encrypted chat search support
-Date: Mon, 23 Nov 2020 16:41:07 +0000
-Message-ID: <87752.c732280034@nixpkgs.nixlore.dev>
-In-Reply-To: <87752@nixpkgs.nixlore.dev>
-References: <87752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easysnap: unstable-2020-04-04 -> unstable-2020-05-12
+Date: Tue, 24 Nov 2020 04:23:35 +0000
+Message-ID: <87643.r537067512@nixpkgs.nixlore.dev>
+In-Reply-To: <87643@nixpkgs.nixlore.dev>
+References: <87643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87752#issuecomment-732280034
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87643#pullrequestreview-537067512
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, element seems to use its own build system `hak` to build these native dependencies. It tries to download and build those itself with cargo and stuff. Seems quite complicated to package.
+Changes requested.
+
+rebase on top of master instead of merging
