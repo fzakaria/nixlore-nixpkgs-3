@@ -1,27 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] weechat-matrix: 0.1.0 -> 0.2.0
-Date: Tue, 24 Nov 2020 04:31:01 +0000
-Message-ID: <87640.rc529195393@nixpkgs.nixlore.dev>
-In-Reply-To: <87640.rc441106488@nixpkgs.nixlore.dev>
-References: <87640@nixpkgs.nixlore.dev> <87640.rc441106488@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2020 04:32:14 +0000
+Message-ID: <87640.merged.1606192334@nixpkgs.nixlore.dev>
+In-Reply-To: <87640@nixpkgs.nixlore.dev>
+References: <87640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87640#discussion_r529195393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87640
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
-> @@ -20,15 +20,17 @@ let
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "poljar";
->      repo = "weechat-matrix";
-> -    rev = "65a5db7291439b6132e35e8cc09ed901614fabf6";
-> -    sha256 = "0m3k5vrv5ab1aw1mjd0r8d71anwqzvncvv9v5zx9xp1i188sdm8x";
-> +    rev = version;
-> +    hash = "sha256-qsTdF9mGHac4rPs53mgoOElcujicRNXbJ7GsoptWSGc=";
-
-https://logs.nix.samueldr.com/nixos-dev/2020-09-09#3959626
+Merged into master as 24751380feeb4e3e827e2f8b016293a37fd8e76d.
