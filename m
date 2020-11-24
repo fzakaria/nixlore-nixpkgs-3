@@ -1,15 +1,15 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.liquidhaksell: broken on master
-Date: Tue, 24 Nov 2020 03:54:43 +0000
-Message-ID: <84086.c732637376@nixpkgs.nixlore.dev>
-In-Reply-To: <84086@nixpkgs.nixlore.dev>
-References: <84086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clight: include location assertion
+Date: Tue, 24 Nov 2020 20:19:49 +0000
+Message-ID: <84154.c733211758@nixpkgs.nixlore.dev>
+In-Reply-To: <84154@nixpkgs.nixlore.dev>
+References: <84154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84086#issuecomment-732637376
-X-GitHub-Login: svmhdvn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84154#issuecomment-733211758
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be closed, it's working on haskell-updates HEAD.
+@eadwu @worldofpeace friendly ping
