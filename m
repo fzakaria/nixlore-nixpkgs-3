@@ -1,15 +1,27 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd|filesystems: mount and evacuate /sys/fs/pstore using systemd-pstore
-Date: Tue, 24 Nov 2020 01:35:25 +0000
-Message-ID: <85073.c732529992@nixpkgs.nixlore.dev>
-In-Reply-To: <85073@nixpkgs.nixlore.dev>
-References: <85073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] vimPlugins: vim-which-key init
+Date: Tue, 24 Nov 2020 10:26:02 +0000
+Message-ID: <85121.rc529416328@nixpkgs.nixlore.dev>
+In-Reply-To: <85121.rc528592381@nixpkgs.nixlore.dev>
+References: <85121@nixpkgs.nixlore.dev> <85121.rc528592381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85073#issuecomment-732529992
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85121#discussion_r529416328
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+> @@ -5920,17 +5920,6 @@ let
+> [...]
+> -    src = fetchFromGitHub {
+> -      owner = "liuchengxu";
+> -      repo = "vim-which-key";
+> -      rev = "4b70b443ba5838b165f90e26f9ed628d7d05e11d";
+> -      sha256 = "197rp20hngrq7qdlii0ai4vb81dlilah0q1wlil8hv3qcf4az7qr";
+> -    };
+> -  };
+> -
+
+Strange that github still shows the commit.
