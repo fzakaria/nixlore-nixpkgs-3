@@ -1,15 +1,27 @@
-From: "IMPVT" <IMPVT@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atom don't see branch of new git repo
-Date: Thu, 19 Nov 2020 14:07:32 +0000
-Message-ID: <61189.c730398927@nixpkgs.nixlore.dev>
-In-Reply-To: <61189@nixpkgs.nixlore.dev>
-References: <61189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scopes: init
+Date: Wed, 25 Nov 2020 22:31:32 +0000
+Message-ID: <61209.rc530675336@nixpkgs.nixlore.dev>
+In-Reply-To: <61209.patch.4c01df68b630@nixpkgs.nixlore.dev>
+References: <61209@nixpkgs.nixlore.dev> <61209.patch.4c01df68b630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61189#issuecomment-730398927
-X-GitHub-Login: IMPVT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61209#discussion_r530675336
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have exactly the same problem. Just cloned the repository within Atom, not seeing any branches to select.
+> diff --git a/pkgs/development/compilers/scopes/default.nix b/pkgs/development/compilers/scopes/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    repo = "scopes";
+> +    rev = "bd29af1";
+> +    sha256 = "0czhww3mpznapqv9y2sy3ilfzd7q9580scmlvdjz357fkvyr4pra";
+> +  };
+> +
+> +  nativeBuildInputs = [ genie spirv-tools spirv-cross ];
+> +
+> +  buildInputs = [ llvm clang-unwrapped ];
+
+Aren't those also native build inputs?
