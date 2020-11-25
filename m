@@ -1,24 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openarena: add community map pack
-Date: Wed, 25 Nov 2020 01:23:16 +0000
-Message-ID: <84868.rc530047944@nixpkgs.nixlore.dev>
-In-Reply-To: <84868.rc410924464@nixpkgs.nixlore.dev>
-References: <84868@nixpkgs.nixlore.dev> <84868.rc410924464@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2020 23:46:46 +0000
+Message-ID: <84868.rc530696892@nixpkgs.nixlore.dev>
+In-Reply-To: <84868.rc412137933@nixpkgs.nixlore.dev>
+References: <84868@nixpkgs.nixlore.dev> <84868.rc412137933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84868#discussion_r530047944
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84868#discussion_r530696892
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/games/openarena/default.nix b/pkgs/games/openarena/default.nix
-> @@ -31,6 +38,9 @@ stdenv.mkDerivation {
->      makeWrapper "${gameDir}/openarena.${arch}" "$out/bin/openarena" \
->        --prefix LD_LIBRARY_PATH : "${libPath}"
->      makeWrapper "${gameDir}/oa_ded.${arch}" "$out/bin/oa_ded"
-> +
-> +    cd openarena-0.8.8
-> +    unzip $communityMaps
+> @@ -10,6 +10,13 @@ stdenv.mkDerivation {
+>      sha256 = "0jmc1cmdz1rcvqc9ilzib1kilpwap6v0d331l6q53wsibdzsz3ss";
+>    };
+>  
+> +  # https://openarena.fandom.com/wiki/OACMP/Volume_1
+> +  communityMaps = fetchurl {
 
-I think this fits better into the unpackPhase.
+I don't know how to make it optional. `openarena.withMaps [ communityMaps ]` would be a nice pattern for this?
