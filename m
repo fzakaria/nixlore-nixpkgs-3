@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] libspnav: init at 2.3.0
-Date: Wed, 25 Nov 2020 22:06:16 +0000
-Message-ID: <75866.rc530666392@nixpkgs.nixlore.dev>
-In-Reply-To: <75866.patch.373c6ad893d4@nixpkgs.nixlore.dev>
-References: <75866@nixpkgs.nixlore.dev> <75866.patch.373c6ad893d4@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2020 22:06:27 +0000
+Message-ID: <75866.rc530666469@nixpkgs.nixlore.dev>
+In-Reply-To: <75866.patch.4f19003feccd@nixpkgs.nixlore.dev>
+References: <75866@nixpkgs.nixlore.dev> <75866.patch.4f19003feccd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75866#discussion_r530666392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75866#discussion_r530666469
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libspnav/default.nix b/pkgs/development/libraries/libspnav/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/misc/drivers/spacenavd/default.nix b/pkgs/misc/drivers/spacenavd/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +
 > +  configureFlags = [ "--disable-debug"];
-> +
-> +  preInstall = "mkdir -p $out/{lib,include}";
 > +
 > +  meta = with stdenv.lib; {
 > +    homepage = "http://spacenav.sourceforge.net/";
 > +    description = "A free, compatible alternative, to the proprietary 3Dconnexion device driver and SDK, for their 3D input devices (called 'space navigator', 'space pilot', 'space traveller', etc)";
+> +    license = licenses.gpl3;
+> +    platforms = platforms.unix;
+> +    maintainers = [ maintainers.sohalt ];
 
-Can you change that into longDescription and add a short one.
+```suggestion
+    maintainers = with maintainers; [ sohalt ];
+```
