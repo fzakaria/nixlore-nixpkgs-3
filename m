@@ -1,15 +1,21 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PyGTK deprecation tracking issue
-Date: Mon, 16 Nov 2020 01:47:16 +0000
-Message-ID: <75478.c727685669@nixpkgs.nixlore.dev>
-In-Reply-To: <75478@nixpkgs.nixlore.dev>
-References: <75478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.wsnsimpy: init at 0.2.5
+Date: Wed, 25 Nov 2020 02:17:00 +0000
+Message-ID: <75378.rc530064014@nixpkgs.nixlore.dev>
+In-Reply-To: <75378.patch.a4ad81771019@nixpkgs.nixlore.dev>
+References: <75378@nixpkgs.nixlore.dev> <75378.patch.a4ad81771019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75478#issuecomment-727685669
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75378#discussion_r530064014
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/pkgs/development/python-modules/wsnsimpy/default.nix b/pkgs/development/python-modules/wsnsimpy/default.nix
+> @@ -0,0 +1,31 @@
+> +{ buildPythonPackage, fetchPypi, isPy27, lib, setuptools, simpy, tkinter
+> +
+
+```suggestion
+```
