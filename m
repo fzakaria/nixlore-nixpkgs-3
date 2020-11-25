@@ -1,27 +1,19 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] homely: init at 0.15.3
-Date: Wed, 25 Nov 2020 15:28:11 +0000
-Message-ID: <49054.rc530457606@nixpkgs.nixlore.dev>
-In-Reply-To: <49054.patch.d2b96b1028fd@nixpkgs.nixlore.dev>
-References: <49054@nixpkgs.nixlore.dev> <49054.patch.d2b96b1028fd@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2020 15:28:43 +0000
+Message-ID: <49054.r538605781@nixpkgs.nixlore.dev>
+In-Reply-To: <49054@nixpkgs.nixlore.dev>
+References: <49054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49054#discussion_r530457606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49054#pullrequestreview-538605781
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/homely/default.nix b/pkgs/applications/misc/homely/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  pname = "homely";
-> +
-> +  src = pythonPackages.fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "2aa7461b583660bf8d9ad776c184fa7a1272141a5c0faaf78a76bc3e8c39db6d";
-> +  };
-> +
-> +  buildInputs = with pythonPackages; [ attrs setuptools_scm ];
+Changes requested.
 
-Is `attrs` required? I tried removing it (with Mic92's suggestion) and the package built fine.
+Builds and runs for me. Upstream has released 0.16 in the meantime (sorry).
+
+As written, this derivation uses Python 2, which is undesirable, but if you take Mic92 and my suggestions then this should be good-to-go.
