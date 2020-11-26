@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expose gcov, gcc-ar, gcc-ranlib and others gcc tools in gcc-wrapper (fixes #86272)
-Date: Mon, 23 Nov 2020 22:13:34 +0000
-Message-ID: <88202.closed.1606169614@nixpkgs.nixlore.dev>
-In-Reply-To: <88202@nixpkgs.nixlore.dev>
-References: <88202@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to start: `glXChooseVisual failed`
+Date: Thu, 26 Nov 2020 03:22:08 +0000
+Message-ID: <88092.c734050559@nixpkgs.nixlore.dev>
+In-Reply-To: <88092@nixpkgs.nixlore.dev>
+References: <88092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88202
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88092#issuecomment-734050559
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
