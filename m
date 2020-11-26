@@ -1,28 +1,42 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GPG: No pinentry
-Date: Thu, 26 Nov 2020 07:35:18 +0000
-Message-ID: <35464.c734128262@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2020 17:31:18 +0000
+Message-ID: <35464.c734417843@nixpkgs.nixlore.dev>
 In-Reply-To: <35464@nixpkgs.nixlore.dev>
 References: <35464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35464#issuecomment-734128262
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35464#issuecomment-734417843
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What the heck is "pinentry" anyway?
+@rnhmjoj Here's my Nix config: https://github.com/srid/nix-config/commit/02b77250447c9acfd88a0b104e862203945dee6c
 
-The pinentry is a program that prompts for the passphrase needed to decrypt your private key. There's more than one: pinentry-curses uses ncurses to draw the prompt in the terminal, pinentry-gtk and pinentry-qt are graphical and open a window, pinentry-gnome is for gnome, etc.
+You can see it has `programs.gnupg.agent` enabled. And I can start it with `systemctl --user start gpg-agent`, which runs the agent with the appropriate pinentry:
 
-> Has anyone figured a solution to this problem? 
+```
+$ ps -ef  | grep gpg
+srid     11459  2099  0 12:25 ?        00:00:00 /nix/store/jy6afw1bkmrmc68jb13asvhzhxy47w4w-gnupg-2.2.23/bin/gpg-agent --supervised --pinentry-program /nix/store/nr7sh8crr6z3rb88s30ykdz1wkw1iqmw-pinentry-1.1.0-curses/bin/pinentry
+srid     11470  7942  0 12:26 pts/4    00:00:00 grep gpg
+```
 
-As I said, gpg2 requires an agent to handle the keys, which in turns uses pinentry to ask for passphrases when necessary.
-You can either use NixOS (or home-manager) to manage the agent *or* do it manually, but you have to make sure the agent knows the path to the pinentry binary.
+**However**, running gpg elsewhere somehow replaces this process with something else?
 
-If you start the agent manually you can add `--pinentry-program=/run/current-system/sw/bin/pinentry-whatever`. Or you can add the same option to `$GPG_HOME/gpg-agent.conf`
+```
+$ gpg-connect-agent
+gpg-connect-agent: no running gpg-agent - starting '/nix/store/jy6afw1bkmrmc68jb13as
+gpg-connect-agent: waiting for the agent to come up ... (5s)
+gpg-connect-agent: connection to agent established
 
-> Is gpg-agent entirely broken in nixpkgs?
+[srid@bebe:~]$ ps -ef | grep gpg
+srid     11946     1  0 12:27 ?        00:00:00 gpg-agent --homedir /home/srid/.gnupg --use-standard-socket --daemon
+srid     12205 11681  0 12:29 pts/5    00:00:00 grep gpg
+```
 
-No
+> > Is gpg-agent entirely broken in nixpkgs?
+
+> No
+
+What could be wrong in my configuration?
