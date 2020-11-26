@@ -1,15 +1,30 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opam wrapper causes 'opam env' to pollute user environment
-Date: Sat, 21 Nov 2020 22:29:16 +0000
-Message-ID: <73798.c731646279@nixpkgs.nixlore.dev>
-In-Reply-To: <73798@nixpkgs.nixlore.dev>
-References: <73798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netgen-mesher: init at version 6.2.2004
+Date: Thu, 26 Nov 2020 18:03:28 +0000
+Message-ID: <73932.rc531174480@nixpkgs.nixlore.dev>
+In-Reply-To: <73932.patch.bcf876e73924@nixpkgs.nixlore.dev>
+References: <73932@nixpkgs.nixlore.dev> <73932.patch.bcf876e73924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73798#issuecomment-731646279
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73932#discussion_r531174480
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/pkgs/applications/science/geometry/netgen-mesher/default.nix b/pkgs/applications/science/geometry/netgen-mesher/default.nix
+> @@ -0,0 +1,37 @@
+> +{ stdenv, opencascade, fetchFromGitHub, cmake, python3, tcl, tk, libjpeg, zlib, mesa, libGLU, xorg, ffmpeg }:
+> +
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "netgen-mesher";
+> +
+> +  version = "6.2.2004";
+
+```suggestion
+
+stdenv.mkDerivation rec {
+  pname = "netgen-mesher";
+  version = "6.2.2004";
+```
