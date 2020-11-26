@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symengine: 0.5.0 -> 0.6.0
-Date: Mon, 23 Nov 2020 19:54:11 +0000
-Message-ID: <79866.closed.1606161251@nixpkgs.nixlore.dev>
-In-Reply-To: <79866@nixpkgs.nixlore.dev>
-References: <79866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inter: 3.11 -> 3.12
+Date: Thu, 26 Nov 2020 03:21:56 +0000
+Message-ID: <79959.c734050510@nixpkgs.nixlore.dev>
+In-Reply-To: <79959@nixpkgs.nixlore.dev>
+References: <79959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79866
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79959#issuecomment-734050510
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
