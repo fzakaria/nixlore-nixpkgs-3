@@ -1,27 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] vimPlugins: vim-which-key init
-Date: Tue, 24 Nov 2020 10:26:02 +0000
-Message-ID: <85121.rc529416328@nixpkgs.nixlore.dev>
-In-Reply-To: <85121.rc528592381@nixpkgs.nixlore.dev>
-References: <85121@nixpkgs.nixlore.dev> <85121.rc528592381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meta: expose availability flags in derivation metadata
+Date: Thu, 26 Nov 2020 23:34:08 +0000
+Message-ID: <85545.r539578480@nixpkgs.nixlore.dev>
+In-Reply-To: <85545@nixpkgs.nixlore.dev>
+References: <85545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85121#discussion_r529416328
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85545#pullrequestreview-539578480
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-> @@ -5920,17 +5920,6 @@ let
-> [...]
-> -    src = fetchFromGitHub {
-> -      owner = "liuchengxu";
-> -      repo = "vim-which-key";
-> -      rev = "4b70b443ba5838b165f90e26f9ed628d7d05e11d";
-> -      sha256 = "197rp20hngrq7qdlii0ai4vb81dlilah0q1wlil8hv3qcf4az7qr";
-> -    };
-> -  };
-> -
+Approved.
 
-Strange that github still shows the commit.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
