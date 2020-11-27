@@ -1,21 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: add mono support
-Date: Fri, 27 Nov 2020 01:51:10 +0000
-Message-ID: <88006.c734531500@nixpkgs.nixlore.dev>
-In-Reply-To: <88006@nixpkgs.nixlore.dev>
-References: <88006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: split the (mostly empty) runtime dependencies of static builds into a separate output
+Date: Fri, 27 Nov 2020 23:20:47 +0000
+Message-ID: <87879.r540209818@nixpkgs.nixlore.dev>
+In-Reply-To: <87879@nixpkgs.nixlore.dev>
+References: <87879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88006#issuecomment-734531500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87879#pullrequestreview-540209818
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 88006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+I like the idea
 
-- godot
-- godot-headless
-- godot-server
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
