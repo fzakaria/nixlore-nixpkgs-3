@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meta: expose availability flags in derivation metadata
-Date: Thu, 26 Nov 2020 23:34:08 +0000
-Message-ID: <85545.r539578480@nixpkgs.nixlore.dev>
-In-Reply-To: <85545@nixpkgs.nixlore.dev>
-References: <85545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-init: add xz to PATH
+Date: Fri, 27 Nov 2020 00:53:18 +0000
+Message-ID: <85244.c734520303@nixpkgs.nixlore.dev>
+In-Reply-To: <85244@nixpkgs.nixlore.dev>
+References: <85244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85545#pullrequestreview-539578480
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85244#issuecomment-734520303
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
