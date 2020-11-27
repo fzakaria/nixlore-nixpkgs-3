@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amazon-init: add xz to PATH
-Date: Fri, 27 Nov 2020 00:53:18 +0000
-Message-ID: <85244.c734520303@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2020 01:39:18 +0000
+Message-ID: <85244.c734529064@nixpkgs.nixlore.dev>
 In-Reply-To: <85244@nixpkgs.nixlore.dev>
 References: <85244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85244#issuecomment-734520303
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85244#issuecomment-734529064
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/388
