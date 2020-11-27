@@ -1,17 +1,21 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clonehero: init at 0.23.2.2
-Date: Fri, 27 Nov 2020 02:05:15 +0000
-Message-ID: <67643.r539669126@nixpkgs.nixlore.dev>
-In-Reply-To: <67643@nixpkgs.nixlore.dev>
-References: <67643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamemode: init at 1.4
+Date: Fri, 27 Nov 2020 23:14:40 +0000
+Message-ID: <67779.rc531805238@nixpkgs.nixlore.dev>
+In-Reply-To: <67779.patch.5c92aa620096@nixpkgs.nixlore.dev>
+References: <67779@nixpkgs.nixlore.dev> <67779.patch.5c92aa620096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67643#pullrequestreview-539669126
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67779#discussion_r531805238
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/gamemode/default.nix b/pkgs/games/gamemode/default.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, meson, ninja, fetchFromGitHub, systemd, pkgconfig, dbus }:
 
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+```suggestion
+{ stdenv, meson, ninja, fetchFromGitHub, systemd, pkg-config, dbus }:
+```
