@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "cirno-999" <cirno-999@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GPG: No pinentry
-Date: Sat, 28 Nov 2020 18:09:29 +0000
-Message-ID: <35464.c735271162@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2020 19:56:27 +0000
+Message-ID: <35464.c735283331@nixpkgs.nixlore.dev>
 In-Reply-To: <35464@nixpkgs.nixlore.dev>
 References: <35464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35464#issuecomment-735271162
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35464#issuecomment-735283331
+X-GitHub-Login: cirno-999
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's connecting to the agent all right, It's not the same issue. I'm not sure what's going on: you could try tracing `gpg --full-gen-key`.
+>tracing
+
+might be a dumb question, but how?
