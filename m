@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hadoop: do not trigger cmake hook for maven deps derivation
-Date: Sat, 28 Nov 2020 04:32:41 +0000
-Message-ID: <71475.closed.1606537961@nixpkgs.nixlore.dev>
-In-Reply-To: <71475@nixpkgs.nixlore.dev>
-References: <71475@nixpkgs.nixlore.dev>
+Subject: Re: [WIP]: NixOS: (Jack / Pro) Audio Infrastructure
+Date: Sat, 28 Nov 2020 10:17:04 +0000
+Message-ID: <71283.c735211914@nixpkgs.nixlore.dev>
+In-Reply-To: <71283@nixpkgs.nixlore.dev>
+References: <71283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71475
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71283#issuecomment-735211914
+X-GitHub-Login: moritzschaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I added a rudimentary description of what needs to be done to get JACK running to the Wiki (works for me).
+
+Feel free to improve it: https://nixos.wiki/wiki/JACK
