@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Show that we have patches in version?
-Date: Sat, 28 Nov 2020 21:23:06 +0000
-Message-ID: <73228.c735292141@nixpkgs.nixlore.dev>
-In-Reply-To: <73228@nixpkgs.nixlore.dev>
-References: <73228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kubernetes: ensure kubelet cert contains a well-formed user
+Date: Sat, 28 Nov 2020 21:31:49 +0000
+Message-ID: <73139.c735293041@nixpkgs.nixlore.dev>
+In-Reply-To: <73139@nixpkgs.nixlore.dev>
+References: <73139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73228#issuecomment-735292141
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73139#issuecomment-735293041
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for doc to become Markdown.
+cc @johanot @saschagrunert @offlinehacker (because y'all are listed as maintainers of the k/k package)
