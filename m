@@ -1,17 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.combine: Allow specification of dependencies
-Date: Sat, 21 Nov 2020 15:38:43 +0000
-Message-ID: <56840.c731595315@nixpkgs.nixlore.dev>
-In-Reply-To: <56840@nixpkgs.nixlore.dev>
-References: <56840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azure waagent: 2.0 -> 2.2.36
+Date: Sat, 28 Nov 2020 05:03:17 +0000
+Message-ID: <56986.rc531876334@nixpkgs.nixlore.dev>
+In-Reply-To: <56986.patch.6967c0e26886@nixpkgs.nixlore.dev>
+References: <56986@nixpkgs.nixlore.dev> <56986.patch.6967c0e26886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56840#issuecomment-731595315
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56986#discussion_r531876334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could one not download all packages, and search for `\usepackage`, `\RequirePackage` and `\ProvidesPackage` to build up a tree of tex-dependencies? I suppose one will miss some in case aliases are used.
+> diff --git a/nixos/modules/virtualisation/azure-agent.nix b/nixos/modules/virtualisation/azure-agent.nix
+> @@ -23,21 +24,23 @@ let
+> [...]
+>      pythonPath = [ pythonPackages.pyasn1 ];
+>  
+>      configurePhase = false;
+>      buildPhase = false;
+>  
+>      installPhase = ''
+> +      substituteInPlace config/66-azure-storage.rules \
+> +          --replace /bin/sh "${bash}/bin/sh"
 
-I suppose that could work. However, there are dependencies that are optional. AFAIK upstream's policy regarding those was to not install and to not specify those. Also, from what I understand, `tectonic` is downloading missing packages on the fly as it compiles the documents. This is not the Nix way, but I thought I would mention.
+Please use patchShebangs.
