@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome nixpkgs documention doesn't explain manual wrapping
-Date: Sat, 28 Nov 2020 19:20:55 +0000
-Message-ID: <73091.c735279326@nixpkgs.nixlore.dev>
-In-Reply-To: <73091@nixpkgs.nixlore.dev>
-References: <73091@nixpkgs.nixlore.dev>
+Subject: Re: Show that we have patches in version?
+Date: Sat, 28 Nov 2020 21:23:06 +0000
+Message-ID: <73228.c735292141@nixpkgs.nixlore.dev>
+In-Reply-To: <73228@nixpkgs.nixlore.dev>
+References: <73228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73091#issuecomment-735279326
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73228#issuecomment-735292141
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Waiting for doc to become Markdown.
