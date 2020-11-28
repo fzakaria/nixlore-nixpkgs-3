@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drbeefsupreme" <drbeefsupreme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] icon-lang: 9.5.1 -> unstable-2020-02-05
-Date: Fri, 27 Nov 2020 23:59:55 +0000
-Message-ID: <81038.c735014062@nixpkgs.nixlore.dev>
-In-Reply-To: <81038@nixpkgs.nixlore.dev>
-References: <81038@nixpkgs.nixlore.dev>
+Subject: Re: Kitty does not start more
+Date: Sat, 28 Nov 2020 22:19:40 +0000
+Message-ID: <80936.c735297871@nixpkgs.nixlore.dev>
+In-Reply-To: <80936@nixpkgs.nixlore.dev>
+References: <80936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81038#issuecomment-735014062
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-735297871
+X-GitHub-Login: drbeefsupreme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please resolve the merge conflict(s).
+I have this same error installing `kitty` with `home-manager` running Debian Testing. Installing via `nix-env` gives the same error.
