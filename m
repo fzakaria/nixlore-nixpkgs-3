@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azure waagent: 2.0 -> 2.2.36
-Date: Sat, 28 Nov 2020 05:03:26 +0000
-Message-ID: <56986.r540343264@nixpkgs.nixlore.dev>
-In-Reply-To: <56986@nixpkgs.nixlore.dev>
-References: <56986@nixpkgs.nixlore.dev>
+Subject: Re: package request: Matlab
+Date: Sat, 28 Nov 2020 11:41:37 +0000
+Message-ID: <56887.c735220702@nixpkgs.nixlore.dev>
+In-Reply-To: <56887@nixpkgs.nixlore.dev>
+References: <56887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56986#pullrequestreview-540343264
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56887#issuecomment-735220702
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
