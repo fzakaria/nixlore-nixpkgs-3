@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xvfb-run: update and clean up
-Date: Sat, 28 Nov 2020 22:43:04 +0000
-Message-ID: <72906.c735300094@nixpkgs.nixlore.dev>
-In-Reply-To: <72906@nixpkgs.nixlore.dev>
-References: <72906@nixpkgs.nixlore.dev>
+Subject: Re: Update emscriptenPackages.xmlmirror
+Date: Sat, 28 Nov 2020 22:43:05 +0000
+Message-ID: <72909.c735300095@nixpkgs.nixlore.dev>
+In-Reply-To: <72909@nixpkgs.nixlore.dev>
+References: <72909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72906#issuecomment-735300094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72909#issuecomment-735300095
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
