@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zeronet/merkle, nixos/zeronet master -> release-19.09
-Date: Wed, 18 Nov 2020 18:49:35 +0000
-Message-ID: <70383.closed.1605725375@nixpkgs.nixlore.dev>
-In-Reply-To: <70383@nixpkgs.nixlore.dev>
-References: <70383@nixpkgs.nixlore.dev>
+Subject: Re: Service missing: drone-ci
+Date: Sat, 28 Nov 2020 08:28:32 +0000
+Message-ID: <70519.c735106443@nixpkgs.nixlore.dev>
+In-Reply-To: <70519@nixpkgs.nixlore.dev>
+References: <70519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70383
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70519#issuecomment-735106443
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
