@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add patool package
-Date: Sun, 22 Nov 2020 18:22:34 +0000
-Message-ID: <64778.c731804567@nixpkgs.nixlore.dev>
-In-Reply-To: <64778@nixpkgs.nixlore.dev>
-References: <64778@nixpkgs.nixlore.dev>
+Subject: Re: bzip2: 1.0.7
+Date: Sun, 29 Nov 2020 19:26:20 +0000
+Message-ID: <64817.c735442045@nixpkgs.nixlore.dev>
+In-Reply-To: <64817@nixpkgs.nixlore.dev>
+References: <64817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64778#issuecomment-731804567
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64817#issuecomment-735442045
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-patool has been packaged as a depencies of portmod: https://github.com/NixOS/nixpkgs/pull/98093
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
