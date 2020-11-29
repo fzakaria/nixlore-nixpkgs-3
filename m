@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/strings: guard against an easy mistake
-Date: Wed, 11 Nov 2020 10:16:55 +0000
-Message-ID: <44928.c725335670@nixpkgs.nixlore.dev>
-In-Reply-To: <44928@nixpkgs.nixlore.dev>
-References: <44928@nixpkgs.nixlore.dev>
+Subject: Re: Enabling plymouth hides ZFS password prompt
+Date: Sun, 29 Nov 2020 16:08:33 +0000
+Message-ID: <44965.c735417079@nixpkgs.nixlore.dev>
+In-Reply-To: <44965@nixpkgs.nixlore.dev>
+References: <44965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44928#issuecomment-725335670
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44965#issuecomment-735417079
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not really in favor of these. [..] The problem was that people starting exposing every configure flag as Nix function arguments...
-
-@edolstra What's the rationale for merging it? Did something change in the last 2 years?
-
-EDIT: Change just seems to be about asserting `isString feat`, I see.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
