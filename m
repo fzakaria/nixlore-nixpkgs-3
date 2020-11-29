@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] folly: support macOS
-Date: Sat, 28 Nov 2020 08:43:18 +0000
-Message-ID: <59846.closed.1606552998@nixpkgs.nixlore.dev>
-In-Reply-To: <59846@nixpkgs.nixlore.dev>
-References: <59846@nixpkgs.nixlore.dev>
+Subject: Re: Cannot open qt cretor help
+Date: Sun, 29 Nov 2020 16:08:32 +0000
+Message-ID: <59580.c735417073@nixpkgs.nixlore.dev>
+In-Reply-To: <59580@nixpkgs.nixlore.dev>
+References: <59580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59846
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59580#issuecomment-735417073
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
