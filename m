@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIX_GHC_DOCDIR not set properly
-Date: Sat, 28 Nov 2020 03:03:56 +0000
-Message-ID: <76837.c735032464@nixpkgs.nixlore.dev>
-In-Reply-To: <76837@nixpkgs.nixlore.dev>
-References: <76837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Feature/gpup
+Date: Sun, 29 Nov 2020 01:43:50 +0000
+Message-ID: <76917.c735316231@nixpkgs.nixlore.dev>
+In-Reply-To: <76917@nixpkgs.nixlore.dev>
+References: <76917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76837#issuecomment-735032464
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76917#issuecomment-735316231
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closing because @ryanpeach did not address the reviewer feedback in 10 months.
