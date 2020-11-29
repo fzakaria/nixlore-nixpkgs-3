@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate to Python 3 as default install
-Date: Fri, 11 Sep 2020 08:09:58 +0000
-Message-ID: <18185.c690945369@nixpkgs.nixlore.dev>
-In-Reply-To: <18185@nixpkgs.nixlore.dev>
-References: <18185@nixpkgs.nixlore.dev>
+Subject: Re: usermod does not modify ownership in /nix/var/nix/
+Date: Sun, 29 Nov 2020 15:08:34 +0000
+Message-ID: <18089.c735408734@nixpkgs.nixlore.dev>
+In-Reply-To: <18089@nixpkgs.nixlore.dev>
+References: <18089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18185#issuecomment-690945369
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18089#issuecomment-735408734
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be a good idea to write down all remaining python2 packages. For instance, I would start removing old `2.x.nix` expressions for packages that have python3 support.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
