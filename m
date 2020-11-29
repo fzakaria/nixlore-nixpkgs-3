@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Capability style package security via package users and groups
-Date: Sat, 28 Nov 2020 11:41:39 +0000
-Message-ID: <39033.c735220704@nixpkgs.nixlore.dev>
-In-Reply-To: <39033@nixpkgs.nixlore.dev>
-References: <39033@nixpkgs.nixlore.dev>
+Subject: Re: fetchzip does not set ownership / permissions on $out
+Date: Sun, 29 Nov 2020 00:18:15 +0000
+Message-ID: <38649.closed.1606609095@nixpkgs.nixlore.dev>
+In-Reply-To: <38649@nixpkgs.nixlore.dev>
+References: <38649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39033#issuecomment-735220704
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38649
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
