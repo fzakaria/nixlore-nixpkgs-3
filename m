@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
-Date: Sat, 28 Nov 2020 22:27:54 +0000
-Message-ID: <86699.c735298690@nixpkgs.nixlore.dev>
-In-Reply-To: <86699@nixpkgs.nixlore.dev>
-References: <86699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nicotine-plus: 1.4.1 -> unstable-2020-05-24
+Date: Sun, 29 Nov 2020 02:38:29 +0000
+Message-ID: <86683.rc532133233@nixpkgs.nixlore.dev>
+In-Reply-To: <86683.patch.d4940ee4afd0@nixpkgs.nixlore.dev>
+References: <86683@nixpkgs.nixlore.dev> <86683.patch.d4940ee4afd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86699#issuecomment-735298690
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86683#discussion_r532133233
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/soulseek/nicotine-plus/default.nix b/pkgs/applications/networking/soulseek/nicotine-plus/default.nix
+> @@ -1,44 +1,116 @@
+> [...]
+> -with stdenv.lib;
+> +# Test dependencies
+> +, xvfb_run
+> +, gnome3
+> +}:
+>  
+> -python27Packages.buildPythonApplication {
+> +python3.pkgs.buildPythonApplication {
 
-https://discourse.nixos.org/t/new-ghc-default-version-8-10-2-package-versions-now-from-stackage-nightly/10117/29
+```suggestion
+python3Packages.buildPythonApplication {
+```
