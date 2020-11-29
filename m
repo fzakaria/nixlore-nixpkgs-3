@@ -1,27 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-sandbox: A generic sandboxing module
-Date: Sun, 29 Nov 2020 17:45:48 +0000
-Message-ID: <87661.c735430304@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2020 20:09:43 +0000
+Message-ID: <87661.c735446816@nixpkgs.nixlore.dev>
 In-Reply-To: <87661@nixpkgs.nixlore.dev>
 References: <87661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87661#issuecomment-735430304
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87661#issuecomment-735446816
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Infinisil the most ideal spot for `systemd` hardening is **upstream**. I understand it is not realistic to expect every upstream project to accept all hardening instantly, but that doesn't mean we shouldn't work toward it.
+> Yes agreed, hardening from upstream is nice. But this doesn't conflict with this PR at all. Just because upstream doesn't harden doesn't mean we can still do so in NixOS.
 
-Yes agreed, hardening from upstream is nice. But this doesn't conflict with this PR at all. Just because upstream doesn't harden doesn't mean we can still do so in NixOS.
+This PR is problematic, as it provides a huge footgun. When enabled, it provides two handwavy sandboxing options (quoting from the description):
 
->   * software has been running perfectly fine for decades without `systemd` hardening before `systemd` came along
+ - 1: basic sandboxing, probably not breaking anything
+ - 2/full: the highest amount of sandboxing this module supports right now.
 
-Of course software runs fine if they have all the privileges, but that's not really a good thing. But in any case, this also doesn't conflict with this PR. Unless `"full"` is used, services will still continue working. These sandbox settings are opt-in first and foremost, no defaults are changed.
+This is mostly tooling for other NixOS module authors. If you were to write a new module, you would probably pick `1`, because you "want to have some sandboxing", but don't want to research the exact sandboxing mechanisms. You probably won't pick `2/full`, because you don't want to see eventual breakage.
 
-> Sure, we want to harden services, but we don't need to do it overnight with a switch. We need to carefully review (ourselves, and have upstream do the same) what we turn on so [we stop breaking things](https://github.com/NixOS/nixpkgs/issues/103446) without realizing we have done so.
+What would then happen is that more and more module authors would simply set `1`, possibly adding some overrides if stuff doesn't work, without knowing what exactly is enabled.
 
-Again, this PR won't break anything*. This only allows opt-in to secure defaults.
+In the future, when there's more sandboxing options, people will be afraid to touch the sandboxing module itself, and what is enabled by `1`,  because the description says "probably not breaking anything".
+This effectively means we can't gradually introduce new sandboxing options without ensuring every service still works.
 
-*: Actually one exception is when an upstream update needs new privileges. If the `sandbox` option is used, such a case might cause the update to break. But actually this is not such a bad thing, because upstream requiring new privileges should be looked at carefully.
+Again, I think sandboxing should be a conscious and fine-grained decision per service, ideally already done by upstream, or the downstream nixpkgs maintainers. I don't think a coarse "sandboxing shotgun" is the right way here. Also, hiding sandboxing options by an arbitrary number will make comparing with upstream systemd units, if they appear, much harder.
