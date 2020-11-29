@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: usermod does not modify ownership in /nix/var/nix/
-Date: Sun, 29 Nov 2020 15:08:34 +0000
-Message-ID: <18089.c735408734@nixpkgs.nixlore.dev>
-In-Reply-To: <18089@nixpkgs.nixlore.dev>
-References: <18089@nixpkgs.nixlore.dev>
+Subject: Re: Support declarative container options in imperative setup
+Date: Sun, 29 Nov 2020 15:08:41 +0000
+Message-ID: <18355.c735408767@nixpkgs.nixlore.dev>
+In-Reply-To: <18355@nixpkgs.nixlore.dev>
+References: <18355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18089#issuecomment-735408734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18355#issuecomment-735408767
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
