@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m4b-tool: init at 0.4.2
-Date: Sun, 29 Nov 2020 05:01:53 +0000
-Message-ID: <87957.c735343822@nixpkgs.nixlore.dev>
-In-Reply-To: <87957@nixpkgs.nixlore.dev>
-References: <87957@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Package_hsphfpd_&_pali=E2=80=99s_pulseaudio_patches?=
+Date: Sun, 29 Nov 2020 15:48:52 +0000
+Message-ID: <87910.c735414189@nixpkgs.nixlore.dev>
+In-Reply-To: <87910@nixpkgs.nixlore.dev>
+References: <87910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87957#issuecomment-735343822
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87910#issuecomment-735414189
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 87957` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- m4b-tool
+Pulseaudio support has been merged in #103225, pipewire support for hsphfpd is enabled and works as of #105362.
