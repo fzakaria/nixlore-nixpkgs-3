@@ -1,15 +1,21 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos testing for NetworkManager
-Date: Sat, 28 Nov 2020 19:20:57 +0000
-Message-ID: <71151.c735279336@nixpkgs.nixlore.dev>
-In-Reply-To: <71151@nixpkgs.nixlore.dev>
-References: <71151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrayfire-ml: init at 0.1.0
+Date: Sun, 29 Nov 2020 00:47:13 +0000
+Message-ID: <71513.rc532124824@nixpkgs.nixlore.dev>
+In-Reply-To: <71513.patch.7095a53d2c21@nixpkgs.nixlore.dev>
+References: <71513@nixpkgs.nixlore.dev> <71513.patch.7095a53d2c21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71151#issuecomment-735279336
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71513#discussion_r532124824
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/pkgs/development/libraries/arrayfire-ml/default.nix b/pkgs/development/libraries/arrayfire-ml/default.nix
+> @@ -0,0 +1,42 @@
+> +{ stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig, arrayfire }:
+
+```suggestion
+{ stdenv, fetchurl, fetchFromGitHub, cmake, pkg-config, arrayfire }:
+```
