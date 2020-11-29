@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "AJCM-git" <AJCM-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix FreeBSD support
-Date: Wed, 25 Nov 2020 14:22:56 +0000
-Message-ID: <81459.c733736957@nixpkgs.nixlore.dev>
-In-Reply-To: <81459@nixpkgs.nixlore.dev>
-References: <81459@nixpkgs.nixlore.dev>
+Subject: Re: [Guix] msbuild outdated mono dependencies?
+Date: Sun, 29 Nov 2020 14:12:25 +0000
+Message-ID: <81194.c735401050@nixpkgs.nixlore.dev>
+In-Reply-To: <81194@nixpkgs.nixlore.dev>
+References: <81194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81459#issuecomment-733736957
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81194#issuecomment-735401050
+X-GitHub-Login: AJCM-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would like to help... what it needs to be done?
-
-Some maintainer should review/test the patch proposed here.
+Would 5.0 help with this since it unifies all the dotnet ecosystems?
