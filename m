@@ -1,21 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-sandbox: A generic sandboxing module
-Date: Sun, 29 Nov 2020 22:20:26 +0000
-Message-ID: <87661.c735467018@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2020 22:56:26 +0000
+Message-ID: <87661.c735471097@nixpkgs.nixlore.dev>
 In-Reply-To: <87661@nixpkgs.nixlore.dev>
 References: <87661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87661#issuecomment-735467018
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87661#issuecomment-735471097
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-People don't need to clearly know what `1` does, that's the entire point, to be able to just say "give me secure defaults", and be done, without worrying about what exactly those defaults are.
+> While we can of course try to educate people about all the settings they may set, I very much doubt this will have any noticeable impact on the problem.
 
-If people don't want to see a `full` setting that may break services over time, let's remove it for now. Such a PR is useful even without it.
+I'm still trying to understand why this is a **burning problem**. I don't see it as a problem, I see it as a room for growth in the GNU/Linux ecosystem :smile:. Blind application of `systemd` sandboxing is one of the (many) problems veteran linux sysadmins see with `systemd`. Not saying they are right, not saying they are wrong... and I **am** saying I want to see us get there, but I want to see us get there "the right way", and without breaking too much stuff along the way.
 
-And I already explained the problem with requiring people to add each setting manually in https://github.com/NixOS/nixpkgs/pull/87661#issuecomment-735420668.
-
-From a quick grep through nixpkgs for `serviceConfig`, I'm estimating that around 85% of services don't use any security restrictions whatsoever, around 10% use a very small amount of restrictions, and around 5% use a lot of restrictions. Why do these 85% of services not use any restrictions? Because for one many people don't even know about them. And for another, that even if people know about them, they won't use them because it's a pain to set all of them. While we can of course try to educate people about all the settings they may set, I very much doubt this will have any noticeable impact on the problem.
+I can imagine a future where `systemd` sandboxing isn't a mystery to the average upstream software developer. I would suppose hiding everything behind a `1` might not help get us there as fast as if people were to double down on working with upstream... :thinking:
