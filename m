@@ -1,25 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] m4b-tool: init at 0.4.2
-Date: Sun, 29 Nov 2020 04:59:01 +0000
-Message-ID: <87957.rc532155893@nixpkgs.nixlore.dev>
-In-Reply-To: <87957.patch.05714b0165d9@nixpkgs.nixlore.dev>
-References: <87957@nixpkgs.nixlore.dev> <87957.patch.05714b0165d9@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2020 04:59:03 +0000
+Message-ID: <87957.r540447515@nixpkgs.nixlore.dev>
+In-Reply-To: <87957@nixpkgs.nixlore.dev>
+References: <87957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87957#discussion_r532155893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87957#pullrequestreview-540447515
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/m4b-tool/default.nix b/pkgs/tools/audio/m4b-tool/default.nix
-> @@ -0,0 +1,47 @@
-> +{ fetchurl,
-> +  makeWrapper,
-> +  mp4v2,
-> +  php,
-> +  stdenv,
-> +
-
-```suggestion
-```
+Changes requested.
