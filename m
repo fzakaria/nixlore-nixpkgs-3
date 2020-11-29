@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell fails on cmake & meson on macOS when using shipped bash
-Date: Thu, 05 Nov 2020 18:32:27 +0000
-Message-ID: <33272.c722560603@nixpkgs.nixlore.dev>
-In-Reply-To: <33272@nixpkgs.nixlore.dev>
-References: <33272@nixpkgs.nixlore.dev>
+Subject: Re: services.physlock.lockOn.extraTargets does not lock after startup
+Date: Sun, 29 Nov 2020 10:03:28 +0000
+Message-ID: <33168.c735369494@nixpkgs.nixlore.dev>
+In-Reply-To: <33168@nixpkgs.nixlore.dev>
+References: <33168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33272#issuecomment-722560603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33168#issuecomment-735369494
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
