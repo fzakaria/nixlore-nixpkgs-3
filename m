@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: locatingRules for DocBook on emacs
-Date: Sun, 29 Nov 2020 06:40:15 +0000
-Message-ID: <68236.c735351668@nixpkgs.nixlore.dev>
-In-Reply-To: <68236@nixpkgs.nixlore.dev>
-References: <68236@nixpkgs.nixlore.dev>
+Subject: Re: Do not use appendToName in all-packages.nix
+Date: Sun, 29 Nov 2020 06:40:16 +0000
+Message-ID: <68519.c735351672@nixpkgs.nixlore.dev>
+In-Reply-To: <68519@nixpkgs.nixlore.dev>
+References: <68519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68236#issuecomment-735351668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68519#issuecomment-735351672
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
