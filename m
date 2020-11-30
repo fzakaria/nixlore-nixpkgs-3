@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Don't depend `curl-config` when cross-compiling.
-Date: Fri, 27 Nov 2020 22:22:07 +0000
-Message-ID: <61552.c735001910@nixpkgs.nixlore.dev>
-In-Reply-To: <61552@nixpkgs.nixlore.dev>
-References: <61552@nixpkgs.nixlore.dev>
+Subject: Re: unifi frequently gives errors on `nixos-rebuild switch`
+Date: Mon, 30 Nov 2020 01:25:45 +0000
+Message-ID: <61424.c735495895@nixpkgs.nixlore.dev>
+In-Reply-To: <61424@nixpkgs.nixlore.dev>
+References: <61424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61552#issuecomment-735001910
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61424#issuecomment-735495895
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @nh2 Can you please resolve the merge conflict?
-
-I'll have to re-test this thoroughly then and also look in detail into the feedback given above; converting back to draft PR for now.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
