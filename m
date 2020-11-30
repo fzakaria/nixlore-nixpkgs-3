@@ -1,15 +1,15 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: document creating new system profiles out of old generations
-Date: Sun, 29 Nov 2020 20:18:13 +0000
-Message-ID: <24280.c735447834@nixpkgs.nixlore.dev>
-In-Reply-To: <24280@nixpkgs.nixlore.dev>
-References: <24280@nixpkgs.nixlore.dev>
+Subject: Re: List-generations and rollback to any configuration
+Date: Mon, 30 Nov 2020 08:54:43 +0000
+Message-ID: <24374.c735648607@nixpkgs.nixlore.dev>
+In-Reply-To: <24374@nixpkgs.nixlore.dev>
+References: <24374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24280#issuecomment-735447834
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24374#issuecomment-735648607
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-again, dito
+I would love to be able to revert to absolute generations (e.g. `nixos-rebuild switch --rollback=2`) or relative (maybe in a git style `nixos-rebuild switch --rollback=current~2`).
