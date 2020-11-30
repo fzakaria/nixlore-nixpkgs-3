@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Binaries are not stripped
-Date: Mon, 30 Nov 2020 08:11:28 +0000
-Message-ID: <21667.c735627213@nixpkgs.nixlore.dev>
-In-Reply-To: <21667@nixpkgs.nixlore.dev>
-References: <21667@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild overwrites existing files in /etc
+Date: Mon, 30 Nov 2020 11:53:29 +0000
+Message-ID: <22005.c735740169@nixpkgs.nixlore.dev>
+In-Reply-To: <22005@nixpkgs.nixlore.dev>
+References: <22005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21667#issuecomment-735627213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22005#issuecomment-735740169
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
