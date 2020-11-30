@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unifi frequently gives errors on `nixos-rebuild switch`
-Date: Mon, 30 Nov 2020 01:25:45 +0000
-Message-ID: <61424.c735495895@nixpkgs.nixlore.dev>
-In-Reply-To: <61424@nixpkgs.nixlore.dev>
-References: <61424@nixpkgs.nixlore.dev>
+Subject: Re: tomcat module doesn't expose configuration of server-wide components such as Engine or Connector
+Date: Mon, 30 Nov 2020 08:11:29 +0000
+Message-ID: <61225.c735627223@nixpkgs.nixlore.dev>
+In-Reply-To: <61225@nixpkgs.nixlore.dev>
+References: <61225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61424#issuecomment-735495895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61225#issuecomment-735627223
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
