@@ -1,19 +1,31 @@
-From: "6AA4FD" <6AA4FD@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP]: NixOS: (Jack / Pro) Audio Infrastructure
-Date: Sun, 29 Nov 2020 22:00:15 +0000
-Message-ID: <71283.c735464827@nixpkgs.nixlore.dev>
-In-Reply-To: <71283@nixpkgs.nixlore.dev>
-References: <71283@nixpkgs.nixlore.dev>
+Subject: Re: rustc with musl target
+Date: Mon, 30 Nov 2020 01:58:45 +0000
+Message-ID: <71195.c735502663@nixpkgs.nixlore.dev>
+In-Reply-To: <71195@nixpkgs.nixlore.dev>
+References: <71195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71283#issuecomment-735464827
-X-GitHub-Login: 6AA4FD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71195#issuecomment-735502663
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Great @6AA4FD! I saw it's relatively extensive and wonder whether there would be a way to PR this into nixpkgs?
+I was able to build rustc 1.47 with musl target without any modifications. I tried to build fd and got a result, but it instantly segfaults on start:
 
-Probably. @gnidorah do you think there is a way to merge my module (the jack portion) with the regular service without turning the module into spaghetti code?
+```
+[pbb@mozarella:~/proj/nixpkgs]$ nix build -f . pkgsStatic.fd
+[...]
 
-In the meantime, I added a module output to my flake, so anyone can (hopefully) import it and use it as is.
+[pbb@mozarella:~/proj/nixpkgs]$ file result/bin/fd                                                                                                                                                                                                                                                    
+result/bin/fd: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/vkh9hgiijvxgdp730qw34z9kgwvlq8pk-musl-1.2.0-x86_64-unknown-linux-musl/lib/ld-musl-x86_64.so.1, not stripped
+
+[pbb@mozarella:~/proj/nixpkgs]$ ldd result/bin/fd
+statically linked
+
+[pbb@mozarella:~/proj/nixpkgs]$ result/bin/fd
+Segmentation fault (core dumped)
+
+[pbb@mozarella:~/proj/nixpkgs]$
+```
