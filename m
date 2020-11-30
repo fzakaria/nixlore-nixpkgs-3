@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texdoc crashing
-Date: Sat, 28 Nov 2020 19:20:58 +0000
-Message-ID: <54286.c735279339@nixpkgs.nixlore.dev>
-In-Reply-To: <54286@nixpkgs.nixlore.dev>
-References: <54286@nixpkgs.nixlore.dev>
+Subject: Re: In firefox-devedition-bin, no-auto-update policy doesn't appear
+Date: Mon, 30 Nov 2020 22:50:55 +0000
+Message-ID: <54477.c736103114@nixpkgs.nixlore.dev>
+In-Reply-To: <54477@nixpkgs.nixlore.dev>
+References: <54477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54286#issuecomment-735279339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54477#issuecomment-736103114
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
