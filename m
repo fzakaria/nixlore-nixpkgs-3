@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepalive 2.X: new package request
-Date: Sat, 07 Nov 2020 13:36:13 +0000
-Message-ID: <41463.c723447221@nixpkgs.nixlore.dev>
-In-Reply-To: <41463@nixpkgs.nixlore.dev>
-References: <41463@nixpkgs.nixlore.dev>
+Subject: Re: Kontact does find Kontact/Plugin service type -> empty window
+Date: Mon, 30 Nov 2020 11:53:36 +0000
+Message-ID: <41426.c735740250@nixpkgs.nixlore.dev>
+In-Reply-To: <41426@nixpkgs.nixlore.dev>
+References: <41426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41463#issuecomment-723447221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41426#issuecomment-735740250
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
