@@ -1,23 +1,15 @@
-From: "hasufell" <hasufell@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl warning: setting locale failed
-Date: Tue, 18 Aug 2020 08:24:01 +0000
-Message-ID: <8398.c675336472@nixpkgs.nixlore.dev>
-In-Reply-To: <8398@nixpkgs.nixlore.dev>
-References: <8398@nixpkgs.nixlore.dev>
+Subject: Re: SSL certificates: figure out how libs/apps find them by default
+Date: Mon, 30 Nov 2020 08:11:23 +0000
+Message-ID: <8247.c735627172@nixpkgs.nixlore.dev>
+In-Reply-To: <8247@nixpkgs.nixlore.dev>
+References: <8247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8398#issuecomment-675336472
-X-GitHub-Login: hasufell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-735627172
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> export LOCALE_ARCHIVE="$(readlink ~/.nix-profile/lib/locale)/locale-archive"
-
-This file does not exist on my installation.
-
-```
-$ ls ~/.nix-profile/lib/                                                                  Tue 10:22
-  libnixexpr.so      libnixmain.so     libnixutil.so    pkgconfig
-  libnixformat.so    libnixstore.so    perl5            systemd
-```
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
