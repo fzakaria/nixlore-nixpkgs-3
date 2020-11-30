@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btrfs raid rootfs timing problem leads to mount fail
-Date: Sat, 28 Nov 2020 20:01:46 +0000
-Message-ID: <74468.c735283938@nixpkgs.nixlore.dev>
-In-Reply-To: <74468@nixpkgs.nixlore.dev>
-References: <74468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox with extensions and global config
+Date: Mon, 30 Nov 2020 15:38:46 +0000
+Message-ID: <74297.closed.1606750726@nixpkgs.nixlore.dev>
+In-Reply-To: <74297@nixpkgs.nixlore.dev>
+References: <74297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74468#issuecomment-735283938
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74297
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is fixed
+Closed without merging.
