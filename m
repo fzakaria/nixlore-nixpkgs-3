@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3ql: clean up dependencies, build for release, fix tests, fix `--systemd` option, fix `umount.s3ql`
-Date: Sun, 29 Nov 2020 02:56:38 +0000
-Message-ID: <67541.r540442986@nixpkgs.nixlore.dev>
-In-Reply-To: <67541@nixpkgs.nixlore.dev>
-References: <67541@nixpkgs.nixlore.dev>
+Subject: Re: Why don't apple_sdk frameworks use __propagatedImpureHostDeps?
+Date: Mon, 30 Nov 2020 08:11:22 +0000
+Message-ID: <67166.c735627161@nixpkgs.nixlore.dev>
+In-Reply-To: <67166@nixpkgs.nixlore.dev>
+References: <67166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67541#pullrequestreview-540442986
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67166#issuecomment-735627161
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
