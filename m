@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uptimed: No database
-Date: Mon, 30 Nov 2020 08:11:20 +0000
-Message-ID: <22437.c735627139@nixpkgs.nixlore.dev>
-In-Reply-To: <22437@nixpkgs.nixlore.dev>
-References: <22437@nixpkgs.nixlore.dev>
+Subject: Re: Protect users when disabling users.mutableUsers
+Date: Mon, 30 Nov 2020 22:50:27 +0000
+Message-ID: <22082.c736102927@nixpkgs.nixlore.dev>
+In-Reply-To: <22082@nixpkgs.nixlore.dev>
+References: <22082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22437#issuecomment-735627139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22082#issuecomment-736102927
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
