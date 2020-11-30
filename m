@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: usermod does not modify ownership in /nix/var/nix/
-Date: Sun, 29 Nov 2020 18:45:55 +0000
-Message-ID: <18089.c735437435@nixpkgs.nixlore.dev>
-In-Reply-To: <18089@nixpkgs.nixlore.dev>
-References: <18089@nixpkgs.nixlore.dev>
+Subject: Re: lldb and gdb need to be signed on darwin
+Date: Mon, 30 Nov 2020 01:25:53 +0000
+Message-ID: <18420.c735495927@nixpkgs.nixlore.dev>
+In-Reply-To: <18420@nixpkgs.nixlore.dev>
+References: <18420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18089#issuecomment-735437435
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18420#issuecomment-735495927
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
