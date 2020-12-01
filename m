@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pmeiyu" <pmeiyu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add ibus-engines.rime
-Date: Tue, 01 Dec 2020 09:19:08 +0000
-Message-ID: <87735.rc533201805@nixpkgs.nixlore.dev>
-In-Reply-To: <87735.patch.a23830fb970f@nixpkgs.nixlore.dev>
-References: <87735@nixpkgs.nixlore.dev> <87735.patch.a23830fb970f@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2020 09:27:01 +0000
+Message-ID: <87735.rc533213284@nixpkgs.nixlore.dev>
+In-Reply-To: <87735.rc533201805@nixpkgs.nixlore.dev>
+References: <87735@nixpkgs.nixlore.dev> <87735.rc533201805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87735#discussion_r533201805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87735#discussion_r533213284
+X-GitHub-Login: pmeiyu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    rime = callPackage ../tools/inputmethods/ibus-engines/ibus-rime { };
 
-I think this should be in ibus-engines a few lines above but I am not 100% sure.
+But this is indeed in ibus-engines.
