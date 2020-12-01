@@ -1,15 +1,16 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meta: expose availability flags in derivation metadata
-Date: Sat, 28 Nov 2020 17:57:48 +0000
-Message-ID: <85545.merged.1606586268@nixpkgs.nixlore.dev>
-In-Reply-To: <85545@nixpkgs.nixlore.dev>
-References: <85545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd|filesystems: mount and evacuate /sys/fs/pstore using systemd-pstore
+Date: Tue, 01 Dec 2020 23:40:31 +0000
+Message-ID: <85073.c736890954@nixpkgs.nixlore.dev>
+In-Reply-To: <85073@nixpkgs.nixlore.dev>
+References: <85073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85545
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85073#issuecomment-736890954
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 788f61cf3ec5fd797e5b2bee57aeb16ae925ee6b.
+I haven't really figured out what's going on with things not showing up in the journal (and I don't really know enough about the systemd journal to easily do so), but I'm certain enough that it's not an issue caused by this PR that I feel it should be merged.
+The situation isn't worsened, it just isn't improved as much as it should be, which could then be a followup issue.
