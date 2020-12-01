@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gnomeExtensions.volume-mixer: bring it back and fix it
-Date: Tue, 01 Dec 2020 08:27:21 +0000
-Message-ID: <87481.rc533151170@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2020 08:27:50 +0000
+Message-ID: <87481.rc533151447@nixpkgs.nixlore.dev>
 In-Reply-To: <87481.patch.7a090b839984@nixpkgs.nixlore.dev>
 References: <87481@nixpkgs.nixlore.dev> <87481.patch.7a090b839984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87481#discussion_r533151170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87481#discussion_r533151447
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  installPhase = ''
 > +    mkdir -p $out/share/gnome-shell/extensions/${uuid}
 
-When overriding `installPhase`, you should also provide `runHook preInstall` and `runHook postInstall`. Though, in this case, it is better to rely on the default `installPhase`.
+It would be also nice to ask upstream to add a `make install` target.
