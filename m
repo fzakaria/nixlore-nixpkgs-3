@@ -1,15 +1,15 @@
-From: "MayorUshanka" <MayorUshanka@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Firefox no WebGL on Intel hardware: FEATURE_FAILURE_GLXTEST_FAILED
-Date: Tue, 01 Dec 2020 20:31:44 +0000
-Message-ID: <81514.c736801927@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2020 21:30:11 +0000
+Message-ID: <81514.c736832602@nixpkgs.nixlore.dev>
 In-Reply-To: <81514@nixpkgs.nixlore.dev>
 References: <81514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81514#issuecomment-736801927
-X-GitHub-Login: MayorUshanka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81514#issuecomment-736832602
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this issue on manjaro (X11, xfce, nvidia), with firefox 83.0 64bit. Removing the "GFX FAILED" entries results in muuuch smoother scrolling. Why is firefox castrating itself?
+Can't reproduce anymore on 20.09 or 20.03 or on unstable. Lets close
