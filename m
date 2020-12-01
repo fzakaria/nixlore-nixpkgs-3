@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Package request]: lintian
-Date: Mon, 30 Nov 2020 08:11:26 +0000
-Message-ID: <58529.c735627195@nixpkgs.nixlore.dev>
-In-Reply-To: <58529@nixpkgs.nixlore.dev>
-References: <58529@nixpkgs.nixlore.dev>
+Subject: Re: Firefox-bin does not detect language
+Date: Tue, 01 Dec 2020 12:43:27 +0000
+Message-ID: <58153.c736528503@nixpkgs.nixlore.dev>
+In-Reply-To: <58153@nixpkgs.nixlore.dev>
+References: <58153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58529#issuecomment-735627195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58153#issuecomment-736528503
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
