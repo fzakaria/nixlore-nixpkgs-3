@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd-bootchart
-Date: Sun, 14 Jun 2020 12:52:40 +0000
-Message-ID: <16902.c643762689@nixpkgs.nixlore.dev>
-In-Reply-To: <16902@nixpkgs.nixlore.dev>
-References: <16902@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild documentation doesn't mention all CLI options
+Date: Tue, 01 Dec 2020 12:43:24 +0000
+Message-ID: <16770.c736528478@nixpkgs.nixlore.dev>
+In-Reply-To: <16770@nixpkgs.nixlore.dev>
+References: <16770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16902#issuecomment-643762689
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16770#issuecomment-736528478
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd still be interested in this. @abbradar, can you rebase this on latest master, and include the necessary kernel options in a separate commit on this PR?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
