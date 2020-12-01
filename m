@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add release test for installing NixOS without internet connection
-Date: Mon, 30 Nov 2020 22:50:51 +0000
-Message-ID: <27255.c736103096@nixpkgs.nixlore.dev>
-In-Reply-To: <27255@nixpkgs.nixlore.dev>
-References: <27255@nixpkgs.nixlore.dev>
+Subject: Re: debootstrap --foreign does not produce compatible results
+Date: Tue, 01 Dec 2020 12:43:17 +0000
+Message-ID: <27396.c736528422@nixpkgs.nixlore.dev>
+In-Reply-To: <27396@nixpkgs.nixlore.dev>
+References: <27396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27255#issuecomment-736103096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27396#issuecomment-736528422
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
