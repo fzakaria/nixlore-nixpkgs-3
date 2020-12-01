@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dydisnix: init at unstable
-Date: Wed, 25 Nov 2020 15:27:29 +0000
-Message-ID: <49366.merged.1606318049@nixpkgs.nixlore.dev>
-In-Reply-To: <49366@nixpkgs.nixlore.dev>
-References: <49366@nixpkgs.nixlore.dev>
+Subject: Re: Documentation for lustrating does not actually work as it is
+Date: Tue, 01 Dec 2020 15:48:20 +0000
+Message-ID: <49520.c736638609@nixpkgs.nixlore.dev>
+In-Reply-To: <49520@nixpkgs.nixlore.dev>
+References: <49520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49366
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49520#issuecomment-736638609
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac0ac4fe51080f0815a0bc4928dc2b23c802fdb2.
+Thank you for improving the documentation. I would point out that the issue you're running into is probably UEFI vs legacy booting and I suspect the sequence of commands to get both to work will probably be different.
