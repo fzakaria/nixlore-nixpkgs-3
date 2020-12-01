@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphui: init at 1.1.1
-Date: Sun, 29 Nov 2020 04:26:36 +0000
-Message-ID: <78021.c735341362@nixpkgs.nixlore.dev>
-In-Reply-To: <78021@nixpkgs.nixlore.dev>
-References: <78021@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 81: opencv-4.1.2: 1 advisory
+Date: Tue, 01 Dec 2020 02:44:05 +0000
+Message-ID: <77938.c736180373@nixpkgs.nixlore.dev>
+In-Reply-To: <77938@nixpkgs.nixlore.dev>
+References: <77938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78021#issuecomment-735341362
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77938#issuecomment-736180373
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 78021` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- graphui
+20.03 is Frozen and EOL.
+(this was when master was 20.03)
+As such, issue is closed.
