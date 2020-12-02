@@ -1,17 +1,15 @@
-From: "theduke" <theduke@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use fallback mechanism in GRUB to automatically recover unbootable system
-Date: Fri, 16 Oct 2020 11:28:35 +0000
-Message-ID: <26332.c709989522@nixpkgs.nixlore.dev>
-In-Reply-To: <26332@nixpkgs.nixlore.dev>
-References: <26332@nixpkgs.nixlore.dev>
+Subject: Re: apparmor aa-complain
+Date: Wed, 02 Dec 2020 20:59:10 +0000
+Message-ID: <26463.c737491660@nixpkgs.nixlore.dev>
+In-Reply-To: <26463@nixpkgs.nixlore.dev>
+References: <26463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26332#issuecomment-709989522
-X-GitHub-Login: theduke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26463#issuecomment-737491660
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran into a situation where a wrong configuration broke the boot process.
-
-A fallback mechanism would be amazing!
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
