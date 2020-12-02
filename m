@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GSettings schema of installed software not available to gsettings program or dconf-editor
-Date: Wed, 02 Dec 2020 20:59:23 +0000
-Message-ID: <33277.c737491771@nixpkgs.nixlore.dev>
-In-Reply-To: <33277@nixpkgs.nixlore.dev>
-References: <33277@nixpkgs.nixlore.dev>
+Subject: Re: Qt4 deprecation tracking issue
+Date: Wed, 02 Dec 2020 21:07:15 +0000
+Message-ID: <33248.c737495693@nixpkgs.nixlore.dev>
+In-Reply-To: <33248@nixpkgs.nixlore.dev>
+References: <33248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33277#issuecomment-737491771
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33248#issuecomment-737495693
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+A revert for wkhtmltopdf is planned in #96379
