@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: remove build-time dependency to host perl
-Date: Sun, 29 Nov 2020 00:42:19 +0000
-Message-ID: <83446.closed.1606610539@nixpkgs.nixlore.dev>
-In-Reply-To: <83446@nixpkgs.nixlore.dev>
-References: <83446@nixpkgs.nixlore.dev>
+Subject: Re: Use `systemd-run` for `nixos-container run` again
+Date: Wed, 02 Dec 2020 02:43:10 +0000
+Message-ID: <83432.c736951672@nixpkgs.nixlore.dev>
+In-Reply-To: <83432@nixpkgs.nixlore.dev>
+References: <83432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83446
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83432#issuecomment-736951672
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there anything that can be done here to keep this work moving?
