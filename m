@@ -1,12 +1,12 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dnscrypt-proxy2: base settings on example config
-Date: Wed, 02 Dec 2020 15:27:05 +0000
-Message-ID: <82584.rc534255659@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2020 15:27:22 +0000
+Message-ID: <82584.rc534255912@nixpkgs.nixlore.dev>
 In-Reply-To: <82584.patch.5242cec1b817@nixpkgs.nixlore.dev>
 References: <82584@nixpkgs.nixlore.dev> <82584.patch.5242cec1b817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82584#discussion_r534255659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82584#discussion_r534255912
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +   <listitem>
 > +    <para>
 > +     The <literal>services.dnscrypt-proxy2</literal> module now takes the upstream's example configuration and updates it with the user's settings.
+> +
+> +     An option has been added to restore the old behaviour if you prefer to declare the configuration from scratch.
 
-I don't find this formulation very clear. Maybe something along "the module changed the default values of all options to match those in upstream's example config". The important info is that default values changed, not really how this works under the hood.
+Maybe name the option explicitely.
