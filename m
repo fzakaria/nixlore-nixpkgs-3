@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.physlock.lockOn.extraTargets does not lock after startup
-Date: Sun, 29 Nov 2020 10:03:28 +0000
-Message-ID: <33168.c735369494@nixpkgs.nixlore.dev>
-In-Reply-To: <33168@nixpkgs.nixlore.dev>
-References: <33168@nixpkgs.nixlore.dev>
+Subject: Re: GSettings schema of installed software not available to gsettings program or dconf-editor
+Date: Wed, 02 Dec 2020 20:59:23 +0000
+Message-ID: <33277.c737491771@nixpkgs.nixlore.dev>
+In-Reply-To: <33277@nixpkgs.nixlore.dev>
+References: <33277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33168#issuecomment-735369494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33277#issuecomment-737491771
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
