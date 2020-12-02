@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: substitute() can overwrite existing files in store if Nix is ran without sandboxing
-Date: Mon, 30 Nov 2020 01:25:43 +0000
-Message-ID: <31547.c735495893@nixpkgs.nixlore.dev>
-In-Reply-To: <31547@nixpkgs.nixlore.dev>
-References: <31547@nixpkgs.nixlore.dev>
+Subject: Re: srcOnly does not pass through
+Date: Wed, 02 Dec 2020 20:59:20 +0000
+Message-ID: <31152.c737491743@nixpkgs.nixlore.dev>
+In-Reply-To: <31152@nixpkgs.nixlore.dev>
+References: <31152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31547#issuecomment-735495893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31152#issuecomment-737491743
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
