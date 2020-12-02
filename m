@@ -1,15 +1,15 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to add options for configuring the IO scheduler for NixOS
-Date: Tue, 01 Dec 2020 07:39:39 +0000
-Message-ID: <57577.c736284785@nixpkgs.nixlore.dev>
-In-Reply-To: <57577@nixpkgs.nixlore.dev>
-References: <57577@nixpkgs.nixlore.dev>
+Subject: Re: darwin: telepresence doesn't build due to fuse dependency
+Date: Wed, 02 Dec 2020 18:53:47 +0000
+Message-ID: <57680.c737427387@nixpkgs.nixlore.dev>
+In-Reply-To: <57680@nixpkgs.nixlore.dev>
+References: <57680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57577#issuecomment-736284785
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57680#issuecomment-737427387
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this still would be a nice functionality.
+I'm still interested in this too, but not sure how to move forward.
