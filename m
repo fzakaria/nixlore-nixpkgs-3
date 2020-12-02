@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amarok icons are missing.
-Date: Tue, 01 Dec 2020 07:36:49 +0000
-Message-ID: <10419.c736283513@nixpkgs.nixlore.dev>
-In-Reply-To: <10419@nixpkgs.nixlore.dev>
-References: <10419@nixpkgs.nixlore.dev>
+Subject: Re: Missing man page for nixos-container
+Date: Wed, 02 Dec 2020 20:59:06 +0000
+Message-ID: <10347.c737491611@nixpkgs.nixlore.dev>
+In-Reply-To: <10347@nixpkgs.nixlore.dev>
+References: <10347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10419#issuecomment-736283513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10347#issuecomment-737491611
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
