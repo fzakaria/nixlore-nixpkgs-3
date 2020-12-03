@@ -1,15 +1,15 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 79: gnome-shell-3.34.2: 1 advisory
-Date: Tue, 01 Dec 2020 08:01:03 +0000
-Message-ID: <75979.closed.1606809663@nixpkgs.nixlore.dev>
-In-Reply-To: <75979@nixpkgs.nixlore.dev>
-References: <75979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hqemu: init at 2.5.2
+Date: Thu, 03 Dec 2020 18:57:42 +0000
+Message-ID: <75705.c738219741@nixpkgs.nixlore.dev>
+In-Reply-To: <75705@nixpkgs.nixlore.dev>
+References: <75705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75979
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75705#issuecomment-738219741
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@risicle do you still want to get this in?
