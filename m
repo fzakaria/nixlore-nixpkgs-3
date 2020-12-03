@@ -1,60 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: rustc with musl target
-Date: Wed, 02 Dec 2020 22:18:53 +0000
-Message-ID: <71195.c737529926@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2020 03:28:59 +0000
+Message-ID: <71195.c737642168@nixpkgs.nixlore.dev>
 In-Reply-To: <71195@nixpkgs.nixlore.dev>
 References: <71195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71195#issuecomment-737529926
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71195#issuecomment-737642168
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. The examples above actually use buildRustPackage since the `fd` derivation I'm overriding is using buildRustPackage. But here's another example with a package that's defined in the example file itself:
+@petabyteboy thank you very much!! I've tried with your setup, I get this error:
 ```
-with import <nixpkgs> {
-  overlays = [
-    (self: super: {
-      mypackage = self.rustPlatform.buildRustPackage {
-        pname = "mypackage";
-        version = "1.0.0";
-        src = ./.;
-        cargoSha256 = "...";
-        CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER = "${self.buildPackages.llvmPackages_10.lld}/bin/lld";
-      };
-    })
-  ];
-};
+sl --frozen
+   Compiling libc v0.2.80
+error[E0463]: can't find crate for `std`
 
-pkgsStatic.mypackage
-```
-And yes, rustc for the musl target is not in the binary cache, so you'll have to build that locally.
-If you _really_ need to use nixpkgs-mozilla, you have to somehow tell it to give you a rust compiler with the x86_64-unknown-linux-musl target. I have no idea how to do that.
+error: aborting due to previous error
 
-By the way: Under the hood pkgsStatic evaluates nixpkgs with a crossSystem parameter. This should be mostly equivalent:
+For more information about this error, try `rustc --explain E0463`.
+error: could not compile `libc`
+
+To learn more, run the command again with --verbose.
 ```
-let
-  lib = import <nixpkgs/lib>;
-  pkgs = import <nixpkgs> {
-    crossOverlays = [ (import <nixpkgs/pkgs/top-level/static.nix>) ];
-    crossSystem = {
-      isStatic = true;
-      config = "x86_64-unknown-linux-musl";
-    };
-    overlays = [
-      (self: super: {
-        mypackage = self.rustPlatform.buildRustPackage {
-          pname = "mypackage";
-          version = "1.0.0";
-          src = ...;
-          cargoSha256 = "...";
-          CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER = "${self.buildPackages.llvmPackages_10.lld}/bin/lld";
-        };
-      })
-    ];
-  };
-in
-  pkgs.mypackage
-```
+
+I think I am at `rustPackages_1_48`. The rustc is compiled actually. Now I am still trying with `rustPackages_1_45`. In case I'm missing something, if you want to look into the repo, 
+
+As for nixpkgs-mozilla, I'll try open issue there.
