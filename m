@@ -1,15 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New package: nltk data?
-Date: Tue, 01 Dec 2020 07:37:01 +0000
-Message-ID: <56094.c736283605@nixpkgs.nixlore.dev>
-In-Reply-To: <56094@nixpkgs.nixlore.dev>
-References: <56094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [wip] Statically built Nix
+Date: Thu, 03 Dec 2020 15:18:43 +0000
+Message-ID: <56281.c738072470@nixpkgs.nixlore.dev>
+In-Reply-To: <56281@nixpkgs.nixlore.dev>
+References: <56281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56094#issuecomment-736283605
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56281#issuecomment-738072470
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Is there a way to get the static binary without flake ?
+Can it be published as a release artifact on GitHub ?
