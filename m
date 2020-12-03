@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox no WebGL on Intel hardware: FEATURE_FAILURE_GLXTEST_FAILED
-Date: Tue, 01 Dec 2020 21:30:11 +0000
-Message-ID: <81514.closed.1606858211@nixpkgs.nixlore.dev>
-In-Reply-To: <81514@nixpkgs.nixlore.dev>
-References: <81514@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.apache-airflow: broken on 20.03
+Date: Thu, 03 Dec 2020 11:01:21 +0000
+Message-ID: <81314.c737869136@nixpkgs.nixlore.dev>
+In-Reply-To: <81314@nixpkgs.nixlore.dev>
+References: <81314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81514
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81314#issuecomment-737869136
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Seems to build for me in 296793637b22bdb4d23b479879eba0a71c132a66, can we close ?
