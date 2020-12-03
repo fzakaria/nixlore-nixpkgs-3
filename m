@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Elasticsearch 5.x not starting inside nixos-container
-Date: Thu, 03 Dec 2020 14:16:40 +0000
-Message-ID: <27788.c738021128@nixpkgs.nixlore.dev>
-In-Reply-To: <27788@nixpkgs.nixlore.dev>
-References: <27788@nixpkgs.nixlore.dev>
+Subject: Re: ecryptfs: mount: No such file or directory
+Date: Thu, 03 Dec 2020 16:00:14 +0000
+Message-ID: <27574.c738102273@nixpkgs.nixlore.dev>
+In-Reply-To: <27574@nixpkgs.nixlore.dev>
+References: <27574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27788#issuecomment-738021128
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27574#issuecomment-738102273
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It works now on 20.03
-
-@swistak35 Can you confirm that on >= 20.03 it works without your workaround?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
