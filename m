@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libtcod is missing a pkgconfig declaration
-Date: Sun, 29 Nov 2020 19:26:14 +0000
-Message-ID: <70926.c735442028@nixpkgs.nixlore.dev>
-In-Reply-To: <70926@nixpkgs.nixlore.dev>
-References: <70926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioinflux: init at 0.9.0
+Date: Thu, 03 Dec 2020 18:55:18 +0000
+Message-ID: <70840.c738218413@nixpkgs.nixlore.dev>
+In-Reply-To: <70840@nixpkgs.nixlore.dev>
+References: <70840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70926#issuecomment-735442028
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70840#issuecomment-738218413
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@liamdiprose do you still want to get this in?
