@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No documentation in manuals on using overlays for nixos
-Date: Mon, 30 Nov 2020 11:53:35 +0000
-Message-ID: <28558.c735740242@nixpkgs.nixlore.dev>
-In-Reply-To: <28558@nixpkgs.nixlore.dev>
-References: <28558@nixpkgs.nixlore.dev>
+Subject: Re: `systemctl --wait` does not work for user services
+Date: Fri, 04 Dec 2020 20:29:05 +0000
+Message-ID: <28687.c739002598@nixpkgs.nixlore.dev>
+In-Reply-To: <28687@nixpkgs.nixlore.dev>
+References: <28687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28558#issuecomment-735740242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28687#issuecomment-739002598
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
