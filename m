@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing kdesu
-Date: Thu, 27 Aug 2020 15:24:11 +0000
-Message-ID: <28426.closed.1598541851@nixpkgs.nixlore.dev>
-In-Reply-To: <28426@nixpkgs.nixlore.dev>
-References: <28426@nixpkgs.nixlore.dev>
+Subject: Re: feature request: a way to put a build in a GRUB submenu without making it the default
+Date: Fri, 04 Dec 2020 20:29:01 +0000
+Message-ID: <28262.c739002561@nixpkgs.nixlore.dev>
+In-Reply-To: <28262@nixpkgs.nixlore.dev>
+References: <28262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28426
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28262#issuecomment-739002561
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
