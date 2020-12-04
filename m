@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Delete NIXOS_EXTRA_MODULE_PATH environment variable?
-Date: Mon, 30 Nov 2020 07:50:40 +0000
-Message-ID: <62116.c735616150@nixpkgs.nixlore.dev>
-In-Reply-To: <62116@nixpkgs.nixlore.dev>
-References: <62116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mlmmj: use appropriate postfix options
+Date: Fri, 04 Dec 2020 20:28:53 +0000
+Message-ID: <62159.c739002499@nixpkgs.nixlore.dev>
+In-Reply-To: <62159@nixpkgs.nixlore.dev>
+References: <62159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62116#issuecomment-735616150
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62159#issuecomment-739002499
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This still is relevant
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
