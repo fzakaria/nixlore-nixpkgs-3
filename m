@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bsima" <bsima@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add ringcentral meetings
-Date: Thu, 26 Nov 2020 22:48:20 +0000
-Message-ID: <78840.closed.1606430900@nixpkgs.nixlore.dev>
-In-Reply-To: <78840@nixpkgs.nixlore.dev>
-References: <78840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.regex 2019.12.20 -> 2020.8.1
+Date: Fri, 04 Dec 2020 15:33:32 +0000
+Message-ID: <78754.c738849293@nixpkgs.nixlore.dev>
+In-Reply-To: <78754@nixpkgs.nixlore.dev>
+References: <78754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78840
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78754#issuecomment-738849293
+X-GitHub-Login: bsima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> This has been superseded.
+
+@risicle: superseded by what?
