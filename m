@@ -1,17 +1,35 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom (the game) crashes
-Date: Sun, 06 Dec 2020 12:30:25 +0000
-Message-ID: <42245.c739496104@nixpkgs.nixlore.dev>
-In-Reply-To: <42245@nixpkgs.nixlore.dev>
-References: <42245@nixpkgs.nixlore.dev>
+Subject: Re: Godot: add mono build
+Date: Sun, 06 Dec 2020 19:17:21 +0000
+Message-ID: <42160.c739549312@nixpkgs.nixlore.dev>
+In-Reply-To: <42160@nixpkgs.nixlore.dev>
+References: <42160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42245#issuecomment-739496104
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42160#issuecomment-739549312
+X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> "zoom" (the game) should be also renamed as everyone is confusing it with the popular video conferencing software
+For anyone interested and in the meantime, I am able to run [the official Godot Mono version](https://downloads.tuxfamily.org/godotengine/3.2.3/mono/Godot_v3.2.3-stable_mono_x11_64.zip) on NixOS in a chroot env using the following `shell.nix`:
+``` nix
+{ pkgs ? import <nixpkgs> {} }:
 
-sounds like a good idea, I guess back in 2018 this was not a big issue. Can you open a PR for it?
+(pkgs.buildFHSUserEnv {
+  name = "godot-mono-env";
+  targetPkgs = pkgs: (with pkgs;
+    [
+      libpulseaudio
+      xorg.libX11
+      xorg.libXcursor
+      xorg.libXinerama
+      xorg.libXrandr
+      xorg.libXrender
+      xorg.libXi
+      alsaLib
+      libGL
+      msbuild
+    ]);
+}).env
+```
