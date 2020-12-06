@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ber4444" <ber4444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=E2=80=9CSee_also=E2=80=9D_section_in_manpages?=
-Date: Sat, 05 Dec 2020 17:01:13 +0000
-Message-ID: <42524.c739321233@nixpkgs.nixlore.dev>
-In-Reply-To: <42524@nixpkgs.nixlore.dev>
-References: <42524@nixpkgs.nixlore.dev>
+Subject: Re: zoom (the game) crashes
+Date: Sun, 06 Dec 2020 12:19:45 +0000
+Message-ID: <42245.c739494919@nixpkgs.nixlore.dev>
+In-Reply-To: <42245@nixpkgs.nixlore.dev>
+References: <42245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42524#issuecomment-739321233
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42245#issuecomment-739494919
+X-GitHub-Login: ber4444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+"zoom" (the game) should be also renamed as everyone is confusing it with the popular video conferencing software
