@@ -1,21 +1,23 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Pytorch doesn't detect cuda 10-supported card
-Date: Sun, 06 Dec 2020 02:58:05 +0000
-Message-ID: <75079.c739447028@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2020 20:07:28 +0000
+Message-ID: <75079.c739555984@nixpkgs.nixlore.dev>
 In-Reply-To: <75079@nixpkgs.nixlore.dev>
 References: <75079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75079#issuecomment-739447028
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75079#issuecomment-739555984
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The question remains: what would you expect such a declaration to do? How would the system behave differently in the presence of this declaration?
+@andersk
 
-It shouldn’t stop PyTorch from building, because you might be building it on a different system than you’ll run it on. It shouldn’t stop PyTorch from installing, because the system configuration might change after installing it (insofar as “installing” is even a thing in Nix). It shouldn’t stop PyTorch from loading, because other PyTorch backends still work even if the CUDA backend isn’t available. It shouldn’t attempt to automatically load the Nvidia driver, for a number of obvious reasons (e.g. that’s a dangerous thing to allow a non-root user to do, it doesn’t know which version to use, the system might not even have an Nvidia card, or it might be using the incompatible Nouveau driver).
+> what would you expect such a declaration to do?
 
-I think the best you can hope is that `torch.cuda.init()` raises a runtime error—which is exactly what happens now. Perhaps you might propose patching the error message with NixOS-specific advice? But I don’t think there’s any package-level declaration, even hypothetical, that would actually help anyone here.
+Hmm... I retreat on the whole forward declaration idea... But the problem is there, and it's about "running" things. Preparing environment to run nix-built things. Outside the scope of "building" things.
 
-I still think the real problem is simply the confusing names and semantics of the relevant NixOS options, and if there was one option for “enable Nvidia” or “enable CUDA” that didn’t talk about extraneous things like X and OpenGL, users wouldn’t have trouble finding it.
+- I add a pytorch-dependent derivation to the `apps` output of a flake and try `nix run .#my-app`.
+
+  Outside nix such app would locate libcuda and GL stuff using system's impurities (e.g. I see `strace` on an opensuse machine to locate one in `/usr/lib`). With nix (whether using nixpkgs, or through mach-nix, or pip-installed in `venvShellHook`) I have modified RUNPATHs (and maybe more) and there doesn't seem to be a way to force it to find cuda (neither with `LD_LIBRARY_PATH` nor with `/run/opengl-driver`). Similarly, `nix run nixpkgs#kitty` and `nix run nixpkgs#qutebrowser` fail. Instead, I should be doing e.g. `nixGLIntel nix run nixpkgs#qutebrowser`
