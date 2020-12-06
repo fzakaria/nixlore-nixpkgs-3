@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mismatch between /etc/systemd/user and /run/current-system/sw/lib/systemd/user
-Date: Mon, 30 Nov 2020 22:50:39 +0000
-Message-ID: <19110.c736103011@nixpkgs.nixlore.dev>
-In-Reply-To: <19110@nixpkgs.nixlore.dev>
-References: <19110@nixpkgs.nixlore.dev>
+Subject: Re: GCC cannot print its configuration options
+Date: Sun, 06 Dec 2020 03:40:01 +0000
+Message-ID: <19151.c739449908@nixpkgs.nixlore.dev>
+In-Reply-To: <19151@nixpkgs.nixlore.dev>
+References: <19151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19110#issuecomment-736103011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19151#issuecomment-739449908
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
