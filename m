@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: New `nixos` executable
-Date: Thu, 15 Oct 2020 13:03:23 +0000
-Message-ID: <54188.c709310190@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2020 21:17:08 +0000
+Message-ID: <54188.c740185058@nixpkgs.nixlore.dev>
 In-Reply-To: <54188@nixpkgs.nixlore.dev>
 References: <54188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54188#issuecomment-709310190
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54188#issuecomment-740185058
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not just about usability by the way, there is a lot of duplication in the `nixos-*` tooling. They all accept roughly the same nix options,  which get passed through to nix calls. And actually they do get out of sync with both nix itself and each other from time to time..
+Looks like `nixos-rebuild build-vm[-with-bootloader]` is missing a subcommand.
