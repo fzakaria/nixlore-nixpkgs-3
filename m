@@ -1,23 +1,21 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NIX_PATH is polluted when setting nix.nixPath
-Date: Sat, 05 Dec 2020 17:40:57 +0000
-Message-ID: <55273.c739325864@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2020 16:51:46 +0000
+Message-ID: <55273.c740042302@nixpkgs.nixlore.dev>
 In-Reply-To: <55273@nixpkgs.nixlore.dev>
 References: <55273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55273#issuecomment-739325864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55273#issuecomment-740042302
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Today I discovered that this change introduced inconsistent behavior, and is therefore even breaking for new users of `nix.nixPath`. Login as `root` and the added [line for `environment.extraInit`](https://github.com/NixOS/nixpkgs/commit/f3a114e088658786cfd5de5b2aa3e7cba9e96c64#diff-01dd4769fdc53d565b70bcaf8ecedd5beaa94fd0c6cf71edb2b27914e077e3beR449) takes effect, login as a regular user, and it does not.
+Oh boy, the description of my experiment was flawed, and that made it more confusing.
 
-I've spent a lot of time searching where the difference could come from, but I am at loss here.
+> Login as `root` and the added line for `environment.extraInit` takes effect, login as a regular user, and it does not.
 
-There are only two places where `environment.sessionVariables` is even used:
-1. [system.build.pamEnvironment](https://github.com/NixOS/nixpkgs/blob/e7fe577d9803885d1191c6612b95c246cb605dde/nixos/modules/config/system-environment.nix#L98)
-2. [environment.variables](https://github.com/NixOS/nixpkgs/blob/e7fe577d9803885d1191c6612b95c246cb605dde/nixos/modules/config/shells-environment.nix#L166)
+This is not correct. It is true for the following: login as `user1` and the line takes effect, `su user 2` and the line does not. This is due to [`__NIXOS_SET_ENVIRONMENT_DONE`](https://github.com/NixOS/nixpkgs/blob/f70e16600e5005552df8b3a279d6a5db47ed0334/nixos/modules/config/shells-environment.nix#L191).
 
-`system.build.pamEnvironment` is used exactly once outside of desktop managers, namely for [creating a pam service configuration](https://github.com/NixOS/nixpkgs/blob/302df2a9a1263f10b188058759b3285fd7649595/nixos/modules/security/pam.nix#L478). I cannot see how exactly this interacts with login and how it may lead to the difference, it is really confusing. `environment.sessionVariables` end up in the `system.build.setEnvironment` script as part of `environment.variables`. Note how `extraInit` comes [afterwards](https://github.com/NixOS/nixpkgs/blob/e7fe577d9803885d1191c6612b95c246cb605dde/nixos/modules/config/shells-environment.nix#L193)! It sounds improbable that `extraInit` triggers for `root` but no one else. So maybe it has something to do with `pam`?
+In any case I still perceive the behavior as broken. At first I thought about fixing this the straightforward way and just also check `-z $NIX_PATH`. But then we still have the inconsistency when creating new shells depending on whether they inherit the environment. It's tricky...
