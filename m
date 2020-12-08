@@ -1,17 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "immae" <immae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Kernel build is not sandboxed
-Date: Tue, 08 Dec 2020 09:51:49 +0000
-Message-ID: <60416.c740512960@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2020 10:30:09 +0000
+Message-ID: <60416.c740534095@nixpkgs.nixlore.dev>
 In-Reply-To: <60416@nixpkgs.nixlore.dev>
 References: <60416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60416#issuecomment-740512960
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60416#issuecomment-740534095
+X-GitHub-Login: immae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still happening on recent `nixpkgs` ? (there were some major changes to `pkgs/build-support/kernel/modules-closure.sh` in the meantime)
+@xaverdh : the server that has the terms in /proc/cmdline is now gone (but I can confirm that it had `ahci.mobile_lpm_policy=0 dm_mod.use_blk_mq=0 scsi_mod.use_blk_mq=0` in it). All my remaining machines now have a "standard" content there so I’m now unable to reproduce this...
 
-Also I assume that these modules (and their options) were referenced on the kernel command line (i.e. `/proc/cmdline`) in your case? `modprobe` parses that, so that's probably the source of the impurity.
+If you believe that the recent change fixed that feel free to close the issue!
