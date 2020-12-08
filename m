@@ -1,27 +1,17 @@
 From: "stevenroose" <stevenroose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] Add peertube
-Date: Tue, 08 Dec 2020 23:22:31 +0000
-Message-ID: <84189.rc538884567@nixpkgs.nixlore.dev>
-In-Reply-To: <84189.rc403797715@nixpkgs.nixlore.dev>
-References: <84189@nixpkgs.nixlore.dev> <84189.rc403797715@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2020 23:42:33 +0000
+Message-ID: <84189.c741245915@nixpkgs.nixlore.dev>
+In-Reply-To: <84189@nixpkgs.nixlore.dev>
+References: <84189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189#discussion_r538884567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189#issuecomment-741245915
 X-GitHub-Login: stevenroose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +      json = lib.importJSON path;
-> +    in rec {
-> +      version = json.tag;
-> +      name = "${json.meta.name}-${version}";
-> +      src = fetchFromGitHub json.github;
-> +    };
-> +
-> +  yarn2nixPackage = let
+Any updates on this? I had a simpler pkg based on yarn2nix, but it's definitely not working due to some broken yarn dependencies.
 
-Shouldn't you be able to use `mkYarnPackage` here?
+Also, I read this was for nixos 19.09 and I see it's PeerTube 2.1.1 while 2.4.0 is already out. I can try update a bit of this, but I'm totally lost in the `pkg` with all the node stuff. I'll try look into other packages that use `mkYarnPackage`.
