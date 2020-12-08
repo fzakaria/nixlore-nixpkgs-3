@@ -1,17 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "teburd" <teburd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt5.qtbase build fails on darwin
-Date: Fri, 04 Dec 2020 10:32:51 +0000
-Message-ID: <61585.c738706956@nixpkgs.nixlore.dev>
-In-Reply-To: <61585@nixpkgs.nixlore.dev>
-References: <61585@nixpkgs.nixlore.dev>
+Subject: Re: Make a libpq package
+Date: Tue, 08 Dec 2020 04:49:28 +0000
+Message-ID: <61580.c740373311@nixpkgs.nixlore.dev>
+In-Reply-To: <61580@nixpkgs.nixlore.dev>
+References: <61580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61585#issuecomment-738706956
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61580#issuecomment-740373311
+X-GitHub-Login: teburd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This could be some sort of sandboxing issue when you have xcode installed.
-
-This saved me today! I had the exact same problem building `python-poppler-qt5`, which depends on `pyqt5`. I had XCode installed previously, and deleting `/Library/Developer` fixed the issue.
+I really don't like that libpq is tied to the entirety of the postgresql database. You may not need the server or client, while software you use may need libpq to connect to postgres. This shouldn't require installing the entirety of postgresq for one, nor should building software that need postgres require systemd be built for cross compile targets like armv7 musl.
