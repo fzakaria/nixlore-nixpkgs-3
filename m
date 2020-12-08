@@ -1,15 +1,15 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord has been updated, does not work anymore
-Date: Sat, 05 Dec 2020 18:12:19 +0000
-Message-ID: <54003.c739329567@nixpkgs.nixlore.dev>
-In-Reply-To: <54003@nixpkgs.nixlore.dev>
-References: <54003@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Files: can't show audio/video informations
+Date: Tue, 08 Dec 2020 09:06:54 +0000
+Message-ID: <53631.c740487625@nixpkgs.nixlore.dev>
+In-Reply-To: <53631@nixpkgs.nixlore.dev>
+References: <53631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54003#issuecomment-739329567
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53631#issuecomment-740487625
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, thanks, I'm aware. I just wanted a screenshot of the actual error in this issue, for reference so people can link it when troubleshooting. I have also [added to the wiki](https://nixos.wiki/wiki/Discord#Discord_wants_latest_version).
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
