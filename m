@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] squeak: 4.10.2.2614 -> 202003021730
-Date: Tue, 08 Dec 2020 04:02:59 +0000
-Message-ID: <86741.rc538017484@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2020 04:03:16 +0000
+Message-ID: <86741.rc538017553@nixpkgs.nixlore.dev>
 In-Reply-To: <86741.patch.53b3cd86caaa@nixpkgs.nixlore.dev>
 References: <86741@nixpkgs.nixlore.dev> <86741.patch.53b3cd86caaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86741#discussion_r538017484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86741#discussion_r538017553
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/squeak/default.nix b/pkgs/development/compilers/squeak/default.nix
 > @@ -1,33 +1,55 @@
-> -{ stdenv, fetchurl, cmake, coreutils, dbus, freetype, glib, gnused
-> -, libpthreadstubs, pango, pkgconfig, libpulseaudio, which }:
-> +{ stdenv, fetchFromGitHub, lib, alsaLib, autoconf, automake, bash, clang, coreutils
+> [...]
+>  
+> -  src = fetchurl {
+> -    sha256 = "0bpwbnpy2sb4gylchfx50sha70z36bwgdxraym4vrr93l8pd3dix";
+> -    url = "http://squeakvm.org/unix/release/Squeak-${version}-src.tar.gz";
+> +  src = fetchFromGitHub {
+> +    owner="OpenSmalltalk";
+> +    repo="opensmalltalk-vm";
+> +    rev="${version}";
 
 ```suggestion
-{ stdenv, fetchFromGitHub, alsaLib, autoconf, automake, bash, clang, coreutils
+    owner = "OpenSmalltalk";
+    repo = "opensmalltalk-vm";
+    rev = version;
 ```
