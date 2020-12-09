@@ -1,17 +1,15 @@
-From: "afrepues" <afrepues@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] nvidia-firmware: init at 325.15 - calling all nvidia users
-Date: Fri, 04 Dec 2020 20:06:09 +0000
-Message-ID: <25075.c738991696@nixpkgs.nixlore.dev>
-In-Reply-To: <25075@nixpkgs.nixlore.dev>
-References: <25075@nixpkgs.nixlore.dev>
+Subject: Re: tmux (and possibly others): missing man-pages when installed via nix-shell
+Date: Wed, 09 Dec 2020 08:32:28 +0000
+Message-ID: <25483.c741619156@nixpkgs.nixlore.dev>
+In-Reply-To: <25483@nixpkgs.nixlore.dev>
+References: <25483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25075#issuecomment-738991696
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25483#issuecomment-741619156
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg I have some changes that I use in my machine at: https://github.com/afrepues/nixpkgs/tree/nvidia-firmware
-
-Feel free to incorporate whatever you find useful.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
