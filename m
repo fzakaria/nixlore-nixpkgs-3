@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hqemu: init at 2.5.2
-Date: Thu, 03 Dec 2020 19:02:23 +0000
-Message-ID: <75705.c738225647@nixpkgs.nixlore.dev>
-In-Reply-To: <75705@nixpkgs.nixlore.dev>
-References: <75705@nixpkgs.nixlore.dev>
+Subject: Re: gnupg package has build timestamps in manpages
+Date: Thu, 10 Dec 2020 12:06:34 +0000
+Message-ID: <75687.c742480525@nixpkgs.nixlore.dev>
+In-Reply-To: <75687@nixpkgs.nixlore.dev>
+References: <75687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75705#issuecomment-738225647
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75687#issuecomment-742480525
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the latest status is I'm unclear hqemu's license
+seems to be fixed since (perhaps by #93976 ?)
