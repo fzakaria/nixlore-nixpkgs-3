@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing man page for nixos-container
-Date: Wed, 02 Dec 2020 20:59:06 +0000
-Message-ID: <10347.c737491611@nixpkgs.nixlore.dev>
-In-Reply-To: <10347@nixpkgs.nixlore.dev>
-References: <10347@nixpkgs.nixlore.dev>
+Subject: Re: Lightdm does not "remember" user session
+Date: Fri, 11 Dec 2020 02:48:57 +0000
+Message-ID: <10349.c742930480@nixpkgs.nixlore.dev>
+In-Reply-To: <10349@nixpkgs.nixlore.dev>
+References: <10349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10347#issuecomment-737491611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10349#issuecomment-742930480
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
