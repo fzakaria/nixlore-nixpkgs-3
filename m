@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Proposal: Engineering a Common "Plugin" Infrastructure
-Date: Sun, 06 Dec 2020 18:24:20 +0000
-Message-ID: <59344.c739542512@nixpkgs.nixlore.dev>
-In-Reply-To: <59344@nixpkgs.nixlore.dev>
-References: <59344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frab: 2016-12-28 -> 2019-03-22
+Date: Fri, 11 Dec 2020 05:28:23 +0000
+Message-ID: <59142.c742978501@nixpkgs.nixlore.dev>
+In-Reply-To: <59142@nixpkgs.nixlore.dev>
+References: <59142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59344#issuecomment-739542512
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59142#issuecomment-742978501
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+We decided to remove this package https://github.com/NixOS/nixpkgs/pull/106601
