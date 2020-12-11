@@ -1,22 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd|filesystems: mount and evacuate /sys/fs/pstore using systemd-pstore
-Date: Wed, 09 Dec 2020 19:59:18 +0000
-Message-ID: <85073.c742013598@nixpkgs.nixlore.dev>
-In-Reply-To: <85073@nixpkgs.nixlore.dev>
-References: <85073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lektor: make available as application
+Date: Fri, 11 Dec 2020 02:48:48 +0000
+Message-ID: <85475.c742930425@nixpkgs.nixlore.dev>
+In-Reply-To: <85475@nixpkgs.nixlore.dev>
+References: <85475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85073#issuecomment-742013598
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85475#issuecomment-742930425
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the release notes of systemd 198:
-
->         * The pstore file system is now mounted by default, if it is
->          available.
-
-this should already be mounted automatically.
-
-I wonder what's doing this on other distros? Or does it only happen with systemd-in-initrd?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
