@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC cannot print its configuration options
-Date: Sun, 06 Dec 2020 03:40:01 +0000
-Message-ID: <19151.c739449908@nixpkgs.nixlore.dev>
-In-Reply-To: <19151@nixpkgs.nixlore.dev>
-References: <19151@nixpkgs.nixlore.dev>
+Subject: Re: Verify that X server logs are written to the journal
+Date: Sat, 12 Dec 2020 14:50:33 +0000
+Message-ID: <19236.c743766976@nixpkgs.nixlore.dev>
+In-Reply-To: <19236@nixpkgs.nixlore.dev>
+References: <19236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19151#issuecomment-739449908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19236#issuecomment-743766976
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
