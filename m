@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Python: reduce closure sizes by not installing tests
-Date: Mon, 15 Jun 2020 16:52:53 +0000
-Message-ID: <12379.c644250514@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2020 19:12:45 +0000
+Message-ID: <12379.c743802364@nixpkgs.nixlore.dev>
 In-Reply-To: <12379@nixpkgs.nixlore.dev>
 References: <12379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12379#issuecomment-644250514
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12379#issuecomment-743802364
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hook for removing tests was introduced in 3973a3c79c255db358a82f1ffc88dc2cda0f03d6. It's very simple though but handles many cases.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
