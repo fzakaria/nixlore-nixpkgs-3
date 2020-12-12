@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python - huggingface's neuralcoref for spaCy
-Date: Fri, 11 Dec 2020 02:48:59 +0000
-Message-ID: <88910.c742930491@nixpkgs.nixlore.dev>
-In-Reply-To: <88910@nixpkgs.nixlore.dev>
-References: <88910@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.overlays not working inside NixOS containers
+Date: Sat, 12 Dec 2020 00:27:38 +0000
+Message-ID: <88621.c743506582@nixpkgs.nixlore.dev>
+In-Reply-To: <88621@nixpkgs.nixlore.dev>
+References: <88621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88910#issuecomment-742930491
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88621#issuecomment-743506582
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/20-09-unable-to-use-overlay-in-containers/10442/2
