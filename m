@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cquery: stuck in an old version because of macOS 10.12 requirement
-Date: Thu, 05 Nov 2020 18:32:29 +0000
-Message-ID: <44486.c722560624@nixpkgs.nixlore.dev>
-In-Reply-To: <44486@nixpkgs.nixlore.dev>
-References: <44486@nixpkgs.nixlore.dev>
+Subject: Re: hplipWithPlugin: ppdc not found
+Date: Sun, 13 Dec 2020 12:17:56 +0000
+Message-ID: <44230.c743999307@nixpkgs.nixlore.dev>
+In-Reply-To: <44230@nixpkgs.nixlore.dev>
+References: <44230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44486#issuecomment-722560624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44230#issuecomment-743999307
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
