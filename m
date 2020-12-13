@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "src" does not accept option path variables as a parameter
-Date: Wed, 09 Dec 2020 08:32:27 +0000
-Message-ID: <56023.c741619154@nixpkgs.nixlore.dev>
-In-Reply-To: <56023@nixpkgs.nixlore.dev>
-References: <56023@nixpkgs.nixlore.dev>
+Subject: Re: How to auto-mount drive as user, not root?
+Date: Sun, 13 Dec 2020 12:17:55 +0000
+Message-ID: <55807.c743999305@nixpkgs.nixlore.dev>
+In-Reply-To: <55807@nixpkgs.nixlore.dev>
+References: <55807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56023#issuecomment-741619154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55807#issuecomment-743999305
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
