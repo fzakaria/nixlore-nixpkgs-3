@@ -1,15 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yuzu: init at 482
-Date: Sun, 13 Dec 2020 16:03:56 +0000
-Message-ID: <84117.c744029494@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2020 00:27:16 +0000
+Message-ID: <84117.c744097703@nixpkgs.nixlore.dev>
 In-Reply-To: <84117@nixpkgs.nixlore.dev>
 References: <84117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#issuecomment-744029494
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#issuecomment-744097703
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I decided to confirm `gcc10` would fix this and it does. You can see the changes I applied against your branch [here](https://github.com/NixOS/nixpkgs/commit/debbc43aa24e45755f975d998f29cc8f57a6f3f5).
+Apologies for the late reply, got busy over the weekend.
+
+With your diff applied, we're not using QT's `mkDerivation` anymore, but instead the `gcc10Stdenv` one. The big difference here being it not adding `wrapQtAppsHook` to the `nativeBuildInputs` anymore, however we can do this manually as well.
+
+I think the solution I've just pushed is a bit clearer, as we just drop QT's `mkDerivation` all together, instead of overwriting it.
+
+Everything is now running again, and I've updated to the latest version again as well :)
