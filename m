@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.{pyshark,pylxd,nsenter}: init
-Date: Fri, 11 Dec 2020 08:24:12 +0000
-Message-ID: <84793.closed.1607675052@nixpkgs.nixlore.dev>
-In-Reply-To: <84793@nixpkgs.nixlore.dev>
-References: <84793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-syntax-highlighting: add -share script
+Date: Tue, 15 Dec 2020 19:12:35 +0000
+Message-ID: <84627.c745505383@nixpkgs.nixlore.dev>
+In-Reply-To: <84627@nixpkgs.nixlore.dev>
+References: <84627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84793
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84627#issuecomment-745505383
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
