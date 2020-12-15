@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terraform and terragrunt fail to build on darwin
-Date: Thu, 10 Dec 2020 21:31:53 +0000
-Message-ID: <58297.closed.1607635913@nixpkgs.nixlore.dev>
-In-Reply-To: <58297@nixpkgs.nixlore.dev>
-References: <58297@nixpkgs.nixlore.dev>
+Subject: Re: Certain applications aren't packaged for Pantheon
+Date: Tue, 15 Dec 2020 19:12:55 +0000
+Message-ID: <58161.c745505552@nixpkgs.nixlore.dev>
+In-Reply-To: <58161@nixpkgs.nixlore.dev>
+References: <58161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58297
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58161#issuecomment-745505552
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
