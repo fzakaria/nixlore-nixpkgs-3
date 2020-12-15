@@ -1,17 +1,15 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: Remove the requirement for dir-prefix from includes
-Date: Sun, 06 Dec 2020 14:49:24 +0000
-Message-ID: <57131.c739513256@nixpkgs.nixlore.dev>
-In-Reply-To: <57131@nixpkgs.nixlore.dev>
-References: <57131@nixpkgs.nixlore.dev>
+Subject: Re: Bomi player broken
+Date: Tue, 15 Dec 2020 19:13:00 +0000
+Message-ID: <57532.c745505586@nixpkgs.nixlore.dev>
+In-Reply-To: <57532@nixpkgs.nixlore.dev>
+References: <57532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57131#issuecomment-739513256
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57532#issuecomment-745505586
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gilligan All those are valid questions. But I am sorry, I won't have time to study this topic further and my focus switched away from NodeJS.
-
-Feel free to close this PR unmerged.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
