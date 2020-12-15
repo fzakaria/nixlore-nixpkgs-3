@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unifi frequently gives errors on `nixos-rebuild switch`
-Date: Thu, 03 Dec 2020 21:37:57 +0000
-Message-ID: <61424.c738334845@nixpkgs.nixlore.dev>
-In-Reply-To: <61424@nixpkgs.nixlore.dev>
-References: <61424@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.pkgsCross.raspberryPi.stdenv works but not pkgs.pkgsCross.raspberryPi.clangStdenv
+Date: Tue, 15 Dec 2020 19:12:49 +0000
+Message-ID: <61205.c745505508@nixpkgs.nixlore.dev>
+In-Reply-To: <61205@nixpkgs.nixlore.dev>
+References: <61205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61424#issuecomment-738334845
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61205#issuecomment-745505508
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't seen any issues since https://github.com/NixOS/nixpkgs/commit/3e7d650bcca2fb18cc05468878cbccfb06096f7b was merged
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
