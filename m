@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: init at 482
-Date: Mon, 14 Dec 2020 00:31:16 +0000
-Message-ID: <84117.c744098705@nixpkgs.nixlore.dev>
-In-Reply-To: <84117@nixpkgs.nixlore.dev>
-References: <84117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yadm: install from build directory instead of $src
+Date: Tue, 15 Dec 2020 15:16:09 +0000
+Message-ID: <84062.c745358107@nixpkgs.nixlore.dev>
+In-Reply-To: <84062@nixpkgs.nixlore.dev>
+References: <84062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#issuecomment-744098705
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84062#issuecomment-745358107
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the solution I've just pushed is a bit clearer, as we just drop QT's `mkDerivation` all together, instead of overwriting it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes, definitely. I just wanted to confirm `gcc10` was the solution. Great stuff!
+https://discourse.nixos.org/t/prs-ready-for-review/3032/408
