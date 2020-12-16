@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Feral Gamemode
-Date: Tue, 15 Dec 2020 19:12:54 +0000
-Message-ID: <84682.c745505546@nixpkgs.nixlore.dev>
+Date: Wed, 16 Dec 2020 06:19:16 +0000
+Message-ID: <84682.c745792203@nixpkgs.nixlore.dev>
 In-Reply-To: <84682@nixpkgs.nixlore.dev>
 References: <84682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84682#issuecomment-745505546
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84682#issuecomment-745792203
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Still important to me.
