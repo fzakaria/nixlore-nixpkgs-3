@@ -1,21 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Elasticsearch 5.x not starting inside nixos-container
-Date: Sun, 06 Dec 2020 01:01:37 +0000
-Message-ID: <27788.c739438493@nixpkgs.nixlore.dev>
-In-Reply-To: <27788@nixpkgs.nixlore.dev>
-References: <27788@nixpkgs.nixlore.dev>
+Subject: Re: Cuda-8.0 derivation does not build
+Date: Wed, 16 Dec 2020 08:15:19 +0000
+Message-ID: <27913.c745889993@nixpkgs.nixlore.dev>
+In-Reply-To: <27913@nixpkgs.nixlore.dev>
+References: <27913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27788#issuecomment-739438493
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27913#issuecomment-745889993
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ktor Sorry, I misunderstood your message 
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> It works now on 20.03 and was working on 19.09 with configuration from @swistak35 mentioned above
-
-as "It works now on 20.03 [without additional configuration]".
-
-What shall we do here? Close with the workaround being good enough, or document it somewhere? Or is there a way to allow containers to change the `vm.max_map_count`?
+https://discourse.nixos.org/t/dev-tty-not-available-in-checkphase-when-writing-my-first-derivation/10492/7
