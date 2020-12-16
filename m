@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioinflux: init at 0.9.0
-Date: Thu, 03 Dec 2020 18:55:18 +0000
-Message-ID: <70840.c738218413@nixpkgs.nixlore.dev>
-In-Reply-To: <70840@nixpkgs.nixlore.dev>
-References: <70840@nixpkgs.nixlore.dev>
+Subject: Re: LXQt has wrong/invalid defaults
+Date: Wed, 16 Dec 2020 20:18:01 +0000
+Message-ID: <70780.c746948449@nixpkgs.nixlore.dev>
+In-Reply-To: <70780@nixpkgs.nixlore.dev>
+References: <70780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70840#issuecomment-738218413
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70780#issuecomment-746948449
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liamdiprose do you still want to get this in?
+I would like to ask maintainers of the Qt libraries in nixpkgs to take a look at this issue, if possible. Maybe they can help in fixing this issue, which exists since LXQt was changed to use qt5's `mkDerivation` (https://github.com/NixOS/nixpkgs/pull/65482).
+
+cc @ttuegel @periklis @bkchr @qknight @doronbehar @FRidh
