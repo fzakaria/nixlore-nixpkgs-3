@@ -1,17 +1,18 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "ewok-old" <ewok-old@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] WIP: xrdesktop packages & gnome-shell xrdesktop
-Date: Thu, 17 Dec 2020 02:38:32 +0000
-Message-ID: <83527.c747166281@nixpkgs.nixlore.dev>
-In-Reply-To: <83527@nixpkgs.nixlore.dev>
-References: <83527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptomator: init at 1.5.13
+Date: Thu, 17 Dec 2020 22:52:59 +0000
+Message-ID: <83434.c747749574@nixpkgs.nixlore.dev>
+In-Reply-To: <83434@nixpkgs.nixlore.dev>
+References: <83434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83527#issuecomment-747166281
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#issuecomment-747749574
+X-GitHub-Login: ewok-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a related note: https://github.com/NixOS/nixpkgs/pull/107001
-
-@mkg20001 How were you testing this? What OpenXR runtime were you using?
+Hi @bachp !
+Thank you for your great job!
+I've taken the liberty and took your scripts and slightly adjusted them.
+I managed to run and now I am using Cryptomator with this changes https://github.com/bachp/nixpkgs/compare/cryptomator...ewok:bachp-cryptomator-1.5.10 . Hope you find it useful.
