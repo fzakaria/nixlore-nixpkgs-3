@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcsx2 fails to build
-Date: Wed, 16 Dec 2020 16:46:57 +0000
-Message-ID: <74132.closed.1608137217@nixpkgs.nixlore.dev>
-In-Reply-To: <74132@nixpkgs.nixlore.dev>
-References: <74132@nixpkgs.nixlore.dev>
+Subject: Re: Evaluate the necessity of gdk-pixbuf-xlib
+Date: Thu, 17 Dec 2020 04:26:24 +0000
+Message-ID: <74272.c747196456@nixpkgs.nixlore.dev>
+In-Reply-To: <74272@nixpkgs.nixlore.dev>
+References: <74272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74132
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74272#issuecomment-747196456
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
