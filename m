@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-14 cannot be enabled alongside some other desktop environemnts
-Date: Fri, 04 Dec 2020 23:16:38 +0000
-Message-ID: <69208.c739072027@nixpkgs.nixlore.dev>
-In-Reply-To: <69208@nixpkgs.nixlore.dev>
-References: <69208@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[wip]_wafHook:_don=E2=80=99t_depend_directly_on?= =?utf-8?q?_python?=
+Date: Thu, 17 Dec 2020 07:06:42 +0000
+Message-ID: <69310.c747255718@nixpkgs.nixlore.dev>
+In-Reply-To: <69310@nixpkgs.nixlore.dev>
+References: <69310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69208#issuecomment-739072027
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69310#issuecomment-747255718
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/106533.
