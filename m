@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS for Pentesting Overview
-Date: Wed, 16 Dec 2020 21:37:11 +0000
-Message-ID: <81418.c747056217@nixpkgs.nixlore.dev>
+Date: Thu, 17 Dec 2020 23:04:31 +0000
+Message-ID: <81418.c747754194@nixpkgs.nixlore.dev>
 In-Reply-To: <81418@nixpkgs.nixlore.dev>
 References: <81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-747056217
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-747754194
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/proposing-tangerinixos-a-nixos-tailored-for-pentesting/10538/1
+Just leaving a short message here to tell that this is an awesome initiative
