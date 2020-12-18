@@ -1,17 +1,21 @@
-From: "yipengsun" <yipengsun@users.noreply.github.com>
+From: "saulonio" <saulonio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: Add `buildNixShellImage`
-Date: Thu, 10 Dec 2020 17:58:23 +0000
-Message-ID: <78967.c742690292@nixpkgs.nixlore.dev>
-In-Reply-To: <78967@nixpkgs.nixlore.dev>
-References: <78967@nixpkgs.nixlore.dev>
+Subject: Re: TeXstudio crashes on open file dialog
+Date: Fri, 18 Dec 2020 19:02:15 +0000
+Message-ID: <79034.c748264633@nixpkgs.nixlore.dev>
+In-Reply-To: <79034@nixpkgs.nixlore.dev>
+References: <79034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78967#issuecomment-742690292
-X-GitHub-Login: yipengsun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79034#issuecomment-748264633
+X-GitHub-Login: saulonio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This tool looks really nice for preserving development environment for teams that don't universally use nix! However, given that nix is introducing flakes and `nix-shell` seems to be replaced by `nix develop`, how much tweak is needed to make this work with the flake workflow?
+Hello,
 
-Thanks.
+I don't know if you'll still be getting updates on this issue but I found the same problem in TexStudio 3.0.1 running on Gnome in a different distro (Manjaro). 
+What fixed it for me was to force TexStudio to not use the Gnome file dialog. I went to .config/texstudio/texstudio.ini and changed the line  
+`Files\Use%20Native%20File%20Dialog=true` to  
+`Files\Use%20Native%20File%20Dialog=false`. 
+It is a bit unfortunate as I prefer Gnome's dialog over TexStudio's default one, but it did the trick. I haven't had this issue with any other Qt5 apps. I would bet this is a TexStudio bug and not a distro-specific one (but I honestly don't know).
