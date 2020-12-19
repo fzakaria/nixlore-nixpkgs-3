@@ -1,26 +1,15 @@
-From: "aske" <aske@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtspim: init at 722
-Date: Thu, 03 Dec 2020 19:39:44 +0000
-Message-ID: <74999.c738249622@nixpkgs.nixlore.dev>
-In-Reply-To: <74999@nixpkgs.nixlore.dev>
-References: <74999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knock: init at 0.7.8
+Date: Sat, 19 Dec 2020 12:47:01 +0000
+Message-ID: <74793.c748470088@nixpkgs.nixlore.dev>
+In-Reply-To: <74793@nixpkgs.nixlore.dev>
+References: <74793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74999#issuecomment-738249622
-X-GitHub-Login: aske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74793#issuecomment-748470088
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, thank you for pinging.
-I’ll resolve conflicts and update PR soonish.
-(Not sure when I’ll have time to use the actual program though; added it in order to use while reading tiger book).
-
-> On 3 Dec 2020, at 21:56, Pavol Rusnak <notifications@github.com> wrote:
->
-> ﻿
-> @aske do you still want to get this in?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub, or unsubscribe.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
