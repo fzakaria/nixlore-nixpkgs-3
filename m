@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to auto-mount drive as user, not root?
-Date: Sun, 13 Dec 2020 12:17:55 +0000
-Message-ID: <55807.c743999305@nixpkgs.nixlore.dev>
-In-Reply-To: <55807@nixpkgs.nixlore.dev>
-References: <55807@nixpkgs.nixlore.dev>
+Subject: Re: allowUnfreePredicate steam not working
+Date: Sat, 19 Dec 2020 04:32:14 +0000
+Message-ID: <55678.c748417566@nixpkgs.nixlore.dev>
+In-Reply-To: <55678@nixpkgs.nixlore.dev>
+References: <55678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55807#issuecomment-743999305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55678#issuecomment-748417566
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
