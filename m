@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use GitHub for NixOS security advisories
-Date: Wed, 16 Dec 2020 14:12:10 +0000
-Message-ID: <65105.c746350144@nixpkgs.nixlore.dev>
-In-Reply-To: <65105@nixpkgs.nixlore.dev>
-References: <65105@nixpkgs.nixlore.dev>
+Subject: Re: Octave packages documentation missing
+Date: Sat, 19 Dec 2020 09:01:15 +0000
+Message-ID: <65398.c748445448@nixpkgs.nixlore.dev>
+In-Reply-To: <65398@nixpkgs.nixlore.dev>
+References: <65398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65105#issuecomment-746350144
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65398#issuecomment-748445448
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think this is important
+I also made progress, though with a slightly different approach towards the definition of all packages. In anyway, I think we need https://github.com/NixOS/nixpkgs/pull/106586 in order make the packages get the right arguments if octave is overridden - with the extended passthru defined there - for safer usage of blas, lapack and libraries alike.
