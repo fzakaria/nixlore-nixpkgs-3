@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AppCenter for Pantheon desktop with our Flatpak backend
-Date: Thu, 10 Dec 2020 17:49:31 +0000
-Message-ID: <70214.c742684273@nixpkgs.nixlore.dev>
-In-Reply-To: <70214@nixpkgs.nixlore.dev>
-References: <70214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [WIP] sage: 8.9 -> 9.0, switch to python3
+Date: Sat, 19 Dec 2020 22:58:58 +0000
+Message-ID: <70474.c748536644@nixpkgs.nixlore.dev>
+In-Reply-To: <70474@nixpkgs.nixlore.dev>
+References: <70474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70214#issuecomment-742684273
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70474#issuecomment-748536644
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Superseded by #105615 :tada:
