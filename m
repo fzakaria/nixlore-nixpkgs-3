@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP]: NixOS: (Jack / Pro) Audio Infrastructure
-Date: Sat, 19 Dec 2020 22:57:17 +0000
-Message-ID: <71283.c748536469@nixpkgs.nixlore.dev>
-In-Reply-To: <71283@nixpkgs.nixlore.dev>
-References: <71283@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use nix-prefetch-git on a private repository over HTTPS
+Date: Sun, 20 Dec 2020 00:22:10 +0000
+Message-ID: <71246.c748543760@nixpkgs.nixlore.dev>
+In-Reply-To: <71246@nixpkgs.nixlore.dev>
+References: <71246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71283#issuecomment-748536469
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71246#issuecomment-748543760
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using something very similar to @6AA4FD config but with musnix (limits and plugin paths). AFAICT the main roadblock seems to be that the current jack/-session service should be run under the user and not as a system service in order to get pulse interop. At any rate this way I was able to wire through `rakarrack` using `cadence` "catia".
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
