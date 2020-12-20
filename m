@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: Decide and document scope of configuration
-Date: Mon, 07 Dec 2020 11:19:36 +0000
-Message-ID: <51630.c739854354@nixpkgs.nixlore.dev>
-In-Reply-To: <51630@nixpkgs.nixlore.dev>
-References: <51630@nixpkgs.nixlore.dev>
+Subject: Re: [Plasma 5] Reverse/natural scrolling doesn't stick
+Date: Sun, 20 Dec 2020 12:29:40 +0000
+Message-ID: <51875.c748601622@nixpkgs.nixlore.dev>
+In-Reply-To: <51875@nixpkgs.nixlore.dev>
+References: <51875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51630#issuecomment-739854354
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51875#issuecomment-748601622
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still important.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
