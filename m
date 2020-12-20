@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frab: 2016-12-28 -> 2019-03-22
-Date: Fri, 11 Dec 2020 05:28:24 +0000
-Message-ID: <59142.closed.1607664504@nixpkgs.nixlore.dev>
-In-Reply-To: <59142@nixpkgs.nixlore.dev>
-References: <59142@nixpkgs.nixlore.dev>
+Subject: Re: fish shell segfaults trying to run script in a NixOS docker
+Date: Sun, 20 Dec 2020 13:48:59 +0000
+Message-ID: <59357.c748610262@nixpkgs.nixlore.dev>
+In-Reply-To: <59357@nixpkgs.nixlore.dev>
+References: <59357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59142
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59357#issuecomment-748610262
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I checked that ~~this~~ #107258 resolves #34656, did not check the docker case, but it should also fix that.
