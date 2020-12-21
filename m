@@ -1,15 +1,15 @@
-From: "iamrk1729" <iamrk1729@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could not import the zenmapGUI.App module: 'No module named gtk'.
-Date: Mon, 21 Dec 2020 11:06:13 +0000
-Message-ID: <78211.c748915776@nixpkgs.nixlore.dev>
-In-Reply-To: <78211@nixpkgs.nixlore.dev>
-References: <78211@nixpkgs.nixlore.dev>
+Subject: Re: anki: upgrade to latest release
+Date: Mon, 21 Dec 2020 15:10:41 +0000
+Message-ID: <78449.c749022109@nixpkgs.nixlore.dev>
+In-Reply-To: <78449@nixpkgs.nixlore.dev>
+References: <78449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78211#issuecomment-748915776
-X-GitHub-Login: iamrk1729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78449#issuecomment-749022109
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you tell me how to install python-gts2-dev i am getting some error while doing that
+We might be able to get around the `orjson` issue by replacing it. See [this](https://github.com/ankitects/anki/pull/752#issuecomment-748861582) discussion.
