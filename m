@@ -1,15 +1,15 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python37.withPackages has broken venv module
-Date: Tue, 22 Dec 2020 10:56:47 +0000
-Message-ID: <88711.c749481551@nixpkgs.nixlore.dev>
-In-Reply-To: <88711@nixpkgs.nixlore.dev>
-References: <88711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kicad: link through /lib and /share from kicad.base
+Date: Wed, 23 Dec 2020 11:53:19 +0000
+Message-ID: <88923.c750213722@nixpkgs.nixlore.dev>
+In-Reply-To: <88923@nixpkgs.nixlore.dev>
+References: <88923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88711#issuecomment-749481551
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88923#issuecomment-750213722
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still an issue on python37, but not python38.
+@eduardosm did you  (or anyone else with a desktop environment) manage to try this PR and confirm linking through `/share` fixes #106295?
