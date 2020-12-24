@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] make_ext4fs: init at unstable-2017-05-21
-Date: Sun, 20 Dec 2020 12:38:31 +0000
-Message-ID: <67744.c748602596@nixpkgs.nixlore.dev>
-In-Reply-To: <67744@nixpkgs.nixlore.dev>
-References: <67744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: Make unexpected resolvconf integration separately opt-in
+Date: Thu, 24 Dec 2020 20:11:26 +0000
+Message-ID: <67598.c750970751@nixpkgs.nixlore.dev>
+In-Reply-To: <67598@nixpkgs.nixlore.dev>
+References: <67598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67744#issuecomment-748602596
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67598#issuecomment-750970751
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still don't think we should ship these patches in-tree, but send them upstream and `fetchurl` from there. They're generically useful, not only to NixOS.
-
-@samueldr can you push them upstream and then update the expression, so this can be merged?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
