@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: Incorrect file system settings when using btrfs subvolumes
-Date: Tue, 08 Dec 2020 09:06:55 +0000
-Message-ID: <53177.c740487633@nixpkgs.nixlore.dev>
-In-Reply-To: <53177@nixpkgs.nixlore.dev>
-References: <53177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Make build options configurable
+Date: Fri, 25 Dec 2020 14:16:04 +0000
+Message-ID: <53222.c751255463@nixpkgs.nixlore.dev>
+In-Reply-To: <53222@nixpkgs.nixlore.dev>
+References: <53222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53177#issuecomment-740487633
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53222#issuecomment-751255463
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Sorry, seems I missed this PR. Has this been solved by https://github.com/NixOS/nixpkgs/pull/98998 (and the subsequent PRs)?
