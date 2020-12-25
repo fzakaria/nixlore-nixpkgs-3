@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libheif: Add gdk-pixbuf module
-Date: Tue, 22 Dec 2020 17:16:29 +0000
-Message-ID: <87033.c749668428@nixpkgs.nixlore.dev>
-In-Reply-To: <87033@nixpkgs.nixlore.dev>
-References: <87033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish-fillets-ng: install desktop file
+Date: Fri, 25 Dec 2020 20:35:46 +0000
+Message-ID: <86912.c751288833@nixpkgs.nixlore.dev>
+In-Reply-To: <86912@nixpkgs.nixlore.dev>
+References: <86912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87033#issuecomment-749668428
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86912#issuecomment-751288833
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not look stale to me.
+I'm closing as op is not responsive.
