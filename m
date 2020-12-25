@@ -1,19 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "estysdesu" <estysdesu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/acme: force-renewing certificates is unreasonably difficult
-Date: Sun, 06 Dec 2020 14:47:43 +0000
-Message-ID: <81634.c739513033@nixpkgs.nixlore.dev>
-In-Reply-To: <81634@nixpkgs.nixlore.dev>
-References: <81634@nixpkgs.nixlore.dev>
+Subject: Re: Update Xfce to 4.16
+Date: Fri, 25 Dec 2020 02:43:29 +0000
+Message-ID: <81569.c751153455@nixpkgs.nixlore.dev>
+In-Reply-To: <81569@nixpkgs.nixlore.dev>
+References: <81569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81634#issuecomment-739513033
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81569#issuecomment-751153455
+X-GitHub-Login: estysdesu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey folks! Sorry for not responding sooner. I read over the generated service config and the systemctl docs, and I believe you need to add the `--what=state` argument like so:
-
-`systemctl clean --what=state acme-m1cr0man.com.service`
-
-I believe this isn't highlighted in the nixos acme docs so I'll fix that in my next PR.
+[4.16 released!](https://xfce.org/about/news/?post=1608595200)
