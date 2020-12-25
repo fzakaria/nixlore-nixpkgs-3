@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] resholve: init at 0.4.0
-Date: Thu, 24 Dec 2020 05:24:35 +0000
-Message-ID: <85827.c750747378@nixpkgs.nixlore.dev>
-In-Reply-To: <85827@nixpkgs.nixlore.dev>
-References: <85827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mono: 6.0.0.313 -> 6.8.0.105
+Date: Fri, 25 Dec 2020 20:34:00 +0000
+Message-ID: <85849.c751288722@nixpkgs.nixlore.dev>
+In-Reply-To: <85849@nixpkgs.nixlore.dev>
+References: <85849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85827#issuecomment-750747378
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85849#issuecomment-751288722
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/412
+Current version is `6.12.0.90`.
