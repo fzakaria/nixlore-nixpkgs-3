@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre: can't convert epub to pdf, wrong version of pqtwebengine
-Date: Thu, 24 Dec 2020 16:37:50 +0000
-Message-ID: <88800.closed.1608827870@nixpkgs.nixlore.dev>
-In-Reply-To: <88800@nixpkgs.nixlore.dev>
-References: <88800@nixpkgs.nixlore.dev>
+Subject: Re: tlp-sleep.service fails to run
+Date: Fri, 25 Dec 2020 22:22:14 +0000
+Message-ID: <88958.c751295749@nixpkgs.nixlore.dev>
+In-Reply-To: <88958@nixpkgs.nixlore.dev>
+References: <88958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88800
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88958#issuecomment-751295749
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
