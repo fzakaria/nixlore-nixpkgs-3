@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SandwichChef" <SandwichChef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bomi player broken
-Date: Tue, 15 Dec 2020 19:13:00 +0000
-Message-ID: <57532.c745505586@nixpkgs.nixlore.dev>
-In-Reply-To: <57532@nixpkgs.nixlore.dev>
-References: <57532@nixpkgs.nixlore.dev>
+Subject: Re: Can't start X11 in Hyper-V VM because "no screen detected"
+Date: Sat, 26 Dec 2020 09:19:59 +0000
+Message-ID: <57290.c751337836@nixpkgs.nixlore.dev>
+In-Reply-To: <57290@nixpkgs.nixlore.dev>
+References: <57290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57532#issuecomment-745505586
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57290#issuecomment-751337836
+X-GitHub-Login: SandwichChef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Even using:
+```services.xserver = { modules = [ pkgs.xorg.xf86videofbdev ]; videoDrivers = [ "hyperv_fb" ]; };```
+It still doesn't work for me, are there any additional workarounds that any of you have had to use?
