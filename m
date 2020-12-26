@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Apps out of ocaml packages
-Date: Thu, 19 Nov 2020 20:33:14 +0000
-Message-ID: <22996.closed.1605817994@nixpkgs.nixlore.dev>
-In-Reply-To: <22996@nixpkgs.nixlore.dev>
-References: <22996@nixpkgs.nixlore.dev>
+Subject: Re: Mask `hostname`, `whoami` and `date` in builds
+Date: Sat, 26 Dec 2020 08:06:32 +0000
+Message-ID: <22849.c751333523@nixpkgs.nixlore.dev>
+In-Reply-To: <22849@nixpkgs.nixlore.dev>
+References: <22849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22996
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22849#issuecomment-751333523
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The best solution would be that upstream stops doing that. It's not that useful, especially when we add arbitrary values in our build.
