@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of manually setting --enable/disable-static/shared flags
-Date: Thu, 03 Dec 2020 14:19:13 +0000
-Message-ID: <51540.c738022776@nixpkgs.nixlore.dev>
-In-Reply-To: <51540@nixpkgs.nixlore.dev>
-References: <51540@nixpkgs.nixlore.dev>
+Subject: Re: cross compilation: xxx-config binaries
+Date: Sat, 26 Dec 2020 17:17:37 +0000
+Message-ID: <51176.c751376395@nixpkgs.nixlore.dev>
+In-Reply-To: <51176@nixpkgs.nixlore.dev>
+References: <51176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51540#issuecomment-738022776
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51176#issuecomment-751376395
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still
+I decided to kick of a very idealistic social solution https://github.com/NixOS/nixpkgs/issues/107647 :).
