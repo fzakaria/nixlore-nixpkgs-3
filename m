@@ -1,17 +1,27 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] plymouth: attempt to make flicker-free
-Date: Sat, 26 Dec 2020 21:06:32 +0000
-Message-ID: <84158.c751396188@nixpkgs.nixlore.dev>
-In-Reply-To: <84158@nixpkgs.nixlore.dev>
-References: <84158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala-runners: init at 0c0b369
+Date: Sun, 27 Dec 2020 23:56:15 +0000
+Message-ID: <84068.rc549178368@nixpkgs.nixlore.dev>
+In-Reply-To: <84068.rc531474051@nixpkgs.nixlore.dev>
+References: <84068@nixpkgs.nixlore.dev> <84068.rc531474051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84158#issuecomment-751396188
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84068#discussion_r549178368
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Took a quick glance at the related PRs and still doesn't look like it's possible. The earliest I went was stage-2 I believe (I don't remember)?
+> diff --git a/pkgs/development/compilers/scala-runners/default.nix b/pkgs/development/compilers/scala-runners/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    cp scala-runner $out/lib
+> +    ln -s $out/lib/scala-runner $out/bin/scala
+> +    ln -s $out/lib/scala-runner $out/bin/scalac
+> +    ln -s $out/lib/scala-runner $out/bin/scalap
+> +    ln -s $out/lib/scala-runner $out/bin/scaladoc
+> +  '';
+> +
+> +
 
-I think I broke initrd without plymouth (or at least if there are any secrets needed to be inputted) with the latest commit but I'll just keep it there since I usually just had it as a stash locally.
+yeah. not sure why I selected more lines.
