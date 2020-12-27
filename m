@@ -1,15 +1,15 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spurious "bash: hash: hashing disabled" when activating virtualenv
-Date: Tue, 22 Dec 2020 11:01:00 +0000
-Message-ID: <69396.c749483313@nixpkgs.nixlore.dev>
-In-Reply-To: <69396@nixpkgs.nixlore.dev>
-References: <69396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] networkd: disallow useDHCP
+Date: Sun, 27 Dec 2020 22:32:22 +0000
+Message-ID: <69302.c751523654@nixpkgs.nixlore.dev>
+In-Reply-To: <69302@nixpkgs.nixlore.dev>
+References: <69302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69396#issuecomment-749483313
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69302#issuecomment-751523654
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python/cpython/pull/17966 was merged, any idea when it's supposed to land?
+I think this makes hotplugging network devices difficult. The interface name is different depending on which port you have. It takes a long time to boot up if it is missing too (1 min 30 sec by default).
