@@ -1,15 +1,16 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "dfrankland" <dfrankland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 81: go-1.13.6: 6 advisories
-Date: Tue, 15 Dec 2020 16:11:31 +0000
-Message-ID: <77936.closed.1608048691@nixpkgs.nixlore.dev>
-In-Reply-To: <77936@nixpkgs.nixlore.dev>
-References: <77936@nixpkgs.nixlore.dev>
+Subject: Re: nixos/activation: add fisrt-start activation script support
+Date: Sun, 27 Dec 2020 01:55:58 +0000
+Message-ID: <77607.c751415737@nixpkgs.nixlore.dev>
+In-Reply-To: <77607@nixpkgs.nixlore.dev>
+References: <77607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77936
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77607#issuecomment-751415737
+X-GitHub-Login: dfrankland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I followed the systemd approach and was able to get this to work:
+https://github.com/dfrankland/nixos-rpi-sd-image/blob/50bee6fe136daf5450323f154695348cb49de831/nixos-rpi-sd-image/sd-image-init.nix
