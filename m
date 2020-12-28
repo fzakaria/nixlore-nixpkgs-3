@@ -1,15 +1,15 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disabling ipv6 globally does not apply to all adapters
-Date: Fri, 18 Dec 2020 09:12:02 +0000
-Message-ID: <72451.closed.1608282722@nixpkgs.nixlore.dev>
-In-Reply-To: <72451@nixpkgs.nixlore.dev>
-References: <72451@nixpkgs.nixlore.dev>
+Subject: Re: Flask patch reversion causing breakage in development mode
+Date: Mon, 28 Dec 2020 22:05:33 +0000
+Message-ID: <72345.c751878517@nixpkgs.nixlore.dev>
+In-Reply-To: <72345@nixpkgs.nixlore.dev>
+References: <72345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72451
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72345#issuecomment-751878517
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Definitely still a problem with `FLASK_ENV=development flask run`
