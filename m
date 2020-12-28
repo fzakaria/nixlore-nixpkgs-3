@@ -1,15 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tlp-sleep.service fails to run
-Date: Fri, 25 Dec 2020 22:22:14 +0000
-Message-ID: <88958.c751295749@nixpkgs.nixlore.dev>
-In-Reply-To: <88958@nixpkgs.nixlore.dev>
-References: <88958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gpa: init at 20.1.1585397060
+Date: Mon, 28 Dec 2020 01:55:01 +0000
+Message-ID: <88851.c751546798@nixpkgs.nixlore.dev>
+In-Reply-To: <88851@nixpkgs.nixlore.dev>
+References: <88851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88958#issuecomment-751295749
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88851#issuecomment-751546798
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Result of `nixpkgs-review pr 88851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- intel-gpa
