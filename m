@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LXC containers stop working after LXC upgrade due to hard-coded /nix/store paths
-Date: Mon, 28 Dec 2020 10:31:12 +0000
-Message-ID: <76853.c751665981@nixpkgs.nixlore.dev>
-In-Reply-To: <76853@nixpkgs.nixlore.dev>
-References: <76853@nixpkgs.nixlore.dev>
+Subject: Re: package request: nzbhydra2
+Date: Mon, 28 Dec 2020 18:19:06 +0000
+Message-ID: <76878.c751816201@nixpkgs.nixlore.dev>
+In-Reply-To: <76878@nixpkgs.nixlore.dev>
+References: <76878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76853#issuecomment-751665981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76878#issuecomment-751816201
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
