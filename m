@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: unable to logout from session
-Date: Tue, 15 Dec 2020 19:12:50 +0000
-Message-ID: <60496.c745505514@nixpkgs.nixlore.dev>
-In-Reply-To: <60496@nixpkgs.nixlore.dev>
-References: <60496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gorun: Init at 2018-04-08
+Date: Mon, 28 Dec 2020 01:22:33 +0000
+Message-ID: <60300.closed.1609118553@nixpkgs.nixlore.dev>
+In-Reply-To: <60300@nixpkgs.nixlore.dev>
+References: <60300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60496#issuecomment-745505514
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60300
+X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
