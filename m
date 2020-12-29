@@ -1,15 +1,15 @@
-From: "estysdesu" <estysdesu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Xfce to 4.16
-Date: Fri, 25 Dec 2020 02:43:29 +0000
-Message-ID: <81569.c751153455@nixpkgs.nixlore.dev>
-In-Reply-To: <81569@nixpkgs.nixlore.dev>
-References: <81569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nemu: init at 2.6.0
+Date: Tue, 29 Dec 2020 03:23:47 +0000
+Message-ID: <82004.c751932832@nixpkgs.nixlore.dev>
+In-Reply-To: <82004@nixpkgs.nixlore.dev>
+References: <82004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81569#issuecomment-751153455
-X-GitHub-Login: estysdesu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82004#issuecomment-751932832
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[4.16 released!](https://xfce.org/about/news/?post=1608595200)
+@ofborg eval
