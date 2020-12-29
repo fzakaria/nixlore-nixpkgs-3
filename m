@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nemu: init at 2.6.0
-Date: Tue, 29 Dec 2020 03:23:47 +0000
-Message-ID: <82004.c751932832@nixpkgs.nixlore.dev>
-In-Reply-To: <82004@nixpkgs.nixlore.dev>
-References: <82004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: Fix stuck login command
+Date: Tue, 29 Dec 2020 04:37:10 +0000
+Message-ID: <82009.rc549564956@nixpkgs.nixlore.dev>
+In-Reply-To: <82009.patch.c8a3843f9321@nixpkgs.nixlore.dev>
+References: <82009@nixpkgs.nixlore.dev> <82009.patch.c8a3843f9321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82004#issuecomment-751932832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82009#discussion_r549564956
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+> @@ -16,7 +16,7 @@ buildGoModule rec {
+>  
+>    nativeBuildInputs = [ packr ];
+>  
+> -  patches = [ ./use-go-module.patch ];
+> +  patches = [ ./use-go-module.patch ./fix-login-cmd.patch ];
+
+Is this an upstream patch?
