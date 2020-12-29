@@ -1,27 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.manticore: init at 0.3.5
-Date: Sun, 27 Dec 2020 23:57:06 +0000
-Message-ID: <85810.c751531083@nixpkgs.nixlore.dev>
-In-Reply-To: <85810@nixpkgs.nixlore.dev>
-References: <85810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] timg: init at 2020-04-09, tiv: init at 2020-04-09
+Date: Tue, 29 Dec 2020 04:45:37 +0000
+Message-ID: <85697.rc549566155@nixpkgs.nixlore.dev>
+In-Reply-To: <85697.rc484890745@nixpkgs.nixlore.dev>
+References: <85697@nixpkgs.nixlore.dev> <85697.rc484890745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810#issuecomment-751531083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85697#discussion_r549566155
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 85810` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/timg/default.nix b/pkgs/tools/misc/timg/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, pkgs, fetchFromGitHub }:
 
-  9 packages built:
-
-- python37Packages.manticore
-- python37Packages.pyevmasm
-- python37Packages.wasm
-- python38Packages.manticore
-- python38Packages.pyevmasm
-- python38Packages.wasm
-- python39Packages.manticore
-- python39Packages.pyevmasm
-- python39Packages.wasm
+Please do not use pkgs as an input.
