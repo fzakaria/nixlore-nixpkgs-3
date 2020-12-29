@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "codemac" <codemac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: reduce closure sizes by not installing tests
-Date: Sat, 12 Dec 2020 19:12:45 +0000
-Message-ID: <12379.c743802364@nixpkgs.nixlore.dev>
-In-Reply-To: <12379@nixpkgs.nixlore.dev>
-References: <12379@nixpkgs.nixlore.dev>
+Subject: Re: Emacs does not find my home directory on non-nixos (solution: install nscd)
+Date: Tue, 29 Dec 2020 23:12:18 +0000
+Message-ID: <12335.c752272066@nixpkgs.nixlore.dev>
+In-Reply-To: <12335@nixpkgs.nixlore.dev>
+References: <12335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12379#issuecomment-743802364
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12335#issuecomment-752272066
+X-GitHub-Login: codemac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This is not stale and still occurs.
