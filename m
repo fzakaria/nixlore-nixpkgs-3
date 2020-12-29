@@ -1,18 +1,27 @@
-From: "miniBill" <miniBill@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us can't change pulseaudio sinks
-Date: Sat, 26 Dec 2020 00:25:28 +0000
-Message-ID: <80042.c751303152@nixpkgs.nixlore.dev>
-In-Reply-To: <80042@nixpkgs.nixlore.dev>
-References: <80042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-my-aws: add runtime dependencies
+Date: Tue, 29 Dec 2020 02:05:30 +0000
+Message-ID: <79752.rc549542124@nixpkgs.nixlore.dev>
+In-Reply-To: <79752.patch.cd5d508fdd34@nixpkgs.nixlore.dev>
+References: <79752@nixpkgs.nixlore.dev> <79752.patch.cd5d508fdd34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80042#issuecomment-751303152
-X-GitHub-Login: miniBill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79752#discussion_r549542124
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrt using a monitor (which Zoom doesn't allow by default), a workaround is creating a virtual source with `module-remap-source`:
+> diff --git a/pkgs/tools/admin/bash-my-aws/default.nix b/pkgs/tools/admin/bash-my-aws/default.nix
+> @@ -1,6 +1,10 @@
+>  { stdenv
+> +, lib
+> +, makeWrapper
+>  , awscli
+>  , jq
+> +, unixtools
+> +, coreutils
+
+```suggestion
 ```
-pactl load-module module-remap-source source_name=Remap-Source master=Virtual-Speaker.monitor
-```
+Unused.
