@@ -1,15 +1,25 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ wifi does not work until the service is restarted
-Date: Thu, 17 Dec 2020 04:26:22 +0000
-Message-ID: <82462.c747196451@nixpkgs.nixlore.dev>
-In-Reply-To: <82462@nixpkgs.nixlore.dev>
-References: <82462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feed2mail: init at 2020-03-10
+Date: Tue, 29 Dec 2020 21:19:11 +0000
+Message-ID: <82268.rc549852939@nixpkgs.nixlore.dev>
+In-Reply-To: <82268.patch.e2d1890b08f6@nixpkgs.nixlore.dev>
+References: <82268@nixpkgs.nixlore.dev> <82268.patch.e2d1890b08f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82462#issuecomment-747196451
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82268#discussion_r549852939
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/pkgs/tools/misc/feed2mail/default.nix b/pkgs/tools/misc/feed2mail/default.nix
+> @@ -0,0 +1,44 @@
+> +{ stdenv, lib, python2Packages, fetchFromGitHub,
+> +configurationString ? null
+> +}:
+> +
+> +
+> +assert lib.asserts.assertMsg ( configurationString != null )
+> +  "You need to pass a configuration string to the feed2mail  package";
+
+"You need to pass a configuration string to the feed2mail  package"; -> "You need to pass a configuration string to the feed2mail package";
