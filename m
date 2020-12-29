@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dpickle13" <dpickle13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki: upgrade to latest release
-Date: Mon, 21 Dec 2020 15:10:41 +0000
-Message-ID: <78449.c749022109@nixpkgs.nixlore.dev>
-In-Reply-To: <78449@nixpkgs.nixlore.dev>
-References: <78449@nixpkgs.nixlore.dev>
+Subject: Re: Could not import the zenmapGUI.App module: 'No module named gtk'.
+Date: Tue, 29 Dec 2020 02:45:59 +0000
+Message-ID: <78211.c751926819@nixpkgs.nixlore.dev>
+In-Reply-To: <78211@nixpkgs.nixlore.dev>
+References: <78211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78449#issuecomment-749022109
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78211#issuecomment-751926819
+X-GitHub-Login: dpickle13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might be able to get around the `orjson` issue by replacing it. See [this](https://github.com/ankitects/anki/pull/752#issuecomment-748861582) discussion.
+@snakepeek Yes, can you provide a little more clarification on your fix? Thanks in advance!
