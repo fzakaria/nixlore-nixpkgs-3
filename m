@@ -1,27 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-runners: init at 0c0b369
-Date: Sun, 27 Dec 2020 23:56:25 +0000
-Message-ID: <84068.rc549178381@nixpkgs.nixlore.dev>
-In-Reply-To: <84068.rc531473870@nixpkgs.nixlore.dev>
-References: <84068@nixpkgs.nixlore.dev> <84068.rc531473870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] Cross compilation fixes [april 2020]
+Date: Tue, 29 Dec 2020 14:46:44 +0000
+Message-ID: <84415.rc549730965@nixpkgs.nixlore.dev>
+In-Reply-To: <84415.rc404172998@nixpkgs.nixlore.dev>
+References: <84415@nixpkgs.nixlore.dev> <84415.rc404172998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84068#discussion_r549178381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84415#discussion_r549730965
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/scala-runners/default.nix b/pkgs/development/compilers/scala-runners/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    platforms = platforms.all;
-> +    maintainers = [ maintainers.hrhino ];
-> +  };
-> +
-> +  src = fetchFromGitHub {
-> +    inherit owner;
-> +    repo = name;
-> +    rev = "0c0b3690b4126d6dfd15024fc759da07434e7b51";
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+> @@ -88,7 +90,7 @@ stdenv.mkDerivation {
+>  
+>    makeFlags = [
+>      "prefix=\${out}"
+> -    "SHELL_PATH=${stdenv.shell}"
+> +    "SHELL_PATH=${if (stdenv.hostPlatform != stdenv.buildPlatform) then "/bin/sh" else stdenv.shell}"
 
-thats a shame.
+:thinking: isn't this a general problem with cross builds, for e.g. Python install scripts?
+
+How about using a substitution set for buildDeps that should be replaced with runDeps? And maybe automatically testing for buildDeps that are referenced in the output but not specifically allowed?
