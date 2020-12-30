@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ObserverOfTime" <ObserverOfTime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] betterdiscordctl: init at 1.7.0
-Date: Wed, 30 Dec 2020 18:36:14 +0000
-Message-ID: <86943.c752718250@nixpkgs.nixlore.dev>
-In-Reply-To: <86943@nixpkgs.nixlore.dev>
-References: <86943@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2020 18:50:12 +0000
+Message-ID: <86943.rc550292783@nixpkgs.nixlore.dev>
+In-Reply-To: <86943.rc550287834@nixpkgs.nixlore.dev>
+References: <86943@nixpkgs.nixlore.dev> <86943.rc550287834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86943#issuecomment-752718250
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86943#discussion_r550292783
+X-GitHub-Login: ObserverOfTime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 86943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/betterdiscordctl/default.nix b/pkgs/tools/misc/betterdiscordctl/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  patches = [
+> +    (fetchpatch { # Required till https://github.com/bb010g/betterdiscordctl/pull/67 is merged upstream.
+> +      url = "https://github.com/bb010g/betterdiscordctl/pull/67/commits/f1c7170fc2626d9aec4d244977b5a73c401aa1d4.patch";
+> +      sha256 = "003zqd9ljb9h674sjwjvvdfs7q4cw0p1ydg3lax132vb4vz9k0zi";
+> +    })
+> +  ];
+> +
+> +  preBuild = "sed -i 's/^nix=$/&yes/g;s/^DISABLE_UPGRADE=$/&yes/g' ./betterdiscordctl";
 
-  1 package built:
-
-- betterdiscordctl
+I wouldn't recommend it. See https://github.com/NixOS/nixpkgs/pull/86943#discussion_r449747524
