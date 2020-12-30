@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ventoy: init at 1.0.07
-Date: Tue, 29 Dec 2020 02:11:40 +0000
-Message-ID: <86382.c751921110@nixpkgs.nixlore.dev>
-In-Reply-To: <86382@nixpkgs.nixlore.dev>
-References: <86382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Migrate some go builds from buildGoPackage to buildGoModule
+Date: Wed, 30 Dec 2020 03:55:10 +0000
+Message-ID: <86282.closed.1609300510@nixpkgs.nixlore.dev>
+In-Reply-To: <86282@nixpkgs.nixlore.dev>
+References: <86282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86382#issuecomment-751921110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86282
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Br1ght0ne please address the review feedback.
+Closed without merging.
