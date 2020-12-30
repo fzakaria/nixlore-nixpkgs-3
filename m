@@ -1,23 +1,17 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/users: Allow mutable shells for declarative users
-Date: Sat, 12 Dec 2020 04:13:07 +0000
-Message-ID: <41966.rc541495847@nixpkgs.nixlore.dev>
-In-Reply-To: <41966.rc433757436@nixpkgs.nixlore.dev>
-References: <41966@nixpkgs.nixlore.dev> <41966.rc433757436@nixpkgs.nixlore.dev>
+Date: Wed, 30 Dec 2020 23:55:49 +0000
+Message-ID: <41966.r560232719@nixpkgs.nixlore.dev>
+In-Reply-To: <41966@nixpkgs.nixlore.dev>
+References: <41966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41966#discussion_r541495847
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41966#pullrequestreview-560232719
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -119,7 +119,7 @@ let
->        };
->  
->        shell = mkOption {
-> -        type = types.either types.shellPackage types.path;
-> +        type = types.nullOr (types.either types.shellPackage types.path);
+Approved.
 
-Yep, that's correct!
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
