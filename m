@@ -1,13 +1,13 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] resholve: init at 0.4.0
-Date: Thu, 31 Dec 2020 02:34:57 +0000
-Message-ID: <85827.rc550380000@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2020 02:39:58 +0000
+Message-ID: <85827.rc550380739@nixpkgs.nixlore.dev>
 In-Reply-To: <85827.rc550364329@nixpkgs.nixlore.dev>
 References: <85827@nixpkgs.nixlore.dev> <85827.rc550364329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85827#discussion_r550380000
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85827#discussion_r550380739
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    #   sha256 = "0pxn0f8qbdman4gppx93zwml7s5byqfw560n079v68qjgzh2brq2";
 > +    # }) [".*"];
 
-The comments can/should/will be removed before merge if someone says the way I'm doing it is fine (or points out how to do it correctly).
+Ok, fair enough. It is just that I don't know if your PR is ready to review and merge or not.
+
+It seems like you're looking more at feedback about it and less about trying to merge as is, did I understand it right?
