@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LXC containers stop working after LXC upgrade due to hard-coded /nix/store paths
-Date: Mon, 28 Dec 2020 19:11:14 +0000
-Message-ID: <76853.c751832621@nixpkgs.nixlore.dev>
-In-Reply-To: <76853@nixpkgs.nixlore.dev>
-References: <76853@nixpkgs.nixlore.dev>
+Subject: Re: CRAN packages have no description
+Date: Thu, 31 Dec 2020 17:59:34 +0000
+Message-ID: <76999.c753016946@nixpkgs.nixlore.dev>
+In-Reply-To: <76999@nixpkgs.nixlore.dev>
+References: <76999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76853#issuecomment-751832621
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76999#issuecomment-753016946
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
