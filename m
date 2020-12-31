@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hfsutils: init at 3.2.6-14
-Date: Tue, 29 Dec 2020 02:15:34 +0000
-Message-ID: <77866.r559355691@nixpkgs.nixlore.dev>
-In-Reply-To: <77866@nixpkgs.nixlore.dev>
-References: <77866@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild fails, when xserver.videoDrivers is set to [ "amdgpu-pro" ]
+Date: Thu, 31 Dec 2020 01:11:43 +0000
+Message-ID: <78031.c752808057@nixpkgs.nixlore.dev>
+In-Reply-To: <78031@nixpkgs.nixlore.dev>
+References: <78031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77866#pullrequestreview-559355691
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78031#issuecomment-752808057
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please also address the other feedback.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
