@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dockerTools: fix export
-Date: Thu, 31 Dec 2020 00:11:07 +0000
-Message-ID: <80068.c752797350@nixpkgs.nixlore.dev>
-In-Reply-To: <80068@nixpkgs.nixlore.dev>
-References: <80068@nixpkgs.nixlore.dev>
+Subject: Re: nixUnstable: error - disabled experimental feature
+Date: Thu, 31 Dec 2020 01:11:46 +0000
+Message-ID: <80332.c752808068@nixpkgs.nixlore.dev>
+In-Reply-To: <80332@nixpkgs.nixlore.dev>
+References: <80332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80068#issuecomment-752797350
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80332#issuecomment-752808068
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the test expression I provided still failed on master and the patch resolves it. I've updated the test expression hash since alpine's latest image has changed since opening the PR.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
