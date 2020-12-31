@@ -1,27 +1,35 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] resholve: init at 0.4.0
-Date: Thu, 31 Dec 2020 11:30:38 +0000
-Message-ID: <85827.rc550463437@nixpkgs.nixlore.dev>
-In-Reply-To: <85827.rc550397741@nixpkgs.nixlore.dev>
-References: <85827@nixpkgs.nixlore.dev> <85827.rc550397741@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2020 15:50:11 +0000
+Message-ID: <85827.rc550508924@nixpkgs.nixlore.dev>
+In-Reply-To: <85827.patch.acdd2ce33ae9@nixpkgs.nixlore.dev>
+References: <85827@nixpkgs.nixlore.dev> <85827.patch.acdd2ce33ae9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85827#discussion_r550463437
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85827#discussion_r550508924
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/resholve/deps.nix b/pkgs/development/misc/resholve/deps.nix
-> @@ -0,0 +1,150 @@
+> diff --git a/pkgs/development/misc/resholve/resholve.nix b/pkgs/development/misc/resholve/resholve.nix
+> @@ -0,0 +1,79 @@
 > [...]
-> +    patches = oilPatches;
-> +
-> +    buildInputs = [ readline cmark py-yajl makeWrapper ];
-> +
-> +    nativeBuildInputs = [ re2c file ];
-> +
-> +    # runtime deps
-> +    propagatedBuildInputs = with python27.pkgs; [ python27 six typing ];
+> +    description = "Resolve external shell-script dependencies";
+> +    homepage = "https://github.com/abathur/resholve";
+> +    license = with stdenv.lib.licenses; [
+> +      mit
+> +    ];
+> +    maintainers = with stdenv.lib.maintainers; [ abathur ];
+> +    platforms = stdenv.lib.platforms.all;
+> +  };
 
-Of course, you can also just leave as is and do `pythonPackages = python27Packages` in your `all-packages.nix` declaration.
+```suggestion
+  meta = with stdenv.lib; {
+    description = "Resolve external shell-script dependencies";
+    homepage = "https://github.com/abathur/resholve";
+    license = with licenses; [ mit ];
+    maintainers = with maintainers; [ abathur ];
+    platforms = platforms.all;
+  };
+```
