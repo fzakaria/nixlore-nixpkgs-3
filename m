@@ -1,13 +1,13 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] resholve: init at 0.4.0
-Date: Thu, 31 Dec 2020 16:34:45 +0000
-Message-ID: <85827.rc550538952@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2020 17:12:14 +0000
+Message-ID: <85827.rc550568584@nixpkgs.nixlore.dev>
 In-Reply-To: <85827.rc550397741@nixpkgs.nixlore.dev>
 References: <85827@nixpkgs.nixlore.dev> <85827.rc550397741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85827#discussion_r550538952
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85827#discussion_r550568584
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # runtime deps
 > +    propagatedBuildInputs = with python27.pkgs; [ python27 six typing ];
 
-I updated these to python27Packages in https://github.com/NixOS/nixpkgs/pull/85827/commits/5bbea01131762f9a67b2b8a3d160a80322d034ae. I'm not sure about `disabled = !python27Packages.isPy27;`, but it worked, so I'll tentatively resolve this.
+Yeah, not problem in maintaining the `disabled = !python27Packages.isPy27`, makes it clear that the package is never meant to be built with Python 3.
