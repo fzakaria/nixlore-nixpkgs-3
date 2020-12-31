@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nixos-enter: Create /tmp
-Date: Thu, 31 Dec 2020 00:35:48 +0000
-Message-ID: <80769.c752801909@nixpkgs.nixlore.dev>
+Date: Thu, 31 Dec 2020 00:37:36 +0000
+Message-ID: <80769.c752802232@nixpkgs.nixlore.dev>
 In-Reply-To: <80769@nixpkgs.nixlore.dev>
 References: <80769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80769#issuecomment-752801909
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80769#issuecomment-752802232
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm merging this now as it looks correct, works for me +3 others, and from https://github.com/NixOS/nixpkgs/issues/39140#issuecomment-589905207 this is the same
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/313
+> like `switch-to-configuration.pl`
+
+in https://github.com/NixOS/nixpkgs/blob/ff97a25fc6da512edf8fb32cf27f001e0d7382c0/nixos/modules/system/activation/switch-to-configuration.pl#L419.
