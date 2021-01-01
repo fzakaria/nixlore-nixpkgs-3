@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documentation.nixos.enable: Default to false
-Date: Thu, 31 Dec 2020 20:19:15 +0000
-Message-ID: <83871.c753091882@nixpkgs.nixlore.dev>
-In-Reply-To: <83871@nixpkgs.nixlore.dev>
-References: <83871@nixpkgs.nixlore.dev>
+Subject: Re: Segfault in sudo or pam_ssh_agent_auth
+Date: Fri, 01 Jan 2021 13:09:53 +0000
+Message-ID: <83870.c753314453@nixpkgs.nixlore.dev>
+In-Reply-To: <83870@nixpkgs.nixlore.dev>
+References: <83870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83871#issuecomment-753091882
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83870#issuecomment-753314453
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not completely against it, but I think it should go to the `Breaking changes` from manual (since I for one would be one of the people enabling it, I found it very useful).
+I missed the fact that the "supported" branch didn't actually include the patch to fix this.
