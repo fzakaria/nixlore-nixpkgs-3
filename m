@@ -1,17 +1,16 @@
-From: "amscto" <amscto@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireguard: unable to route all traffic through interface
-Date: Wed, 30 Dec 2020 18:40:46 +0000
-Message-ID: <51258.c752719510@nixpkgs.nixlore.dev>
-In-Reply-To: <51258@nixpkgs.nixlore.dev>
-References: <51258@nixpkgs.nixlore.dev>
+Subject: Re: Remove perl dependency in activation scripts
+Date: Fri, 01 Jan 2021 16:40:26 +0000
+Message-ID: <51198.c753341806@nixpkgs.nixlore.dev>
+In-Reply-To: <51198@nixpkgs.nixlore.dev>
+References: <51198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51258#issuecomment-752719510
-X-GitHub-Login: amscto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51198#issuecomment-753341806
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For my part I will test the use of networking.wg-quick.interfaces instead of networking.wireguard.interfaces for configuring my client and report back if that worksforme.
-
-networking.wg-quick.interfaces worksforme (without setting DNS).  I get DNS via my original non wireguarded IP connection.  A separate topic for me is to understand the best way of handling DNS in a wireguarded environment.
+I made an attempt at rewriting `setup-etc.pl` in rust [here](https://gitlab.com/xaverdh/nixpkgs-rust/-/blob/master/setup-etc/src/main.rs). This is also my first program in rust *ever*, so please don't blindly run this on your system as root (just yet).
+suggestions / help / reviews are welcome!
