@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.typescript-language-server: add typescript dependency
-Date: Sat, 02 Jan 2021 16:48:32 +0000
-Message-ID: <73119.closed.1609606112@nixpkgs.nixlore.dev>
-In-Reply-To: <73119@nixpkgs.nixlore.dev>
-References: <73119@nixpkgs.nixlore.dev>
+Subject: Re: libX11 dev-dependency in intel-media-driver causes runtime problems
+Date: Sat, 02 Jan 2021 21:59:46 +0000
+Message-ID: <73236.c753534992@nixpkgs.nixlore.dev>
+In-Reply-To: <73236@nixpkgs.nixlore.dev>
+References: <73236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73119
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73236#issuecomment-753534992
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
