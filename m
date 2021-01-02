@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FOSS music trackers packaging effort
-Date: Sat, 02 Jan 2021 15:17:20 +0000
-Message-ID: <81815.c753485701@nixpkgs.nixlore.dev>
-In-Reply-To: <81815@nixpkgs.nixlore.dev>
-References: <81815@nixpkgs.nixlore.dev>
+Subject: Re: R arrow package
+Date: Sat, 02 Jan 2021 22:56:52 +0000
+Message-ID: <81761.c753540514@nixpkgs.nixlore.dev>
+In-Reply-To: <81761@nixpkgs.nixlore.dev>
+References: <81761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81815#issuecomment-753485701
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81761#issuecomment-753540514
+X-GitHub-Login: TikhonJelvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found another great resource: https://wiki.thingsandstuff.org/Tracker
+Is anyone actively looking at this? If not, I can try putting together a PR fixing this—I got an override working on my local machine on both NixOS and macOS.
