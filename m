@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cpython: Use optimizations, for a 25% speedup.
-Date: Wed, 30 Dec 2020 15:04:13 +0000
-Message-ID: <84072.c752653113@nixpkgs.nixlore.dev>
-In-Reply-To: <84072@nixpkgs.nixlore.dev>
-References: <84072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: make all plugins optional
+Date: Sat, 02 Jan 2021 02:18:51 +0000
+Message-ID: <84433.c753418646@nixpkgs.nixlore.dev>
+In-Reply-To: <84433@nixpkgs.nixlore.dev>
+References: <84433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#issuecomment-752653113
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84433#issuecomment-753418646
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR that, for reproducibilty, disables optimizations again https://github.com/NixOS/nixpkgs/pull/107965.
+I'm abandoning this for now. Should still be fixed in the future.
