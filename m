@@ -1,19 +1,27 @@
-From: "6AA4FD" <6AA4FD@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP]: NixOS: (Jack / Pro) Audio Infrastructure
-Date: Wed, 30 Dec 2020 23:35:35 +0000
-Message-ID: <71283.c752790717@nixpkgs.nixlore.dev>
-In-Reply-To: <71283@nixpkgs.nixlore.dev>
-References: <71283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Qt: Do not require mkDerivation
+Date: Sat, 02 Jan 2021 02:57:41 +0000
+Message-ID: <71089.rc550835342@nixpkgs.nixlore.dev>
+In-Reply-To: <71089.patch.0b9b398c3982@nixpkgs.nixlore.dev>
+References: <71089@nixpkgs.nixlore.dev> <71089.patch.0b9b398c3982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71283#issuecomment-752790717
-X-GitHub-Login: 6AA4FD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71089#discussion_r550835342
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey all, related to the pro audio ecosystem, I just submitted a PR for the package new-session-manager, a linuxaudio project designed to replace non-session-manager, which was never packaged. The packaged gui is a little bit rudimentary, but next on the list is packaging abordejo, the standard frontend for it, which will theoretically work with a lot more applications. If you're interested, I could use a PR review on #107997, or help with packaging abordejo with nuitka and pyqt5, a partially working build can be found on my [package set](https://gitlab.com/6AA4FD/nix-packages).
+> diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+> @@ -1,10 +1,35 @@
+> [...]
+> +if [ -z "@debug@" ]; then
+> +    NIX_CFLAGS_COMPILE="${NIX_CFLAGS_COMPILE}${NIX_CFLAGS_COMPILE:+ }-DQT_NO_DEBUG"
+> +fi
+> +
+> +# Integration with CMake:
+> +# Set the CMake build type corresponding to how qtbase was built.
+> +if [ -n "@debug@" ]; then
+> +    cmakeFlags="${cmakeFlags-}${cmakeFlags:+ }-DCMAKE_BUILD_TYPE=Debug"
 
-> AFAICT the main roadblock seems to be that the current jack/-session service should be run under the user and not as a system service in order to get pulse interop.
-
-I think you're right. In the near future I will try to write a VM test configuration and migrate the current jack module to this.
+Maybe use `cmakeBuildType` instead?
