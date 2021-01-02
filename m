@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel build is not sandboxed
-Date: Tue, 29 Dec 2020 10:01:08 +0000
-Message-ID: <60416.c752019136@nixpkgs.nixlore.dev>
-In-Reply-To: <60416@nixpkgs.nixlore.dev>
-References: <60416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckb-next service: apply udev rules provided by package
+Date: Sat, 02 Jan 2021 02:50:56 +0000
+Message-ID: <60263.c753421296@nixpkgs.nixlore.dev>
+In-Reply-To: <60263@nixpkgs.nixlore.dev>
+References: <60263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60416#issuecomment-752019136
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60263#issuecomment-753421296
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My attempt at fixing this is [here](https://github.com/NixOS/nixpkgs/pull/107871)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
