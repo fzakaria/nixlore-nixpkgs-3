@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldgallery: init at 2.0
-Date: Sat, 02 Jan 2021 02:08:37 +0000
-Message-ID: <86599.merged.1609553317@nixpkgs.nixlore.dev>
-In-Reply-To: <86599@nixpkgs.nixlore.dev>
-References: <86599@nixpkgs.nixlore.dev>
+Subject: Re: Some packages will no longer build with Inkscape 1.0
+Date: Sun, 03 Jan 2021 02:02:54 +0000
+Message-ID: <86930.c753556192@nixpkgs.nixlore.dev>
+In-Reply-To: <86930@nixpkgs.nixlore.dev>
+References: <86930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86599
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86930#issuecomment-753556192
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3080f1bd77acdf5d1a9a650809aa37979d219059.
+@jtojnar does it still make sense to have this issue open? (after merging inkscape 1.0.1 into master which re-introduced the previously used CLI interface)
