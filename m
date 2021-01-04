@@ -1,15 +1,15 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: feature request: a way to put a build in a GRUB submenu without making it the default
-Date: Fri, 04 Dec 2020 20:37:05 +0000
-Message-ID: <28262.c739006301@nixpkgs.nixlore.dev>
-In-Reply-To: <28262@nixpkgs.nixlore.dev>
-References: <28262@nixpkgs.nixlore.dev>
+Subject: Re: Rename dependency attributes
+Date: Mon, 04 Jan 2021 04:38:43 +0000
+Message-ID: <28327.reopened.1609735123@nixpkgs.nixlore.dev>
+In-Reply-To: <28327@nixpkgs.nixlore.dev>
+References: <28327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28262#issuecomment-739006301
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28327
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me…
+Reopened.
