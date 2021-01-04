@@ -1,19 +1,40 @@
-From: "listx" <listx@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: hplipWithPlugin: hp-setup and hp-plugin broken
-Date: Sun, 03 Jan 2021 19:28:12 +0000
-Message-ID: <21796.c753665131@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jan 2021 03:30:25 +0000
+Message-ID: <21796.c753738498@nixpkgs.nixlore.dev>
 In-Reply-To: <21796@nixpkgs.nixlore.dev>
 References: <21796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21796#issuecomment-753665131
-X-GitHub-Login: listx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21796#issuecomment-753738498
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy to report that I tried out the instructions at https://nixos.wiki/wiki/Printing and was able to successfully print a CUPS test page out of my HP printer. Commit is https://github.com/listx/syscfg/commit/bb5ec9591804f5bf07187bbfece738c906b54fe4.
+hplipWithPlugin's hp-plugin appears broken in 20.09 due to missing Python deps:
 
-When I originally filed this issue I was just trying to get my HP printer to print *anything*. Now that I can print from CUPS a test page as well as just print in general from other applications, I'm satisfied.
-
-According to https://developers.hp.com/hp-linux-imaging-and-printing/install/manual/hp_setup the whole point of `hp-setup` is to just add the printer to the system so that other apps can use it to print. As this has already been achieved through the CUPS web UI, I think this issue can be closed. FWIW the stacktrace that was posted in https://github.com/NixOS/nixpkgs/issues/21796#issuecomment-661797497 was also observed on my end when I ran `nix run nixpkgs.hplipWithPlugin -c sudo hp-setup` but that probably requires patching the upstream Python sources.
+    Checking for network connection...
+    Downloading plug-in from: 
+    Traceback (most recent call last):
+      File "/nix/store/d0qmxn3ib3h4wvknkiaj5ibhinxml23w-hplip-3.20.5/share/hplip/base/password.py", line 85, in get_distro_name
+        os_name = platform.dist()[0]
+    AttributeError: module 'platform' has no attribute 'dist'
+    
+    During handling of the above exception, another exception occurred:
+    
+    Traceback (most recent call last):
+      File "/nix/store/d0qmxn3ib3h4wvknkiaj5ibhinxml23w-hplip-3.20.5/share/hplip/ui5/plugindialog.py", line 248, in NextButton_clicked
+        status, download_plugin_file, error_str = self.pluginObj.download(self.plugin_path,self.plugin_download_callback)
+      File "/nix/store/d0qmxn3ib3h4wvknkiaj5ibhinxml23w-hplip-3.20.5/share/hplip/installer/pluginhandler.py", line 254, in download
+        core = core_install.CoreInstall()
+      File "/nix/store/d0qmxn3ib3h4wvknkiaj5ibhinxml23w-hplip-3.20.5/share/hplip/installer/core_install.py", line 240, in __init__
+        self.passwordObj = password.Password(ui_mode)
+      File "/nix/store/d0qmxn3ib3h4wvknkiaj5ibhinxml23w-hplip-3.20.5/share/hplip/base/password.py", line 118, in __init__
+        self.__readAuthType()  # self.__authType
+      File "/nix/store/d0qmxn3ib3h4wvknkiaj5ibhinxml23w-hplip-3.20.5/share/hplip/base/password.py", line 141, in __readAuthType
+        distro_name = get_distro_name().lower().replace(" ","")
+      File "/nix/store/d0qmxn3ib3h4wvknkiaj5ibhinxml23w-hplip-3.20.5/share/hplip/base/password.py", line 87, in get_distro_name
+        import distro
+    ModuleNotFoundError: No module named 'distro'
+    Aborted (core dumped)
