@@ -1,27 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picom: add withDebug option
-Date: Sun, 03 Jan 2021 18:00:08 +0000
-Message-ID: <85490.rc551036098@nixpkgs.nixlore.dev>
-In-Reply-To: <85490.rc550288114@nixpkgs.nixlore.dev>
-References: <85490@nixpkgs.nixlore.dev> <85490.rc550288114@nixpkgs.nixlore.dev>
+Subject: Re: ping6: raw socket: Operation not permitted
+Date: Mon, 04 Jan 2021 20:27:27 +0000
+Message-ID: <85345.c754199616@nixpkgs.nixlore.dev>
+In-Reply-To: <85345@nixpkgs.nixlore.dev>
+References: <85345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85490#discussion_r551036098
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85345#issuecomment-754199616
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
-> @@ -1,51 +1,98 @@
-> [...]
-> -    uthash
->      asciidoc
->      docbook_xml_dtd_45
->      docbook_xsl
->      makeWrapper
-> +    meson
-> +    ninja
-> +    pkgconfig
-
-Done, thanks! :+1:
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
