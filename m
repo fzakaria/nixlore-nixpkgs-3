@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Abstract services.foo.database?
-Date: Sat, 05 Dec 2020 10:57:28 +0000
-Message-ID: <62073.c739214577@nixpkgs.nixlore.dev>
-In-Reply-To: <62073@nixpkgs.nixlore.dev>
-References: <62073@nixpkgs.nixlore.dev>
+Subject: Re: add a callNode2nix similar to callCabal2nix
+Date: Mon, 04 Jan 2021 20:27:29 +0000
+Message-ID: <62219.c754199627@nixpkgs.nixlore.dev>
+In-Reply-To: <62219@nixpkgs.nixlore.dev>
+References: <62219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62073#issuecomment-739214577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62219#issuecomment-754199627
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
