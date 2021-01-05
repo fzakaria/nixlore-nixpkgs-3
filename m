@@ -1,15 +1,17 @@
-From: "dpickle13" <dpickle13@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could not import the zenmapGUI.App module: 'No module named gtk'.
-Date: Tue, 29 Dec 2020 02:45:59 +0000
-Message-ID: <78211.c751926819@nixpkgs.nixlore.dev>
-In-Reply-To: <78211@nixpkgs.nixlore.dev>
-References: <78211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1: Do not allow missing kernel modules in initrd
+Date: Tue, 05 Jan 2021 23:00:26 +0000
+Message-ID: <78430.c754953285@nixpkgs.nixlore.dev>
+In-Reply-To: <78430@nixpkgs.nixlore.dev>
+References: <78430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78211#issuecomment-751926819
-X-GitHub-Login: dpickle13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78430#issuecomment-754953285
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@snakepeek Yes, can you provide a little more clarification on your fix? Thanks in advance!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/431
