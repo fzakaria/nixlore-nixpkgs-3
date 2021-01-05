@@ -1,19 +1,31 @@
 From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cryptomator: init at 1.5.13
-Date: Tue, 05 Jan 2021 13:45:04 +0000
-Message-ID: <83434.c754645039@nixpkgs.nixlore.dev>
-In-Reply-To: <83434@nixpkgs.nixlore.dev>
-References: <83434@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jan 2021 14:01:18 +0000
+Message-ID: <83434.rc551949208@nixpkgs.nixlore.dev>
+In-Reply-To: <83434.patch.3446cf39b4d0@nixpkgs.nixlore.dev>
+References: <83434@nixpkgs.nixlore.dev> <83434.patch.3446cf39b4d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#issuecomment-754645039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#discussion_r551949208
 X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you have services.gvfs.enable = true; enabled in you nixos config?
+> diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +        org.cryptomator.launcher.Cryptomator
+> +EOF
+> +
+> +    chmod +x $out/usr/share/cryptomator/cryptomator
+> +    ln -s $out/usr/share/cryptomator/cryptomator $out/bin/cryptomator
+> +
+> +    wrapProgram "$out/usr/share/cryptomator/cryptomator" \
+> +     --prefix PATH : "$out/usr/share/cryptomator/libs/:${stdenv.lib.makeBinPath [ openjdk14 ]}" \
 
-thanks, that worked.
+@bachp can you please include glib as per @ewok 
 
-i guess we can't include that config into packaging definition, but might need to add some readme or comment somewhere.
+```suggestion
+     --prefix PATH : "$out/usr/share/cryptomator/libs/:${stdenv.lib.makeBinPath [ openjdk14 glib ]}" \
+```
