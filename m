@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mediathekview depends on OracleJRE
-Date: Fri, 11 Dec 2020 01:30:16 +0000
-Message-ID: <54560.closed.1607650216@nixpkgs.nixlore.dev>
-In-Reply-To: <54560@nixpkgs.nixlore.dev>
-References: <54560@nixpkgs.nixlore.dev>
+Subject: Re: common-updater-scripts: incorrect handling of latest nix's hash mismatch messages
+Date: Tue, 05 Jan 2021 11:01:54 +0000
+Message-ID: <54962.c754566295@nixpkgs.nixlore.dev>
+In-Reply-To: <54962@nixpkgs.nixlore.dev>
+References: <54962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54560
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54962#issuecomment-754566295
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any updates on this?
