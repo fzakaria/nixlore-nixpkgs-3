@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system: socket unit restart logic
-Date: Tue, 05 Jan 2021 23:00:28 +0000
-Message-ID: <33661.c754953310@nixpkgs.nixlore.dev>
-In-Reply-To: <33661@nixpkgs.nixlore.dev>
-References: <33661@nixpkgs.nixlore.dev>
+Subject: Re: Only english language available in plasma regional settings
+Date: Wed, 06 Jan 2021 22:20:24 +0000
+Message-ID: <33987.c755752531@nixpkgs.nixlore.dev>
+In-Reply-To: <33987@nixpkgs.nixlore.dev>
+References: <33987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33661#issuecomment-754953310
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33987#issuecomment-755752531
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This appears it is also a problem with GNOME, presumable these are using the same locale files.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/431
+![image](https://user-images.githubusercontent.com/494012/103825725-6a37ba00-5043-11eb-9215-0e1712a7e2c6.png)
