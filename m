@@ -1,17 +1,15 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add bisq
-Date: Tue, 05 Jan 2021 18:44:37 +0000
-Message-ID: <69807.c754825577@nixpkgs.nixlore.dev>
-In-Reply-To: <69807@nixpkgs.nixlore.dev>
-References: <69807@nixpkgs.nixlore.dev>
+Subject: Re: Expose installer ISO's with a newer kernel
+Date: Wed, 06 Jan 2021 11:29:26 +0000
+Message-ID: <69687.c755246529@nixpkgs.nixlore.dev>
+In-Reply-To: <69687@nixpkgs.nixlore.dev>
+References: <69687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69807#issuecomment-754825577
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69687#issuecomment-755246529
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-I share it here: https://gist.github.com/juaningan/903e633c7c7f4b4fda9e53ca74bb0810
+getting nixos to install on a recent motheboard is a pain with no networking, it would be nice if nixos had a kernel that supported modern ethernet controllers.
