@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc-wrapper breaks building precompiled headers
-Date: Thu, 05 Nov 2020 00:53:45 +0000
-Message-ID: <1835.c722056870@nixpkgs.nixlore.dev>
-In-Reply-To: <1835@nixpkgs.nixlore.dev>
-References: <1835@nixpkgs.nixlore.dev>
+Subject: Re: Which package provides file "foo"
+Date: Thu, 07 Jan 2021 14:34:38 +0000
+Message-ID: <1751.c756153550@nixpkgs.nixlore.dev>
+In-Reply-To: <1751@nixpkgs.nixlore.dev>
+References: <1751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1835#issuecomment-722056870
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1751#issuecomment-756153550
+X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+note: it's rather frustrating to find this 6+ years old discussion as a nixos newbie, yet still spending long-long minutes failing to find out how to enable guiSupport for git...
