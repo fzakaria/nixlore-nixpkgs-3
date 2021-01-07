@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard - waiting for DNS before trying to start the interface
-Date: Wed, 06 Jan 2021 04:03:21 +0000
-Message-ID: <30459.c755063809@nixpkgs.nixlore.dev>
-In-Reply-To: <30459@nixpkgs.nixlore.dev>
-References: <30459@nixpkgs.nixlore.dev>
+Subject: Re: NixOS in Windows Store for Windows Subsystem for Linux (WSL)
+Date: Thu, 07 Jan 2021 21:20:23 +0000
+Message-ID: <30391.c756391493@nixpkgs.nixlore.dev>
+In-Reply-To: <30391@nixpkgs.nixlore.dev>
+References: <30391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-755063809
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30391#issuecomment-756391493
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@GuillaumeDesforges or @WSLUser , do you know if anyone actually have tried to get this into Windows Store? Is there a request I could give thumbs up to somewhere? (don't know anything about how windows store works) ..
