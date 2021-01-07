@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Plasma 5] Reverse/natural scrolling doesn't stick
-Date: Sun, 20 Dec 2020 12:29:40 +0000
-Message-ID: <51875.c748601622@nixpkgs.nixlore.dev>
-In-Reply-To: <51875@nixpkgs.nixlore.dev>
-References: <51875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoPatchelfHook: Use alternative interpreters in multilib envs
+Date: Thu, 07 Jan 2021 23:22:43 +0000
+Message-ID: <51588.closed.1610061763@nixpkgs.nixlore.dev>
+In-Reply-To: <51588@nixpkgs.nixlore.dev>
+References: <51588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51875#issuecomment-748601622
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51588
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
