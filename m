@@ -1,15 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Oro" <Oro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whitebophir: init at 1.7.0 (package and service)
-Date: Wed, 06 Jan 2021 23:38:10 +0000
-Message-ID: <85842.c755780227@nixpkgs.nixlore.dev>
-In-Reply-To: <85842@nixpkgs.nixlore.dev>
-References: <85842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mindustry: init
+Date: Thu, 07 Jan 2021 14:42:41 +0000
+Message-ID: <85634.c756158130@nixpkgs.nixlore.dev>
+In-Reply-To: <85634@nixpkgs.nixlore.dev>
+References: <85634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85842#issuecomment-755780227
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85634#issuecomment-756158130
+X-GitHub-Login: Oro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a heads up that I'm still using this package and service on a regular basis and that it seems to work fine. I'll appreciate any guidance on what has to be done in order for this pull request to get merged. :-)
+I am no longer hosting a Mindustry server, if anyone wants to pick this one up this please feel free to do so.
