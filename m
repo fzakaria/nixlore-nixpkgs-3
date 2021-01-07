@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.armv7l-hf-multiplatform.btrfs-progs fails to build
-Date: Thu, 19 Nov 2020 21:29:55 +0000
-Message-ID: <50925.closed.1605821395@nixpkgs.nixlore.dev>
-In-Reply-To: <50925@nixpkgs.nixlore.dev>
-References: <50925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redshift: rework to use config file
+Date: Thu, 07 Jan 2021 11:52:31 +0000
+Message-ID: <50979.c756070545@nixpkgs.nixlore.dev>
+In-Reply-To: <50979@nixpkgs.nixlore.dev>
+References: <50979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50925
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979#issuecomment-756070545
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@hyperfekt are you still working on this?
+(people started implementing this again in #108625)
