@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: transmission-qt
-Date: Sat, 02 Jan 2021 16:32:58 +0000
-Message-ID: <84290.closed.1609605178@nixpkgs.nixlore.dev>
-In-Reply-To: <84290@nixpkgs.nixlore.dev>
-References: <84290@nixpkgs.nixlore.dev>
+Subject: Re: Borg Backup does not play nice with rclone-mounted repositories
+Date: Thu, 07 Jan 2021 23:50:20 +0000
+Message-ID: <84484.c756456314@nixpkgs.nixlore.dev>
+In-Reply-To: <84484@nixpkgs.nixlore.dev>
+References: <84484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84290
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84484#issuecomment-756456314
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
