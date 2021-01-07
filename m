@@ -1,19 +1,15 @@
 From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Only english language available in plasma regional settings
-Date: Wed, 06 Jan 2021 23:58:11 +0000
-Message-ID: <33987.c755786092@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jan 2021 00:05:08 +0000
+Message-ID: <33987.c755787995@nixpkgs.nixlore.dev>
 In-Reply-To: <33987@nixpkgs.nixlore.dev>
 References: <33987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33987#issuecomment-755786092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33987#issuecomment-755787995
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that adding the locales I wanted to `i18n.supportedLocales` solves the issue. However this is documented as being `"all"` which should contain all locals. However setting it explicitly to `"all"` does resolve the issue. So I don't know why the default is being changed.
-
-```
-i18n.supportedLocales = ["all"];
-```
+Oh, I am dumb, I was actually setting it in my config. It was not conflicting because the arrays just got merged as expected.
