@@ -1,29 +1,83 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "teburd" <teburd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide middle-ground overlay between pkgsMusl and pkgsStatic
-Date: Sun, 20 Dec 2020 20:33:42 +0000
-Message-ID: <61575.c748667266@nixpkgs.nixlore.dev>
-In-Reply-To: <61575@nixpkgs.nixlore.dev>
-References: <61575@nixpkgs.nixlore.dev>
+Subject: Re: Make a libpq package
+Date: Thu, 07 Jan 2021 04:29:40 +0000
+Message-ID: <61580.c755876118@nixpkgs.nixlore.dev>
+In-Reply-To: <61580@nixpkgs.nixlore.dev>
+References: <61580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-748667266
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61580#issuecomment-755876118
+X-GitHub-Login: teburd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to see a better definition of what the in-between state *means*.
+I've sort of hacked up a nix file for this, its  not perfect though by any means, but I'll submit it for PR if it looks decent to others
 
-As I see see it, there are two things going on:
+Can safely ignore things outside of stdenv.mkDerivation below for the PR. I was unable to get static linking against libpq working like I wanted however, which was a bit disappointing.
 
- - What am I consuming .so or .a
- - What am I producing .a, .so with some static linking, .so with no static linking
+``` nix
+{ pkgs ? import ../nixpkgs.nix {} }:
 
-In particular this is *not* a libraries vs executables distinction.
+# based on the conan recipe for libpq
 
-Those two choices are almost orthogonal, except:
+pkgs.callPackage({ stdenv, lib, fetchgit, openssl, zlib, perl, bison, flex, tzdata }:
+  stdenv.mkDerivation rec {
+    pname = "libpq";
+    version = "12.5";
+  
+    src = fetchgit {
+      url = "https://git.postgresql.org/git/postgresql.git";
+      rev = "6bb1b38fa5388a4aa39ed9e56ef477f618fb28e1"; # REL_12_5
+      sha256 = "0vcjm2yvdqnsxmj675rfbsh5awzb7bi3rm93ydy0230rg4zr7jc8";
+    };
 
- - Can't statically link if only SOs are provided.
- - Can't make SO without dynamic linker and other spooky requirements.
+    configureFlags = [
+      "--with-openssl"
+      "--without-readline"
+      "--with-system-tzdata=${tzdata}/share/zoneinfo"
+    ];
+    nativeBuildInputs = [ perl bison flex tzdata ];
+    buildInputs = [ openssl zlib ];
+    buildPhase = ''
+      runHook preBuild
 
-I am quite tempted to say for the first one that we should always produce .so and .a, putting .a in a separate output and making stdenv smart enough to make it not suck. Related I hope we can handle windows DLLs better, with their separate `.dll.a` or `.lib` shims. However, I think it makes much more sense to do this after we have CA derivations everywhere, because then it's very easy to switch between static, shared, or both, without the "both" case changing hashes vs the other options.
+      make -C src/backend generated-headers
+      make -C src/common
+      make -C src/port
+      make -C src/fe_utils
+      make -C src/include
+      make -C src/interfaces/libpq
+      make -C src/bin/pg_config
+
+      runHook postBuild
+    '';
+
+    installPhase = ''
+      runHook preInstall
+
+      make -C src/common install
+      make -C src/port install
+      make -C src/fe_utils install
+
+      make -C src/include install
+      make -C src/interfaces/libpq install
+      make -C src/bin/pg_config install
+      mkdir -p $dev/{bin,lib}
+      mv $out/bin/pg_config $dev/bin/pg_config
+      rm -rf $out/lib/*.a
+      #mv $out/lib/*.a $dev/lib/
+      rm -rf $out/include/postgresql/server
+      rm -rf $out/bin
+      rm -rf $out/share
+      
+      runHook postInstall
+    '';
+    # TODO copy include/catalog
+    # TODO rmdir include/postgresql/server
+    # TODO rmdir share
+
+    outputs = ["out" "dev"];
+  }
+) {}
+```
