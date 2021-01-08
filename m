@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pharo VM is old
-Date: Thu, 24 Dec 2020 10:00:27 +0000
-Message-ID: <24616.c750831284@nixpkgs.nixlore.dev>
-In-Reply-To: <24616@nixpkgs.nixlore.dev>
-References: <24616@nixpkgs.nixlore.dev>
+Subject: Re: MinGW-W64 cross-compilation bug roundup
+Date: Fri, 08 Jan 2021 14:43:48 +0000
+Message-ID: <24984.c756791265@nixpkgs.nixlore.dev>
+In-Reply-To: <24984@nixpkgs.nixlore.dev>
+References: <24984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24616#issuecomment-750831284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24984#issuecomment-756791265
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
