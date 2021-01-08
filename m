@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Get rid of systemConfig kernel parameter
-Date: Tue, 05 Jan 2021 23:00:27 +0000
-Message-ID: <60256.c754953300@nixpkgs.nixlore.dev>
-In-Reply-To: <60256@nixpkgs.nixlore.dev>
-References: <60256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: Add peers.*.publicKeyFile as an alternative to publicKey
+Date: Fri, 08 Jan 2021 14:43:37 +0000
+Message-ID: <60339.c756791164@nixpkgs.nixlore.dev>
+In-Reply-To: <60339@nixpkgs.nixlore.dev>
+References: <60339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60256#issuecomment-754953300
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60339#issuecomment-756791164
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/431
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
