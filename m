@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: add mono support
-Date: Thu, 07 Jan 2021 03:38:15 +0000
-Message-ID: <88006.rc553091515@nixpkgs.nixlore.dev>
-In-Reply-To: <88006.patch.a6b1d209b22f@nixpkgs.nixlore.dev>
-References: <88006@nixpkgs.nixlore.dev> <88006.patch.a6b1d209b22f@nixpkgs.nixlore.dev>
+Subject: Re: can not rotate screen
+Date: Sat, 09 Jan 2021 23:11:48 +0000
+Message-ID: <87989.c757381641@nixpkgs.nixlore.dev>
+In-Reply-To: <87989@nixpkgs.nixlore.dev>
+References: <87989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88006#discussion_r553091515
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87989#issuecomment-757381641
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/generate-mono-deps.sh b/pkgs/development/tools/godot/generate-mono-deps.sh
-> @@ -0,0 +1,56 @@
-> [...]
-> +jq -c '.[]' *.nugets.json | jq -s | jq -M 'unique_by(.sha512)' > nugets.json
-> +
-> +# Write packages to mono-deps.nix file.
-> +cat <<EOF > mono-deps.nix
-> +{ fetchurl }:
-> +[
-> +EOF
-> +for package in `jq -r '.[] | @base64' nugets.json`; do
-
-```suggestion
-for package in $(jq -r '.[] | @base64' nugets.json); do
-```
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
