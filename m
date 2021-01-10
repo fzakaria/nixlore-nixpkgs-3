@@ -1,18 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Thu, 07 Jan 2021 22:35:55 +0000
-Message-ID: <48378.c756429602@nixpkgs.nixlore.dev>
+Date: Sun, 10 Jan 2021 19:57:29 +0000
+Message-ID: <48378.c757534276@nixpkgs.nixlore.dev>
 In-Reply-To: <48378@nixpkgs.nixlore.dev>
 References: <48378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-756429602
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-757534276
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is unique experience. Can you write-up a separate post on "why"? Or is it more personal, so nothing to share?
+Besides increasing minimal system closure size, switching to python would increase number of packets required to cross-compile a system closure: Python + some libs + deps would need to be cross-compilable.
 
-If I had to guess, breaking changes in the standard library between major/minor releases.
-Perl is really stable: you can take 25yo script and it will still run unchanged.
+I nice idea I think is to rewrite `switch-to-configuration` in `C++` and build as `i686` static executable.
+Although it might put the readability even beyond `perl`, it would:
+1. decrease minimal system closure size
+2. allow to `nix-rebuild boot; reboot` (and to `nix-infect`) `x64_86` closures on top of `i686` installations effectively upgrading them to 64-bit. Currently `switch-to-configuration` in `x64_86` closure requires 64-bit `perl` which does not run on `i686`, so `nix-rebuild boot; reboot` works only in one direction (`x64_86` -> `i686` using 32-bit `perl` which runs on both). `switch-to-configuration` in `C++` would enable both directions.
