@@ -1,26 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leifhelm" <leifhelm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vvvvvv: init at 2.3-git-2020-11-22
-Date: Sun, 27 Dec 2020 23:01:47 +0000
-Message-ID: <79068.rc549174124@nixpkgs.nixlore.dev>
-In-Reply-To: <79068.patch.4dbd8c51ba28@nixpkgs.nixlore.dev>
-References: <79068@nixpkgs.nixlore.dev> <79068.patch.4dbd8c51ba28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve device-tree overlay support
+Date: Sun, 10 Jan 2021 18:45:14 +0000
+Message-ID: <79370.c757523818@nixpkgs.nixlore.dev>
+In-Reply-To: <79370@nixpkgs.nixlore.dev>
+References: <79370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79068#discussion_r549174124
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-757523818
+X-GitHub-Login: leifhelm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24712,6 +24712,8 @@ in
->      libpng = libpng12;
->    };
->  
-> +  vvvvvv = callPackage ../games/vvvvvv { };
+I have a device tree overlay (hifiberry-dacplus.dtbo from `raspberrypifw`) that is not compatible with `fdtoverlay`, but however it is compatible with `dtmerge` from `libraspberrypi`.
 
-```suggestion
-  vvvvvv = callPackage ../games/vvvvvv {
-    inherit (darwin.apple_sdk.frameworks) Foundation;
-  };
-```
+`ftdoverlay` exits with `FDT_ERR_NOTFOUND`.
+
+I created my own device tree file and copied it to the `/boot/nixos/` directory and it worked.
+
+On the `nixos-20.09` channel it is possible to say `base = ./.;` and `name = ./my.dtb`. Is there an equivalent configuration in the new `deviceTree` module?
