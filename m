@@ -1,17 +1,15 @@
-From: "mlen" <mlen@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: chrome remote desktop
-Date: Mon, 28 Dec 2020 21:57:36 +0000
-Message-ID: <34084.c751876735@nixpkgs.nixlore.dev>
-In-Reply-To: <34084@nixpkgs.nixlore.dev>
-References: <34084@nixpkgs.nixlore.dev>
+Subject: Re: `boot.initrd.network.ssh.hostRSAKey` breaks activation if removed
+Date: Sun, 10 Jan 2021 02:44:46 +0000
+Message-ID: <34262.c757403282@nixpkgs.nixlore.dev>
+In-Reply-To: <34262@nixpkgs.nixlore.dev>
+References: <34262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34084#issuecomment-751876735
-X-GitHub-Login: mlen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34262#issuecomment-757403282
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the gist https://gist.github.com/mlen/b82b8f53d4084686d0f004664a095edb.
-
-I'm using a custom package overlay, where I pull the `default.nix` file in. After everything is configured you still need to run `chrome-remote-desktop --start`. I think I used the headless setup to get it running.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
