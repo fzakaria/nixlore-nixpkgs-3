@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kontact is crashing on startup with message "KSycoca unavailable."
-Date: Mon, 04 Jan 2021 13:34:58 +0000
-Message-ID: <72681.closed.1609767298@nixpkgs.nixlore.dev>
-In-Reply-To: <72681@nixpkgs.nixlore.dev>
-References: <72681@nixpkgs.nixlore.dev>
+Subject: Re: fsck and mount systemd units fail on multidevice bcachefs filesystem
+Date: Sun, 10 Jan 2021 05:10:04 +0000
+Message-ID: <72970.c757417770@nixpkgs.nixlore.dev>
+In-Reply-To: <72970@nixpkgs.nixlore.dev>
+References: <72970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72681
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72970#issuecomment-757417770
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ditto.
