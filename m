@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitqlient: init at 1.1.0
-Date: Sun, 03 Jan 2021 02:14:43 +0000
-Message-ID: <86706.c753557114@nixpkgs.nixlore.dev>
-In-Reply-To: <86706@nixpkgs.nixlore.dev>
-References: <86706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nodePackages: remove decentral node-packages.json files
+Date: Sun, 10 Jan 2021 12:03:25 +0000
+Message-ID: <86776.c757464980@nixpkgs.nixlore.dev>
+In-Reply-To: <86776@nixpkgs.nixlore.dev>
+References: <86776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86706#issuecomment-753557114
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86776#issuecomment-757464980
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Maybe someone else can take this one further?
