@@ -1,19 +1,15 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: graphiql
-Date: Fri, 18 Dec 2020 12:01:41 +0000
-Message-ID: <56404.c748048863@nixpkgs.nixlore.dev>
-In-Reply-To: <56404@nixpkgs.nixlore.dev>
-References: <56404@nixpkgs.nixlore.dev>
+Subject: Re: go 1.11 fails with crypto/x509 and cgo
+Date: Sun, 10 Jan 2021 12:53:13 +0000
+Message-ID: <56348.c757471532@nixpkgs.nixlore.dev>
+In-Reply-To: <56348@nixpkgs.nixlore.dev>
+References: <56348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56404#issuecomment-748048863
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56348#issuecomment-757471532
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would like to see it too, does not work with appimage-run:
-```
-$ appimage-run Downloads/graphiql-app-0.7.2-x86_64.AppImage
-Not an AppImage file
-```
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
