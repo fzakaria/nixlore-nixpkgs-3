@@ -1,15 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Sat, 02 Jan 2021 11:07:28 +0000
-Message-ID: <88767.c753460516@nixpkgs.nixlore.dev>
-In-Reply-To: <88767@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev>
+Subject: Re: RFC 55 - Remove inactive Nixpkgs committers
+Date: Sun, 10 Jan 2021 12:07:41 +0000
+Message-ID: <88867.c757465532@nixpkgs.nixlore.dev>
+In-Reply-To: <88867@nixpkgs.nixlore.dev>
+References: <88867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#issuecomment-753460516
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88867#issuecomment-757465532
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch, I'm sad to see this gone stale. @masipcat, was there anything in here not addressed yet? Or does this mostly need another rebase?
+This is our list of inactive members as of 10th January:
+
+- @aristidb             [commits](https://github.com/NixOS/nixpkgs/commits?author=aristidb)
+- @chaoflow             [commits](https://github.com/NixOS/nixpkgs/commits?author=chaoflow)
+- @copumpkin            [commits](https://github.com/NixOS/nixpkgs/commits?author=copumpkin)
+- @cstrahan             [commits](https://github.com/NixOS/nixpkgs/commits?author=cstrahan)
+- @Fuuzetsu             [commits](https://github.com/NixOS/nixpkgs/commits?author=Fuuzetsu)
+- @jgeerds              [commits](https://github.com/NixOS/nixpkgs/commits?author=jgeerds)
+- @maggesi              [commits](https://github.com/NixOS/nixpkgs/commits?author=maggesi)
+- @MP2E                 [commits](https://github.com/NixOS/nixpkgs/commits?author=MP2E)
+- @nbp                  [commits](https://github.com/NixOS/nixpkgs/commits?author=nbp)
+- @periklis             [commits](https://github.com/NixOS/nixpkgs/commits?author=periklis)
+- @rbvermaa             [commits](https://github.com/NixOS/nixpkgs/commits?author=rbvermaa)
+- @ryantrinkle          [commits](https://github.com/NixOS/nixpkgs/commits?author=ryantrinkle)
