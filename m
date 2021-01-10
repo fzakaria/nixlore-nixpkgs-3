@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add more topic labels (was: [Nix-dev] Skillset labels)
-Date: Sun, 29 Nov 2020 11:03:30 +0000
-Message-ID: <18579.c735375625@nixpkgs.nixlore.dev>
-In-Reply-To: <18579@nixpkgs.nixlore.dev>
-References: <18579@nixpkgs.nixlore.dev>
+Subject: Re: Slack URL handler
+Date: Sun, 10 Jan 2021 13:53:13 +0000
+Message-ID: <18791.c757479970@nixpkgs.nixlore.dev>
+In-Reply-To: <18791@nixpkgs.nixlore.dev>
+References: <18791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18579#issuecomment-735375625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18791#issuecomment-757479970
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
