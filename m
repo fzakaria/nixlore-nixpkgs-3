@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: imv fails to build on aarch64 (due to freeimage vendoring libpng)
-Date: Fri, 08 Jan 2021 21:58:29 +0000
-Message-ID: <77653.c757018534@nixpkgs.nixlore.dev>
-In-Reply-To: <77653@nixpkgs.nixlore.dev>
-References: <77653@nixpkgs.nixlore.dev>
+Subject: Re: Document nixos/virtualisation/docker-image.nix
+Date: Mon, 11 Jan 2021 18:41:03 +0000
+Message-ID: <77816.c758145122@nixpkgs.nixlore.dev>
+In-Reply-To: <77816@nixpkgs.nixlore.dev>
+References: <77816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77653#issuecomment-757018534
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77816#issuecomment-758145122
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
