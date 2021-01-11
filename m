@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Remove cruft from platform descriptions
-Date: Sun, 10 Jan 2021 12:51:42 +0000
-Message-ID: <34274.c757471322@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jan 2021 04:49:44 +0000
+Message-ID: <34274.c757621979@nixpkgs.nixlore.dev>
 In-Reply-To: <34274@nixpkgs.nixlore.dev>
 References: <34274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34274#issuecomment-757471322
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34274#issuecomment-757621979
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 @Profpatsch Is this still an issue? Can the reference in the manual be deleted?
+If we can merge https://github.com/NixOS/nixpkgs/pull/107214, and (better still) rearrange `examples.nix` and `platforms.nix` into something more sensible afterwords, then I'd say this is done.
