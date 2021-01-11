@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "chrissound" <chrissound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Guidance for packaging packages providing Python bindings
-Date: Fri, 20 Nov 2020 16:06:30 +0000
-Message-ID: <40835.c731257248@nixpkgs.nixlore.dev>
-In-Reply-To: <40835@nixpkgs.nixlore.dev>
-References: <40835@nixpkgs.nixlore.dev>
+Subject: Re: gnome-terminal: new windows doesn't inherit working directory of current terminal
+Date: Mon, 11 Jan 2021 16:39:11 +0000
+Message-ID: <40878.c758074385@nixpkgs.nixlore.dev>
+In-Reply-To: <40878@nixpkgs.nixlore.dev>
+References: <40878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40835#issuecomment-731257248
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40878#issuecomment-758074385
+X-GitHub-Login: chrissound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+My old solution posted no longer seems to work after upgrading to nixos 20.09. I can't seem to find the actual solution to this, any pointers?
