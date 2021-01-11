@@ -1,17 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: fix missing lensfun files
-Date: Mon, 11 Jan 2021 01:10:13 +0000
-Message-ID: <76529.c757579398@nixpkgs.nixlore.dev>
-In-Reply-To: <76529@nixpkgs.nixlore.dev>
-References: <76529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enable OCR for ccextractor
+Date: Mon, 11 Jan 2021 18:17:16 +0000
+Message-ID: <76534.rc555247298@nixpkgs.nixlore.dev>
+In-Reply-To: <76534.patch.65256c699b4e@nixpkgs.nixlore.dev>
+References: <76534@nixpkgs.nixlore.dev> <76534.patch.65256c699b4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76529#issuecomment-757579398
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76534#discussion_r555247298
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still an issue on master/20.09?
+> diff --git a/pkgs/applications/video/ccextractor/default.nix b/pkgs/applications/video/ccextractor/default.nix
+> @@ -1,5 +1,8 @@
+>  { stdenv, fetchFromGitHub, pkgconfig, cmake
+> -, glew, glfw3, leptonica, libiconv, tesseract3, zlib }:
+> +, glew, glfw3, zlib, libiconv
+> +, ocrSupport ? true, leptonica ? null, tesseract4 ? null }:
 
-I can use lensfun here just fine (NixOS Unstable), but https://github.com/NixOS/nixpkgs/pull/76529#discussion_r361724409 seems to suggest it's a Darwin-only problem.
+```suggestion
+, ocrSupport ? true, leptonica, tesseract4 }:
+```
