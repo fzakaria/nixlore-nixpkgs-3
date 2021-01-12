@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Installing any libcontainer related software (runc, podman, cri-o) bricks nixos-container
-Date: Tue, 12 Jan 2021 04:56:03 +0000
-Message-ID: <77925.c758400179@nixpkgs.nixlore.dev>
+Date: Tue, 12 Jan 2021 12:12:17 +0000
+Message-ID: <77925.c758616297@nixpkgs.nixlore.dev>
 In-Reply-To: <77925@nixpkgs.nixlore.dev>
 References: <77925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77925#issuecomment-758400179
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77925#issuecomment-758616297
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Not stale
