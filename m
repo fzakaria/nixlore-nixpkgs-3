@@ -1,15 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whitebophir: init at 1.7.0 (package and service)
-Date: Mon, 11 Jan 2021 14:40:22 +0000
-Message-ID: <85842.c757993681@nixpkgs.nixlore.dev>
-In-Reply-To: <85842@nixpkgs.nixlore.dev>
-References: <85842@nixpkgs.nixlore.dev>
+Subject: Re: Duplicates in androidenv generated/addons.nix
+Date: Tue, 12 Jan 2021 02:02:36 +0000
+Message-ID: <86043.c758344173@nixpkgs.nixlore.dev>
+In-Reply-To: <86043@nixpkgs.nixlore.dev>
+References: <86043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85842#issuecomment-757993681
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86043#issuecomment-758344173
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a couple hours ago, whitebophir 1.7.0 was released. I took the opportunity of bumping to rebase against current master.
+Should be closed by #89775.
