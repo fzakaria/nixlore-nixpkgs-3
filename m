@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python packageOverrides improvements
-Date: Fri, 08 Jan 2021 22:40:41 +0000
-Message-ID: <87388.c757033959@nixpkgs.nixlore.dev>
-In-Reply-To: <87388@nixpkgs.nixlore.dev>
-References: <87388@nixpkgs.nixlore.dev>
+Subject: Re: No DNS until restarting firefox
+Date: Tue, 12 Jan 2021 02:49:52 +0000
+Message-ID: <87221.c758359216@nixpkgs.nixlore.dev>
+In-Reply-To: <87221@nixpkgs.nixlore.dev>
+References: <87221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87388#issuecomment-757033959
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87221#issuecomment-758359216
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still very interested into this PR, composing `packageOverrides` is still not obvious to me without the `passthru` solution.
+Seems like this is a duplicate of #63754. Closing.
