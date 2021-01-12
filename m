@@ -1,17 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "maxhille" <maxhille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Add Crossfire and Deliantra multiplayer RPG servers
-Date: Thu, 31 Dec 2020 20:15:19 +0000
-Message-ID: <66415.r560544022@nixpkgs.nixlore.dev>
-In-Reply-To: <66415@nixpkgs.nixlore.dev>
-References: <66415@nixpkgs.nixlore.dev>
+Subject: Re: Aether client
+Date: Tue, 12 Jan 2021 14:32:44 +0000
+Message-ID: <66414.c758695413@nixpkgs.nixlore.dev>
+In-Reply-To: <66414@nixpkgs.nixlore.dev>
+References: <66414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415#pullrequestreview-560544022
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66414#issuecomment-758695413
+X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the merge conflict.
+They also have a tarball available. I tried to make a package for it but Nix packaging is too confusing for me. 
 
-Also, could you change the PR title? I think it is really non-descriptive as-is and I was wondering what this PR was about.
+I posted my progress at 
+ https://github.com/maxhille/nixpkgs/commit/23c34edaf3a3840281bdc41020d6d90deb771fd0
+
+Obviously not a long term solution but enough for trying it out.
