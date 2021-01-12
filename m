@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document nixos/virtualisation/docker-image.nix
-Date: Mon, 11 Jan 2021 18:41:03 +0000
-Message-ID: <77816.c758145122@nixpkgs.nixlore.dev>
-In-Reply-To: <77816@nixpkgs.nixlore.dev>
-References: <77816@nixpkgs.nixlore.dev>
+Subject: Re: Installing any libcontainer related software (runc, podman, cri-o) bricks nixos-container
+Date: Tue, 12 Jan 2021 04:56:03 +0000
+Message-ID: <77925.c758400179@nixpkgs.nixlore.dev>
+In-Reply-To: <77925@nixpkgs.nixlore.dev>
+References: <77925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77816#issuecomment-758145122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77925#issuecomment-758400179
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
