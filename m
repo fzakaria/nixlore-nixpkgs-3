@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing any libcontainer related software (runc, podman, cri-o) bricks nixos-container
-Date: Tue, 12 Jan 2021 12:12:17 +0000
-Message-ID: <77925.c758616297@nixpkgs.nixlore.dev>
-In-Reply-To: <77925@nixpkgs.nixlore.dev>
-References: <77925@nixpkgs.nixlore.dev>
+Subject: Re: imv fails to build on aarch64 (due to freeimage vendoring libpng)
+Date: Wed, 13 Jan 2021 14:17:26 +0000
+Message-ID: <77653.c759477314@nixpkgs.nixlore.dev>
+In-Reply-To: <77653@nixpkgs.nixlore.dev>
+References: <77653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77925#issuecomment-758616297
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77653#issuecomment-759477314
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not stale
+You can close this I think
