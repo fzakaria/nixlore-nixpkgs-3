@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fish-fillets-ng: install desktop file
-Date: Wed, 13 Jan 2021 07:50:11 +0000
-Message-ID: <86912.r566962283@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jan 2021 14:13:02 +0000
+Message-ID: <86912.merged.1610633582@nixpkgs.nixlore.dev>
 In-Reply-To: <86912@nixpkgs.nixlore.dev>
 References: <86912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86912#pullrequestreview-566962283
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86912
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 195c3acf8f846b9b28f75690062d7a284e754bd4.
