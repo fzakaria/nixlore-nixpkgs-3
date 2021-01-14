@@ -1,15 +1,15 @@
-From: "jamii" <jamii@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: In firefox-devedition-bin, no-auto-update policy doesn't appear
-Date: Mon, 30 Nov 2020 23:19:45 +0000
-Message-ID: <54477.c736113888@nixpkgs.nixlore.dev>
-In-Reply-To: <54477@nixpkgs.nixlore.dev>
-References: <54477@nixpkgs.nixlore.dev>
+Subject: Re: git drops nix store paths into git hook shebangs, breaking them on GC
+Date: Thu, 14 Jan 2021 04:25:12 +0000
+Message-ID: <54550.c759916689@nixpkgs.nixlore.dev>
+In-Reply-To: <54550@nixpkgs.nixlore.dev>
+References: <54550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54477#issuecomment-736113888
-X-GitHub-Login: jamii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54550#issuecomment-759916689
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still around on 20.09
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
