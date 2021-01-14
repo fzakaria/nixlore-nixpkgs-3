@@ -1,15 +1,15 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker + Kubernetes = no default bridge, commands fail
-Date: Thu, 31 Dec 2020 05:53:25 +0000
-Message-ID: <71040.c752854285@nixpkgs.nixlore.dev>
-In-Reply-To: <71040@nixpkgs.nixlore.dev>
-References: <71040@nixpkgs.nixlore.dev>
+Subject: Re: LXQt has wrong/invalid defaults
+Date: Thu, 14 Jan 2021 18:25:27 +0000
+Message-ID: <70780.closed.1610648727@nixpkgs.nixlore.dev>
+In-Reply-To: <70780@nixpkgs.nixlore.dev>
+References: <70780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71040#issuecomment-752854285
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70780
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @mikroskeem!
+Closed.
