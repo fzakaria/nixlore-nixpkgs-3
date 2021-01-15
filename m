@@ -1,15 +1,19 @@
-From: "majkrzak" <majkrzak@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: General problems with environment variable wrappers
-Date: Fri, 15 Jan 2021 20:49:23 +0000
-Message-ID: <60260.c761190337@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 23:39:17 +0000
+Message-ID: <60260.c761256159@nixpkgs.nixlore.dev>
 In-Reply-To: <60260@nixpkgs.nixlore.dev>
 References: <60260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-761190337
-X-GitHub-Login: majkrzak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-761256159
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to share my point of view which is a bit different than those presented here. What if instead of focusing on improving wrappers we try to get rid of the problem they are solving. For example  `wrapQtAppsHook` won't be needed if Qt library itself will know where to search for modules by default. I think symilar solution can be applied to other cases like the one with `GDK_PIXBUF_MODULE_FILE`.
+@majkrzak I personally would agree, environmental pollution as a means to fix those goes against hermetic package management.
+
+See https://github.com/NixOS/nixpkgs/pull/44047 for a past attempt at this for Qt.
+
+But note that maintainers are, it seems, generally not interested in patching upstream software to deal with this. (I personally think it's wrong, since it ends up that every leaf package has to know and deal with intricacies of the packaging of the dependency.)
