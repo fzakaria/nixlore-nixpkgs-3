@@ -1,22 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Enable OCR for ccextractor
-Date: Tue, 12 Jan 2021 08:06:59 +0000
-Message-ID: <76534.c758482575@nixpkgs.nixlore.dev>
-In-Reply-To: <76534@nixpkgs.nixlore.dev>
-References: <76534@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jan 2021 00:16:06 +0000
+Message-ID: <76534.rc557782031@nixpkgs.nixlore.dev>
+In-Reply-To: <76534.patch.65256c699b4e@nixpkgs.nixlore.dev>
+References: <76534@nixpkgs.nixlore.dev> <76534.patch.65256c699b4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76534#issuecomment-758482575
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76534#discussion_r557782031
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review which does not build all packages (e.g. lumo, tensorflow or pytorch)
-If you find some bugs or got suggestions for further things to search or run please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/applications/video/ccextractor/default.nix b/pkgs/applications/video/ccextractor/default.nix
+> @@ -17,7 +20,11 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ pkgconfig cmake ];
 
-Result of `nixpkgs-review pr 76534` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- ccextractor
+```suggestion
+  nativeBuildInputs = [ pkg-config cmake ];
+```
