@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PSA: systemd in initramfs
-Date: Tue, 12 Jan 2021 23:59:31 +0000
-Message-ID: <72401.c759113131@nixpkgs.nixlore.dev>
-In-Reply-To: <72401@nixpkgs.nixlore.dev>
-References: <72401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libgit2: 0.27.8 -> 0.28.4
+Date: Sat, 16 Jan 2021 17:55:56 +0000
+Message-ID: <72544.c761606023@nixpkgs.nixlore.dev>
+In-Reply-To: <72544@nixpkgs.nixlore.dev>
+References: <72544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72401#issuecomment-759113131
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72544#issuecomment-761606023
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TLATER systemd cryptsetup support did land, so in theory, we should be able to make use of `systemd-ask-password` and friends to ask for crypto volumes.
-
-However, we'd also need to take a look at the `boot.initrd` options (and modules setting them), and how stage 1/2 would look like with systemd-in-initramfs.
-
-If you want, you can start giving this a try.  I propose joining `#nixos-systemd`, where a lot of the systemd efforts are discussed :-)
+I guess it's expected, but for posterity I also found that I need to add `SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";` to an expression for a package that uses pygit2 in order to get the tests running on ubuntu in CI. They ran fine on macOS without it (presumably the macOS sandbox allows this to work?)
