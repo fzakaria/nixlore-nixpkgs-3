@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: yuzu
-Date: Sat, 26 Dec 2020 03:52:30 +0000
-Message-ID: <58176.closed.1608954750@nixpkgs.nixlore.dev>
-In-Reply-To: <58176@nixpkgs.nixlore.dev>
-References: <58176@nixpkgs.nixlore.dev>
+Subject: Re: package request: gamehub
+Date: Sat, 16 Jan 2021 10:10:21 +0000
+Message-ID: <58189.c761538371@nixpkgs.nixlore.dev>
+In-Reply-To: <58189@nixpkgs.nixlore.dev>
+References: <58189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58176
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58189#issuecomment-761538371
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
