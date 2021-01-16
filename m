@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unity3d webgl build module error.
-Date: Mon, 11 Jan 2021 18:41:05 +0000
-Message-ID: <59830.c758145140@nixpkgs.nixlore.dev>
-In-Reply-To: <59830@nixpkgs.nixlore.dev>
-References: <59830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] SWT reproducibility
+Date: Sat, 16 Jan 2021 00:55:31 +0000
+Message-ID: <59999.c761278503@nixpkgs.nixlore.dev>
+In-Reply-To: <59999@nixpkgs.nixlore.dev>
+References: <59999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59830#issuecomment-758145140
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59999#issuecomment-761278503
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Rebased.
