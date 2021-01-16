@@ -1,15 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inclusion of tests in Python package installations is causing collisions
-Date: Fri, 15 Jan 2021 15:34:13 +0000
-Message-ID: <81482.c761011548@nixpkgs.nixlore.dev>
-In-Reply-To: <81482@nixpkgs.nixlore.dev>
-References: <81482@nixpkgs.nixlore.dev>
+Subject: Re: NixOS for Pentesting Overview
+Date: Sat, 16 Jan 2021 23:33:41 +0000
+Message-ID: <81418.c761697778@nixpkgs.nixlore.dev>
+In-Reply-To: <81418@nixpkgs.nixlore.dev>
+References: <81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81482#issuecomment-761011548
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-761697778
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would create a new one. Ideally we would have a way nix-friendly way to remove modules that shouldn't be installed. In this case, `examples` should not be getting exported.
+The next one will be [EXPLIoT](https://gitlab.com/expliot_framework/expliot) which is an IoT Security Testing and Exploitation framework.
+
+Missing dependencies:
+
+- [x] #109437
+- [x] #109448
+- [x] #109586
