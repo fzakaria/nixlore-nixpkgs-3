@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add a callNode2nix similar to callCabal2nix
-Date: Mon, 04 Jan 2021 20:27:29 +0000
-Message-ID: <62219.c754199627@nixpkgs.nixlore.dev>
-In-Reply-To: <62219@nixpkgs.nixlore.dev>
-References: <62219@nixpkgs.nixlore.dev>
+Subject: Re: OBS-Studio: Stage is transparent under Wayland (sway)
+Date: Sun, 17 Jan 2021 18:56:21 +0000
+Message-ID: <62244.c761861619@nixpkgs.nixlore.dev>
+In-Reply-To: <62244@nixpkgs.nixlore.dev>
+References: <62244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62219#issuecomment-754199627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62244#issuecomment-761861619
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
