@@ -1,15 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python37Packages.tensorflow.x86_64-darwin fails to build
-Date: Fri, 15 Jan 2021 12:43:33 +0000
-Message-ID: <86968.closed.1610714613@nixpkgs.nixlore.dev>
-In-Reply-To: <86968@nixpkgs.nixlore.dev>
-References: <86968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kloak: init at v0.2
+Date: Sun, 17 Jan 2021 18:56:14 +0000
+Message-ID: <86824.c761861597@nixpkgs.nixlore.dev>
+In-Reply-To: <86824@nixpkgs.nixlore.dev>
+References: <86824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86968
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86824#issuecomment-761861597
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
