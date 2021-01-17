@@ -1,17 +1,19 @@
-From: "InternetUnexplorer" <InternetUnexplorer@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add package for kwin-lowlatency
-Date: Sat, 16 Jan 2021 19:53:46 +0000
-Message-ID: <85541.c761622927@nixpkgs.nixlore.dev>
-In-Reply-To: <85541@nixpkgs.nixlore.dev>
-References: <85541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picom: add withDebug option
+Date: Sun, 17 Jan 2021 16:36:41 +0000
+Message-ID: <85490.c761840707@nixpkgs.nixlore.dev>
+In-Reply-To: <85490@nixpkgs.nixlore.dev>
+References: <85490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85541#issuecomment-761622927
-X-GitHub-Login: InternetUnexplorer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85490#issuecomment-761840707
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably be closed, as it was mentioned in #108987 that an overlay is probably the best way to go.
+@SuperSandro2000 Alright, solved!
 
-For anyone still interested, I've set up an overlay and binary cache [here](https://github.com/InternetUnexplorer/kwin-lowlatency-overlay) which I plan on keeping up-to-date for the foreseeable future.
+Not sure if the new maintainer @thiagokokada wants to review too?
+
+Also, I'm still not quite sure if `debug` is the right/best argument name or if it should be `withDebug` or `enableDebug`. I'm happy to change it, but I would like it to follow some generic guideline if there exists one for this kind of arguments..
