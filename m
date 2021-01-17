@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Qt: Do not require mkDerivation
-Date: Sun, 03 Jan 2021 17:36:36 +0000
-Message-ID: <71089.closed.1609695396@nixpkgs.nixlore.dev>
-In-Reply-To: <71089@nixpkgs.nixlore.dev>
-References: <71089@nixpkgs.nixlore.dev>
+Subject: Re: NixOps libvirtd fails since username can't be detected
+Date: Sun, 17 Jan 2021 18:53:33 +0000
+Message-ID: <71157.c761861187@nixpkgs.nixlore.dev>
+In-Reply-To: <71157@nixpkgs.nixlore.dev>
+References: <71157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71089
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71157#issuecomment-761861187
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+So, what's the status of this now?
