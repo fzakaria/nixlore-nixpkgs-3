@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] session-desktop: init at 1.0.8
-Date: Mon, 18 Jan 2021 13:13:44 +0000
-Message-ID: <83698.rc559557952@nixpkgs.nixlore.dev>
-In-Reply-To: <83698.patch.72a674fe5356@nixpkgs.nixlore.dev>
-References: <83698@nixpkgs.nixlore.dev> <83698.patch.72a674fe5356@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 13:13:48 +0000
+Message-ID: <83698.r570478070@nixpkgs.nixlore.dev>
+In-Reply-To: <83698@nixpkgs.nixlore.dev>
+References: <83698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83698#discussion_r559557952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83698#pullrequestreview-570478070
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/session-desktop/default.nix b/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    substituteInPlace $out/share/applications/session.desktop --replace 'Exec=AppRun' 'Exec=${pname}'
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Desktop client for Session Messenger";
-> +    homepage = https://getsession.org/;
-> +    license = licenses.gpl3;
-> +    #maintainers = with maintainers; [ ];
-
-Please add yourself as a maintainers.
+Changes requested.
