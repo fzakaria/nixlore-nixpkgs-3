@@ -1,15 +1,23 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adobe Blank selected over sensible fallback fonts
-Date: Sun, 13 Dec 2020 12:54:57 +0000
-Message-ID: <47213.closed.1607864097@nixpkgs.nixlore.dev>
-In-Reply-To: <47213@nixpkgs.nixlore.dev>
-References: <47213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allure: init at 2.7.0
+Date: Mon, 18 Jan 2021 13:25:20 +0000
+Message-ID: <47376.rc559564656@nixpkgs.nixlore.dev>
+In-Reply-To: <47376.patch.b1c11ef11d90@nixpkgs.nixlore.dev>
+References: <47376@nixpkgs.nixlore.dev> <47376.patch.b1c11ef11d90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47213
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#discussion_r559564656
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/allure/default.nix b/pkgs/development/tools/allure/default.nix
+> @@ -0,0 +1,42 @@
+> +
+> +#url = https://dl.bintray.com/qameta/generic/io/qameta/allure/allure/2.7.0/allure-2.7.0.tgz;
+> +{ lib, stdenv, makeWrapper, fetchurl, jre }:
+
+```suggestion
+{ lib, stdenv, makeWrapper, fetchurl, jre }:
+```
