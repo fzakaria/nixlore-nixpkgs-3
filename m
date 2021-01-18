@@ -1,37 +1,29 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rutorrent: init at 3.10-beta
-Date: Sun, 17 Jan 2021 18:46:42 +0000
-Message-ID: <85613.c761860255@nixpkgs.nixlore.dev>
-In-Reply-To: <85613@nixpkgs.nixlore.dev>
-References: <85613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtest86plus: 5.0.1-coreboot-002 -> 5.31b
+Date: Mon, 18 Jan 2021 18:46:10 +0000
+Message-ID: <85790.rc559746440@nixpkgs.nixlore.dev>
+In-Reply-To: <85790.patch.d26c1f3509d6@nixpkgs.nixlore.dev>
+References: <85790@nixpkgs.nixlore.dev> <85790.patch.d26c1f3509d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85613#issuecomment-761860255
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85790#discussion_r559746440
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok so I put some more thought into `initplugins.php` and I don't think there's a good way of doing it automagically. The main problem is that the user can change their `basicAuth` settings and the old `share/users/*` directories are gonna stay behind, meaning there is no way to figure out which one is correct. I think we should just make it explicit with a `initPluginsForUser=` configuration option or something like that. This option can be nullable in case no authentication is used. Then we can just add a `oneshot` service like so:
+> diff --git a/pkgs/tools/misc/memtest86+/default.nix b/pkgs/tools/misc/memtest86+/default.nix
+> @@ -1,31 +1,28 @@
+> [...]
+>      install -Dm0444 -t $out/ memtest.bin
+>    '';
+>  
+> -  meta = {
+> -    homepage = "http://www.memtest.org/";
+> -    description = "A tool to detect memory errors";
+> -    license = stdenv.lib.licenses.gpl2;
+> +  meta = with stdenv.lib; {
 
-```nix
-{
-  rutorrent-plugin-init = {
-    wantedBy = [ "rtorrent.service" ];
-    after = [ "rtorrent.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = [ "${pkgs.php}/bin/php ${cfg.dataDir}/php/initplugins.php ${cfg.initPluginsForUser}" ];
-  };
-}
+```suggestion
+  meta = with lib; {
 ```
-Either that or use `ExecStartPost=` on rtorrent.
-
-```nix
-{
-  systemd.services.rtorrent.serviceConfig.ExecStartPost =
-    [ "${pkgs.php}/bin/php ${cfg.dataDir}/php/initplugins.php ${cfg.initPluginsForUser}" ];
-}
-```
-
-What do you think?
