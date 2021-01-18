@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam login window "slides" down off the screen on launch
-Date: Fri, 08 Jan 2021 02:15:02 +0000
-Message-ID: <80996.c756502630@nixpkgs.nixlore.dev>
-In-Reply-To: <80996@nixpkgs.nixlore.dev>
-References: <80996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/upnp tests: NAT-PMP support and improvements
+Date: Mon, 18 Jan 2021 12:51:03 +0000
+Message-ID: <80984.c762231123@nixpkgs.nixlore.dev>
+In-Reply-To: <80984@nixpkgs.nixlore.dev>
+References: <80984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80996#issuecomment-756502630
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80984#issuecomment-762231123
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally don't have any issues... and seems to be related to an upstream issue.
+@yesbox please resolve the merge conflict.
