@@ -1,15 +1,22 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add bisq
-Date: Thu, 07 Jan 2021 09:30:21 +0000
-Message-ID: <69807.c755997662@nixpkgs.nixlore.dev>
-In-Reply-To: <69807@nixpkgs.nixlore.dev>
-References: <69807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netcdfcxx4: 4.3.0 -> 4.3.1
+Date: Mon, 18 Jan 2021 18:31:36 +0000
+Message-ID: <69692.c762411491@nixpkgs.nixlore.dev>
+In-Reply-To: <69692@nixpkgs.nixlore.dev>
+References: <69692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69807#issuecomment-755997662
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69692#issuecomment-762411491
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great!! ideally debug and improve and send upstream also.
+This is a semi-automatic executed nixpkgs-review which is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 69692` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- netcdfcxx4: log https://termbin.com/41u1 <https://termbin.com/41u1>
