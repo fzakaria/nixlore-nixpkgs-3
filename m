@@ -1,29 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvls: init at 0.20
-Date: Mon, 18 Jan 2021 13:33:26 +0000
-Message-ID: <83386.rc559569391@nixpkgs.nixlore.dev>
-In-Reply-To: <83386.patch.f191c19761d5@nixpkgs.nixlore.dev>
-References: <83386@nixpkgs.nixlore.dev> <83386.patch.f191c19761d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: add liquid rescale build option
+Date: Mon, 18 Jan 2021 19:11:26 +0000
+Message-ID: <83149.c762427079@nixpkgs.nixlore.dev>
+In-Reply-To: <83149@nixpkgs.nixlore.dev>
+References: <83149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83386#discussion_r559569391
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83149#issuecomment-762427079
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gvls/default.nix b/pkgs/development/tools/gvls/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    gtksourceview3
-> +    json-glib
-> +    jsonrpc-glib
-> +    libgee
-> +    vala
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
+Thanks for the feedback! Per SuperSandro2000's suggestion, I've left this on master. I've made the recommended modifications. Sorry for the long delay on fixing this.
 
-```suggestion
-  meta = with lib; {
-```
+Changes:
+- rebased onto head master
+- copied changes to imagemagick 7.0 package
+- removed `=yes` from `--with-lqr` flag.
+- disabled liblqr when building `imagemagick_light` and `imagemagick7_light` packages.
+
+Hopefully this passes CI.
