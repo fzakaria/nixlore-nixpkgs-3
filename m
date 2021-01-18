@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lwan: use jemalloc (not just ignored buildInput), but not w/musl
-Date: Mon, 18 Jan 2021 12:03:18 +0000
-Message-ID: <79970.rc559518965@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jan 2021 12:03:22 +0000
+Message-ID: <79970.rc559519005@nixpkgs.nixlore.dev>
 In-Reply-To: <79970.patch.e225f9188385@nixpkgs.nixlore.dev>
 References: <79970@nixpkgs.nixlore.dev> <79970.patch.e225f9188385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79970#discussion_r559518965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79970#discussion_r559519005
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,7 @@ Content-Transfer-Encoding: 8bit
 > @@ -13,7 +13,10 @@ stdenv.mkDerivation rec {
 >  
 >    nativeBuildInputs = [ cmake pkgconfig ];
->  
-> -  buildInputs = [ jemalloc zlib ];
-> +  buildInputs = [ zlib ] ++ stdenv.lib.optional enableJemalloc jemalloc;
 
 ```suggestion
-  buildInputs = [ zlib ] ++ lib.optional enableJemalloc jemalloc;
+  nativeBuildInputs = [ cmake pkg-config ];
 ```
