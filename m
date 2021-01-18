@@ -1,18 +1,15 @@
-From: "ewok-old" <ewok-old@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enpass package only working with root privileges
-Date: Thu, 07 Jan 2021 20:16:58 +0000
-Message-ID: <77435.c756358729@nixpkgs.nixlore.dev>
-In-Reply-To: <77435@nixpkgs.nixlore.dev>
-References: <77435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler_2: init at version 2.1.3
+Date: Mon, 18 Jan 2021 13:17:09 +0000
+Message-ID: <77328.c762244849@nixpkgs.nixlore.dev>
+In-Reply-To: <77328@nixpkgs.nixlore.dev>
+References: <77328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77435#issuecomment-756358729
-X-GitHub-Login: ewok-old
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77328#issuecomment-762244849
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@berberman I managed to get it working with your nixos-config.
-
-I've created a Draft PR fixing that issue. Whoever is interested in testing are welcome https://github.com/NixOS/nixpkgs/pull/108713 .
-Review is also appreciated.
+The bunlder in nix is already 2.1.7.
