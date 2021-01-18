@@ -1,17 +1,30 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Undeprecate networking.useDHCP
-Date: Thu, 14 Jan 2021 18:22:30 +0000
-Message-ID: <75515.c760382736@nixpkgs.nixlore.dev>
-In-Reply-To: <75515@nixpkgs.nixlore.dev>
-References: <75515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scryer-prolog: init at 0.8.127
+Date: Mon, 18 Jan 2021 13:15:52 +0000
+Message-ID: <75395.rc559559133@nixpkgs.nixlore.dev>
+In-Reply-To: <75395.patch.b201f0dce09d@nixpkgs.nixlore.dev>
+References: <75395@nixpkgs.nixlore.dev> <75395.patch.b201f0dce09d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75515#issuecomment-760382736
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75395#discussion_r559559133
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another possible issue to consider:
+> diff --git a/pkgs/development/compilers/scryer-prolog/default.nix b/pkgs/development/compilers/scryer-prolog/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    sha256 = "0307yclslkdx6f0h0101a3da47rhz6qizf4i8q8rjh4id8wpdsn8";
+> +  };
+> +
+> +  cargoSha256 = "0pc8j7b3mpn0q11mqx7icrqfrh05lvik4xq43qpgk8w7lf59hqqy";
+> +  cargoPatches = [ ./cargo.patch ];
+> +
+> +
+> +  nativeBuildInputs = [ pkg-config ];
 
-https://github.com/NixOS/nixpkgs/issues/109389#issuecomment-760381746 (Using Docker on AWS EC2 breaks EC2 metadata route because of DHCP)
+```suggestion
+
+  nativeBuildInputs = [ pkg-config ];
+```
