@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] memtest86plus: 5.0.1-coreboot-002 -> 5.31b
-Date: Tue, 19 Jan 2021 11:36:24 +0000
-Message-ID: <85790.rc560113348@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jan 2021 23:43:48 +0000
+Message-ID: <85790.rc560575986@nixpkgs.nixlore.dev>
 In-Reply-To: <85790.rc559746482@nixpkgs.nixlore.dev>
 References: <85790@nixpkgs.nixlore.dev> <85790.rc559746482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85790#discussion_r560113348
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85790#discussion_r560575986
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    description = "An advanced memory diagnostic tool";
 > +    license = licenses.gpl2;
 
-> since licenses.gpl2 exists, that's what i'd go with
+i saw that, i assumed that meant one shouldn't use an ambiguous license header
+but i have no authority to change their license header...
 
-Since you created that PR this license got deprecated and should no be used anymore.
+i'll proceed on the assumption that i'm right that this is implicitly `gpl2Only` and change it to that
