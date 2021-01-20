@@ -1,16 +1,28 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] raylib: Init at 2.6.0
-Date: Tue, 19 Jan 2021 23:14:36 +0000
-Message-ID: <83861.c763203962@nixpkgs.nixlore.dev>
-In-Reply-To: <83861@nixpkgs.nixlore.dev>
-References: <83861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wolf-spectrum: init at 1.0.0
+Date: Wed, 20 Jan 2021 15:23:41 +0000
+Message-ID: <83579.rc561049641@nixpkgs.nixlore.dev>
+In-Reply-To: <83579.patch.eeab23f7aff1@nixpkgs.nixlore.dev>
+References: <83579@nixpkgs.nixlore.dev> <83579.patch.eeab23f7aff1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83861#issuecomment-763203962
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83579#discussion_r561049641
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't realise this PR existed when I created mine (#98029).
-FYI, my PR uses the later 3.0.0 version and includes fixes to make audio work.
+> diff --git a/pkgs/applications/audio/wolf-spectrum/default.nix b/pkgs/applications/audio/wolf-spectrum/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/lib/lv2
+> +    #mkdir -p $out/lib/dssi
+> +    mkdir -p $out/lib/vst
+> +    mkdir -p $out/bin/
+> +    cp -r bin/wolf-spectrum.lv2    $out/lib/lv2/
+> +    #cp -r bin/wolf-spectrum-dssi*  $out/lib/dssi/
+
+```suggestion
+```
