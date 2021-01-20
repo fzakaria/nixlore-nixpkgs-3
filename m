@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Refactor NixOS test wiring and improve eval efficiency
-Date: Mon, 11 Jan 2021 09:16:02 +0000
-Message-ID: <55798.c757774948@nixpkgs.nixlore.dev>
-In-Reply-To: <55798@nixpkgs.nixlore.dev>
-References: <55798@nixpkgs.nixlore.dev>
+Subject: Re: Implement permittedUnfreePackages
+Date: Wed, 20 Jan 2021 16:06:12 +0000
+Message-ID: <55674.c763737540@nixpkgs.nixlore.dev>
+In-Reply-To: <55674@nixpkgs.nixlore.dev>
+References: <55674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55798#issuecomment-757774948
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55674#issuecomment-763737540
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably still important, stale-bot
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
