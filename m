@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jamii" <jamii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcpj1100dw-cups: init at 1.0.5-0
-Date: Mon, 18 Jan 2021 11:33:33 +0000
-Message-ID: <72758.r570406796@nixpkgs.nixlore.dev>
-In-Reply-To: <72758@nixpkgs.nixlore.dev>
-References: <72758@nixpkgs.nixlore.dev>
+Subject: Re: createRustPackage fails for packages which use the patch feature in Cargo.toml
+Date: Wed, 20 Jan 2021 22:12:09 +0000
+Message-ID: <72859.c763983572@nixpkgs.nixlore.dev>
+In-Reply-To: <72859@nixpkgs.nixlore.dev>
+References: <72859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72758#pullrequestreview-570406796
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72859#issuecomment-763983572
+X-GitHub-Login: jamii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The minimal repro above still does not work.
