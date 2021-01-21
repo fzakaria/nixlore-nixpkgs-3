@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] purple-libnotify-plus: init at 2018-05-30, as well as dependency
-Date: Mon, 18 Jan 2021 18:13:06 +0000
-Message-ID: <65426.closed.1610993586@nixpkgs.nixlore.dev>
-In-Reply-To: <65426@nixpkgs.nixlore.dev>
-References: <65426@nixpkgs.nixlore.dev>
+Subject: Re: Package calls for the Librem 5 phone
+Date: Thu, 21 Jan 2021 21:05:03 +0000
+Message-ID: <65361.c764941060@nixpkgs.nixlore.dev>
+In-Reply-To: <65361@nixpkgs.nixlore.dev>
+References: <65361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65426
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65361#issuecomment-764941060
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The 0.0.1 PR was merged, so this is solved.
+
+Updating it to the latest release is a different topic. Work on that is being done in https://github.com/NixOS/nixpkgs/pull/107681.
