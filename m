@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nostdinc/nolibc flags not respected in wrapper-cc
-Date: Mon, 18 Jan 2021 23:33:21 +0000
-Message-ID: <44530.c762513581@nixpkgs.nixlore.dev>
-In-Reply-To: <44530@nixpkgs.nixlore.dev>
-References: <44530@nixpkgs.nixlore.dev>
+Subject: Re: Should nixos-rebuild switch --upgrade update all channels?
+Date: Thu, 21 Jan 2021 09:28:34 +0000
+Message-ID: <44360.c764502753@nixpkgs.nixlore.dev>
+In-Reply-To: <44360@nixpkgs.nixlore.dev>
+References: <44360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44530#issuecomment-762513581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44360#issuecomment-764502753
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
