@@ -1,25 +1,19 @@
-From: "a12l" <a12l@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [git] pick `ssh` from `$PATH` instead of hardcoding our own (less featureful) one
-Date: Fri, 22 Jan 2021 01:12:52 +0000
-Message-ID: <58132.c765046157@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jan 2021 22:54:39 +0000
+Message-ID: <58132.c765731511@nixpkgs.nixlore.dev>
 In-Reply-To: <58132@nixpkgs.nixlore.dev>
 References: <58132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58132#issuecomment-765046157
-X-GitHub-Login: a12l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58132#issuecomment-765731511
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @a12l what does `which git` and `which ssh` say on your system?
+Yeah, so the default `ssh` binary that `git` from nixpkgs uses has less features than the one shipped with other distributions (no `GSSAPIAuthentication` support for example).
 
-```
-$ which git
-/home/ao/.nix-profile/bin/git
+We hardcode this to the nixpkgs-provided `openssh` in `pkgs/applications/version-management/git-and-tools/git/./ssh-path.patch`. We might want to extend this patch to first try to pick `ssh` from `$PATH`, and only then fallback to our fallback `ssh` - or not hardcode it at all, but just rely on all fetchers providing some ssh in `$PATH`.
 
-$ which ssh
-/usr/bin/ssh
-```
-
-I still got the problem on Fedora 33. Your suggestoin to set `$GIT_SSH` to `/usr/bin/ssh` in `~/.bash_profile` works great!
+This might play well together with @arianvp's plans to make openssh in the fetchers more minimal (https://github.com/NixOS/nixpkgs/issues/106858#issuecomment-746275988) to make the build closure smaller.
