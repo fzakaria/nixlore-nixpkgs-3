@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish shell segfaults trying to run script in a NixOS docker
-Date: Sun, 20 Dec 2020 13:48:59 +0000
-Message-ID: <59357.c748610262@nixpkgs.nixlore.dev>
-In-Reply-To: <59357@nixpkgs.nixlore.dev>
-References: <59357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
+Date: Fri, 22 Jan 2021 19:33:26 +0000
+Message-ID: <59211.c765638050@nixpkgs.nixlore.dev>
+In-Reply-To: <59211@nixpkgs.nixlore.dev>
+References: <59211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59357#issuecomment-748610262
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#issuecomment-765638050
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked that ~~this~~ #107258 resolves #34656, did not check the docker case, but it should also fix that.
+@Vskilet I'm interested in this module, thanks for drafting this. Are you still interested in reviving this PR and address comments, or should I go ahead and open my own?
