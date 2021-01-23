@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jsravn" <jsravn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.1.2 -> 4.2.0
-Date: Fri, 22 Jan 2021 15:33:03 +0000
-Message-ID: <75393.c765487806@nixpkgs.nixlore.dev>
-In-Reply-To: <75393@nixpkgs.nixlore.dev>
-References: <75393@nixpkgs.nixlore.dev>
+Subject: Re: Issues with GNOME 3 and Nvidia EGLStream
+Date: Sat, 23 Jan 2021 14:09:09 +0000
+Message-ID: <75131.c766085066@nixpkgs.nixlore.dev>
+In-Reply-To: <75131@nixpkgs.nixlore.dev>
+References: <75131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75393#issuecomment-765487806
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75131#issuecomment-766085066
+X-GitHub-Login: jsravn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm trying to get this working as well. However I can't even get the session chooser in GDM in 20.09. Is it only working in unstable? Any tips?
 
-https://discourse.nixos.org/t/package-availability-status/11123/3
+Here's my config
+```
+hardware.nvidia.modesetting.enable = true;
+services.xserver = {
+  enable = true;
+  displayManager.gdm = {
+    enable = true;
+    nvidiaWayland = true;
+    autoSuspend = false;
+  };
+  desktopManager.gnome3.enable = true;
+};
+```
