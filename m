@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python packages installing absolute paths to $out/lib/python-xxx/site-packages
-Date: Wed, 30 Dec 2020 10:48:30 +0000
-Message-ID: <23438.c752413722@nixpkgs.nixlore.dev>
-In-Reply-To: <23438@nixpkgs.nixlore.dev>
-References: <23438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.timezone: set TZ to :/etc/localtime
+Date: Sat, 23 Jan 2021 23:02:04 +0000
+Message-ID: <23078.c766195834@nixpkgs.nixlore.dev>
+In-Reply-To: <23078@nixpkgs.nixlore.dev>
+References: <23078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23438#issuecomment-752413722
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23078#issuecomment-766195834
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/errno-13-when-trying-to-build-a-python-application/10741/8
+@wizeman Are you still interested in pushing this through the last mile? :)
