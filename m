@@ -1,17 +1,17 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
-Date: Sat, 23 Jan 2021 09:17:01 +0000
-Message-ID: <63589.c765893817@nixpkgs.nixlore.dev>
-In-Reply-To: <63589@nixpkgs.nixlore.dev>
-References: <63589@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 support
+Date: Sun, 24 Jan 2021 15:23:38 +0000
+Message-ID: <63720.c766367186@nixpkgs.nixlore.dev>
+In-Reply-To: <63720@nixpkgs.nixlore.dev>
+References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#issuecomment-765893817
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-766367186
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am currently trying to rework this, to have a central `services.mautrix.*` module, as there are ~7 Mautrix services atm. 6 of them written in Python using the exact same interface. And it seems redundant to have a module for each mautrix service.
+![VID_20210124_162105_exported_14186_1611501718866.jpg](https://user-images.githubusercontent.com/13287984/105634865-66d46900-5e60-11eb-9511-100ee1128d15.jpg)
 
-I have done a initial PoC over here https://github.com/NixOS/nixpkgs/pull/110404 , where it requires less user interaction and can run entirely just by the config without any copy-pasting around :)
+Anybody knows what this is about? Using mainline from master with beta firmware in a Raspberry Pi 4 and trying to boot using USB.
