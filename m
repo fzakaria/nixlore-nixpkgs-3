@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofree: install manpage and COPYING file
-Date: Wed, 20 Jan 2021 10:04:54 +0000
-Message-ID: <88927.c763490116@nixpkgs.nixlore.dev>
-In-Reply-To: <88927@nixpkgs.nixlore.dev>
-References: <88927@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages.create-react-app doesn't work
+Date: Sun, 24 Jan 2021 01:51:26 +0000
+Message-ID: <88712.c766274106@nixpkgs.nixlore.dev>
+In-Reply-To: <88712@nixpkgs.nixlore.dev>
+References: <88712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88927#issuecomment-763490116
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88712#issuecomment-766274106
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternately, you could try to work with upstream and get it to accept the manpage from Debian. We did that for other packages successfully in the past ([example](https://gitlab.gnome.org/GNOME/libnotify/-/merge_requests/6)).
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
