@@ -1,36 +1,29 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "xuancong84" <xuancong84@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: audio-recorder: Gstreamer-plugins not available
-Date: Tue, 19 Jan 2021 12:06:07 +0000
-Message-ID: <64456.c762800074@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jan 2021 07:19:19 +0000
+Message-ID: <64456.c766304359@nixpkgs.nixlore.dev>
 In-Reply-To: <64456@nixpkgs.nixlore.dev>
 References: <64456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64456#issuecomment-762800074
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64456#issuecomment-766304359
+X-GitHub-Login: xuancong84
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-similar to https://github.com/NixOS/nixpkgs/pull/94067 and https://github.com/NixOS/nixpkgs/issues/31155 etc
+The reason is not because audio-recorder cannot recognize Gstreamer-plugins, or Gstreamer-plugins are not installed, rather it is because Gstreamer has updated their plugins' calling format, but audio-recorder has not updated its default calling profile (see https://bugs.launchpad.net/audio-recorder/+bug/1912876).
 
-workaround
+The solutions are very simple, either:
+A) modify audio-recorder source code, in media-profiles.c, change the following line:
+`{"CD Quality, AAC 44KHz", "m4a", "", "audio/x-raw,rate=44100,channels=2 ! avenc_aac compliance=-2 ! avmux_mp4"}`
+into:
+`{"CD Quality, AAC 44KHz", "m4a", "", "audio/x-raw,rate=44100,channels=2 ! avenc_aac ! mp4mux"}`
+and recompile audio-recorder, or
 
-```sh
-export GST_PLUGIN_PATH=$(echo /nix/store/*-gstreamer-*/lib /nix/store/*-gst-plugins-*/lib | tr ' ' ':')
-```
-
-should be fixed by adding this to `pkgs/top-level/all-packages.nix`
-```nix
-{
-  audio-recorder = callPackage ../applications/INSERT/PATH/TO/audio-recorder.nix {
-    inherit (gst_all_1) gstreamer gst-plugins-base;
-  };
-}
-```
-
-not sure if this will handle optional dependencies on
-
-* gst_all_1.gst-plugins-good 
-* gst_all_1.gst-plugins-bad 
-* gst_all_1.gst-plugins-ugly
+B) change audio-recorder settings, in "Additional settings" => "recording commands" => "AAC ...",
+change the command from:
+`"audio/x-raw,rate=44100,channels=2 ! avenc_aac compliance=-2 ! avmux_mp4"`
+to:
+`"audio/x-raw,rate=44100,channels=2 ! avenc_aac ! mp4mux"`
+Since audio-recorder saves profile settings in _dconf_ registry, these settings persist even if you upgrade audio-recorder or uninstall/reinstall it.
