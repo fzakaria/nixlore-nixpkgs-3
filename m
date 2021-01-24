@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freedesktop modules: disable by default
-Date: Mon, 18 Jan 2021 11:50:38 +0000
-Message-ID: <45920.closed.1610970638@nixpkgs.nixlore.dev>
-In-Reply-To: <45920@nixpkgs.nixlore.dev>
-References: <45920@nixpkgs.nixlore.dev>
+Subject: Re: Calf package does not set `LV2_PATH`
+Date: Sun, 24 Jan 2021 14:04:20 +0000
+Message-ID: <45663.c766353373@nixpkgs.nixlore.dev>
+In-Reply-To: <45663@nixpkgs.nixlore.dev>
+References: <45663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45920
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45663#issuecomment-766353373
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
