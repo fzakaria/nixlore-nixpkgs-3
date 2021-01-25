@@ -1,15 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GOverlay
-Date: Sun, 10 Jan 2021 04:02:05 +0000
-Message-ID: <84685.c757410822@nixpkgs.nixlore.dev>
-In-Reply-To: <84685@nixpkgs.nixlore.dev>
-References: <84685@nixpkgs.nixlore.dev>
+Subject: Re: akvcam: alternative to v4l2loopback?
+Date: Mon, 25 Jan 2021 00:26:55 +0000
+Message-ID: <84889.c766469108@nixpkgs.nixlore.dev>
+In-Reply-To: <84889@nixpkgs.nixlore.dev>
+References: <84889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84685#issuecomment-757410822
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84889#issuecomment-766469108
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Up!
+This is now packaged, can the issue be closed?
+
+https://github.com/NixOS/nixpkgs/commit/bab529c9fffabc4abd21181f05a6be057219fc3b
