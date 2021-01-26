@@ -1,29 +1,16 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnijfilter2: init at 5.30
-Date: Mon, 25 Jan 2021 10:22:57 +0000
-Message-ID: <17048.c766712872@nixpkgs.nixlore.dev>
-In-Reply-To: <17048@nixpkgs.nixlore.dev>
-References: <17048@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild documentation doesn't mention all CLI options
+Date: Tue, 26 Jan 2021 22:51:09 +0000
+Message-ID: <16770.c767879657@nixpkgs.nixlore.dev>
+In-Reply-To: <16770@nixpkgs.nixlore.dev>
+References: <16770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17048#issuecomment-766712872
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16770#issuecomment-767879657
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The web interface provides me with the list of Gutenprint PPDs when I select "Canon" as the model, but it doesn't show me the PPDs
-
-according to https://nixos.wiki/wiki/Printing
-
-```nix
-# /etc/nixos/configuration.nix
-{
-  services.printing.enable = true;
-  services.printing.drivers = [
-    pkgs.gutenprint
-    pkgs.gutenprintBin
-    pkgs.cnijfilter2
-  ];
-}
-```
+@bjornfor looks like Mic92 pushed that one accidentally ';d https://github.com/NixOS/nixpkgs/commit/c2fca99f975c6656f7a7d1355ca098606380f2be
+You can open this again ¯\\\_(ツ)\_/¯
