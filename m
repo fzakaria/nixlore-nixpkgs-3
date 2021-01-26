@@ -1,27 +1,30 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dockerTools: Add `buildNixShellImage`
-Date: Tue, 26 Jan 2021 08:53:36 +0000
-Message-ID: <78967.rc564342272@nixpkgs.nixlore.dev>
-In-Reply-To: <78967.rc564083259@nixpkgs.nixlore.dev>
-References: <78967@nixpkgs.nixlore.dev> <78967.rc564083259@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jan 2021 08:58:02 +0000
+Message-ID: <78967.rc564345311@nixpkgs.nixlore.dev>
+In-Reply-To: <78967.patch.1d8ecd8c6925@nixpkgs.nixlore.dev>
+References: <78967@nixpkgs.nixlore.dev> <78967.patch.1d8ecd8c6925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78967#discussion_r564342272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78967#discussion_r564345311
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -886,4 +888,70 @@ rec {
+> @@ -866,4 +868,77 @@ rec {
 > [...]
-> +      config.Entrypoint = [ "${bashInteractive}/bin/bash" "--login" ];
-> +      config.Env = let
-> +        # We can't just use `toString` on all derivation attributes because that
-> +        # would not put path literals in the closure. So we explicitly copy
-> +        # those into the store here
-> +        stringValue = value: if builtins.typeOf value == "path" then "${value}"
-> +          else if builtins.isList value then toString (map stringValue value)
-> +          else toString value;
+> +        ln -s ${bashInteractive}/bin/sh $out/bin/sh
+> +        ln -s ${coreutils}/bin/env $out/usr/bin/env
+> +        cp "$profilePath" $out/etc/profile
+> +        ln -s "${cacert}/etc/ssl/certs/ca-bundle.crt" $out/etc/ssl/certs/ca-certificates.crt
+> +      '';
+> +
+> +      # A mapping from output name to the nix store path where they should end up
+> +      outputPaths = lib.genAttrs drv.outputs (output: builtins.unsafeDiscardStringContext drv.${output}.outPath);
 
-What about `passAsFile` though?
+Are these paths writable in the store?
+We should have a test case for this as well.
+
+It would be nice to have symlinks to these paths in a fixed location for derived images to use.
