@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picom: add withDebug option
-Date: Mon, 25 Jan 2021 16:14:44 +0000
-Message-ID: <85490.merged.1611591284@nixpkgs.nixlore.dev>
-In-Reply-To: <85490@nixpkgs.nixlore.dev>
-References: <85490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshcommander: init at 0.8.0-e
+Date: Wed, 27 Jan 2021 09:21:35 +0000
+Message-ID: <85286.c768150963@nixpkgs.nixlore.dev>
+In-Reply-To: <85286@nixpkgs.nixlore.dev>
+References: <85286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85286#issuecomment-768150963
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff8311492284626bdf788944f7760194b7dae457.
+@marsam i am a bit late, but i did what you suggested. Thank you for your input.
