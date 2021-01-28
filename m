@@ -1,17 +1,30 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki: upgrade to latest release
-Date: Mon, 25 Jan 2021 11:17:57 +0000
-Message-ID: <78449.c766744831@nixpkgs.nixlore.dev>
-In-Reply-To: <78449@nixpkgs.nixlore.dev>
-References: <78449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add hledger-web service/ module
+Date: Thu, 28 Jan 2021 10:49:29 +0000
+Message-ID: <78096.rc565996095@nixpkgs.nixlore.dev>
+In-Reply-To: <78096.patch.f56089ded5e3@nixpkgs.nixlore.dev>
+References: <78096@nixpkgs.nixlore.dev> <78096.patch.f56089ded5e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78449#issuecomment-766744831
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78096#discussion_r565996095
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone wants to try again: While no release has been made since, `orjson` has been dropped as a requirement in https://github.com/ankitects/anki/commit/f9e939aaffd1c8b873c7cf8b7c812534d4895197.
+> diff --git a/nixos/modules/services/web-apps/hledger-web.nix b/nixos/modules/services/web-apps/hledger-web.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +      after = [ "networking.target" ];
+> +      serviceConfig = {
+> +        ExecStart = ''
+> +          ${pkgs.hledger-web}/bin/hledger-web \
+> +          --host=${cfg.host} \
+> +          --port=${toString cfg.port} \
+> +          --file=${cfg.journalFile}  \
+> +          --capabilities=${cfg.capabilities} \
 
-I guess those with the sunk cost might be quicker to resume the packaging attempts than me having to dig through it first ;)
+this breaks if `cfg.capabilities = "foo, bar, baz"` with spaces inbetween. how about this change?
+```suggestion
+          "--capabilities=${cfg.capabilities}" \
+```
