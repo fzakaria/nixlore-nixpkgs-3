@@ -1,13 +1,13 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add hledger-web service/ module
-Date: Thu, 28 Jan 2021 10:49:29 +0000
-Message-ID: <78096.rc565996095@nixpkgs.nixlore.dev>
-In-Reply-To: <78096.patch.f56089ded5e3@nixpkgs.nixlore.dev>
-References: <78096@nixpkgs.nixlore.dev> <78096.patch.f56089ded5e3@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jan 2021 11:55:14 +0000
+Message-ID: <78096.rc566035652@nixpkgs.nixlore.dev>
+In-Reply-To: <78096.rc565996095@nixpkgs.nixlore.dev>
+References: <78096@nixpkgs.nixlore.dev> <78096.rc565996095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78096#discussion_r565996095
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78096#discussion_r566035652
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          --file=${cfg.journalFile}  \
 > +          --capabilities=${cfg.capabilities} \
 
-this breaks if `cfg.capabilities = "foo, bar, baz"` with spaces inbetween. how about this change?
-```suggestion
-          "--capabilities=${cfg.capabilities}" \
-```
+incorporated this
