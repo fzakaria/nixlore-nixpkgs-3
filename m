@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 77: go-1.13.4: 6 advisories
-Date: Mon, 25 Jan 2021 16:48:33 +0000
-Message-ID: <73642.closed.1611593313@nixpkgs.nixlore.dev>
-In-Reply-To: <73642@nixpkgs.nixlore.dev>
-References: <73642@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 77: hunspell-1.7.0: 1 advisory
+Date: Fri, 29 Jan 2021 23:48:18 +0000
+Message-ID: <73651.c770108913@nixpkgs.nixlore.dev>
+In-Reply-To: <73651@nixpkgs.nixlore.dev>
+References: <73651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73642
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73651#issuecomment-770108913
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is this still an issue if 1caac6f2dc467dd67eff688f3a9befdad5d0f9d0 says it fixes this one? You might have more few more fixed issues like this one.
