@@ -1,17 +1,15 @@
-From: "majkrzak" <majkrzak@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: non-nixos: Could not initialize GLX, Aborted (core dumped)
-Date: Sat, 16 Jan 2021 10:33:53 +0000
-Message-ID: <82959.c761541061@nixpkgs.nixlore.dev>
-In-Reply-To: <82959@nixpkgs.nixlore.dev>
-References: <82959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ninja: Ninja issue 1510 patch source update to ninja upstream
+Date: Fri, 29 Jan 2021 22:34:25 +0000
+Message-ID: <82946.c770086058@nixpkgs.nixlore.dev>
+In-Reply-To: <82946@nixpkgs.nixlore.dev>
+References: <82946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82959#issuecomment-761541061
-X-GitHub-Login: majkrzak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82946#issuecomment-770086058
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't `export QT_XCB_GL_INTEGRATION=none` https://github.com/NixOS/nixpkgs/issues/82959#issuecomment-657306112 be added to https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh or https://github.com/NixOS/nixpkgs/blob/355df33432ac534ba2184714850c366708c84cf5/pkgs/development/libraries/qt-5/5.15/default.nix#L190 ?
-
-I'm currently solving this by adding `qtWrapperArgs = [ ''--set QT_XCB_GL_INTEGRATION none'' ];` to my derivation.
+Looks like this has since been addressed in 91d4e9aa97ab19a1364159a7617336aeb6a864f8, so closing.
