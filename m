@@ -1,22 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "guserav" <guserav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New package: nltk data?
-Date: Tue, 12 Jan 2021 01:07:30 +0000
-Message-ID: <56094.c758325346@nixpkgs.nixlore.dev>
-In-Reply-To: <56094@nixpkgs.nixlore.dev>
-References: <56094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] horizon: 20190716 -> 1.0.0
+Date: Sat, 30 Jan 2021 17:36:58 +0000
+Message-ID: <56497.c770248945@nixpkgs.nixlore.dev>
+In-Reply-To: <56497@nixpkgs.nixlore.dev>
+References: <56497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56094#issuecomment-758325346
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56497#issuecomment-770248945
+X-GitHub-Login: guserav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice one @p-h - that works for me.
-
-I can't find a link to the nixpkgs versioning guidelines but I believe that in these circumstance the convention is something like `version = "git-2020-01-12";`.
-
-For me, that package consumes 3.9G in the nix store.
-I think if this data package is added to nixpkgs, it should not be built by nixos hydra and not mirrored in the hydra cache. Too big!
-
-Is there any reason to split it up? I can't think of any.
+As of #99964 this is merged so this shouldn't be necessary any longer
