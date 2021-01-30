@@ -1,22 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unstable part of version instead of pname
-Date: Fri, 22 Jan 2021 02:37:25 +0000
-Message-ID: <68518.c765073501@nixpkgs.nixlore.dev>
-In-Reply-To: <68518@nixpkgs.nixlore.dev>
-References: <68518@nixpkgs.nixlore.dev>
+Subject: Re: Cannot enable IPv6 for docker by configuration
+Date: Sat, 30 Jan 2021 03:18:41 +0000
+Message-ID: <68349.c770147302@nixpkgs.nixlore.dev>
+In-Reply-To: <68349@nixpkgs.nixlore.dev>
+References: <68349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68518#issuecomment-765073501
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68349#issuecomment-770147302
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The initial issue lists 164 affected issues. Now it seem to be 395.
-
-```
-[davidak@gaming:~/code/nixpkgs]$ egrep -R "version.+=.+unstable" pkgs/ | wc -l
-395
-```
-
-I will look into it.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
