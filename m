@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: init at 1.5.13
-Date: Fri, 29 Jan 2021 20:53:53 +0000
-Message-ID: <83434.c770044313@nixpkgs.nixlore.dev>
-In-Reply-To: <83434@nixpkgs.nixlore.dev>
-References: <83434@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Jami desktop client
+Date: Sun, 31 Jan 2021 00:31:38 +0000
+Message-ID: <83411.c770303786@nixpkgs.nixlore.dev>
+In-Reply-To: <83411@nixpkgs.nixlore.dev>
+References: <83411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#issuecomment-770044313
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83411#issuecomment-770303786
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ivankovnatsky I use KDE and I also haven't noticed any issues. Icons show up OK in the menu.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
