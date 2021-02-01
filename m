@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make sure unique packages have proper name
-Date: Sun, 24 Jan 2021 15:19:35 +0000
-Message-ID: <60006.c766366597@nixpkgs.nixlore.dev>
-In-Reply-To: <60006@nixpkgs.nixlore.dev>
-References: <60006@nixpkgs.nixlore.dev>
+Subject: Re: Ship usual Python packages with QGIS
+Date: Mon, 01 Feb 2021 10:53:40 +0000
+Message-ID: <59842.c770766018@nixpkgs.nixlore.dev>
+In-Reply-To: <59842@nixpkgs.nixlore.dev>
+References: <59842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60006#issuecomment-766366597
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59842#issuecomment-770766018
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are still 6839 (12.4%) of unique packages. The search URL is now:
-
-https://repology.org/projects/?inrepo=nix_unstable&families=1
+@das-g I ran into this problem as well. It would be good to execute on something, My preference is as yours, that plugins should "just work".
