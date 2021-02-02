@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 79: gnome-font-viewer-3.34.0: 1 advisory
-Date: Sat, 30 Jan 2021 19:43:34 +0000
-Message-ID: <75977.c770270277@nixpkgs.nixlore.dev>
-In-Reply-To: <75977@nixpkgs.nixlore.dev>
-References: <75977@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 79: openslp-2.0.0: 1 advisory
+Date: Tue, 02 Feb 2021 17:31:26 +0000
+Message-ID: <76014.c771820660@nixpkgs.nixlore.dev>
+In-Reply-To: <76014@nixpkgs.nixlore.dev>
+References: <76014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75977#issuecomment-770270277
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76014#issuecomment-771820660
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks non-trivial to backport. Perhaps we should just switch to master. Curiously, we already have the [fix in `sushi`](https://gitlab.gnome.org/GNOME/sushi/-/commit/74e95963bd088b62f4f1de381c1e3ce45bbd5615).
+But this was also about nixos-unstable.
