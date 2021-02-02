@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack URL handler
-Date: Sun, 10 Jan 2021 13:53:13 +0000
-Message-ID: <18791.c757479970@nixpkgs.nixlore.dev>
-In-Reply-To: <18791@nixpkgs.nixlore.dev>
-References: <18791@nixpkgs.nixlore.dev>
+Subject: Re: Documentation for mkDerivation
+Date: Tue, 02 Feb 2021 03:34:30 +0000
+Message-ID: <18678.c771329803@nixpkgs.nixlore.dev>
+In-Reply-To: <18678@nixpkgs.nixlore.dev>
+References: <18678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18791#issuecomment-757479970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18678#issuecomment-771329803
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
