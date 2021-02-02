@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] libspnav: init at 2.3.0
-Date: Tue, 02 Feb 2021 22:07:15 +0000
-Message-ID: <75866.rc568964293@nixpkgs.nixlore.dev>
-In-Reply-To: <75866.rc532095890@nixpkgs.nixlore.dev>
-References: <75866@nixpkgs.nixlore.dev> <75866.rc532095890@nixpkgs.nixlore.dev>
+Date: Tue, 02 Feb 2021 22:54:41 +0000
+Message-ID: <75866.rc568987868@nixpkgs.nixlore.dev>
+In-Reply-To: <75866.rc568944108@nixpkgs.nixlore.dev>
+References: <75866@nixpkgs.nixlore.dev> <75866.rc568944108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75866#discussion_r568964293
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75866#discussion_r568987868
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/spacenavd.nix b/nixos/modules/services/hardware/spacenavd.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/misc/drivers/spacenavd/configure-socket-path.patch b/pkgs/misc/drivers/spacenavd/configure-socket-path.patch
+> @@ -0,0 +1,118 @@
 > [...]
-> +  config = mkIf cfg.enable {
-> +    systemd.services.spacenavd = {
-> +      description = "spacenavd";
-> +      after = [ "syslog.target" ];
-> +      wantedBy = [ "graphical.target" ];
-> +      serviceConfig = {
-> +        ExecStart = "${pkgs.spacenavd}/bin/spacenavd -d -l syslog";
-> +        StandardError = "syslog";
+> + 
+> + 	return 0;
+> + }
+> ++
+> ++char *socket_path(void)
+> ++{
+> ++	char *xdg_runtime_dir;
+> ++	if((xdg_runtime_dir = getenv("XDG_RUNTIME_DIR"))) {
 
-This should be a a per-user service, which will make discovering the running X11 server etc. much easier (and the reason for why we patch it to use XDG_RUNTIME_DIR.
+Yes, but it's only allocated once, so it should not be a problem.
