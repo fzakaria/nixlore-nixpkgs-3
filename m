@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE/Plasma: support spellchecking / dictionaries
-Date: Thu, 31 Dec 2020 15:49:50 +0000
-Message-ID: <26654.closed.1609429790@nixpkgs.nixlore.dev>
-In-Reply-To: <26654@nixpkgs.nixlore.dev>
-References: <26654@nixpkgs.nixlore.dev>
+Subject: Re: Kernel panic/switch_root issue
+Date: Tue, 02 Feb 2021 11:02:46 +0000
+Message-ID: <26585.c771555308@nixpkgs.nixlore.dev>
+In-Reply-To: <26585@nixpkgs.nixlore.dev>
+References: <26585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26654
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26585#issuecomment-771555308
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please revisit this again. No steps to reproduce. No technical details. Close.
