@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git drops nix store paths into git hook shebangs, breaking them on GC
-Date: Thu, 14 Jan 2021 04:25:12 +0000
-Message-ID: <54550.c759916689@nixpkgs.nixlore.dev>
-In-Reply-To: <54550@nixpkgs.nixlore.dev>
-References: <54550@nixpkgs.nixlore.dev>
+Subject: Re: nondeterministic behaviour of nixos containers
+Date: Tue, 02 Feb 2021 21:14:57 +0000
+Message-ID: <54389.c771992423@nixpkgs.nixlore.dev>
+In-Reply-To: <54389@nixpkgs.nixlore.dev>
+References: <54389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54550#issuecomment-759916689
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54389#issuecomment-771992423
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+We currently start systemd-nspawn directly for declarative containers. Systemd-nspawn talks with the kernel directly to issue iptables rules. I think there is a race condition when multiple systemd-nspawn container are run in parallel. One solution might be to use systemd-machined or create all containers in serial instead parallel.
