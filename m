@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs-import services do not wait for LUKS devices to be opened (need a cryptsetup.target)
-Date: Tue, 02 Feb 2021 12:45:28 +0000
-Message-ID: <31258.c771610364@nixpkgs.nixlore.dev>
-In-Reply-To: <31258@nixpkgs.nixlore.dev>
-References: <31258@nixpkgs.nixlore.dev>
+Subject: Re: jitsi issues
+Date: Wed, 03 Feb 2021 06:58:55 +0000
+Message-ID: <31069.c772282923@nixpkgs.nixlore.dev>
+In-Reply-To: <31069@nixpkgs.nixlore.dev>
+References: <31069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31258#issuecomment-771610364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31069#issuecomment-772282923
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
