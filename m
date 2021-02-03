@@ -1,20 +1,29 @@
 From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Wed, 03 Feb 2021 09:38:11 +0000
-Message-ID: <79370.c772371238@nixpkgs.nixlore.dev>
+Date: Wed, 03 Feb 2021 09:41:07 +0000
+Message-ID: <79370.c772373007@nixpkgs.nixlore.dev>
 In-Reply-To: <79370@nixpkgs.nixlore.dev>
 References: <79370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-772371238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-772373007
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-> I tried adding support for this into `nixos/modules/hardware/device-tree.nix`, essentially just running `$CC -E -I$kernelSrc/scripts/dtc/include-prefixes` before running `dtc`, but gave up in finding the right set of cli arguments to pass to $CC by staring at other Makefiles.
+> I have a device tree overlay (hifiberry-dacplus.dtbo from `raspberrypifw`) that is not compatible with `fdtoverlay`, but however it is compatible with `dtmerge` from `libraspberrypi`.
 > 
-> Maybe someone in here feels a bit more brave and wants to add this. It'd certainly be very useful.
+> `ftdoverlay` exits with `FDT_ERR_NOTFOUND`.
+> 
+> I created my own device tree file and copied it to the `/boot/nixos/` directory and it worked.
+> 
+> On the `nixos-20.09` channel it is possible to say `base = ./.;` and `name = ./my.dtb`. Is there an equivalent configuration in the new `deviceTree` module?
 
-That would be welcome addition and was discussed on IRC some time ago. I might try to incorporate it to the next PR related to this and `raspberrypi` support - I'm considering adding something like `hardware.deviceTree.raspberryPi` that would use `dtmerge`.
+I think you can craft `hardware.deviceTree.package` manually. Module won't populate it if you set `hardware.deviceTree.enable = false` but it will be picked up by activation:
+
+```nix
+        ${optionalString (config.hardware.deviceTree.package != null) ''
+          ln -s ${config.hardware.deviceTree.package} $out/dtbs
+        ''}
+```
