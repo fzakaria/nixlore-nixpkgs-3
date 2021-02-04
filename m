@@ -1,17 +1,17 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: init at 1.5.13
-Date: Thu, 04 Feb 2021 02:10:42 +0000
-Message-ID: <83434.c772970742@nixpkgs.nixlore.dev>
-In-Reply-To: <83434@nixpkgs.nixlore.dev>
-References: <83434@nixpkgs.nixlore.dev>
+Subject: Re: Find a solution to distribute `mongodb` despite its license restrictions
+Date: Thu, 04 Feb 2021 11:02:28 +0000
+Message-ID: <83433.c773223211@nixpkgs.nixlore.dev>
+In-Reply-To: <83433@nixpkgs.nixlore.dev>
+References: <83433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#issuecomment-772970742
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83433#issuecomment-773223211
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are two threads on Discourse that may help:
-https://discourse.nixos.org/t/prs-already-reviewed/2617
-https://discourse.nixos.org/t/prs-ready-for-review/3032
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/comparing-nix-and-conda/11366/14
