@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-my-aws: add runtime dependencies
-Date: Tue, 02 Feb 2021 20:17:47 +0000
-Message-ID: <79752.c771950805@nixpkgs.nixlore.dev>
-In-Reply-To: <79752@nixpkgs.nixlore.dev>
-References: <79752@nixpkgs.nixlore.dev>
+Subject: Re: Open Stage Control
+Date: Thu, 04 Feb 2021 17:43:09 +0000
+Message-ID: <79637.c773487403@nixpkgs.nixlore.dev>
+In-Reply-To: <79637@nixpkgs.nixlore.dev>
+References: <79637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79752#issuecomment-771950805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79637#issuecomment-773487403
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
