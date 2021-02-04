@@ -1,17 +1,23 @@
-From: "pascalziegler" <pascalziegler@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SANE module should allow editing backend configs
-Date: Thu, 04 Feb 2021 16:31:30 +0000
-Message-ID: <17411.c773438294@nixpkgs.nixlore.dev>
+Date: Thu, 04 Feb 2021 17:41:55 +0000
+Message-ID: <17411.c773486620@nixpkgs.nixlore.dev>
 In-Reply-To: <17411@nixpkgs.nixlore.dev>
 References: <17411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17411#issuecomment-773438294
-X-GitHub-Login: pascalziegler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17411#issuecomment-773486620
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm quite new to NixOS and have quite a few difficulties installing my network scanner. With the `sane-airscan` backend and `netConf `option I can configure my scanner but get an I/O Error while scanning. On Arch Linux I configured the backend as described by @michalrus, so I used the custom module method as described in [NixosWiki](https://github.com/nixos-users/wiki/wiki/Scanners). But a `nixos-rebuild switch` produces an BadStorePath Error. Has anyone the same problem, or can someone give me some hints how to debug these errors?
+I have this and it works for me. Does your scanner works with sane-airscan on Arch? Is NixOS sane-airscan older version?
 
-The scanner I'm using is a Samsung M2885FW and my system is on version 20.09.
+```
+    hardware.sane =
+      { enable = true;
+      extraBackends = [ sane-airscan ];
+    };
+    services.saned.enable = true;
+```
