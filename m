@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vlc crashes with qgnomeplatform enabled
-Date: Fri, 29 Jan 2021 14:58:07 +0000
-Message-ID: <87667.c769854713@nixpkgs.nixlore.dev>
-In-Reply-To: <87667@nixpkgs.nixlore.dev>
-References: <87667@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.pelican:_Add_patch_from_upstream?= =?utf-8?q?_for_failing_tests_with=E2=80=A6?=
+Date: Sat, 06 Feb 2021 18:28:08 +0000
+Message-ID: <87600.c774520773@nixpkgs.nixlore.dev>
+In-Reply-To: <87600@nixpkgs.nixlore.dev>
+References: <87600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87667#issuecomment-769854713
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87600#issuecomment-774520773
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Absolutely yes. See https://github.com/NixOS/nixpkgs/issues/87667#issuecomment-653654896, this has not been fixed. There is pretty much no other way we would fix this aside from hardcoding the schemas inside gtk as mentioned in https://github.com/NixOS/nixpkgs/issues/87667#issuecomment-653656738. 
-
-And there's not really any acceptable workarounds.
+superseded by #112137
