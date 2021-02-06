@@ -1,15 +1,15 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libinput: Add package and xf86inputlibinput.package options
-Date: Wed, 03 Feb 2021 15:34:44 +0000
-Message-ID: <85779.closed.1612366484@nixpkgs.nixlore.dev>
-In-Reply-To: <85779@nixpkgs.nixlore.dev>
-References: <85779@nixpkgs.nixlore.dev>
+Subject: Re: virtualisation.azureImage does not exist
+Date: Sat, 06 Feb 2021 14:45:55 +0000
+Message-ID: <86005.c774487965@nixpkgs.nixlore.dev>
+In-Reply-To: <86005@nixpkgs.nixlore.dev>
+References: <86005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85779
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86005#issuecomment-774487965
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
