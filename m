@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: init at 1.5.13
-Date: Thu, 04 Feb 2021 19:50:36 +0000
-Message-ID: <83434.c773563243@nixpkgs.nixlore.dev>
-In-Reply-To: <83434@nixpkgs.nixlore.dev>
-References: <83434@nixpkgs.nixlore.dev>
+Subject: Re: vscode 1.43 breaks default extensions
+Date: Sat, 06 Feb 2021 12:55:36 +0000
+Message-ID: <83288.c774473456@nixpkgs.nixlore.dev>
+In-Reply-To: <83288@nixpkgs.nixlore.dev>
+References: <83288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#issuecomment-773563243
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83288#issuecomment-774473456
+X-GitHub-Login: Zhen-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/460
+ I think we can close it since it is outdated. new versions might have resolved it already.
