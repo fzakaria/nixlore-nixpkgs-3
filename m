@@ -1,17 +1,15 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Sun, 10 Jan 2021 21:08:33 +0000
-Message-ID: <48378.c757544308@nixpkgs.nixlore.dev>
-In-Reply-To: <48378@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev>
+Subject: Re: System git version suffix is not computed correctly when nixpkgs is a git worktree
+Date: Sun, 07 Feb 2021 06:18:15 +0000
+Message-ID: <48539.c774611740@nixpkgs.nixlore.dev>
+In-Reply-To: <48539@nixpkgs.nixlore.dev>
+References: <48539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-757544308
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48539#issuecomment-774611740
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also note perl is probably worse when it comes to cross-compilation than python.
-
-Yes, we depend on https://arsv.github.io/perl-cross/ which is not very reliable. The project is not very popular and they might stop supporting it at any moment. That's +1 for C++
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
