@@ -1,17 +1,15 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-terminal: new windows doesn't inherit working directory of current terminal
-Date: Tue, 12 Jan 2021 20:33:42 +0000
-Message-ID: <40878.c758936203@nixpkgs.nixlore.dev>
-In-Reply-To: <40878@nixpkgs.nixlore.dev>
-References: <40878@nixpkgs.nixlore.dev>
+Subject: Re: Expose more features in the dnscrypt-proxy module
+Date: Sun, 07 Feb 2021 16:20:01 +0000
+Message-ID: <41022.c774701979@nixpkgs.nixlore.dev>
+In-Reply-To: <41022@nixpkgs.nixlore.dev>
+References: <41022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40878#issuecomment-758936203
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41022#issuecomment-774701979
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to fix this by setting `Preferences > Profiles > *** > Command > Preserve working directory` to `Always` instead of `Shell only`.
-
-No idea if this setting perhaps got reset somehow - but it worked previously. :)
+The cache options can be set via `services.dnscrypt-proxy2.settings` or `services.dnscrypt-proxy2.configFile`.
