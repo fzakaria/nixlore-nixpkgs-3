@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 84: hdf5-1.10.6: 4 advisories
-Date: Thu, 04 Feb 2021 09:23:01 +0000
-Message-ID: <88322.c773160489@nixpkgs.nixlore.dev>
-In-Reply-To: <88322@nixpkgs.nixlore.dev>
-References: <88322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minecraft-server: add fifo controll and stop warning
+Date: Sun, 07 Feb 2021 06:18:10 +0000
+Message-ID: <88432.c774611729@nixpkgs.nixlore.dev>
+In-Reply-To: <88432@nixpkgs.nixlore.dev>
+References: <88432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88322#issuecomment-773160489
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88432#issuecomment-774611729
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked upstream for patches: https://github.com/HDFGroup/hdf5/issues/310
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
