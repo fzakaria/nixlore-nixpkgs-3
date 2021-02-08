@@ -1,15 +1,29 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkShell needs more documentation in the manual
-Date: Sun, 07 Feb 2021 06:18:17 +0000
-Message-ID: <58624.c774611743@nixpkgs.nixlore.dev>
-In-Reply-To: <58624@nixpkgs.nixlore.dev>
-References: <58624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edb: init at 1.3.0
+Date: Mon, 08 Feb 2021 23:59:16 +0000
+Message-ID: <58962.rc572462307@nixpkgs.nixlore.dev>
+In-Reply-To: <58962.patch.7765e95402f4@nixpkgs.nixlore.dev>
+References: <58962@nixpkgs.nixlore.dev> <58962.patch.7765e95402f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58624#issuecomment-774611743
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58962#discussion_r572462307
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/pkgs/development/tools/misc/edb/default.nix b/pkgs/development/tools/misc/edb/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    # Avoid using leaveDotGit in the fetchFromGitHub options as it is non-deterministic.
+> +    mkdir -p src/qhexview/.git
+> +
+> +    # Change default optional terminal program path to one that is more likely to work on NixOS.
+> +    substituteInPlace ./src/Configuration.cpp --replace "/usr/bin/xterm" "xterm";
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+
+```suggestion
+  meta = with lib; {
+```
