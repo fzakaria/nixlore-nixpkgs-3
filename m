@@ -1,15 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "zyansheep" <zyansheep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
-Date: Sat, 06 Feb 2021 17:01:21 +0000
-Message-ID: <73223.closed.1612630881@nixpkgs.nixlore.dev>
-In-Reply-To: <73223@nixpkgs.nixlore.dev>
-References: <73223@nixpkgs.nixlore.dev>
+Subject: Re: Help: Bisq, openjdk, libcrypto and gnome2 deps
+Date: Mon, 08 Feb 2021 20:58:11 +0000
+Message-ID: <73246.c775456859@nixpkgs.nixlore.dev>
+In-Reply-To: <73246@nixpkgs.nixlore.dev>
+References: <73246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73246#issuecomment-775456859
+X-GitHub-Login: zyansheep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+still important to me.
+I can't figure out how to get bisq working on nixos.
