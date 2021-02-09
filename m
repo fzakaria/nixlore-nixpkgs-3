@@ -1,15 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: udocker seems to not work
-Date: Mon, 01 Feb 2021 09:03:54 +0000
-Message-ID: <62959.c770695699@nixpkgs.nixlore.dev>
-In-Reply-To: <62959@nixpkgs.nixlore.dev>
-References: <62959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lvm2: cleanup & fix eval error when systemd=null
+Date: Tue, 09 Feb 2021 02:44:35 +0000
+Message-ID: <62660.c775615718@nixpkgs.nixlore.dev>
+In-Reply-To: <62660@nixpkgs.nixlore.dev>
+References: <62660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62959#issuecomment-770695699
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62660#issuecomment-775615718
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It could still be important.
+@joachifm How do you use this / for what? (I'm looking into building `pkgsStatic.parted` which depends on `lvm2` so just checking if you already did something like that.)
+
+**Edit:** This works:
+
+https://github.com/nh2/parted/releases/tag/v3.3
+```sh
+nix-build -E '(import <nixpkgs> {}).pkgsStatic.parted.override { lvm2 = null; }'
+```
