@@ -1,15 +1,25 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "toraritte" <toraritte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inotify.max_user_instances default very low for using containers
-Date: Tue, 09 Feb 2021 07:01:07 +0000
-Message-ID: <36214.c775719571@nixpkgs.nixlore.dev>
-In-Reply-To: <36214@nixpkgs.nixlore.dev>
-References: <36214@nixpkgs.nixlore.dev>
+Subject: Re: Document what callPackage does and its preconditions
+Date: Wed, 10 Feb 2021 16:57:43 +0000
+Message-ID: <36354.c776859596@nixpkgs.nixlore.dev>
+In-Reply-To: <36354@nixpkgs.nixlore.dev>
+References: <36354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36214#issuecomment-775719571
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36354#issuecomment-776859596
+X-GitHub-Login: toraritte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this limit with docker, so I figured it would be easy enough to throw up a PR for that: #112472
+Just documenting this as I got confused as well:
+```text
+$ nix repl <nixpkgs>
+
+nix-repl> callPackages
+«lambda @ /nix/store/w..q-nixos-20.09.2624.1eff582e7ea/nixos/lib/customisation.nix:127:32»
+
+nix-repl> callPackage    
+«lambda @ /nix/store/w..q-nixos-20.09.2624.1eff582e7ea/nixos/lib/customisation.nix:117:31»
+```
+https://github.com/NixOS/nixpkgs/blob/a6218c058b3e994779147dd7286606c750be7d73/lib/customisation.nix#L96-L139
