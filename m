@@ -1,16 +1,17 @@
-From: "zyansheep" <zyansheep@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Help: Bisq, openjdk, libcrypto and gnome2 deps
-Date: Mon, 08 Feb 2021 20:58:11 +0000
-Message-ID: <73246.c775456859@nixpkgs.nixlore.dev>
-In-Reply-To: <73246@nixpkgs.nixlore.dev>
-References: <73246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users:added users.allowLoginless
+Date: Thu, 11 Feb 2021 15:18:55 +0000
+Message-ID: <73106.c777569301@nixpkgs.nixlore.dev>
+In-Reply-To: <73106@nixpkgs.nixlore.dev>
+References: <73106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73246#issuecomment-775456859
-X-GitHub-Login: zyansheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73106#issuecomment-777569301
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me.
-I can't figure out how to get bisq working on nixos.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/465
