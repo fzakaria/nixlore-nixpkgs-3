@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to override the default compiler
-Date: Tue, 22 Dec 2020 23:39:03 +0000
-Message-ID: <38552.c749837279@nixpkgs.nixlore.dev>
-In-Reply-To: <38552@nixpkgs.nixlore.dev>
-References: <38552@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Cockpit
+Date: Thu, 11 Feb 2021 09:01:22 +0000
+Message-ID: <38161.c777292302@nixpkgs.nixlore.dev>
+In-Reply-To: <38161@nixpkgs.nixlore.dev>
+References: <38161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38552#issuecomment-749837279
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38161#issuecomment-777292302
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+How’s the effort? :crossed_fingers:  :crossed_fingers:  :crossed_fingers:
