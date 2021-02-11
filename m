@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-runners: init at 0c0b369
-Date: Mon, 08 Feb 2021 08:57:43 +0000
-Message-ID: <84068.r585274159@nixpkgs.nixlore.dev>
-In-Reply-To: <84068@nixpkgs.nixlore.dev>
-References: <84068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/languagetool-http: added services.languageToolHttp option
+Date: Thu, 11 Feb 2021 15:18:56 +0000
+Message-ID: <84115.c777569310@nixpkgs.nixlore.dev>
+In-Reply-To: <84115@nixpkgs.nixlore.dev>
+References: <84115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84068#pullrequestreview-585274159
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84115#issuecomment-777569310
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/465
