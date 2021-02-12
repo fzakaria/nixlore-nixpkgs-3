@@ -1,15 +1,15 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jetbrains IDEs don't use user cursor theme
-Date: Mon, 25 Jan 2021 10:23:18 +0000
-Message-ID: <50344.closed.1611570198@nixpkgs.nixlore.dev>
-In-Reply-To: <50344@nixpkgs.nixlore.dev>
-References: <50344@nixpkgs.nixlore.dev>
+Subject: Re: firefox enable content sandbox
+Date: Fri, 12 Feb 2021 05:36:18 +0000
+Message-ID: <50428.c777985582@nixpkgs.nixlore.dev>
+In-Reply-To: <50428@nixpkgs.nixlore.dev>
+References: <50428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50344
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50428#issuecomment-777985582
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
