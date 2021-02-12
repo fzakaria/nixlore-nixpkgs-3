@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace `command-not-found' with nix-index
-Date: Wed, 30 Dec 2020 08:45:05 +0000
-Message-ID: <39789.c752377276@nixpkgs.nixlore.dev>
-In-Reply-To: <39789@nixpkgs.nixlore.dev>
-References: <39789@nixpkgs.nixlore.dev>
+Subject: Re: datadog 5: dd-agent.service runs without enough privileges to get disk metrics
+Date: Fri, 12 Feb 2021 05:36:24 +0000
+Message-ID: <39811.c777985629@nixpkgs.nixlore.dev>
+In-Reply-To: <39811@nixpkgs.nixlore.dev>
+References: <39811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39789#issuecomment-752377276
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39811#issuecomment-777985629
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think this would be good, even with a 27MB database (since it can easily be disabled for minimal images). With a 270KB database, it's a no-brainer.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
