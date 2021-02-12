@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use Software Heritage as a fallback download location
-Date: Fri, 12 Feb 2021 05:36:05 +0000
-Message-ID: <53653.c777985480@nixpkgs.nixlore.dev>
-In-Reply-To: <53653@nixpkgs.nixlore.dev>
-References: <53653@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install Calico on Kubernetes
+Date: Fri, 12 Feb 2021 05:36:20 +0000
+Message-ID: <53601.c777985598@nixpkgs.nixlore.dev>
+In-Reply-To: <53601@nixpkgs.nixlore.dev>
+References: <53601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53653#issuecomment-777985480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53601#issuecomment-777985598
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
