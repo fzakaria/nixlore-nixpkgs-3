@@ -1,33 +1,23 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP agda: Add libraries semi-automatically from package-index
-Date: Fri, 12 Feb 2021 10:12:48 +0000
-Message-ID: <87903.c778104491@nixpkgs.nixlore.dev>
+Date: Fri, 12 Feb 2021 10:27:33 +0000
+Message-ID: <87903.c778111900@nixpkgs.nixlore.dev>
 In-Reply-To: <87903@nixpkgs.nixlore.dev>
 References: <87903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87903#issuecomment-778104491
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87903#issuecomment-778111900
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     * list of agda versions that the library works with
-> 
->     * list of dependencies including their version
+To be honest I'm not exactly sure what your points mean here but the things I have noticed are:
+1. Packages tend to only work with one specific version of their dependencies.
+2. There is a lag between e.g. standard-library updating and things that depend on standard-library updating. This is unavoidable.
+3. When Agda updates, everything will break
+4. I do not know of a single package with multiple dependencies, so have not considered dependency triangles or anything. Ideally the library maintainer would have found versions of libraries that work together.
 
-I think there are two points in the design space here:
+1 and 2 could be fixed by maintaining multiple versions of packages in nixpkgs. As far as I can tell (3) is unavoidable as Agda is tied into the haskell ecosystem.
 
-1. All libraries should be in sync and up to date with the latest Agda & dependency versions
-2. Every package can work with older versions of everything, but these versions need to be specified
-
-1. is more coherent, simpler, puts pressure on the ecosystem to always update, risks losing packages that aren't regularly maintained
-2. is more flexible, more complex, leaves the ecosystem in peace, harder to maintain
-
-My impression is that I've been pursuing 1., but you prefer 2.?
-
-One thing about 2. that is hard: It needs a dependency resolution mechanism. Assume you have a dependency triangle where A depends on B, B depends on C, and A also on C. Assume that some version of A needs a newer version of C than B can handle. Then this won't work in Agda because the module namespace is global. It's the same in Haskell. We would need to detect this and try to solve the constraints somehow. This is really complicated, and I believe nixpkgs is not the right place for that.
-
-It can be simplified by saying that a dependency cannot have a version range, but must have a definite version. (Possibly, a right open interval might do as well.) Then the above case would be simply rejected. But then a lot of cases that would compile are rejected because the version bounds need to be maintained. If we maintain the version bounds then that could work. Optionally we can apply pressure on the ecosystem to increase the bounds.
-
-So my impression is this can only work either with 1., or with 2. but really simple dependency version specifications.
+Also I'm not really trying to push any method of doing things, I've just had a mess around and found that the data above is the necessary information you need (at least if you are maintaining multiple versions of packages)
