@@ -1,16 +1,15 @@
-From: "Arnaudv6" <Arnaudv6@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: insanity: polkit depends on spidermonkey
-Date: Wed, 20 Jan 2021 16:03:46 +0000
-Message-ID: <8989.c763735418@nixpkgs.nixlore.dev>
-In-Reply-To: <8989@nixpkgs.nixlore.dev>
-References: <8989@nixpkgs.nixlore.dev>
+Subject: Re: `fetchgit` with `leaveDotGit = true` is still not completely deterministic
+Date: Sat, 13 Feb 2021 07:37:40 +0000
+Message-ID: <8567.c778577570@nixpkgs.nixlore.dev>
+In-Reply-To: <8567@nixpkgs.nixlore.dev>
+References: <8567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8989#issuecomment-763735418
-X-GitHub-Login: Arnaudv6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-778577570
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record
-https://gitlab.freedesktop.org/polkit/polkit/-/merge_requests/35
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
