@@ -1,22 +1,15 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add NVIDIA licenses
-Date: Thu, 11 Feb 2021 18:01:08 +0000
-Message-ID: <76233.rc574712668@nixpkgs.nixlore.dev>
-In-Reply-To: <76233.rc360863398@nixpkgs.nixlore.dev>
-References: <76233@nixpkgs.nixlore.dev> <76233.rc360863398@nixpkgs.nixlore.dev>
+Subject: Re: vscodium: Unable to find pkexec or kdesudo.
+Date: Sat, 13 Feb 2021 07:37:44 +0000
+Message-ID: <76526.c778577578@nixpkgs.nixlore.dev>
+In-Reply-To: <76526@nixpkgs.nixlore.dev>
+References: <76526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r574712668
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76526#issuecomment-778577578
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-> @@ -214,7 +214,6 @@ stdenv.mkDerivation rec {
->      description = "A compiler for NVIDIA GPUs, math libraries, and tools";
->      homepage = "https://developer.nvidia.com/cuda-toolkit";
->      platforms = [ "x86_64-linux" ];
-> -    license = licenses.unfree;
-
-@danieldk, no, but here’s the email trail: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r481478321
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
