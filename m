@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rapgru" <rapgru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afterburn: init at 4.6.0
-Date: Thu, 21 Jan 2021 15:06:19 +0000
-Message-ID: <68680.merged.1611241579@nixpkgs.nixlore.dev>
-In-Reply-To: <68680@nixpkgs.nixlore.dev>
-References: <68680@nixpkgs.nixlore.dev>
+Subject: Re: Oh My Fish for Fish shell
+Date: Sat, 13 Feb 2021 13:17:26 +0000
+Message-ID: <68886.c778617971@nixpkgs.nixlore.dev>
+In-Reply-To: <68886@nixpkgs.nixlore.dev>
+References: <68886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68680
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68886#issuecomment-778617971
+X-GitHub-Login: rapgru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 126fb3c888239399a195186321f225b249d9dba2.
+@AndersonTorres 
+Any news on this?
