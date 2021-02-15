@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC 55 - Remove inactive Nixpkgs committers
-Date: Fri, 12 Feb 2021 00:28:19 +0000
-Message-ID: <88867.c777886805@nixpkgs.nixlore.dev>
-In-Reply-To: <88867@nixpkgs.nixlore.dev>
-References: <88867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Mon, 15 Feb 2021 18:19:31 +0000
+Message-ID: <88767.c779385415@nixpkgs.nixlore.dev>
+In-Reply-To: <88767@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88867#issuecomment-777886805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#issuecomment-779385415
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you do less than one change per year, the pull request review workflow should also work well.
-
-Especially with the recent treewide changes please at least get an ofborg eval to avoid breaking eval on master.
+I think these packages should go under the gnome3 namespace. They are very closely related to gnome. And some already have plans to be moved to the gnome infrastructure, while others will probably be moved eventually
+.
+One option could be to make a `mobile` folder in desktops/gnome-3 and put them all in there.
