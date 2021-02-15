@@ -1,15 +1,20 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 77: go-1.4-bootstrap-20161024: 24 advisories
-Date: Mon, 15 Feb 2021 18:06:35 +0000
-Message-ID: <73643.closed.1613412395@nixpkgs.nixlore.dev>
-In-Reply-To: <73643@nixpkgs.nixlore.dev>
-References: <73643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drone-server: init
+Date: Mon, 15 Feb 2021 22:22:59 +0000
+Message-ID: <73971.c779473692@nixpkgs.nixlore.dev>
+In-Reply-To: <73971@nixpkgs.nixlore.dev>
+References: <73971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73643
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73971#issuecomment-779473692
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> > I also have drone-exec-runner packaged, so it works without docker: [https://github.com/Mic92/dotfiles/blob/master/nixos/eve/modules/drone.nix](https://github.com/Mic92/dotfiles/blob/master/nixos/eve/modules/drone.nix?rgh-link-date=2021-02-15T16%3A20%3A30Z)
+> 
+> I'm interested in packaging it for nixpkgs, as my first real contribution.
+> I can't see a license on your repo, can I use your module as a base for a PR?
+
+There you go: https://github.com/Mic92/dotfiles/blob/master/LICENSE.md
