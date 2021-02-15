@@ -1,15 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minecraft-server: add fifo controll and stop warning
-Date: Sun, 07 Feb 2021 08:32:25 +0000
-Message-ID: <88432.closed.1612686745@nixpkgs.nixlore.dev>
-In-Reply-To: <88432@nixpkgs.nixlore.dev>
-References: <88432@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 84: go-1.4-bootstrap-20161024: 25 advisories
+Date: Mon, 15 Feb 2021 18:06:35 +0000
+Message-ID: <88315.closed.1613412395@nixpkgs.nixlore.dev>
+In-Reply-To: <88315@nixpkgs.nixlore.dev>
+References: <88315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88432
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88315
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
