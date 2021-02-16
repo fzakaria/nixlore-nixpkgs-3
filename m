@@ -1,17 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cryptomator: init at 1.5.13
-Date: Tue, 16 Feb 2021 09:31:47 +0000
-Message-ID: <83434.c779706337@nixpkgs.nixlore.dev>
+Date: Tue, 16 Feb 2021 09:39:14 +0000
+Message-ID: <83434.c779711053@nixpkgs.nixlore.dev>
 In-Reply-To: <83434@nixpkgs.nixlore.dev>
 References: <83434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#issuecomment-779706337
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#issuecomment-779711053
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, they will end up on the binary cache, but every nixos/nix system has a full checkout of nixpkgs lying around. even if they never use this package they would end up with some asset files they can't get rid of.
-
-from somewhere else, maybe via fetchurl? then we would just have a link inside the nix expression. Question is, if there is a stable url available for these images. In the best case they would be part of the source itself, so maybe this should be fixed in their source repo?
+I agree with @Lassulus - This stuff does not belong into nixpkgs! Adding images to nixpkgs results in thousand of nix installations being spammed with unnecessary crap! Don't do this!
