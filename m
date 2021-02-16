@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sourcehut: include module
-Date: Sun, 14 Feb 2021 23:26:52 +0000
-Message-ID: <65109.c778860128@nixpkgs.nixlore.dev>
-In-Reply-To: <65109@nixpkgs.nixlore.dev>
-References: <65109@nixpkgs.nixlore.dev>
+Subject: Re: Updated Realtek wifi codes (rtlwifi_new-extended)
+Date: Tue, 16 Feb 2021 10:18:23 +0000
+Message-ID: <65435.closed.1613470703@nixpkgs.nixlore.dev>
+In-Reply-To: <65435@nixpkgs.nixlore.dev>
+References: <65435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109#issuecomment-778860128
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65435
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A new PR, I won't be able to review it since as stated above I don't use all the services anyway.
+Closed.
