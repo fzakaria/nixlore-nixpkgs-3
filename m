@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rapgru" <rapgru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Afterburn module
-Date: Sun, 14 Feb 2021 14:25:47 +0000
-Message-ID: <68702.c778785251@nixpkgs.nixlore.dev>
-In-Reply-To: <68702@nixpkgs.nixlore.dev>
-References: <68702@nixpkgs.nixlore.dev>
+Subject: Re: Oh My Fish for Fish shell
+Date: Tue, 16 Feb 2021 07:16:15 +0000
+Message-ID: <68886.c779638908@nixpkgs.nixlore.dev>
+In-Reply-To: <68886@nixpkgs.nixlore.dev>
+References: <68886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68702#issuecomment-778785251
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68886#issuecomment-779638908
+X-GitHub-Login: rapgru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp can you rebase this to latest master (which includes the `afterburn` package)?
+@AndersonTorres Isn't this issue about oh-my-**fish** instead of **zsh**?
