@@ -1,12 +1,12 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cryptomator: init at 1.5.13
-Date: Tue, 16 Feb 2021 11:07:01 +0000
-Message-ID: <83434.rc576739188@nixpkgs.nixlore.dev>
+Date: Tue, 16 Feb 2021 11:13:43 +0000
+Message-ID: <83434.rc576743275@nixpkgs.nixlore.dev>
 In-Reply-To: <83434.patch.3446cf39b4d0@nixpkgs.nixlore.dev>
 References: <83434@nixpkgs.nixlore.dev> <83434.patch.3446cf39b4d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#discussion_r576739188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#discussion_r576743275
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
 > @@ -0,0 +1,113 @@
 > [...]
-> +    install -Dm644 "${./org.cryptomator.Cryptomator.png}" "$out/share/icons/hicolor/512x512/apps/org.cryptomator.Cryptomator.png"
-> +  '';
 > +
-> +  nativeBuildInputs = [ autoPatchelfHook maven makeWrapper wrapGAppsHook ];
-> +  buildInputs = [ fuse packer openjdk glib ];
+> +    chmod +x $out/usr/share/cryptomator/cryptomator
+> +    ln -s $out/usr/share/cryptomator/cryptomator $out/bin/cryptomator
 > +
-> +  meta = with lib; {
-> +    description = "Free client-side encryption for your cloud files.";
+> +    wrapProgram "$out/usr/share/cryptomator/cryptomator" \
+> +     --prefix PATH : "$out/usr/share/cryptomator/libs/:${lib.makeBinPath [ openjdk glib ]}" \
+> +     --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fuse ]}" \
+> +     --set JAVA_HOME "$openjdk"
 
-Should "Not have a period at the end." (s. https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes).
+Does `"$openjdk"` even work here (quoted and `$openjdk` normally shouldn't be set though I'm not familiar with our Java abstractions). Maybe this was supposed to be `${openjdk}`.
+
+Also: I'd expect that OpenJDK is only a build-time dependency and the JRE is enough during run-time but in this case I wouldn't object to using OpenJDK, at least for now (seems like packaging this was already painful enough).
