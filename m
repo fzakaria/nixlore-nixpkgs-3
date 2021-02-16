@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/languagetool-http: added services.languageToolHttp option
-Date: Thu, 11 Feb 2021 15:38:50 +0000
-Message-ID: <84115.rc574601854@nixpkgs.nixlore.dev>
-In-Reply-To: <84115.patch.bcd463ce85cf@nixpkgs.nixlore.dev>
-References: <84115@nixpkgs.nixlore.dev> <84115.patch.bcd463ce85cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala-runners: init at 0c0b369
+Date: Tue, 16 Feb 2021 00:26:16 +0000
+Message-ID: <84068.rc576481836@nixpkgs.nixlore.dev>
+In-Reply-To: <84068.rc531473439@nixpkgs.nixlore.dev>
+References: <84068@nixpkgs.nixlore.dev> <84068.rc531473439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84115#discussion_r574601854
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84068#discussion_r576481836
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/languagetool.nix b/nixos/modules/services/web-apps/languagetool.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +      # };
-> +      systemd.services.languagetool-http = {
-> +        wantedBy = [ "multi-user.target" ];
-> +        serviceConfig.ExecStart = 
-> +          "${pkgs.languagetool}/bin/languagetool-http-server ${cli.toGNUCommandLineShell {} cfg.args}";
-> +      };
-> +    };
-> +}
+> diff --git a/pkgs/development/compilers/scala-runners/default.nix b/pkgs/development/compilers/scala-runners/default.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, fetchFromGitHub, jre, coursier }:
+> +
+> +let 
+> +  name = "scala-runners";
+> +  owner = "dwijnand";
+> +in stdenv.mkDerivation {
+> +  inherit name;
 
-Missing final new line.
+@hrhino the convention I follow and I think is the best way to deal is
+```
+pname = "<name of software>";
+version = "unstable-${date of the commit in the format YYYY-MM-DD}";
+```
