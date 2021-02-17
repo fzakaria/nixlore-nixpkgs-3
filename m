@@ -1,46 +1,34 @@
-From: "tw" <tw@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add support for darwin to jetbrains jdk
-Date: Tue, 16 Feb 2021 22:14:10 +0000
-Message-ID: <84263.c780152099@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 00:09:20 +0000
+Message-ID: <84263.c780199691@nixpkgs.nixlore.dev>
 In-Reply-To: <84263@nixpkgs.nixlore.dev>
 References: <84263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84263#issuecomment-780152099
-X-GitHub-Login: tw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84263#issuecomment-780199691
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edwtjo @petabyteboy apologies for the notification, do either of you have any interest in fixing this?
+For most packages there are only a few differences between the darwin build and the linux build. In these case, `lib.optionals stdenv.isDarwin` is used to add additional buildInputs only for the darwin build.
 
-I'm happy to try and help if I can, I've actually played around with this locally (very new to Nix) and managed to clobber something together, although it could definitely be better (I didn't worry about getting the same version for example).
+I haven't seen many packages where the darwin build is entirely different, but specifically for jetbrain this will probably be the case. Of course the best solution would be to fix the source-built Jetbrains.jdk on darwin, but I don't have a Mac and I don't have the motivation to put this much time into support for a proprietary operating system that's against my core values in a lot of cases and that I don't use.
 
-Primarily I'd love some advice on how to do the Darwin specific stuff, I saw other packages using a `darwin.nix` file
+So in this case someone(tm) should probably revive the old prebuilt jetbrains.jdk packaging just for darwin (or use the expression from the first post of this issue). The `if stdenv.isDarwin then ... else ...` pattern could be used in `pkgs/top-level/all-packages.nix` to point `jetbrains.jdk` to a different derivation, something like this:
 
 ```
-  src =
-    if stdenv.isDarwin then
-      fetchurl {
-        url = "https://bintray.com/jetbrains/intellij-jbr/download_file?file_path=jbrsdk-11_0_10-osx-x64-b1341.2.tar.gz";
-        sha256 = "0x9nhjb6dnj8v63l9lkd1nb4w7gfkyz446bsjcazpfqmwayd0hpz";
-      }
-    else
-      fetchFromGitHub {
-        owner = "JetBrains";
-        repo = "JetBrainsRuntime";
-        rev = "jb${lib.replaceStrings ["."] ["_"] version}";
-        sha256 = "1gxqi6dkyriv9j29ppan638w1ns2g9m4q1sq7arf9kwqr05zim90";
-      };
-  installPhase =
-    if stdenv.isDarwin then ''
-      mkdir -p $out
-      mv Contents/Home/* $out
-      ''
-    else
-      oldAttrs.installPhase;
+
+  jetbrains = (recurseIntoAttrs (callPackages ../applications/editors/jetbrains {
+    [...]
+    jdk = jetbrains.jdk;
+  }) // {
+    jdk-sourcebuilt = callPackage ../development/compilers/jetbrains-jdk {  };
+    jdk-prebuilt = callPackage ../development/compilers/jetbrains-jdk/prebuilt.nix {  };
+    jdk = if stdenv.isDarwin then jetbrains.jdk-prebuilt else jetbrains.jdk-sourcebuilt;
+  });
+
 ```
 
-Let me know your thoughts - if either are open to fixing it that's great, if you don't have time but are willing to help me a little I'm happy to do it!
-
-Thanks for your contributions already ❤️
+I don't think naming the file `darwin.nix` would make a lot of sense in this case, because the prebuilt packaging will look a lot like it would on Linux, and it could even support Linux in addition to the source-built jdk.
