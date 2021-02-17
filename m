@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android studio freezes after fresh install
-Date: Mon, 18 Jan 2021 14:54:57 +0000
-Message-ID: <62389.closed.1610981697@nixpkgs.nixlore.dev>
-In-Reply-To: <62389@nixpkgs.nixlore.dev>
-References: <62389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mlmmj: add more list headers
+Date: Wed, 17 Feb 2021 15:59:06 +0000
+Message-ID: <62160.merged.1613577546@nixpkgs.nixlore.dev>
+In-Reply-To: <62160@nixpkgs.nixlore.dev>
+References: <62160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62389
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62160
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7596e7a495b75af455575474f733013149109558.
