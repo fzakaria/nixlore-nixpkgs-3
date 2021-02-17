@@ -1,27 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "matt-snider" <matt-snider@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: init at 1.5.13
-Date: Tue, 16 Feb 2021 21:05:59 +0000
-Message-ID: <83434.rc577137829@nixpkgs.nixlore.dev>
-In-Reply-To: <83434.rc576745851@nixpkgs.nixlore.dev>
-References: <83434@nixpkgs.nixlore.dev> <83434.rc576745851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etesync-dav: init module
+Date: Wed, 17 Feb 2021 09:46:19 +0000
+Message-ID: <83479.c780434335@nixpkgs.nixlore.dev>
+In-Reply-To: <83479@nixpkgs.nixlore.dev>
+References: <83479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#discussion_r577137829
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83479#issuecomment-780434335
+X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/usr/share/cryptomator/libs/
-> +    mkdir -p $out/bin/
-> +
-> +    cp buildkit/target/libs/* buildkit/target/linux-libs/* $out/usr/share/cryptomator/libs/
-> +
-> +    cat > $out/usr/share/cryptomator/cryptomator <<EOF
-> +    #!/usr/bin/env sh
+@aanderse Hey thanks for staying on this. Now I'm the one who's sorry for the slow response! I rebased and fixed the conflict
 
-Not needed anymore with `makeWrapper`
+Congrats on the move :-)
