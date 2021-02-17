@@ -1,15 +1,25 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Cryptomator
-Date: Tue, 16 Feb 2021 21:10:36 +0000
-Message-ID: <75684.c780119992@nixpkgs.nixlore.dev>
-In-Reply-To: <75684@nixpkgs.nixlore.dev>
-References: <75684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libspnav: init at 2.3.0
+Date: Wed, 17 Feb 2021 14:07:57 +0000
+Message-ID: <75866.rc577638523@nixpkgs.nixlore.dev>
+In-Reply-To: <75866.patch.455cb9f91384@nixpkgs.nixlore.dev>
+References: <75866@nixpkgs.nixlore.dev> <75866.patch.455cb9f91384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75684#issuecomment-780119992
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75866#discussion_r577638523
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's first get it merged for linux, we can then base on that and check if we can get darwin working too.
+> diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+> @@ -1,7 +1,8 @@
+>  { lib, mkDerivation, fetchFromGitHub, fetchpatch, cmake, ninja, coin3d,
+>  xercesc, ode, eigen, qtbase, qttools, qtwebengine, qtxmlpatterns, wrapQtAppsHook,
+>  opencascade-occt, gts, hdf5, vtk, medfile, zlib, python3Packages, swig,
+> -gfortran, libXmu, soqt, libf2c, libGLU, makeWrapper, pkg-config, mpi ? null }:
+> +gfortran, libXmu, soqt, libf2c, libGLU, makeWrapper, pkg-config, mpi ? null,
+
+```suggestion
+gfortran, libXmu, soqt, libf2c, libGLU, makeWrapper, pkg-config, mpi,
+```
