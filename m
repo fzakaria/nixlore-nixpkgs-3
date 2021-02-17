@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs pulls in mailutils, mariadb-connector and openssl-dev
-Date: Wed, 10 Feb 2021 22:04:25 +0000
-Message-ID: <83865.closed.1612994665@nixpkgs.nixlore.dev>
-In-Reply-To: <83865@nixpkgs.nixlore.dev>
-References: <83865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sanoid: fix sanoid.conf generation
+Date: Wed, 17 Feb 2021 15:09:41 +0000
+Message-ID: <83904.c780621196@nixpkgs.nixlore.dev>
+In-Reply-To: <83904@nixpkgs.nixlore.dev>
+References: <83904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83865
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83904#issuecomment-780621196
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebase and fix merge conflict due to the rename `nixos/doc/manual/release-notes/rl-21{03 => 05}.xml` in cfed3b8b226dfd103f1942c55ffa664178832c29
