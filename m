@@ -1,12 +1,12 @@
 From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xdg-desktop-portal-wlr: init at 0.1.0
-Date: Wed, 17 Feb 2021 15:13:19 +0000
-Message-ID: <83485.rc577693291@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 15:14:59 +0000
+Message-ID: <83485.rc577694721@nixpkgs.nixlore.dev>
 In-Reply-To: <83485.rc575925096@nixpkgs.nixlore.dev>
 References: <83485@nixpkgs.nixlore.dev> <83485.rc575925096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83485#discussion_r577693291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83485#discussion_r577694721
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ meson ninja pkgconfig wayland-protocols ];
 > +  buildInputs = [ pipewire wayland elogind systemd libdrm ];
 
-That's true, good catch! You can even see it [here](https://github.com/emersion/xdg-desktop-portal-wlr/blob/cf3e02695e3d54de142b7b1b9740fb2776be1fc4/include/xdpw.h#L5-L11), I'll try to keep that in mind in my next PRs
+That begs the question: is nix on non-systemd Linux distributions supported? Should with have an argument `withSystemd ? true` so that you can use it outside of NixOS and systemd distros?
