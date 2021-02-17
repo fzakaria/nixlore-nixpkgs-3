@@ -1,13 +1,13 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add NVIDIA licenses
-Date: Wed, 17 Feb 2021 00:51:28 +0000
-Message-ID: <76233.rc577244439@nixpkgs.nixlore.dev>
+Date: Wed, 17 Feb 2021 06:30:59 +0000
+Message-ID: <76233.rc577356455@nixpkgs.nixlore.dev>
 In-Reply-To: <76233.rc360863426@nixpkgs.nixlore.dev>
 References: <76233@nixpkgs.nixlore.dev> <76233.rc360863426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r577244439
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r577356455
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      homepage = "https://developer.nvidia.com/cudnn";
 > -    license = licenses.unfree;
 
-Does conda have a special exception from NVIDIA? Their binary patching is every bit as intrusive as what we'd be doing: https://docs.conda.io/projects/conda-build/en/latest/resources/make-relocatable.html#making-packages-relocatable
-If they're redistributing patchelf'd binaries, I see no reason why we can't.
+This is what I found https://github.com/conda-forge/cudatoolkit-feedstock/issues/15#issuecomment-717563755
