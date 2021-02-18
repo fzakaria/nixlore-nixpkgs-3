@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lvm2: cleanup & fix eval error when systemd=null
-Date: Tue, 09 Feb 2021 16:08:33 +0000
-Message-ID: <62660.c776053427@nixpkgs.nixlore.dev>
-In-Reply-To: <62660@nixpkgs.nixlore.dev>
-References: <62660@nixpkgs.nixlore.dev>
+Subject: Re: nixos containers: containers/*/var/empty not removable, even by root
+Date: Thu, 18 Feb 2021 13:08:40 +0000
+Message-ID: <63028.c781331749@nixpkgs.nixlore.dev>
+In-Reply-To: <63028@nixpkgs.nixlore.dev>
+References: <63028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62660#issuecomment-776053427
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63028#issuecomment-781331749
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 I used it for a minimal Linux appliance that needed LVM2 but not systemd et al, so this was really part of a larger patch set that sought to allow stuff to be built without "unnecessary" (for my purposes) deps.  A version that supports static linking sounds great.
+Still an issue
