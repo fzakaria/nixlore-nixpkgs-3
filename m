@@ -1,15 +1,15 @@
-From: "wirew0rm" <wirew0rm@users.noreply.github.com>
+From: "jul1u5" <jul1u5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNU radio 3.8 update meta issue
-Date: Mon, 15 Feb 2021 23:14:43 +0000
-Message-ID: <82263.c779488386@nixpkgs.nixlore.dev>
-In-Reply-To: <82263@nixpkgs.nixlore.dev>
-References: <82263@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.shellFor with hoogle enabled fails with null dependencies
+Date: Thu, 18 Feb 2021 13:37:07 +0000
+Message-ID: <82245.c781348815@nixpkgs.nixlore.dev>
+In-Reply-To: <82245@nixpkgs.nixlore.dev>
+References: <82245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82263#issuecomment-779488386
-X-GitHub-Login: wirew0rm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82245#issuecomment-781348815
+X-GitHub-Login: jul1u5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah yes, that looks familiar, that's where I'm stuck, too. I'll try to merge my branch with yours and add try to find out if i can get further with it if I find the time this week.
+I have also encountered the same issue. Are there any workarounds?
