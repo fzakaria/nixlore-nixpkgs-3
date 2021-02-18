@@ -1,29 +1,73 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-desktop-portal-wlr: init at 0.1.0
-Date: Thu, 18 Feb 2021 08:33:48 +0000
-Message-ID: <83485.rc578223200@nixpkgs.nixlore.dev>
-In-Reply-To: <83485.rc575925096@nixpkgs.nixlore.dev>
-References: <83485@nixpkgs.nixlore.dev> <83485.rc575925096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptomator: init at 1.5.13
+Date: Thu, 18 Feb 2021 11:21:55 +0000
+Message-ID: <83434.c781274576@nixpkgs.nixlore.dev>
+In-Reply-To: <83434@nixpkgs.nixlore.dev>
+References: <83434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83485#discussion_r578223200
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#issuecomment-781274576
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix b/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    owner = "emersion";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "12k92h9dmn1fyn8nzxk69cyv0gnb7g9gj7a66mw5dcl5zqnl07nc";
-> +  };
-> +
-> +  nativeBuildInputs = [ meson ninja pkgconfig wayland-protocols ];
-> +  buildInputs = [ pipewire wayland elogind systemd libdrm ];
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-> is nix on non-systemd Linux distributions supported?
+Result of `nixpkgs-review pr 83434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Nix is used by people on other distros that don't have systems. For example with home-manager. So it can be a consideration to have. If it's too much work I wouldn't hold the package back just for that. People on other systems are probably more likely to install xdg-desktop-portal-wlr using their system package manager instead.
+1 package built:
+
+- cryptomator
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+cryptomator:
+
+An avoidable string conversion got detected: `    rev = "${version}";
+    rev = "${version}";`
+Please do not convert variables to a string without modifying them but use them directly instead.
+
+`gpl3` is a deprecated license, check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/security/cryptomator/default.nix:91:5:
+```
+   |
+91 |     license = licenses.gpl3;
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/tools/security/cryptomator/default.nix:56:3:
+```
+   |
+56 |   buildPhase = ''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/security/cryptomator/default.nix:61:3:
+```
+   |
+61 |   installPhase = ''
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md
+Unused argument: `fetchurl`.
+Near pkgs/tools/security/cryptomator/default.nix:1:16:
+```
+  |
+1 | { lib, stdenv, fetchurl, fetchFromGitHub
+  |                ^
+```
+Unused argument: `makeDesktopItem`.
+Near pkgs/tools/security/cryptomator/default.nix:3:3:
+```
+  |
+3 | , makeDesktopItem
+  |   ^
+```
