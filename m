@@ -1,15 +1,15 @@
-From: "xunam" <xunam@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sway 1.1 and swaybg
-Date: Mon, 18 Jan 2021 16:19:38 +0000
-Message-ID: <60434.c762348785@nixpkgs.nixlore.dev>
-In-Reply-To: <60434@nixpkgs.nixlore.dev>
-References: <60434@nixpkgs.nixlore.dev>
+Subject: Re: Delete systemConfig kernel parameter?
+Date: Thu, 18 Feb 2021 03:28:13 +0000
+Message-ID: <60184.c781022009@nixpkgs.nixlore.dev>
+In-Reply-To: <60184@nixpkgs.nixlore.dev>
+References: <60184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60434#issuecomment-762348785
-X-GitHub-Login: xunam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60184#issuecomment-781022009
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I certainly do not have any concern with this solution. This seems to be the best way to fix the PATH leakage issue while keeping the link to `swaybg` explicit.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
