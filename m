@@ -1,40 +1,20 @@
-From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
+From: "LucaFulchir" <LucaFulchir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNS: regular problems again (unknown/captive APs)
-Date: Sun, 14 Feb 2021 16:31:14 +0000
-Message-ID: <63754.c778802042@nixpkgs.nixlore.dev>
-In-Reply-To: <63754@nixpkgs.nixlore.dev>
-References: <63754@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 support
+Date: Sun, 21 Feb 2021 17:48:12 +0000
+Message-ID: <63720.c782896255@nixpkgs.nixlore.dev>
+In-Reply-To: <63720@nixpkgs.nixlore.dev>
+References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63754#issuecomment-778802042
-X-GitHub-Login: M-Gregoire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-782896255
+X-GitHub-Login: LucaFulchir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue, neither Firefox, Thunderbird or any application can do DNS resolution upon startup (but https://1.1.1.1 can be accessed).
+I can boot from usb easily enough, but only if I maintain MBR partitioning.  
+...which is bad for me since I wanted to use two 4TB drives for NAS and other stuff, and MBR only supports 2TB max.
 
-`dig` successfully resolves any DNS and restarting Firefox (or any other app) is enough to make DNS works, which means I have to manually restart every application that need internet upon startup, which is quite cumbersome.
+Details on what I tried to convert MBR->GPT: https://discourse.nixos.org/t/rpi4-usb-boot-gpt/11440
 
-I use:
-```
-  networking.useNetworkd = true;
-  networking.dhcpcd.enable = false;
-  networking.useDHCP = false;
-
-  services.resolved.enable = true;
-  services.resolved.dnssec="false";
-  networking.resolvconf.dnsExtensionMechanism = false;
-```
-
-But the content of `/etc/resolv.conf` is still:
-```
-nameserver 127.0.0.53
-options edns0 trust-ad
-```
-
-I wasn't able to find out where `edns0` comes from, even with `dnsExtensionMechanism` to `false.
-
-Disabling automatic did not work and isn't really an option as I use different DNS settings depending on the network I'm on.
-
-Any help would be greatly appreciated.
+Basically I think it reaches u-boot which does not find what it needs and tries network boot only. I have no experience on that unfortunately. Suggestions (should I open a different ticket?)?
