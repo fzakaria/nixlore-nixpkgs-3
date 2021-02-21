@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] make-tarball: also check for licenses & versions
-Date: Fri, 22 Jan 2021 02:22:44 +0000
-Message-ID: <43718.closed.1611282164@nixpkgs.nixlore.dev>
-In-Reply-To: <43718@nixpkgs.nixlore.dev>
-References: <43718@nixpkgs.nixlore.dev>
+Subject: Re: Add missing licenses
+Date: Sun, 21 Feb 2021 23:07:52 +0000
+Message-ID: <43716.c782945601@nixpkgs.nixlore.dev>
+In-Reply-To: <43716@nixpkgs.nixlore.dev>
+References: <43716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43718
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-782945601
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
