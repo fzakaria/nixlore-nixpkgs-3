@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ezyang" <ezyang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Haskell deps that use backpack get mangled
-Date: Sat, 13 Feb 2021 11:28:25 +0000
-Message-ID: <40128.c778603397@nixpkgs.nixlore.dev>
+Date: Sun, 21 Feb 2021 21:53:44 +0000
+Message-ID: <40128.c782933807@nixpkgs.nixlore.dev>
 In-Reply-To: <40128@nixpkgs.nixlore.dev>
 References: <40128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40128#issuecomment-778603397
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40128#issuecomment-782933807
+X-GitHub-Login: ezyang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+bump
