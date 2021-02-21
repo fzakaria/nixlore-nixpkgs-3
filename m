@@ -1,18 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/etc: sanitize /etc setup script
-Date: Fri, 08 Jan 2021 15:56:08 +0000
-Message-ID: <41276.c756832226@nixpkgs.nixlore.dev>
-In-Reply-To: <41276@nixpkgs.nixlore.dev>
-References: <41276@nixpkgs.nixlore.dev>
+Subject: Re: Add an option to set GRUB keyboard layout
+Date: Sun, 21 Feb 2021 17:22:10 +0000
+Message-ID: <41247.c782892382@nixpkgs.nixlore.dev>
+In-Reply-To: <41247@nixpkgs.nixlore.dev>
+References: <41247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41276#issuecomment-756832226
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41247#issuecomment-782892382
+X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you can use `toJSON` and pass the path to the derivation. In that case its probably clearer to rewrite this script in Python.
-
-I went ahead with the `jq` appoach: https://github.com/NixOS/nixpkgs/pull/108779
-doesn't look too ugly, but python would be better still ;-)
+Apparently only the terminal input `at_keyboard` module supports customized keyboard layouts. So it won't work for a lot of people. With my desktop and my usb keyboard I can't get it to work with my custom layout. This feature is probably too brittle in upstream grub to be properly integrated in NixOS.
