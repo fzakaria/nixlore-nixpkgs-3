@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Jiehong" <Jiehong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firenvim: use neovim within your browser
-Date: Mon, 22 Feb 2021 18:09:16 +0000
-Message-ID: <77633.c783565403@nixpkgs.nixlore.dev>
-In-Reply-To: <77633@nixpkgs.nixlore.dev>
-References: <77633@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild fails, when xserver.videoDrivers is set to [ "amdgpu-pro" ]
+Date: Mon, 22 Feb 2021 18:51:28 +0000
+Message-ID: <78031.c783593416@nixpkgs.nixlore.dev>
+In-Reply-To: <78031@nixpkgs.nixlore.dev>
+References: <78031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77633#issuecomment-783565403
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78031#issuecomment-783593416
+X-GitHub-Login: Jiehong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Version 4.0.1 is out, but supported kernels are 5.4 and 5.6: https://raw.githubusercontent.com/RadeonOpenCompute/ROCm/master/AMD_ROCm_Release_Notes_v4.0.pdf
 
-https://discourse.nixos.org/t/using-firenvim-neovim-embedded-in-firefox-in-nixos/11623/2
+Releases can now be seen in https://github.com/RadeonOpenCompute/ROCm/releases.
