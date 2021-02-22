@@ -1,15 +1,17 @@
-From: "Jiehong" <Jiehong@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails, when xserver.videoDrivers is set to [ "amdgpu-pro" ]
-Date: Sat, 20 Feb 2021 23:07:32 +0000
-Message-ID: <78031.c782763039@nixpkgs.nixlore.dev>
-In-Reply-To: <78031@nixpkgs.nixlore.dev>
-References: <78031@nixpkgs.nixlore.dev>
+Subject: Re: firenvim: use neovim within your browser
+Date: Mon, 22 Feb 2021 18:09:16 +0000
+Message-ID: <77633.c783565403@nixpkgs.nixlore.dev>
+In-Reply-To: <77633@nixpkgs.nixlore.dev>
+References: <77633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78031#issuecomment-782763039
-X-GitHub-Login: Jiehong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77633#issuecomment-783565403
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm this issue is still unresolved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/using-firenvim-neovim-embedded-in-firefox-in-nixos/11623/2
