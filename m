@@ -1,21 +1,21 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Haskell: to-do list of potentially out-dated overrides
-Date: Mon, 22 Feb 2021 00:21:11 +0000
-Message-ID: <86500.c782960076@nixpkgs.nixlore.dev>
+Date: Tue, 23 Feb 2021 08:52:44 +0000
+Message-ID: <86500.c784013706@nixpkgs.nixlore.dev>
 In-Reply-To: <86500@nixpkgs.nixlore.dev>
 References: <86500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86500#issuecomment-782960076
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86500#issuecomment-784013706
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Jake-Gillberg You can generate `megaparsec_8_0_0`  by adding a line to the following list:
+Stackage: `hnix-store-core`, which is in Nightly & LTS:
 
-https://github.com/NixOS/nixpkgs/blob/4dfe07dadac24ae00881b6ab808d8f3627340511/pkgs/development/haskell-modules/configuration-hackage2nix.yaml#L2705-L2726
+ `juhp` in https://github.com/commercialhaskell/stackage/issues/5872#issuecomment-783303809 
+> I have blocked the package now.
+> If you need action for LTS please open a separate issue for that as mentioned.
 
-If you send a PR to the `haskell-updates` branch adding this line and it is merged in, then the next time the re-generation script runs, it will create a `megaparsec_8_0_0` derivation for you.
-
-Please feel free to open up an issue or PR to further discuss this.
+So the situation is changed for the package and for the `hnix` stack. Over time it would go through the proper process of a graceful removal, and `hnix` infrastructure would scale back to Hackage. So all of our "guilty as charged" overrides would be cleaned over the nearest time.
