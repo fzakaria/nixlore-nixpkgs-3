@@ -1,15 +1,25 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/loolwsd: init - LibreOffice/Collabora Online
-Date: Tue, 23 Feb 2021 09:25:49 +0000
-Message-ID: <77383.c784031610@nixpkgs.nixlore.dev>
+Date: Tue, 23 Feb 2021 17:17:09 +0000
+Message-ID: <77383.c784362810@nixpkgs.nixlore.dev>
 In-Reply-To: <77383@nixpkgs.nixlore.dev>
 References: <77383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77383#issuecomment-784031610
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77383#issuecomment-784362810
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a simplified test without nextcloud. Sadly `loolforkit` now dumps core - https://gist.github.com/sorki/48997cb80f85b9f4bfde8dbc0e39e6fb which seems to be caused by the rebase. I've pushed a prior-rebase backup to https://github.com/otevrenamesta/nixpkgs/tree/lool-b to be able to bisect.
+I narrowed down my error further. The lool user cannot connect to the nix daemon to use `nix-store`. I was able to get the same error like this:
+```
+sudo -u lool bash
+nix-store --query --requisites /nix/store/8bcc24znygvjgxxhn1hxlag753w112ck-libreoffice-7.0.4.2/
+```
+which outputs:
+```
+error: --- Error ----------------------------------------------------- nix-store
+cannot open connection to remote store 'daemon': error: --- SysError -------------------------------------------------- nix-store
+reading from file: Connection reset by peer
+```
