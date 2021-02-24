@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildRustCrate` cannot handle dependency to two version of the same named crates
-Date: Sun, 14 Feb 2021 18:55:56 +0000
-Message-ID: <70270.c778823883@nixpkgs.nixlore.dev>
-In-Reply-To: <70270@nixpkgs.nixlore.dev>
-References: <70270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws: 1.75 > 2019.06.18
+Date: Wed, 24 Feb 2021 03:22:09 +0000
+Message-ID: <70337.merged.1614136929@nixpkgs.nixlore.dev>
+In-Reply-To: <70337@nixpkgs.nixlore.dev>
+References: <70337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70270#issuecomment-778823883
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70337
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Merged into master as ebe2a8b77ffb0e512a8168f1287e734a4f262196.
