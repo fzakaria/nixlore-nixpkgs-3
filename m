@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] StevenBlack-hosts: init at 2.5.52
-Date: Thu, 11 Feb 2021 15:18:53 +0000
-Message-ID: <80113.c777569259@nixpkgs.nixlore.dev>
-In-Reply-To: <80113@nixpkgs.nixlore.dev>
-References: <80113@nixpkgs.nixlore.dev>
+Subject: Re: pyplot not working in ipython
+Date: Wed, 24 Feb 2021 01:18:24 +0000
+Message-ID: <80147.c784659914@nixpkgs.nixlore.dev>
+In-Reply-To: <80147@nixpkgs.nixlore.dev>
+References: <80147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113#issuecomment-777569259
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80147#issuecomment-784659914
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/465
+Is there a recommended workaround for QT support in matplotlib?
