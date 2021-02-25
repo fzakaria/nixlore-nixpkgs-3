@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoneminder: Path Fix
-Date: Thu, 25 Feb 2021 01:13:41 +0000
-Message-ID: <83261.c785503137@nixpkgs.nixlore.dev>
-In-Reply-To: <83261@nixpkgs.nixlore.dev>
-References: <83261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptomator: init at 1.5.13
+Date: Thu, 25 Feb 2021 16:07:27 +0000
+Message-ID: <83434.c786014506@nixpkgs.nixlore.dev>
+In-Reply-To: <83434@nixpkgs.nixlore.dev>
+References: <83434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83261#issuecomment-785503137
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83434#issuecomment-786014506
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @peterhoeg What are you using instead?
-> 
-> Motioneye. I do have a module for this which I haven't upstreamed to nixpkgs yet.
-
-If you can, please do. It's what I had been looking into as well.
+Updated to 1.5.13
