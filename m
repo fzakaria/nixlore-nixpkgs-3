@@ -1,17 +1,19 @@
-From: "WizardUli" <WizardUli@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Theme is broken on several tabs of systemsettings5
-Date: Thu, 25 Feb 2021 10:41:52 +0000
-Message-ID: <79713.c785798211@nixpkgs.nixlore.dev>
+Date: Thu, 25 Feb 2021 17:40:29 +0000
+Message-ID: <79713.c786079499@nixpkgs.nixlore.dev>
 In-Reply-To: <79713@nixpkgs.nixlore.dev>
 References: <79713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79713#issuecomment-785798211
-X-GitHub-Login: WizardUli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79713#issuecomment-786079499
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you guys still seeing this? The only time I've seen anything remotely similar over these last few months, is in case of `nixos-rebuild switch` where plasma or qt versions have been changed. A reboot/logout always solved it.
+This appears to be totally fixed for me on `nixos-unstable`:
 
-Its still there and always has been since I've started using NixOS a ~month ago but I'm on nixos stable 20.09.
+![image](https://user-images.githubusercontent.com/26806/109193235-10748600-7790-11eb-8480-59e93bbc247f.png)
+
+I'll close the issue for now — please speak up if the issue still affects you on the latest `nixos-unstable`. Presumably, the fix should hit the next stable release in March, as well.
