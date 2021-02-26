@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Do not set DESTDIR in makeFlags
-Date: Sat, 20 Feb 2021 12:06:30 +0000
-Message-ID: <65718.c782615551@nixpkgs.nixlore.dev>
+Date: Fri, 26 Feb 2021 22:59:50 +0000
+Message-ID: <65718.c786939577@nixpkgs.nixlore.dev>
 In-Reply-To: <65718@nixpkgs.nixlore.dev>
 References: <65718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65718#issuecomment-782615551
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65718#issuecomment-786939577
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. Each expression needs to be evaluated separately so the labour can be divided.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/creating-my-first-package-i3-gnome-in-nixos/10474/4
