@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] systemd-bootchart
-Date: Tue, 23 Feb 2021 16:54:28 +0000
-Message-ID: <16902.c784346968@nixpkgs.nixlore.dev>
+Date: Fri, 26 Feb 2021 23:56:01 +0000
+Message-ID: <16902.c786955852@nixpkgs.nixlore.dev>
 In-Reply-To: <16902@nixpkgs.nixlore.dev>
 References: <16902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16902#issuecomment-784346968
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16902#issuecomment-786955852
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli : i did a simple rebase, but have not been able to generate a chart yet. I suspect I did not invoke systemd-bootchart correctly or in the right stage.
+@tomberek if you want to continue on this, feel free to open a new PR in favor of this one.
