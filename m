@@ -1,17 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wordpress: no option to add languages
-Date: Fri, 19 Feb 2021 22:36:25 +0000
-Message-ID: <75598.c782419537@nixpkgs.nixlore.dev>
-In-Reply-To: <75598@nixpkgs.nixlore.dev>
-References: <75598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libspnav: init at 2.3.0
+Date: Fri, 26 Feb 2021 16:00:33 +0000
+Message-ID: <75866.c786734749@nixpkgs.nixlore.dev>
+In-Reply-To: <75866@nixpkgs.nixlore.dev>
+References: <75866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75598#issuecomment-782419537
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75866#issuecomment-786734749
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got this as a somehow working solution, but currently no time to build it into an upstreamable version. Maybe somebody could do that for me, rr I could do it in a month or so.
-
-https://git.kloenk.dev/kloenk/nix/commit/?id=c285ee8b65702e94d2c5511ef285efe5c76d9671
+Thanks to everyone who helped review this!
