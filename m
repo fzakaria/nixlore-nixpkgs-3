@@ -1,15 +1,15 @@
-From: "musteresel" <musteresel@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluez doesn't build gatttool anymore
-Date: Thu, 29 Oct 2020 09:36:23 +0000
-Message-ID: <29542.c718550973@nixpkgs.nixlore.dev>
-In-Reply-To: <29542@nixpkgs.nixlore.dev>
-References: <29542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ld-wrapper: Use .dylib not .so on Darwin
+Date: Sat, 27 Feb 2021 14:00:29 +0000
+Message-ID: <29317.c787077316@nixpkgs.nixlore.dev>
+In-Reply-To: <29317@nixpkgs.nixlore.dev>
+References: <29317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29542#issuecomment-718550973
-X-GitHub-Login: musteresel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29317#issuecomment-787077316
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know this is an old issue, but is there any plan to build gatttool again? Or is it available somewhere else (another pkg in nixpkgs)?
+Is this still relevant on Big Sur?
