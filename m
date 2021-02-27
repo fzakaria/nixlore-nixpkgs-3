@@ -1,17 +1,15 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quassel: Start after its databases
-Date: Wed, 30 Dec 2020 00:40:40 +0000
-Message-ID: <9805.c752287628@nixpkgs.nixlore.dev>
-In-Reply-To: <9805@nixpkgs.nixlore.dev>
-References: <9805@nixpkgs.nixlore.dev>
+Subject: Re: Valid profile names for nixos-rebuild?
+Date: Sat, 27 Feb 2021 23:44:04 +0000
+Message-ID: <9800.c787204984@nixpkgs.nixlore.dev>
+In-Reply-To: <9800@nixpkgs.nixlore.dev>
+References: <9800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9805#issuecomment-752287628
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9800#issuecomment-787204984
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I set up Quassel with PostgreSQL, roughly along the lines of https://bugs.quassel-irc.org/projects/1/wiki/PostgreSQL (start postgres, create database account, configure quassel to use that account). It was all by hand though and I don't have the commands I used.
-
-Lately I've been using IRCCloud though, so Quassel is inactive.
+As mentioned in #114552 entering unsupported characters can even lead to a crash of the systemd-boot menu creation script
