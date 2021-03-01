@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zap fails to start
-Date: Thu, 18 Feb 2021 18:48:02 +0000
-Message-ID: <87106.closed.1613674082@nixpkgs.nixlore.dev>
-In-Reply-To: <87106@nixpkgs.nixlore.dev>
-References: <87106@nixpkgs.nixlore.dev>
+Subject: Re: gccemacs packaging
+Date: Mon, 01 Mar 2021 04:28:45 +0000
+Message-ID: <87400.c787627398@nixpkgs.nixlore.dev>
+In-Reply-To: <87400@nixpkgs.nixlore.dev>
+References: <87400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87106
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87400#issuecomment-787627398
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+At this point I've been happily using gccemacs in Nix for about a year, and with all the improvements to the community infra overlay and NUR I'd say this issue is in a good place packaging-wise, so I'll close it out.  Thanks everyone for the contributions and help!
