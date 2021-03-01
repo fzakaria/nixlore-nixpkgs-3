@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.03] KSystemLog crashes when launched from menu
-Date: Tue, 23 Feb 2021 22:24:14 +0000
-Message-ID: <80711.c784556681@nixpkgs.nixlore.dev>
-In-Reply-To: <80711@nixpkgs.nixlore.dev>
-References: <80711@nixpkgs.nixlore.dev>
+Subject: Re: NixOS is not overriding/specializing a systemd template unit file
+Date: Mon, 01 Mar 2021 19:29:39 +0000
+Message-ID: <80933.c788209864@nixpkgs.nixlore.dev>
+In-Reply-To: <80933@nixpkgs.nixlore.dev>
+References: <80933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80711#issuecomment-784556681
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80933#issuecomment-788209864
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/declaring-instances-of-a-generic-systemd-service-e-g-my-service-foo/11738/3
