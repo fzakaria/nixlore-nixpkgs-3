@@ -1,17 +1,29 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: exfat is marked as broken
-Date: Sat, 13 Feb 2021 16:44:03 +0000
-Message-ID: <53678.c778643379@nixpkgs.nixlore.dev>
-In-Reply-To: <53678@nixpkgs.nixlore.dev>
-References: <53678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update noweb (and icon-lang)
+Date: Wed, 03 Mar 2021 19:17:35 +0000
+Message-ID: <53734.rc586710245@nixpkgs.nixlore.dev>
+In-Reply-To: <53734.rc311746377@nixpkgs.nixlore.dev>
+References: <53734@nixpkgs.nixlore.dev> <53734.rc311746377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53678#issuecomment-778643379
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734#discussion_r586710245
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just got this error trying to upgrade the kernel from 5.4 to 5.10. I had to look it up on github to see that it's not necessary since 5.7: https://github.com/NixOS/nixpkgs/blob/9c213398b312e0f0bb9cdf05090fd20223a82ad0/pkgs/os-specific/linux/exfat/default.nix#L8-L11
-Maybe the error message could be improved somehow?
-Otherwise hopefully this comment will help other people running into the same issue.
+> diff --git a/pkgs/development/tools/literate-programming/noweb/default.nix b/pkgs/development/tools/literate-programming/noweb/default.nix
+> @@ -1,29 +1,74 @@
+> [...]
+> +    description = "A simple, extensible literate-programming tool";
+> +    homepage = https://www.cs.tufts.edu/~nr/noweb;
+> +    license = licenses.bsd2;
+> +    maintainers = with maintainers; [ yurrriq ];
+> +    platforms = with platforms; linux ++ darwin;
+>    };
+> -}
+> +}; in noweb // { passthru.pkgs = [ noweb.tex ]; }
+
+> Awesome! Thanks so much for all this feedback. I'll definitely add that pattern to my repertoire.
+
+Finally true :smile:
