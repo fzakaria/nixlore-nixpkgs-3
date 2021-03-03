@@ -1,21 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "shpinog" <shpinog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling OpenSSL 1.1 is broken on most platforms
-Date: Tue, 16 Feb 2021 09:50:38 +0000
-Message-ID: <82924.c779718183@nixpkgs.nixlore.dev>
-In-Reply-To: <82924@nixpkgs.nixlore.dev>
-References: <82924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mesa: restore OpenCL support.
+Date: Wed, 03 Mar 2021 14:18:20 +0000
+Message-ID: <82729.c789746358@nixpkgs.nixlore.dev>
+In-Reply-To: <82729@nixpkgs.nixlore.dev>
+References: <82729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82924#issuecomment-779718183
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82729#issuecomment-789746358
+X-GitHub-Login: shpinog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into this today.
-
-```ShellSession
-$ nix build .#pkgsCross.raspberryPi.spasm-ng
-```
-
-fails on macOS due to the perl dependency of openssl failing to cross-compile. Specifically, the patchPhase failed to apply patches.
+I also used the workaround above, but it doesn't work now. Unfortunately, rocm does not work on many platforms, as it requires hardware support for the processor.
