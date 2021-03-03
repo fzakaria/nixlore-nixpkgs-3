@@ -1,15 +1,21 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos system-activation: support activation scripts run in a user context
-Date: Mon, 15 Feb 2021 23:19:57 +0000
-Message-ID: <47842.c779489921@nixpkgs.nixlore.dev>
-In-Reply-To: <47842@nixpkgs.nixlore.dev>
-References: <47842@nixpkgs.nixlore.dev>
+Subject: Re: awscli reads in the environment's PYTHONPATH (it should ignore it to avoid issues when you have PYTHONPATH set inside a nix-shell)
+Date: Wed, 03 Mar 2021 08:23:59 +0000
+Message-ID: <47900.c789532397@nixpkgs.nixlore.dev>
+In-Reply-To: <47900@nixpkgs.nixlore.dev>
+References: <47900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47842#issuecomment-779489921
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47900#issuecomment-789532397
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests popping into existence: https://github.com/NixOS/nixpkgs/pull/113241
+Encountered this as well. I use this in my `buildInputs` (effectively same as the above wrapper thing):
+
+```nix
+(awscli2.overrideAttrs (old: {
+  makeWrapperArgs = (old.makeWrapperArgs or []) ++ ["--unset" "PYTHONPATH"];
+}))
+```
