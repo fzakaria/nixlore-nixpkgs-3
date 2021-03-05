@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd-bootchart
-Date: Fri, 26 Feb 2021 23:56:11 +0000
-Message-ID: <16902.closed.1614383771@nixpkgs.nixlore.dev>
-In-Reply-To: <16902@nixpkgs.nixlore.dev>
-References: <16902@nixpkgs.nixlore.dev>
+Subject: Re: Remove types.string
+Date: Fri, 05 Mar 2021 16:02:15 +0000
+Message-ID: <16750.c791512982@nixpkgs.nixlore.dev>
+In-Reply-To: <16750@nixpkgs.nixlore.dev>
+References: <16750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16902
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16750#issuecomment-791512982
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
