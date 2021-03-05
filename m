@@ -1,29 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update noweb (and icon-lang)
-Date: Wed, 03 Mar 2021 19:17:35 +0000
-Message-ID: <53734.rc586710245@nixpkgs.nixlore.dev>
-In-Reply-To: <53734.rc311746377@nixpkgs.nixlore.dev>
-References: <53734@nixpkgs.nixlore.dev> <53734.rc311746377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] WIP: Sign systemd boot EFI images for secure booting.
+Date: Fri, 05 Mar 2021 01:28:06 +0000
+Message-ID: <53901.c791075285@nixpkgs.nixlore.dev>
+In-Reply-To: <53901@nixpkgs.nixlore.dev>
+References: <53901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734#discussion_r586710245
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53901#issuecomment-791075285
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/literate-programming/noweb/default.nix b/pkgs/development/tools/literate-programming/noweb/default.nix
-> @@ -1,29 +1,74 @@
-> [...]
-> +    description = "A simple, extensible literate-programming tool";
-> +    homepage = https://www.cs.tufts.edu/~nr/noweb;
-> +    license = licenses.bsd2;
-> +    maintainers = with maintainers; [ yurrriq ];
-> +    platforms = with platforms; linux ++ darwin;
->    };
-> -}
-> +}; in noweb // { passthru.pkgs = [ noweb.tex ]; }
+WOW! I kinda wanted to have this and now it exists.
 
-> Awesome! Thanks so much for all this feedback. I'll definitely add that pattern to my repertoire.
-
-Finally true :smile:
+I don't think the security would suffer too much from the fact that files are re-signed on every `nixos-rebuild boot`, if the files are re-installed from the /nix/store every time. Then, if the system booted successfully with Secure Boot from the beginning, and the /nix/store wasn't tampered with, I don't think there's a chance someone untrusted could swap the bootloader. Quite the contrary, every rebuild will ensure the system is in bootable state and all the files are trusted.
