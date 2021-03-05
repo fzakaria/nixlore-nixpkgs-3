@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opening a shell with a python library should display a big warning
-Date: Tue, 26 Jan 2021 17:51:50 +0000
-Message-ID: <49396.c767716413@nixpkgs.nixlore.dev>
-In-Reply-To: <49396@nixpkgs.nixlore.dev>
-References: <49396@nixpkgs.nixlore.dev>
+Subject: Re: service.nextcloud.config.adminpassFile doesn't accept space-separated passwords
+Date: Fri, 05 Mar 2021 17:02:34 +0000
+Message-ID: <49487.c791551663@nixpkgs.nixlore.dev>
+In-Reply-To: <49487@nixpkgs.nixlore.dev>
+References: <49487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49396#issuecomment-767716413
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49487#issuecomment-791551663
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
