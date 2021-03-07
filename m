@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] plymouth: attempt to make flicker-free
-Date: Thu, 04 Mar 2021 23:32:31 +0000
-Message-ID: <84158.closed.1614900751@nixpkgs.nixlore.dev>
-In-Reply-To: <84158@nixpkgs.nixlore.dev>
-References: <84158@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request : pyLODE
+Date: Sun, 07 Mar 2021 14:36:20 +0000
+Message-ID: <84196.c792289087@nixpkgs.nixlore.dev>
+In-Reply-To: <84196@nixpkgs.nixlore.dev>
+References: <84196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84158
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84196#issuecomment-792289087
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged #95863
