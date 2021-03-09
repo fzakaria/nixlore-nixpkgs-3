@@ -1,15 +1,24 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "benpye" <benpye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issues starting gnome-keyring outside MATE or GNOME
-Date: Sat, 06 Feb 2021 14:45:56 +0000
-Message-ID: <61539.c774487970@nixpkgs.nixlore.dev>
-In-Reply-To: <61539@nixpkgs.nixlore.dev>
-References: <61539@nixpkgs.nixlore.dev>
+Subject: Re: unifi frequently gives errors on `nixos-rebuild switch`
+Date: Tue, 09 Mar 2021 09:16:17 +0000
+Message-ID: <61424.c793598943@nixpkgs.nixlore.dev>
+In-Reply-To: <61424@nixpkgs.nixlore.dev>
+References: <61424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61539#issuecomment-774487970
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61424#issuecomment-793598943
+X-GitHub-Login: benpye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Unfortunately I still see the following:
+
+```
+reloading the following units: var-lib-unifi-dl.mount, var-lib-unifi-lib.mount
+var-lib-unifi-dl.mount is not active, cannot reload.
+var-lib-unifi-lib.mount is not active, cannot reload.
+starting the following units: unifi.service
+```
+
+If I attempt to deploy again it does complete successfully however it would be great to resolve the issue properly.
