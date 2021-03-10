@@ -1,15 +1,17 @@
-From: "Fedcomp" <Fedcomp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Which package provides file "foo"
-Date: Fri, 12 Feb 2021 15:53:20 +0000
-Message-ID: <1751.c778277008@nixpkgs.nixlore.dev>
+Date: Wed, 10 Mar 2021 16:49:30 +0000
+Message-ID: <1751.c795723177@nixpkgs.nixlore.dev>
 In-Reply-To: <1751@nixpkgs.nixlore.dev>
 References: <1751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1751#issuecomment-778277008
-X-GitHub-Login: Fedcomp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1751#issuecomment-795723177
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@attila-lendvai just solved it, use `gitFull` instead of `git` in `/etc/nixos/configuration.nix` `environment.systemPackages = with pkgs; [ ... ]`
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-find-which-package-holds-an-arbitrary-program-executable/11890/1
