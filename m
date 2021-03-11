@@ -1,15 +1,15 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Expose more features in the dnscrypt-proxy module
-Date: Sun, 07 Feb 2021 16:20:01 +0000
-Message-ID: <41022.closed.1612714801@nixpkgs.nixlore.dev>
-In-Reply-To: <41022@nixpkgs.nixlore.dev>
-References: <41022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hledger: initial web/api services
+Date: Thu, 11 Mar 2021 07:54:31 +0000
+Message-ID: <40777.c796542422@nixpkgs.nixlore.dev>
+In-Reply-To: <40777@nixpkgs.nixlore.dev>
+References: <40777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41022
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40777#issuecomment-796542422
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm closing because no one raised any interest for months.
