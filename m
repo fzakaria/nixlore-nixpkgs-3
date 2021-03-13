@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtklp: init at 1.3.4
-Date: Sat, 06 Mar 2021 09:19:54 +0000
-Message-ID: <82249.merged.1615022394@nixpkgs.nixlore.dev>
-In-Reply-To: <82249@nixpkgs.nixlore.dev>
-References: <82249@nixpkgs.nixlore.dev>
+Subject: Re: GNU radio 3.8 update meta issue
+Date: Sat, 13 Mar 2021 15:16:03 +0000
+Message-ID: <82263.c798494761@nixpkgs.nixlore.dev>
+In-Reply-To: <82263@nixpkgs.nixlore.dev>
+References: <82263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82263#issuecomment-798494761
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d0cd06d37a34ff16b72ba15a8598dddf06c9a9e.
+https://github.com/NixOS/nixpkgs/pull/106599 will close this. The codec2 issue is not critical and most of the issues discussed above are fixed.
