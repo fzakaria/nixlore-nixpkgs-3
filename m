@@ -1,24 +1,15 @@
-From: "worldofgeese" <worldofgeese@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Starting postgresql demands that `/run/postgresql` exists
-Date: Wed, 10 Mar 2021 14:56:14 +0000
-Message-ID: <83770.c795549487@nixpkgs.nixlore.dev>
-In-Reply-To: <83770@nixpkgs.nixlore.dev>
-References: <83770@nixpkgs.nixlore.dev>
+Subject: Re: General infrastructure for packaging Python packages that use PyO3 / maturin to build native Rust extensions
+Date: Sat, 13 Mar 2021 16:25:01 +0000
+Message-ID: <83614.c798586176@nixpkgs.nixlore.dev>
+In-Reply-To: <83614@nixpkgs.nixlore.dev>
+References: <83614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83770#issuecomment-795549487
-X-GitHub-Login: worldofgeese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83614#issuecomment-798586176
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the declarative solution I'm using as a stopgap:
-```
-  # Ensure postgres can create a lockfile where it expects
-  system.activationScripts = {
-      postgresqlMkdir = {
-        text = "mkdir -p /run/postgresql && chmod o+w /run/postgresql";
-        deps = [];
-      };
-   };
-```
+Closing this as done.
