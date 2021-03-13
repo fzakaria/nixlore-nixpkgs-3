@@ -1,12 +1,12 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitqlient: init at 1.1.0
-Date: Sat, 13 Mar 2021 11:16:42 +0000
-Message-ID: <86706.rc593738033@nixpkgs.nixlore.dev>
+Date: Sat, 13 Mar 2021 11:25:08 +0000
+Message-ID: <86706.rc593738893@nixpkgs.nixlore.dev>
 In-Reply-To: <86706.rc419525441@nixpkgs.nixlore.dev>
 References: <86706@nixpkgs.nixlore.dev> <86706.rc419525441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86706#discussion_r593738033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86706#discussion_r593738893
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [ qtbase ];
 > +  nativeBuildInputs = [ qmake ];
 
-The first one is not needed, but the second one is required.
+As of 1.3.0, qtwebengine is required.
