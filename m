@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packagekit not compiling with Nix-backend enabled
-Date: Sun, 24 Jan 2021 05:58:34 +0000
-Message-ID: <21230.c766297443@nixpkgs.nixlore.dev>
-In-Reply-To: <21230@nixpkgs.nixlore.dev>
-References: <21230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/88] [WIP] NixOS integration of nixpart
+Date: Sun, 14 Mar 2021 13:31:06 +0000
+Message-ID: <21403.c798907266@nixpkgs.nixlore.dev>
+In-Reply-To: <21403@nixpkgs.nixlore.dev>
+References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21230#issuecomment-766297443
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403#issuecomment-798907266
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/google-summer-of-code/11873/7
