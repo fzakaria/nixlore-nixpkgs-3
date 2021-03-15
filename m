@@ -1,15 +1,24 @@
-From: "mjsir911" <mjsir911@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] softether: add vpnserver.settings option
-Date: Sun, 14 Mar 2021 22:40:44 +0000
-Message-ID: <72296.c798993459@nixpkgs.nixlore.dev>
+Date: Mon, 15 Mar 2021 06:33:36 +0000
+Message-ID: <72296.c799153766@nixpkgs.nixlore.dev>
 In-Reply-To: <72296@nixpkgs.nixlore.dev>
 References: <72296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72296#issuecomment-798993459
-X-GitHub-Login: mjsir911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72296#issuecomment-799153766
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am @fricklerhandwerk, as long as it can get the attention needed to merge
+Okay, I’ll look into the changes these days.
+
+> Am 14.03.2021 um 23:41 schrieb Marco Sirabella ***@***.***>:
+> 
+> ﻿
+> I am @fricklerhandwerk, as long as it can get the attention needed to merge
+> 
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub, or unsubscribe.
