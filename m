@@ -1,15 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] _3mux: 0.2.0 -> 1.0.1
-Date: Sun, 14 Mar 2021 10:22:33 +0000
-Message-ID: <86309.closed.1615717353@nixpkgs.nixlore.dev>
-In-Reply-To: <86309@nixpkgs.nixlore.dev>
-References: <86309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gnome3: add docs
+Date: Mon, 15 Mar 2021 22:59:21 +0000
+Message-ID: <86288.c799810312@nixpkgs.nixlore.dev>
+In-Reply-To: <86288@nixpkgs.nixlore.dev>
+References: <86288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86309
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86288#issuecomment-799810312
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/debloating-gnome/11975/2
