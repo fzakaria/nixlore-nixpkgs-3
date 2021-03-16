@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FOSS music trackers packaging effort
-Date: Wed, 17 Feb 2021 16:48:26 +0000
-Message-ID: <81815.c780692679@nixpkgs.nixlore.dev>
-In-Reply-To: <81815@nixpkgs.nixlore.dev>
-References: <81815@nixpkgs.nixlore.dev>
+Subject: Re: haskell-cryptonite does not work on older CPUs
+Date: Tue, 16 Mar 2021 05:46:01 +0000
+Message-ID: <81915.c799970341@nixpkgs.nixlore.dev>
+In-Reply-To: <81915@nixpkgs.nixlore.dev>
+References: <81915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81815#issuecomment-780692679
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81915#issuecomment-799970341
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged all resources and there are ~60 entries now... There's a lot of cool stuff in there! (and also a fair amount of abandoned projects)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
