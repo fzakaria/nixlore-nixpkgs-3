@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "andreykaipov" <andreykaipov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difference between weechat and weechat-unwrapped is unclear
-Date: Tue, 16 Mar 2021 04:46:25 +0000
-Message-ID: <64158.c799944048@nixpkgs.nixlore.dev>
-In-Reply-To: <64158@nixpkgs.nixlore.dev>
-References: <64158@nixpkgs.nixlore.dev>
+Subject: Re: pkg-config does not know any libraries.
+Date: Tue, 16 Mar 2021 18:58:33 +0000
+Message-ID: <64530.c800524745@nixpkgs.nixlore.dev>
+In-Reply-To: <64530@nixpkgs.nixlore.dev>
+References: <64530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64158#issuecomment-799944048
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64530#issuecomment-800524745
+X-GitHub-Login: andreykaipov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Just ran into this. Thought I was going crazy. Figured it must be something Nix is doing so I went searching for issues. I don't know if it's possible, but maybe `nix-env` can output a warning and link to https://nixos.wiki/wiki/FAQ/Libraries when a user tries to install libraries?
+
+Related issue: https://github.com/NixOS/nixpkgs/issues/41825.
