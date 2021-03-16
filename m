@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Implement NixOS container networking with networkd
-Date: Sat, 13 Mar 2021 13:39:40 +0000
-Message-ID: <69414.c798395155@nixpkgs.nixlore.dev>
-In-Reply-To: <69414@nixpkgs.nixlore.dev>
-References: <69414@nixpkgs.nixlore.dev>
+Subject: Re: Go fails to init a new module in nix-shell
+Date: Tue, 16 Mar 2021 04:46:06 +0000
+Message-ID: <69401.c799943911@nixpkgs.nixlore.dev>
+In-Reply-To: <69401@nixpkgs.nixlore.dev>
+References: <69401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69414#issuecomment-798395155
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69401#issuecomment-799943911
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/extra-container-run-declarative-containers-without-full-system-rebuilds/511/24
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
