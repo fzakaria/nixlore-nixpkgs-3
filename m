@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitqlient: init at 1.1.0
-Date: Sat, 13 Mar 2021 12:27:29 +0000
-Message-ID: <86706.c798286823@nixpkgs.nixlore.dev>
-In-Reply-To: <86706@nixpkgs.nixlore.dev>
-References: <86706@nixpkgs.nixlore.dev>
+Subject: Re: Concerning warning log related to networking.interfaces.<name?>.tempAddress
+Date: Tue, 16 Mar 2021 04:46:18 +0000
+Message-ID: <86764.c799943993@nixpkgs.nixlore.dev>
+In-Reply-To: <86764@nixpkgs.nixlore.dev>
+References: <86764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86706#issuecomment-798286823
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86764#issuecomment-799943993
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens Could you please update and undraft PR?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
