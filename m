@@ -1,15 +1,15 @@
-From: "tasmo" <tasmo@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightdm can't start a GNOME wayland session
-Date: Sat, 27 Feb 2021 20:06:07 +0000
-Message-ID: <56342.c787128016@nixpkgs.nixlore.dev>
-In-Reply-To: <56342@nixpkgs.nixlore.dev>
-References: <56342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-httpd: formating the config file
+Date: Tue, 16 Mar 2021 03:46:03 +0000
+Message-ID: <56286.c799922291@nixpkgs.nixlore.dev>
+In-Reply-To: <56286@nixpkgs.nixlore.dev>
+References: <56286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56342#issuecomment-787128016
-X-GitHub-Login: tasmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56286#issuecomment-799922291
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still not working.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
