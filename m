@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.30 libraries link to glibc-2.27
-Date: Sun, 14 Mar 2021 10:41:56 +0000
-Message-ID: <84043.c798884751@nixpkgs.nixlore.dev>
-In-Reply-To: <84043@nixpkgs.nixlore.dev>
-References: <84043@nixpkgs.nixlore.dev>
+Subject: Re: Consider building unfreeRedistributable Packages
+Date: Tue, 16 Mar 2021 04:46:07 +0000
+Message-ID: <83884.c799943918@nixpkgs.nixlore.dev>
+In-Reply-To: <83884@nixpkgs.nixlore.dev>
+References: <83884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-798884751
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-799943918
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be a problem with Nim-lang. `nix run nimble#about` completes on NixOS built frome a recent `master` but fails on NixOS built from `release-20.09`.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
