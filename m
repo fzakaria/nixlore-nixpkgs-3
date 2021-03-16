@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-httpd: formating the config file
-Date: Tue, 16 Mar 2021 03:46:03 +0000
-Message-ID: <56286.c799922291@nixpkgs.nixlore.dev>
-In-Reply-To: <56286@nixpkgs.nixlore.dev>
-References: <56286@nixpkgs.nixlore.dev>
+Subject: Re: Java: multiple variations to install zulu on darwin and linux
+Date: Tue, 16 Mar 2021 03:46:40 +0000
+Message-ID: <56549.c799922474@nixpkgs.nixlore.dev>
+In-Reply-To: <56549@nixpkgs.nixlore.dev>
+References: <56549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56286#issuecomment-799922291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56549#issuecomment-799922474
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
