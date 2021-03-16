@@ -1,15 +1,21 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Certain applications aren't packaged for Pantheon
-Date: Sun, 07 Mar 2021 14:21:46 +0000
-Message-ID: <58161.c792286958@nixpkgs.nixlore.dev>
-In-Reply-To: <58161@nixpkgs.nixlore.dev>
-References: <58161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: Add plasma-phone package
+Date: Tue, 16 Mar 2021 22:40:41 +0000
+Message-ID: <58370.c800660563@nixpkgs.nixlore.dev>
+In-Reply-To: <58370@nixpkgs.nixlore.dev>
+References: <58370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58161#issuecomment-792286958
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58370#issuecomment-800660563
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be glad if Elementary Mail would be packaged. At least I wanna look and poke at it, despite not using an IMAP mailbox (I use Notmuch for indexing mail and at this point I'm considering just writing my own email client in elementary OS' style). The rewrite mentioned in elementary/mail#8 seems to be complete, judging by dependency list on README.md.
+Anyone following this PR, or finding this PR, and is concerned about this being dropped. I'm packaging it up. I'm also packaging up plasma mobile apps that don't already have a PR here.
+
+I have a WIP dirty branch here:
+
+ - https://github.com/samueldr/nixpkgs/tree/wip/plamo
+
+Already in it is a couple PRs, and the changes required for Plasma Mobile to work. Though things don't *exactly* work out of the box. At least for the DM session. So stay tuned for a follow-up PR!
