@@ -1,16 +1,17 @@
-From: "queezle42" <queezle42@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Sat, 13 Mar 2021 21:44:48 +0000
-Message-ID: <88767.c798790468@nixpkgs.nixlore.dev>
+Date: Wed, 17 Mar 2021 05:55:06 +0000
+Message-ID: <88767.c800816848@nixpkgs.nixlore.dev>
 In-Reply-To: <88767@nixpkgs.nixlore.dev>
 References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#issuecomment-798790468
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#issuecomment-800816848
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@archseer I was able to update squeekboard to 1.12.0, feel free to copy from 
-https://git.c3pb.de/jens/dotfiles/-/blob/cbda9bf286ccf48603833bccee8e2c9d459f5b9e/pkgs/squeekboard/default.nix
+I have rebased [my branch](https://github.com/zhaofengli/nixpkgs/commits/librem) against master, now that squeekboard is added into Nixpkgs in #116253. It seems to work fine on my PinePhone.
+
+In case you are interested in trying out [Purism's patches](https://source.puri.sm/Librem5/debs/gtk/-/tree/pureos/byzantium/debian/patches) against GTK which implement mobile-friendly versions of some GTK components/dialogs, you can cherry-pick [this commit](https://github.com/zhaofengli/nixpkgs/commit/e7e7d76713f29d61dd1247b47f059b08f8a77b11) and replace the system GTK with one that have `withPurismPatches = true` in `system.replaceRuntimeDependencies`.
