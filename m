@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: add autoSuspend option
-Date: Sun, 14 Mar 2021 15:09:44 +0000
-Message-ID: <63790.c798923899@nixpkgs.nixlore.dev>
-In-Reply-To: <63790@nixpkgs.nixlore.dev>
-References: <63790@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 support
+Date: Wed, 17 Mar 2021 09:06:03 +0000
+Message-ID: <63720.c800918672@nixpkgs.nixlore.dev>
+In-Reply-To: <63720@nixpkgs.nixlore.dev>
+References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63790#issuecomment-798923899
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-800918672
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hi there, i have discovered the same problem with the raspberry image, and when trying to build a new one from master i additionally get this problem:
 
-https://discourse.nixos.org/t/setting-caps-lock-as-ctrl-not-working/11952/5
+```bash
+$ nix-build nixos/release.nix -A sd_image_raspberrypi4
+...
+root module: sun4i_drm
+modprobe: FATAL: Module sun4i_drm not found in directory /nix/store/4p7kd78cdzb93zqvhs651nlqvwk94ry5-linux-5.4.79-1.20201201-modules/lib/modules/5.4.79
+builder for '/nix/store/kpmyrhdgbxqka3zly1q0p55a5v9dxm6y-linux-5.4.79-1.20201201-modules-shrunk.drv' failed with exit code 1
+...
+```
+
+when removing those modules from the file `nixos/modules/installer/sd-card/sd-image-aarch64.nix`, it builds again.
