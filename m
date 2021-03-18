@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "zarybnicky" <zarybnicky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jekyll build can't find jekyll-gist
-Date: Thu, 04 Mar 2021 14:46:33 +0000
-Message-ID: <22238.c790670110@nixpkgs.nixlore.dev>
-In-Reply-To: <22238@nixpkgs.nixlore.dev>
-References: <22238@nixpkgs.nixlore.dev>
+Subject: Re: Protect users when disabling users.mutableUsers
+Date: Thu, 18 Mar 2021 11:40:57 +0000
+Message-ID: <22082.c801851685@nixpkgs.nixlore.dev>
+In-Reply-To: <22082@nixpkgs.nixlore.dev>
+References: <22082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22238#issuecomment-790670110
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22082#issuecomment-801851685
+X-GitHub-Login: zarybnicky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you should probably install `jekyll.override { withOptionalDependencies = true; }` instead - jekyll-gist appears to be part of that.
+Still relevant, this just bit me twice.
