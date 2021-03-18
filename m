@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building android apps with Gradle
-Date: Tue, 16 Mar 2021 14:57:23 +0000
-Message-ID: <78218.c800332333@nixpkgs.nixlore.dev>
-In-Reply-To: <78218@nixpkgs.nixlore.dev>
-References: <78218@nixpkgs.nixlore.dev>
+Subject: Re: sbase
+Date: Thu, 18 Mar 2021 16:17:49 +0000
+Message-ID: <78228.c802060766@nixpkgs.nixlore.dev>
+In-Reply-To: <78228@nixpkgs.nixlore.dev>
+References: <78228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78218#issuecomment-800332333
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78228#issuecomment-802060766
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also some infrastructure @tadfisher has built up, see https://github.com/tadfisher/gradle2nix/issues/13#issuecomment-799727552.
+@dtzWill still interested?
