@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeWrapper --add-flags only prepends flags
-Date: Mon, 01 Mar 2021 00:12:24 +0000
-Message-ID: <85510.c787553095@nixpkgs.nixlore.dev>
-In-Reply-To: <85510@nixpkgs.nixlore.dev>
-References: <85510@nixpkgs.nixlore.dev>
+Subject: Re: Setting profile picture in gnome-control-center no longer works
+Date: Fri, 19 Mar 2021 21:55:20 +0000
+Message-ID: <85357.c803156167@nixpkgs.nixlore.dev>
+In-Reply-To: <85357@nixpkgs.nixlore.dev>
+References: <85357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85510#issuecomment-787553095
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85357#issuecomment-803156167
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also occurs when trying to wrap gcc where order matters.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
