@@ -1,17 +1,15 @@
-From: "majkrzak" <majkrzak@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: General problems with environment variable wrappers
-Date: Tue, 16 Mar 2021 20:22:41 +0000
-Message-ID: <60260.c800577351@nixpkgs.nixlore.dev>
-In-Reply-To: <60260@nixpkgs.nixlore.dev>
-References: <60260@nixpkgs.nixlore.dev>
+Subject: Re: gnucash: cannot open help files
+Date: Fri, 19 Mar 2021 21:55:13 +0000
+Message-ID: <60361.c803156118@nixpkgs.nixlore.dev>
+In-Reply-To: <60361@nixpkgs.nixlore.dev>
+References: <60361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-800577351
-X-GitHub-Login: majkrzak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60361#issuecomment-803156118
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  How would you get rid of the GDK_PIXBUF_MODULE_FILE environment variable?
-
-@timor most likely by injecting it to: https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/blob/master/gdk-pixbuf/queryloaders.c#L307 and https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/blob/master/gdk-pixbuf/gdk-pixbuf-io.c#L376 or by playing with `GDK_PIXBUF_LIBDIR`
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
