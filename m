@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unifi frequently gives errors on `nixos-rebuild switch`
-Date: Wed, 10 Mar 2021 05:04:38 +0000
-Message-ID: <61424.c794887027@nixpkgs.nixlore.dev>
-In-Reply-To: <61424@nixpkgs.nixlore.dev>
-References: <61424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] partitionmanager,kpmcore: 3.3.{0,1} -> 4.1.0
+Date: Fri, 19 Mar 2021 12:02:41 +0000
+Message-ID: <61077.closed.1616155361@nixpkgs.nixlore.dev>
+In-Reply-To: <61077@nixpkgs.nixlore.dev>
+References: <61077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61424#issuecomment-794887027
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61077
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just updated to 20.09 and immediately got the `var-lib-unifi-*.mount is not active, cannot reload` errors. I don’t know if the alleged fix requires the current setup to have it, or just the new setup.
+Closed without merging.
