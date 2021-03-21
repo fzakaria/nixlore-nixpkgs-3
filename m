@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/kdeconnect: Added programs.kdeconnect option
-Date: Sat, 20 Mar 2021 23:30:03 +0000
-Message-ID: <63899.c803478267@nixpkgs.nixlore.dev>
-In-Reply-To: <63899@nixpkgs.nixlore.dev>
-References: <63899@nixpkgs.nixlore.dev>
+Date: Sun, 21 Mar 2021 08:55:56 +0000
+Message-ID: <63899.rc598245312@nixpkgs.nixlore.dev>
+In-Reply-To: <63899.patch.42af3b3ab733@nixpkgs.nixlore.dev>
+References: <63899@nixpkgs.nixlore.dev> <63899.patch.42af3b3ab733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63899#issuecomment-803478267
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63899#discussion_r598245312
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/programs/kdeconnect.nix b/nixos/modules/programs/kdeconnect.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +      kdeconnect.Note that it will open the TCP and UDP port from
+> +      1714 to 1764 as they are needed for its correct working
+> +    '';
+> +    package = mkOption {
+> +      default = pkgs.kdeconnect;
+> +      defaultText = "pkgs.kdeconnect";
+> +      type = types.package;
+> +      description = ''
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/485
+Could you add please:
+
+```suggestion
+      example = literalExample "pkgs.gnomeExtensions.gsconnect";
+      description = ''
+```
