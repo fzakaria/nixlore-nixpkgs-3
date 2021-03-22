@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] partitionmanager,kpmcore: 3.3.{0,1} -> 4.1.0
-Date: Fri, 19 Mar 2021 12:02:41 +0000
-Message-ID: <61077.closed.1616155361@nixpkgs.nixlore.dev>
-In-Reply-To: <61077@nixpkgs.nixlore.dev>
-References: <61077@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Koka
+Date: Mon, 22 Mar 2021 15:33:02 +0000
+Message-ID: <61167.c804156011@nixpkgs.nixlore.dev>
+In-Reply-To: <61167@nixpkgs.nixlore.dev>
+References: <61167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61077
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61167#issuecomment-804156011
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still important to me
