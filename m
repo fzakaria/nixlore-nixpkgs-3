@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: bundlerEnv app triggers an infinite stack trace in bundler.
-Date: Sun, 21 Mar 2021 22:33:54 +0000
-Message-ID: <83222.c803671862@nixpkgs.nixlore.dev>
+Date: Mon, 22 Mar 2021 12:57:24 +0000
+Message-ID: <83222.c804040074@nixpkgs.nixlore.dev>
 In-Reply-To: <83222@nixpkgs.nixlore.dev>
 References: <83222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83222#issuecomment-803671862
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83222#issuecomment-804040074
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Still using the hacky workaround, still interested in the proper fix.
