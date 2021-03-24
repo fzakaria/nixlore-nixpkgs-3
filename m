@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add documentation for booting ISO image via grub
-Date: Fri, 05 Mar 2021 16:01:47 +0000
-Message-ID: <70859.c791512696@nixpkgs.nixlore.dev>
-In-Reply-To: <70859@nixpkgs.nixlore.dev>
-References: <70859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] VM test closure checks
+Date: Wed, 24 Mar 2021 02:14:40 +0000
+Message-ID: <70981.c805421441@nixpkgs.nixlore.dev>
+In-Reply-To: <70981@nixpkgs.nixlore.dev>
+References: <70981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70859#issuecomment-791512696
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70981#issuecomment-805421441
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Do we still care about this? Seems like it might be useful to include in the upcoming release.
