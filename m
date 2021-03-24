@@ -1,13 +1,13 @@
-From: "StevenBlack" <StevenBlack@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] StevenBlack-hosts: init at 2.5.52
-Date: Wed, 24 Mar 2021 14:15:17 +0000
-Message-ID: <80113.rc600517255@nixpkgs.nixlore.dev>
+Date: Wed, 24 Mar 2021 14:24:18 +0000
+Message-ID: <80113.rc600525782@nixpkgs.nixlore.dev>
 In-Reply-To: <80113.rc599192774@nixpkgs.nixlore.dev>
 References: <80113@nixpkgs.nixlore.dev> <80113.rc599192774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113#discussion_r600517255
-X-GitHub-Login: StevenBlack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113#discussion_r600525782
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    rev = version;
 > +    sha256 ="01 rijzfmvwfcirz94h74bx15maqdn9m01g7q197nvzxmr1fk60yd";
 
-Thanks @pasqui23.
+Adding an hash per host file would not be used by nixpkgs, as the hash already check the contents of *every* host file in the repo.
 
-Another observation.  The latest release of hosts is [3.5.2](https://github.com/StevenBlack/hosts/releases/tag/3.5.2).  Release [2.5.52](https://github.com/StevenBlack/hosts/releases/tag/2.5.52), referenced here, is from Feb 9, 2020.  More than a year ago.  We release between 1 and 3 times per week, depending on what comes in.
-
-Am I missing context here?
+Keep the good work!
