@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.imbalanced-learn requires scikit-learn>=0.22, fails to install
-Date: Tue, 16 Mar 2021 03:46:34 +0000
-Message-ID: <78788.c799922438@nixpkgs.nixlore.dev>
-In-Reply-To: <78788@nixpkgs.nixlore.dev>
-References: <78788@nixpkgs.nixlore.dev>
+Subject: Re: x2goclient: fails to find sftp binary
+Date: Fri, 26 Mar 2021 11:27:53 +0000
+Message-ID: <78907.c808138965@nixpkgs.nixlore.dev>
+In-Reply-To: <78907@nixpkgs.nixlore.dev>
+References: <78907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78788#issuecomment-799922438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78907#issuecomment-808138965
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
