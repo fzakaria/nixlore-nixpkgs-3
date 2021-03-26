@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyworld: init at 0.2.8
-Date: Fri, 12 Mar 2021 07:53:28 +0000
-Message-ID: <62231.closed.1615535608@nixpkgs.nixlore.dev>
-In-Reply-To: <62231@nixpkgs.nixlore.dev>
-References: <62231@nixpkgs.nixlore.dev>
+Subject: Re: NixOS tests waitForUnit does not handle oneshots
+Date: Fri, 26 Mar 2021 11:27:51 +0000
+Message-ID: <62155.c808138926@nixpkgs.nixlore.dev>
+In-Reply-To: <62155@nixpkgs.nixlore.dev>
+References: <62155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62231
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62155#issuecomment-808138926
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
