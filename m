@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider building unfreeRedistributable Packages
-Date: Thu, 25 Mar 2021 10:09:17 +0000
-Message-ID: <83884.c806523886@nixpkgs.nixlore.dev>
-In-Reply-To: <83884@nixpkgs.nixlore.dev>
-References: <83884@nixpkgs.nixlore.dev>
+Subject: Re: Package request: git-privacy
+Date: Fri, 26 Mar 2021 11:27:50 +0000
+Message-ID: <83692.c808138913@nixpkgs.nixlore.dev>
+In-Reply-To: <83692@nixpkgs.nixlore.dev>
+References: <83692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-806523886
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83692#issuecomment-808138913
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/comparing-nix-and-conda/11366/65
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
