@@ -1,29 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] StevenBlack-hosts: init at 2.5.52
-Date: Wed, 24 Mar 2021 14:24:18 +0000
-Message-ID: <80113.rc600525782@nixpkgs.nixlore.dev>
-In-Reply-To: <80113.rc599192774@nixpkgs.nixlore.dev>
-References: <80113@nixpkgs.nixlore.dev> <80113.rc599192774@nixpkgs.nixlore.dev>
+Subject: Re: uid-map gets corrupted by Unicode usernames
+Date: Fri, 26 Mar 2021 11:28:07 +0000
+Message-ID: <80426.c808139089@nixpkgs.nixlore.dev>
+In-Reply-To: <80426@nixpkgs.nixlore.dev>
+References: <80426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113#discussion_r600525782
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80426#issuecomment-808139089
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/StevenBlack-hosts/default.nix b/pkgs/applications/networking/StevenBlack-hosts/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "StevenBlack-hosts";
-> +  version = "2.5.52";
-> +  src = fetchFromGitHub {
-> +    owner = "StevenBlack";
-> +    repo = "hosts";
-> +    rev = version;
-> +    sha256 ="01 rijzfmvwfcirz94h74bx15maqdn9m01g7q197nvzxmr1fk60yd";
-
-Adding an hash per host file would not be used by nixpkgs, as the hash already check the contents of *every* host file in the repo.
-
-Keep the good work!
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
