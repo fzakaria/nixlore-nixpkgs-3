@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS tests waitForUnit does not handle oneshots
-Date: Fri, 26 Mar 2021 11:27:51 +0000
-Message-ID: <62155.c808138926@nixpkgs.nixlore.dev>
+Date: Fri, 26 Mar 2021 18:08:42 +0000
+Message-ID: <62155.c808419690@nixpkgs.nixlore.dev>
 In-Reply-To: <62155@nixpkgs.nixlore.dev>
 References: <62155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62155#issuecomment-808138926
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62155#issuecomment-808419690
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+still relevant.
