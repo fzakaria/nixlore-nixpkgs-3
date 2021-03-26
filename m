@@ -1,17 +1,15 @@
-From: "bmwiedemann" <bmwiedemann@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] perl: build deterministically
-Date: Tue, 12 Jan 2021 20:11:01 +0000
-Message-ID: <45064.c758909766@nixpkgs.nixlore.dev>
-In-Reply-To: <45064@nixpkgs.nixlore.dev>
-References: <45064@nixpkgs.nixlore.dev>
+Subject: Re: VLC segfaults on opening of a file
+Date: Fri, 26 Mar 2021 12:11:18 +0000
+Message-ID: <45508.c808167828@nixpkgs.nixlore.dev>
+In-Reply-To: <45508@nixpkgs.nixlore.dev>
+References: <45508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45064#issuecomment-758909766
-X-GitHub-Login: bmwiedemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45508#issuecomment-808167828
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openSUSE's reproducibility patches: 
-https://github.com/bmwiedemann/openSUSE/blob/master/packages/p/perl/perl-reproducible.patch
-https://github.com/bmwiedemann/openSUSE/blob/master/packages/p/perl/perl-reproducible2.patch (to drop ASLR influences in the last bits)
+This issue has started occurring for me after a recent update. I have been using vlc without issues for a few years. I tried the solution described here (https://github.com/NixOS/nixpkgs/issues/45508#issuecomment-478262448), which removes some of the errors being logged, but in the end vlc still segfaults.
