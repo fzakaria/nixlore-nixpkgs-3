@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnucash: cannot open help files
-Date: Fri, 19 Mar 2021 21:55:13 +0000
-Message-ID: <60361.c803156118@nixpkgs.nixlore.dev>
-In-Reply-To: <60361@nixpkgs.nixlore.dev>
-References: <60361@nixpkgs.nixlore.dev>
+Subject: Re: Teamviewer cannot be linked to an account
+Date: Fri, 26 Mar 2021 11:27:57 +0000
+Message-ID: <60411.c808139005@nixpkgs.nixlore.dev>
+In-Reply-To: <60411@nixpkgs.nixlore.dev>
+References: <60411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60361#issuecomment-803156118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60411#issuecomment-808139005
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
