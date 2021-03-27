@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] StevenBlack-hosts: init at 2.5.52
-Date: Sat, 27 Mar 2021 00:59:46 +0000
-Message-ID: <80113.rc602646533@nixpkgs.nixlore.dev>
-In-Reply-To: <80113.patch.03e9184b587d@nixpkgs.nixlore.dev>
-References: <80113@nixpkgs.nixlore.dev> <80113.patch.03e9184b587d@nixpkgs.nixlore.dev>
+Date: Sat, 27 Mar 2021 12:56:39 +0000
+Message-ID: <80113.rc602716076@nixpkgs.nixlore.dev>
+In-Reply-To: <80113.rc602646533@nixpkgs.nixlore.dev>
+References: <80113@nixpkgs.nixlore.dev> <80113.rc602646533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113#discussion_r602646533
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113#discussion_r602716076
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        compress = mkDefault true;
 > +        skipstatichosts = mkDefault true;
 
-```suggestion
-        skipStaticHosts = mkDefault true;
-```
+No, as `flags` goes straight to the commandline flags of the build program (a bit like settings options in other modules).
