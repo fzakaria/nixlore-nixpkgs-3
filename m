@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtwebengine can crash with nouveau graphics card
-Date: Wed, 24 Feb 2021 22:41:32 +0000
-Message-ID: <20580.c785432666@nixpkgs.nixlore.dev>
-In-Reply-To: <20580@nixpkgs.nixlore.dev>
-References: <20580@nixpkgs.nixlore.dev>
+Subject: Re: Julia Pkgs in NixOS
+Date: Mon, 29 Mar 2021 04:52:39 +0000
+Message-ID: <20649.c809063464@nixpkgs.nixlore.dev>
+In-Reply-To: <20649@nixpkgs.nixlore.dev>
+References: <20649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20580#issuecomment-785432666
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-809063464
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have time to take care of this right now, but it would be a good bug for a beginner. We can add the patch to [this list](https://github.com/NixOS/nixpkgs/blob/ca6fafaf236ce1a827c0c3e9ef3d4dfe8428616c/pkgs/development/libraries/qt-5/5.15/default.nix#L86) with `fetchpatch`. There are also patch lists for Qt 5.12 and Qt 5.14; I suppose it should be added there, too.
+FWIW, guix has recently been adding support for several julia packages ([example](https://git.savannah.gnu.org/cgit/guix.git/commit/?id=d4987a50cef3983c4bd68c1c2c52270946c4f113)). Can their approach be emulated?
