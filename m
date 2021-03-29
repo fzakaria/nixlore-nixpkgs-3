@@ -1,15 +1,17 @@
-From: "loafofpiecrust" <loafofpiecrust@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build working standalone executables using racket
-Date: Sat, 06 Mar 2021 05:42:53 +0000
-Message-ID: <11698.c791878355@nixpkgs.nixlore.dev>
-In-Reply-To: <11698@nixpkgs.nixlore.dev>
-References: <11698@nixpkgs.nixlore.dev>
+Subject: Re: command-not-found requirements aren't documented
+Date: Mon, 29 Mar 2021 05:12:16 +0000
+Message-ID: <12044.c809070499@nixpkgs.nixlore.dev>
+In-Reply-To: <12044@nixpkgs.nixlore.dev>
+References: <12044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11698#issuecomment-791878355
-X-GitHub-Login: loafofpiecrust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12044#issuecomment-809070499
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also get the errors above on NixOS 21.03. This is a major issue for racket since we can't build usable executables and using `steam-run` is not a solution. I've tried using `wrapProgram` and `LD_LIBRARY_PATH` in a flake.nix for building my racket project. I copied the settings from the nix file for the racket executable itself. This gives me a different error: `read failed to read all 108 bytes from file /nix/store/.../bin/.main-wrapped`.
+> Sadly this doesn't work when `nix.nixPath` is declared as channel doesn't exist. Should `command-not-found` evaluate nix to get the path?
+
+Is there a solution now for using `nix.nixPath` in combination with `command-not-found`?
