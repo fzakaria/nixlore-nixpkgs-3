@@ -1,16 +1,17 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: greetd
-Date: Mon, 29 Mar 2021 18:07:09 +0000
-Message-ID: <87603.c809593043@nixpkgs.nixlore.dev>
+Date: Tue, 30 Mar 2021 04:09:24 +0000
+Message-ID: <87603.c809891908@nixpkgs.nixlore.dev>
 In-Reply-To: <87603@nixpkgs.nixlore.dev>
 References: <87603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87603#issuecomment-809593043
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87603#issuecomment-809891908
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ymatsiuk I don't remember well, but I think I couldn't get wayland running in qemu to test the greeters.
-Now that I rethink of it, it maybe wasn't a major issue.
+> I thought @qzle was going to do it, but it seems like he lost motivation too
+
+I'm still interested, I was waiting for greetd to get merged and didn't have time since then. Thanks for getting greetd in, I'll open the PR soon!
