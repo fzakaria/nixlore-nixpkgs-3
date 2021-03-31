@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: git-privacy
-Date: Fri, 26 Mar 2021 11:27:50 +0000
-Message-ID: <83692.c808138913@nixpkgs.nixlore.dev>
-In-Reply-To: <83692@nixpkgs.nixlore.dev>
-References: <83692@nixpkgs.nixlore.dev>
+Subject: Re: Package elementary tasks
+Date: Wed, 31 Mar 2021 06:17:04 +0000
+Message-ID: <83916.c810802423@nixpkgs.nixlore.dev>
+In-Reply-To: <83916@nixpkgs.nixlore.dev>
+References: <83916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83692#issuecomment-808138913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83916#issuecomment-810802423
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
