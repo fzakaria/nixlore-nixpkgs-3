@@ -1,17 +1,20 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "cyplo" <cyplo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add bisq
-Date: Wed, 31 Mar 2021 06:40:55 +0000
-Message-ID: <69807.c810814483@nixpkgs.nixlore.dev>
+Date: Wed, 31 Mar 2021 14:54:47 +0000
+Message-ID: <69807.c811131970@nixpkgs.nixlore.dev>
 In-Reply-To: <69807@nixpkgs.nixlore.dev>
 References: <69807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69807#issuecomment-810814483
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69807#issuecomment-811131970
+X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@juaningan Did you try using `gradle2nix` when you created the Bisq package?
+I was able to make a transactions, everything seem to be working ! :)
+Thanks for your hard work :)
 
-If not, I'll try it and compare.
+Would it make sense to part to package into nixpkgs now ? 
+This could lower maintenance burden on you specifically, we could ask for more maintainers maybe ? 
+Asking because I think there's a new version of bisq available already
