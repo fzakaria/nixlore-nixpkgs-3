@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] StevenBlack-hosts: init at 2.5.52
-Date: Tue, 30 Mar 2021 13:59:31 +0000
-Message-ID: <80113.c810277698@nixpkgs.nixlore.dev>
-In-Reply-To: <80113@nixpkgs.nixlore.dev>
-References: <80113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.03] Backport riot updates
+Date: Thu, 01 Apr 2021 04:49:25 +0000
+Message-ID: <80394.c811635308@nixpkgs.nixlore.dev>
+In-Reply-To: <80394@nixpkgs.nixlore.dev>
+References: <80394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113#issuecomment-810277698
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80394#issuecomment-811635308
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pasqui23 can you fix the eval error?
-
-@ofborg eval
+@worldofpeace did you find a solution to these segfaults? I'm getting the same thing.
