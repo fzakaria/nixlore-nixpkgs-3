@@ -1,15 +1,15 @@
-From: "yesbox" <yesbox@users.noreply.github.com>
+From: "mtetreault" <mtetreault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/upnp tests: NAT-PMP support and improvements
-Date: Wed, 10 Mar 2021 19:05:35 +0000
-Message-ID: <80984.c795923388@nixpkgs.nixlore.dev>
-In-Reply-To: <80984@nixpkgs.nixlore.dev>
-References: <80984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add J-Link binary package for embedded debugging
+Date: Thu, 01 Apr 2021 20:22:19 +0000
+Message-ID: <80990.c812150426@nixpkgs.nixlore.dev>
+In-Reply-To: <80990@nixpkgs.nixlore.dev>
+References: <80990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80984#issuecomment-795923388
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80990#issuecomment-812150426
+X-GitHub-Login: mtetreault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, merge conflict resolved! 👍
+I would really love to have jlink supported in master. Is there anything I could do to help bringing this to master?
