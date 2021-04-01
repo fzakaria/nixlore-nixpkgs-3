@@ -1,15 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: remove build-time dependency to host perl
-Date: Thu, 01 Apr 2021 10:28:11 +0000
-Message-ID: <83446.closed.1617272891@nixpkgs.nixlore.dev>
-In-Reply-To: <83446@nixpkgs.nixlore.dev>
-References: <83446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] discourse: init at 2.4.1
+Date: Thu, 01 Apr 2021 17:51:47 +0000
+Message-ID: <83438.c812071037@nixpkgs.nixlore.dev>
+In-Reply-To: <83438@nixpkgs.nixlore.dev>
+References: <83438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83446
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83438#issuecomment-812071037
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/116074
