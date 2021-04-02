@@ -1,15 +1,19 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: disable openFirewall by default
-Date: Mon, 22 Mar 2021 19:35:30 +0000
-Message-ID: <81490.c804339755@nixpkgs.nixlore.dev>
-In-Reply-To: <81490@nixpkgs.nixlore.dev>
-References: <81490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] iptables: switch from iptables-legacy to iptables-nftables-compat
+Date: Fri, 02 Apr 2021 16:39:30 +0000
+Message-ID: <81172.c812607918@nixpkgs.nixlore.dev>
+In-Reply-To: <81172@nixpkgs.nixlore.dev>
+References: <81172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81490#issuecomment-804339755
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#issuecomment-812607918
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However, what about the installer image? SSH is enabled on that out-of-the-box. This is nice behavior in my view, because it allows easy provisioning, so even if this is merged, `openFirewall` should still be set to `true` on the installer image.
+Systemd 248 released.
+Changelog:
+...
+ - systemd-nspawn gained the ability to configure the firewall using the nftables subsystem (in addition to the existing iptables support). Similarly, systemd-networkd's IPMasquerade= option now supports nftables as back-end, too. In both cases NAT on IPv6 is now supported too, in addition to IPv4 (the iptables back-end still is IPv4-only).
+...
