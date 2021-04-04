@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_module/xss-lock:_add_package_to_systemPackages_?= =?utf-8?q?when_the_module_is_ena=E2=80=A6?=
-Date: Sun, 28 Mar 2021 15:05:11 +0000
-Message-ID: <85202.closed.1616943911@nixpkgs.nixlore.dev>
-In-Reply-To: <85202@nixpkgs.nixlore.dev>
-References: <85202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: bootstrap from source
+Date: Sun, 04 Apr 2021 18:42:40 +0000
+Message-ID: <85542.c813080890@nixpkgs.nixlore.dev>
+In-Reply-To: <85542@nixpkgs.nixlore.dev>
+References: <85542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85202
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85542#issuecomment-813080890
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Worth noting that mrustc was updated to support bootstrapping Rust 1.39: https://github.com/thepowersgang/mrustc/.
