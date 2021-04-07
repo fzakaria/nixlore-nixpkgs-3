@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default.nix: More thoroughly explain the macOS upgrade process
-Date: Fri, 26 Mar 2021 11:27:15 +0000
-Message-ID: <46207.c808138558@nixpkgs.nixlore.dev>
-In-Reply-To: <46207@nixpkgs.nixlore.dev>
-References: <46207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: xserver.displayManager: use slim for automatic logins
+Date: Wed, 07 Apr 2021 02:54:05 +0000
+Message-ID: <46396.c814563093@nixpkgs.nixlore.dev>
+In-Reply-To: <46396@nixpkgs.nixlore.dev>
+References: <46396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46207#issuecomment-808138558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46396#issuecomment-814563093
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
