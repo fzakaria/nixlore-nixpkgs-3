@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ms-python.python vscode extension fails with "... Couldn't find a valid ICU package ..."
-Date: Wed, 07 Apr 2021 02:55:01 +0000
-Message-ID: <73810.c814563417@nixpkgs.nixlore.dev>
-In-Reply-To: <73810@nixpkgs.nixlore.dev>
-References: <73810@nixpkgs.nixlore.dev>
+Subject: Re: tensorflow-bin build fails
+Date: Wed, 07 Apr 2021 02:55:22 +0000
+Message-ID: <73703.c814563520@nixpkgs.nixlore.dev>
+In-Reply-To: <73703@nixpkgs.nixlore.dev>
+References: <73703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73810#issuecomment-814563417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73703#issuecomment-814563520
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
