@@ -1,15 +1,15 @@
-From: "mtetreault" <mtetreault@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add J-Link binary package for embedded debugging
-Date: Thu, 01 Apr 2021 20:22:19 +0000
-Message-ID: <80990.c812150426@nixpkgs.nixlore.dev>
-In-Reply-To: <80990@nixpkgs.nixlore.dev>
-References: <80990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Tony: init at 2.1.1
+Date: Wed, 07 Apr 2021 02:54:01 +0000
+Message-ID: <80816.c814563062@nixpkgs.nixlore.dev>
+In-Reply-To: <80816@nixpkgs.nixlore.dev>
+References: <80816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80990#issuecomment-812150426
-X-GitHub-Login: mtetreault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80816#issuecomment-814563062
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would really love to have jlink supported in master. Is there anything I could do to help bringing this to master?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
