@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: idea-ultimate: libasyncProfiler.so cannot find libstdc++.so.6
-Date: Tue, 16 Mar 2021 05:46:00 +0000
-Message-ID: <66384.c799970336@nixpkgs.nixlore.dev>
-In-Reply-To: <66384@nixpkgs.nixlore.dev>
-References: <66384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2-instance-connect-cli: init at 1.0.0
+Date: Wed, 07 Apr 2021 02:54:00 +0000
+Message-ID: <66466.c814563056@nixpkgs.nixlore.dev>
+In-Reply-To: <66466@nixpkgs.nixlore.dev>
+References: <66466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66384#issuecomment-799970336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66466#issuecomment-814563056
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
