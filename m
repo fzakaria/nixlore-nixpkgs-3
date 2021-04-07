@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel-compute-runtime: can't find libstdc++.so.6
-Date: Fri, 05 Mar 2021 17:02:49 +0000
-Message-ID: <72898.c791551825@nixpkgs.nixlore.dev>
-In-Reply-To: <72898@nixpkgs.nixlore.dev>
-References: <72898@nixpkgs.nixlore.dev>
+Subject: Re: Containers with private networking + host's NAT enabled does not have external connectivity
+Date: Wed, 07 Apr 2021 02:55:10 +0000
+Message-ID: <72580.c814563466@nixpkgs.nixlore.dev>
+In-Reply-To: <72580@nixpkgs.nixlore.dev>
+References: <72580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72898#issuecomment-791551825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72580#issuecomment-814563466
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
