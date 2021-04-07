@@ -1,15 +1,15 @@
-From: "ddelabru" <ddelabru@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: evolution repeatedly prompts for password
-Date: Tue, 09 Feb 2021 17:35:07 +0000
-Message-ID: <79075.c776111164@nixpkgs.nixlore.dev>
-In-Reply-To: <79075@nixpkgs.nixlore.dev>
-References: <79075@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Teedy
+Date: Wed, 07 Apr 2021 02:55:18 +0000
+Message-ID: <79285.c814563494@nixpkgs.nixlore.dev>
+In-Reply-To: <79285@nixpkgs.nixlore.dev>
+References: <79285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79075#issuecomment-776111164
-X-GitHub-Login: ddelabru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79285#issuecomment-814563494
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: It looks like in my case this might be related to / caused by #61539
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
