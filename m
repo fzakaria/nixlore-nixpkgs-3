@@ -1,15 +1,15 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: electrode-native
-Date: Wed, 24 Mar 2021 19:59:07 +0000
-Message-ID: <73609.c806146518@nixpkgs.nixlore.dev>
-In-Reply-To: <73609@nixpkgs.nixlore.dev>
-References: <73609@nixpkgs.nixlore.dev>
+Subject: Re: ms-python.python vscode extension fails with "... Couldn't find a valid ICU package ..."
+Date: Wed, 07 Apr 2021 02:55:01 +0000
+Message-ID: <73810.c814563417@nixpkgs.nixlore.dev>
+In-Reply-To: <73810@nixpkgs.nixlore.dev>
+References: <73810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73609#issuecomment-806146518
-X-GitHub-Login: thedavidmeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73810#issuecomment-814563417
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'm not currently looking for it but go for it :)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
