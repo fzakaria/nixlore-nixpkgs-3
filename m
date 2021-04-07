@@ -1,15 +1,15 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Does runInLinuxVM really need "kvm" in systemFeatures?
-Date: Tue, 16 Mar 2021 10:17:37 +0000
-Message-ID: <67079.c800132300@nixpkgs.nixlore.dev>
-In-Reply-To: <67079@nixpkgs.nixlore.dev>
-References: <67079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimplugin-unison-syntax: init at 1.0M1c
+Date: Wed, 07 Apr 2021 02:54:04 +0000
+Message-ID: <67229.c814563078@nixpkgs.nixlore.dev>
+In-Reply-To: <67229@nixpkgs.nixlore.dev>
+References: <67229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67079#issuecomment-800132300
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67229#issuecomment-814563078
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also think this should be reopened
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
