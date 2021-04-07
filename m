@@ -1,15 +1,15 @@
-From: "ztmr" <ztmr@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: VMWare Workstation
-Date: Sat, 27 Mar 2021 19:03:20 +0000
-Message-ID: <56814.c808787488@nixpkgs.nixlore.dev>
-In-Reply-To: <56814@nixpkgs.nixlore.dev>
-References: <56814@nixpkgs.nixlore.dev>
+Subject: Re: Cuckoo Sandbox module tracking issue (WIP)
+Date: Wed, 07 Apr 2021 02:55:07 +0000
+Message-ID: <56975.c814563453@nixpkgs.nixlore.dev>
+In-Reply-To: <56975@nixpkgs.nixlore.dev>
+References: <56975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56814#issuecomment-808787488
-X-GitHub-Login: ztmr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56975#issuecomment-814563453
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we have any news on this topic? Is there any workaround for this?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
