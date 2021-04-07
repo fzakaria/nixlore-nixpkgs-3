@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-vm-tools doesn't enable display autoscaling on Wayland
-Date: Sun, 28 Mar 2021 09:35:57 +0000
-Message-ID: <45751.c808871764@nixpkgs.nixlore.dev>
-In-Reply-To: <45751@nixpkgs.nixlore.dev>
-References: <45751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] some `recurseIntoAttrs` hackery
+Date: Wed, 07 Apr 2021 02:54:11 +0000
+Message-ID: <45841.c814563151@nixpkgs.nixlore.dev>
+In-Reply-To: <45841@nixpkgs.nixlore.dev>
+References: <45841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45751#issuecomment-808871764
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45841#issuecomment-814563151
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be useful to have this fix in the actual nixpkgs than. Do you mind open a PR?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
