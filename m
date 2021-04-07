@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] display-manager: systemd-udev-settle serves no purpose, boot 10% faster
-Date: Thu, 18 Mar 2021 10:09:18 +0000
-Message-ID: <25311.c801794993@nixpkgs.nixlore.dev>
-In-Reply-To: <25311@nixpkgs.nixlore.dev>
-References: <25311@nixpkgs.nixlore.dev>
+Subject: Re: matplotlib is missing GSettings
+Date: Wed, 07 Apr 2021 02:55:20 +0000
+Message-ID: <25351.c814563508@nixpkgs.nixlore.dev>
+In-Reply-To: <25351@nixpkgs.nixlore.dev>
+References: <25351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25311#issuecomment-801794993
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25351#issuecomment-814563508
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting `open /dev/dri/card0: No such file or directory` on 20.09 but it works on 21.03 (da32a988efd), are we missing a backport?
-
-EDIT: see https://github.com/NixOS/nixpkgs/issues/73095#issuecomment-801802631
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
