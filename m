@@ -1,15 +1,15 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: wrapPython: only inject Python code, don't wrap with makeWrapper
-Date: Thu, 01 Apr 2021 16:03:30 +0000
-Message-ID: <58174.c812008866@nixpkgs.nixlore.dev>
-In-Reply-To: <58174@nixpkgs.nixlore.dev>
-References: <58174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilfs-utils: force malloc(0) realloc(0) to be valid
+Date: Wed, 07 Apr 2021 02:54:07 +0000
+Message-ID: <58056.c814563112@nixpkgs.nixlore.dev>
+In-Reply-To: <58056@nixpkgs.nixlore.dev>
+References: <58056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58174#issuecomment-812008866
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58056#issuecomment-814563112
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure - there might not be any other argument passed to the shebang in current Nixpkgs.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
