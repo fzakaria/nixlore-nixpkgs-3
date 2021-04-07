@@ -1,15 +1,15 @@
-From: "melg8" <melg8@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add "linter" warning for common unstable fetchpatch URLs
-Date: Mon, 05 Apr 2021 09:20:59 +0000
-Message-ID: <72294.c813297391@nixpkgs.nixlore.dev>
-In-Reply-To: <72294@nixpkgs.nixlore.dev>
-References: <72294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add licenseCheckPredicate for arbitrary license checks
+Date: Wed, 07 Apr 2021 02:53:59 +0000
+Message-ID: <72079.c814563047@nixpkgs.nixlore.dev>
+In-Reply-To: <72079@nixpkgs.nixlore.dev>
+References: <72079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72294#issuecomment-813297391
-X-GitHub-Login: melg8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72079#issuecomment-814563047
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Important to me as well.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
