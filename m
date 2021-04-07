@@ -1,15 +1,15 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium versions that match `puppeteer` release versions.
-Date: Fri, 19 Mar 2021 18:03:50 +0000
-Message-ID: <71179.c803014389@nixpkgs.nixlore.dev>
-In-Reply-To: <71179@nixpkgs.nixlore.dev>
-References: <71179@nixpkgs.nixlore.dev>
+Subject: Re: rustc with musl target
+Date: Wed, 07 Apr 2021 13:56:31 +0000
+Message-ID: <71195.c814935859@nixpkgs.nixlore.dev>
+In-Reply-To: <71195@nixpkgs.nixlore.dev>
+References: <71195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71179#issuecomment-803014389
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71195#issuecomment-814935859
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added an issue regarding `mermaid-cli`'s deprecation here: https://github.com/NixOS/nixpkgs/issues/116951
+It’s unclear from the comments if this now simply works, and could be closed?
