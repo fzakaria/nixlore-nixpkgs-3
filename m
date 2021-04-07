@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sweethome3d fatal error on startup
-Date: Wed, 31 Mar 2021 06:16:53 +0000
-Message-ID: <71752.c810802316@nixpkgs.nixlore.dev>
-In-Reply-To: <71752@nixpkgs.nixlore.dev>
-References: <71752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.LeaderF: init at 2019-10-15
+Date: Wed, 07 Apr 2021 02:54:02 +0000
+Message-ID: <71972.c814563070@nixpkgs.nixlore.dev>
+In-Reply-To: <71972@nixpkgs.nixlore.dev>
+References: <71972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71752#issuecomment-810802316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71972#issuecomment-814563070
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
