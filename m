@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "juanibiapina" <juanibiapina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation is misleading w.r.t. `propagatedBuildInputs`
-Date: Wed, 03 Feb 2021 06:58:58 +0000
-Message-ID: <13686.c772282943@nixpkgs.nixlore.dev>
-In-Reply-To: <13686@nixpkgs.nixlore.dev>
-References: <13686@nixpkgs.nixlore.dev>
+Subject: Re: How to properly setup a shared (home) printer?
+Date: Sat, 10 Apr 2021 12:46:14 +0000
+Message-ID: <13901.c817131300@nixpkgs.nixlore.dev>
+In-Reply-To: <13901@nixpkgs.nixlore.dev>
+References: <13901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13686#issuecomment-772282943
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13901#issuecomment-817131300
+X-GitHub-Login: juanibiapina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+You also need to install the package `nssmdns`. Also CUPS needs to be restarted after every boot.
