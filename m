@@ -1,17 +1,19 @@
 From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: container with privateNetwork fails to start if name is too long
-Date: Sat, 10 Apr 2021 20:56:59 +0000
-Message-ID: <38509.c817201147@nixpkgs.nixlore.dev>
+Date: Sat, 10 Apr 2021 21:21:52 +0000
+Message-ID: <38509.c817203907@nixpkgs.nixlore.dev>
 In-Reply-To: <38509@nixpkgs.nixlore.dev>
 References: <38509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38509#issuecomment-817201147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38509#issuecomment-817203907
 X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like https://github.com/erikarvstedt/extra-container/blob/307366f0d4c651b8aa6dd6594b7070404aa8a8a7/eval-config.nix#L31 might be part of the issue.
+I'm a bit confused as to how one even would go about solving this, because kernel version is from the perspective of a container, impure state independent of the container's configs. The impure state would have to be inspected no?
 
-@erikarvstedt do you have an opinion?
+So more impure state would have to be introduced into the module system.
+
+You can't just do `boot.kernelPackages.kernel.version = "5.4"; #hack to fix https://github.com/NixOS/nixpkgs/issues/38509 ` because that appears to break something else.
