@@ -1,15 +1,24 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Containers with private networking + host's NAT enabled does not have external connectivity
-Date: Wed, 07 Apr 2021 02:55:10 +0000
-Message-ID: <72580.c814563466@nixpkgs.nixlore.dev>
-In-Reply-To: <72580@nixpkgs.nixlore.dev>
-References: <72580@nixpkgs.nixlore.dev>
+Subject: Re: NixOS manual: Running Tests example fails
+Date: Mon, 12 Apr 2021 03:24:24 +0000
+Message-ID: <72902.c817452343@nixpkgs.nixlore.dev>
+In-Reply-To: <72902@nixpkgs.nixlore.dev>
+References: <72902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72580#issuecomment-814563466
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72902#issuecomment-817452343
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+It works on a system where i use qemu.
+
+```
+  # hypervisor virtualization
+  virtualisation.libvirtd = {
+    enable = true;
+    qemuPackage = pkgs.qemu_kvm;
+  };
+```
+Maybe that is a dependency and when VirtualBox is used, it does not work.
