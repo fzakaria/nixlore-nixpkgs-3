@@ -1,18 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "enderger" <enderger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x2goclient: fails to find sftp binary
-Date: Fri, 26 Mar 2021 13:18:14 +0000
-Message-ID: <78907.c808207916@nixpkgs.nixlore.dev>
-In-Reply-To: <78907@nixpkgs.nixlore.dev>
-References: <78907@nixpkgs.nixlore.dev>
+Subject: Re: Package request: LBRY
+Date: Mon, 12 Apr 2021 00:17:03 +0000
+Message-ID: <78766.c817400326@nixpkgs.nixlore.dev>
+In-Reply-To: <78766@nixpkgs.nixlore.dev>
+References: <78766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78907#issuecomment-808207916
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78766#issuecomment-817400326
+X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am still getting the error on NixOS 20.09:
-![Screenshot from 2021-03-26 14-14-49](https://user-images.githubusercontent.com/712698/112636911-ed47ff80-8e3d-11eb-8ed0-68d217930728.png)
-
-However, the window with a remote desktop opens and seems to work fine nonetheless.
+Small update, I'm currently working on packaging LBRY from source (it actually seems possible).
