@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtscreen broken by qt wrapper changes
-Date: Wed, 07 Apr 2021 02:55:25 +0000
-Message-ID: <84511.c814563555@nixpkgs.nixlore.dev>
-In-Reply-To: <84511@nixpkgs.nixlore.dev>
-References: <84511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wordpress: nginx support
+Date: Mon, 12 Apr 2021 09:45:03 +0000
+Message-ID: <84446.c817661114@nixpkgs.nixlore.dev>
+In-Reply-To: <84446@nixpkgs.nixlore.dev>
+References: <84446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84511#issuecomment-814563555
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84446#issuecomment-817661114
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Is it possible for them to coexist in nixpkgs, once that's done then the ~~https~~httpd version can be deprecated if necessary.
