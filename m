@@ -1,17 +1,26 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add NVIDIA licenses
-Date: Tue, 13 Apr 2021 17:32:05 +0000
-Message-ID: <76233.c818916254@nixpkgs.nixlore.dev>
+Date: Tue, 13 Apr 2021 19:50:41 +0000
+Message-ID: <76233.c819009379@nixpkgs.nixlore.dev>
 In-Reply-To: <76233@nixpkgs.nixlore.dev>
 References: <76233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#issuecomment-818916254
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#issuecomment-819009379
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not necessarily a contact, could be a website or some authority that deal with such questions. OSI and similar have a strict list of requirements that make a license free. I'm looking for something that categorizes things based on each attribute and says if it's yay or nay. 
+Unfortunately there is nothing that can be deemed as a canonical resource of such info.
 
-There's https://tldrlegal.com/ but it doesn't have NVIDIA for example.
+Tldrlegal is a valiant try, but has its issues.
+
+OSADL has something more reliable, but not many licenses:
+https://www.osadl.org/Open-Source-License-Checklists.oss-compliance-lists.0.html
+
+OSLiC and later OSCAd are another take, from the compatibility PoV:
+https://github.com/telekom/oslic
+https://github.com/AmadeusITGroup/oscad2
+
+There are a few of us who are planning something in this direction, but it’s early days, very labour intensive and questionable if we get green light.
