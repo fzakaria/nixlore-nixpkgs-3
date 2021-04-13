@@ -1,15 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell project with freeglut gives error
-Date: Thu, 11 Mar 2021 09:52:04 +0000
-Message-ID: <47415.c796612300@nixpkgs.nixlore.dev>
-In-Reply-To: <47415@nixpkgs.nixlore.dev>
-References: <47415@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: clasp-common-lisp
+Date: Tue, 13 Apr 2021 16:24:30 +0000
+Message-ID: <47158.c818869630@nixpkgs.nixlore.dev>
+In-Reply-To: <47158@nixpkgs.nixlore.dev>
+References: <47158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47415#issuecomment-796612300
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47158#issuecomment-818869630
+X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mpardalos It works on my machine. Can you give more details on your setup? I.e. do you use NixOS or not, do you have GHC, cabal, gloss installed globally? Which channel do you use?
+@7c6f434c i'm planning to play around with clasp on nixos, and considering updating the nix package.
+
+but before i get into it, a question: why did you move the fetching of the dependencies into the nix package, instead of just leaving it for `./waf configure` to fetch them? is this necessary? if not necessary, then is it worth it? this way each update of clasp requires a substantial copy-pasting from the `wscript`...
