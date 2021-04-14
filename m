@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] dockerTools: fix export
-Date: Wed, 14 Apr 2021 14:02:46 +0000
-Message-ID: <80068.rc613275987@nixpkgs.nixlore.dev>
-In-Reply-To: <80068.patch.1a0edf135a30@nixpkgs.nixlore.dev>
-References: <80068@nixpkgs.nixlore.dev> <80068.patch.1a0edf135a30@nixpkgs.nixlore.dev>
+Date: Wed, 14 Apr 2021 16:11:44 +0000
+Message-ID: <80068.rc613386570@nixpkgs.nixlore.dev>
+In-Reply-To: <80068.rc613275987@nixpkgs.nixlore.dev>
+References: <80068@nixpkgs.nixlore.dev> <80068.rc613275987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80068#discussion_r613275987
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80068#discussion_r613386570
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,5 +21,4 @@ Content-Transfer-Encoding: 8bit
 >        cd ${result}
 > -      cp layer.tar json VERSION $out
 
-Why was this added in the first place?
-Your fix is probably fine for `exportImage`, but this completely breaks the use-case of just running a container (virtual-machine, but same difference) and copying something out of it. I'm not too deep into docker or nixpkgs's dockerTools, but the need to output a tar archive and these two files from this seems pretty arbitrary.
+It was introduced here https://github.com/NixOS/nixpkgs/pull/63865/files#r613386178
