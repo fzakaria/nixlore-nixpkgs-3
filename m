@@ -1,15 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] VM test closure checks
-Date: Wed, 24 Mar 2021 02:14:40 +0000
-Message-ID: <70981.c805421441@nixpkgs.nixlore.dev>
-In-Reply-To: <70981@nixpkgs.nixlore.dev>
-References: <70981@nixpkgs.nixlore.dev>
+Subject: Re: `In Nix shell but reExecL is False` with `ghc865`
+Date: Wed, 14 Apr 2021 14:01:55 +0000
+Message-ID: <70787.c819542419@nixpkgs.nixlore.dev>
+In-Reply-To: <70787@nixpkgs.nixlore.dev>
+References: <70787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70981#issuecomment-805421441
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70787#issuecomment-819542419
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we still care about this? Seems like it might be useful to include in the upcoming release.
+Fix in https://github.com/commercialhaskell/stack/pull/5524
