@@ -1,15 +1,18 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rjpcasalino" <rjpcasalino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libc should just be another library
-Date: Thu, 01 Apr 2021 14:45:45 +0000
-Message-ID: <26004.c811958454@nixpkgs.nixlore.dev>
-In-Reply-To: <26004@nixpkgs.nixlore.dev>
-References: <26004@nixpkgs.nixlore.dev>
+Subject: Re: Derivations using maven are not deterministic
+Date: Fri, 16 Apr 2021 03:01:47 +0000
+Message-ID: <25686.c820873164@nixpkgs.nixlore.dev>
+In-Reply-To: <25686@nixpkgs.nixlore.dev>
+References: <25686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26004#issuecomment-811958454
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25686#issuecomment-820873164
+X-GitHub-Login: rjpcasalino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important to me!
+still seems to be an issue &mdash; maybe @fzakaria would have some insight?
+```
+nix-env (Nix) 2.3.10
+```
