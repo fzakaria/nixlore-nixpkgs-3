@@ -1,15 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "sudoexec" <sudoexec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.LeaderF: init at 2019-10-15
-Date: Wed, 07 Apr 2021 02:54:02 +0000
-Message-ID: <71972.c814563070@nixpkgs.nixlore.dev>
-In-Reply-To: <71972@nixpkgs.nixlore.dev>
-References: <71972@nixpkgs.nixlore.dev>
+Subject: Re: python2Packages.webtest fails to build
+Date: Sat, 17 Apr 2021 07:32:13 +0000
+Message-ID: <71824.c821782303@nixpkgs.nixlore.dev>
+In-Reply-To: <71824@nixpkgs.nixlore.dev>
+References: <71824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71972#issuecomment-814563070
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71824#issuecomment-821782303
+X-GitHub-Login: sudoexec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Any updates?
+This error prevents me from upgrading to 20.09.
