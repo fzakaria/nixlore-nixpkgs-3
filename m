@@ -1,17 +1,15 @@
-From: "mjsir911" <mjsir911@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: add vpnserver.settings option
-Date: Sat, 10 Apr 2021 15:39:23 +0000
-Message-ID: <72296.c817155329@nixpkgs.nixlore.dev>
-In-Reply-To: <72296@nixpkgs.nixlore.dev>
-References: <72296@nixpkgs.nixlore.dev>
+Subject: Re: Doc: example dont work in 15.17.1.4. Including a derivation using callPackage
+Date: Sun, 18 Apr 2021 23:14:11 +0000
+Message-ID: <72167.c822080862@nixpkgs.nixlore.dev>
+In-Reply-To: <72167@nixpkgs.nixlore.dev>
+References: <72167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72296#issuecomment-817155329
-X-GitHub-Login: mjsir911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72167#issuecomment-822080862
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well, "these days" didn't happen, I just can't find enough time. But it's on my list, I won't forget, and I want to use it, so I'll be back with test and review.
-
-thank you for the updated @fricklerhandwerk! Glad to hear its still on your radar, I'll await review patiently :)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
