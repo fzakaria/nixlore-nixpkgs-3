@@ -1,15 +1,15 @@
-From: "tv42" <tv42@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: What exactly does environment.profiles do?
-Date: Wed, 17 Mar 2021 16:38:08 +0000
-Message-ID: <26542.c801233494@nixpkgs.nixlore.dev>
-In-Reply-To: <26542@nixpkgs.nixlore.dev>
-References: <26542@nixpkgs.nixlore.dev>
+Subject: Re: Use fallback mechanism in GRUB to automatically recover unbootable system
+Date: Sun, 18 Apr 2021 23:14:24 +0000
+Message-ID: <26332.c822080912@nixpkgs.nixlore.dev>
+In-Reply-To: <26332@nixpkgs.nixlore.dev>
+References: <26332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26542#issuecomment-801233494
-X-GitHub-Login: tv42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26332#issuecomment-822080912
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well I just got here after googling and I really don't think it's sufficiently explained.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
