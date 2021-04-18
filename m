@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lazarus: Unable to compile any program
-Date: Tue, 16 Mar 2021 03:46:55 +0000
-Message-ID: <48871.c799922584@nixpkgs.nixlore.dev>
-In-Reply-To: <48871@nixpkgs.nixlore.dev>
-References: <48871@nixpkgs.nixlore.dev>
+Subject: Re: Getting Python Extensions to GDB
+Date: Sun, 18 Apr 2021 23:14:03 +0000
+Message-ID: <48809.c822080819@nixpkgs.nixlore.dev>
+In-Reply-To: <48809@nixpkgs.nixlore.dev>
+References: <48809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48871#issuecomment-799922584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48809#issuecomment-822080819
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
