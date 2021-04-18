@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-sensors-plugin: hddtemp permission denied
-Date: Fri, 19 Mar 2021 21:55:12 +0000
-Message-ID: <32887.c803156112@nixpkgs.nixlore.dev>
-In-Reply-To: <32887@nixpkgs.nixlore.dev>
-References: <32887@nixpkgs.nixlore.dev>
+Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
+Date: Sun, 18 Apr 2021 23:14:13 +0000
+Message-ID: <32580.c822080868@nixpkgs.nixlore.dev>
+In-Reply-To: <32580@nixpkgs.nixlore.dev>
+References: <32580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32887#issuecomment-803156112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-822080868
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
