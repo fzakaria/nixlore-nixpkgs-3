@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Teedy
-Date: Wed, 07 Apr 2021 02:55:18 +0000
-Message-ID: <79285.c814563494@nixpkgs.nixlore.dev>
-In-Reply-To: <79285@nixpkgs.nixlore.dev>
-References: <79285@nixpkgs.nixlore.dev>
+Subject: Re: Error work systemd-sysctl service with kernel 5.5 and hardened profile
+Date: Sun, 18 Apr 2021 23:14:19 +0000
+Message-ID: <79294.c822080884@nixpkgs.nixlore.dev>
+In-Reply-To: <79294@nixpkgs.nixlore.dev>
+References: <79294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79285#issuecomment-814563494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79294#issuecomment-822080884
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
