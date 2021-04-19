@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Getting Python Extensions to GDB
-Date: Sun, 18 Apr 2021 23:14:03 +0000
-Message-ID: <48809.c822080819@nixpkgs.nixlore.dev>
+Date: Mon, 19 Apr 2021 14:09:26 +0000
+Message-ID: <48809.c822496875@nixpkgs.nixlore.dev>
 In-Reply-To: <48809@nixpkgs.nixlore.dev>
 References: <48809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48809#issuecomment-822080819
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48809#issuecomment-822496875
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I might make a PR, but I'm not sure in what form https://github.com/NixOS/nixpkgs/issues/48809#issuecomment-614224176 would be PR-able.
