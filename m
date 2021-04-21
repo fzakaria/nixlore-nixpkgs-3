@@ -1,21 +1,22 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "schlichtanders" <schlichtanders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: KDE wallet crashes on start (plasma5)
-Date: Tue, 20 Apr 2021 17:09:11 +0000
-Message-ID: <77290.c823453115@nixpkgs.nixlore.dev>
+Date: Wed, 21 Apr 2021 07:23:06 +0000
+Message-ID: <77290.c823839687@nixpkgs.nixlore.dev>
 In-Reply-To: <77290@nixpkgs.nixlore.dev>
 References: <77290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77290#issuecomment-823453115
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77290#issuecomment-823839687
+X-GitHub-Login: schlichtanders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it seemed to be resolved after all the fixes got in + I removed kwalletd from my nix-env (accidentally installed it using that...). But I'm running unstable, so not much pointers otherwise, sadly :(.
+I have solved my issue which finally was something totally different, but may still help others who run into the same:
+I setup my user with initialpassword and then changed the user password with `passwd` utility, 
+and it seems that because of this my kwallet's password was still set to the initial password (it took me very long to figure this out :D) and wasn't changed to the new password.
 
-Using `journalctl -xe` can at least help figuring out if the issue is the same -- so some like `kwalletd5 dumped core`.
+After entering kwallet's password correctly (I was truly surprised that there was a correct password), I could change it to my new password and everything worked, including auto-log-in at startup time.
 
-If the issue is indeed the same, I can reopen this to further triage this.
-
-It would be nice if kwalletd would exit with an error instead of dumping core in this case (too much env vars). I vaguely remember that that might be possible, but not 100% sure about that anymore (and I don't know how easy one could test that). Then at least it would be easier to debug the issue.
+Maybe there should be a warning with the option initialpassword mentioning this rather critical side-effect of initializing the kwallet (and maybe other things as well).
+Hope it helps some.
