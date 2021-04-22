@@ -1,27 +1,60 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Pytorch doesn't detect cuda 10-supported card
-Date: Thu, 22 Apr 2021 09:50:59 +0000
-Message-ID: <75079.c824701451@nixpkgs.nixlore.dev>
+Date: Thu, 22 Apr 2021 10:42:03 +0000
+Message-ID: <75079.c824732207@nixpkgs.nixlore.dev>
 In-Reply-To: <75079@nixpkgs.nixlore.dev>
 References: <75079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75079#issuecomment-824701451
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75079#issuecomment-824732207
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NorfairKing indeed, `LD_PRELOAD` works, as does `nixGLNvidia` which I've been using.
+@SomeoneSerge that's fair. In practice we use a `nix-shell` with this in the shell hook:
+```
+      if [ -e /run/opengl-driver ]; then
+        # For nixos:
+        export LD_PRELOAD="/run/opengl-driver/lib/libcuda.so"
+      elif [ -e /etc/ld.so.cache ]; then # we are likely on NixOS-machine
+        # For ubuntu
+        echo "Injecting NVIDIA driver path into LD_PRELOAD using cuda_preload.py"
+        export LD_PRELOAD=$(${./cuda_preload.py})
+      fi
+```
+We have this little script to find the library on other systems:
+``` python
+#!/usr/bin/env python3
+import subprocess
+import re
 
-This approach, however, means that on non-NixOS systems we just offload the job of runtime configuration (like solving dynamic linking issues) to the end user. This is a significant extra mental burden. In fact, Nix makes it even harder to set up the runtime environment on non-NixOS systems, as one now needs to _manually_ take care of paths to ~~all libraries, including `glibc` and `libstdc++`~~ all `dlopen()`-ed libraries to satisfy the custom linker.[^1]
+libraries = subprocess.check_output(
+    ["ldconfig", "-f", "/etc/ld.so.conf", "-C", "/etc/ld.so.cache", "-p"],
+    universal_newlines=True,
+)
 
-This also, for example, complicates use-cases similar to using nix-provided pytorch in jupyterhub kernels (which don't inherit the environment from Nix). Each time one deals with a program similar to jupyterhub's spawners, one needs to allocate much attention to wrapping downstream programs carefully (in case of `ipykernel` - ensuring that `kernelspec` refers to the wrapped python interpreter)
+# Returns `None` when the lib couldn't be found.
+def find_lib(library):
+    paths = []
 
-This obviously goes out of scope of the github issue at hand, but I really think we need some tooling for configuration of the runtime
+    for match in re.finditer(
+        "lib" + library + r"\.so\S* \(libc6,x86-64\) => (.+)", libraries
+    ):
+        paths.append(match.group(1))
 
-Thanks
+    # Use the shortest path.
+    if len(paths) < 1:
+        return None
+    return min(paths, key=len)
 
-[^1]: _(And of course we always "do" take care of that, except sometimes by assuming things will just magically match and work with the global `/lib`, and of course it's better to be explicit (as Nix) than implicit, but it's also a fact that the amount of stuff we can handle manually is super limited, so we need automated inference of those "explicit runtime configurations")_
 
-EDIT: I totally messed up describing the paths issue, but you get the idea:)
+print(
+    ":".join(
+        path
+        for path in [find_lib("cuda"), find_lib("nvidia-fatbinaryloader")]
+        if path is not None
+    )
+)
+```
+Credit for this approach goes to @nh2
