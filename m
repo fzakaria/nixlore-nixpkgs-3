@@ -1,15 +1,22 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider lld as linker on ELF (Linux)
-Date: Tue, 19 Jan 2021 18:06:18 +0000
-Message-ID: <27951.c763021763@nixpkgs.nixlore.dev>
-In-Reply-To: <27951@nixpkgs.nixlore.dev>
-References: <27951@nixpkgs.nixlore.dev>
+Subject: Re: mpi4py fails test suite
+Date: Thu, 22 Apr 2021 06:07:08 +0000
+Message-ID: <27854.c824565771@nixpkgs.nixlore.dev>
+In-Reply-To: <27854@nixpkgs.nixlore.dev>
+References: <27854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27951#issuecomment-763021763
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27854#issuecomment-824565771
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 2020 [a new Mach-O backend was added](https://reviews.llvm.org/D75382). According to the homepage, "[t]he linker supports ELF (Unix), PE/COFF (Windows), Mach-O (macOS) and WebAssembly in descending order of completeness." While I cannot personally attest to it, I have heard good reports of people being able to use LLD for Mach-O. That being said the new hurdle is with Apple moving to AArch64 and requiring that executable binaries be code signed on the new macOS machines. (Which the system linker (ld64) does by default.)
+NixOS 17.x is EoL, and on 20.09 this package builds without errors. Closing.
+
+```sh
+git checkout release-20.09
+nix-build -A python27Packages.mpi4py
+...
+/nix/store/v0nqykgin5j6a31fp7y1pl36zggy254p-python2.7-mpi4py-3.0.3
+```
