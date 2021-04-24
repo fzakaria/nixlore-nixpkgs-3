@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "jbenden" <jbenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphical installer ISO drops into emergency shell during boot
-Date: Sun, 11 Apr 2021 18:10:41 +0000
-Message-ID: <76619.c817348602@nixpkgs.nixlore.dev>
-In-Reply-To: <76619@nixpkgs.nixlore.dev>
-References: <76619@nixpkgs.nixlore.dev>
+Subject: Re: VirtIO SCSI kernel module not detected by nixos-generate-config
+Date: Sat, 24 Apr 2021 20:07:38 +0000
+Message-ID: <76980.c826146768@nixpkgs.nixlore.dev>
+In-Reply-To: <76980@nixpkgs.nixlore.dev>
+References: <76980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76619#issuecomment-817348602
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76980#issuecomment-826146768
+X-GitHub-Login: jbenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`qemu-system-x86_64 -enable-kvm -cpu host -cdrom /path/to/nixos-plasma5-20.09.3418.89a06218ca0-x86_64-linux.iso`
+I ran across this issue, too.
 
-![Screenshot_20210412_020831](https://user-images.githubusercontent.com/44064051/114316004-35506d00-9b34-11eb-9ff3-e18655c2a4b7.png)
+For the file  https://github.com/NixOS/nixpkgs/blob/7b2982e22eb3ca5016161abc0946f88bb43b1e09/nixos/modules/installer/tools/nixos-generate-config.pl#L187, the vendor ID is still correct but the device ID is `0x1048`.
