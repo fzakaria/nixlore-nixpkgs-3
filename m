@@ -1,21 +1,20 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
-Date: Sun, 25 Apr 2021 08:12:31 +0000
-Message-ID: <84826.c826280158@nixpkgs.nixlore.dev>
-In-Reply-To: <84826@nixpkgs.nixlore.dev>
-References: <84826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/rasdaemon: init with 0.6.7
+Date: Sun, 25 Apr 2021 22:06:00 +0000
+Message-ID: <85039.c826397366@nixpkgs.nixlore.dev>
+In-Reply-To: <85039@nixpkgs.nixlore.dev>
+References: <85039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-826280158
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#issuecomment-826397366
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nix releases cycles are too slow to rely on them for heavy builtins like that. It would take ages until we get fixes in case something changes in the go ecosystem.
+i'm considering moving the tests to a separate draft PR,
+maybe adding a testing option to the module to get the error injection stuff available in nixos
 
-Oh thanks! That was the missing link in the argument chain against `builtins`.
+and adding an option to add extra kernel modules, with `i7core_edac` as an example
 
-Ceteris paribus, if it was made in `nixpkgs/pkgs/pkgs-lib`, though?
-
-I innocently assume [in the reasoning for going that extra rewriting step] there was some (psychological) "path dependency" involved, but thinking laterally [out of the box], I guess my critical remarks make sense (if they do).
+and undrafting this PR
