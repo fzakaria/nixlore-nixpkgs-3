@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't compile Firefox-64.0.2 on macos
-Date: Fri, 19 Mar 2021 21:55:20 +0000
-Message-ID: <53979.c803156163@nixpkgs.nixlore.dev>
-In-Reply-To: <53979@nixpkgs.nixlore.dev>
-References: <53979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] github-desktop: add GitHub Desktop to NixOS
+Date: Mon, 26 Apr 2021 06:55:25 +0000
+Message-ID: <53637.c826559595@nixpkgs.nixlore.dev>
+In-Reply-To: <53637@nixpkgs.nixlore.dev>
+References: <53637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53979#issuecomment-803156163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53637#issuecomment-826559595
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
