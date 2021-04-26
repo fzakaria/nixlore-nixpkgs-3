@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP nixos/sks: init script: build from .{gpg=>pgp} files
-Date: Mon, 26 Apr 2021 06:55:35 +0000
-Message-ID: <68238.c826559729@nixpkgs.nixlore.dev>
-In-Reply-To: <68238@nixpkgs.nixlore.dev>
-References: <68238@nixpkgs.nixlore.dev>
+Subject: Re: Bundix does not work: "Could not find 'bundler'"
+Date: Mon, 26 Apr 2021 06:56:47 +0000
+Message-ID: <68089.c826560489@nixpkgs.nixlore.dev>
+In-Reply-To: <68089@nixpkgs.nixlore.dev>
+References: <68089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68238#issuecomment-826559729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68089#issuecomment-826560489
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
