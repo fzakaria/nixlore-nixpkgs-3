@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to "determined the impact on package closure size"
-Date: Wed, 07 Apr 2021 02:55:03 +0000
-Message-ID: <51368.c814563432@nixpkgs.nixlore.dev>
-In-Reply-To: <51368@nixpkgs.nixlore.dev>
-References: <51368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] WIP lib: Better extensible attrsets
+Date: Mon, 26 Apr 2021 06:55:23 +0000
+Message-ID: <51213.c826559577@nixpkgs.nixlore.dev>
+In-Reply-To: <51213@nixpkgs.nixlore.dev>
+References: <51213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51368#issuecomment-814563432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51213#issuecomment-826559577
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
