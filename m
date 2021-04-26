@@ -1,17 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS system misconfiguration: ldconfig -p has exit status 1
-Date: Mon, 22 Feb 2021 04:10:00 +0000
-Message-ID: <35387.c783062146@nixpkgs.nixlore.dev>
-In-Reply-To: <35387@nixpkgs.nixlore.dev>
-References: <35387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] stdenv: inherit `src.meta` to allow moving most of `meta` into `src.meta`
+Date: Mon, 26 Apr 2021 06:55:13 +0000
+Message-ID: <35075.c826559446@nixpkgs.nixlore.dev>
+In-Reply-To: <35075@nixpkgs.nixlore.dev>
+References: <35075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35387#issuecomment-783062146
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35075#issuecomment-826559446
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are also hitting this issue with `playwright`, which uses `ldconfig -p` to provide the user with an error message suggesting how to install missing dependencies: https://github.com/aslushnikov/playwright/blob/2ac93f0a8bd61bdd7920629d9560e40ff1f15506/src/server/validateDependencies.ts
-
-Reported on playwright as well: https://github.com/microsoft/playwright/issues/5501.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
