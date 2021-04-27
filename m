@@ -1,31 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scikit-survival: init at 0.11
-Date: Tue, 27 Apr 2021 09:38:54 +0000
-Message-ID: <82410.rc621042925@nixpkgs.nixlore.dev>
-In-Reply-To: <82410.patch.80748d278918@nixpkgs.nixlore.dev>
-References: <82410@nixpkgs.nixlore.dev> <82410.patch.80748d278918@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 13:52:49 +0000
+Message-ID: <82410.c827624165@nixpkgs.nixlore.dev>
+In-Reply-To: <82410@nixpkgs.nixlore.dev>
+References: <82410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#discussion_r621042925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#issuecomment-827624165
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-survival/default.nix b/pkgs/development/python-modules/scikit-survival/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  version = "0.15.0.post0";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "572c3ac6818a9d0944fc4b8176eb948051654de857e28419ecc5060bcc6fbf37";
-> +  };
-> +  
-> +  nativeBuildInputs = [
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```suggestion
-  };
+Result of `nixpkgs-review pr 82410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  nativeBuildInputs = [
-```
+  2 packages failed to build and are new build failures:
+
+- python38Packages.scikit-survival: plain log <https://termbin.com/20mw>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/e21218eedcf71506a1afdb8967932cf6/raw/index.html>
+- python39Packages.scikit-survival: log was empty
