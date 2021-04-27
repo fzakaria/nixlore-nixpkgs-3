@@ -1,15 +1,27 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Add Themix GUI theme designer (a.k.a. Oomox) packages
-Date: Sat, 24 Apr 2021 11:30:34 +0000
-Message-ID: <87054.c826079018@nixpkgs.nixlore.dev>
-In-Reply-To: <87054@nixpkgs.nixlore.dev>
-References: <87054@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 01:21:25 +0000
+Message-ID: <87054.rc620766696@nixpkgs.nixlore.dev>
+In-Reply-To: <87054.patch.7e77a54d14f3@nixpkgs.nixlore.dev>
+References: <87054@nixpkgs.nixlore.dev> <87054.patch.7e77a54d14f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87054#issuecomment-826079018
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87054#discussion_r620766696
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm preparing an experimental overlay for the Themix project [here](https://github.com/mnacamura/nixpkgs-themix). I'd like to update this PL after ensuring the stability of packages in the overlay. Anyone interested in testing are welcome.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25953,6 +25953,10 @@ in
+>  
+>    terragrunt = callPackage ../applications/networking/cluster/terragrunt {};
+>  
+> +  inherit (callPackage ../applications/misc/themix {})
+> +  themix-gui
+> +  themixPlugins;
+
+```suggestion
+    themix-gui
+    themixPlugins;
+```
