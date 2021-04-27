@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scikit-survival: init at 0.11
-Date: Tue, 27 Apr 2021 13:52:49 +0000
-Message-ID: <82410.c827624165@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 19:15:35 +0000
+Message-ID: <82410.c827853169@nixpkgs.nixlore.dev>
 In-Reply-To: <82410@nixpkgs.nixlore.dev>
 References: <82410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#issuecomment-827624165
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#issuecomment-827853169
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> But isn't that a bigger issue that would need some more global fix in nixpkgs rather than a script to fix it per package? Or is it really package-specific? I mean, won't a lot of cythonized packages fail like this one in the future?
 
-Result of `nixpkgs-review pr 82410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Not sure. Possibly. It seems to be restricted to packages that use both cython & pytest for tests, maybe also ones that run their tests only from the /build/source dir. This is only the second package (other than the Qiskit ones) that I've run across that's had the issue, so not sure if it's worth coming up with a universal solution.
 
-  2 packages failed to build and are new build failures:
-
-- python38Packages.scikit-survival: plain log <https://termbin.com/20mw>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/e21218eedcf71506a1afdb8967932cf6/raw/index.html>
-- python39Packages.scikit-survival: log was empty
+EDIT: I just reviewed another PR where this is an issue #120909. I think you're right @GuillaumeDesforges that we need to start coming up with a better automatic solution.
