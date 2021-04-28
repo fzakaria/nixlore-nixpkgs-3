@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] github-desktop: add GitHub Desktop to NixOS
-Date: Mon, 26 Apr 2021 06:55:25 +0000
-Message-ID: <53637.c826559595@nixpkgs.nixlore.dev>
-In-Reply-To: <53637@nixpkgs.nixlore.dev>
-References: <53637@nixpkgs.nixlore.dev>
+Subject: Re: Upstream `pkgs/servers/mail/opensmtpd/proc_path.diff`
+Date: Wed, 28 Apr 2021 10:43:49 +0000
+Message-ID: <54045.c828353866@nixpkgs.nixlore.dev>
+In-Reply-To: <54045@nixpkgs.nixlore.dev>
+References: <54045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53637#issuecomment-826559595
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54045#issuecomment-828353866
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This still doesn't seem to have ended upstream, let's reopen it for now.
