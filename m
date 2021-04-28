@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "shuhaowu" <shuhaowu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: compiling Cuda >=9.2 fails, because of hardening flags
-Date: Sun, 18 Apr 2021 23:14:21 +0000
-Message-ID: <83348.c822080894@nixpkgs.nixlore.dev>
-In-Reply-To: <83348@nixpkgs.nixlore.dev>
-References: <83348@nixpkgs.nixlore.dev>
+Subject: Re: Using bundlerEnv with the gem kubeclient fails with a NameError
+Date: Wed, 28 Apr 2021 17:15:17 +0000
+Message-ID: <83442.c828630551@nixpkgs.nixlore.dev>
+In-Reply-To: <83442@nixpkgs.nixlore.dev>
+References: <83442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83348#issuecomment-822080894
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83442#issuecomment-828630551
+X-GitHub-Login: shuhaowu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Can confirm the above solves the issue. I observed another case today where if i `require "minitest"` twice, the second time will double include and cause some exceptions.
