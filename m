@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bundix does not work: "Could not find 'bundler'"
-Date: Mon, 26 Apr 2021 06:56:47 +0000
-Message-ID: <68089.c826560489@nixpkgs.nixlore.dev>
-In-Reply-To: <68089@nixpkgs.nixlore.dev>
-References: <68089@nixpkgs.nixlore.dev>
+Subject: Re: unstable part of version instead of pname
+Date: Thu, 29 Apr 2021 01:32:09 +0000
+Message-ID: <68518.c828885211@nixpkgs.nixlore.dev>
+In-Reply-To: <68518@nixpkgs.nixlore.dev>
+References: <68518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68089#issuecomment-826560489
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68518#issuecomment-828885211
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@davidak I would like it. What can I do?
