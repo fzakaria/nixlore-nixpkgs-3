@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] singular: 4.1.1p2 -> 4.1.1p3
-Date: Thu, 22 Apr 2021 14:22:43 +0000
-Message-ID: <45439.c824886344@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 20:59:02 +0000
+Message-ID: <45439.c829592011@nixpkgs.nixlore.dev>
 In-Reply-To: <45439@nixpkgs.nixlore.dev>
 References: <45439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45439#issuecomment-824886344
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45439#issuecomment-829592011
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An updated version of this patch (including the `enableFactory` and testrun changes) is in #116365, and should land together with Sage 9.3.
+This is obsolete now that #116365 is merged. Thanks for the heads up @collares.
