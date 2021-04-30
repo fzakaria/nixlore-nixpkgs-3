@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doc: example dont work in 15.17.1.4. Including a derivation using callPackage
-Date: Sun, 18 Apr 2021 23:14:11 +0000
-Message-ID: <72167.c822080862@nixpkgs.nixlore.dev>
-In-Reply-To: <72167@nixpkgs.nixlore.dev>
-References: <72167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
+Date: Fri, 30 Apr 2021 07:19:39 +0000
+Message-ID: <72074.c829896313@nixpkgs.nixlore.dev>
+In-Reply-To: <72074@nixpkgs.nixlore.dev>
+References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72167#issuecomment-822080862
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-829896313
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I assume this PR is complex enough to be considered a "breaking change", right?  Therefore not fitting [21.05 schedule](https://discourse.nixos.org/t/21-05-release-schedule/12528) anymore.
