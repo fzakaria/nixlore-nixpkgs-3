@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] libreoffice,libreoffice-fresh: fix build on Darwin
-Date: Mon, 26 Apr 2021 06:55:25 +0000
-Message-ID: <54573.c826559597@nixpkgs.nixlore.dev>
-In-Reply-To: <54573@nixpkgs.nixlore.dev>
-References: <54573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] munge: fix module munge.key permissions from 0700 -> 0400 readonly
+Date: Fri, 30 Apr 2021 16:24:44 +0000
+Message-ID: <54954.r649384073@nixpkgs.nixlore.dev>
+In-Reply-To: <54954@nixpkgs.nixlore.dev>
+References: <54954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54573#issuecomment-826559597
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54954#pullrequestreview-649384073
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Shouldn't the service rather refuse to start if the password file has the wrong permissions? The way it is right now, this silently corrects the permissions of a potentially leaked password file.
