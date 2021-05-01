@@ -1,21 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Relax code style checks in python testing driver's testScripts's
-Date: Sat, 01 May 2021 17:03:54 +0000
-Message-ID: <72964.c830662543@nixpkgs.nixlore.dev>
+Date: Sat, 01 May 2021 17:32:35 +0000
+Message-ID: <72964.c830666496@nixpkgs.nixlore.dev>
 In-Reply-To: <72964@nixpkgs.nixlore.dev>
 References: <72964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72964#issuecomment-830662543
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72964#issuecomment-830666496
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * it is a big red warning when passing tests. I immediatly assume that something with the test subject is wrong as opposed to the test instrumentalization, since this is what I'm on the lookout when running tests. My brain immediatly goes in high alert in search for an error in the test subject. It's a context mismatch.
+> May I ask if you have a better suggestion?
+> Apart from that, is there anything else to improve?
 
-Since I'm in fact the one responsible for this, let me explain why it looks the way it does:
+Hm, I didn't want to enter that discussion, because sure there always is.
 
-* I mainly wanted a flag to quickly turn off linting for writing tests (hence the short, probably suboptimal name) because linting for each new `nix-build` significantly slowed down my dev cycle. The warning exists to make sure that nobody forgets to remove this before committing to `nixpkgs`.
-* I used `lib.warn` to print a warning to remain consistent with *any other* thing in `nixpkgs` that decides to warn about anything during evaluation. The function is defined in `lib/trivial.nix` and basically does a `builtins.trace` and adds the ANSI color code for red in front of the message. So if we want to change the color, we should do it directly there, otherwise it would be inconsistent IMHO.
-* Regarding the name: one objective for me is (still) that it has to be rather short. But I agree that without sufficient context it can be kinda confusing. May I ask if you have a better suggestion? At the bottom of https://nixos.org/manual/nixos/stable/#sec-writing-nixos-tests is also a short explanation (but now that I re-read it, it entirely misses the fact that it disables python linting). Apart from that, is there anything else to improve?
+To reasonably limit my deployment of available resources, my quest here really just is about to find out if we can have a "non-vetoed" consensus about a genuine "trade-off"-type decision (non-pareto efficient) about the removal of the black check for their current "harmfulness" (whatever that means, doesn't really matter as long as they cause some sort of "stumbling").
+
+I find it completely fine to veto this, even without reason (of course, reason is always nice). If this is vetoed, I won't assume consensus and won't proceed to make the proposed change in a few days.
+
+(A veto also makes my life easier, since I wouldn't have to follow through on my commitment :wink:)
