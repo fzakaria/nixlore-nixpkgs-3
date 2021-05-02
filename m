@@ -1,26 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add bisq
-Date: Fri, 30 Apr 2021 08:16:02 +0000
-Message-ID: <69807.c829926699@nixpkgs.nixlore.dev>
-In-Reply-To: <69807@nixpkgs.nixlore.dev>
-References: <69807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netcdfcxx4: 4.3.0 -> 4.3.1
+Date: Sun, 02 May 2021 00:12:46 +0000
+Message-ID: <69692.merged.1619914366@nixpkgs.nixlore.dev>
+In-Reply-To: <69692@nixpkgs.nixlore.dev>
+References: <69692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69807#issuecomment-829926699
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69692
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something is missing in your NUR definition. You first need to import the NUR so that you get a function. Then, apply the function. Like this:
-
-```
-nixpkgs.config = {
-    packageOverrides = pkgs: {
-      nur = import (builtins.fetchTarball {
-          url = "https://github.com/nix-community/NUR/archive/a7542645ecbbdec548e22c16753ce51377ed5f64.tar.gz";
-          sha256 = "0gvfpjbjid812gj9dkgb1i9p09idh3v0z2xam8i3qv6k1yhhwa41";
-      }) { pkgs = unstable; };
-    };
-  };
-```
+Merged into master as f3cd74ba842a3420bdd224497596da8c3676db17.
