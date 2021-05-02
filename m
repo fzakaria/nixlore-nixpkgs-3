@@ -1,21 +1,15 @@
-From: "Bipul-Harsh" <Bipul-Harsh@users.noreply.github.com>
+From: "JojOatXGME" <JojOatXGME@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Intel i915: *ERROR* failed to enable link training
-Date: Fri, 23 Apr 2021 19:31:01 +0000
-Message-ID: <36392.c825873946@nixpkgs.nixlore.dev>
-In-Reply-To: <36392@nixpkgs.nixlore.dev>
-References: <36392@nixpkgs.nixlore.dev>
+Subject: Re: Add IP address calculation function
+Date: Sun, 02 May 2021 23:57:51 +0000
+Message-ID: <36299.c830929326@nixpkgs.nixlore.dev>
+In-Reply-To: <36299@nixpkgs.nixlore.dev>
+References: <36299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-825873946
-X-GitHub-Login: Bipul-Harsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36299#issuecomment-830929326
+X-GitHub-Login: JojOatXGME
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have Ubuntu 20.04 dual booted with Windows 10, I am also facing same issue as on cold boot my laptop screen doesnt display anything not even boot menu, after several force shutdown and boot up it works. And after suspend it takes about 4-5 minutes for screen to display login page.
-
-Following is the error I got in logs software during time period when my screen wasnt displaying anything 
-
-i915 0000:00:02.0: [drm] *ERROR* failed to enable link training
-
-Any help is appreciable.
+I would also find it useful. In my case, I had a netmask (`255.255.240`) within a JSON file and wanted to use it for [`prefixLength`](https://nixos.org/manual/nixos/stable/options.html#opt-networking.interfaces._name_.ipv4.addresses._.prefixLength). I created such function for myself right now. I also created a function to normalize the representation of IPv6 addresses, so I can compare them. (I did not follow [RFC 5952](https://tools.ietf.org/html/rfc5952) to keep the implementation as simple as possible.) Since these functions are already kind of complicated to implement, it would be nice to have them within the library.
