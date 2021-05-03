@@ -1,15 +1,21 @@
-From: "unrooted" <unrooted@users.noreply.github.com>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS for Pentesting Overview
-Date: Fri, 30 Apr 2021 16:05:31 +0000
-Message-ID: <81418.c830198509@nixpkgs.nixlore.dev>
-In-Reply-To: <81418@nixpkgs.nixlore.dev>
-References: <81418@nixpkgs.nixlore.dev>
+Subject: Re: Firefox no WebGL on Intel hardware: FEATURE_FAILURE_GLXTEST_FAILED
+Date: Mon, 03 May 2021 00:28:58 +0000
+Message-ID: <81514.c830969567@nixpkgs.nixlore.dev>
+In-Reply-To: <81514@nixpkgs.nixlore.dev>
+References: <81514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-830198509
-X-GitHub-Login: unrooted
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81514#issuecomment-830969567
+X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, we, @redcode-labs, are not providing any Kali nor BlackArch packages as of right now, but I've decided to flakerize our Golang tools ([Sammler](https://github.com/redcode-labs/Sammler), [Snowcrash](https://github.com/redcode-labs/SNOWCRASH) and [GoSH](https://github.com/redcode-labs/GoSH), but I've added nix-shell to [GodSpeed](https://github.com/redcode-labs/GodSpeed) as well), I hope this can be a helpful thing and a little step towards making Nix and NixOS more pentester friendly.
+On Arch Linux, AMD iGPU with mesa drivers installed on Arch and running with or without nixGL wrapper. With `firefox-wayland` package I get this:
+```
+JavaScript warning: https://get.webgl.org/, line 193: WebGL warning: <Create>: WebglAllowWindowsNativeGl:false restricts context creation on this system.
+JavaScript warning: https://get.webgl.org/, line 193: Failed to create WebGL context: WebGL creation failed:
+* WebglAllowWindowsNativeGl:false restricts context creation on this system.
+* Exhausted GL driver options.
+```
