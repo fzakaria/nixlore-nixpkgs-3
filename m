@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meson: Consider switching builder to backend-agnostic compile command
-Date: Mon, 26 Apr 2021 06:57:11 +0000
-Message-ID: <85441.c826560810@nixpkgs.nixlore.dev>
-In-Reply-To: <85441@nixpkgs.nixlore.dev>
-References: <85441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix: ulauncher paths finding
+Date: Mon, 03 May 2021 03:39:57 +0000
+Message-ID: <85350.c831003561@nixpkgs.nixlore.dev>
+In-Reply-To: <85350@nixpkgs.nixlore.dev>
+References: <85350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85441#issuecomment-826560810
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85350#issuecomment-831003561
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+See also https://github.com/NixOS/nixpkgs/issues/119350
