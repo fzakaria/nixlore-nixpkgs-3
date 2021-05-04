@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dockerTools: use skopeo on the right platform
-Date: Tue, 04 May 2021 12:26:07 +0000
-Message-ID: <63865.rc625736630@nixpkgs.nixlore.dev>
+Date: Tue, 04 May 2021 12:33:42 +0000
+Message-ID: <63865.rc625741385@nixpkgs.nixlore.dev>
 In-Reply-To: <63865.rc613386178@nixpkgs.nixlore.dev>
 References: <63865@nixpkgs.nixlore.dev> <63865.rc613386178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63865#discussion_r625736630
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63865#discussion_r625741385
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      cp layer.tar json VERSION $out
 > +    '';
 
-How does this reduce output size, if I just want to extract some files from a container image? I'll need to create a tar, just to unpack it again in the next build step.
+It seems to have very little utililty. The only role I can think of for this `runCommand` call is to keep redundant files from propagating to other derivations, but that should probably be done in `result` itself instead.
+
+@srhb is there anything to this code that we're not thinking of?
