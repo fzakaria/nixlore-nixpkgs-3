@@ -1,15 +1,15 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs-replication.nix: expose port in config.
-Date: Tue, 20 Apr 2021 07:36:29 +0000
-Message-ID: <84226.c823050334@nixpkgs.nixlore.dev>
-In-Reply-To: <84226@nixpkgs.nixlore.dev>
-References: <84226@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant/ha-ffmpeg: try to use ffmpeg from PATH
+Date: Wed, 05 May 2021 13:43:47 +0000
+Message-ID: <84140.c832698726@nixpkgs.nixlore.dev>
+In-Reply-To: <84140@nixpkgs.nixlore.dev>
+References: <84140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84226#issuecomment-823050334
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84140#issuecomment-832698726
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sad this has gone stale.  Please let me know what I can do to get this merged as quickly as possible.
+Should be covered by 0897eb31327ff0132ca944cd47e6ecb9cac053c4, more specifically https://www.home-assistant.io/integrations/ffmpeg#ffmpeg_bin.
