@@ -1,15 +1,28 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memtest86plus: 5.0.1-coreboot-002 -> 5.31b
-Date: Thu, 29 Apr 2021 14:11:01 +0000
-Message-ID: <85790.c829271206@nixpkgs.nixlore.dev>
-In-Reply-To: <85790@nixpkgs.nixlore.dev>
-References: <85790@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: qt + glx broken / segfault / "Could not initialize GLX"
+Date: Thu, 06 May 2021 15:48:26 +0000
+Message-ID: <85866.c833630414@nixpkgs.nixlore.dev>
+In-Reply-To: <85866@nixpkgs.nixlore.dev>
+References: <85866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85790#issuecomment-829271206
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85866#issuecomment-833630414
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW this works on my hardware where 5.0.1 freezes, thanks @evils!
+This is still relevant. I have the same problem on Ubuntu 20.04 with https://github.com/lopsided98/nix-ros-overlay when building ROS environment that contains `rviz`, with `nixpkgs 20.09`:
+```sh
+$ nix-shell
+# to get rid of error
+# qt.glx: qglx_findConfig: Failed to finding matching FBConfig...
+$ export QT_XCB_GL_INTEGRATION=none 
+$ rosrun rviz rviz
+# ...
+[  INFO]: rviz version 1.13.16
+[  INFO]: compiled against Qt version 5.15.2
+[  INFO]: compiled against OGRE version 1.9.0 (Ghadamon)
+[  INFO]: Forcing OpenGL version 0.
+Segmentation fault
+```
