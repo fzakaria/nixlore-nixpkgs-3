@@ -1,15 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "praduca" <praduca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] sage: use proper overlays
-Date: Mon, 26 Apr 2021 06:55:21 +0000
-Message-ID: <43755.c826559549@nixpkgs.nixlore.dev>
-In-Reply-To: <43755@nixpkgs.nixlore.dev>
-References: <43755@nixpkgs.nixlore.dev>
+Subject: Re: NixOS hangs on shutdown
+Date: Thu, 06 May 2021 06:52:11 +0000
+Message-ID: <44021.c833274949@nixpkgs.nixlore.dev>
+In-Reply-To: <44021@nixpkgs.nixlore.dev>
+References: <44021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43755#issuecomment-826559549
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44021#issuecomment-833274949
+X-GitHub-Login: praduca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Hi, i just noticed that this is a problem with the video card (acpi with nva8 to be more specific).
+Don't really expect it to be solved (it's upstream i guess and have been this way for some time now, apparently)
