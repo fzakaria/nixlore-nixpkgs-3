@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Fri, 30 Apr 2021 02:36:57 +0000
-Message-ID: <88767.closed.1619750217@nixpkgs.nixlore.dev>
-In-Reply-To: <88767@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] haskell: Fix developPackage ignoring extend
+Date: Fri, 07 May 2021 21:55:25 +0000
+Message-ID: <88841.closed.1620424525@nixpkgs.nixlore.dev>
+In-Reply-To: <88841@nixpkgs.nixlore.dev>
+References: <88841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88841
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
