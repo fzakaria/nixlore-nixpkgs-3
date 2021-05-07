@@ -1,15 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fully static Haskell executables - overview issue
-Date: Fri, 07 May 2021 02:37:21 +0000
-Message-ID: <43795.c834016496@nixpkgs.nixlore.dev>
+Date: Fri, 07 May 2021 02:44:16 +0000
+Message-ID: <43795.c834018966@nixpkgs.nixlore.dev>
 In-Reply-To: <43795@nixpkgs.nixlore.dev>
 References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-834016496
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-834018966
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2: I guess it depends on how easy it would be for Nixpkgs to maintain the patch.  If there was a good faith attempt to upstream the patch that was rejected by the maintainer then from my point of view I think it's fine for the patch to live within Nixpkgs.  However, I'm not familiar with what is the official Nixpkgs policy on maintaining patches, though.
+It's a 7-line patch now proposed by one of the meson maintainers; I already [linked it in my post above](https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/3519/diffs).
