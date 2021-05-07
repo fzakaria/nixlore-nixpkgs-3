@@ -1,22 +1,21 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: invalid instruction in libmpir
-Date: Wed, 14 Apr 2021 20:51:10 +0000
-Message-ID: <58950.c819823418@nixpkgs.nixlore.dev>
-In-Reply-To: <58950@nixpkgs.nixlore.dev>
-References: <58950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] MSP430 debug stack
+Date: Fri, 07 May 2021 11:01:43 +0000
+Message-ID: <58600.r654338311@nixpkgs.nixlore.dev>
+In-Reply-To: <58600@nixpkgs.nixlore.dev>
+References: <58600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58950#issuecomment-819823418
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58600#pullrequestreview-654338311
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stumpled upon a similar issue when running gqrx. Got an illegal instruction in hpigm1ssgaq6dwa68y13jm8bivzlcr04-mpir-3.0.0 which was loaded from the binary store:
-```0x00007ffff390495b __gmp_extract_double+155 shrx   %rcx,%rax,%rcx```
-SHRX is only supported since Haswell, but the CPU in this machine is older. I rebuilt mpir with
-```
-nix-store --delete /nix/store/hpigm1ssgaq6dwa68y13jm8bivzlcr04-mpir-3.0.0
-nix-build '<nixpkgs>' -A mpir --option binary-caches ''
-```
-Now the program works. Is this a bug in the build or is this processor (i5-2520M) not supported?
+Approved.
+
+Sorry for taking so long. It seems that the maintainers didn't know what to do at the time, because they want to do a good job and they don't know about this tool.
+However, you're the maintainer, so we should trust that you know the tool and we should only have to review the Nix-specific aspects.
+I hope we can be better at this, but please don't hesitate to ask for a review and merge on IRC, discourse, requesting a review on github, @ mentioning a nixpkgs committer, etc.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
