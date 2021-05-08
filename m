@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "toraritte" <toraritte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenVPN not working inside container
-Date: Wed, 31 Mar 2021 06:17:10 +0000
-Message-ID: <18708.c810802486@nixpkgs.nixlore.dev>
-In-Reply-To: <18708@nixpkgs.nixlore.dev>
-References: <18708@nixpkgs.nixlore.dev>
+Subject: Re: Documentation for mkDerivation
+Date: Sat, 08 May 2021 18:55:59 +0000
+Message-ID: <18678.c835471559@nixpkgs.nixlore.dev>
+In-Reply-To: <18678@nixpkgs.nixlore.dev>
+References: <18678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18708#issuecomment-810802486
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18678#issuecomment-835471559
+X-GitHub-Login: toraritte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Being in the same boat, I came across [the "_Derivations_" section in the unstable Nix manual](https://nixos.org/manual/nix/unstable/expressions/derivations.html), which seems to be a more detailed version of a similar section in Eelco Dolstra's PhD thesis. 
+
+(I'm still not sure what the return value of `derivation`...)
