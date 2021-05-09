@@ -1,15 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] colobot: init at 0.1.12-alpha
-Date: Sun, 09 May 2021 05:09:15 +0000
-Message-ID: <85419.c835686375@nixpkgs.nixlore.dev>
-In-Reply-To: <85419@nixpkgs.nixlore.dev>
-References: <85419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd|filesystems: mount and evacuate /sys/fs/pstore using systemd-pstore
+Date: Sun, 09 May 2021 21:25:51 +0000
+Message-ID: <85073.c835894282@nixpkgs.nixlore.dev>
+In-Reply-To: <85073@nixpkgs.nixlore.dev>
+References: <85073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85419#issuecomment-835686375
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85073#issuecomment-835894282
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merge commits adding you to maintainers into a single commit with a message "maintainers: add wesnel", and other commits for adding colobot package into single commit with a commit message "colobot: init at  0.1.12"
+It was vastly less straightforward to get this to work correctly than I expected but I did manage it in the end. \*knock on wood\*
