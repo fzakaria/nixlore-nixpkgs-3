@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [steam] Steam Remote Play Together no longer works; libtier0_s.so missing
-Date: Fri, 30 Apr 2021 22:13:43 +0000
-Message-ID: <86257.c830428109@nixpkgs.nixlore.dev>
-In-Reply-To: <86257@nixpkgs.nixlore.dev>
-References: <86257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: make python an optional dependency
+Date: Sun, 09 May 2021 21:49:13 +0000
+Message-ID: <86316.c835900218@nixpkgs.nixlore.dev>
+In-Reply-To: <86316@nixpkgs.nixlore.dev>
+References: <86316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86257#issuecomment-830428109
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86316#issuecomment-835900218
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think that would require removing the `dontRecurseIntoAttrs` on `steamPackages`?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I already added the ability for it to be able to update itself in https://github.com/NixOS/nixpkgs/commit/e6bf8328806f19f8025bba23732117f7c2fb262d I just forgot about `nixpkgs-update` only caring about packages that it can query through `nix-env -qa` :)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/519
