@@ -1,15 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] stdenv: inherit `src.meta` to allow moving most of `meta` into `src.meta`
-Date: Mon, 26 Apr 2021 06:55:13 +0000
-Message-ID: <35075.c826559446@nixpkgs.nixlore.dev>
-In-Reply-To: <35075@nixpkgs.nixlore.dev>
-References: <35075@nixpkgs.nixlore.dev>
+Subject: Re: CUPS Segfaults on Raspberry Pi 3 on Start
+Date: Mon, 10 May 2021 18:55:19 +0000
+Message-ID: <35156.c837147797@nixpkgs.nixlore.dev>
+In-Reply-To: <35156@nixpkgs.nixlore.dev>
+References: <35156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35075#issuecomment-826559446
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35156#issuecomment-837147797
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closing this issue since it is old and likely (and hopefully) *naturally resolved*.
+
+Feel free to re-open if this specific issue still exists.
+
+Any other segfault on AArch64 or CUPS issues on AArch64 would be better served in fresh issues.
