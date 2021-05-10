@@ -1,15 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd|filesystems: mount and evacuate /sys/fs/pstore using systemd-pstore
-Date: Sun, 09 May 2021 21:25:51 +0000
-Message-ID: <85073.c835894282@nixpkgs.nixlore.dev>
-In-Reply-To: <85073@nixpkgs.nixlore.dev>
-References: <85073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] colobot: init at 0.1.12-alpha
+Date: Mon, 10 May 2021 17:20:03 +0000
+Message-ID: <85419.rc629536579@nixpkgs.nixlore.dev>
+In-Reply-To: <85419.patch.854920d7878c@nixpkgs.nixlore.dev>
+References: <85419@nixpkgs.nixlore.dev> <85419.patch.854920d7878c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85073#issuecomment-835894282
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85419#discussion_r629536579
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was vastly less straightforward to get this to work correctly than I expected but I did manage it in the end. \*knock on wood\*
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -173,6 +173,9 @@ in
+>  
+>    colorz = callPackage ../tools/misc/colorz { };
+>  
+> +
+> +  colobot = callPackage ../games/colobot {  };
+
+```suggestion
+  colobot = callPackage ../games/colobot { };
+```
