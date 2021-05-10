@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] colobot: init at 0.1.12-alpha
-Date: Mon, 10 May 2021 17:20:56 +0000
-Message-ID: <85419.rc629537248@nixpkgs.nixlore.dev>
-In-Reply-To: <85419.patch.854920d7878c@nixpkgs.nixlore.dev>
-References: <85419@nixpkgs.nixlore.dev> <85419.patch.854920d7878c@nixpkgs.nixlore.dev>
+Date: Mon, 10 May 2021 22:45:43 +0000
+Message-ID: <85419.rc629730160@nixpkgs.nixlore.dev>
+In-Reply-To: <85419.rc629536984@nixpkgs.nixlore.dev>
+References: <85419@nixpkgs.nixlore.dev> <85419.rc629536984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85419#discussion_r629537248
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85419#discussion_r629730160
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/games/colobot/default.nix b/pkgs/games/colobot/default.nix
 > @@ -0,0 +1,94 @@
 > [...]
+> +    openal
+> +    physfs
+> +  ];
 > +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    doxygen
-> +    gettext
-> +    librsvg
-> +    perl
-> +    python27
+> +  cmakeFlags = [ "-DCOLOBOT_INSTALL_BIN_DIR=${placeholder "out"}/bin" ];
+> +
+> +  postPatch = let
+> +    colobotMusic = fetchurl {
 
-Can we use python3?
+IMHO using narrower scopes is better.
