@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fully static Haskell executables - overview issue
-Date: Fri, 07 May 2021 02:48:26 +0000
-Message-ID: <43795.c834020383@nixpkgs.nixlore.dev>
-In-Reply-To: <43795@nixpkgs.nixlore.dev>
-References: <43795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Loads qt plugin paths as registered...
+Date: Tue, 11 May 2021 15:18:52 +0000
+Message-ID: <44047.c838666966@nixpkgs.nixlore.dev>
+In-Reply-To: <44047@nixpkgs.nixlore.dev>
+References: <44047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-834020383
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44047#issuecomment-838666966
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the bright side, [Linus Torvalds is in support of static linking](https://lore.kernel.org/lkml/CAHk-=whs8QZf3YnifdLv57+FhBi5_WeNTG1B-suOES=RcUSmQg@mail.gmail.com/) ([see also here](https://news.ycombinator.com/item?id=27009044)).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/announcing-nomia-a-general-resource-manager-inspired-by-nix/12591/26
