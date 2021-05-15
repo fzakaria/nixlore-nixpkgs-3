@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] neovim: add standalone module to configure it
-Date: Mon, 26 Apr 2021 06:55:26 +0000
-Message-ID: <55635.c826559614@nixpkgs.nixlore.dev>
-In-Reply-To: <55635@nixpkgs.nixlore.dev>
-References: <55635@nixpkgs.nixlore.dev>
+Subject: Re: How to auto-mount drive as user, not root?
+Date: Sat, 15 May 2021 17:51:43 +0000
+Message-ID: <55807.c841700552@nixpkgs.nixlore.dev>
+In-Reply-To: <55807@nixpkgs.nixlore.dev>
+References: <55807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55635#issuecomment-826559614
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55807#issuecomment-841700552
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/file-system-mounts-as-non-root-user-group/13100/1
