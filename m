@@ -1,15 +1,31 @@
-From: "0reoKing" <0reoKing@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system regularly freezing
-Date: Tue, 23 Mar 2021 00:25:20 +0000
-Message-ID: <61851.c804492167@nixpkgs.nixlore.dev>
-In-Reply-To: <61851@nixpkgs.nixlore.dev>
-References: <61851@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireguard:_restart_on_failure\nAs_a_oneshot_ser?= =?utf-8?q?vice,_if_the_startup_f=E2=80=A6?=
+Date: Sun, 16 May 2021 06:51:00 +0000
+Message-ID: <61971.rc633051835@nixpkgs.nixlore.dev>
+In-Reply-To: <61971.rc288978767@nixpkgs.nixlore.dev>
+References: <61971@nixpkgs.nixlore.dev> <61971.rc288978767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61851#issuecomment-804492167
-X-GitHub-Login: 0reoKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61971#discussion_r633051835
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After updating my system its now freezing and I have to reboot then after 5 minutes it freezes again I am new.
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -245,7 +245,9 @@ let
+>          path = with pkgs; [ kmod iproute wireguard-tools ];
+>  
+>          serviceConfig = {
+> -          Type = "oneshot";
+> +          Type = "simple";
+> +          Restart = "on-failure";
+> +          RestartSec = "5s";
+
+For completeness, yes, you need
+
+```nix
+      unitConfig = {
+        StartLimitIntervalSec = 0; # ensure Restart= is always honoured
+      };
+```
