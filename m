@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] colobot: init at 0.1.12-alpha
-Date: Mon, 10 May 2021 22:45:43 +0000
-Message-ID: <85419.rc629730160@nixpkgs.nixlore.dev>
-In-Reply-To: <85419.rc629536984@nixpkgs.nixlore.dev>
-References: <85419@nixpkgs.nixlore.dev> <85419.rc629536984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd|filesystems: mount and evacuate /sys/fs/pstore using systemd-pstore
+Date: Sun, 16 May 2021 17:04:54 +0000
+Message-ID: <85073.c841845364@nixpkgs.nixlore.dev>
+In-Reply-To: <85073@nixpkgs.nixlore.dev>
+References: <85073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85419#discussion_r629730160
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85073#issuecomment-841845364
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/colobot/default.nix b/pkgs/games/colobot/default.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +    openal
-> +    physfs
-> +  ];
-> +
-> +  cmakeFlags = [ "-DCOLOBOT_INSTALL_BIN_DIR=${placeholder "out"}/bin" ];
-> +
-> +  postPatch = let
-> +    colobotMusic = fetchurl {
+I've tested this and it will indeed produce some red log noise on systems without the `pstore` module, and while it could theoretically be avoided with some service hacking I think it's OK for now since it's a nonstandard configuration. On systems where a pstore backend isn't available no failure will be recorded.
 
-IMHO using narrower scopes is better.
+This PR is ready to merge.
