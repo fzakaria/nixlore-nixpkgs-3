@@ -1,17 +1,22 @@
-From: "jbenden" <jbenden@users.noreply.github.com>
+From: "ChrisOboe" <ChrisOboe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtIO SCSI kernel module not detected by nixos-generate-config
-Date: Sat, 24 Apr 2021 20:07:38 +0000
-Message-ID: <76980.c826146768@nixpkgs.nixlore.dev>
-In-Reply-To: <76980@nixpkgs.nixlore.dev>
-References: <76980@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: `steamlink`
+Date: Sun, 16 May 2021 09:11:37 +0000
+Message-ID: <77026.c841790202@nixpkgs.nixlore.dev>
+In-Reply-To: <77026@nixpkgs.nixlore.dev>
+References: <77026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76980#issuecomment-826146768
-X-GitHub-Login: jbenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77026#issuecomment-841790202
+X-GitHub-Login: ChrisOboe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran across this issue, too.
+@drewrisinger I'm very interested in the x86_64-linux steamlink. I can't get your derivation running. I get the following error:
 
-For the file  https://github.com/NixOS/nixpkgs/blob/7b2982e22eb3ca5016161abc0946f88bb43b1e09/nixos/modules/installer/tools/nixos-generate-config.pl#L187, the vendor ID is still correct but the device ID is `0x1048`.
+`error: builder for '/nix/store/c6iv3qz60as36bp16gf6g67d4xxvc3b0-qtsvg-5.14.2.drv' failed with exit code 1;
+       last 3 log lines:
+       > Error: detected mismatched Qt dependencies:
+       >     /nix/store/7cnnzigp5ni68li1qv0g2fiiyqddpnpw-qtbase-5.14.2-dev
+       >     /nix/store/fh8db88w9ic0v4cwdj8mj7whfhiyngj4-qtbase-5.14.2-dev
+`
