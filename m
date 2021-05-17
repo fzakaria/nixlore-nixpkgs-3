@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireguard: add generatePrivateKeyFile option + test
-Date: Sun, 16 May 2021 13:40:49 +0000
-Message-ID: <60138.c841818767@nixpkgs.nixlore.dev>
-In-Reply-To: <60138@nixpkgs.nixlore.dev>
-References: <60138@nixpkgs.nixlore.dev>
+Subject: Re: FSharp is out of date
+Date: Mon, 17 May 2021 20:28:53 +0000
+Message-ID: <60242.c842617771@nixpkgs.nixlore.dev>
+In-Reply-To: <60242@nixpkgs.nixlore.dev>
+References: <60242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60138#issuecomment-841818767
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60242#issuecomment-842617771
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So basically, the `.path` unit in this case is a NO-OP.
-
-@arianvp It also makes it impossible to stop the service, see #123203.
+F# 5.0 is also out as of Nov 2020. It would be great if we could package it.
