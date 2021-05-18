@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures: 19.09 edition
-Date: Fri, 07 May 2021 16:51:58 +0000
-Message-ID: <68361.c834618000@nixpkgs.nixlore.dev>
-In-Reply-To: <68361@nixpkgs.nixlore.dev>
-References: <68361@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build 32-bit json-glib on machine with large XFS filesystem
+Date: Tue, 18 May 2021 05:23:51 +0000
+Message-ID: <68241.c842849645@nixpkgs.nixlore.dev>
+In-Reply-To: <68241@nixpkgs.nixlore.dev>
+References: <68241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68361#issuecomment-834618000
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68241#issuecomment-842849645
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-21-05-zero-hydra-failures/12954/4
+Any updates on fixing this?
