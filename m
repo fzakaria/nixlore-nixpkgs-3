@@ -1,27 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
-Date: Tue, 04 May 2021 22:41:58 +0000
-Message-ID: <72074.rc626155646@nixpkgs.nixlore.dev>
-In-Reply-To: <72074.rc341881753@nixpkgs.nixlore.dev>
-References: <72074@nixpkgs.nixlore.dev> <72074.rc341881753@nixpkgs.nixlore.dev>
+Subject: Re: mdmonitor service in 19.09 is misconfigured and fails to start
+Date: Tue, 18 May 2021 08:35:43 +0000
+Message-ID: <72394.c842973572@nixpkgs.nixlore.dev>
+In-Reply-To: <72394@nixpkgs.nixlore.dev>
+References: <72394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#discussion_r626155646
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72394#issuecomment-842973572
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -827,7 +827,7 @@ unpackFile() {
->  unpackPhase() {
->      runHook preUnpack
->  
-> -    if [ -z ${srcs+"${srcs[@]}"} ]; then
-> +    if [ -z ${srcs-"${srcs[@]}"} ]; then
-
-`${srcs-"${srcs[@]}"}` expands to the first element of the `srcs` array; surely that’s not the intention.
-
-```suggestion
-    if [ ${#srcs[@]} = 0 ]; then
-```
+Alright, so here's a draft to clean this up. I hope I extracted the essentials from this discussion properly. I still need to clean things up, but I guess this is small enough to still get it into 21.05 if we want. Anyone care to weigh in?
