@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-setup (occ): nextcloud is not installed
-Date: Fri, 19 Mar 2021 21:55:30 +0000
-Message-ID: <48045.c803156242@nixpkgs.nixlore.dev>
-In-Reply-To: <48045@nixpkgs.nixlore.dev>
-References: <48045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libreswan: use /etc/ipsec.conf as config
+Date: Wed, 19 May 2021 11:36:04 +0000
+Message-ID: <48029.closed.1621424164@nixpkgs.nixlore.dev>
+In-Reply-To: <48029@nixpkgs.nixlore.dev>
+References: <48029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48045#issuecomment-803156242
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48029
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
