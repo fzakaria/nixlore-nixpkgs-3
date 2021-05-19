@@ -1,17 +1,15 @@
-From: "toraritte" <toraritte@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation for mkDerivation
-Date: Sat, 08 May 2021 18:55:59 +0000
-Message-ID: <18678.c835471559@nixpkgs.nixlore.dev>
-In-Reply-To: <18678@nixpkgs.nixlore.dev>
-References: <18678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] amazon ec2 and ami fixes
+Date: Wed, 19 May 2021 20:44:59 +0000
+Message-ID: <19031.c844458988@nixpkgs.nixlore.dev>
+In-Reply-To: <19031@nixpkgs.nixlore.dev>
+References: <19031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18678#issuecomment-835471559
-X-GitHub-Login: toraritte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19031#issuecomment-844458988
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Being in the same boat, I came across [the "_Derivations_" section in the unstable Nix manual](https://nixos.org/manual/nix/unstable/expressions/derivations.html), which seems to be a more detailed version of a similar section in Eelco Dolstra's PhD thesis. 
-
-(I'm still not sure what the return value of `derivation`...)
+Is this still relevant? Otherwise, it would be good to close it.
