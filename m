@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lambdadog" <lambdadog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/iwd: add `networks` and `interfaces` option
-Date: Fri, 09 Apr 2021 18:07:50 +0000
-Message-ID: <75800.c816863475@nixpkgs.nixlore.dev>
-In-Reply-To: <75800@nixpkgs.nixlore.dev>
-References: <75800@nixpkgs.nixlore.dev>
+Subject: Re: Package pixelfed
+Date: Fri, 21 May 2021 17:35:04 +0000
+Message-ID: <75858.c846124799@nixpkgs.nixlore.dev>
+In-Reply-To: <75858@nixpkgs.nixlore.dev>
+References: <75858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#issuecomment-816863475
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75858#issuecomment-846124799
+X-GitHub-Login: lambdadog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'd definitely like to see this.
 
-https://discourse.nixos.org/t/iwd-declarative-wifi-configs-networks-credentials/11267/2
+Willing to start investigating into doing so.
