@@ -1,19 +1,27 @@
-From: "melg8" <melg8@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: My `/nix/var/nix/gcroots/profiles` symlinks to `/mnt/nixos/nix/var/nix/profiles` instead of just `/nix/var/nix/profiles`
-Date: Fri, 23 Apr 2021 18:15:51 +0000
-Message-ID: <73812.c825835134@nixpkgs.nixlore.dev>
-In-Reply-To: <73812@nixpkgs.nixlore.dev>
-References: <73812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quadrafuzz: init at 0.1.1
+Date: Sat, 22 May 2021 04:22:27 +0000
+Message-ID: <74046.rc637351731@nixpkgs.nixlore.dev>
+In-Reply-To: <74046.rc550360175@nixpkgs.nixlore.dev>
+References: <74046@nixpkgs.nixlore.dev> <74046.rc550360175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73812#issuecomment-825835134
-X-GitHub-Login: melg8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74046#discussion_r637351731
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bug is still exists, not only that, it's behavior is different for my host system, and for build of docker image inside another docker image:
-diffoscope shows: ./nix/var/nix/gcroots/profiles symlink 
-- destination:·/build/layer/nix/var/nix/profiles  # for host system
-- destination:·/tmp/nix-build-docker-layer-cit.drv-0/layer/nix/var/nix/profiles # for build inside docker
-So it's affects reproducibility of build for my docker image.
+> diff --git a/pkgs/applications/audio/quadrafuzz/default.nix b/pkgs/applications/audio/quadrafuzz/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "quadrafuzz";
+> +  version = "unstable-17-10-2019";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jpcima";
+> +    repo = pname;
+> +    rev = "a7cc7cba0bef09da9e6443e8967366650a372c37";
+
+@jpcima What's your take on this, latest commit or release?
