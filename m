@@ -1,21 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edid-generator: init at unstable-2018-03-15
-Date: Thu, 20 May 2021 11:41:13 +0000
-Message-ID: <81200.c845016225@nixpkgs.nixlore.dev>
-In-Reply-To: <81200@nixpkgs.nixlore.dev>
-References: <81200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/knot: allow full configuration by nix values
+Date: Sun, 23 May 2021 19:47:35 +0000
+Message-ID: <81460.c846614933@nixpkgs.nixlore.dev>
+In-Reply-To: <81460@nixpkgs.nixlore.dev>
+References: <81460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81200#issuecomment-845016225
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81460#issuecomment-846614933
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if it's necessary - right now, this consumes the output of the `cvt` command:
+> One idea not yet implemented:
+> 
+> ```nix
+> {
+>        # Example usage:
+>        zones.foo = "inline string";
+>        zones.bar = ./some-file;
+>        zones.baz = some derivation; # e.g. writeText, fetch* or whatever
+> 
+>        # where implementation might be something like:
+>        nixConfig.zone = flip mapAttrs zones
+>             (n: v: {
+>               storage = "/var/lib/knot";
+>               file = if isString v then pkgs.writeText n v else v;
+>             });
+> }
+> ```
 
-```shell
-$ cvt 1024 768 60
-# 1024x768 59.92 Hz (CVT 0.79M3) hsync: 47.82 kHz; pclk: 63.50 MHz
-Modeline "1024x768_60.00"   63.50  1024 1072 1176 1328  768 771 775 798 -hsync +vsync
-```
+Ultimately something like this would be awesome https://github.com/kirelagin/dns.nix.
