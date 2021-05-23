@@ -1,19 +1,20 @@
-From: "vtuan10" <vtuan10@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unifi: add test and additional config options [WIP]
-Date: Sat, 22 May 2021 21:08:03 +0000
-Message-ID: <68884.c846463751@nixpkgs.nixlore.dev>
-In-Reply-To: <68884@nixpkgs.nixlore.dev>
-References: <68884@nixpkgs.nixlore.dev>
+Subject: Re: Packaging for Gnome Games (libretro frontend)
+Date: Sun, 23 May 2021 16:24:34 +0000
+Message-ID: <68863.c846589116@nixpkgs.nixlore.dev>
+In-Reply-To: <68863@nixpkgs.nixlore.dev>
+References: <68863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68884#issuecomment-846463751
-X-GitHub-Login: vtuan10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68863#issuecomment-846589116
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, without this option is just goes to `/var/lib/unifi`
+I have started working on this:
 
-Love to see this merged as well, but I'm undecided whether the elimination of `dataDir` is good. 
-It is more explicit and many services define such an option, thus, we would break the convention here.
-Not to mention the needed migration as well.
+1. I opened a [PR for retro-gtk](https://github.com/NixOS/nixpkgs/pull/124168) which is a dependency;
+2. I started working on packaging [Gnome Games in a dedicated branch](https://github.com/DamienCassou/nixpkgs/tree/gnome-games).
+
+Feel free to help by reviewing and contributing to the branch.
