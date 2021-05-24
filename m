@@ -1,17 +1,15 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PAM nodelay option
-Date: Wed, 17 Mar 2021 12:11:39 +0000
-Message-ID: <65551.c801032661@nixpkgs.nixlore.dev>
-In-Reply-To: <65551@nixpkgs.nixlore.dev>
-References: <65551@nixpkgs.nixlore.dev>
+Subject: Re: Nikola build fails
+Date: Mon, 24 May 2021 14:04:25 +0000
+Message-ID: <65527.c847064746@nixpkgs.nixlore.dev>
+In-Reply-To: <65527@nixpkgs.nixlore.dev>
+References: <65527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65551#issuecomment-801032661
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65527#issuecomment-847064746
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aptrug odd, ik that you did reboot but did you rebuild the configuration ?
-idk, haven't been using nix in a good while but maybe someone can help you better than i can.
-it is definitely weird though.
+19.03 is not supported anymore.
