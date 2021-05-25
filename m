@@ -1,19 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Provide middle-ground overlay between pkgsMusl and pkgsStatic
-Date: Tue, 25 May 2021 10:48:45 +0000
-Message-ID: <61575.c847763772@nixpkgs.nixlore.dev>
+Date: Tue, 25 May 2021 12:37:49 +0000
+Message-ID: <61575.c847833125@nixpkgs.nixlore.dev>
 In-Reply-To: <61575@nixpkgs.nixlore.dev>
 References: <61575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-847763772
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-847833125
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.tweag.io/blog/2020-09-30-bazel-static-haskell/
+@rnhmjoj From the blog post:
 
-This seems to be another valid solution that doesn't require a mixed static/shared overlay.
+> Thanks to Nix, it is easy to override the GHC derivation to include the necessary configuration.
 
-> To achieve this [only compiling static libraries] we need to build GHC with a static RTS and to make sure that Haskell code is compiled as position independent code so that it can be loaded into a running GHC for template Haskell splices.
+@aherrmann @lunaris what GHC config did you use to make that work?
