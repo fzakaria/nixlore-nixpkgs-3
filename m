@@ -1,31 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireguard:_restart_on_failure\nAs_a_oneshot_ser?= =?utf-8?q?vice,_if_the_startup_f=E2=80=A6?=
-Date: Sun, 16 May 2021 06:51:00 +0000
-Message-ID: <61971.rc633051835@nixpkgs.nixlore.dev>
-In-Reply-To: <61971.rc288978767@nixpkgs.nixlore.dev>
-References: <61971@nixpkgs.nixlore.dev> <61971.rc288978767@nixpkgs.nixlore.dev>
+Subject: Re: Provide middle-ground overlay between pkgsMusl and pkgsStatic
+Date: Tue, 25 May 2021 10:48:45 +0000
+Message-ID: <61575.c847763772@nixpkgs.nixlore.dev>
+In-Reply-To: <61575@nixpkgs.nixlore.dev>
+References: <61575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61971#discussion_r633051835
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-847763772
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -245,7 +245,9 @@ let
->          path = with pkgs; [ kmod iproute wireguard-tools ];
->  
->          serviceConfig = {
-> -          Type = "oneshot";
-> +          Type = "simple";
-> +          Restart = "on-failure";
-> +          RestartSec = "5s";
+https://www.tweag.io/blog/2020-09-30-bazel-static-haskell/
 
-For completeness, yes, you need
+This seems to be another valid solution that doesn't require a mixed static/shared overlay.
 
-```nix
-      unitConfig = {
-        StartLimitIntervalSec = 0; # ensure Restart= is always honoured
-      };
-```
+> To achieve this [only compiling static libraries] we need to build GHC with a static RTS and to make sure that Haskell code is compiled as position independent code so that it can be loaded into a running GHC for template Haskell splices.
