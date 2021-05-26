@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/knot: allow full configuration by nix values
-Date: Sun, 23 May 2021 20:28:10 +0000
-Message-ID: <81460.c846620139@nixpkgs.nixlore.dev>
-In-Reply-To: <81460@nixpkgs.nixlore.dev>
-References: <81460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] iptables: switch from iptables-legacy to iptables-nftables-compat
+Date: Wed, 26 May 2021 22:22:04 +0000
+Message-ID: <81172.c849159993@nixpkgs.nixlore.dev>
+In-Reply-To: <81172@nixpkgs.nixlore.dev>
+References: <81172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81460#issuecomment-846620139
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#issuecomment-849159993
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generating the zone files themselves seems like an orthogonal task.  In particular, it should be the same for all DNS servers.  I think I've seen multiple proposals for some such generator already.
+You'll need to run the MD to db script on the manual to update the release notes: https://nixos.org/manual/nixos/unstable/index.html#chap-contributing
