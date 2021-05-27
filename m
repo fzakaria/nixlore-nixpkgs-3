@@ -1,30 +1,33 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lib/utils: Add `fileSystems.<name>.depends` option and generalise fsBefore (fixes #86955)
-Date: Thu, 27 May 2021 15:07:03 +0000
-Message-ID: <86967.rc640715343@nixpkgs.nixlore.dev>
+Date: Thu, 27 May 2021 15:11:41 +0000
+Message-ID: <86967.rc640719681@nixpkgs.nixlore.dev>
 In-Reply-To: <86967.patch.b07602a604d6@nixpkgs.nixlore.dev>
 References: <86967@nixpkgs.nixlore.dev> <86967.patch.b07602a604d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86967#discussion_r640715343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86967#discussion_r640719681
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-> @@ -24,13 +24,15 @@ let
+> @@ -55,6 +57,19 @@ let
+> [...]
 >  
->    specialFSTypes = [ "proc" "sysfs" "tmpfs" "ramfs" "devtmpfs" "devpts" ];
->  
-> +  nonEmptyWithoutTrailingSlash = addCheckDesc "non-empty without trailing slash" types.str
-> +    (s: isNonEmpty s && (builtins.match ".+/" s) == null);
+> +      depends = mkOption {
+> +        default = [ ];
+> +        example = [ "/persist" ];
+> +        type = types.listOf nonEmptyWithoutTrailingSlash;
+> +        description = ''
+> +          List of paths that should be mounted before this one. Note that you do
+> +          not need to add the value of .device or .mountPoint to this list.
 
-Is there a reason for these not to start with a `/`?
+Do you mean
 ```suggestion
-  nonEmptyPathWithoutTrailingSlash = addCheckDesc "non-empty without trailing slash" types.path
-    (s: isNonEmpty s && (builtins.match ".+/" s) == null);
+          List of paths that should be mounted before this one. Note that you do
+          not need to add the exact value of .device or .mountPoint to this list.
 ```
-Note that this doesn't make much sense:
-* any `path` is non-empty
-* the path `/` has a trailing slash but is still allowed (even before this change)
+?
+I would just leave out the second sentence but mention that it is not checked whether there is another filesystem which actually mounts that path.
