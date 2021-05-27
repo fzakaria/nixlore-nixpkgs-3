@@ -1,27 +1,23 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lib/utils: Add `fileSystems.<name>.depends` option and generalise fsBefore (fixes #86955)
-Date: Thu, 27 May 2021 15:39:59 +0000
-Message-ID: <86967.rc640745198@nixpkgs.nixlore.dev>
-In-Reply-To: <86967.rc640728205@nixpkgs.nixlore.dev>
-References: <86967@nixpkgs.nixlore.dev> <86967.rc640728205@nixpkgs.nixlore.dev>
+Date: Thu, 27 May 2021 15:42:06 +0000
+Message-ID: <86967.rc640747156@nixpkgs.nixlore.dev>
+In-Reply-To: <86967.rc640715343@nixpkgs.nixlore.dev>
+References: <86967@nixpkgs.nixlore.dev> <86967.rc640715343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86967#discussion_r640745198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86967#discussion_r640747156
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-> @@ -14,8 +14,20 @@ rec {
-> [...]
-> +                                  };
-> +
-> +      a' = normalise a;
-> +      b' = normalise b;
-> +
-> +    in hasPrefix a'.mountPoint b'.device
-> +    || hasPrefix a'.mountPoint b'.mountPoint
-> +    || any (dependency: hasPrefix a'.mountPoint dependency) b'.depends;
+> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+> @@ -24,13 +24,15 @@ let
+>  
+>    specialFSTypes = [ "proc" "sysfs" "tmpfs" "ramfs" "devtmpfs" "devpts" ];
+>  
+> +  nonEmptyWithoutTrailingSlash = addCheckDesc "non-empty without trailing slash" types.str
+> +    (s: isNonEmpty s && (builtins.match ".+/" s) == null);
 
-Now I get it. Thanks!
+I know you did. I guess we can leave improving this to a different PR.
