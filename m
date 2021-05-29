@@ -1,13 +1,13 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lib/utils: Add `fileSystems.<name>.depends` option and generalise fsBefore (fixes #86955)
-Date: Fri, 28 May 2021 21:23:14 +0000
-Message-ID: <86967.rc641821218@nixpkgs.nixlore.dev>
+Date: Sat, 29 May 2021 08:29:59 +0000
+Message-ID: <86967.rc641909696@nixpkgs.nixlore.dev>
 In-Reply-To: <86967.rc640719681@nixpkgs.nixlore.dev>
 References: <86967@nixpkgs.nixlore.dev> <86967.rc640719681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86967#discussion_r641821218
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86967#discussion_r641909696
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          List of paths that should be mounted before this one. Note that you do
 > +          not need to add the value of .device or .mountPoint to this list.
 
-Sounds reasonable. Although maybe adding the check would be even better?
+See [this comment](https://github.com/NixOS/nixpkgs/pull/86967#discussion_r568693458).
