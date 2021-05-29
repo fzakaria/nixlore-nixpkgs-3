@@ -1,17 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "sekunho" <sekunho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkShell needs more documentation in the manual
-Date: Fri, 14 May 2021 16:16:45 +0000
-Message-ID: <58624.c841345453@nixpkgs.nixlore.dev>
-In-Reply-To: <58624@nixpkgs.nixlore.dev>
-References: <58624@nixpkgs.nixlore.dev>
+Subject: Re: mktexpk tries to write to HOME
+Date: Sat, 29 May 2021 09:01:15 +0000
+Message-ID: <58697.c850799648@nixpkgs.nixlore.dev>
+In-Reply-To: <58697@nixpkgs.nixlore.dev>
+References: <58697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58624#issuecomment-841345453
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58697#issuecomment-850799648
+X-GitHub-Login: sekunho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very quick comment, as a datapoint for the mindset that resulted in needing documentation for `mkShell`:
-When I originally posted this I had much less of an understanding of Nix, Nixpkgs, and the surrounding things in general.
-The difficulty of understanding mkShell came from not having an understanding of `nix-shell`'s special (citation needed - I still can't explain it with certainty) behaviour, combined with a lack of understanding of `mkDerivation` and how `mkShell` relates to it.  These are probably the things that would need to be explained to the level of making sense of `mkShell`. I was also significantly less comfortable going to the source code for answers. I now personally have a much clearer understanding of `mkDerivation` and the inner workings of nix, and so the behaviour of `mkShell` is also clearer.
+@veprbl I ran into a similar issue except for a package I'm trying to make. Thanks so much. That PR was really helpful. <3
