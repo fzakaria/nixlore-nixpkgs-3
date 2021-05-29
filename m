@@ -1,23 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "alex5nader" <alex5nader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sublime3: open new link does not work
-Date: Sun, 23 May 2021 15:40:41 +0000
-Message-ID: <73077.c846582598@nixpkgs.nixlore.dev>
-In-Reply-To: <73077@nixpkgs.nixlore.dev>
-References: <73077@nixpkgs.nixlore.dev>
+Subject: Re: add introspection files to the libpulseaudio package
+Date: Sat, 29 May 2021 20:12:32 +0000
+Message-ID: <73463.c850892332@nixpkgs.nixlore.dev>
+In-Reply-To: <73463@nixpkgs.nixlore.dev>
+References: <73463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73077#issuecomment-846582598
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73463#issuecomment-850892332
+X-GitHub-Login: alex5nader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bb010g Thanks for this research.
-
-> my proposition to make _libredirect_ not segfault is to statically link libredirect against Musl.
-
-How could that be done?
-
-I searched a bit for `"statically linked .so"`, and found https://musl.openwall.narkive.com/piLvnZjo/how-to-build-libc-a-with-fpic-for-all-archive-members which sounds like what you suggest, but the final answer was:
-
-> This is not intended to be possible, and there are many things that would break. Among them: ...
+I've recently been trying to build budgie as well, and have run into the same issue. Was any solution found? Here's my derivation: https://gist.github.com/alex5nader/fbd1fc48693459b6d2bd39e02833178f.
