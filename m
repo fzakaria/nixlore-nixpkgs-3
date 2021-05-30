@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Shimuuar" <Shimuuar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: roaming laptop: network proxy configuration
-Date: Mon, 10 May 2021 09:24:02 +0000
-Message-ID: <27535.c836456813@nixpkgs.nixlore.dev>
-In-Reply-To: <27535@nixpkgs.nixlore.dev>
-References: <27535@nixpkgs.nixlore.dev>
+Subject: Re: Builds use C-specific flags during Fortran builds
+Date: Sun, 30 May 2021 20:37:18 +0000
+Message-ID: <27218.c851057900@nixpkgs.nixlore.dev>
+In-Reply-To: <27218@nixpkgs.nixlore.dev>
+References: <27218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27535#issuecomment-836456813
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27218#issuecomment-851057900
+X-GitHub-Login: Shimuuar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I think this issue should be reopened. Current state provides absolutely horrible user experience when developing in fortran. Every fortran files gives 3 lines of spurious warnings which drown out legitimate ones. So i think 
 
-https://discourse.nixos.org/t/how-to-use-nix-behind-corporate-proxy-on-mac/12990/2
+> You can always add hardeningDisable = [ "format" ]; to a derivation to disable this.
+
+isn't really a solution since it's not documented anywhere. Where to add it? What will it do? For anyone without understanding of gcc packaging it's an impenetrable mistery
