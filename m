@@ -1,29 +1,78 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "rpearce" <rpearce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Jami desktop client
-Date: Tue, 18 May 2021 14:12:02 +0000
-Message-ID: <83411.c843206842@nixpkgs.nixlore.dev>
-In-Reply-To: <83411@nixpkgs.nixlore.dev>
-References: <83411@nixpkgs.nixlore.dev>
+Subject: Re: Infinite recursion in Haskell overlays for some packages
+Date: Sun, 30 May 2021 03:14:27 +0000
+Message-ID: <83098.c850932741@nixpkgs.nixlore.dev>
+In-Reply-To: <83098@nixpkgs.nixlore.dev>
+References: <83098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83411#issuecomment-843206842
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83098#issuecomment-850932741
+X-GitHub-Login: rpearce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These were my experiments and that may have to be a bit more polished. And
-polishing for nixpkgsI'm not very good at but I welcome anyone bringing
-that to nixpkgs.
+I'm not sure if this is the same issue, but on this infinite recursion in a haskell overlay note, does anybody see anything wrong with this overlay code — specifically the `callHackage` lines — that would lead to infinite recursion?
 
-On Tue, May 18, 2021 at 06:04:03AM -0700, Kevin Cox wrote:
-> Is there anything preventing it from being included in nixpkgs? I think there would be a lot of people would would appreciate that. 
-> 
-> -- 
-> You are receiving this because you are subscribed to this thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/83411#issuecomment-843152666
+  Expand to see code
+```nix
+{
+  description = "hakyll-nix-template";
 
--- 
-(Escriu-me xifrat si saps PGP / Write ciphered if you know PGP)
-PGP key 7CBD1DA5 - https://emailselfdefense.fsf.org/
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
+    flake-utils = {
+      url = "github:numtide/flake-utils";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs = inputs @
+  { self
+  , flake-utils
+  , nixpkgs
+  }:
+    flake-utils.lib.eachDefaultSystem (system:
+      let
+        haskellCompiler = "ghc8104";
+        hakyllFlags = [ "-f" "watchServer" "-f" "previewServer" ];
+
+        hakyllOverlay = final: prev:
+          let
+            inherit (final.lib.trivial) flip pipe;
+            inherit (final.haskell.lib) appendPatch appendConfigureFlags dontCheck;
+          in {
+            haskellPackages = prev.haskell.packages.${haskellCompiler}.override {
+              overrides = hpFinal: hpPrev: {
+                hakyll =
+                  pipe
+                    hpPrev.hakyll
+                    [
+                      (flip appendPatch ./hakyll.patch)
+                      (flip appendConfigureFlags hakyllFlags)
+                    ];
+
+                # when hakyll is marked as broken in nixpkgs
+                # because of version issues, fix them here:
+                cryptonite = dontCheck (hpFinal.callHackage "cryptonite" "0.27" { });
+                optparse-applicative = dontCheck (hpFinal.callHackage "optparse-applicative" "0.15.1.0" { });
+              };
+            };
+        };
+
+        overlays = [ hakyllOverlay ];
+        config = { allowBroken = true; };
+        pkgs = import nixpkgs { inherit system config overlays; };
+
+      in {
+        devShell = pkgs.mkShell {
+          buildInputs = [
+            pkgs.haskellPackages.hakyll
+          ];
+        };
+      }
+    );
+}
+
+```
