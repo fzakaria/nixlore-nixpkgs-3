@@ -1,15 +1,58 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "TheDelus" <TheDelus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix description for services.kubernetes.addonManager.enable
-Date: Wed, 19 May 2021 20:49:27 +0000
-Message-ID: <71448.merged.1621457367@nixpkgs.nixlore.dev>
-In-Reply-To: <71448@nixpkgs.nixlore.dev>
-References: <71448@nixpkgs.nixlore.dev>
+Subject: Re: Spotifyd service doesn't work
+Date: Mon, 31 May 2021 17:43:30 +0000
+Message-ID: <71362.c851613779@nixpkgs.nixlore.dev>
+In-Reply-To: <71362@nixpkgs.nixlore.dev>
+References: <71362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71448
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71362#issuecomment-851613779
+X-GitHub-Login: TheDelus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e9d803bac9faaa6fcd619ab2131375b7e2be64d.
+Here is my approach. I wanted to run it as a user unit
+```
+{ pkgs, ... }:
+let
+  spotifyd = pkgs.spotifyd.override { withMpris = true; withPulseAudio = true; };
+  spotifydConf = pkgs.writeText "spotifyd-config" ''
+    [global]
+    username = "??????"
+    password = "??????"
+    backend = "pulseaudio"
+    bitrate = 320
+    use_mpris = true
+  '';
+in
+{
+  systemd.user.services.spotifyd = {
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network-online.target" "sound.target" ];
+    description = "spotifyd, a Spotify playing daemon";
+    serviceConfig = {
+      ExecStart = "${spotifyd}/bin/spotifyd --no-daemon --cache-path=\${HOME}/.cache/spotifyd --config-path=${spotifydConf}";
+      Restart = "always";
+      RestartSec = 12;
+    };
+  };
+
+  environment.systemPackages = with pkgs; [
+    spotify-tui
+  ];
+}
+
+```
+and
+```
+{ pkgs, ... }:
+{
+  sound.enable = true;
+  hardware.pulseaudio = {
+    enable = true;
+    package = pkgs.pulseaudioFull;
+  };
+}
+
+```
