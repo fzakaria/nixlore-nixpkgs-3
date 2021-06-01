@@ -1,17 +1,28 @@
-From: "lunaris" <lunaris@users.noreply.github.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Provide middle-ground overlay between pkgsMusl and pkgsStatic
-Date: Tue, 25 May 2021 14:39:51 +0000
-Message-ID: <61575.c847926901@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jun 2021 17:56:27 +0000
+Message-ID: <61575.c852331250@nixpkgs.nixlore.dev>
 In-Reply-To: <61575@nixpkgs.nixlore.dev>
 References: <61575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-847926901
-X-GitHub-Login: lunaris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-852331250
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lunaris/minirepo is a bit old now but should still work and shows pretty much all the tricks we pull to build GHC and a Stackage set in Bazel, including C-level library linking for common cases.
+> 
+> 
+> By far the most common error I run into when using the current `pkgsStatic` is build systems trying to build a shared library and ld barfing, an example:
+> 
+> ```
+> /nix/store/gz6ialhn1hv1ripmkbda7ar6gjb2mksy-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/m6lh77b8wvaldbir2vwzfckrn7gwibx2-x86_64-unknown-linux-musl-stage-final-gcc-debug-9.3.0/lib/gcc/x86_64-unknown-linux-musl/9.3.0/crtbeginT.o: relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a shared object
+> /nix/store/gz6ialhn1hv1ripmkbda7ar6gjb2mksy-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: /nix/store/m6lh77b8wvaldbir2vwzfckrn7gwibx2-x86_64-unknown-linux-musl-stage-final-gcc-debug-9.3.0/lib/gcc/x86_64-unknown-linux-musl/9.3.0/crtend.o: relocation R_X86_64_32 against `.ctors' can not be used when making a shared object; recompile with -fPIC
+> /nix/store/gz6ialhn1hv1ripmkbda7ar6gjb2mksy-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: final link failed: nonrepresentable section on output
+> collect2: error: ld returned 1 exit status
+> ```
+> 
+> Hopefully the new proposed `pkgsStatic` wouldn't have this problem
 
-_Disclaimer: We are still on 8.6.5. I've tried and failed moving to 8.8.*, 8.10.* and 8.12.* -- while I can get GHC to build, it segfaults when compiling our repository. These could be real GHC bugs, but I suspect have something to do with the fact our GHC is linked with Musl and/or the size of our repository. I'd be interested to here if others got it working with later GHC versions._
+@expipiplus1 have similar issue as well in my branch [trying to update](../../../nix-things-mobile/postgrest/issues/1#issuecomment-852294937) via nix statically compiled postgrest (haskell package).
