@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: document locale issues
-Date: Fri, 12 Feb 2021 05:36:10 +0000
-Message-ID: <6878.c777985528@nixpkgs.nixlore.dev>
-In-Reply-To: <6878@nixpkgs.nixlore.dev>
-References: <6878@nixpkgs.nixlore.dev>
+Subject: Re: alsa-lib looking for plugin .so in the wong derivation
+Date: Wed, 02 Jun 2021 16:06:06 +0000
+Message-ID: <6860.c853155293@nixpkgs.nixlore.dev>
+In-Reply-To: <6860@nixpkgs.nixlore.dev>
+References: <6860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6878#issuecomment-777985528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6860#issuecomment-853155293
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
