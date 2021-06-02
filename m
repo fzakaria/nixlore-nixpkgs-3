@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] cyrus_imapd: init at 3.0.11
-Date: Thu, 29 Apr 2021 18:30:22 +0000
-Message-ID: <64616.closed.1619721022@nixpkgs.nixlore.dev>
-In-Reply-To: <64616@nixpkgs.nixlore.dev>
-References: <64616@nixpkgs.nixlore.dev>
+Subject: Re: Run NixOS tests on Darwin
+Date: Wed, 02 Jun 2021 10:08:22 +0000
+Message-ID: <64578.c852898832@nixpkgs.nixlore.dev>
+In-Reply-To: <64578@nixpkgs.nixlore.dev>
+References: <64578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64616
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64578#issuecomment-852898832
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There's an initial prototype in #108984, so I'm closing this as a duplicate not to shut off the more recent discussion there.
