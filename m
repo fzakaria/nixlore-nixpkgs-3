@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add introspection files to the libpulseaudio package
-Date: Sat, 29 May 2021 22:27:37 +0000
-Message-ID: <73463.c850907922@nixpkgs.nixlore.dev>
-In-Reply-To: <73463@nixpkgs.nixlore.dev>
-References: <73463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kubernetes: ensure kubelet cert contains a well-formed user
+Date: Wed, 02 Jun 2021 16:04:59 +0000
+Message-ID: <73139.c853154233@nixpkgs.nixlore.dev>
+In-Reply-To: <73139@nixpkgs.nixlore.dev>
+References: <73139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73463#issuecomment-850907922
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73139#issuecomment-853154233
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct. Or rather, the whole `share/vala/vapi` directory should be preserved.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
