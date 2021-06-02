@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When /boot is full, system rebuilds fail
-Date: Mon, 10 May 2021 18:52:49 +0000
-Message-ID: <23926.c837142197@nixpkgs.nixlore.dev>
-In-Reply-To: <23926@nixpkgs.nixlore.dev>
-References: <23926@nixpkgs.nixlore.dev>
+Subject: Re: tinc service: host names from /etc/hosts don't work when chroot is used
+Date: Wed, 02 Jun 2021 16:05:56 +0000
+Message-ID: <23853.c853155112@nixpkgs.nixlore.dev>
+In-Reply-To: <23853@nixpkgs.nixlore.dev>
+References: <23853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23926#issuecomment-837142197
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23853#issuecomment-853155112
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noting, as this is a search result for "Raspberry Pi" issues: the /boot folder is **not** using a discrete, and small, partition on the generic ARM SD images anymore (and hasn't for a while). It is assumed to be on the main rootfs, so basically "infinite" storage, or as much as fits on the rootfs at least.
-
-(Not that this obsoletes this issue in whole, only for the specific ARM SD images issues.)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
