@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Show that we have patches in version?
-Date: Thu, 03 Jun 2021 19:35:57 +0000
-Message-ID: <73228.c854125545@nixpkgs.nixlore.dev>
-In-Reply-To: <73228@nixpkgs.nixlore.dev>
-References: <73228@nixpkgs.nixlore.dev>
+Subject: Re: runInLinuxVM does not work on non-Linux
+Date: Thu, 03 Jun 2021 20:35:55 +0000
+Message-ID: <73470.c854161173@nixpkgs.nixlore.dev>
+In-Reply-To: <73470@nixpkgs.nixlore.dev>
+References: <73470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73228#issuecomment-854125545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73470#issuecomment-854161173
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
