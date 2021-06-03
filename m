@@ -1,15 +1,15 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon image: fetch meta-data everytime in case if something changes
-Date: Mon, 19 Apr 2021 15:12:11 +0000
-Message-ID: <66487.closed.1618845131@nixpkgs.nixlore.dev>
-In-Reply-To: <66487@nixpkgs.nixlore.dev>
-References: <66487@nixpkgs.nixlore.dev>
+Subject: Re: How to use pkg-config with split-outputs for static libs?
+Date: Thu, 03 Jun 2021 02:37:42 +0000
+Message-ID: <66461.c853516404@nixpkgs.nixlore.dev>
+In-Reply-To: <66461@nixpkgs.nixlore.dev>
+References: <66461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66487
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66461#issuecomment-853516404
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
