@@ -1,15 +1,15 @@
-From: "nixinator" <nixinator@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tk-8.6.6: demos/hello: exec: wish8.6: not found
-Date: Fri, 14 May 2021 01:47:39 +0000
-Message-ID: <31311.closed.1620956859@nixpkgs.nixlore.dev>
-In-Reply-To: <31311@nixpkgs.nixlore.dev>
-References: <31311@nixpkgs.nixlore.dev>
+Subject: Re: substitute() can overwrite existing files in store if Nix is ran without sandboxing
+Date: Thu, 03 Jun 2021 02:37:31 +0000
+Message-ID: <31547.c853516331@nixpkgs.nixlore.dev>
+In-Reply-To: <31547@nixpkgs.nixlore.dev>
+References: <31547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31311
-X-GitHub-Login: nixinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31547#issuecomment-853516331
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
