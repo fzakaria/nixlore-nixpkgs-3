@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat: rewrite module
-Date: Wed, 02 Jun 2021 16:04:48 +0000
-Message-ID: <84377.c853154068@nixpkgs.nixlore.dev>
-In-Reply-To: <84377@nixpkgs.nixlore.dev>
-References: <84377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow jdiskreport to build on Darwin
+Date: Thu, 03 Jun 2021 19:34:55 +0000
+Message-ID: <84219.c854124883@nixpkgs.nixlore.dev>
+In-Reply-To: <84219@nixpkgs.nixlore.dev>
+References: <84219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84377#issuecomment-853154068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84219#issuecomment-854124883
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
