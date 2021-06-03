@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrading EC2 from 18.09 to 19.03 fails
-Date: Fri, 19 Mar 2021 21:55:21 +0000
-Message-ID: <62824.c803156175@nixpkgs.nixlore.dev>
-In-Reply-To: <62824@nixpkgs.nixlore.dev>
-References: <62824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add rusty-tags 3.5.1 release
+Date: Thu, 03 Jun 2021 02:36:36 +0000
+Message-ID: <62557.c853515965@nixpkgs.nixlore.dev>
+In-Reply-To: <62557@nixpkgs.nixlore.dev>
+References: <62557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62824#issuecomment-803156175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62557#issuecomment-853515965
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
