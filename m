@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLD linker does not have required nixpkgs wrapper script and flags
-Date: Wed, 26 May 2021 10:10:17 +0000
-Message-ID: <24744.c848645837@nixpkgs.nixlore.dev>
-In-Reply-To: <24744@nixpkgs.nixlore.dev>
-References: <24744@nixpkgs.nixlore.dev>
+Subject: Re: Shoule NIX_ENFORCE_PURITY really silently drop ld arguments?
+Date: Thu, 03 Jun 2021 19:35:47 +0000
+Message-ID: <24660.c854125433@nixpkgs.nixlore.dev>
+In-Reply-To: <24660@nixpkgs.nixlore.dev>
+References: <24660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24744#issuecomment-848645837
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24660#issuecomment-854125433
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/rust-c-link-time-optimization/13276/1
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
