@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a bindAttrs to lib
-Date: Mon, 31 May 2021 09:28:15 +0000
-Message-ID: <58205.c851356498@nixpkgs.nixlore.dev>
-In-Reply-To: <58205@nixpkgs.nixlore.dev>
-References: <58205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: make mimeapps desktop specific
+Date: Thu, 03 Jun 2021 02:36:25 +0000
+Message-ID: <58203.c853515890@nixpkgs.nixlore.dev>
+In-Reply-To: <58203@nixpkgs.nixlore.dev>
+References: <58203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58205#issuecomment-851356498
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58203#issuecomment-853515890
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not exactly top priority, but yes I think this is still relevant!
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
