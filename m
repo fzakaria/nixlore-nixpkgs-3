@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kubernetes: ensure kubelet cert contains a well-formed user
-Date: Wed, 02 Jun 2021 16:04:59 +0000
-Message-ID: <73139.c853154233@nixpkgs.nixlore.dev>
-In-Reply-To: <73139@nixpkgs.nixlore.dev>
-References: <73139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zim: fix missing app name and icon on Wayland
+Date: Thu, 03 Jun 2021 02:36:34 +0000
+Message-ID: <73528.c853515946@nixpkgs.nixlore.dev>
+In-Reply-To: <73528@nixpkgs.nixlore.dev>
+References: <73528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73139#issuecomment-853154233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73528#issuecomment-853515946
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
