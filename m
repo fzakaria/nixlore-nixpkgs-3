@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux.overrideAttrs loses passthru
-Date: Sat, 13 Feb 2021 19:50:34 +0000
-Message-ID: <37249.c778669050@nixpkgs.nixlore.dev>
-In-Reply-To: <37249@nixpkgs.nixlore.dev>
-References: <37249@nixpkgs.nixlore.dev>
+Subject: Re: Add Darwin support for Swift
+Date: Thu, 03 Jun 2021 19:35:56 +0000
+Message-ID: <37473.c854125532@nixpkgs.nixlore.dev>
+In-Reply-To: <37473@nixpkgs.nixlore.dev>
+References: <37473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37249#issuecomment-778669050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37473#issuecomment-854125532
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
