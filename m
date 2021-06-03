@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lldb and gdb need to be signed on darwin
-Date: Thu, 03 Jun 2021 02:37:30 +0000
-Message-ID: <18420.c853516325@nixpkgs.nixlore.dev>
-In-Reply-To: <18420@nixpkgs.nixlore.dev>
-References: <18420@nixpkgs.nixlore.dev>
+Subject: Re: usermod does not modify ownership in /nix/var/nix/
+Date: Thu, 03 Jun 2021 02:37:35 +0000
+Message-ID: <18089.c853516355@nixpkgs.nixlore.dev>
+In-Reply-To: <18089@nixpkgs.nixlore.dev>
+References: <18089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18420#issuecomment-853516325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18089#issuecomment-853516355
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
