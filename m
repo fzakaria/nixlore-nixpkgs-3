@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchunpack: add fetchzip alias
-Date: Thu, 03 Jun 2021 02:36:29 +0000
-Message-ID: <45480.c853515920@nixpkgs.nixlore.dev>
-In-Reply-To: <45480@nixpkgs.nixlore.dev>
-References: <45480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] Set absolute sonames
+Date: Thu, 03 Jun 2021 20:35:07 +0000
+Message-ID: <45105.c854160699@nixpkgs.nixlore.dev>
+In-Reply-To: <45105@nixpkgs.nixlore.dev>
+References: <45105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45480#issuecomment-853515920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45105#issuecomment-854160699
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
