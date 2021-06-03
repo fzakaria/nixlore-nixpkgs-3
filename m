@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Conflicting definitions are checked even when their use is wrapped in `mkIf false`
-Date: Thu, 03 Jun 2021 02:37:48 +0000
-Message-ID: <26187.c853516439@nixpkgs.nixlore.dev>
-In-Reply-To: <26187@nixpkgs.nixlore.dev>
-References: <26187@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs manual scope
+Date: Thu, 03 Jun 2021 19:35:55 +0000
+Message-ID: <26211.c854125515@nixpkgs.nixlore.dev>
+In-Reply-To: <26211@nixpkgs.nixlore.dev>
+References: <26211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26187#issuecomment-853516439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26211#issuecomment-854125515
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
