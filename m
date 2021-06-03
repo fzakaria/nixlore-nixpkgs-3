@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Move databases from /var/db to /var/lib for 17.09
-Date: Sun, 23 May 2021 13:32:23 +0000
-Message-ID: <26256.c846564030@nixpkgs.nixlore.dev>
-In-Reply-To: <26256@nixpkgs.nixlore.dev>
-References: <26256@nixpkgs.nixlore.dev>
+Subject: Re: Conflicting definitions are checked even when their use is wrapped in `mkIf false`
+Date: Thu, 03 Jun 2021 02:37:48 +0000
+Message-ID: <26187.c853516439@nixpkgs.nixlore.dev>
+In-Reply-To: <26187@nixpkgs.nixlore.dev>
+References: <26187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26256#issuecomment-846564030
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26187#issuecomment-853516439
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have moved Firebird from `/var/db/firebird` to `/var/lib/firebird` at #124147
-
-Update: I'd appreciate help on reviewing the PR.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
