@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dockerTools: fix export
-Date: Tue, 18 May 2021 00:52:56 +0000
-Message-ID: <80068.c842741190@nixpkgs.nixlore.dev>
-In-Reply-To: <80068@nixpkgs.nixlore.dev>
-References: <80068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Xerox Phaser P3250 cups driver
+Date: Thu, 03 Jun 2021 20:35:00 +0000
+Message-ID: <80202.c854160619@nixpkgs.nixlore.dev>
+In-Reply-To: <80202@nixpkgs.nixlore.dev>
+References: <80202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80068#issuecomment-842741190
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80202#issuecomment-854160619
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The testing all seems good now, we just need to decide how to best resolve the issue. Wrapping is perhaps the cleanest, but I'm not keen on doubling disk usage.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
