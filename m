@@ -1,16 +1,15 @@
-From: "fuzzypixelz" <fuzzypixelz@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screen tearing with DRI3 enabled on Intel
-Date: Wed, 24 Mar 2021 22:54:40 +0000
-Message-ID: <19231.c806236078@nixpkgs.nixlore.dev>
-In-Reply-To: <19231@nixpkgs.nixlore.dev>
-References: <19231@nixpkgs.nixlore.dev>
+Subject: Re: Clang link time optimization not working on OSX
+Date: Thu, 03 Jun 2021 20:35:47 +0000
+Message-ID: <19098.c854161093@nixpkgs.nixlore.dev>
+In-Reply-To: <19098@nixpkgs.nixlore.dev>
+References: <19098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19231#issuecomment-806236078
-X-GitHub-Login: fuzzypixelz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19098#issuecomment-854161093
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rmanne
-Thank you! I can confirm this is working on Intel HD Graphics 520 with xmonad™ and modesetting/DRI3.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
