@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swt: 4.5 -> 4.14
-Date: Fri, 04 Jun 2021 08:55:59 +0000
-Message-ID: <75609.c854496394@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jun 2021 21:14:32 +0000
+Message-ID: <75609.c855000869@nixpkgs.nixlore.dev>
 In-Reply-To: <75609@nixpkgs.nixlore.dev>
 References: <75609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75609#issuecomment-854496394
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75609#issuecomment-855000869
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I don't know if this PR is worth something, not to me anyway. Closing.
