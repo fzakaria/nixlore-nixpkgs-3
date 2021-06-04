@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Hydra] nixos tests often fails due to timeouts, blocking channel updates
-Date: Wed, 02 Jun 2021 10:37:24 +0000
-Message-ID: <53935.c852918076@nixpkgs.nixlore.dev>
-In-Reply-To: <53935@nixpkgs.nixlore.dev>
-References: <53935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/system/boot/stage-1.nix: Add support for mounting files encrypted with luks
+Date: Fri, 04 Jun 2021 23:56:06 +0000
+Message-ID: <53600.c855139247@nixpkgs.nixlore.dev>
+In-Reply-To: <53600@nixpkgs.nixlore.dev>
+References: <53600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53935#issuecomment-852918076
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53600#issuecomment-855139247
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened up https://github.com/NixOS/nixpkgs/issues/125359 to continue the discussion on how to get this back.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
