@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-lib.nix: initialize pkgs for the currentSystem
-Date: Fri, 04 Jun 2021 23:55:56 +0000
-Message-ID: <71791.c855139080@nixpkgs.nixlore.dev>
-In-Reply-To: <71791@nixpkgs.nixlore.dev>
-References: <71791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.missingno: init at 0.4.2
+Date: Fri, 04 Jun 2021 23:56:12 +0000
+Message-ID: <71717.c855139343@nixpkgs.nixlore.dev>
+In-Reply-To: <71717@nixpkgs.nixlore.dev>
+References: <71717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71791#issuecomment-855139080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71717#issuecomment-855139343
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
