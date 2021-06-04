@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib2geom: init at 1.0
-Date: Wed, 26 May 2021 11:25:20 +0000
-Message-ID: <50286.closed.1622028320@nixpkgs.nixlore.dev>
-In-Reply-To: <50286@nixpkgs.nixlore.dev>
-References: <50286@nixpkgs.nixlore.dev>
+Subject: Re: Systemctl kexec always boots /nix/var/nix/profiles/system even if custom profile is selected in nixos-rebuild
+Date: Fri, 04 Jun 2021 08:57:01 +0000
+Message-ID: <50300.c854497068@nixpkgs.nixlore.dev>
+In-Reply-To: <50300@nixpkgs.nixlore.dev>
+References: <50300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50286
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50300#issuecomment-854497068
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
