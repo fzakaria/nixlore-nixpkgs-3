@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphui: init at 1.1.1
-Date: Wed, 02 Jun 2021 16:05:04 +0000
-Message-ID: <78021.c853154304@nixpkgs.nixlore.dev>
-In-Reply-To: <78021@nixpkgs.nixlore.dev>
-References: <78021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: dracut: init at 049
+Date: Fri, 04 Jun 2021 14:02:46 +0000
+Message-ID: <77868.c854747275@nixpkgs.nixlore.dev>
+In-Reply-To: <77868@nixpkgs.nixlore.dev>
+References: <77868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78021#issuecomment-853154304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77868#issuecomment-854747275
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
