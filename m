@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Redo: add doc to ghc wrapper
-Date: Wed, 02 Jun 2021 16:05:03 +0000
-Message-ID: <77523.c853154291@nixpkgs.nixlore.dev>
-In-Reply-To: <77523@nixpkgs.nixlore.dev>
-References: <77523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nixpkgs support warnings
+Date: Fri, 04 Jun 2021 14:02:45 +0000
+Message-ID: <77434.c854747243@nixpkgs.nixlore.dev>
+In-Reply-To: <77434@nixpkgs.nixlore.dev>
+References: <77434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77523#issuecomment-853154291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77434#issuecomment-854747243
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
