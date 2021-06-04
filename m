@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ldap: unify secrets handling
-Date: Thu, 03 Jun 2021 20:34:45 +0000
-Message-ID: <64951.c854160473@nixpkgs.nixlore.dev>
-In-Reply-To: <64951@nixpkgs.nixlore.dev>
-References: <64951@nixpkgs.nixlore.dev>
+Subject: Re: Add patool package
+Date: Fri, 04 Jun 2021 08:57:10 +0000
+Message-ID: <64778.c854497188@nixpkgs.nixlore.dev>
+In-Reply-To: <64778@nixpkgs.nixlore.dev>
+References: <64778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64951#issuecomment-854160473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64778#issuecomment-854497188
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
