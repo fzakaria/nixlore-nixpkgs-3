@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitk does not run
-Date: Fri, 04 Jun 2021 14:03:57 +0000
-Message-ID: <86003.c854749769@nixpkgs.nixlore.dev>
-In-Reply-To: <86003@nixpkgs.nixlore.dev>
-References: <86003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] esy: init at 0.6.2 WIP
+Date: Fri, 04 Jun 2021 15:03:34 +0000
+Message-ID: <85835.c854797773@nixpkgs.nixlore.dev>
+In-Reply-To: <85835@nixpkgs.nixlore.dev>
+References: <85835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86003#issuecomment-854749769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85835#issuecomment-854797773
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
