@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A simple command to wrap any folder as a nix channel
-Date: Sun, 18 Apr 2021 23:14:26 +0000
-Message-ID: <14698.c822080918@nixpkgs.nixlore.dev>
-In-Reply-To: <14698@nixpkgs.nixlore.dev>
-References: <14698@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Clocks registered multiple times as Shell search provider
+Date: Fri, 04 Jun 2021 14:04:11 +0000
+Message-ID: <14718.c854750247@nixpkgs.nixlore.dev>
+In-Reply-To: <14718@nixpkgs.nixlore.dev>
+References: <14718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14698#issuecomment-822080918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14718#issuecomment-854750247
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
