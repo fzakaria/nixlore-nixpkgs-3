@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamemode: init at 1.4
-Date: Tue, 18 May 2021 02:12:07 +0000
-Message-ID: <67779.c842771045@nixpkgs.nixlore.dev>
-In-Reply-To: <67779@nixpkgs.nixlore.dev>
-References: <67779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Invidious: init
+Date: Fri, 04 Jun 2021 23:55:51 +0000
+Message-ID: <67664.c855138991@nixpkgs.nixlore.dev>
+In-Reply-To: <67664@nixpkgs.nixlore.dev>
+References: <67664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67779#issuecomment-842771045
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664#issuecomment-855138991
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created a new PR for GameMode here: https://github.com/NixOS/nixpkgs/pull/123433 :slightly_smiling_face:
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
