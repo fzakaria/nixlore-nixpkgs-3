@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `In Nix shell but reExecL is False` with `ghc865`
-Date: Wed, 14 Apr 2021 14:01:55 +0000
-Message-ID: <70787.closed.1618408915@nixpkgs.nixlore.dev>
-In-Reply-To: <70787@nixpkgs.nixlore.dev>
-References: <70787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] [Very WIP] nixos/desktop-managers: cfg.fallbackXsetrootParam to customize fallback from lack of wallpaper
+Date: Fri, 04 Jun 2021 23:55:55 +0000
+Message-ID: <70985.c855139065@nixpkgs.nixlore.dev>
+In-Reply-To: <70985@nixpkgs.nixlore.dev>
+References: <70985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70787
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70985#issuecomment-855139065
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
