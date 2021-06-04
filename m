@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsduck: init at 3.19-1520
-Date: Thu, 03 Jun 2021 19:34:49 +0000
-Message-ID: <78131.c854124818@nixpkgs.nixlore.dev>
-In-Reply-To: <78131@nixpkgs.nixlore.dev>
-References: <78131@nixpkgs.nixlore.dev>
+Subject: Re: pick-colour-picker: icon missing
+Date: Fri, 04 Jun 2021 08:57:08 +0000
+Message-ID: <78484.c854497160@nixpkgs.nixlore.dev>
+In-Reply-To: <78484@nixpkgs.nixlore.dev>
+References: <78484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78131#issuecomment-854124818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78484#issuecomment-854497160
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
