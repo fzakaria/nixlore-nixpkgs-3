@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuntox: init at 0.0.8
-Date: Thu, 03 Jun 2021 20:34:44 +0000
-Message-ID: <32823.c854160463@nixpkgs.nixlore.dev>
-In-Reply-To: <32823@nixpkgs.nixlore.dev>
-References: <32823@nixpkgs.nixlore.dev>
+Subject: Re: NixOS is unable to boot when a disk fails to mount
+Date: Fri, 04 Jun 2021 15:05:25 +0000
+Message-ID: <32588.c854798982@nixpkgs.nixlore.dev>
+In-Reply-To: <32588@nixpkgs.nixlore.dev>
+References: <32588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32823#issuecomment-854160463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32588#issuecomment-854798982
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
