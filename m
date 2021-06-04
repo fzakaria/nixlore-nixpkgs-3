@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why don't apple_sdk frameworks use __propagatedImpureHostDeps?
-Date: Thu, 03 Jun 2021 02:37:25 +0000
-Message-ID: <67166.c853516284@nixpkgs.nixlore.dev>
-In-Reply-To: <67166@nixpkgs.nixlore.dev>
-References: <67166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sam-cli: avoid hard-coded requests version (use the nix package version)
+Date: Fri, 04 Jun 2021 23:55:52 +0000
+Message-ID: <67286.c855139000@nixpkgs.nixlore.dev>
+In-Reply-To: <67286@nixpkgs.nixlore.dev>
+References: <67286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67166#issuecomment-853516284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67286#issuecomment-855139000
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
