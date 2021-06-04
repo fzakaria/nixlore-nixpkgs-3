@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pull-request-template: Add the link on tests documentation?
-Date: Thu, 03 Jun 2021 20:34:46 +0000
-Message-ID: <57075.c854160482@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jun 2021 09:18:44 +0000
+Message-ID: <57075.c854521977@nixpkgs.nixlore.dev>
 In-Reply-To: <57075@nixpkgs.nixlore.dev>
 References: <57075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57075#issuecomment-854160482
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57075#issuecomment-854521977
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+ping?
