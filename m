@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Support Canon iP72*0 and other printers - Work in progress, help needed
-Date: Fri, 04 Jun 2021 15:03:33 +0000
-Message-ID: <85325.c854797754@nixpkgs.nixlore.dev>
-In-Reply-To: <85325@nixpkgs.nixlore.dev>
-References: <85325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: sky: 2.1.7369 -> 2.1.7520
+Date: Fri, 04 Jun 2021 15:03:34 +0000
+Message-ID: <85381.c854797761@nixpkgs.nixlore.dev>
+In-Reply-To: <85381@nixpkgs.nixlore.dev>
+References: <85381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85325#issuecomment-854797754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85381#issuecomment-854797761
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
