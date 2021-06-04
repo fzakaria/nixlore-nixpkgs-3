@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fractal Missing libsecret Dependency
-Date: Fri, 28 May 2021 13:09:52 +0000
-Message-ID: <88094.c850407810@nixpkgs.nixlore.dev>
-In-Reply-To: <88094@nixpkgs.nixlore.dev>
-References: <88094@nixpkgs.nixlore.dev>
+Subject: Re: blueman is missing dependencies and configuration for file transfer
+Date: Fri, 04 Jun 2021 14:03:47 +0000
+Message-ID: <88108.c854749411@nixpkgs.nixlore.dev>
+In-Reply-To: <88108@nixpkgs.nixlore.dev>
+References: <88108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88094#issuecomment-850407810
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88108#issuecomment-854749411
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NinjaTrappeur that is supposed to be resolved according to recent discussion. You are probably best of opening a new issue.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
