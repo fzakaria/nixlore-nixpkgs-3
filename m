@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option: --help fails to open the existing man page
-Date: Thu, 03 Jun 2021 20:36:03 +0000
-Message-ID: <86120.c854161249@nixpkgs.nixlore.dev>
-In-Reply-To: <86120@nixpkgs.nixlore.dev>
-References: <86120@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox-GuestAdditions don't match the host
+Date: Fri, 04 Jun 2021 04:58:45 +0000
+Message-ID: <86092.c854358588@nixpkgs.nixlore.dev>
+In-Reply-To: <86092@nixpkgs.nixlore.dev>
+References: <86092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86120#issuecomment-854161249
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86092#issuecomment-854358588
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+still a thing
