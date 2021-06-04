@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: runInLinuxVM does not work on non-Linux
-Date: Thu, 03 Jun 2021 20:35:55 +0000
-Message-ID: <73470.c854161173@nixpkgs.nixlore.dev>
-In-Reply-To: <73470@nixpkgs.nixlore.dev>
-References: <73470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP p11-kit: use meson
+Date: Fri, 04 Jun 2021 14:02:39 +0000
+Message-ID: <73341.c854747030@nixpkgs.nixlore.dev>
+In-Reply-To: <73341@nixpkgs.nixlore.dev>
+References: <73341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73470#issuecomment-854161173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73341#issuecomment-854747030
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
