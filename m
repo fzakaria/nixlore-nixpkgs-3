@@ -1,15 +1,15 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Krita crashes when using Wacom stylus in drawing area (similiar to #54470)
-Date: Fri, 04 Jun 2021 16:15:48 +0000
-Message-ID: <73477.c854845712@nixpkgs.nixlore.dev>
-In-Reply-To: <73477@nixpkgs.nixlore.dev>
-References: <73477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/calibre-server: Add address configuration
+Date: Fri, 04 Jun 2021 23:56:13 +0000
+Message-ID: <73110.c855139372@nixpkgs.nixlore.dev>
+In-Reply-To: <73110@nixpkgs.nixlore.dev>
+References: <73110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73477#issuecomment-854845712
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73110#issuecomment-855139372
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may be fixed, if this was a https://bugs.kde.org/show_bug.cgi?id=431944
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
