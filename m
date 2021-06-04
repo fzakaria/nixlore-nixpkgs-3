@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dropbox: new module
-Date: Fri, 04 Jun 2021 15:03:47 +0000
-Message-ID: <85699.c854797917@nixpkgs.nixlore.dev>
-In-Reply-To: <85699@nixpkgs.nixlore.dev>
-References: <85699@nixpkgs.nixlore.dev>
+Subject: Re: Qt applications cannot find qt translations
+Date: Fri, 04 Jun 2021 23:57:15 +0000
+Message-ID: <86054.c855140284@nixpkgs.nixlore.dev>
+In-Reply-To: <86054@nixpkgs.nixlore.dev>
+References: <86054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85699#issuecomment-854797917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86054#issuecomment-855140284
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
