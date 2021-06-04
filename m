@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP gnomeExtensions.text-translator: init at unstable-2020-02-25
-Date: Fri, 04 Jun 2021 14:02:47 +0000
-Message-ID: <81079.c854747304@nixpkgs.nixlore.dev>
-In-Reply-To: <81079@nixpkgs.nixlore.dev>
-References: <81079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] pythonPackages.requests-html: init at 0.10.0
+Date: Fri, 04 Jun 2021 14:02:52 +0000
+Message-ID: <81324.c854747473@nixpkgs.nixlore.dev>
+In-Reply-To: <81324@nixpkgs.nixlore.dev>
+References: <81324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81079#issuecomment-854747304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81324#issuecomment-854747473
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
