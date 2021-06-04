@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem with deps in build-bazel-package
-Date: Thu, 03 Jun 2021 20:35:59 +0000
-Message-ID: <87922.c854161209@nixpkgs.nixlore.dev>
-In-Reply-To: <87922@nixpkgs.nixlore.dev>
-References: <87922@nixpkgs.nixlore.dev>
+Subject: Re: reloading sway crashes stuff
+Date: Fri, 04 Jun 2021 05:00:16 +0000
+Message-ID: <87962.c854359052@nixpkgs.nixlore.dev>
+In-Reply-To: <87962@nixpkgs.nixlore.dev>
+References: <87962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87922#issuecomment-854161209
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87962#issuecomment-854359052
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+i don't think this is stale
