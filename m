@@ -1,22 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam "browse local files" won't work
-Date: Tue, 11 May 2021 23:01:18 +0000
-Message-ID: <55128.c839261608@nixpkgs.nixlore.dev>
-In-Reply-To: <55128@nixpkgs.nixlore.dev>
-References: <55128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] petsc: 3.8.4 -> 3.10.3
+Date: Fri, 04 Jun 2021 23:56:05 +0000
+Message-ID: <55358.c855139225@nixpkgs.nixlore.dev>
+In-Reply-To: <55358@nixpkgs.nixlore.dev>
+References: <55358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55128#issuecomment-839261608
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55358#issuecomment-855139225
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my case (Pantheon desktop), i see this error in terminal:
-
-```
-/run/current-system/sw/bin/io.elementary.files: /steamrt/amd64/usr/lib/x86_64-linux-gnu/libjson-glib-1.0.so.0: no version information available (required by /nix/store/yv1pq8q93bamcrgddl35ps26n7kd0jzn-tracker-3.1.1/lib/libtracker-sparql-3.0.so.0)
-/run/current-system/sw/bin/io.elementary.files: symbol lookup error: /nix/store/yv1pq8q93bamcrgddl35ps26n7kd0jzn-tracker-3.1.1/lib/libtracker-sparql-3.0.so.0: undefined symbol: json_generator_to_gstring, version libjson-glib-1.0.so.0
-```
-
-Linux 5.12.2, NixOS, 21.05.git.db0294aa60c (Okapi)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
