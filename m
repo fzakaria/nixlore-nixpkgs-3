@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] lib: modules: clear documentation of priority overrides hierarchy
-Date: Fri, 04 Jun 2021 08:56:14 +0000
-Message-ID: <69397.c854496570@nixpkgs.nixlore.dev>
-In-Reply-To: <69397@nixpkgs.nixlore.dev>
-References: <69397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: fix merging feature flags
+Date: Sat, 05 Jun 2021 00:56:16 +0000
+Message-ID: <69170.c855158193@nixpkgs.nixlore.dev>
+In-Reply-To: <69170@nixpkgs.nixlore.dev>
+References: <69170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69397#issuecomment-854496570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69170#issuecomment-855158193
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
