@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add patool package
-Date: Fri, 04 Jun 2021 08:57:10 +0000
-Message-ID: <64778.c854497188@nixpkgs.nixlore.dev>
-In-Reply-To: <64778@nixpkgs.nixlore.dev>
-References: <64778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalyr: init at git-20190628
+Date: Sat, 05 Jun 2021 00:56:05 +0000
+Message-ID: <64721.c855158154@nixpkgs.nixlore.dev>
+In-Reply-To: <64721@nixpkgs.nixlore.dev>
+References: <64721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64778#issuecomment-854497188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64721#issuecomment-855158154
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
