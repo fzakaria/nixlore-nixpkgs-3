@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wfdb: init at 10.6.2
-Date: Fri, 04 Jun 2021 15:03:45 +0000
-Message-ID: <82706.c854797889@nixpkgs.nixlore.dev>
-In-Reply-To: <82706@nixpkgs.nixlore.dev>
-References: <82706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] faustPhysicalModeling: init at 2.20.2
+Date: Sat, 05 Jun 2021 08:07:06 +0000
+Message-ID: <82642.c855203006@nixpkgs.nixlore.dev>
+In-Reply-To: <82642@nixpkgs.nixlore.dev>
+References: <82642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82706#issuecomment-854797889
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82642#issuecomment-855203006
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@SuperSandro2000 Is this PR OK now?
