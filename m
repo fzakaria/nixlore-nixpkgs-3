@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.seqnmf: init at 0.1.2
-Date: Sat, 05 Jun 2021 00:56:17 +0000
-Message-ID: <77874.c855158199@nixpkgs.nixlore.dev>
-In-Reply-To: <77874@nixpkgs.nixlore.dev>
-References: <77874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aview: new at 1.3.0rc1-debian4
+Date: Sat, 05 Jun 2021 00:56:24 +0000
+Message-ID: <77711.c855158226@nixpkgs.nixlore.dev>
+In-Reply-To: <77711@nixpkgs.nixlore.dev>
+References: <77711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77874#issuecomment-855158199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77711#issuecomment-855158226
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
