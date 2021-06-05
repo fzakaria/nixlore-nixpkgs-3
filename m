@@ -1,15 +1,15 @@
-From: "jaen" <jaen@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 enables networkmanager, which disables useDHCP, which breaks initrd network
-Date: Sat, 01 May 2021 17:00:49 +0000
-Message-ID: <50832.c830662134@nixpkgs.nixlore.dev>
-In-Reply-To: <50832@nixpkgs.nixlore.dev>
-References: <50832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs: introduce `package-list.nix` and `trivialPackages` stage
+Date: Sat, 05 Jun 2021 00:56:30 +0000
+Message-ID: <50643.c855158240@nixpkgs.nixlore.dev>
+In-Reply-To: <50643@nixpkgs.nixlore.dev>
+References: <50643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50832#issuecomment-830662134
-X-GitHub-Login: jaen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50643#issuecomment-855158240
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just came across that when trying to add SSH LUKS unlocking to a machine that uses NetworkManager.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
