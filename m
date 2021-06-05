@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: dracut: init at 049
-Date: Fri, 04 Jun 2021 14:02:46 +0000
-Message-ID: <77868.c854747275@nixpkgs.nixlore.dev>
-In-Reply-To: <77868@nixpkgs.nixlore.dev>
-References: <77868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.seqnmf: init at 0.1.2
+Date: Sat, 05 Jun 2021 00:56:17 +0000
+Message-ID: <77874.c855158199@nixpkgs.nixlore.dev>
+In-Reply-To: <77874@nixpkgs.nixlore.dev>
+References: <77874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77868#issuecomment-854747275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77874#issuecomment-855158199
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
