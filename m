@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: Add a better description to enable options.
-Date: Mon, 07 Dec 2020 11:46:58 +0000
-Message-ID: <9306.c739867993@nixpkgs.nixlore.dev>
-In-Reply-To: <9306@nixpkgs.nixlore.dev>
-References: <9306@nixpkgs.nixlore.dev>
+Subject: Re: libGL not working on non-NixOS (without setting up)
+Date: Sat, 05 Jun 2021 00:57:22 +0000
+Message-ID: <9415.c855158355@nixpkgs.nixlore.dev>
+In-Reply-To: <9415@nixpkgs.nixlore.dev>
+References: <9415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9306#issuecomment-739867993
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-855158355
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still needed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
