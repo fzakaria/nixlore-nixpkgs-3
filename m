@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: fix merging feature flags
-Date: Sat, 05 Jun 2021 00:56:16 +0000
-Message-ID: <69170.c855158193@nixpkgs.nixlore.dev>
-In-Reply-To: <69170@nixpkgs.nixlore.dev>
-References: <69170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vcard
+Date: Sat, 05 Jun 2021 00:56:17 +0000
+Message-ID: <69288.c855158196@nixpkgs.nixlore.dev>
+In-Reply-To: <69288@nixpkgs.nixlore.dev>
+References: <69288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69170#issuecomment-855158193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69288#issuecomment-855158196
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
