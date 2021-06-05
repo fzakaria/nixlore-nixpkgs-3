@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch: fix cross-compilation
+Subject: Re: [PATCH 0/3] really check requiredKernelConfig
 Date: Sat, 05 Jun 2021 00:56:13 +0000
-Message-ID: <68895.c855158186@nixpkgs.nixlore.dev>
-In-Reply-To: <68895@nixpkgs.nixlore.dev>
-References: <68895@nixpkgs.nixlore.dev>
+Message-ID: <69013.c855158188@nixpkgs.nixlore.dev>
+In-Reply-To: <69013@nixpkgs.nixlore.dev>
+References: <69013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68895#issuecomment-855158186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69013#issuecomment-855158188
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
