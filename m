@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: feature request: a way to put a build in a GRUB submenu without making it the default
-Date: Thu, 03 Jun 2021 02:37:15 +0000
-Message-ID: <28262.c853516217@nixpkgs.nixlore.dev>
-In-Reply-To: <28262@nixpkgs.nixlore.dev>
-References: <28262@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.pullImage does not handle proxies correctly
+Date: Sat, 05 Jun 2021 00:57:20 +0000
+Message-ID: <28118.c855158349@nixpkgs.nixlore.dev>
+In-Reply-To: <28118@nixpkgs.nixlore.dev>
+References: <28118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28262#issuecomment-853516217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28118#issuecomment-855158349
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
