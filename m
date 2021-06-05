@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: refactor pnames and derivations headers
-Date: Fri, 04 Jun 2021 15:03:46 +0000
-Message-ID: <86430.c854797903@nixpkgs.nixlore.dev>
-In-Reply-To: <86430@nixpkgs.nixlore.dev>
-References: <86430@nixpkgs.nixlore.dev>
+Subject: Re: [feat] composable buildGoModules deps
+Date: Sat, 05 Jun 2021 00:57:46 +0000
+Message-ID: <86465.c855158422@nixpkgs.nixlore.dev>
+In-Reply-To: <86465@nixpkgs.nixlore.dev>
+References: <86465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86430#issuecomment-854797903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86465#issuecomment-855158422
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
