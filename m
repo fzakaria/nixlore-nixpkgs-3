@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-docker: handle overrides correctly
-Date: Fri, 04 Jun 2021 23:56:14 +0000
-Message-ID: <73120.c855139386@nixpkgs.nixlore.dev>
-In-Reply-To: <73120@nixpkgs.nixlore.dev>
-References: <73120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim-plugins: tommcdo/vim-fubitive: init at 2016-03-21
+Date: Sat, 05 Jun 2021 00:55:58 +0000
+Message-ID: <73373.c855158135@nixpkgs.nixlore.dev>
+In-Reply-To: <73373@nixpkgs.nixlore.dev>
+References: <73373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73120#issuecomment-855139386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73373#issuecomment-855158135
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
