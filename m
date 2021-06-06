@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] faustPhysicalModeling: init at 2.20.2
-Date: Sat, 05 Jun 2021 23:39:05 +0000
-Message-ID: <82642.merged.1622936345@nixpkgs.nixlore.dev>
-In-Reply-To: <82642@nixpkgs.nixlore.dev>
-References: <82642@nixpkgs.nixlore.dev>
+Subject: Re: Doc: building manual don't work as described
+Date: Sun, 06 Jun 2021 18:58:55 +0000
+Message-ID: <82783.c855445594@nixpkgs.nixlore.dev>
+In-Reply-To: <82783@nixpkgs.nixlore.dev>
+References: <82783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82642
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82783#issuecomment-855445594
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 870dce75e37ce80e131ae2346dfabcb5896f7d7c.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
