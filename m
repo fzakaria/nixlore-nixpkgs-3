@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doc: building manual don't work as described
-Date: Sun, 06 Jun 2021 18:58:55 +0000
-Message-ID: <82783.c855445594@nixpkgs.nixlore.dev>
-In-Reply-To: <82783@nixpkgs.nixlore.dev>
-References: <82783@nixpkgs.nixlore.dev>
+Subject: Re: binutils override withAllTargets does not work
+Date: Sun, 06 Jun 2021 19:58:59 +0000
+Message-ID: <82792.c855454170@nixpkgs.nixlore.dev>
+In-Reply-To: <82792@nixpkgs.nixlore.dev>
+References: <82792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82783#issuecomment-855445594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82792#issuecomment-855454170
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
