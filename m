@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make nixos.stateVersion mandatory
-Date: Sat, 05 Jun 2021 00:56:10 +0000
-Message-ID: <65314.c855158175@nixpkgs.nixlore.dev>
-In-Reply-To: <65314@nixpkgs.nixlore.dev>
-References: <65314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screamingfrogseospider: init at 12.4
+Date: Sun, 06 Jun 2021 19:57:52 +0000
+Message-ID: <65437.c855453978@nixpkgs.nixlore.dev>
+In-Reply-To: <65437@nixpkgs.nixlore.dev>
+References: <65437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65314#issuecomment-855158175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65437#issuecomment-855453978
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
