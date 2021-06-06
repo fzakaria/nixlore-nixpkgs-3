@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-rq: init at 2.3.2
-Date: Fri, 04 Jun 2021 14:03:08 +0000
-Message-ID: <88962.c854748057@nixpkgs.nixlore.dev>
-In-Reply-To: <88962@nixpkgs.nixlore.dev>
-References: <88962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mfc9332cdw: init at 1.1.3-0/1.1.4-0
+Date: Sun, 06 Jun 2021 19:57:40 +0000
+Message-ID: <88914.c855453942@nixpkgs.nixlore.dev>
+In-Reply-To: <88914@nixpkgs.nixlore.dev>
+References: <88914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88962#issuecomment-854748057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88914#issuecomment-855453942
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
