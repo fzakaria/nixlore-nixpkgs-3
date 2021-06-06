@@ -1,17 +1,15 @@
-From: "NomisIV" <NomisIV@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using nerd-fonts to patch arbitrary fonts
-Date: Sat, 22 May 2021 14:12:16 +0000
-Message-ID: <44329.c846414022@nixpkgs.nixlore.dev>
-In-Reply-To: <44329@nixpkgs.nixlore.dev>
-References: <44329@nixpkgs.nixlore.dev>
+Subject: Re: teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
+Date: Sun, 06 Jun 2021 19:58:45 +0000
+Message-ID: <44307.c855454129@nixpkgs.nixlore.dev>
+In-Reply-To: <44307@nixpkgs.nixlore.dev>
+References: <44307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44329#issuecomment-846414022
-X-GitHub-Login: NomisIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307#issuecomment-855454129
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of a function I propose to have it be an option in the package instead, I think that would be easier to implement. This would look something like `nerdfonts.override { patchFonts = [ iosevka.override { privateBuildPlan = { ... }; } ]; }`. I'll try to make a prototype of this
-
-EDIT: Here is a link to the drafted PR https://github.com/NixOS/nixpkgs/pull/124042
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
