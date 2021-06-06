@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] zkg: init at 2.0.7
-Date: Sun, 06 Jun 2021 18:57:38 +0000
-Message-ID: <76589.c855445361@nixpkgs.nixlore.dev>
-In-Reply-To: <76589@nixpkgs.nixlore.dev>
-References: <76589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change types.attrs to recursively merge
+Date: Sun, 06 Jun 2021 18:57:45 +0000
+Message-ID: <76760.c855445385@nixpkgs.nixlore.dev>
+In-Reply-To: <76760@nixpkgs.nixlore.dev>
+References: <76760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76589#issuecomment-855445361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76760#issuecomment-855445385
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
