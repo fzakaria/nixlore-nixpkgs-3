@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: allow routes to overlap with other routes
-Date: Sat, 05 Jun 2021 00:56:26 +0000
-Message-ID: <60818.c855158231@nixpkgs.nixlore.dev>
-In-Reply-To: <60818@nixpkgs.nixlore.dev>
-References: <60818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtorrent-ps, libtorrent-ps: init at 1.1-37c9d4b
+Date: Sun, 06 Jun 2021 12:30:21 +0000
+Message-ID: <60982.c855391578@nixpkgs.nixlore.dev>
+In-Reply-To: <60982@nixpkgs.nixlore.dev>
+References: <60982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60818#issuecomment-855158231
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60982#issuecomment-855391578
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I still want this.
