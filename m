@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add Emacs packages: apheleia, isearch-prop, isearch-plus
-Date: Sun, 06 Jun 2021 07:54:09 +0000
-Message-ID: <81061.merged.1622966049@nixpkgs.nixlore.dev>
-In-Reply-To: <81061@nixpkgs.nixlore.dev>
-References: <81061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.mailman: Give mailman a posix group
+Date: Sun, 06 Jun 2021 19:57:54 +0000
+Message-ID: <81468.c855453981@nixpkgs.nixlore.dev>
+In-Reply-To: <81468@nixpkgs.nixlore.dev>
+References: <81468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81061
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81468#issuecomment-855453981
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbfb79400a08bf754e32b4d4fc3f7d8f8055cf94.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
