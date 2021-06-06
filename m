@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netplan: init at 0.98+git20191004
-Date: Sun, 06 Jun 2021 18:57:50 +0000
-Message-ID: <74062.c855445403@nixpkgs.nixlore.dev>
-In-Reply-To: <74062@nixpkgs.nixlore.dev>
-References: <74062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: nixos: update system.stateVersion disclaimer
+Date: Sun, 06 Jun 2021 19:57:50 +0000
+Message-ID: <74138.c855453970@nixpkgs.nixlore.dev>
+In-Reply-To: <74138@nixpkgs.nixlore.dev>
+References: <74138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74062#issuecomment-855445403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74138#issuecomment-855453970
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
