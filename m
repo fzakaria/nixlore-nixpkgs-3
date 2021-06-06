@@ -1,15 +1,15 @@
-From: "jamtrott" <jamtrott@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] petsc: 3.8.4 -> 3.10.3
-Date: Sat, 05 Jun 2021 06:00:56 +0000
-Message-ID: <55358.closed.1622872856@nixpkgs.nixlore.dev>
-In-Reply-To: <55358@nixpkgs.nixlore.dev>
-References: <55358@nixpkgs.nixlore.dev>
+Subject: Re: provide nss modules globally instead of hacking them with nscd
+Date: Sun, 06 Jun 2021 18:58:35 +0000
+Message-ID: <55276.c855445517@nixpkgs.nixlore.dev>
+In-Reply-To: <55276@nixpkgs.nixlore.dev>
+References: <55276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55358
-X-GitHub-Login: jamtrott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55276#issuecomment-855445517
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
