@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant service fails when going out of sleep
-Date: Sun, 06 Jun 2021 18:59:00 +0000
-Message-ID: <79514.c855445610@nixpkgs.nixlore.dev>
-In-Reply-To: <79514@nixpkgs.nixlore.dev>
-References: <79514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mpv plugin bookmark 20180320.lua
+Date: Sun, 06 Jun 2021 19:57:36 +0000
+Message-ID: <79092.c855453929@nixpkgs.nixlore.dev>
+In-Reply-To: <79092@nixpkgs.nixlore.dev>
+References: <79092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79514#issuecomment-855445610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79092#issuecomment-855453929
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
