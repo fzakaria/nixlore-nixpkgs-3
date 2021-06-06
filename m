@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gertty: init at 1.6.0
-Date: Fri, 04 Jun 2021 23:56:00 +0000
-Message-ID: <74998.c855139143@nixpkgs.nixlore.dev>
-In-Reply-To: <74998@nixpkgs.nixlore.dev>
-References: <74998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] restya-board: 0.6 -> 0.6.7
+Date: Sun, 06 Jun 2021 19:57:33 +0000
+Message-ID: <74888.c855453919@nixpkgs.nixlore.dev>
+In-Reply-To: <74888@nixpkgs.nixlore.dev>
+References: <74888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74998#issuecomment-855139143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74888#issuecomment-855453919
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
