@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epson-alc1100 uses http CDN URL for src
-Date: Thu, 03 Jun 2021 23:44:27 +0000
-Message-ID: <55986.closed.1622763867@nixpkgs.nixlore.dev>
-In-Reply-To: <55986@nixpkgs.nixlore.dev>
-References: <55986@nixpkgs.nixlore.dev>
+Subject: Re: Programs assume files from nix store writable
+Date: Sun, 06 Jun 2021 18:58:47 +0000
+Message-ID: <55683.c855445562@nixpkgs.nixlore.dev>
+In-Reply-To: <55683@nixpkgs.nixlore.dev>
+References: <55683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55986
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55683#issuecomment-855445562
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
