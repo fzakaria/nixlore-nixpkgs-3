@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] la-capitaine-icon-theme: init at 0.6.1
-Date: Sun, 06 Jun 2021 18:57:44 +0000
-Message-ID: <58064.c855445380@nixpkgs.nixlore.dev>
-In-Reply-To: <58064@nixpkgs.nixlore.dev>
-References: <58064@nixpkgs.nixlore.dev>
+Subject: Re: Slack crashes on upload
+Date: Sun, 06 Jun 2021 18:58:41 +0000
+Message-ID: <58273.c855445540@nixpkgs.nixlore.dev>
+In-Reply-To: <58273@nixpkgs.nixlore.dev>
+References: <58273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58064#issuecomment-855445380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58273#issuecomment-855445540
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
