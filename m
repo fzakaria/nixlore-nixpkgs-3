@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP grpc: fix static musl build
-Date: Fri, 04 Jun 2021 14:02:44 +0000
-Message-ID: <76877.c854747202@nixpkgs.nixlore.dev>
-In-Reply-To: <76877@nixpkgs.nixlore.dev>
-References: <76877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] zkg: init at 2.0.7
+Date: Sun, 06 Jun 2021 18:57:38 +0000
+Message-ID: <76589.c855445361@nixpkgs.nixlore.dev>
+In-Reply-To: <76589@nixpkgs.nixlore.dev>
+References: <76589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76877#issuecomment-854747202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76589#issuecomment-855445361
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
