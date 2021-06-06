@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: auto-enable preferred display managers for DE's
-Date: Sat, 05 Jun 2021 14:59:06 +0000
-Message-ID: <71515.closed.1622905146@nixpkgs.nixlore.dev>
-In-Reply-To: <71515@nixpkgs.nixlore.dev>
-References: <71515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: fix linking problems
+Date: Sun, 06 Jun 2021 18:57:55 +0000
+Message-ID: <71326.c855445414@nixpkgs.nixlore.dev>
+In-Reply-To: <71326@nixpkgs.nixlore.dev>
+References: <71326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71515
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71326#issuecomment-855445414
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
