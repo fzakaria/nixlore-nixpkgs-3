@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litmus: init at 0.13
-Date: Thu, 03 Jun 2021 02:36:28 +0000
-Message-ID: <68118.c853515915@nixpkgs.nixlore.dev>
-In-Reply-To: <68118@nixpkgs.nixlore.dev>
-References: <68118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shuriken: init at 0.5.2
+Date: Sun, 06 Jun 2021 18:57:52 +0000
+Message-ID: <68246.c855445407@nixpkgs.nixlore.dev>
+In-Reply-To: <68246@nixpkgs.nixlore.dev>
+References: <68246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68118#issuecomment-853515915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68246#issuecomment-855445407
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
