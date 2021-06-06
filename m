@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.nixosManual fallout
-Date: Sun, 06 Jun 2021 19:57:47 +0000
-Message-ID: <83651.c855453961@nixpkgs.nixlore.dev>
-In-Reply-To: <83651@nixpkgs.nixlore.dev>
-References: <83651@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon filechooser not working correctly (not reproducible on a clean install)
+Date: Sun, 06 Jun 2021 19:59:07 +0000
+Message-ID: <83624.c855454193@nixpkgs.nixlore.dev>
+In-Reply-To: <83624@nixpkgs.nixlore.dev>
+References: <83624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83651#issuecomment-855453961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83624#issuecomment-855454193
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
