@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Feature/git annex remote google
-Date: Wed, 19 May 2021 20:49:03 +0000
-Message-ID: <46554.closed.1621457343@nixpkgs.nixlore.dev>
-In-Reply-To: <46554@nixpkgs.nixlore.dev>
-References: <46554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: populate extraDomains with vhosts using useACMEHost
+Date: Mon, 07 Jun 2021 12:57:02 +0000
+Message-ID: <46379.c855901715@nixpkgs.nixlore.dev>
+In-Reply-To: <46379@nixpkgs.nixlore.dev>
+References: <46379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46554
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46379#issuecomment-855901715
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
