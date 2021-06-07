@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [feat] composable buildGoModules deps
-Date: Sat, 05 Jun 2021 00:57:46 +0000
-Message-ID: <86465.c855158422@nixpkgs.nixlore.dev>
-In-Reply-To: <86465@nixpkgs.nixlore.dev>
-References: <86465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsass: fix unpacking on ZFS Nix store with normalization=formD
+Date: Mon, 07 Jun 2021 13:57:31 +0000
+Message-ID: <86432.c855952871@nixpkgs.nixlore.dev>
+In-Reply-To: <86432@nixpkgs.nixlore.dev>
+References: <86432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86465#issuecomment-855158422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86432#issuecomment-855952871
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
