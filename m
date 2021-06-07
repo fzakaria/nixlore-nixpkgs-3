@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Customizable fsType for make-disk-image
-Date: Mon, 07 Jun 2021 13:57:53 +0000
-Message-ID: <58279.c855953114@nixpkgs.nixlore.dev>
-In-Reply-To: <58279@nixpkgs.nixlore.dev>
-References: <58279@nixpkgs.nixlore.dev>
+Subject: Re: Graphics not working during NixOS Install
+Date: Mon, 07 Jun 2021 13:59:40 +0000
+Message-ID: <58275.c855954516@nixpkgs.nixlore.dev>
+In-Reply-To: <58275@nixpkgs.nixlore.dev>
+References: <58275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58279#issuecomment-855953114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58275#issuecomment-855954516
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
