@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adrdox: init at v1.0.0
-Date: Sun, 06 Jun 2021 19:58:03 +0000
-Message-ID: <62739.c855454014@nixpkgs.nixlore.dev>
-In-Reply-To: <62739@nixpkgs.nixlore.dev>
-References: <62739@nixpkgs.nixlore.dev>
+Subject: Re: Support both efiInstallAsRemovable and canTouchEfiVariables
+Date: Mon, 07 Jun 2021 12:57:42 +0000
+Message-ID: <62585.c855902318@nixpkgs.nixlore.dev>
+In-Reply-To: <62585@nixpkgs.nixlore.dev>
+References: <62585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62739#issuecomment-855454014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62585#issuecomment-855902318
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
