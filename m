@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/system/boot: Add support for btrfs auto-resizing at boot
-Date: Sun, 06 Jun 2021 18:57:48 +0000
-Message-ID: <72143.c855445395@nixpkgs.nixlore.dev>
-In-Reply-To: <72143@nixpkgs.nixlore.dev>
-References: <72143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: delay/remove 4 deprecation warnings
+Date: Mon, 07 Jun 2021 12:57:05 +0000
+Message-ID: <72260.c855901750@nixpkgs.nixlore.dev>
+In-Reply-To: <72260@nixpkgs.nixlore.dev>
+References: <72260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72143#issuecomment-855445395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72260#issuecomment-855901750
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
