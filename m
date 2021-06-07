@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Always cross compile
-Date: Fri, 04 Jun 2021 15:09:42 +0000
-Message-ID: <21471.c854801798@nixpkgs.nixlore.dev>
-In-Reply-To: <21471@nixpkgs.nixlore.dev>
-References: <21471@nixpkgs.nixlore.dev>
+Subject: Re: Crazy idea: run ShellCheck on scripts, mkDerivation, runCommand, etc.
+Date: Mon, 07 Jun 2021 13:59:11 +0000
+Message-ID: <21166.c855954110@nixpkgs.nixlore.dev>
+In-Reply-To: <21166@nixpkgs.nixlore.dev>
+References: <21166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21471#issuecomment-854801798
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21166#issuecomment-855954110
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We did make some progress towards this: #123419, #119625, … (?)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
