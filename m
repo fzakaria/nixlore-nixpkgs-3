@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "sovelten" <sovelten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] NixOS: Add networking.rini module
-Date: Mon, 26 Apr 2021 06:55:20 +0000
-Message-ID: <39691.c826559542@nixpkgs.nixlore.dev>
-In-Reply-To: <39691@nixpkgs.nixlore.dev>
-References: <39691@nixpkgs.nixlore.dev>
+Subject: Re: (nixos-install & nixos-enter) Chroot cannot resolve dns names
+Date: Mon, 07 Jun 2021 20:30:22 +0000
+Message-ID: <39665.c856233692@nixpkgs.nixlore.dev>
+In-Reply-To: <39665@nixpkgs.nixlore.dev>
+References: <39665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39691#issuecomment-826559542
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39665#issuecomment-856233692
+X-GitHub-Login: sovelten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+`$ sudo cp /etc/resolv.conf /mnt/etc/resolv.conf` solved it for me.
+The file did not get replaced when running nixos-enter.
+Still far from ideal though
