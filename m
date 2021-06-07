@@ -1,15 +1,15 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding a host to the `serverAliases` does not cause a refetch of the let's encrypt certificate.
-Date: Mon, 07 Jun 2021 05:23:24 +0000
-Message-ID: <85437.closed.1623043404@nixpkgs.nixlore.dev>
-In-Reply-To: <85437@nixpkgs.nixlore.dev>
-References: <85437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json2csv: init at 5.0.0
+Date: Mon, 07 Jun 2021 12:56:45 +0000
+Message-ID: <85115.c855901511@nixpkgs.nixlore.dev>
+In-Reply-To: <85115@nixpkgs.nixlore.dev>
+References: <85115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85437
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85115#issuecomment-855901511
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
