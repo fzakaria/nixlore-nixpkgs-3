@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Mpv plugin bookmark 20180320.lua
-Date: Sun, 06 Jun 2021 19:57:36 +0000
-Message-ID: <79092.c855453929@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jun 2021 04:42:52 +0000
+Message-ID: <79092.c855571103@nixpkgs.nixlore.dev>
 In-Reply-To: <79092@nixpkgs.nixlore.dev>
 References: <79092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79092#issuecomment-855453929
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79092#issuecomment-855571103
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+stalled please reopen, if you wish to continue working on this.
