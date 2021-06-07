@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/attrsets: add mapAttrsToString and mapAttrsToStringSep
-Date: Sun, 06 Jun 2021 19:58:03 +0000
-Message-ID: <57584.c855454015@nixpkgs.nixlore.dev>
-In-Reply-To: <57584@nixpkgs.nixlore.dev>
-References: <57584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcos-xfce-edition: init at 8d90e10
+Date: Mon, 07 Jun 2021 13:57:16 +0000
+Message-ID: <57917.c855952651@nixpkgs.nixlore.dev>
+In-Reply-To: <57917@nixpkgs.nixlore.dev>
+References: <57917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57584#issuecomment-855454015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57917#issuecomment-855952651
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
