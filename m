@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Coq native_compute not working under NixOS
-Date: Sun, 06 Jun 2021 18:58:56 +0000
-Message-ID: <34657.c855445598@nixpkgs.nixlore.dev>
-In-Reply-To: <34657@nixpkgs.nixlore.dev>
-References: <34657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] A (rough but working) way to restart systemd to activate config changes.
+Date: Mon, 07 Jun 2021 12:57:04 +0000
+Message-ID: <35036.c855901724@nixpkgs.nixlore.dev>
+In-Reply-To: <35036@nixpkgs.nixlore.dev>
+References: <35036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34657#issuecomment-855445598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35036#issuecomment-855901724
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
