@@ -1,15 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "InLaw" <InLaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tmux Copy/Paste/Scroll in Darwin
-Date: Sun, 06 Jun 2021 19:43:10 +0000
-Message-ID: <71810.closed.1623008590@nixpkgs.nixlore.dev>
-In-Reply-To: <71810@nixpkgs.nixlore.dev>
-References: <71810@nixpkgs.nixlore.dev>
+Subject: Re: firefox-bin should support darwin
+Date: Mon, 07 Jun 2021 14:56:16 +0000
+Message-ID: <71689.c856008025@nixpkgs.nixlore.dev>
+In-Reply-To: <71689@nixpkgs.nixlore.dev>
+References: <71689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71810
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71689#issuecomment-856008025
+X-GitHub-Login: InLaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Managing Firefox on macOS with Nix
+https://cmacr.ae/post/2020-05-09-managing-firefox-on-macos-with-nix/
