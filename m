@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Change types.attrs to recursively merge
-Date: Sun, 06 Jun 2021 18:57:45 +0000
-Message-ID: <76760.c855445385@nixpkgs.nixlore.dev>
-In-Reply-To: <76760@nixpkgs.nixlore.dev>
-References: <76760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vbam: add wxWidgets GUI
+Date: Mon, 07 Jun 2021 13:57:14 +0000
+Message-ID: <76617.c855952625@nixpkgs.nixlore.dev>
+In-Reply-To: <76617@nixpkgs.nixlore.dev>
+References: <76617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76760#issuecomment-855445385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76617#issuecomment-855952625
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
