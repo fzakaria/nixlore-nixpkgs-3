@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_mount: do not re-prompt for password
-Date: Sun, 06 Jun 2021 18:57:30 +0000
-Message-ID: <49896.c855445329@nixpkgs.nixlore.dev>
-In-Reply-To: <49896@nixpkgs.nixlore.dev>
-References: <49896@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.{system,localSystem,crossSystem} *values* are useless
+Date: Mon, 07 Jun 2021 12:57:50 +0000
+Message-ID: <49765.c855902413@nixpkgs.nixlore.dev>
+In-Reply-To: <49765@nixpkgs.nixlore.dev>
+References: <49765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49896#issuecomment-855445329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49765#issuecomment-855902413
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
