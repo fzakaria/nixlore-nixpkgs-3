@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modules/xrdp: refactor
-Date: Mon, 07 Jun 2021 12:56:59 +0000
-Message-ID: <83927.c855901684@nixpkgs.nixlore.dev>
-In-Reply-To: <83927@nixpkgs.nixlore.dev>
-References: <83927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: Force "dev" output in case of static builds
+Date: Mon, 07 Jun 2021 13:57:17 +0000
+Message-ID: <83793.c855952666@nixpkgs.nixlore.dev>
+In-Reply-To: <83793@nixpkgs.nixlore.dev>
+References: <83793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83927#issuecomment-855901684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83793#issuecomment-855952666
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
