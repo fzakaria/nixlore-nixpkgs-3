@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem with deps in build-bazel-package
-Date: Mon, 07 Jun 2021 22:59:34 +0000
-Message-ID: <87922.closed.1623106774@nixpkgs.nixlore.dev>
-In-Reply-To: <87922@nixpkgs.nixlore.dev>
-References: <87922@nixpkgs.nixlore.dev>
+Subject: Re: Steam icon is broken and huge with gnome-shell
+Date: Tue, 08 Jun 2021 12:17:35 +0000
+Message-ID: <87774.c856715077@nixpkgs.nixlore.dev>
+In-Reply-To: <87774@nixpkgs.nixlore.dev>
+References: <87774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87922
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87774#issuecomment-856715077
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hmm, still broken here :(
