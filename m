@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fermuch" <fermuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mpv plugin bookmark 20180320.lua
-Date: Mon, 07 Jun 2021 04:42:52 +0000
-Message-ID: <79092.closed.1623040972@nixpkgs.nixlore.dev>
-In-Reply-To: <79092@nixpkgs.nixlore.dev>
-References: <79092@nixpkgs.nixlore.dev>
+Subject: Re: Genymotion can't find virtualbox
+Date: Tue, 08 Jun 2021 20:17:32 +0000
+Message-ID: <79440.c857094171@nixpkgs.nixlore.dev>
+In-Reply-To: <79440@nixpkgs.nixlore.dev>
+References: <79440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79092
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79440#issuecomment-857094171
+X-GitHub-Login: fermuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've just stumbled upon this bug. Is there a workaround or a fix?
