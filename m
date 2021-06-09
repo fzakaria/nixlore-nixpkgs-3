@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: veonim
-Date: Sun, 06 Jun 2021 19:42:39 +0000
-Message-ID: <51322.closed.1623008559@nixpkgs.nixlore.dev>
-In-Reply-To: <51322@nixpkgs.nixlore.dev>
-References: <51322@nixpkgs.nixlore.dev>
+Subject: Re: Repackage rust nightly
+Date: Wed, 09 Jun 2021 01:40:34 +0000
+Message-ID: <51208.c857305474@nixpkgs.nixlore.dev>
+In-Reply-To: <51208@nixpkgs.nixlore.dev>
+References: <51208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51322
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51208#issuecomment-857305474
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
