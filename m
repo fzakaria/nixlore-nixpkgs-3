@@ -1,15 +1,15 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screamingfrogseospider: init at 12.4
-Date: Tue, 08 Jun 2021 08:17:58 +0000
-Message-ID: <65437.closed.1623140278@nixpkgs.nixlore.dev>
-In-Reply-To: <65437@nixpkgs.nixlore.dev>
-References: <65437@nixpkgs.nixlore.dev>
+Subject: Re: Certain paths don't link if multi outputs are used
+Date: Wed, 09 Jun 2021 00:41:12 +0000
+Message-ID: <65325.c857286027@nixpkgs.nixlore.dev>
+In-Reply-To: <65325@nixpkgs.nixlore.dev>
+References: <65325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65437
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65325#issuecomment-857286027
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
