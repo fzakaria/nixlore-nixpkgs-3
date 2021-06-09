@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] {python{Full,Packages},pypyPackages}: move unversioned aliases to aliases.nix
-Date: Mon, 07 Jun 2021 13:57:37 +0000
-Message-ID: <77535.c855952947@nixpkgs.nixlore.dev>
-In-Reply-To: <77535@nixpkgs.nixlore.dev>
-References: <77535@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: xwax
+Date: Wed, 09 Jun 2021 01:40:22 +0000
+Message-ID: <77136.c857305416@nixpkgs.nixlore.dev>
+In-Reply-To: <77136@nixpkgs.nixlore.dev>
+References: <77136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535#issuecomment-855952947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77136#issuecomment-857305416
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
