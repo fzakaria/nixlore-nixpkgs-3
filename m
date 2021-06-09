@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bosatsu
-Date: Mon, 07 Jun 2021 12:58:12 +0000
-Message-ID: <66281.c855902673@nixpkgs.nixlore.dev>
-In-Reply-To: <66281@nixpkgs.nixlore.dev>
-References: <66281@nixpkgs.nixlore.dev>
+Subject: Re: Python virtualenv not working because of sys.prefix mismatch
+Date: Wed, 09 Jun 2021 00:41:18 +0000
+Message-ID: <66366.c857286063@nixpkgs.nixlore.dev>
+In-Reply-To: <66366@nixpkgs.nixlore.dev>
+References: <66366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66281#issuecomment-855902673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66366#issuecomment-857286063
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
