@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/config: add user configuration homeMode option
-Date: Mon, 07 Jun 2021 20:02:45 +0000
-Message-ID: <59988.closed.1623096165@nixpkgs.nixlore.dev>
-In-Reply-To: <59988@nixpkgs.nixlore.dev>
-References: <59988@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBoxOVA does not work for more than 64gb baseImageSize
+Date: Wed, 09 Jun 2021 00:41:19 +0000
+Message-ID: <59867.c857286070@nixpkgs.nixlore.dev>
+In-Reply-To: <59867@nixpkgs.nixlore.dev>
+References: <59867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59988
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59867#issuecomment-857286070
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
