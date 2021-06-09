@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia optimus: display-manager restarts on system upgrades
-Date: Wed, 09 Jun 2021 01:40:21 +0000
-Message-ID: <86123.c857305409@nixpkgs.nixlore.dev>
-In-Reply-To: <86123@nixpkgs.nixlore.dev>
-References: <86123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librespot: init a 0.1.1
+Date: Wed, 09 Jun 2021 08:45:19 +0000
+Message-ID: <86105.closed.1623228319@nixpkgs.nixlore.dev>
+In-Reply-To: <86105@nixpkgs.nixlore.dev>
+References: <86105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86123#issuecomment-857305409
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86105
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
