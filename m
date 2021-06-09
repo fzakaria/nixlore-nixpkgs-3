@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: Force "dev" output in case of static builds
-Date: Mon, 07 Jun 2021 14:48:41 +0000
-Message-ID: <83793.c856001886@nixpkgs.nixlore.dev>
-In-Reply-To: <83793@nixpkgs.nixlore.dev>
-References: <83793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildPythonPackage: add prefix to pname
+Date: Wed, 09 Jun 2021 00:40:17 +0000
+Message-ID: <83656.c857285691@nixpkgs.nixlore.dev>
+In-Reply-To: <83656@nixpkgs.nixlore.dev>
+References: <83656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83793#issuecomment-856001886
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83656#issuecomment-857285691
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be nice to still do this?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
