@@ -1,15 +1,15 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Coq native_compute not working under NixOS
-Date: Tue, 08 Jun 2021 05:19:32 +0000
-Message-ID: <34657.c856449666@nixpkgs.nixlore.dev>
-In-Reply-To: <34657@nixpkgs.nixlore.dev>
-References: <34657@nixpkgs.nixlore.dev>
+Subject: Re: "Safe" auto-upgrades
+Date: Wed, 09 Jun 2021 00:41:07 +0000
+Message-ID: <34902.c857285994@nixpkgs.nixlore.dev>
+In-Reply-To: <34902@nixpkgs.nixlore.dev>
+References: <34902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34657#issuecomment-856449666
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34902#issuecomment-857285994
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that the fix was reverted I'd say the issue should at least stay for reference
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
