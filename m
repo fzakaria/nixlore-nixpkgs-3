@@ -1,15 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipenv fails to create python 2 environment
-Date: Wed, 09 Jun 2021 00:41:07 +0000
-Message-ID: <84568.c857285993@nixpkgs.nixlore.dev>
-In-Reply-To: <84568@nixpkgs.nixlore.dev>
-References: <84568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.limnoria: Add optional dependencies and enable tests
+Date: Wed, 09 Jun 2021 10:56:43 +0000
+Message-ID: <84989.c857597085@nixpkgs.nixlore.dev>
+In-Reply-To: <84989@nixpkgs.nixlore.dev>
+References: <84989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84568#issuecomment-857285993
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84989#issuecomment-857597085
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> Heh, I can't find a Darwin machine to debug, so let's mark it as broken.
+> 
+> How do I do it? `meta.broken = !hostPlatform.isDarwin`?
+
+You probably want to set meta.broken = stdenv.isDarwin if you want to mark it broken on darwin.
