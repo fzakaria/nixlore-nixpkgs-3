@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Optimize Nix build CPU utilization with NIX_MAX_CORES
-Date: Thu, 03 Jun 2021 19:34:58 +0000
-Message-ID: <31965.c854124905@nixpkgs.nixlore.dev>
-In-Reply-To: <31965@nixpkgs.nixlore.dev>
-References: <31965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [wip] Rely on propagated findXMLCatalogs hook
+Date: Wed, 09 Jun 2021 00:40:27 +0000
+Message-ID: <31952.c857285757@nixpkgs.nixlore.dev>
+In-Reply-To: <31952@nixpkgs.nixlore.dev>
+References: <31952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31965#issuecomment-854124905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31952#issuecomment-857285757
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
