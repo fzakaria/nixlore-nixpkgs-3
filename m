@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eog: fix broken shared-library path in typelib
-Date: Tue, 16 Mar 2021 04:46:05 +0000
-Message-ID: <82525.c799943905@nixpkgs.nixlore.dev>
-In-Reply-To: <82525@nixpkgs.nixlore.dev>
-References: <82525@nixpkgs.nixlore.dev>
+Subject: Re: obs-ndi not working
+Date: Wed, 09 Jun 2021 00:41:15 +0000
+Message-ID: <82506.c857286047@nixpkgs.nixlore.dev>
+In-Reply-To: <82506@nixpkgs.nixlore.dev>
+References: <82506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82525#issuecomment-799943905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82506#issuecomment-857286047
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
