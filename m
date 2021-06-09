@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: git config and git hook should refer to full path of git-lfs
-Date: Tue, 08 Jun 2021 12:11:39 +0000
-Message-ID: <85264.closed.1623154299@nixpkgs.nixlore.dev>
-In-Reply-To: <85264@nixpkgs.nixlore.dev>
-References: <85264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] LIBCLANG_PATH hook [updated]
+Date: Wed, 09 Jun 2021 00:40:27 +0000
+Message-ID: <85489.c857285752@nixpkgs.nixlore.dev>
+In-Reply-To: <85489@nixpkgs.nixlore.dev>
+References: <85489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85264
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85489#issuecomment-857285752
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
