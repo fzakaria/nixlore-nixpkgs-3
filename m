@@ -1,15 +1,17 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/kdeconnect: Added programs.kdeconnect option
-Date: Wed, 09 Jun 2021 09:05:19 +0000
-Message-ID: <63899.c857523142@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jun 2021 06:21:42 +0000
+Message-ID: <63899.r680383271@nixpkgs.nixlore.dev>
 In-Reply-To: <63899@nixpkgs.nixlore.dev>
 References: <63899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63899#issuecomment-857523142
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63899#pullrequestreview-680383271
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil I've squashed all the commits in one. Are there any other blockers?
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
