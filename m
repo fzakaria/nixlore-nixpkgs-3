@@ -1,15 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: add mkUnset, mkOverrideUnset
-Date: Mon, 07 Jun 2021 15:35:54 +0000
-Message-ID: <63553.c856043017@nixpkgs.nixlore.dev>
-In-Reply-To: <63553@nixpkgs.nixlore.dev>
-References: <63553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fbthrift: init at 2019.06.10.00
+Date: Thu, 10 Jun 2021 06:12:17 +0000
+Message-ID: <63097.c858337969@nixpkgs.nixlore.dev>
+In-Reply-To: <63097@nixpkgs.nixlore.dev>
+References: <63097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63553#issuecomment-856043017
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63097#issuecomment-858337969
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something like this is still imporant to me
+@pierreis do you still want this to get in? now `fmt` and `folly` are in a merge conflict.
