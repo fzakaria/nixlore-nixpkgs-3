@@ -1,27 +1,17 @@
-From: "tv42" <tv42@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch seems to hang (waiting for a password?)
-Date: Tue, 30 Mar 2021 18:48:36 +0000
-Message-ID: <23323.c810494837@nixpkgs.nixlore.dev>
-In-Reply-To: <23323@nixpkgs.nixlore.dev>
-References: <23323@nixpkgs.nixlore.dev>
+Subject: Re: security-wrappers: default owner/group
+Date: Sat, 12 Jun 2021 20:40:22 +0000
+Message-ID: <23217.c860105978@nixpkgs.nixlore.dev>
+In-Reply-To: <23217@nixpkgs.nixlore.dev>
+References: <23217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23323#issuecomment-810494837
-X-GitHub-Login: tv42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23217#issuecomment-860105978
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is reproducible with an automounted encrypted partition that is not currently mounted, waiting for password. That makes nixos's `systemctl start` call hang:
+I'm in the process of improving the `security.wrappers` module and came upon this. Can we discuss a better default? The current behavior is surprising and also it's not clear what the motivations are.
 
-```
-$ ps auxw|grep systemctl
-root     23134  0.0  0.0 231392  7744 ?        S    11:37   0:00 /nix/store/q3336lvlg6bgll43gkgw076lvvblsngk-systemd-246.6/bin/systemctl start -- basic.target bluetooth.target cryptsetup.target getty.target home-manager-tv.service local-fs.target machines.target multi-user.target network-interfaces.target network-online.target paths.target remote-fs.target slices.target smartcard.target sockets.target sound.target swap.target sysinit.target timers.target virt-guest-shutdown.target
-$ systemctl list-jobs
-JOB  UNIT                            TYPE  STATE
-1011 cryptsetup.target               start waiting
-473  systemd-cryptsetup@foo.service start running
-1336 sysinit.target                  start waiting
-```
-
-Nudging that along by running `systemd-tty-ask-password-agent` as root makes the configuration switch complete.
+Why are `nobody:nogroup` being used here? I think that using them outside of the original motivation (mapping uid/gid in nfs) is a misappropriation and a security concern. There is already an issue tracking their removal: https://github.com/NixOS/nixpkgs/issues/55370
