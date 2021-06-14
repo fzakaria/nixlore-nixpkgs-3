@@ -1,27 +1,23 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add support for burp client/server services
-Date: Mon, 14 Jun 2021 12:58:03 +0000
-Message-ID: <48762.rc650923262@nixpkgs.nixlore.dev>
-In-Reply-To: <48762.rc230600142@nixpkgs.nixlore.dev>
-References: <48762@nixpkgs.nixlore.dev> <48762.rc230600142@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jun 2021 15:10:13 +0000
+Message-ID: <48762.rc651037258@nixpkgs.nixlore.dev>
+In-Reply-To: <48762.rc650904181@nixpkgs.nixlore.dev>
+References: <48762@nixpkgs.nixlore.dev> <48762.rc650904181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48762#discussion_r650923262
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48762#discussion_r651037258
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/burp.nix b/nixos/modules/services/backup/burp.nix
-> @@ -0,0 +1,653 @@
-> [...]
-> +        '';
-> +      };
-> +
-> +      user = mkOption {
-> +        type = types.str;
-> +        default = "burp";
-> +        description = ''
-> +          Run server as user
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -346,6 +346,7 @@ in
+>        zoneminder = 314;
+>        paperless = 315;
+>        #mailman = 316;  # removed 2019-08-30
+> +      burp = 317;
 
-The server but I'm not sure I understand what the question is getting at.
+IIRC dynamic users potentially requires a chown run on start of the service, which is not practical on a big data store with potentially millions of files, so I don't think using dynamic users feasable for burp.
+http://0pointer.net/blog/dynamic-users-with-systemd.html
