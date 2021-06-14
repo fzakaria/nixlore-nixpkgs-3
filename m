@@ -1,16 +1,22 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add support for burp client/server services
-Date: Sun, 13 Jun 2021 19:36:02 +0000
-Message-ID: <48762.c860259783@nixpkgs.nixlore.dev>
-In-Reply-To: <48762@nixpkgs.nixlore.dev>
-References: <48762@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jun 2021 12:32:03 +0000
+Message-ID: <48762.rc650904181@nixpkgs.nixlore.dev>
+In-Reply-To: <48762.patch.0a86bcc96891@nixpkgs.nixlore.dev>
+References: <48762@nixpkgs.nixlore.dev> <48762.patch.0a86bcc96891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48762#issuecomment-860259783
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48762#discussion_r650904181
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still using the original recipe and would like to get it merged at some point.
-Will revisit once 21.05 lands on my system.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -346,6 +346,7 @@ in
+>        zoneminder = 314;
+>        paperless = 315;
+>        #mailman = 316;  # removed 2019-08-30
+> +      burp = 317;
+
+Can we use dynamic users?
