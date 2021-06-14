@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sclack: init at unstable-2019-07-15
-Date: Mon, 07 Jun 2021 13:57:19 +0000
-Message-ID: <72994.c855952715@nixpkgs.nixlore.dev>
-In-Reply-To: <72994@nixpkgs.nixlore.dev>
-References: <72994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lkvm: init from https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git
+Date: Mon, 14 Jun 2021 09:36:42 +0000
+Message-ID: <72699.c860545283@nixpkgs.nixlore.dev>
+In-Reply-To: <72699@nixpkgs.nixlore.dev>
+References: <72699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72994#issuecomment-855952715
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72699#issuecomment-860545283
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+closing as abandoned
