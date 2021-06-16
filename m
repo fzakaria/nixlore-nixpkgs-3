@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.pullImage does not handle proxies correctly
-Date: Sat, 05 Jun 2021 00:57:20 +0000
-Message-ID: <28118.c855158349@nixpkgs.nixlore.dev>
-In-Reply-To: <28118@nixpkgs.nixlore.dev>
-References: <28118@nixpkgs.nixlore.dev>
+Subject: Re: avrgcclibc fails to build
+Date: Wed, 16 Jun 2021 13:25:01 +0000
+Message-ID: <28220.c862377817@nixpkgs.nixlore.dev>
+In-Reply-To: <28220@nixpkgs.nixlore.dev>
+References: <28220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28118#issuecomment-855158349
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28220#issuecomment-862377817
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/where-is-avr-ar-currently-exported/13658/1
