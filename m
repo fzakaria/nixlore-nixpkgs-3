@@ -1,17 +1,17 @@
-From: "xpe" <xpe@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: openssh: Consider using Apple's source release on darwin
-Date: Wed, 16 Jun 2021 19:26:32 +0000
-Message-ID: <62353.c862653000@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jun 2021 19:34:35 +0000
+Message-ID: <62353.c862657787@nixpkgs.nixlore.dev>
 In-Reply-To: <62353@nixpkgs.nixlore.dev>
 References: <62353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62353#issuecomment-862653000
-X-GitHub-Login: xpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62353#issuecomment-862657787
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uri-canva The primary point of this GitHub issue is to suggest that Nix use the Apple-patched OpenSSH so that macOS Keychain integration works.
+@xpe It’s a workaround for the fact that the lack of support for `UseKeychain` breaks everything. It’s a way to ensure your `.ssh/config` can be read by Nix OpenSSH while still benefiting from keychain integration when using the system-provided SSH.
 
-Adding the `IgnoreUnknown` line does not *fix* the core problem (lack of Keychain integration), not even temporarily. So, since I can be pedantic, I wouldn't call it a *workaround* (which I define as a 'temporary fix' -- often requiring a person to hold their nose).
+Also on the topic of workarounds, I got Mosh to work by overriding it to use a fake `ssh` package that just provides a symlink to the system `ssh` (as Mosh only invokes the binary). This doesn’t help with anything else that uses OpenSSH though.
