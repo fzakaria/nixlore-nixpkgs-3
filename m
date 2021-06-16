@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
-Date: Sun, 06 Jun 2021 19:58:45 +0000
-Message-ID: <44307.c855454129@nixpkgs.nixlore.dev>
-In-Reply-To: <44307@nixpkgs.nixlore.dev>
-References: <44307@nixpkgs.nixlore.dev>
+Subject: Re: hplipWithPlugin: ppdc not found
+Date: Wed, 16 Jun 2021 21:31:25 +0000
+Message-ID: <44230.c862740829@nixpkgs.nixlore.dev>
+In-Reply-To: <44230@nixpkgs.nixlore.dev>
+References: <44230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307#issuecomment-855454129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44230#issuecomment-862740829
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
