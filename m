@@ -1,15 +1,15 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clight: include location assertion
-Date: Tue, 15 Jun 2021 00:10:00 +0000
-Message-ID: <84154.c861071895@nixpkgs.nixlore.dev>
-In-Reply-To: <84154@nixpkgs.nixlore.dev>
-References: <84154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wordpress: nginx support
+Date: Thu, 17 Jun 2021 20:31:56 +0000
+Message-ID: <84446.c863544946@nixpkgs.nixlore.dev>
+In-Reply-To: <84446@nixpkgs.nixlore.dev>
+References: <84446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84154#issuecomment-861071895
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84446#issuecomment-863544946
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also interested in getting clight to work 😃
+@eonpatapon friendly ping
