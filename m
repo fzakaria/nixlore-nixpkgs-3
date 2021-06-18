@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] make_ext4fs: init at unstable-2017-05-21
-Date: Fri, 18 Jun 2021 13:30:12 +0000
-Message-ID: <67744.c864040935@nixpkgs.nixlore.dev>
-In-Reply-To: <67744@nixpkgs.nixlore.dev>
-References: <67744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Setup hook to make Exec= paths absolute in desktop files
+Date: Fri, 18 Jun 2021 21:43:42 +0000
+Message-ID: <68035.c864288981@nixpkgs.nixlore.dev>
+In-Reply-To: <68035@nixpkgs.nixlore.dev>
+References: <68035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67744#issuecomment-864040935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68035#issuecomment-864288981
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
