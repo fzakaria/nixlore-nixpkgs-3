@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] 4 new audio derivations
-Date: Fri, 30 Apr 2021 13:55:52 +0000
-Message-ID: <10006.c830113094@nixpkgs.nixlore.dev>
-In-Reply-To: <10006@nixpkgs.nixlore.dev>
-References: <10006@nixpkgs.nixlore.dev>
+Subject: Re: Switch to systemd-networkd
+Date: Fri, 18 Jun 2021 22:43:47 +0000
+Message-ID: <10001.c864306503@nixpkgs.nixlore.dev>
+In-Reply-To: <10001@nixpkgs.nixlore.dev>
+References: <10001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10006#issuecomment-830113094
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10001#issuecomment-864306503
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/what-is-your-approach-to-packaging-wine-applications-with-nix-derivations/12799/1
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
