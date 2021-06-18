@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nativeBuildInputs gives non native dependencies when used with overrides in all-packages.nix
-Date: Mon, 14 Jun 2021 16:29:11 +0000
-Message-ID: <49526.c860820911@nixpkgs.nixlore.dev>
-In-Reply-To: <49526@nixpkgs.nixlore.dev>
-References: <49526@nixpkgs.nixlore.dev>
+Subject: Re: systemd: Interactions of `restartIfChanged, reloadIfChanged, stopIfChanged` is fragile
+Date: Fri, 18 Jun 2021 21:44:19 +0000
+Message-ID: <49528.c864289202@nixpkgs.nixlore.dev>
+In-Reply-To: <49528@nixpkgs.nixlore.dev>
+References: <49528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49526#issuecomment-860820911
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49528#issuecomment-864289202
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar This is working as intended. `pkg-config` is prefixed for the cross case, i. e. it is `aarch64-unknown-linux-gnu-pkg-config` in this case. So a good reminder to always use `$PKG_CONFIG` instead of `pkg-config` :)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
