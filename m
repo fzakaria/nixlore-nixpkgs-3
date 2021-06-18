@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] Set absolute sonames
-Date: Thu, 03 Jun 2021 20:35:07 +0000
-Message-ID: <45105.c854160699@nixpkgs.nixlore.dev>
-In-Reply-To: <45105@nixpkgs.nixlore.dev>
-References: <45105@nixpkgs.nixlore.dev>
+Subject: Re: Split boost into multiple packages
+Date: Fri, 18 Jun 2021 21:44:48 +0000
+Message-ID: <45462.c864289382@nixpkgs.nixlore.dev>
+In-Reply-To: <45462@nixpkgs.nixlore.dev>
+References: <45462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45105#issuecomment-854160699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45462#issuecomment-864289382
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
