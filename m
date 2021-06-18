@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avrgcclibc fails to build
-Date: Wed, 16 Jun 2021 13:25:01 +0000
-Message-ID: <28220.c862377817@nixpkgs.nixlore.dev>
-In-Reply-To: <28220@nixpkgs.nixlore.dev>
-References: <28220@nixpkgs.nixlore.dev>
+Subject: Re: Multiple outputs and propagation
+Date: Fri, 18 Jun 2021 22:43:45 +0000
+Message-ID: <28326.c864306493@nixpkgs.nixlore.dev>
+In-Reply-To: <28326@nixpkgs.nixlore.dev>
+References: <28326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28220#issuecomment-862377817
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28326#issuecomment-864306493
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/where-is-avr-ar-currently-exported/13658/1
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
