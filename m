@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Certain paths don't link if multi outputs are used
-Date: Fri, 18 Jun 2021 18:47:12 +0000
-Message-ID: <65325.c864216264@nixpkgs.nixlore.dev>
-In-Reply-To: <65325@nixpkgs.nixlore.dev>
-References: <65325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [WIP] Add canon lasor printer driver. (CAPT Printer Driver for Linux)
+Date: Fri, 18 Jun 2021 21:43:48 +0000
+Message-ID: <65069.c864289023@nixpkgs.nixlore.dev>
+In-Reply-To: <65069@nixpkgs.nixlore.dev>
+References: <65069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65325#issuecomment-864216264
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65069#issuecomment-864289023
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bdesham `nix profile` is available if you use `nixUnstable`. I have a vague memory that you use Darwin? I don't know how to switch to `nixUnstable` on Darwin, possibly possible via home-manager, but on NixOS there is:
-
-https://nixos.org/manual/nixos/unstable/options.html#opt-nix.package .
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
