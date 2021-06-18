@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nikola build fails
-Date: Mon, 24 May 2021 14:04:25 +0000
-Message-ID: <65527.closed.1621865065@nixpkgs.nixlore.dev>
-In-Reply-To: <65527@nixpkgs.nixlore.dev>
-References: <65527@nixpkgs.nixlore.dev>
+Subject: Re: glibc: _CS_PATH aka $(getconf PATH) should end in default profile directory
+Date: Fri, 18 Jun 2021 21:44:40 +0000
+Message-ID: <65512.c864289325@nixpkgs.nixlore.dev>
+In-Reply-To: <65512@nixpkgs.nixlore.dev>
+References: <65512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65527
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65512#issuecomment-864289325
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
