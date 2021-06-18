@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_WIP_buildPythonPackage:_rename_options_to_build?= =?utf-8?q?Flags,_installFlags_an=E2=80=A6?=
-Date: Fri, 18 Jun 2021 21:43:52 +0000
-Message-ID: <64812.c864289042@nixpkgs.nixlore.dev>
-In-Reply-To: <64812@nixpkgs.nixlore.dev>
-References: <64812@nixpkgs.nixlore.dev>
+Subject: Re: mesa: cleanup s3tc + make gallium-xa pkg-config optional
+Date: Fri, 18 Jun 2021 21:44:36 +0000
+Message-ID: <65039.c864289299@nixpkgs.nixlore.dev>
+In-Reply-To: <65039@nixpkgs.nixlore.dev>
+References: <65039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64812#issuecomment-864289042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65039#issuecomment-864289299
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
