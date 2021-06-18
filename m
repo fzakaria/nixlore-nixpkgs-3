@@ -1,15 +1,15 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirtd: impossible to add hooks
-Date: Mon, 14 Jun 2021 05:30:39 +0000
-Message-ID: <51152.c860376088@nixpkgs.nixlore.dev>
-In-Reply-To: <51152@nixpkgs.nixlore.dev>
-References: <51152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos: make time-sync.target block until initial adjustment with all NTP daemons
+Date: Fri, 18 Jun 2021 21:43:54 +0000
+Message-ID: <51338.c864289057@nixpkgs.nixlore.dev>
+In-Reply-To: <51338@nixpkgs.nixlore.dev>
+References: <51338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51152#issuecomment-860376088
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51338#issuecomment-864289057
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not stale, It would still be a great feature to have in the libvirtd package.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
