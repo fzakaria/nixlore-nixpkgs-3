@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve callPackage error message!
-Date: Mon, 14 Jun 2021 09:36:04 +0000
-Message-ID: <79877.c860544913@nixpkgs.nixlore.dev>
-In-Reply-To: <79877@nixpkgs.nixlore.dev>
-References: <79877@nixpkgs.nixlore.dev>
+Subject: Re: systemd: improve our downstream patch situation
+Date: Fri, 18 Jun 2021 21:44:29 +0000
+Message-ID: <80038.c864289258@nixpkgs.nixlore.dev>
+In-Reply-To: <80038@nixpkgs.nixlore.dev>
+References: <80038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-860544913
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80038#issuecomment-864289258
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’d still like to get this merged. I am okay with the nix levenshtein implementation.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
