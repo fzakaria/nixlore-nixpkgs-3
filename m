@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: warning: name collision in input Nix expressions, skipping ~/.nix-defexpr/channels_root/nixpkgs'
-Date: Wed, 09 Jun 2021 01:40:35 +0000
-Message-ID: <44721.c857305479@nixpkgs.nixlore.dev>
-In-Reply-To: <44721@nixpkgs.nixlore.dev>
-References: <44721@nixpkgs.nixlore.dev>
+Subject: Re: Enabling plymouth hides ZFS password prompt
+Date: Fri, 18 Jun 2021 20:46:47 +0000
+Message-ID: <44965.c864265893@nixpkgs.nixlore.dev>
+In-Reply-To: <44965@nixpkgs.nixlore.dev>
+References: <44965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44721#issuecomment-857305479
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44965#issuecomment-864265893
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Bump.
