@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisonpp: init at 1.21-45
-Date: Fri, 04 Jun 2021 15:03:36 +0000
-Message-ID: <81736.c854797784@nixpkgs.nixlore.dev>
-In-Reply-To: <81736@nixpkgs.nixlore.dev>
-References: <81736@nixpkgs.nixlore.dev>
+Subject: Re: Update Xfce to 4.16
+Date: Sun, 20 Jun 2021 22:49:39 +0000
+Message-ID: <81569.closed.1624229379@nixpkgs.nixlore.dev>
+In-Reply-To: <81569@nixpkgs.nixlore.dev>
+References: <81569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81736#issuecomment-854797784
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81569
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
