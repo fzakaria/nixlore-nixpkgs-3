@@ -1,15 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.mailman: Give mailman a posix group
-Date: Sun, 06 Jun 2021 19:57:54 +0000
-Message-ID: <81468.c855453981@nixpkgs.nixlore.dev>
-In-Reply-To: <81468@nixpkgs.nixlore.dev>
-References: <81468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] houdini: 17.5.327 -> 18.0.391
+Date: Sun, 20 Jun 2021 17:11:55 +0000
+Message-ID: <81113.c864584726@nixpkgs.nixlore.dev>
+In-Reply-To: <81113@nixpkgs.nixlore.dev>
+References: <81113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81468#issuecomment-855453981
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81113#issuecomment-864584726
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@ryantm sorry, I missed that you wanted one of us as maintainer before merging. I've added myself now, and rebased onto latest master. I also added the ability to override the unwrapped package, as I did in #124906. This will make it easier to do a minor version bump in a personal overlay.
+
+I'm currently working on v18.5, and will add that patch to this PR if it has not been merged by the time I figure it out. Otherwise, I will create a new PR.
+
+@arximboldi - that looks great. I can see the mention of it [here](www.sidefx.com/faq/question/where-do-i-download-houdini-from/), so it seems like SideFX are OK with using FTP to get packages.
