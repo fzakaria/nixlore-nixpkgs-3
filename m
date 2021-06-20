@@ -1,32 +1,45 @@
 From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Cockpit
-Date: Sat, 19 Jun 2021 21:41:34 +0000
-Message-ID: <38161.c864467203@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jun 2021 23:05:58 +0000
+Message-ID: <38161.c864623957@nixpkgs.nixlore.dev>
 In-Reply-To: <38161@nixpkgs.nixlore.dev>
 References: <38161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38161#issuecomment-864467203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38161#issuecomment-864623957
 X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `"--with-systemdunitdir=$(out)/etc/systemd"` is changed to `"--with-systemdunitdir=$(out)/etc/systemd/system"` (in patch below), and `systemd.packages = [ cockpit ];` is added to `configuration.nix`, the units get installed but are not enabled.
+I considered running the docker container, but it requires [mounting the whole host filesystem](https://github.com/cockpit-project/cockpit-container/blob/21f395c81e12353e8bf5260b8f49ef21292cbee0/atomic-install#L17) and proceeds to modify the host's PAM config. Not something I personally like to see in a docker container...
 
-The package also has references to `/usr/bin/ssh-add` and `/usr/bin/ssh-agent`, please let me know if you know how best to patch these:
+Back to the Nixpkgs. I was able to use `wrapProgram` so that `cockpit-certificate-helper` has references to coreutils programs and patched the certificate paths to be `/var/lib/cockpit/ws-certs.d`. `autoreconfHook` was added because of patches to `Makefile-ws.am`.
+
+Right now it fails running `ExecStartPre=/nix/store/kk1b9qnh8r5nx9clc4rwbcd9pqxgwi7f-cockpit-244.1/libexec/cockpit-certificate-ensure` with SIGSEGV. I thought it might be systemd's `ProtectSystem=strict` setting, but it does the same outside invocation by systemd.
+
 ```
-craig@pluto ~/c/cockpit-244.1> grep -ri 'usr/bin/ssh' *
-configure:  test -z "$ac_cv_path_SSH_ADD" && ac_cv_path_SSH_ADD="/usr/bin/ssh-add"
-configure:  test -z "$ac_cv_path_SSH_AGENT" && ac_cv_path_SSH_AGENT="/usr/bin/ssh-agent"
-configure.ac:AC_PATH_PROG([SSH_ADD], [ssh-add], [/usr/bin/ssh-add], [$PATH:/usr/local/sbin:/usr/sbin:/sbin])
-configure.ac:AC_PATH_PROG([SSH_AGENT], [ssh-agent], [/usr/bin/ssh-agent], [$PATH:/usr/local/bin:/usr/bin:/bin])
-
-craig@pluto ~/c/cockpit-244.1> grep -r 'SSH_' Makefile.in
+$ strace /nix/store/kk1b9qnh8r5nx9clc4rwbcd9pqxgwi7f-cockpit-244.1/libexec/cockpit-certificate-ensure
 ...
-SSH_ADD = @SSH_ADD@
-SSH_AGENT = @SSH_AGENT@
-...
+stat("/etc/gnutls/config", 0x7ffe88a64760) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/var/lib/cockpit/ws-certs.d", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+fstat(3, {st_mode=S_IFDIR|0755, st_size=2, ...}) = 0
+mmap(NULL, 135168, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f854a12b000
+getdents64(3, 0x7f854a12b040 /* 2 entries */, 131072) = 48
+getdents64(3, 0x7f854a12b040 /* 0 entries */, 131072) = 0
+munmap(0x7f854a12b000, 135168)          = 0
+close(3)                                = 0
+--- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=NULL} ---
 ```
 
-I patched the reference to `/bin/ln`, and replaced `stdenv.lib` with just `lib` due to build warning. Here's what I have, building entirely on what others have contributed to this thread: https://gist.github.com/cyounkins/2c3336b92cecb49f0699f860aee0a007
+I tried building newer versions of cockpit, but I kept running into
+```
+Unknown subcommand make_package_lock_json
+make[1]: *** [Makefile:9983: package-lock.json] Error 1
+```
+
+There are some notes [here](https://github.com/cockpit-project/cockpit/blob/master/HACKING.md#building) that might be helpful.
+
+Here's the latest packaging attempt: https://gist.github.com/cyounkins/c0245db25a96f355f68bb212ecab33f8
+
+Even though I've posted like 4 times in a row, I think I'm done trying to do this. I hope someone else can pick up the effort.
