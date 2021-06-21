@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Crazy idea: run ShellCheck on scripts, mkDerivation, runCommand, etc.
-Date: Mon, 07 Jun 2021 13:59:11 +0000
-Message-ID: <21166.c855954110@nixpkgs.nixlore.dev>
-In-Reply-To: <21166@nixpkgs.nixlore.dev>
-References: <21166@nixpkgs.nixlore.dev>
+Subject: Re: Always cross compile
+Date: Mon, 21 Jun 2021 08:26:45 +0000
+Message-ID: <21471.c864837266@nixpkgs.nixlore.dev>
+In-Reply-To: <21471@nixpkgs.nixlore.dev>
+References: <21471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21166#issuecomment-855954110
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21471#issuecomment-864837266
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+One future concern: would we be ok with declaring cross-compiled binaries as equivalent, no matter what the build platform was?
+
+If so, provided we have a trusted mapping (being looked at with the intensional efforts), how would we go about generating all the input hashes that map to the same build?
