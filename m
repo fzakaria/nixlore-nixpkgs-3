@@ -1,15 +1,15 @@
-From: "immartian" <immartian@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre: can't convert epub to pdf, wrong version of pqtwebengine
-Date: Mon, 21 Jun 2021 09:58:48 +0000
-Message-ID: <88800.c864902626@nixpkgs.nixlore.dev>
-In-Reply-To: <88800@nixpkgs.nixlore.dev>
-References: <88800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kicad: link through /lib and /share from kicad.base
+Date: Tue, 22 Jun 2021 15:23:04 +0000
+Message-ID: <88923.c866080769@nixpkgs.nixlore.dev>
+In-Reply-To: <88923@nixpkgs.nixlore.dev>
+References: <88923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88800#issuecomment-864902626
-X-GitHub-Login: immartian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88923#issuecomment-866080769
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v5.x from the official download fixed it.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
