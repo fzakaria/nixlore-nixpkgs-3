@@ -1,52 +1,54 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: FOSS music trackers packaging effort
-Date: Wed, 23 Jun 2021 11:39:36 +0000
-Message-ID: <81815.c866763206@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jun 2021 12:44:27 +0000
+Message-ID: <81815.c866803381@nixpkgs.nixlore.dev>
 In-Reply-To: <81815@nixpkgs.nixlore.dev>
 References: <81815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81815#issuecomment-866763206
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81815#issuecomment-866803381
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, nice job!
+>  okay, the cache files are a biit more complicated than I thought:
 
-> AdlibTracker2
+.1te files seem to be C/C++ source code, with a function `void Info(void)` that prints the title & about stuff from `list` (i.e. `ZX|1BIT|AntEater` etc). Maybe we could write a bash script that scans and collects the engines' filename, title and about texts to build the `list` file.
 
-I also tried building it but gave up shortly after. Does the cross32 makefile help?
+`hash` looks to be all the file names, truncated / left-aligned and padded to 8 characters & appended, with a \0-terminator.
 
----
+  Launching & changing engines with in-store version
+![grafik](https://user-images.githubusercontent.com/23431373/123105178-df534c00-d437-11eb-9a55-d4ac15ed7e61.png)
+![grafik](https://user-images.githubusercontent.com/23431373/123105749-5852a380-d438-11eb-8f75-bf243da146dd.png)
+![grafik](https://user-images.githubusercontent.com/23431373/123105776-5dafee00-d438-11eb-959f-3ac90be12e4c.png)
+```nix
+  installPhase = ''
+    runHook preInstall
 
-> 1tracker
+    mkdir -p $out/{bin,lib/1tracker}
 
-I tried stracing it and it looks like it's missing some files: `$out/lib/1tracker/engines/{test.1te,list,hash}`.
+    mv colors/ docs/ engines/ examples/ fonts/ 1tracker $out/lib/1tracker/
+    ln -s $out/{lib/1tracker,bin}/1tracker
 
-If you add `test.1te` (even just by copying one of the other engines) it starts, but fails if you try to select a different engine.
+    # Write list and hash files for the tracker
+    pushd $out/lib/1tracker/engines
+    for engine in *; do
+      echo $engine
+      # Ignore non-engines for list, but not for hash
+      if [[ "$engine" == *.1te ]]; then
+        echo $engine >> list
+        grep 'SetTitle' $engine | cut -d'"' -f2 >> list
+        grep 'SetAbout' $engine | cut -d'"' -f2 | sed -e 's/\\n/\n/g' >> list
+        echo "###" >> list
+      fi  
+      printf '%-8s' ''${engine:0:8} >> hash
+    done
+    printf '\0' >> hash
+    ln -s ./{anteater,test}.1te
+    popd
 
-If you write the list of engines in the `list` file, the selection works and you can make some sounds. I have yet to figure out the specific format though. I tried one filename per line and only the first entry seems to work.
-
-I have no idea what the `hash` file does.
-
-EDIT:
-By looking at the readme, it seems like those files are caches, which explains the error
-EDIT2:
-yup. when running it from a writable directory, I get "updating engines"... and apparently better graphics too?!?
-EDIT3:
-okay, the cache files are a biit more complicated than I thought: 
-[list.txt](https://github.com/NixOS/nixpkgs/files/6701530/list.txt)
-[hash.txt](https://github.com/NixOS/nixpkgs/files/6701531/hash.txt)
-
-EDIT4, screenshots: 
-
-In the store:
-![2021-06-23-135844_1366x768_scrot](https://user-images.githubusercontent.com/8182846/123092888-7dd0b480-d41a-11eb-80ef-4e830379915e.png)
-
-
-In the writable src directory: 
-![2021-06-23-135556_1366x768_scrot](https://user-images.githubusercontent.com/8182846/123092583-2b8f9380-d41a-11eb-84a7-b2ba9746a27a.png)
-![2021-06-23-135601_1366x768_scrot](https://user-images.githubusercontent.com/8182846/123092586-2c282a00-d41a-11eb-9ebd-ff737757be31.png)
-
-the different graphics are probabaly caused by `1tracker.cfg`
+    runHook postInstall
+  ''; 
+```
+I think we can fix the cfg path problem by patching in [`SDL_GetPrefPath`](https://wiki.libsdl.org/SDL_GetPrefPath).
