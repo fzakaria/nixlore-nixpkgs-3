@@ -1,15 +1,23 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: alsa-lib looking for plugin .so in the wong derivation
-Date: Wed, 02 Jun 2021 16:06:06 +0000
-Message-ID: <6860.c853155293@nixpkgs.nixlore.dev>
-In-Reply-To: <6860@nixpkgs.nixlore.dev>
-References: <6860@nixpkgs.nixlore.dev>
+Subject: Re: Adding mount options for swap
+Date: Thu, 24 Jun 2021 02:00:58 +0000
+Message-ID: <6603.c867274040@nixpkgs.nixlore.dev>
+In-Reply-To: <6603@nixpkgs.nixlore.dev>
+References: <6603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6860#issuecomment-853155293
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6603#issuecomment-867274040
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I'm using nixos 21.05 and want to add the "nofail" option for swap devices that are in raid1.
+
+Options:
+
+1. I can send a PR for a `swapDevices.*.options` option that gets passed to `fstab`. I have this and can put it up quickly. This mirrors `fileSystems.<name>.options`.
+2. I can send a PR for a specific `swapDevices.*.nofail` option.
+3. I can use `fileSystems."swapN"`, which can support arbitrary options. But then `hardware-configuration.nix` won't be reproduced correctly.
+
+Any opinions?
