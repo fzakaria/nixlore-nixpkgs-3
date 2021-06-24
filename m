@@ -1,15 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spurious "bash: hash: hashing disabled" when activating virtualenv
-Date: Sun, 20 Jun 2021 12:15:34 +0000
-Message-ID: <69396.c864545107@nixpkgs.nixlore.dev>
-In-Reply-To: <69396@nixpkgs.nixlore.dev>
-References: <69396@nixpkgs.nixlore.dev>
+Subject: Re: SUID wrappers (i.e. `sudo`) do not work in FHSEnvs
+Date: Thu, 24 Jun 2021 07:34:45 +0000
+Message-ID: <69338.c867411061@nixpkgs.nixlore.dev>
+In-Reply-To: <69338@nixpkgs.nixlore.dev>
+References: <69338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69396#issuecomment-864545107
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69338#issuecomment-867411061
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+On a second thought, that probably won't work. Sudo depends on all kinds of external files which a userns could freely override.
+
+The only viable solution I see is to have a sudo proxy on the host which a fake sudo inside an FHSEnv could communicate with and get its privileges from.
+
+Just saw that this is a duplicate of https://github.com/NixOS/nixpkgs/issues/42117 though, so I'm closing this.
