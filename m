@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "katsar0v" <katsar0v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: zoom-us can't change pulseaudio sinks
-Date: Sat, 26 Jun 2021 00:12:41 +0000
-Message-ID: <80042.c868892235@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jun 2021 09:38:31 +0000
+Message-ID: <80042.c868976232@nixpkgs.nixlore.dev>
 In-Reply-To: <80042@nixpkgs.nixlore.dev>
 References: <80042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80042#issuecomment-868892235
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80042#issuecomment-868976232
+X-GitHub-Login: katsar0v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Any update on this issue?
