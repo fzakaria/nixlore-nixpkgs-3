@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos: make time-sync.target block until initial adjustment with all NTP daemons
-Date: Fri, 18 Jun 2021 21:43:54 +0000
-Message-ID: <51338.c864289057@nixpkgs.nixlore.dev>
-In-Reply-To: <51338@nixpkgs.nixlore.dev>
-References: <51338@nixpkgs.nixlore.dev>
+Subject: Re: cross compilation: xxx-config binaries
+Date: Sat, 26 Jun 2021 00:12:36 +0000
+Message-ID: <51176.c868892218@nixpkgs.nixlore.dev>
+In-Reply-To: <51176@nixpkgs.nixlore.dev>
+References: <51176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51338#issuecomment-864289057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51176#issuecomment-868892218
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
