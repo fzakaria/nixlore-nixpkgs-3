@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] restya-board: 0.6 -> 0.6.7
-Date: Sun, 06 Jun 2021 19:57:33 +0000
-Message-ID: <74888.c855453919@nixpkgs.nixlore.dev>
-In-Reply-To: <74888@nixpkgs.nixlore.dev>
-References: <74888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlang: 0.1.21 -> 0.1.23.1
+Date: Sat, 26 Jun 2021 16:52:21 +0000
+Message-ID: <74985.closed.1624726341@nixpkgs.nixlore.dev>
+In-Reply-To: <74985@nixpkgs.nixlore.dev>
+References: <74985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74888#issuecomment-855453919
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74985
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
