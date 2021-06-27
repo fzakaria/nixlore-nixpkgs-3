@@ -1,17 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrdp: 0.9.9 -> 0.9.12, refactor
-Date: Fri, 11 Jun 2021 10:24:20 +0000
-Message-ID: <83922.c859478503@nixpkgs.nixlore.dev>
-In-Reply-To: <83922@nixpkgs.nixlore.dev>
-References: <83922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sanoid: fix sanoid.conf generation
+Date: Sun, 27 Jun 2021 00:20:15 +0000
+Message-ID: <83904.c869078445@nixpkgs.nixlore.dev>
+In-Reply-To: <83904@nixpkgs.nixlore.dev>
+References: <83904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83922#issuecomment-859478503
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83904#issuecomment-869078445
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also this PR https://github.com/NixOS/nixpkgs/pull/83927
-
-Which one is the right PR?
+@SuperSandro2000 old options are now supported as you requested.
