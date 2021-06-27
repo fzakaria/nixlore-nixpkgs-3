@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 quick launch Alt-F2 shortcut stopped working
-Date: Thu, 03 Jun 2021 20:35:52 +0000
-Message-ID: <41665.c854161147@nixpkgs.nixlore.dev>
-In-Reply-To: <41665@nixpkgs.nixlore.dev>
-References: <41665@nixpkgs.nixlore.dev>
+Subject: Re: NixOS AMI executes user data on restart
+Date: Sun, 27 Jun 2021 00:27:26 +0000
+Message-ID: <41826.c869079172@nixpkgs.nixlore.dev>
+In-Reply-To: <41826@nixpkgs.nixlore.dev>
+References: <41826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41665#issuecomment-854161147
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41826#issuecomment-869079172
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I don't see "[amazon-init](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/amazon-init.nix)" mentioned in any documentation at all, and the [options search](https://search.nixos.org/options?channel=21.05&from=0&size=50&sort=relevance&query=amazon-init) doesn't turn anything up.
