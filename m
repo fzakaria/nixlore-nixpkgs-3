@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libheif: Add gdk-pixbuf module
-Date: Sun, 20 Jun 2021 18:03:53 +0000
-Message-ID: <87033.c864590872@nixpkgs.nixlore.dev>
-In-Reply-To: <87033@nixpkgs.nixlore.dev>
-References: <87033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmTools.diskImageFuns.debian9x86_64: update source url
+Date: Mon, 28 Jun 2021 11:43:46 +0000
+Message-ID: <86575.c869614108@nixpkgs.nixlore.dev>
+In-Reply-To: <86575@nixpkgs.nixlore.dev>
+References: <86575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87033#issuecomment-864590872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86575#issuecomment-869614108
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
