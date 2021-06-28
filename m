@@ -1,21 +1,15 @@
-From: "0x20F" <0x20F@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightdm webkit greeter package request
-Date: Thu, 24 Jun 2021 09:00:13 +0000
-Message-ID: <81133.c867467376@nixpkgs.nixlore.dev>
-In-Reply-To: <81133@nixpkgs.nixlore.dev>
-References: <81133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] houdini: 17.5.327 -> 18.0.391
+Date: Mon, 28 Jun 2021 19:10:05 +0000
+Message-ID: <81113.c869948965@nixpkgs.nixlore.dev>
+In-Reply-To: <81113@nixpkgs.nixlore.dev>
+References: <81113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81133#issuecomment-867467376
-X-GitHub-Login: 0x20F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81113#issuecomment-869948965
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For future googlers (like me)
-
-As a little update, someone seems to have picked up the old web-greeter repo and updated it a bit. Not sure how long he intends to maintain it but it runs on a newer engine at least, based on chromium.
-
-https://github.com/JezerM/web-greeter
-
-Article: https://dev.to/jezerm/lightdm-web-greeter-updated-50lj
+I have a working derivation for 18.5 now, but I'd like to merge this PR separately as it's a significant rework, and there is a slight regression - `sesinetd` must be started manually on 18.5.
