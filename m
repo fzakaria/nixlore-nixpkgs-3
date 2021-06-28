@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gpa: init at 20.1.1585397060
-Date: Sat, 26 Jun 2021 02:11:59 +0000
-Message-ID: <88851.c868928600@nixpkgs.nixlore.dev>
-In-Reply-To: <88851@nixpkgs.nixlore.dev>
-References: <88851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add proper descriptions to some `settings` option types
+Date: Mon, 28 Jun 2021 11:43:32 +0000
+Message-ID: <88828.c869613959@nixpkgs.nixlore.dev>
+In-Reply-To: <88828@nixpkgs.nixlore.dev>
+References: <88828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88851#issuecomment-868928600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88828#issuecomment-869613959
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
