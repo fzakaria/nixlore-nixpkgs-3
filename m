@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: Skip paths excluded by pathsToLink as soon as they are encountered.
-Date: Fri, 18 Jun 2021 21:43:52 +0000
-Message-ID: <60396.c864289043@nixpkgs.nixlore.dev>
-In-Reply-To: <60396@nixpkgs.nixlore.dev>
-References: <60396@nixpkgs.nixlore.dev>
+Subject: Re: Kernel build is not sandboxed
+Date: Mon, 28 Jun 2021 23:03:42 +0000
+Message-ID: <60416.c870102161@nixpkgs.nixlore.dev>
+In-Reply-To: <60416@nixpkgs.nixlore.dev>
+References: <60416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60396#issuecomment-864289043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60416#issuecomment-870102161
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
