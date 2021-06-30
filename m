@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Swapspace: dynamically manage swapspace on NixOS
-Date: Sat, 05 Jun 2021 23:45:18 +0000
-Message-ID: <88093.rc646049613@nixpkgs.nixlore.dev>
-In-Reply-To: <88093.rc646008021@nixpkgs.nixlore.dev>
-References: <88093@nixpkgs.nixlore.dev> <88093.rc646008021@nixpkgs.nixlore.dev>
+Subject: Re: Biber and BibLatex incompatibility
+Date: Wed, 30 Jun 2021 02:07:27 +0000
+Message-ID: <88067.c871042447@nixpkgs.nixlore.dev>
+In-Reply-To: <88067@nixpkgs.nixlore.dev>
+References: <88067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88093#discussion_r646049613
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88067#issuecomment-871042447
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/swapspace/default.nix b/pkgs/os-specific/linux/swapspace/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  '';
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/Tookmund/Swapspace";
-> +    description =
-> +      "Dynamically add and remove swapfiles based on memory pressure";
-
-Thats why I use nixpkgs-fmt because it does not enforce stupidly short lines.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
