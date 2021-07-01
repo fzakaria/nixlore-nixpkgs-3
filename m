@@ -1,15 +1,24 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LXC containers stop working after LXC upgrade due to hard-coded /nix/store paths
-Date: Tue, 29 Jun 2021 02:32:39 +0000
-Message-ID: <76853.c870182990@nixpkgs.nixlore.dev>
-In-Reply-To: <76853@nixpkgs.nixlore.dev>
-References: <76853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mercurial_4: init at 4.9.1
+Date: Thu, 01 Jul 2021 04:15:49 +0000
+Message-ID: <76903.c871903096@nixpkgs.nixlore.dev>
+In-Reply-To: <76903@nixpkgs.nixlore.dev>
+References: <76903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76853#issuecomment-870182990
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76903#issuecomment-871903096
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue.
+any reason why you did
+```
+, mercurialSrc ? fetchurl rec {
+    meta.name = "mercurial-${meta.version}";
+    meta.version = "4.9.1";
+    url = "https://mercurial-scm.org/release/${meta.name}.tar.gz";
+    sha256 = "0iybbkd9add066729zg01kwz5hhc1s6lhp9rrnsmzq6ihyxj3p8v";
+  }
+```
+?  #128843
