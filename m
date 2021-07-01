@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "melg8" <melg8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document why there is no JRE or a jre_headless for java derivations after 8
-Date: Sat, 26 Jun 2021 17:33:20 +0000
-Message-ID: <79490.c869035025@nixpkgs.nixlore.dev>
-In-Reply-To: <79490@nixpkgs.nixlore.dev>
-References: <79490@nixpkgs.nixlore.dev>
+Subject: Re: Genymotion can't find virtualbox
+Date: Thu, 01 Jul 2021 20:29:26 +0000
+Message-ID: <79440.c872530458@nixpkgs.nixlore.dev>
+In-Reply-To: <79440@nixpkgs.nixlore.dev>
+References: <79440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79490#issuecomment-869035025
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79440#issuecomment-872530458
+X-GitHub-Login: melg8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar Please do not add non-conversion issues to the conversion project.
+I've encountered same bug.
