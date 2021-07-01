@@ -1,16 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode: Added libdbusmenu support
-Date: Wed, 30 Jun 2021 01:46:44 +0000
-Message-ID: <79889.c871034851@nixpkgs.nixlore.dev>
-In-Reply-To: <79889@nixpkgs.nixlore.dev>
-References: <79889@nixpkgs.nixlore.dev>
+Subject: Re: How should we build packages with clang and OpenMP?
+Date: Thu, 01 Jul 2021 03:23:56 +0000
+Message-ID: <79818.c871883999@nixpkgs.nixlore.dev>
+In-Reply-To: <79818@nixpkgs.nixlore.dev>
+References: <79818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79889#issuecomment-871034851
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79818#issuecomment-871883999
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then that button only shows if you can commit things I guess. Please rebase it locally.
-![image](https://user-images.githubusercontent.com/7258858/123889415-c544cc80-d955-11eb-89d0-cd18b211bb55.png)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
