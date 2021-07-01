@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [wip] Rely on propagated findXMLCatalogs hook
-Date: Wed, 09 Jun 2021 00:40:27 +0000
-Message-ID: <31952.c857285757@nixpkgs.nixlore.dev>
-In-Reply-To: <31952@nixpkgs.nixlore.dev>
-References: <31952@nixpkgs.nixlore.dev>
+Subject: Re: parallels-guest.nix is broken
+Date: Thu, 01 Jul 2021 03:23:59 +0000
+Message-ID: <31882.c871884019@nixpkgs.nixlore.dev>
+In-Reply-To: <31882@nixpkgs.nixlore.dev>
+References: <31882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31952#issuecomment-857285757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31882#issuecomment-871884019
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
