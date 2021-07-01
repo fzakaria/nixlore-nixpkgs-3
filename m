@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Terraforming
-Date: Tue, 30 Mar 2021 16:57:45 +0000
-Message-ID: <35673.closed.1617123465@nixpkgs.nixlore.dev>
-In-Reply-To: <35673@nixpkgs.nixlore.dev>
-References: <35673@nixpkgs.nixlore.dev>
+Subject: Re: devmon as distributed with udevil 0.4.4 is broken
+Date: Thu, 01 Jul 2021 03:17:01 +0000
+Message-ID: <35650.c871881587@nixpkgs.nixlore.dev>
+In-Reply-To: <35650@nixpkgs.nixlore.dev>
+References: <35650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35673
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35650#issuecomment-871881587
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+#128841
