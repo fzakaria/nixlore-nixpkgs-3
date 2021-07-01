@@ -1,15 +1,17 @@
-From: "kototama" <kototama@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OCaml findlib doesn't install topfind
-Date: Thu, 18 Feb 2021 23:26:30 +0000
-Message-ID: <16085.c781702262@nixpkgs.nixlore.dev>
-In-Reply-To: <16085@nixpkgs.nixlore.dev>
-References: <16085@nixpkgs.nixlore.dev>
+Subject: Re: Script to convert a single user nix installation to a multi user one
+Date: Thu, 01 Jul 2021 12:37:21 +0000
+Message-ID: <16142.c872210664@nixpkgs.nixlore.dev>
+In-Reply-To: <16142@nixpkgs.nixlore.dev>
+References: <16142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16085#issuecomment-781702262
-X-GitHub-Login: kototama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16142#issuecomment-872210664
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://discourse.nixos.org/t/ocaml-utop-on-nixos-not-detecting-libraries/1587 for using `utop` as an alternative.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/are-there-official-docs-on-how-to-change-a-single-user-install-to-a-multi-user-one-and-vice-versa/13881/1
