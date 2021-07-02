@@ -1,19 +1,19 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fully static Haskell executables - overview issue
-Date: Wed, 30 Jun 2021 12:00:44 +0000
-Message-ID: <43795.c871342042@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jul 2021 16:02:20 +0000
+Message-ID: <43795.c873102570@nixpkgs.nixlore.dev>
 In-Reply-To: <43795@nixpkgs.nixlore.dev>
 References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-871342042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-873102570
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @nh2 what's the status after ZuriHac? I'd really like to use this for [cachix/cachix#374](https://github.com/cachix/cachix/issues/374)
+I bisected the `ghc865Binary` segfault to a musl point release upgrade: https://github.com/NixOS/nixpkgs/issues/118731#issuecomment-873099795
 
-@domenkozar Currently in nixpkgs `nixos-21.05` (and I suspect `master` too), trying to build a musl-enabled GHC segfaults. So there isn't currently a working `ghc` in `pkgsMusl`. We looked into the issue on ZuriHac but have not figured it out yet.
+I haven't found out _why_ the `1.2.1 -> 1.2.2` upgrade creates the segfault; the [release notes](https://git.musl-libc.org/cgit/musl/tree/WHATSNEW?h=v1.2.2#n2242) don't suggests anything.
 
-We probably have to bisect on nixpkgs what broke the `pkgsMusl` GHCs in order to get further.
+Would appreciate anybody ot chime in who can help fix it!
