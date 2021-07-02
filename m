@@ -1,15 +1,15 @@
-From: "weilbith" <weilbith@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative partitioning with systemd-repart/growfs/makefs
-Date: Wed, 23 Jun 2021 10:27:35 +0000
-Message-ID: <87073.c866720991@nixpkgs.nixlore.dev>
-In-Reply-To: <87073@nixpkgs.nixlore.dev>
-References: <87073@nixpkgs.nixlore.dev>
+Subject: Re: keys.pub - cryptographic key management
+Date: Fri, 02 Jul 2021 12:15:47 +0000
+Message-ID: <87194.c872953468@nixpkgs.nixlore.dev>
+In-Reply-To: <87194@nixpkgs.nixlore.dev>
+References: <87194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87073#issuecomment-866720991
-X-GitHub-Login: weilbith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87194#issuecomment-872953468
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is exactly the feature I'm searching for. Looking forward to get this closed. 🤗
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
