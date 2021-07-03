@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt applications cannot find qt translations
-Date: Wed, 30 Jun 2021 12:37:04 +0000
-Message-ID: <86054.c871365494@nixpkgs.nixlore.dev>
-In-Reply-To: <86054@nixpkgs.nixlore.dev>
-References: <86054@nixpkgs.nixlore.dev>
+Subject: Re: bash segfaults on 20.03 when entering nix-shell using buildFHSUserEnv and 19.09 nixpkgs
+Date: Sat, 03 Jul 2021 09:41:05 +0000
+Message-ID: <85972.c873378653@nixpkgs.nixlore.dev>
+In-Reply-To: <85972@nixpkgs.nixlore.dev>
+References: <85972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86054#issuecomment-871365494
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85972#issuecomment-873378653
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Up
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/fhs-nix-shell-with-older-glibc-2-27-segfaults-on-basic-system-programs/13907/1
