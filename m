@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add NVIDIA licenses
-Date: Tue, 22 Jun 2021 12:54:36 +0000
-Message-ID: <76233.c865957519@nixpkgs.nixlore.dev>
-In-Reply-To: <76233@nixpkgs.nixlore.dev>
-References: <76233@nixpkgs.nixlore.dev>
+Subject: Re: firefox is slower than firefox-bin
+Date: Sat, 03 Jul 2021 16:46:30 +0000
+Message-ID: <76484.c873435660@nixpkgs.nixlore.dev>
+In-Reply-To: <76484@nixpkgs.nixlore.dev>
+References: <76484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#issuecomment-865957519
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76484#issuecomment-873435660
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-office-hours/11945/33
+Any new updates about the state of this issue?
