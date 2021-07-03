@@ -1,15 +1,20 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tinc service: host names from /etc/hosts don't work when chroot is used
-Date: Wed, 02 Jun 2021 16:05:56 +0000
-Message-ID: <23853.c853155112@nixpkgs.nixlore.dev>
-In-Reply-To: <23853@nixpkgs.nixlore.dev>
-References: <23853@nixpkgs.nixlore.dev>
+Subject: Re: Package MirageOS
+Date: Sat, 03 Jul 2021 21:47:54 +0000
+Message-ID: <23955.c873474814@nixpkgs.nixlore.dev>
+In-Reply-To: <23955@nixpkgs.nixlore.dev>
+References: <23955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23853#issuecomment-853155112
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23955#issuecomment-873474814
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+MirageOS 4 related upstream issues/PRs:
+
+* https://github.com/mirage/mirage/issues/1217
+* https://github.com/Solo5/solo5/pull/494           
+* https://github.com/mirage/mirage/pull/1226                                       
+* https://github.com/mirage/ocaml-freestanding/pull/92
