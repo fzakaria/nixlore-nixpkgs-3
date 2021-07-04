@@ -1,51 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install xonsh modules
-Date: Sun, 04 Jul 2021 20:12:39 +0000
-Message-ID: <75786.c873654103@nixpkgs.nixlore.dev>
-In-Reply-To: <75786@nixpkgs.nixlore.dev>
-References: <75786@nixpkgs.nixlore.dev>
+Subject: Re: Conflicting definitions for programs.ssh.askPassword in plasma5 and seahorse
+Date: Sun, 04 Jul 2021 22:07:31 +0000
+Message-ID: <75867.c873671663@nixpkgs.nixlore.dev>
+In-Reply-To: <75867@nixpkgs.nixlore.dev>
+References: <75867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75786#issuecomment-873654103
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75867#issuecomment-873671663
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so I'm currently using xonsh like this in my configuration:
-```
-{ config, lib, pkgs, ... }: let
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  mach-nix = import (builtins.fetchGit {
-    url = "https://github.com/DavHau/mach-nix/";
-    ref = "refs/tags/3.3.0";
-  }) {
-    pkgs = pkgs;
-  };
-
-  pyenv = mach-nix.mkPython {
-    requirements = ''
-      xontrib-sh
-      xxh-xxh
-    '';
-  };
-
-  xonshrc = pkgs.writeText "xonshrc" ''
-    $PROMPT = '{BOLD_GREEN}{user}@{hostname}{BOLD_BLUE} {cwd}{NO_COLOR}> '
-    $XONSH_COLOR_STYLE = 'rrt'
-    xontrib load sh
-  '';
-
-  xonsh_with_plugins = pkgs.xonsh.overrideAttrs (old: {
-    propagatedBuildInputs = old.propagatedBuildInputs ++ pyenv.python.pkgs.selectPkgs pyenv.python.pkgs;
-  });
-
-
-in {
-  environment.variables.XONSHRC = builtins.toString xonshrc;
-  environment.systemPackages = [
-    xonsh_with_plugins
-  ];
-}
-```
-this works for me and I can install any plugins/python lib that way
+https://discourse.nixos.org/t/support-request-conflicting-definition-of-homedirectory-while-integrating-nix-darwin-and-home-manager/13927/1
