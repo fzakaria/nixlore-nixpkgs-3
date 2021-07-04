@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add openttd `nml` and `grfcodec` tools
-Date: Sat, 03 Jul 2021 22:24:46 +0000
-Message-ID: <85698.c873478605@nixpkgs.nixlore.dev>
-In-Reply-To: <85698@nixpkgs.nixlore.dev>
-References: <85698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] Improvements to libvirt
+Date: Sun, 04 Jul 2021 05:05:14 +0000
+Message-ID: <85562.c873522704@nixpkgs.nixlore.dev>
+In-Reply-To: <85562@nixpkgs.nixlore.dev>
+References: <85562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85698#issuecomment-873478605
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85562#issuecomment-873522704
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed by #113026
