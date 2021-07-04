@@ -1,16 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sar" <sar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Top-level nixpkgs-headless package set
-Date: Fri, 11 Jun 2021 16:07:52 +0000
-Message-ID: <29135.c859685945@nixpkgs.nixlore.dev>
-In-Reply-To: <29135@nixpkgs.nixlore.dev>
-References: <29135@nixpkgs.nixlore.dev>
+Subject: Re: programs.gnupg.agent.enable = true generates warnings when .gnupg does not exist
+Date: Sun, 04 Jul 2021 16:05:35 +0000
+Message-ID: <29331.c873617898@nixpkgs.nixlore.dev>
+In-Reply-To: <29331@nixpkgs.nixlore.dev>
+References: <29331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29135#issuecomment-859685945
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29331#issuecomment-873617898
+X-GitHub-Login: sar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this could work like `pkgsStatic`.
-The lack of binaries for at least `qemu` caused a bunch of pain for @tfc's team and me as the maintainer of arion. Other than that the module kind of works, even if surprising. https://github.com/hercules-ci/arion/issues/124
+> I marked this as stale due to inactivity. → [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+
+Issue is still replicable on gnupg agent shipped with `nixos-21.05` release, although the solution above does resolve it manually.
