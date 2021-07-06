@@ -1,15 +1,15 @@
-From: "RocketPuppy" <RocketPuppy@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vsftpd: mistake in module help text. 'sslEnable' doesn't exist
-Date: Sat, 26 Jun 2021 19:40:51 +0000
-Message-ID: <84188.c869052276@nixpkgs.nixlore.dev>
-In-Reply-To: <84188@nixpkgs.nixlore.dev>
-References: <84188@nixpkgs.nixlore.dev>
+Subject: Re: package request: KMonad
+Date: Tue, 06 Jul 2021 10:18:30 +0000
+Message-ID: <84550.c874639967@nixpkgs.nixlore.dev>
+In-Reply-To: <84550@nixpkgs.nixlore.dev>
+References: <84550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84188#issuecomment-869052276
-X-GitHub-Login: RocketPuppy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84550#issuecomment-874639967
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not to make this unstale, but to anyone looking for this `ssl_enable` is set automatically by specifying `rsaCertFile`. See https://github.com/NixOS/nixpkgs/blob/nixos-21.05/nixos/modules/services/networking/vsftpd.nix#L109
+Hi! kmonad is currently marked as broken on nixkpgs...
