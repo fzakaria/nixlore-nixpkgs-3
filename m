@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: command-not-found fails to suggest correct output to install
-Date: Mon, 28 Jun 2021 23:03:33 +0000
-Message-ID: <56576.c870102091@nixpkgs.nixlore.dev>
-In-Reply-To: <56576@nixpkgs.nixlore.dev>
-References: <56576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: rewrite to use FHS userenv
+Date: Tue, 06 Jul 2021 05:11:40 +0000
+Message-ID: <56565.c874465144@nixpkgs.nixlore.dev>
+In-Reply-To: <56565@nixpkgs.nixlore.dev>
+References: <56565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56576#issuecomment-870102091
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56565#issuecomment-874465144
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/plex-on-aarch64/13945/1
