@@ -1,30 +1,33 @@
-From: "zaynetro" <zaynetro@users.noreply.github.com>
+From: "the-mikedavis" <the-mikedavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: aspell dictionary
-Date: Thu, 13 Feb 2020 11:03:42 +0000
-Message-ID: <1000.c585671355@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jul 2021 13:37:09 +0000
+Message-ID: <1000.c874767285@nixpkgs.nixlore.dev>
 In-Reply-To: <1000@nixpkgs.nixlore.dev>
 References: <1000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1000#issuecomment-585671355
-X-GitHub-Login: zaynetro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1000#issuecomment-874767285
+X-GitHub-Login: the-mikedavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything seems to be working fine in macos.
+with home-manager:
 
-Instructions on how to get aspell working with a dictionary:
+```nix
+# ~/.config/nixpkgs/home.nix
+{ config, pkgs, ... }:
+{
+  # ..
+  home.packages = with pkgs; [
+    # ..
+    aspell
+    aspellDicts.en
+  ];
+
+  home.file.".aspell.conf".text = "data-dir ${pkgs.aspell}/lib/aspell";
+  # ..
+}
 ```
-# Install aspell
-nix-env -i aspell
 
-# Install dictionary
-nix-env -f '<nixpkgs>' -iA aspellDicts.en
-
-# Test
-echo "hi theree" | aspell -a
-
-# Bonus: search for available dictionaries
-nix-env -f '<nixpkgs>' -qaPA aspellDicts
-```
+works without rebooting/relogging :+1:
