@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: Fix stuck login command
-Date: Mon, 28 Jun 2021 11:43:36 +0000
-Message-ID: <82009.c869613998@nixpkgs.nixlore.dev>
-In-Reply-To: <82009@nixpkgs.nixlore.dev>
-References: <82009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: home parameter breaks nextcloud
+Date: Wed, 07 Jul 2021 12:34:31 +0000
+Message-ID: <81623.r700947843@nixpkgs.nixlore.dev>
+In-Reply-To: <81623@nixpkgs.nixlore.dev>
+References: <81623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82009#issuecomment-869613998
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81623#pullrequestreview-700947843
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Approved.
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
