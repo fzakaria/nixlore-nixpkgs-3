@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hoogle itself cannot be built using `ghcWithHoogle`
-Date: Wed, 09 Jun 2021 00:41:16 +0000
-Message-ID: <41279.c857286051@nixpkgs.nixlore.dev>
-In-Reply-To: <41279@nixpkgs.nixlore.dev>
-References: <41279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/etc: sanitize /etc setup script
+Date: Thu, 08 Jul 2021 00:22:12 +0000
+Message-ID: <41276.c876020712@nixpkgs.nixlore.dev>
+In-Reply-To: <41276@nixpkgs.nixlore.dev>
+References: <41276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41279#issuecomment-857286051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41276#issuecomment-876020712
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
