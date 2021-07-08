@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve documentation around building python packages with poetry
-Date: Fri, 18 Jun 2021 21:44:25 +0000
-Message-ID: <78442.c864289237@nixpkgs.nixlore.dev>
-In-Reply-To: <78442@nixpkgs.nixlore.dev>
-References: <78442@nixpkgs.nixlore.dev>
+Subject: Re: package request: Peergos
+Date: Thu, 08 Jul 2021 00:22:41 +0000
+Message-ID: <78362.c876020915@nixpkgs.nixlore.dev>
+In-Reply-To: <78362@nixpkgs.nixlore.dev>
+References: <78362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78442#issuecomment-864289237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78362#issuecomment-876020915
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
