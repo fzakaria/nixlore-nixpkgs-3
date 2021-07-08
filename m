@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] processing: 3.5.3 -> 3.5.4 | fix / refactor
-Date: Thu, 17 Jun 2021 18:06:05 +0000
-Message-ID: <88034.closed.1623953165@nixpkgs.nixlore.dev>
-In-Reply-To: <88034@nixpkgs.nixlore.dev>
-References: <88034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: add mono support
+Date: Thu, 08 Jul 2021 00:22:14 +0000
+Message-ID: <88006.c876020741@nixpkgs.nixlore.dev>
+In-Reply-To: <88006@nixpkgs.nixlore.dev>
+References: <88006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88034
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88006#issuecomment-876020741
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
