@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [19.09] Unable to start kodi on aarch64 (rasbpberry pi 4)
-Date: Sun, 04 Jul 2021 12:55:19 +0000
-Message-ID: <84872.closed.1625403319@nixpkgs.nixlore.dev>
-In-Reply-To: <84872@nixpkgs.nixlore.dev>
-References: <84872@nixpkgs.nixlore.dev>
+Subject: Re: AccountService reports incorrect info
+Date: Thu, 08 Jul 2021 14:16:41 +0000
+Message-ID: <84634.c876477774@nixpkgs.nixlore.dev>
+In-Reply-To: <84634@nixpkgs.nixlore.dev>
+References: <84634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84872
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84634#issuecomment-876477774
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cannot-switch-between-users-gnome-40-1/13977/2
