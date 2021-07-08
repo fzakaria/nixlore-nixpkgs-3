@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LXD should have more tools in its path
-Date: Sat, 26 Jun 2021 07:17:05 +0000
-Message-ID: <31117.c868961058@nixpkgs.nixlore.dev>
-In-Reply-To: <31117@nixpkgs.nixlore.dev>
-References: <31117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
+Date: Thu, 08 Jul 2021 00:22:12 +0000
+Message-ID: <31263.c876020713@nixpkgs.nixlore.dev>
+In-Reply-To: <31263@nixpkgs.nixlore.dev>
+References: <31263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31117#issuecomment-868961058
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-876020713
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some backends I would add additional options rather than just adding all of them. Qemu for example can be quite big (i.e. pulling in x11 and opengl dependencies).
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
