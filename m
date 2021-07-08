@@ -1,20 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: make daemons run as non-root
-Date: Tue, 15 Jun 2021 04:02:58 +0000
-Message-ID: <41092.c861151279@nixpkgs.nixlore.dev>
-In-Reply-To: <41092@nixpkgs.nixlore.dev>
-References: <41092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warn differently about collisions of identical paths
+Date: Thu, 08 Jul 2021 00:22:21 +0000
+Message-ID: <41144.c876020805@nixpkgs.nixlore.dev>
+In-Reply-To: <41144@nixpkgs.nixlore.dev>
+References: <41144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41092#issuecomment-861151279
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41144#issuecomment-876020805
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-There really shouldn't be anything special about running services as non-root under NixOS specifically. We're pretty tightly tied to the systemd ecosystem so the question really should be about running lighttpd as non-root under systemd.
-
-NixOS allows us to be a little smarter about the unit files we generate (such as conditionally granting capabilities based on configuration).
-
-My understanding is that the RecommendWay(tm) is to have systemd take care of setting up the environment and therefore change user *before* launching the service. Ideally if the service can be run with DynamicUser = true then do that.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
