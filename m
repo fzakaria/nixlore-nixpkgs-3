@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: fix steam-run expression
-Date: Thu, 01 Jul 2021 17:38:51 +0000
-Message-ID: <64315.merged.1625161131@nixpkgs.nixlore.dev>
-In-Reply-To: <64315@nixpkgs.nixlore.dev>
-References: <64315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klavaro: 3.08 -> 3.09, patch format-string, espeak support
+Date: Fri, 09 Jul 2021 00:37:35 +0000
+Message-ID: <64488.c876830095@nixpkgs.nixlore.dev>
+In-Reply-To: <64488@nixpkgs.nixlore.dev>
+References: <64488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64315
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64488#issuecomment-876830095
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e2a8a2f4a93a27e005dafe0dd6ed9524cc03d2b.
+Closing, will submit espeak fixup in separate PR (and I think bump as well, actually) :).
