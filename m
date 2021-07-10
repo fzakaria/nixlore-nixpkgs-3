@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wordpress: nginx support
-Date: Fri, 09 Jul 2021 20:15:24 +0000
-Message-ID: <84446.rc667189666@nixpkgs.nixlore.dev>
-In-Reply-To: <84446.patch.d4eca42de4ce@nixpkgs.nixlore.dev>
-References: <84446@nixpkgs.nixlore.dev> <84446.patch.d4eca42de4ce@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jul 2021 13:45:06 +0000
+Message-ID: <84446.rc667341134@nixpkgs.nixlore.dev>
+In-Reply-To: <84446.rc667189666@nixpkgs.nixlore.dev>
+References: <84446@nixpkgs.nixlore.dev> <84446.rc667189666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84446#discussion_r667189666
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84446#discussion_r667341134
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        </para>
 > +      </listitem>
 
-Is this XML machine-generated, or it is an old documentation artifact?
+The release notes have been written in CommonMark and pandoc has been used to translate it to DocBook (because of the migration period).
