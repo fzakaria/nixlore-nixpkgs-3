@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: add sitecustomize.py, listen to NIX_PYTHONPATH and NIX_PYTHON_SCRIPT_NAME
-Date: Wed, 09 Jun 2021 00:40:20 +0000
-Message-ID: <25985.c857285706@nixpkgs.nixlore.dev>
-In-Reply-To: <25985@nixpkgs.nixlore.dev>
-References: <25985@nixpkgs.nixlore.dev>
+Subject: Re: Completion support in nix-shell
+Date: Sun, 11 Jul 2021 13:23:34 +0000
+Message-ID: <26031.c877799297@nixpkgs.nixlore.dev>
+In-Reply-To: <26031@nixpkgs.nixlore.dev>
+References: <26031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25985#issuecomment-857285706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26031#issuecomment-877799297
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
