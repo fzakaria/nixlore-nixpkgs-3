@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i18n.defaultLocale is not respected in many programs
-Date: Wed, 02 Jun 2021 16:06:26 +0000
-Message-ID: <46569.c853155616@nixpkgs.nixlore.dev>
-In-Reply-To: <46569@nixpkgs.nixlore.dev>
-References: <46569@nixpkgs.nixlore.dev>
+Subject: Re: Packaging PeerTube
+Date: Mon, 12 Jul 2021 23:15:30 +0000
+Message-ID: <46987.c878659243@nixpkgs.nixlore.dev>
+In-Reply-To: <46987@nixpkgs.nixlore.dev>
+References: <46987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46569#issuecomment-853155616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46987#issuecomment-878659243
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
