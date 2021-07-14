@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "alarsyo" <alarsyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixpkgs.{system,localSystem,crossSystem} *values* are useless
-Date: Mon, 07 Jun 2021 12:57:50 +0000
-Message-ID: <49765.c855902413@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jul 2021 19:17:56 +0000
+Message-ID: <49765.c880145662@nixpkgs.nixlore.dev>
 In-Reply-To: <49765@nixpkgs.nixlore.dev>
 References: <49765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49765#issuecomment-855902413
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49765#issuecomment-880145662
+X-GitHub-Login: alarsyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Still important
