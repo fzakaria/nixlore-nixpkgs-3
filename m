@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Conflicting definitions for programs.ssh.askPassword in plasma5 and seahorse
-Date: Sun, 04 Jul 2021 22:07:31 +0000
-Message-ID: <75867.c873671663@nixpkgs.nixlore.dev>
-In-Reply-To: <75867@nixpkgs.nixlore.dev>
-References: <75867@nixpkgs.nixlore.dev>
+Subject: Re: USB controller not detected
+Date: Wed, 14 Jul 2021 18:02:50 +0000
+Message-ID: <75774.c880099120@nixpkgs.nixlore.dev>
+In-Reply-To: <75774@nixpkgs.nixlore.dev>
+References: <75774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75867#issuecomment-873671663
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75774#issuecomment-880099120
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/support-request-conflicting-definition-of-homedirectory-while-integrating-nix-darwin-and-home-manager/13927/1
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
