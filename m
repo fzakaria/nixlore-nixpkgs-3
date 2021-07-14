@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.input-overlay: init at 5.0.0
-Date: Sat, 05 Jun 2021 17:02:37 +0000
-Message-ID: <87521.c855267165@nixpkgs.nixlore.dev>
-In-Reply-To: <87521@nixpkgs.nixlore.dev>
-References: <87521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.volume-mixer: bring it back and fix it
+Date: Wed, 14 Jul 2021 12:11:55 +0000
+Message-ID: <87481.c879838451@nixpkgs.nixlore.dev>
+In-Reply-To: <87481@nixpkgs.nixlore.dev>
+References: <87481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87521#issuecomment-855267165
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87481#issuecomment-879838451
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case someone picks this up, it should probably be made compatible with the plugin wrapper introduced in #125308
+`volume-mixer` has been packaged in nixpkgs as of #118232. Unsurprisingly however, it does not work. I will have a look at a good way forward how to allow manual fixes for automatically packaged extensions.
