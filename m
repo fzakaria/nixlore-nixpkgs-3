@@ -1,36 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Undocumented / impossible: override go modules
-Date: Mon, 14 Jun 2021 01:39:36 +0000
-Message-ID: <86349.c860313302@nixpkgs.nixlore.dev>
-In-Reply-To: <86349@nixpkgs.nixlore.dev>
-References: <86349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: refactor pnames and derivations headers
+Date: Wed, 14 Jul 2021 12:22:17 +0000
+Message-ID: <86430.c879845045@nixpkgs.nixlore.dev>
+In-Reply-To: <86430@nixpkgs.nixlore.dev>
+References: <86430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86349#issuecomment-860313302
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86430#issuecomment-879845045
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The approach from https://github.com/NixOS/nixpkgs/issues/86349#issuecomment-624489806 worked for me (replacing `modSha256` by its successor `vendorSha256`):
+Thank you for your work on this. A lot has happened since you opened, please start anew (I don't think a rebase in the git sense would work) on top of master.
 
-```nix
-{
-  kopia_unstable =
-    let
-      version = "ede09c15854ce74fde40603a6857ed3991ba666c";
-      src = nixos-2105.fetchFromGitHub {
-        owner = "kopia";
-        repo = "kopia";
-        rev = version;
-        sha256 = "0wdkwpsgmycbiq8dvng3d0ps5qp87b7k1xvw8rv2wk1qzrrp6d93";
-      };
-    in
-      (nixos-2105.callPackage "${nixos-2105.path}/pkgs/tools/backup/kopia" {
-        buildGoModule = args: nixos-2105.buildGoModule (args // {
-          vendorSha256 = "1idg6l9cnii6694kdmv9sc42c0bzk7pk67sdlglkaz52kg5hc6bd";
-          inherit src version;
-        });
-      });
-}
-```
+- Unless there is a distinct "stable" packaging, "unstable" should indeed be removed from the `pname`. I think only `tilinggnome` is affected
+- Unstable versions should start with the `unstable-` prefix. However, a lot of extensions have moved towards release numbers and a lot of packaged extensions have been removed, so a lot less are affected than before
+- The `-extension` part in `pname` has already been done in #124295
