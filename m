@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: Make unexpected resolvconf integration separately opt-in
-Date: Wed, 23 Jun 2021 09:55:34 +0000
-Message-ID: <67598.c866699380@nixpkgs.nixlore.dev>
-In-Reply-To: <67598@nixpkgs.nixlore.dev>
-References: <67598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.wsmatrix: new package
+Date: Wed, 14 Jul 2021 12:32:07 +0000
+Message-ID: <67876.closed.1626265927@nixpkgs.nixlore.dev>
+In-Reply-To: <67876@nixpkgs.nixlore.dev>
+References: <67876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67598#issuecomment-866699380
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67876
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
