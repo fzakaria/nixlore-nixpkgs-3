@@ -1,31 +1,17 @@
-From: "gadtfly" <gadtfly@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ALSA restore udev rule not working
-Date: Wed, 14 Jul 2021 20:42:05 +0000
-Message-ID: <54387.c880194686@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jul 2021 20:55:07 +0000
+Message-ID: <54387.c880203024@nixpkgs.nixlore.dev>
 In-Reply-To: <54387@nixpkgs.nixlore.dev>
 References: <54387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54387#issuecomment-880194686
-X-GitHub-Login: gadtfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54387#issuecomment-880203024
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the workaround that I'm trying:
+Yeah, I'm pretty sure that is a different issue than mine, unless perhaps PulseAudio was implicitly enabled somewhere in my config. My machines that had this issue were headless, and did not intentionally enable PulseAudio.
 
-```
-systemd.user.services.alsa-restore-fix = {
-  after = [ "pulseaudio.service" ];
-  wantedBy = [ "pulseaudio.service" ];
-  script = "${pkgs.alsaUtils}/bin/amixer -c1 sset 'Speaker' 39";
-};
-```
-
-I am not particularly familiar with writing systemd units so I have no idea if this is the "right" way to do this, but it seems to work.
-
-I couldn't (sufficiently easily) figure out how to get a system-wide service to trigger on PulseAudio start (which happens per-user), so this is a user service.
-
-I couldn't (sufficiently easily) figure out how to get `alsactl restore` (which requires root permissions) to work in a user service, so I'm just setting the volume directly.
-
-`39` is 100% on this thing (the default it kept resetting to was `10`, which is 26%). The intention was always to manage the volume with PulseAudio.  This seems to work so far.
+I would guess that PulseAudio is trying to manage the volume itself, and there might be some way of persistently adjusting it from within the PulseAudio settings.
