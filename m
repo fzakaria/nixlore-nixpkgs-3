@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "monacoremo" <monacoremo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: add mono support
-Date: Thu, 08 Jul 2021 00:22:14 +0000
-Message-ID: <88006.c876020741@nixpkgs.nixlore.dev>
-In-Reply-To: <88006@nixpkgs.nixlore.dev>
-References: <88006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: split the (mostly empty) runtime dependencies of static builds into a separate output
+Date: Thu, 15 Jul 2021 07:58:28 +0000
+Message-ID: <87879.c880482077@nixpkgs.nixlore.dev>
+In-Reply-To: <87879@nixpkgs.nixlore.dev>
+References: <87879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88006#issuecomment-876020741
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87879#issuecomment-880482077
+X-GitHub-Login: monacoremo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Rebased on latest `staging`
