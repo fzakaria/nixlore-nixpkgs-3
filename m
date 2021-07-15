@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't compile Firefox-64.0.2 on macos
-Date: Wed, 14 Jul 2021 21:32:53 +0000
-Message-ID: <53979.c880224875@nixpkgs.nixlore.dev>
-In-Reply-To: <53979@nixpkgs.nixlore.dev>
-References: <53979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] WIP: Sign systemd boot EFI images for secure booting.
+Date: Thu, 15 Jul 2021 00:10:38 +0000
+Message-ID: <53901.c880290995@nixpkgs.nixlore.dev>
+In-Reply-To: <53901@nixpkgs.nixlore.dev>
+References: <53901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53979#issuecomment-880224875
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53901#issuecomment-880290995
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, could that be upstreamed to the firefox-bin package @toonn? https://github.com/NixOS/nixpkgs/issues/71689
+Please, please, if someone has the time and knowledge to take this over the finish line, please do. We will apparently not get very many testers without this having landed in nixpkgs, and the value of having this built-in and easily set up is so huge.
