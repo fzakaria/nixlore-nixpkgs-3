@@ -1,16 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove enchant1
-Date: Wed, 30 Jun 2021 08:37:54 +0000
-Message-ID: <38506.c871208128@nixpkgs.nixlore.dev>
-In-Reply-To: <38506@nixpkgs.nixlore.dev>
-References: <38506@nixpkgs.nixlore.dev>
+Subject: Re: How to override the default compiler
+Date: Thu, 15 Jul 2021 11:18:38 +0000
+Message-ID: <38552.c880612907@nixpkgs.nixlore.dev>
+In-Reply-To: <38552@nixpkgs.nixlore.dev>
+References: <38552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38506#issuecomment-871208128
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38552#issuecomment-880612907
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the list from @jtojnar is not up-to-date. e.g.  `pkgs/applications/video/subtitleeditor/default.nix` is already fixed
-maybe we can also close it, because `enchant` defaults to version 2 and `enchant1` to version 1.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
