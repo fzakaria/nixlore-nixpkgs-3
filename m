@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: Decide and document scope of configuration
-Date: Sun, 06 Jun 2021 18:58:52 +0000
-Message-ID: <51630.c855445582@nixpkgs.nixlore.dev>
-In-Reply-To: <51630@nixpkgs.nixlore.dev>
-References: <51630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make pkgs.nixos and pkgs.nixosTest pure wrt NIXOS_EXTRA_MODULE_PATH
+Date: Sun, 18 Jul 2021 17:06:16 +0000
+Message-ID: <51852.c882088001@nixpkgs.nixlore.dev>
+In-Reply-To: <51852@nixpkgs.nixlore.dev>
+References: <51852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51630#issuecomment-855445582
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51852#issuecomment-882088001
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This PR was too conservative. Nowaday's, we're moving toward a Nix that doesn't read environment variables by default, so we'll probably remove this feature completely at some point in the future.
