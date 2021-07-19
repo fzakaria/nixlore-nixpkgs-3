@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AccountService reports incorrect info
-Date: Thu, 08 Jul 2021 14:16:41 +0000
-Message-ID: <84634.c876477774@nixpkgs.nixlore.dev>
-In-Reply-To: <84634@nixpkgs.nixlore.dev>
-References: <84634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-syntax-highlighting: add -share script
+Date: Mon, 19 Jul 2021 18:05:24 +0000
+Message-ID: <84627.c882750415@nixpkgs.nixlore.dev>
+In-Reply-To: <84627@nixpkgs.nixlore.dev>
+References: <84627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84634#issuecomment-876477774
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84627#issuecomment-882750415
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cannot-switch-between-users-gnome-40-1/13977/2
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
