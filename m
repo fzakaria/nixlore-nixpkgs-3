@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to override glibc with a patch for a specific package?
-Date: Fri, 09 Jul 2021 18:28:35 +0000
-Message-ID: <50329.c877376894@nixpkgs.nixlore.dev>
-In-Reply-To: <50329@nixpkgs.nixlore.dev>
-References: <50329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_custom should accept a list of kernel patches
+Date: Mon, 19 Jul 2021 19:05:11 +0000
+Message-ID: <50241.c882787003@nixpkgs.nixlore.dev>
+In-Reply-To: <50241@nixpkgs.nixlore.dev>
+References: <50241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50329#issuecomment-877376894
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50241#issuecomment-882787003
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bit related: #129595
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
