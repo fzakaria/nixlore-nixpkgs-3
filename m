@@ -1,17 +1,15 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mu editor
-Date: Tue, 13 Jul 2021 10:01:28 +0000
-Message-ID: <73975.c878952356@nixpkgs.nixlore.dev>
-In-Reply-To: <73975@nixpkgs.nixlore.dev>
-References: <73975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourcetrail: 2019.3.46 -> 2019.4.1
+Date: Mon, 19 Jul 2021 18:05:19 +0000
+Message-ID: <73974.c882750326@nixpkgs.nixlore.dev>
+In-Reply-To: <73974@nixpkgs.nixlore.dev>
+References: <73974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73975#issuecomment-878952356
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73974#issuecomment-882750326
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important!
-
-@das-g for what it's worth it looks like pgzero released a 1.2.1 version that depends on pygame 2.0+
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
