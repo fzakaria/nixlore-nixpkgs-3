@@ -1,17 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: home parameter breaks nextcloud
-Date: Wed, 07 Jul 2021 12:34:31 +0000
-Message-ID: <81623.r700947843@nixpkgs.nixlore.dev>
-In-Reply-To: <81623@nixpkgs.nixlore.dev>
-References: <81623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] appimage-run: unify appimageTools and appimage-run
+Date: Mon, 19 Jul 2021 23:19:28 +0000
+Message-ID: <81833.rc672694231@nixpkgs.nixlore.dev>
+In-Reply-To: <81833.patch.a3df64c8a7bd@nixpkgs.nixlore.dev>
+References: <81833@nixpkgs.nixlore.dev> <81833.patch.a3df64c8a7bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81623#pullrequestreview-700947843
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833#discussion_r672694231
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+> @@ -1,71 +1,39 @@
+> [...]
+> +      ++ defaultFhsEnvArgs.targetPkgs pkgs ++ extraPkgs pkgs;
+>  
+> -      export APPDIR=${src}
+> -      export APPIMAGE_SILENT_INSTALL=1
+> -      cd $APPDIR
+> -      exec ./AppRun "$@"
+> -    '';
+> +    runScript = "appimage-exec.sh -w ${src}";
 
-Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
+This needs a `--` to prevent `appimage-exec.sh` from stealing further hyphenated arguments intended for the real executable: #128927
