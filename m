@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
-Date: Thu, 08 Jul 2021 00:22:12 +0000
-Message-ID: <31263.c876020713@nixpkgs.nixlore.dev>
-In-Reply-To: <31263@nixpkgs.nixlore.dev>
-References: <31263@nixpkgs.nixlore.dev>
+Subject: Re: Solve the libGL ABI problem
+Date: Tue, 20 Jul 2021 15:51:22 +0000
+Message-ID: <31189.c883502472@nixpkgs.nixlore.dev>
+In-Reply-To: <31189@nixpkgs.nixlore.dev>
+References: <31189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-876020713
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31189#issuecomment-883502472
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I have no expertise in this but could our graphics drivers just be statically linked perhaps?
+
+(Note: `pkgsStatic.mesa` is broken currently)
