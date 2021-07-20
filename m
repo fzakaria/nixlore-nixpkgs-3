@@ -1,20 +1,15 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issues with GNOME 3 and Nvidia EGLStream
-Date: Wed, 14 Jul 2021 23:54:41 +0000
-Message-ID: <75131.c880284866@nixpkgs.nixlore.dev>
-In-Reply-To: <75131@nixpkgs.nixlore.dev>
-References: <75131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] db-backup: init at 1.0
+Date: Tue, 20 Jul 2021 12:12:25 +0000
+Message-ID: <75493.c883342990@nixpkgs.nixlore.dev>
+In-Reply-To: <75493@nixpkgs.nixlore.dev>
+References: <75493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75131#issuecomment-880284866
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75493#issuecomment-883342990
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I came here because I'm experiencing the same as @felschr and @astatide. Can't launch Steam or Kitty under Wayland:
-
-- nvidia: 470.42.01
-- xwayland: 21.1.2
-
-Config is virtually identical to @felschr.
+I was not able to make it build, and not interested in trying.
