@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Build airsonic from source and allow patches
-Date: Wed, 21 Jul 2021 01:12:14 +0000
-Message-ID: <85714.c883809704@nixpkgs.nixlore.dev>
-In-Reply-To: <85714@nixpkgs.nixlore.dev>
-References: <85714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rutorrent: init at 3.10-beta
+Date: Wed, 21 Jul 2021 03:12:10 +0000
+Message-ID: <85613.c883852422@nixpkgs.nixlore.dev>
+In-Reply-To: <85613@nixpkgs.nixlore.dev>
+References: <85613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85714#issuecomment-883809704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85613#issuecomment-883852422
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
