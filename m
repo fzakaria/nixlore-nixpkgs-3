@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: createRustPackage fails for packages which use the patch feature in Cargo.toml
-Date: Tue, 20 Jul 2021 04:40:30 +0000
-Message-ID: <72859.c883047131@nixpkgs.nixlore.dev>
-In-Reply-To: <72859@nixpkgs.nixlore.dev>
-References: <72859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: aws-sdk-cpp: 1.7.90 -> 1.7.217
+Date: Wed, 21 Jul 2021 01:11:51 +0000
+Message-ID: <72716.c883809516@nixpkgs.nixlore.dev>
+In-Reply-To: <72716@nixpkgs.nixlore.dev>
+References: <72716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72859#issuecomment-883047131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72716#issuecomment-883809516
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
