@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add package for kwin-lowlatency
-Date: Sat, 17 Jul 2021 11:05:41 +0000
-Message-ID: <85541.closed.1626519941@nixpkgs.nixlore.dev>
-In-Reply-To: <85541@nixpkgs.nixlore.dev>
-References: <85541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminus: 1.0.0-alpha.42 -> 1.0.106
+Date: Wed, 21 Jul 2021 00:11:53 +0000
+Message-ID: <85212.c883786758@nixpkgs.nixlore.dev>
+In-Reply-To: <85212@nixpkgs.nixlore.dev>
+References: <85212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85541
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85212#issuecomment-883786758
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
