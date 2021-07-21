@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-chili: init at 0.5.5
-Date: Wed, 21 Jul 2021 02:12:05 +0000
-Message-ID: <70495.c883830974@nixpkgs.nixlore.dev>
-In-Reply-To: <70495@nixpkgs.nixlore.dev>
-References: <70495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: add module option to set users profile picture
+Date: Wed, 21 Jul 2021 03:11:50 +0000
+Message-ID: <70492.c883852277@nixpkgs.nixlore.dev>
+In-Reply-To: <70492@nixpkgs.nixlore.dev>
+References: <70492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495#issuecomment-883830974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70492#issuecomment-883852277
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
