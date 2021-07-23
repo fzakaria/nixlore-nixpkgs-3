@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klavaro: 3.08 -> 3.09, patch format-string, espeak support
-Date: Fri, 09 Jul 2021 00:37:35 +0000
-Message-ID: <64488.closed.1625791055@nixpkgs.nixlore.dev>
-In-Reply-To: <64488@nixpkgs.nixlore.dev>
-References: <64488@nixpkgs.nixlore.dev>
+Subject: Re: audio-recorder: Gstreamer-plugins not available
+Date: Fri, 23 Jul 2021 22:55:28 +0000
+Message-ID: <64456.c885951907@nixpkgs.nixlore.dev>
+In-Reply-To: <64456@nixpkgs.nixlore.dev>
+References: <64456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64488
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64456#issuecomment-885951907
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
