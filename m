@@ -1,15 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Do not use appendToName in all-packages.nix
-Date: Tue, 20 Jul 2021 22:12:54 +0000
-Message-ID: <68519.c883741100@nixpkgs.nixlore.dev>
-In-Reply-To: <68519@nixpkgs.nixlore.dev>
-References: <68519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] pulseaudio: build with meson
+Date: Sat, 24 Jul 2021 07:12:05 +0000
+Message-ID: <68313.c886012068@nixpkgs.nixlore.dev>
+In-Reply-To: <68313@nixpkgs.nixlore.dev>
+References: <68313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68519#issuecomment-883741100
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68313#issuecomment-886012068
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Since worldofpeace is not here anymore:
+
+Does someone want to continue this effort?
+
+Or can we close this issue?
