@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mixmixmix" <mixmixmix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Script to convert a single user nix installation to a multi user one
-Date: Thu, 01 Jul 2021 12:37:21 +0000
-Message-ID: <16142.c872210664@nixpkgs.nixlore.dev>
-In-Reply-To: <16142@nixpkgs.nixlore.dev>
-References: <16142@nixpkgs.nixlore.dev>
+Subject: Re: util-linux `look` searches for `/usr/share/dict/words` which does not exist
+Date: Sun, 25 Jul 2021 13:43:57 +0000
+Message-ID: <16545.c886204209@nixpkgs.nixlore.dev>
+In-Reply-To: <16545@nixpkgs.nixlore.dev>
+References: <16545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16142#issuecomment-872210664
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16545#issuecomment-886204209
+X-GitHub-Login: mixmixmix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/are-there-official-docs-on-how-to-change-a-single-user-install-to-a-multi-user-one-and-vice-versa/13881/1
+still important to me. After installing `scowl` I can access the list in the store `/nix/store/bp5qlbs8fih1p84kxgf0xn87csayjahw-scowl-2019.10.06/share/dict` but this is hardly sufficient in the long run.
