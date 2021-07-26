@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tks: init at 1.0.32
-Date: Wed, 21 Jul 2021 06:19:58 +0000
-Message-ID: <69341.closed.1626848398@nixpkgs.nixlore.dev>
-In-Reply-To: <69341@nixpkgs.nixlore.dev>
-References: <69341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vcard
+Date: Mon, 26 Jul 2021 20:58:08 +0000
+Message-ID: <69288.closed.1627333088@nixpkgs.nixlore.dev>
+In-Reply-To: <69288@nixpkgs.nixlore.dev>
+References: <69288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69341
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69288
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
