@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: audio-recorder: Gstreamer-plugins not available
-Date: Fri, 23 Jul 2021 22:55:28 +0000
-Message-ID: <64456.c885951907@nixpkgs.nixlore.dev>
-In-Reply-To: <64456@nixpkgs.nixlore.dev>
-References: <64456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sauce-connect: 4.5.1 -> 4.5.4
+Date: Mon, 26 Jul 2021 16:23:41 +0000
+Message-ID: <64261.closed.1627316621@nixpkgs.nixlore.dev>
+In-Reply-To: <64261@nixpkgs.nixlore.dev>
+References: <64261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64456#issuecomment-885951907
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64261
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
