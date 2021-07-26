@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enable OCR for ccextractor
-Date: Wed, 21 Jul 2021 01:12:09 +0000
-Message-ID: <76534.c883809670@nixpkgs.nixlore.dev>
-In-Reply-To: <76534@nixpkgs.nixlore.dev>
-References: <76534@nixpkgs.nixlore.dev>
+Subject: Re: firefox is slower than firefox-bin
+Date: Mon, 26 Jul 2021 19:02:03 +0000
+Message-ID: <76484.c886950189@nixpkgs.nixlore.dev>
+In-Reply-To: <76484@nixpkgs.nixlore.dev>
+References: <76484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76534#issuecomment-883809670
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76484#issuecomment-886950189
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Is anyone aware if this slow-down also happens with thunderbird vs thunderbird-bin?
