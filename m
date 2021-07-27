@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvls: init at 0.20
-Date: Wed, 21 Jul 2021 02:12:02 +0000
-Message-ID: <83386.c883830953@nixpkgs.nixlore.dev>
-In-Reply-To: <83386@nixpkgs.nixlore.dev>
-References: <83386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes-helm: 3.1.2 -> 3.1.2 and 2.16.5 split to helm 2 and 3
+Date: Tue, 27 Jul 2021 07:49:24 +0000
+Message-ID: <83219.closed.1627372164@nixpkgs.nixlore.dev>
+In-Reply-To: <83219@nixpkgs.nixlore.dev>
+References: <83219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83386#issuecomment-883830953
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83219
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
