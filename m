@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcpj1100dw-cups: init at 1.0.5-0
-Date: Wed, 21 Jul 2021 03:11:57 +0000
-Message-ID: <72758.c883852326@nixpkgs.nixlore.dev>
-In-Reply-To: <72758@nixpkgs.nixlore.dev>
-References: <72758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: aws-sdk-cpp: 1.7.90 -> 1.7.217
+Date: Tue, 27 Jul 2021 07:45:47 +0000
+Message-ID: <72716.closed.1627371947@nixpkgs.nixlore.dev>
+In-Reply-To: <72716@nixpkgs.nixlore.dev>
+References: <72716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72758#issuecomment-883852326
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72716
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
