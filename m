@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: aws-sdk-cpp: 1.7.90 -> 1.7.217
-Date: Tue, 27 Jul 2021 07:45:47 +0000
-Message-ID: <72716.closed.1627371947@nixpkgs.nixlore.dev>
-In-Reply-To: <72716@nixpkgs.nixlore.dev>
-References: <72716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cglm: init at 0.6.0
+Date: Thu, 29 Jul 2021 10:07:01 +0000
+Message-ID: <73019.c888986205@nixpkgs.nixlore.dev>
+In-Reply-To: <73019@nixpkgs.nixlore.dev>
+References: <73019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72716
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73019#issuecomment-888986205
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+As metioned above, this PR is superseded so I close this.
