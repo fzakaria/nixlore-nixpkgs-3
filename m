@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "sbosnick" <sbosnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mask `hostname`, `whoami` and `date` in builds
-Date: Sat, 26 Jun 2021 00:12:40 +0000
-Message-ID: <22849.c868892229@nixpkgs.nixlore.dev>
-In-Reply-To: <22849@nixpkgs.nixlore.dev>
-References: <22849@nixpkgs.nixlore.dev>
+Subject: Re: Configure Global Cursor Theme - Breeze, Paper, etc...
+Date: Sun, 01 Aug 2021 12:31:06 +0000
+Message-ID: <22652.c890512607@nixpkgs.nixlore.dev>
+In-Reply-To: <22652@nixpkgs.nixlore.dev>
+References: <22652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22849#issuecomment-868892229
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22652#issuecomment-890512607
+X-GitHub-Login: sbosnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This issue is still important to me. The lack of a "default" cursor theme may cause cursor related problems for many graphical programs implemented in Rust when using a Wayland compositor. The alacritty/alacritty#4780 may be one such example. I am working on narrowing this down further.
