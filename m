@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: add the selectorFunction type
-Date: Fri, 23 Jul 2021 22:55:10 +0000
-Message-ID: <44601.c885951829@nixpkgs.nixlore.dev>
-In-Reply-To: <44601@nixpkgs.nixlore.dev>
-References: <44601@nixpkgs.nixlore.dev>
+Subject: Re: dwarf-fortress-full package is mentioned in dwarf-fortress/default.nix but doesn't appear to be available
+Date: Sun, 01 Aug 2021 00:04:03 +0000
+Message-ID: <44944.c890419138@nixpkgs.nixlore.dev>
+In-Reply-To: <44944@nixpkgs.nixlore.dev>
+References: <44944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44601#issuecomment-885951829
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44944#issuecomment-890419138
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This seems to be resolved as `dwarf-fortress-packages.dwarf-fortress-full` exists.
