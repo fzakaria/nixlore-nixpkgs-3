@@ -1,20 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki: upgrade to latest release
-Date: Mon, 26 Jul 2021 14:40:32 +0000
-Message-ID: <78449.c886762906@nixpkgs.nixlore.dev>
-In-Reply-To: <78449@nixpkgs.nixlore.dev>
-References: <78449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-gitignore: update to v3.0.2 (mostly compatible changes)
+Date: Mon, 02 Aug 2021 19:11:23 +0000
+Message-ID: <78371.c891265821@nixpkgs.nixlore.dev>
+In-Reply-To: <78371@nixpkgs.nixlore.dev>
+References: <78371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78449#issuecomment-886762906
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78371#issuecomment-891265821
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 2.1.41 `orjson` isn't required anymore:
-
-> orjson is turned back into an optional requirement (though is still
-recommended, as it's faster).
-
-https://github.com/ankitects/anki/releases/tag/2.1.41
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
