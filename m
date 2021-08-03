@@ -1,19 +1,22 @@
-From: "JojOatXGME" <JojOatXGME@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [wip] nixos/lsb.nix: init
-Date: Sun, 18 Jul 2021 01:35:00 +0000
-Message-ID: <78798.c881983466@nixpkgs.nixlore.dev>
-In-Reply-To: <78798@nixpkgs.nixlore.dev>
-References: <78798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispell: fix hash and drop patches
+Date: Tue, 03 Aug 2021 18:37:53 +0000
+Message-ID: <79025.c892074382@nixpkgs.nixlore.dev>
+In-Reply-To: <79025@nixpkgs.nixlore.dev>
+References: <79025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78798#issuecomment-881983466
-X-GitHub-Login: JojOatXGME
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79025#issuecomment-892074382
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > we should remove `bin/sh` and `/usr/bin/env`
-> 
-> I was going to argue that `/usr/bin/env` makes sense to stay because many people rely on that for script shebangs. But then I realized that such Nix-external shell scripts are no different than Nix-external binaries, but we allow the former while disallowing the latter.
+Result of `nixpkgs-review pr 79025` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I guess you could argue that binaries are build by a compiler, while shell scripts are written by hand. If you develop a binary on your local machine, you don't have to set the interpreter manually. If you write a shell script, you have to manually specify the path to `bash`. So it is a bigger annoyance for scripts then for binaries if you develop them locally. 🤔
+  4 packages built:
+
+- hunspellDicts.de-at (hunspellDicts.de_AT)
+- hunspellDicts.de-ch (hunspellDicts.de_CH)
+- hunspellDicts.de-de (hunspellDicts.de_DE)
+- ispell
