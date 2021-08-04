@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] nixos: add environment.gnome3.enableExtensions
-Date: Wed, 21 Jul 2021 00:12:19 +0000
-Message-ID: <46433.c883786962@nixpkgs.nixlore.dev>
-In-Reply-To: <46433@nixpkgs.nixlore.dev>
-References: <46433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd: Add thin-provisioning-tools binaries
+Date: Wed, 04 Aug 2021 09:17:16 +0000
+Message-ID: <46541.c892501949@nixpkgs.nixlore.dev>
+In-Reply-To: <46541@nixpkgs.nixlore.dev>
+References: <46541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46433#issuecomment-883786962
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46541#issuecomment-892501949
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@ajs124 could you take a look at this?
