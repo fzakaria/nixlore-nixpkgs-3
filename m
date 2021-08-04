@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make pkgs.nixos and pkgs.nixosTest pure wrt NIXOS_EXTRA_MODULE_PATH
-Date: Sun, 18 Jul 2021 17:06:16 +0000
-Message-ID: <51852.closed.1626627976@nixpkgs.nixlore.dev>
-In-Reply-To: <51852@nixpkgs.nixlore.dev>
-References: <51852@nixpkgs.nixlore.dev>
+Subject: Re: Debug symbols not available despite following manual
+Date: Wed, 04 Aug 2021 22:43:34 +0000
+Message-ID: <51872.c893022310@nixpkgs.nixlore.dev>
+In-Reply-To: <51872@nixpkgs.nixlore.dev>
+References: <51872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51852
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51872#issuecomment-893022310
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
