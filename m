@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lensfun: 0.3.2 -> 0.3.95
-Date: Sat, 31 Jul 2021 21:43:49 +0000
-Message-ID: <43754.c890407061@nixpkgs.nixlore.dev>
-In-Reply-To: <43754@nixpkgs.nixlore.dev>
-References: <43754@nixpkgs.nixlore.dev>
+Subject: Re: Add `private` option to `fetchFromGitLab`
+Date: Thu, 05 Aug 2021 08:28:35 +0000
+Message-ID: <43583.c893270290@nixpkgs.nixlore.dev>
+In-Reply-To: <43583@nixpkgs.nixlore.dev>
+References: <43583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43754#issuecomment-890407061
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43583#issuecomment-893270290
+X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@expipiplus1 No. And now it is marked a devel on repology so it wouldn't try to make this update again https://repology.org/project/lensfun/versions
+@srghma, it is related to caching, which is controlled with `tarball-ttl` nix option. There are another issues:
+- existing store path is not recognized by nix without a supplementing cache entry in ~/.cache/nix/*.sqlite in the absence of which a git clone will happen preventing offline workflow
+- as a consequence, paths fetched with `builtins.fetchGit` cannot be substituted from binary cache (more precisely nix does not know what to substitute without cache entry for specific fetchGit invocation)
