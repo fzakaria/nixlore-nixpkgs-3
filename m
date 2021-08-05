@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Stdenv setup: Process dependencies before dependents
-Date: Mon, 02 Aug 2021 16:02:48 +0000
-Message-ID: <31414.c891143391@nixpkgs.nixlore.dev>
-In-Reply-To: <31414@nixpkgs.nixlore.dev>
-References: <31414@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: nofail option breaks remounting changed filesystems
+Date: Thu, 05 Aug 2021 15:11:56 +0000
+Message-ID: <31260.c893539052@nixpkgs.nixlore.dev>
+In-Reply-To: <31260@nixpkgs.nixlore.dev>
+References: <31260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31414#issuecomment-891143391
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31260#issuecomment-893539052
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be possible to finish after #132340 is the default and cc-wrapper is simplified.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
