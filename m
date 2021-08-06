@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] StevenBlack-hosts: init at 2.5.52
-Date: Mon, 05 Jul 2021 22:21:05 +0000
-Message-ID: <80113.closed.1625523665@nixpkgs.nixlore.dev>
-In-Reply-To: <80113@nixpkgs.nixlore.dev>
-References: <80113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-containers: fix atomic restart
+Date: Fri, 06 Aug 2021 17:49:20 +0000
+Message-ID: <80169.c894419062@nixpkgs.nixlore.dev>
+In-Reply-To: <80169@nixpkgs.nixlore.dev>
+References: <80169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80169#issuecomment-894419062
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
