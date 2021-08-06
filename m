@@ -1,15 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "AnatoleLucet" <AnatoleLucet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hachoir: init at 3.1.1
-Date: Wed, 21 Jul 2021 03:12:14 +0000
-Message-ID: <70354.c883852453@nixpkgs.nixlore.dev>
-In-Reply-To: <70354@nixpkgs.nixlore.dev>
-References: <70354@nixpkgs.nixlore.dev>
+Subject: Re: systemd installation of docker is incomplete.
+Date: Fri, 06 Aug 2021 18:55:12 +0000
+Message-ID: <70407.c894455874@nixpkgs.nixlore.dev>
+In-Reply-To: <70407@nixpkgs.nixlore.dev>
+References: <70407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70354#issuecomment-883852453
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70407#issuecomment-894455874
+X-GitHub-Login: AnatoleLucet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Hi 👋
+@gfrascadorio does #120019 fully fixes the issue? Because I still have the issue on Ubuntu 20.04 & unstable Nix channel.
