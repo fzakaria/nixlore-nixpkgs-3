@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a way to filter trusted Certificate Authorities
-Date: Wed, 09 Jun 2021 01:40:36 +0000
-Message-ID: <18242.c857305483@nixpkgs.nixlore.dev>
-In-Reply-To: <18242@nixpkgs.nixlore.dev>
-References: <18242@nixpkgs.nixlore.dev>
+Subject: Re: Support declarative container options in imperative setup
+Date: Sat, 07 Aug 2021 19:56:11 +0000
+Message-ID: <18355.c894700400@nixpkgs.nixlore.dev>
+In-Reply-To: <18355@nixpkgs.nixlore.dev>
+References: <18355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18242#issuecomment-857305483
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18355#issuecomment-894700400
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+also interested in this, specially with flakes
