@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-gitignore: update to v3.0.2 (mostly compatible changes)
-Date: Mon, 02 Aug 2021 19:11:23 +0000
-Message-ID: <78371.c891265821@nixpkgs.nixlore.dev>
-In-Reply-To: <78371@nixpkgs.nixlore.dev>
-References: <78371@nixpkgs.nixlore.dev>
+Subject: Re: sbase
+Date: Sat, 07 Aug 2021 21:14:33 +0000
+Message-ID: <78228.closed.1628370873@nixpkgs.nixlore.dev>
+In-Reply-To: <78228@nixpkgs.nixlore.dev>
+References: <78228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78371#issuecomment-891265821
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78228
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
