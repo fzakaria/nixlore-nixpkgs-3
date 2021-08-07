@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-containers: fix atomic restart
-Date: Fri, 06 Aug 2021 17:49:20 +0000
-Message-ID: <80169.c894419062@nixpkgs.nixlore.dev>
-In-Reply-To: <80169@nixpkgs.nixlore.dev>
-References: <80169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Xerox Phaser P3250 cups driver
+Date: Sat, 07 Aug 2021 17:16:21 +0000
+Message-ID: <80202.c894680908@nixpkgs.nixlore.dev>
+In-Reply-To: <80202@nixpkgs.nixlore.dev>
+References: <80202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80169#issuecomment-894419062
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80202#issuecomment-894680908
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed due to no response from OP.
