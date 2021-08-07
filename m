@@ -1,24 +1,15 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "AtkinsChang" <AtkinsChang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Add Crossfire and Deliantra multiplayer RPG servers
-Date: Fri, 06 Aug 2021 21:46:19 +0000
-Message-ID: <66415.rc684519187@nixpkgs.nixlore.dev>
-In-Reply-To: <66415.rc684010264@nixpkgs.nixlore.dev>
-References: <66415@nixpkgs.nixlore.dev> <66415.rc684010264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vistafonts-cht: init
+Date: Sat, 07 Aug 2021 18:21:54 +0000
+Message-ID: <66437.c894689225@nixpkgs.nixlore.dev>
+In-Reply-To: <66437@nixpkgs.nixlore.dev>
+References: <66437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415#discussion_r684519187
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66437#issuecomment-894689225
+X-GitHub-Login: AtkinsChang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/deliantra/deliantra-data.nix b/pkgs/games/deliantra/deliantra-data.nix
-> @@ -0,0 +1,17 @@
-> +{ stdenv, lib, fetchurl, deliantra-maps, deliantra-arch, deliantra-server, symlinkJoin }:
-> +
-> +symlinkJoin rec {
-> +  name = "deliantra-data-${version}";
-> +  version = "M${deliantra-maps.version}+A${deliantra-arch.version}";
-> +
-
-symlinkJoin doesn't support pname.
+@SuperSandro2000 would you help with this years old PR?
