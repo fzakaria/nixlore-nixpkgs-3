@@ -1,16 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meta issue about lua ecosystem progress
-Date: Wed, 28 Jul 2021 01:19:25 +0000
-Message-ID: <56398.c887938147@nixpkgs.nixlore.dev>
-In-Reply-To: <56398@nixpkgs.nixlore.dev>
-References: <56398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] all-packages.nix: cleanup, remove `res.` (next stage super)
+Date: Sun, 08 Aug 2021 15:00:03 +0000
+Message-ID: <56119.rc684787668@nixpkgs.nixlore.dev>
+In-Reply-To: <56119.rc258768284@nixpkgs.nixlore.dev>
+References: <56119@nixpkgs.nixlore.dev> <56119.rc258768284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56398#issuecomment-887938147
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56119#discussion_r684787668
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 @timokau with the rise of a the lua ecosystem with neovim 0.5, I am looking at ways to consolidate dependency management in that ecosystem (with https://github.com/NixOS/nixpkgs/pull/131499 for instance). The "maintainers/scripts/update-luarocks-packages: shellscript is not up to the task anymore so I was considerng adaptin pkgs/misc/vim-plugins/update.py and pluginupdate.py to generate pkgs/development/lua-modules/generated-packages.nix as well. 
-Any objection ?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4823,27 +4823,29 @@ in
+>  
+>    phodav = callPackage ../tools/networking/phodav { };
+>  
+> -  pinentry = callPackage ../tools/security/pinentry {
+> +  pinentry-real = callPackage ../tools/security/pinentry {
+
+This has been replaced by a multiple outputs on a single derivation. While that's horrible for _derivation_ closure size and rebuilds, it makes this discussion irrelevant for now.
