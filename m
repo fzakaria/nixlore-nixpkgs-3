@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "lah7" <lah7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: non-nixos: Could not initialize GLX, Aborted (core dumped)
-Date: Thu, 15 Jul 2021 11:18:36 +0000
-Message-ID: <82959.c880612877@nixpkgs.nixlore.dev>
-In-Reply-To: <82959@nixpkgs.nixlore.dev>
-References: <82959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] polychromatic: init at 0.7.3
+Date: Mon, 09 Aug 2021 20:01:24 +0000
+Message-ID: <82609.c895501488@nixpkgs.nixlore.dev>
+In-Reply-To: <82609@nixpkgs.nixlore.dev>
+References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82959#issuecomment-880612877
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609#issuecomment-895501488
+X-GitHub-Login: lah7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Just a note - this software released a [new stable v0.7.0](https://github.com/polychromatic/polychromatic/releases/tag/v0.7.0) version. The dependencies might want looking over with its [docs](https://docs.polychromatic.app/dependencies/).
