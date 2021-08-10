@@ -1,18 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox,thunderbird: add the option for libmenu based patch
-Date: Mon, 09 Aug 2021 13:33:11 +0000
-Message-ID: <73860.c895226685@nixpkgs.nixlore.dev>
-In-Reply-To: <73860@nixpkgs.nixlore.dev>
-References: <73860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netgen-mesher: init at version 6.2.2004
+Date: Tue, 10 Aug 2021 03:12:39 +0000
+Message-ID: <73932.c895695008@nixpkgs.nixlore.dev>
+In-Reply-To: <73932@nixpkgs.nixlore.dev>
+References: <73932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73860#issuecomment-895226685
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73932#issuecomment-895695008
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The relevant path from the aur is https://aur.archlinux.org/cgit/aur.git/tree/unity-menubar.patch?h=firefox-appmenu
-https://aur.archlinux.org/cgit/aur.git/tree/unity-menubar.patch?h=thunderbird-appmenu
-
-However I don't know the origin for those patches
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
