@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "pio2398" <pio2398@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Snap support
-Date: Tue, 10 Aug 2021 03:13:09 +0000
-Message-ID: <30336.c895695219@nixpkgs.nixlore.dev>
+Date: Tue, 10 Aug 2021 04:45:32 +0000
+Message-ID: <30336.c895724974@nixpkgs.nixlore.dev>
 In-Reply-To: <30336@nixpkgs.nixlore.dev>
 References: <30336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-895695219
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-895724974
+X-GitHub-Login: pio2398
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Not Stale.
