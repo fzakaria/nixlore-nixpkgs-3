@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "samrose" <samrose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change virtualization-options for nixos-rebuild build-vm
-Date: Fri, 06 Aug 2021 17:49:25 +0000
-Message-ID: <59219.c894419099@nixpkgs.nixlore.dev>
-In-Reply-To: <59219@nixpkgs.nixlore.dev>
-References: <59219@nixpkgs.nixlore.dev>
+Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
+Date: Tue, 10 Aug 2021 16:38:07 +0000
+Message-ID: <59364.c896136015@nixpkgs.nixlore.dev>
+In-Reply-To: <59364@nixpkgs.nixlore.dev>
+References: <59364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59219#issuecomment-894419099
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-896136015
+X-GitHub-Login: samrose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I am seeing these issues in 21.05 on aws ec2
