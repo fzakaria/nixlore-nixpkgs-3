@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-daemon.nix: Add option nix.registry
-Date: Sun, 01 Aug 2021 20:24:45 +0000
-Message-ID: <84125.r719694312@nixpkgs.nixlore.dev>
-In-Reply-To: <84125@nixpkgs.nixlore.dev>
-References: <84125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow jdiskreport to build on Darwin
+Date: Wed, 11 Aug 2021 14:48:09 +0000
+Message-ID: <84219.c896892080@nixpkgs.nixlore.dev>
+In-Reply-To: <84219@nixpkgs.nixlore.dev>
+References: <84219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84125#pullrequestreview-719694312
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84219#issuecomment-896892080
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A review. Better late than never :)
+@ofborg eval
