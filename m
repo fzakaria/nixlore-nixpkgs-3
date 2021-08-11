@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] openmoji-black,openmoji-color: init at 12.0.0
-Date: Wed, 11 Aug 2021 11:26:02 +0000
-Message-ID: <70177.rc686739174@nixpkgs.nixlore.dev>
-In-Reply-To: <70177.patch.778525fd49bc@nixpkgs.nixlore.dev>
-References: <70177@nixpkgs.nixlore.dev> <70177.patch.778525fd49bc@nixpkgs.nixlore.dev>
+Date: Wed, 11 Aug 2021 11:28:16 +0000
+Message-ID: <70177.rc686740652@nixpkgs.nixlore.dev>
+In-Reply-To: <70177.rc686739174@nixpkgs.nixlore.dev>
+References: <70177@nixpkgs.nixlore.dev> <70177.rc686739174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177#discussion_r686739174
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177#discussion_r686740652
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # This is merged and should be present in the next release.
 > +    (fetchpatch {
 
-:+1: for the patch.
+Should I submit it separately?
