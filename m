@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ullika" <ullika@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vistafonts-cht: init
-Date: Sun, 08 Aug 2021 10:32:49 +0000
-Message-ID: <66437.merged.1628418769@nixpkgs.nixlore.dev>
-In-Reply-To: <66437@nixpkgs.nixlore.dev>
-References: <66437@nixpkgs.nixlore.dev>
+Subject: Re: mathematica: build fails when sandbox is enabled
+Date: Wed, 11 Aug 2021 10:40:40 +0000
+Message-ID: <66123.c896712667@nixpkgs.nixlore.dev>
+In-Reply-To: <66123@nixpkgs.nixlore.dev>
+References: <66123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66437
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66123#issuecomment-896712667
+X-GitHub-Login: ullika
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 670ce9a861db60f6760454a3bd0ae66dcea7fe79.
+This problem occurs whenever the MathInstaller fails (for me this was the case because there wasn't enough free disk space). I suggest to implement some kind of error handling with a more informative message or remove the "silent" switch where the MathInstaller script is run.
