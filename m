@@ -1,23 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] all-packages.nix: cleanup, remove `res.` (next stage super)
-Date: Sun, 08 Aug 2021 15:00:03 +0000
-Message-ID: <56119.rc684787668@nixpkgs.nixlore.dev>
-In-Reply-To: <56119.rc258768284@nixpkgs.nixlore.dev>
-References: <56119@nixpkgs.nixlore.dev> <56119.rc258768284@nixpkgs.nixlore.dev>
+Subject: Re: Meta issue about lua ecosystem progress
+Date: Thu, 12 Aug 2021 22:03:37 +0000
+Message-ID: <56398.c897997325@nixpkgs.nixlore.dev>
+In-Reply-To: <56398@nixpkgs.nixlore.dev>
+References: <56398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56119#discussion_r684787668
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56398#issuecomment-897997325
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4823,27 +4823,29 @@ in
->  
->    phodav = callPackage ../tools/networking/phodav { };
->  
-> -  pinentry = callPackage ../tools/security/pinentry {
-> +  pinentry-real = callPackage ../tools/security/pinentry {
-
-This has been replaced by a multiple outputs on a single derivation. While that's horrible for _derivation_ closure size and rebuilds, it makes this discussion irrelevant for now.
+Sorry for the late response. It has been a while since I touched the vim plugin infrastructure and I don't know much about lua. I think you're more up to date on both of these things than me, so I defer to you :)
