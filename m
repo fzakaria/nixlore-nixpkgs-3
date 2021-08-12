@@ -1,17 +1,19 @@
-From: "logantalley" <logantalley@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: RPostgres rPackage error
-Date: Thu, 12 Aug 2021 18:19:54 +0000
-Message-ID: <46208.c897866256@nixpkgs.nixlore.dev>
+Date: Thu, 12 Aug 2021 18:23:14 +0000
+Message-ID: <46208.c897869170@nixpkgs.nixlore.dev>
 In-Reply-To: <46208@nixpkgs.nixlore.dev>
 References: <46208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46208#issuecomment-897866256
-X-GitHub-Login: logantalley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46208#issuecomment-897869170
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the latest stable version of nix is 2.3.15. So this package doesn't work on stable, you have to specify a newer version, right? What happens if you try using the stable version of nix?
+Yeah, I don't think it has to do with the version of nix. I can reproduce your error with the latest version of release-21.05.
 
-I just did a `sudo nix-channel --update` and a `sudo nixos-rebuild switch` and I still can't build RPostgres on stable.
+```
+NIX_PATH=nixpkgs=https://github.com/nixos/nixpkgs/archive/ad6e733d633802620b5eec9be91e837973eac18a.tar.gz nix-shell testr.nix
+```
