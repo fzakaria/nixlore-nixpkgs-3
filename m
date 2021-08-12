@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] openmoji-black,openmoji-color: init at 12.0.0
-Date: Thu, 12 Aug 2021 09:29:11 +0000
-Message-ID: <70177.rc687546217@nixpkgs.nixlore.dev>
-In-Reply-To: <70177.patch.14a1a01c4e8e@nixpkgs.nixlore.dev>
-References: <70177@nixpkgs.nixlore.dev> <70177.patch.14a1a01c4e8e@nixpkgs.nixlore.dev>
+Date: Thu, 12 Aug 2021 15:16:39 +0000
+Message-ID: <70177.rc687827601@nixpkgs.nixlore.dev>
+In-Reply-To: <70177.rc687546217@nixpkgs.nixlore.dev>
+References: <70177@nixpkgs.nixlore.dev> <70177.rc687546217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177#discussion_r687546217
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177#discussion_r687827601
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    # https://github.com/13rac1/scfbuild/pull/19
 > -    ./python-3.patch
 
-Please delete the patch.
+Done! (`fixup! scfbuild: 1.0.3 -> 2.0.0`)
