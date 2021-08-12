@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjfx: respect NIX_BUILD_CORES in nested cmake
-Date: Mon, 19 Jul 2021 18:05:15 +0000
-Message-ID: <82397.c882750264@nixpkgs.nixlore.dev>
-In-Reply-To: <82397@nixpkgs.nixlore.dev>
-References: <82397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scikit-survival: init at 0.11
+Date: Thu, 12 Aug 2021 01:53:03 +0000
+Message-ID: <82410.merged.1628733183@nixpkgs.nixlore.dev>
+In-Reply-To: <82410@nixpkgs.nixlore.dev>
+References: <82410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82397#issuecomment-882750264
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Merged into master as c108863a23ca50259620b9161dc7fff6458a2497.
