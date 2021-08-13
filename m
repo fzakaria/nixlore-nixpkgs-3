@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] stdenv.mkDerivation: add support for env attrset
-Date: Thu, 29 Jul 2021 03:09:10 +0000
-Message-ID: <76732.c888765388@nixpkgs.nixlore.dev>
-In-Reply-To: <76732@nixpkgs.nixlore.dev>
-References: <76732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] comby: init at 0.12.1
+Date: Fri, 13 Aug 2021 22:55:42 +0000
+Message-ID: <76828.c898758778@nixpkgs.nixlore.dev>
+In-Reply-To: <76828@nixpkgs.nixlore.dev>
+References: <76828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76732#issuecomment-888765388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76828#issuecomment-898758778
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
