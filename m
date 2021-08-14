@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "tgharib" <tgharib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide GHC builds with dwarf support enabled
-Date: Fri, 09 Jul 2021 11:28:11 +0000
-Message-ID: <51202.c877118072@nixpkgs.nixlore.dev>
-In-Reply-To: <51202@nixpkgs.nixlore.dev>
-References: <51202@nixpkgs.nixlore.dev>
+Subject: Re: libvirtd: impossible to add hooks
+Date: Sat, 14 Aug 2021 19:29:26 +0000
+Message-ID: <51152.c898949237@nixpkgs.nixlore.dev>
+In-Reply-To: <51152@nixpkgs.nixlore.dev>
+References: <51152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51202#issuecomment-877118072
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51152#issuecomment-898949237
+X-GitHub-Login: tgharib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I just came across this issue, while trying to do VFIO single GPU passthrough. Issue is not stale.
+
+The [documentation](https://nixos.org/manual/nix/stable/#ch-files) states that `sysconfdir` is `/etc`, so the path is incorrect in this case.
