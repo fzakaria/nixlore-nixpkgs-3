@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [discussion] shared yarnPackages.nix to reduce evaluation overhead
-Date: Fri, 13 Aug 2021 22:56:21 +0000
-Message-ID: <83499.c898758970@nixpkgs.nixlore.dev>
-In-Reply-To: <83499@nixpkgs.nixlore.dev>
-References: <83499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvls: init at 0.20
+Date: Sat, 14 Aug 2021 12:37:52 +0000
+Message-ID: <83386.r730091836@nixpkgs.nixlore.dev>
+In-Reply-To: <83386@nixpkgs.nixlore.dev>
+References: <83386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83499#issuecomment-898758970
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83386#pullrequestreview-730091836
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Approved.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
