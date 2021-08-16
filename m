@@ -1,30 +1,20 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Removes zfs from only the "new_kernel" installer variants
-Date: Wed, 04 Aug 2021 21:22:06 +0000
-Message-ID: <59863.c892983685@nixpkgs.nixlore.dev>
-In-Reply-To: <59863@nixpkgs.nixlore.dev>
-References: <59863@nixpkgs.nixlore.dev>
+Subject: Re: Could not connect to wpa_supplicant: (nil) - re-trying
+Date: Mon, 16 Aug 2021 14:09:19 +0000
+Message-ID: <59959.c899541906@nixpkgs.nixlore.dev>
+In-Reply-To: <59959@nixpkgs.nixlore.dev>
+References: <59959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59863#issuecomment-892983685
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59959#issuecomment-899541906
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we **know** that zfs is broken at eval time?
-> 
-> I haven't checked, maybe we have a `meta.broken` set to the last known good major kernel version to build zfs.
+Summing up, we now:
+1. warn if `/etc/wpa_supplicant.conf` is present but unsued (https://github.com/NixOS/nixpkgs/pull/96263)
+2. allow mixed declarative and imperative configuration (https://github.com/NixOS/nixpkgs/pull/113716)
+3. write the configuration if the control socket is enabled (https://github.com/NixOS/nixpkgs/pull/93813)
 
-No way to ensure that, but ZHF does end up marking it as broken.
-
-> 
-> Though there is a fundamental UX difference in always producing the unstable image without zfs, and _when possible_ producing the one with zfs: consistency. If the "same" iso image is produced sometimes with, sometimes without, it will be harder for end-users to really know whether the current unstable iso has zfs support. If instead there is always the "unstable without zfs support" variant, and sometimes the additional "unstable with zfs" variant isn't built, the messaging stays more consistent.
-> 
-> So even if, at eval time, we can know zfs support is present or not, we shouldn't arbitrarily change the supported features of the published unstable iso.
-> 
-> Does that make sense?
-
-Makes sense, although the expectation that you need to use another image for zfs is an UX issue itself (and the fact that currently users are used to zfs being part of latest kernel) so there's no ideal solution.
-
-Either way, whatever gets us this fixed sounds good to me.
+The only thing left is enabling the control socket in the NixOS installer, for which I opened: https://github.com/NixOS/nixpkgs/pull/134030.
