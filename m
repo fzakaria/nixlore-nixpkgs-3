@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] ls4: init at 1.0
-Date: Fri, 23 Jul 2021 22:55:13 +0000
-Message-ID: <65619.c885951839@nixpkgs.nixlore.dev>
-In-Reply-To: <65619@nixpkgs.nixlore.dev>
-References: <65619@nixpkgs.nixlore.dev>
+Subject: Re: Do not set DESTDIR in makeFlags
+Date: Tue, 17 Aug 2021 17:39:31 +0000
+Message-ID: <65718.c900501652@nixpkgs.nixlore.dev>
+In-Reply-To: <65718@nixpkgs.nixlore.dev>
+References: <65718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65619#issuecomment-885951839
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65718#issuecomment-900501652
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Can we update the nixpkgs manual to include this under the https://nixos.org/manual/nixpkgs/stable/#var-stdenv-makefile section and close this issue?
+
+It would also be a lot more discoverable
