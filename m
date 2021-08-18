@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "yaitskov" <yaitskov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvls: init at 0.20
-Date: Sat, 14 Aug 2021 14:55:05 +0000
-Message-ID: <83386.c898904280@nixpkgs.nixlore.dev>
-In-Reply-To: <83386@nixpkgs.nixlore.dev>
-References: <83386@nixpkgs.nixlore.dev>
+Subject: Re: Infinite recursion in Haskell overlays for some packages
+Date: Wed, 18 Aug 2021 19:27:36 +0000
+Message-ID: <83098.c901372203@nixpkgs.nixlore.dev>
+In-Reply-To: <83098@nixpkgs.nixlore.dev>
+References: <83098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83386#issuecomment-898904280
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83098#issuecomment-901372203
+X-GitHub-Login: yaitskov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 0.20 and changed the patch to be fetched from a PR upstream: https://gitlab.gnome.org/esodan/gvls/-/merge_requests/14
-
-Will merge if no one will object tomorrow or later.
+I think I have same issue with mono-traversable.
