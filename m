@@ -1,17 +1,24 @@
-From: "sar" <sar@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: programs.gnupg.agent.enable = true generates warnings when .gnupg does not exist
-Date: Sun, 04 Jul 2021 16:05:35 +0000
-Message-ID: <29331.c873617898@nixpkgs.nixlore.dev>
-In-Reply-To: <29331@nixpkgs.nixlore.dev>
-References: <29331@nixpkgs.nixlore.dev>
+Subject: Re: libredirect on non-NixOS
+Date: Thu, 19 Aug 2021 11:03:40 +0000
+Message-ID: <29064.c901820660@nixpkgs.nixlore.dev>
+In-Reply-To: <29064@nixpkgs.nixlore.dev>
+References: <29064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29331#issuecomment-873617898
-X-GitHub-Login: sar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29064#issuecomment-901820660
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I marked this as stale due to inactivity. → [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+If anyone is hitting this with Haskell `stack` on non-NixOS distros, just use the nix integration for Stack:
 
-Issue is still replicable on gnupg agent shipped with `nixos-21.05` release, although the solution above does resolve it manually.
+Put:
+
+```
+nix:
+  enable: true
+```
+
+in your `~/.stack/config.yaml` or project specific `stack.yaml` and you're done.
