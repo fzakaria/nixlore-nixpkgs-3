@@ -1,20 +1,24 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg has two different implementations
-Date: Wed, 28 Jul 2021 18:13:12 +0000
-Message-ID: <15930.c888517160@nixpkgs.nixlore.dev>
-In-Reply-To: <15930@nixpkgs.nixlore.dev>
-References: <15930@nixpkgs.nixlore.dev>
+Subject: Re: clang-analyzer is stuck at 3.4
+Date: Fri, 20 Aug 2021 04:19:42 +0000
+Message-ID: <15898.c902418846@nixpkgs.nixlore.dev>
+In-Reply-To: <15898@nixpkgs.nixlore.dev>
+References: <15898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15930#issuecomment-888517160
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15898#issuecomment-902418846
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I run into some issue when trying `srt://` protocol. Note that `mpv` and `obs-studio` depends on `ffmpeg` to handle protocols, but they use `ffmpeg`, which is the minimum build by default, instead of `ffmpeg-full`. If I need some extra features like `srt://` in `mpv` or `obs-studio`, I need to override their dependencies all to `ffmpeg-full`, which cause these downstream packages all need to be rebuilt.
+Doesn't seem to be an issue anymore:
 
-> Hmm, there is a pretty significant closure size:
+```
+$ nix search -u  \.clang-analyzer
+* nixpkgs.clang-analyzer (clang-analyzer-11.1.0)
+  Clang Static Analyzer
 
-@jonringer The small closure size results in lack of features for all downstream packages when used as a library.
-I don't think we should prefer a *minimal* `ffmpeg` for applications. Default `ffmpeg` should have default features enabled.
+* unstable.clang-analyzer (clang-analyzer-12.0.1)
+  Clang Static Analyzer
+```
