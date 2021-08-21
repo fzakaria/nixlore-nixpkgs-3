@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: USB controller not detected
-Date: Wed, 14 Jul 2021 18:02:50 +0000
-Message-ID: <75774.c880099120@nixpkgs.nixlore.dev>
-In-Reply-To: <75774@nixpkgs.nixlore.dev>
-References: <75774@nixpkgs.nixlore.dev>
+Subject: Re: Wordpress: no option to add languages
+Date: Sat, 21 Aug 2021 02:55:21 +0000
+Message-ID: <75598.c903043453@nixpkgs.nixlore.dev>
+In-Reply-To: <75598@nixpkgs.nixlore.dev>
+References: <75598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75774#issuecomment-880099120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75598#issuecomment-903043453
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
