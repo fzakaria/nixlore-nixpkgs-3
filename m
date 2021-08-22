@@ -1,27 +1,27 @@
 From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/rasdaemon: init with 0.6.7
-Date: Sun, 22 Aug 2021 16:59:11 +0000
-Message-ID: <85039.rc693529368@nixpkgs.nixlore.dev>
-In-Reply-To: <85039.rc693528264@nixpkgs.nixlore.dev>
-References: <85039@nixpkgs.nixlore.dev> <85039.rc693528264@nixpkgs.nixlore.dev>
+Date: Sun, 22 Aug 2021 17:01:06 +0000
+Message-ID: <85039.rc693529588@nixpkgs.nixlore.dev>
+In-Reply-To: <85039.rc693528317@nixpkgs.nixlore.dev>
+References: <85039@nixpkgs.nixlore.dev> <85039.rc693528317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r693529368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r693529588
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/vm-tools/default.nix b/pkgs/os-specific/linux/vm-tools/default.nix
-> @@ -0,0 +1,16 @@
+> diff --git a/pkgs/os-specific/linux/rasdaemon/default.nix b/pkgs/os-specific/linux/rasdaemon/default.nix
+> @@ -0,0 +1,111 @@
 > [...]
 > +
-> +  makeFlags = [ "sbindir=${placeholder "out"}/bin" ];
-> +
-> +  preConfigure = "cd tools/vm";
-> +
-> +  meta = with lib; {
-> +    inherit (linux.meta) license platforms;
-> +    description = "set of virtual memory tools";
+> +  postFixup = ''
+> +    # Fix dmidecode and modprobe paths
+> +    substituteInPlace $out/bin/ras-mc-ctl \
+> +      --replace 'find_prog ("modprobe")  or exit (1)' '"${kmod}/bin/modprobe"'
+> +  ''
+> +  + lib.optionalString (!stdenv.isAarch64) ''
+> +    substituteInPlace $out/bin/ras-mc-ctl \
 
-right, thanks
+i'm not sure what you mean with "all the time"
