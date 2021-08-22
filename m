@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/rasdaemon: init with 0.6.7
-Date: Sun, 22 Aug 2021 18:15:26 +0000
-Message-ID: <85039.rc693537753@nixpkgs.nixlore.dev>
+Date: Sun, 22 Aug 2021 19:35:30 +0000
+Message-ID: <85039.rc693546768@nixpkgs.nixlore.dev>
 In-Reply-To: <85039.rc693528235@nixpkgs.nixlore.dev>
 References: <85039@nixpkgs.nixlore.dev> <85039.rc693528235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r693537753
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r693546768
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  preConfigure = "cd tools/vm";
 
-Commands always use the multiline strings that it is clear that it is a command and there where occasions where the new line at the end was missing and caused the command to be not executed.
+i'm having trouble parsing your sentence,
+so i can only respond to what i assume was meant to be "commands always use multiline strings"
+
+i'm finding over 200 occurrences of a single line string for `preConfigure` alone, 2 of which are in the docs
