@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/rasdaemon: init with 0.6.7
-Date: Sun, 22 Aug 2021 16:50:49 +0000
-Message-ID: <85039.rc693528370@nixpkgs.nixlore.dev>
-In-Reply-To: <85039.patch.4392ff76c7ad@nixpkgs.nixlore.dev>
-References: <85039@nixpkgs.nixlore.dev> <85039.patch.4392ff76c7ad@nixpkgs.nixlore.dev>
+Date: Sun, 22 Aug 2021 16:51:21 +0000
+Message-ID: <85039.rc693528460@nixpkgs.nixlore.dev>
+In-Reply-To: <85039.patch.7af4a4050ac2@nixpkgs.nixlore.dev>
+References: <85039@nixpkgs.nixlore.dev> <85039.patch.7af4a4050ac2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r693528370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r693528460
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/rasdaemon/default.nix b/pkgs/os-specific/linux/rasdaemon/default.nix
-> @@ -0,0 +1,111 @@
+> diff --git a/pkgs/os-specific/linux/error-inject/default.nix b/pkgs/os-specific/linux/error-inject/default.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +    coreutils
-> +    glibcLocales
-> +    hwdata
-> +    kmod
-> +    sqlite
-> +    (perl.withPackages (ps: with ps; [ DBI DBDSQLite ]))
-> +  ]
-> +  ++ lib.optionals (!stdenv.isAarch64) [ dmidecode ];
+> +      platforms = platforms.linux;
+> +      maintainers = [ maintainers.evils ];
+> +    };
+> +  };
+> +
+> +  aer-inject = stdenv.mkDerivation rec {
+> +    pname = "aer-inject";
+> +    version = "9bd5e2c";
 
-```suggestion
-  ] ++ lib.optionals (!stdenv.isAarch64) [ dmidecode ];
-```
+Please never use short shas. This needs to use the long sha and the unstable-XXXX-XX-XX version format.
