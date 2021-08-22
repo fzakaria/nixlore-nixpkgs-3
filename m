@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Streamline DPI settings
-Date: Fri, 20 Aug 2021 17:41:24 +0000
-Message-ID: <25892.merged.1629481284@nixpkgs.nixlore.dev>
-In-Reply-To: <25892@nixpkgs.nixlore.dev>
-References: <25892@nixpkgs.nixlore.dev>
+Subject: Re: Customizing vim breaks gvim and xxd symlinks
+Date: Sun, 22 Aug 2021 00:43:14 +0000
+Message-ID: <25970.c903194552@nixpkgs.nixlore.dev>
+In-Reply-To: <25970@nixpkgs.nixlore.dev>
+References: <25970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25892
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25970#issuecomment-903194552
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3efbe3863aba9bbb49d1f0163d2665b44c125a01.
+I'm pretty sure the way to fix this is to pass `wrapGui = true`: https://github.com/NixOS/nixpkgs/blob/1c145df9ae6f06d96e1e3127011ec3513b09dd3e/pkgs/misc/vim-plugins/vim-utils.nix#L438 (though I have only tested with home-manager's home.packages, not environment.systemPackages, so there could be some difference).
