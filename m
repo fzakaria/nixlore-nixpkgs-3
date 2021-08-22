@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide regulatory.db info via /lib/firmware when supported
-Date: Tue, 27 Jul 2021 16:43:57 +0000
-Message-ID: <57053.closed.1627404237@nixpkgs.nixlore.dev>
-In-Reply-To: <57053@nixpkgs.nixlore.dev>
-References: <57053@nixpkgs.nixlore.dev>
+Subject: Re: replacement of openssl with libressl with a overlay results in evaluation failures
+Date: Sun, 22 Aug 2021 17:27:24 +0000
+Message-ID: <56994.c903302611@nixpkgs.nixlore.dev>
+In-Reply-To: <56994@nixpkgs.nixlore.dev>
+References: <56994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57053
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56994#issuecomment-903302611
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
