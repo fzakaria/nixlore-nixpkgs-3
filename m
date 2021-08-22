@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perlPackages.ModuleBuild (a dependency of git) fails to cross-compile
-Date: Wed, 21 Jul 2021 14:24:21 +0000
-Message-ID: <66741.c884232089@nixpkgs.nixlore.dev>
-In-Reply-To: <66741@nixpkgs.nixlore.dev>
-References: <66741@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser on ubuntu core dump
+Date: Sun, 22 Aug 2021 17:27:24 +0000
+Message-ID: <66755.c903302612@nixpkgs.nixlore.dev>
+In-Reply-To: <66755@nixpkgs.nixlore.dev>
+References: <66755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66741#issuecomment-884232089
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66755#issuecomment-903302612
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ModuleBuild` still fails to cross-compile, but Perl support is git is now disabled when cross-compiling.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
