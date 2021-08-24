@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/languagetool-http: added services.languageToolHttp option
-Date: Sat, 14 Aug 2021 10:30:07 +0000
-Message-ID: <84115.c898876642@nixpkgs.nixlore.dev>
-In-Reply-To: <84115@nixpkgs.nixlore.dev>
-References: <84115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ly: 0.2.1 -> 0.5.0
+Date: Tue, 24 Aug 2021 13:24:13 +0000
+Message-ID: <84408.c904639579@nixpkgs.nixlore.dev>
+In-Reply-To: <84408@nixpkgs.nixlore.dev>
+References: <84408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84115#issuecomment-898876642
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84408#issuecomment-904639579
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/574
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
