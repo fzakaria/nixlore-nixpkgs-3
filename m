@@ -1,27 +1,17 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Add Crossfire and Deliantra multiplayer RPG servers
-Date: Thu, 26 Aug 2021 12:29:29 +0000
-Message-ID: <66415.rc696581152@nixpkgs.nixlore.dev>
-In-Reply-To: <66415.patch.7221585f89c7@nixpkgs.nixlore.dev>
-References: <66415@nixpkgs.nixlore.dev> <66415.patch.7221585f89c7@nixpkgs.nixlore.dev>
+Date: Thu, 26 Aug 2021 12:30:39 +0000
+Message-ID: <66415.r739388905@nixpkgs.nixlore.dev>
+In-Reply-To: <66415@nixpkgs.nixlore.dev>
+References: <66415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415#discussion_r696581152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415#pullrequestreview-739388905
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/deliantra-server.nix b/nixos/modules/services/games/deliantra-server.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +        ExecStart = "${pkgs.deliantra-server}/bin/deliantra-server";
-> +        Restart = "always";
-> +        User = "deliantra";
-> +        WorkingDirectory = cfg.runtimeDir;
-> +      };
-> +
-> +      preStart = ''
-> +        if [ ! -e ${cfg.runtimeDir}/bookarch ]; then
+Changes requested.
 
-Regarding `preStart`, same question as above.
+Hello! I have left some comments that I hope are helpful. If you want any help on this I'd be happy to chip in. I think this PR is very close to a merge... let's push it past the finish line! :rocket:
