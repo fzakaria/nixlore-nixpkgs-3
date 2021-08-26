@@ -1,17 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "JohannesRudolph" <JohannesRudolph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The generated wpa_supplicant.conf should not be world-readable
-Date: Wed, 18 Aug 2021 08:27:43 +0000
-Message-ID: <87829.c900923463@nixpkgs.nixlore.dev>
-In-Reply-To: <87829@nixpkgs.nixlore.dev>
-References: <87829@nixpkgs.nixlore.dev>
+Subject: Re: firefox-wayland cannot be started if it is already running
+Date: Thu, 26 Aug 2021 11:28:17 +0000
+Message-ID: <87895.c906322377@nixpkgs.nixlore.dev>
+In-Reply-To: <87895@nixpkgs.nixlore.dev>
+References: <87895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87829#issuecomment-900923463
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87895#issuecomment-906322377
+X-GitHub-Login: JohannesRudolph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this works fine for pskRaw, but we'll likely run into escaping issues for the plaintext psk. I'm not sure how to deal with this.
+@Coda-Coda thanks so much for your suggested fix, I can confirm this fixed it for me. 
 
-Using sed and avoiding empty variable expansion should be pretty safe.
+Though this appears to use `pkgs.firefox` instead of `pkgs.firefox-wayland` as a base now? 
+
+Anyhow, I think this issue should be reopened, something's wrong about the firefox-wayland package. I had firefox-wayland installed via configuration.nix and could still observe the original issue as reported by @evils
