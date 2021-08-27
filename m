@@ -1,15 +1,15 @@
 From: "mhuesch" <mhuesch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security.sudo.extraRules doesn't work correctly
-Date: Fri, 27 Aug 2021 15:36:22 +0000
-Message-ID: <58276.c907291286@nixpkgs.nixlore.dev>
-In-Reply-To: <58276@nixpkgs.nixlore.dev>
-References: <58276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security: don't use sudo.extraRules for wheel rule
+Date: Fri, 27 Aug 2021 15:39:18 +0000
+Message-ID: <58396.c907293082@nixpkgs.nixlore.dev>
+In-Reply-To: <58396@nixpkgs.nixlore.dev>
+References: <58396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58276#issuecomment-907291286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58396#issuecomment-907293082
 X-GitHub-Login: mhuesch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me
+hi, is there some way I can help get this across the finish line?
