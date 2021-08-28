@@ -1,34 +1,19 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "zicklag" <zicklag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libGL not working on non-NixOS (without setting up)
-Date: Sat, 28 Aug 2021 18:59:45 +0000
-Message-ID: <9415.c907673686@nixpkgs.nixlore.dev>
+Date: Sat, 28 Aug 2021 19:02:03 +0000
+Message-ID: <9415.c907674050@nixpkgs.nixlore.dev>
 In-Reply-To: <9415@nixpkgs.nixlore.dev>
 References: <9415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-907673686
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-907674050
+X-GitHub-Login: zicklag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapper tool linked earlier is a pretty good solution imo.
+> The wrapper tool linked earlier is a pretty good solution imo.
 
-On Sat, 28 Aug 2021, 7:27 pm Ignacio Tartavull, ***@***.***>
-wrote:
+While the wrapper tool did work well for _running_ a program, it didn't work well when I wanted to build a program of mine that I wanted to be able to run _without_ the wrapper on a non-Nix computer.
 
-> Any progress on fixing this?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-907669164>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAGRJXGEWCAXE4BZKALQBTDT7ES7PANCNFSM4BOCVYNA>
-> .
-> Triage notifications on the go with GitHub Mobile for iOS
-> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
-> or Android
-> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>.
->
->
+So essentially it works if you only want to use the built program yourself. Not for allowing you to make a reproducible build environment for a GL program that you can distribute to other people.
