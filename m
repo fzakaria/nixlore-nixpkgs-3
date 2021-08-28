@@ -1,19 +1,15 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: test full disk encryption with both luks formats
-Date: Sat, 28 Aug 2021 11:37:56 +0000
-Message-ID: <85154.c907614114@nixpkgs.nixlore.dev>
-In-Reply-To: <85154@nixpkgs.nixlore.dev>
-References: <85154@nixpkgs.nixlore.dev>
+Subject: Re: makeWrapper --add-flags only prepends flags
+Date: Sat, 28 Aug 2021 15:26:37 +0000
+Message-ID: <85510.c907641826@nixpkgs.nixlore.dev>
+In-Reply-To: <85510@nixpkgs.nixlore.dev>
+References: <85510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85154#issuecomment-907614114
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85510#issuecomment-907641826
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Still a thing.
-> 
-> Is this ready yet? It is still marked as WIP.
-
-It is fine but I still want to try splitting the installer tests into more manageable chunks instead of current all-in-one file.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
