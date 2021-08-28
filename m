@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch to systemd-networkd
-Date: Wed, 25 Aug 2021 14:44:33 +0000
-Message-ID: <10001.c905565386@nixpkgs.nixlore.dev>
-In-Reply-To: <10001@nixpkgs.nixlore.dev>
-References: <10001@nixpkgs.nixlore.dev>
+Subject: Re: Valid profile names for nixos-rebuild?
+Date: Sat, 28 Aug 2021 15:26:43 +0000
+Message-ID: <9800.c907641841@nixpkgs.nixlore.dev>
+In-Reply-To: <9800@nixpkgs.nixlore.dev>
+References: <9800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10001#issuecomment-905565386
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9800#issuecomment-907641841
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `networking.*` options predate networkd. And the fact that these options exist is what allows us to switch to different networking implementations without invalidating every configuration.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
