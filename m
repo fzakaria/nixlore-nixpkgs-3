@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scons: Fix a wrapping issue which overrides your PATH
-Date: Sun, 15 Aug 2021 13:38:10 +0000
-Message-ID: <61213.closed.1629034690@nixpkgs.nixlore.dev>
-In-Reply-To: <61213@nixpkgs.nixlore.dev>
-References: <61213@nixpkgs.nixlore.dev>
+Subject: Re: expose fetchcargo in rustPlatform?
+Date: Mon, 30 Aug 2021 05:40:32 +0000
+Message-ID: <61528.c908045673@nixpkgs.nixlore.dev>
+In-Reply-To: <61528@nixpkgs.nixlore.dev>
+References: <61528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61213
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61528#issuecomment-908045673
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Now exposed as ``rustPlatform.fetchCargoTarball``.
