@@ -1,20 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "TheSirC" <TheSirC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider building unfreeRedistributable Packages
-Date: Wed, 11 Aug 2021 20:48:37 +0000
-Message-ID: <83884.c897141967@nixpkgs.nixlore.dev>
-In-Reply-To: <83884@nixpkgs.nixlore.dev>
-References: <83884@nixpkgs.nixlore.dev>
+Subject: Re: clight module doesn't assert latitude and longitude are set
+Date: Tue, 31 Aug 2021 17:56:17 +0000
+Message-ID: <83923.c909460927@nixpkgs.nixlore.dev>
+In-Reply-To: <83923@nixpkgs.nixlore.dev>
+References: <83923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-897141967
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83923#issuecomment-909460927
+X-GitHub-Login: TheSirC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All Licenses now have a redistributable attr. (See PR above)
-
-The work that remains is:
-
-* [ ] introduce an `allowRedistributable` config option
-* [ ] Allow redist even if unfree in Hydra jobsets
+This is still a problem !
