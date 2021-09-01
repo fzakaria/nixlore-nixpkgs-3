@@ -1,15 +1,15 @@
-From: "sgraf812" <sgraf812@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dbus-daemon expects a user "pulse", but it does not exist
-Date: Wed, 18 Aug 2021 19:19:52 +0000
-Message-ID: <79220.c901367800@nixpkgs.nixlore.dev>
-In-Reply-To: <79220@nixpkgs.nixlore.dev>
-References: <79220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vvvvvv: init at 2.3-git-2020-11-22
+Date: Wed, 01 Sep 2021 21:29:09 +0000
+Message-ID: <79068.c910779939@nixpkgs.nixlore.dev>
+In-Reply-To: <79068@nixpkgs.nixlore.dev>
+References: <79068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79220#issuecomment-901367800
-X-GitHub-Login: sgraf812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79068#issuecomment-910779939
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also seeing this
+2.3.1 is released now
