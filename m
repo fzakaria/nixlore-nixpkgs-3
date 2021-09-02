@@ -1,19 +1,23 @@
-From: "IsmiKin" <IsmiKin@users.noreply.github.com>
+From: "sobi3ch" <sobi3ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Slack crashes on upload
-Date: Wed, 01 Sep 2021 10:29:15 +0000
-Message-ID: <58273.c910151828@nixpkgs.nixlore.dev>
+Date: Thu, 02 Sep 2021 06:52:25 +0000
+Message-ID: <58273.c911277792@nixpkgs.nixlore.dev>
 In-Reply-To: <58273@nixpkgs.nixlore.dev>
 References: <58273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58273#issuecomment-910151828
-X-GitHub-Login: IsmiKin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58273#issuecomment-911277792
+X-GitHub-Login: sobi3ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deleting the cache as @ahmad-elkomey said didn't work for me, however,  doing it through the app it worked, thank you for the tip! :smile: 
+Same problem here
+```
+Snap 4.19.2 64-bit
+Ubuntu 20.04.3 LTS
+```
+..and same solution works like a charm
+> _I stopped slack, removed the cache directory: `~/snap/slack/common/.cache`, and launched slack again. Everything is back to normal._
 
-`Help -> Troubleshooting -> Clear Cache and Restart`
-
-Ubuntu 18.04.5 LTS
+Thanks @ahmad-elkomey
