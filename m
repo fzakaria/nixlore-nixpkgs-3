@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rpc.statd runs as root - it shouldn't
-Date: Tue, 27 Jul 2021 23:12:49 +0000
-Message-ID: <63756.c887893993@nixpkgs.nixlore.dev>
-In-Reply-To: <63756@nixpkgs.nixlore.dev>
-References: <63756@nixpkgs.nixlore.dev>
+Subject: Re: DNS: regular problems again (unknown/captive APs)
+Date: Fri, 03 Sep 2021 01:14:38 +0000
+Message-ID: <63754.c912176113@nixpkgs.nixlore.dev>
+In-Reply-To: <63754@nixpkgs.nixlore.dev>
+References: <63754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63756#issuecomment-887893993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63754#issuecomment-912176113
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
