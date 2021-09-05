@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elfutils-0.176 is broken on musl
-Date: Fri, 27 Aug 2021 06:09:32 +0000
-Message-ID: <68699.closed.1630044572@nixpkgs.nixlore.dev>
-In-Reply-To: <68699@nixpkgs.nixlore.dev>
-References: <68699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] really check requiredKernelConfig
+Date: Sun, 05 Sep 2021 22:57:27 +0000
+Message-ID: <69013.closed.1630882647@nixpkgs.nixlore.dev>
+In-Reply-To: <69013@nixpkgs.nixlore.dev>
+References: <69013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68699
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69013
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
