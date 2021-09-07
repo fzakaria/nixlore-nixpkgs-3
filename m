@@ -1,15 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Report undeclared gio-unix-2.0 upstream
-Date: Sat, 28 Aug 2021 15:26:41 +0000
-Message-ID: <36468.c907641834@nixpkgs.nixlore.dev>
-In-Reply-To: <36468@nixpkgs.nixlore.dev>
-References: <36468@nixpkgs.nixlore.dev>
+Subject: Re: matplotlib fails to install for python27 due to collision
+Date: Tue, 07 Sep 2021 15:04:22 +0000
+Message-ID: <36368.c914387574@nixpkgs.nixlore.dev>
+In-Reply-To: <36368@nixpkgs.nixlore.dev>
+References: <36368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36468#issuecomment-907641834
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36368#issuecomment-914387574
+X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Is it possible to post a simple but complete workaround here? On unstable, I'm doing
+```
+nix-shell -p 'python2.withPackages (p: [p.matplotlib])'
+```
+and it fails with collisions. Where do I put `ignoreCollisions = true` to make it work?
