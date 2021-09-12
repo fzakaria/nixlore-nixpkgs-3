@@ -1,15 +1,15 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Add Crossfire and Deliantra multiplayer RPG servers
-Date: Thu, 02 Sep 2021 02:39:58 +0000
-Message-ID: <66415.c911064795@nixpkgs.nixlore.dev>
+Date: Sun, 12 Sep 2021 20:13:02 +0000
+Message-ID: <66415.merged.1631477582@nixpkgs.nixlore.dev>
 In-Reply-To: <66415@nixpkgs.nixlore.dev>
 References: <66415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415#issuecomment-911064795
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-False alarm; my old overlays from before I added crossfire/deliantra to nixpkgs were interacting badly with the version in my local nixpkgs checkout.
+Merged into master as e4b50b4821027c85fd7d2f559adad18a637e1a3a.
