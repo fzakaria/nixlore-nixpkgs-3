@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add pkgs.overrideWithScope
-Date: Mon, 06 Sep 2021 18:24:41 +0000
-Message-ID: <44196.c913802664@nixpkgs.nixlore.dev>
-In-Reply-To: <44196@nixpkgs.nixlore.dev>
-References: <44196@nixpkgs.nixlore.dev>
+Subject: Re: X11 crash at end of nixos-rebuild switch --upgrade
+Date: Mon, 13 Sep 2021 19:02:40 +0000
+Message-ID: <44344.c918488194@nixpkgs.nixlore.dev>
+In-Reply-To: <44344@nixpkgs.nixlore.dev>
+References: <44344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44196#issuecomment-913802664
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44344#issuecomment-918488194
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I believe this was fixed by #70357, #71065, and #100569.
