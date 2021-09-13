@@ -1,17 +1,15 @@
-From: "TheOddler" <TheOddler@users.noreply.github.com>
+From: "zdhamasha" <zdhamasha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: gamehub
-Date: Sun, 12 Sep 2021 07:38:53 +0000
-Message-ID: <58189.c917576821@nixpkgs.nixlore.dev>
-In-Reply-To: <58189@nixpkgs.nixlore.dev>
-References: <58189@nixpkgs.nixlore.dev>
+Subject: Re: Slack crashes on upload
+Date: Mon, 13 Sep 2021 07:17:14 +0000
+Message-ID: <58273.c917909985@nixpkgs.nixlore.dev>
+In-Reply-To: <58273@nixpkgs.nixlore.dev>
+References: <58273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58189#issuecomment-917576821
-X-GitHub-Login: TheOddler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58273#issuecomment-917909985
+X-GitHub-Login: zdhamasha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is a PR open at #99957
-
-The PR has sadly been closed :(
+same issue here
