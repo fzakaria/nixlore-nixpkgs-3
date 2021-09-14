@@ -1,22 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] substitute: init at 0
-Date: Sat, 11 Sep 2021 22:02:24 +0000
-Message-ID: <73712.rc706696584@nixpkgs.nixlore.dev>
-In-Reply-To: <73712.rc706695183@nixpkgs.nixlore.dev>
-References: <73712@nixpkgs.nixlore.dev> <73712.rc706695183@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mycroft-core,mycroft-gui
+Date: Tue, 14 Sep 2021 06:59:58 +0000
+Message-ID: <73769.c918866510@nixpkgs.nixlore.dev>
+In-Reply-To: <73769@nixpkgs.nixlore.dev>
+References: <73769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73712#discussion_r706696584
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73769#issuecomment-918866510
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -420,6 +420,8 @@ in
->  
->    srcOnly = args: callPackage ../build-support/src-only args;
->  
-> +  substitute = callPackage ../build-support/substitute/substitute.nix { };
-
-ah, didn't catch that. I can just push a quick fix if you don't mind a direct push
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
