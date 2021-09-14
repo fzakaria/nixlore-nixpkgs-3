@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/dconf: Allow creating custom databases
-Date: Fri, 10 Sep 2021 23:18:43 +0000
-Message-ID: <54150.c917268515@nixpkgs.nixlore.dev>
+Date: Tue, 14 Sep 2021 07:04:08 +0000
+Message-ID: <54150.c918869206@nixpkgs.nixlore.dev>
 In-Reply-To: <54150@nixpkgs.nixlore.dev>
 References: <54150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54150#issuecomment-917268515
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54150#issuecomment-918869206
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/manage-dconf-via-keyfiles/15010/1
