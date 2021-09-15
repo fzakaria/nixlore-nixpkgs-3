@@ -1,15 +1,15 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "tmm1" <tmm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (ZSH?) JAVA_HOME isn't set correctly when installed to the system profile
-Date: Fri, 16 Jul 2021 11:47:33 +0000
-Message-ID: <13653.c881388431@nixpkgs.nixlore.dev>
-In-Reply-To: <13653@nixpkgs.nixlore.dev>
-References: <13653@nixpkgs.nixlore.dev>
+Subject: Re: s3cmd: module python-magic is not available
+Date: Wed, 15 Sep 2021 17:18:44 +0000
+Message-ID: <13612.c920214925@nixpkgs.nixlore.dev>
+In-Reply-To: <13612@nixpkgs.nixlore.dev>
+References: <13612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13653#issuecomment-881388431
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13612#issuecomment-920214925
+X-GitHub-Login: tmm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xpe Oops, I assumed a new user trying to understand the code... For a new user trying to configure NixOS, they'd want to put `programs.java.enable = true;` in `/etc/nixos/configuration.nix`
+Is it possible to silence this warning if I don't care about magic?
