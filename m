@@ -1,17 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: provide nss modules globally instead of hacking them with nscd
-Date: Thu, 16 Sep 2021 18:06:05 +0000
-Message-ID: <55276.c921123648@nixpkgs.nixlore.dev>
+Date: Fri, 17 Sep 2021 14:04:04 +0000
+Message-ID: <55276.c921823290@nixpkgs.nixlore.dev>
 In-Reply-To: <55276@nixpkgs.nixlore.dev>
 References: <55276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55276#issuecomment-921123648
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55276#issuecomment-921823290
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As can be seen in https://github.com/NixOS/nixpkgs/issues/135888, nscd seems to do some caching (at least recently), and doesn't just proxy requests through, so it might make sense to get rid of nscd, and try a path as outlined in https://github.com/NixOS/nixpkgs/issues/55276#issuecomment-735465873.
+> So what you're saying is if we'd patch glibc to also discover other nss modules from a "mutable" `/run/glibc-nss-modules/` (or similar), like we have for opengl drivers, even if built with another glibc version, the `dlsym` abstraction should be stable enough?
+> 
+> I'm no fan of just adding it into `LD_LIBRARY_PATH` globally, as this won't necessarily update for all new processes.
 
-I did a quick hack on this some months ago, but got stuck somewhere. I'll try to resurrect and push it somewhere.
+A profile in the `/nix/var/nix/profiles/system` could be nicer as it might better to integrate with unprivileged nix on non-nixos systems. Maybe we should even do the same with opengl.
