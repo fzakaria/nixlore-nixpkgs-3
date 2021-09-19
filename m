@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: provide nss modules globally instead of hacking them with nscd
-Date: Sat, 18 Sep 2021 13:17:31 +0000
-Message-ID: <55276.c922275365@nixpkgs.nixlore.dev>
+Date: Sun, 19 Sep 2021 09:32:15 +0000
+Message-ID: <55276.c922443769@nixpkgs.nixlore.dev>
 In-Reply-To: <55276@nixpkgs.nixlore.dev>
 References: <55276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55276#issuecomment-922275365
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55276#issuecomment-922443769
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A profile in the /nix/var/nix/profiles/system could be nicer as it might better to integrate with unprivileged nix on non-nixos systems. Maybe we should even do the same with opengl.
-
-I don't think this applies to non-NixOS a lot - I'd assume we want to stick with the distros NSS modules and `nsswitch.conf` there, like we do with fontconfig, too.
-
-I would find it very confusing if `nix-env -iA systemd` on non-NixOS would suddenly cause nix-built applications to use another NSS module.
+I don't think nss modules from a different distro would work at all same reason, unless one uses LD_LIBRARY_PATH, which causes different issues. On the other hand having a path in the nix store would allow to building something similar like https://github.com/guibou/nixGL without root permissions. This would be always explicit however if there is nothing that creates `/nix/var/nix/profiles/system` than it would not be used. The same logic also applies to `/run/glibc-nss-modules/` btw except that one needs to own an additional directory.
