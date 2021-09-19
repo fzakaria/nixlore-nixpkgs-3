@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replacement of openssl with libressl with a overlay results in infinite recursion
-Date: Sun, 22 Aug 2021 17:27:19 +0000
-Message-ID: <62589.c903302597@nixpkgs.nixlore.dev>
-In-Reply-To: <62589@nixpkgs.nixlore.dev>
-References: <62589@nixpkgs.nixlore.dev>
+Subject: Re: Restoring OpenCL support in Mesa
+Date: Sun, 19 Sep 2021 05:21:16 +0000
+Message-ID: <62933.c922417277@nixpkgs.nixlore.dev>
+In-Reply-To: <62933@nixpkgs.nixlore.dev>
+References: <62933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62589#issuecomment-903302597
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62933#issuecomment-922417277
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+OpenCL support in Mesa was restored in #136402.
