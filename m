@@ -1,16 +1,15 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] acme-dns: init at 0.8
-Date: Thu, 26 Aug 2021 12:18:18 +0000
-Message-ID: <83474.c906357116@nixpkgs.nixlore.dev>
-In-Reply-To: <83474@nixpkgs.nixlore.dev>
-References: <83474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {caddy2,h2o}: use hash of path as ETag in Nix store
+Date: Sun, 19 Sep 2021 01:23:45 +0000
+Message-ID: <83111.c922398175@nixpkgs.nixlore.dev>
+In-Reply-To: <83111@nixpkgs.nixlore.dev>
+References: <83111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83474#issuecomment-906357116
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83111#issuecomment-922398175
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy 
-What's the current state on this? Do you need someone to give you a hand to finish this up?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
