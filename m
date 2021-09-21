@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: bootstrap from source
-Date: Sun, 05 Sep 2021 15:44:29 +0000
-Message-ID: <85542.c913178377@nixpkgs.nixlore.dev>
-In-Reply-To: <85542@nixpkgs.nixlore.dev>
-References: <85542@nixpkgs.nixlore.dev>
+Subject: Re: Cannot override options with type of `attrs`
+Date: Tue, 21 Sep 2021 19:25:18 +0000
+Message-ID: <85508.c924315065@nixpkgs.nixlore.dev>
+In-Reply-To: <85508@nixpkgs.nixlore.dev>
+References: <85508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85542#issuecomment-913178377
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85508#issuecomment-924315065
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still don't see the problem of just adding this as a *separate* way of building rust, with the goal using it to create the bootstrap binaries. That doesn't wreck rebuild critical path length. What's the problem then?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
