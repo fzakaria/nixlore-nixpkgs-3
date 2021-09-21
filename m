@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP agda: Add libraries semi-automatically from package-index
-Date: Mon, 30 Aug 2021 09:41:17 +0000
-Message-ID: <87903.c908198801@nixpkgs.nixlore.dev>
-In-Reply-To: <87903@nixpkgs.nixlore.dev>
-References: <87903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] htmlbeautifier: init at 1.3.1
+Date: Tue, 21 Sep 2021 19:24:44 +0000
+Message-ID: <87928.c924314653@nixpkgs.nixlore.dev>
+In-Reply-To: <87928@nixpkgs.nixlore.dev>
+References: <87928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87903#issuecomment-908198801
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87928#issuecomment-924314653
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, to make this work I have to make an update script.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
