@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.03] rstudio is broken
-Date: Thu, 16 Sep 2021 13:06:14 +0000
-Message-ID: <85921.c920883775@nixpkgs.nixlore.dev>
-In-Reply-To: <85921@nixpkgs.nixlore.dev>
-References: <85921@nixpkgs.nixlore.dev>
+Subject: Re: ACME renewals fail due to DNS being unavailable during switch
+Date: Tue, 21 Sep 2021 19:25:24 +0000
+Message-ID: <85794.c924315146@nixpkgs.nixlore.dev>
+In-Reply-To: <85794@nixpkgs.nixlore.dev>
+References: <85794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85921#issuecomment-920883775
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85794#issuecomment-924315146
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Dettorer the non-nixos issue is probably because opengl doesn't work on non-nixos without using a wrapper such as https://github.com/guibou/nixGL
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
