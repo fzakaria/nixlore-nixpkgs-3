@@ -1,15 +1,15 @@
-From: "mpoquet" <mpoquet@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packageOverrides not applied to replaceStdenv's argument. Breaks ccacheStdenv
-Date: Tue, 21 Sep 2021 15:13:03 +0000
-Message-ID: <62121.c924085730@nixpkgs.nixlore.dev>
-In-Reply-To: <62121@nixpkgs.nixlore.dev>
-References: <62121@nixpkgs.nixlore.dev>
+Subject: Re: NixOS tests waitForUnit does not handle oneshots
+Date: Thu, 23 Sep 2021 10:50:15 +0000
+Message-ID: <62155.c925701938@nixpkgs.nixlore.dev>
+In-Reply-To: <62155@nixpkgs.nixlore.dev>
+References: <62155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62121#issuecomment-924085730
-X-GitHub-Login: mpoquet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62155#issuecomment-925701938
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still interested too.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
