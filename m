@@ -1,15 +1,16 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: refactor pnames and derivations headers
-Date: Fri, 10 Sep 2021 23:21:01 +0000
-Message-ID: <86430.closed.1631316061@nixpkgs.nixlore.dev>
-In-Reply-To: <86430@nixpkgs.nixlore.dev>
-References: <86430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bront_fonts: init at 2015-06-28
+Date: Thu, 23 Sep 2021 17:21:42 +0000
+Message-ID: <86450.c926008679@nixpkgs.nixlore.dev>
+In-Reply-To: <86450@nixpkgs.nixlore.dev>
+References: <86450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86430
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86450#issuecomment-926008679
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sry all, got totally off my radar 🙈 
+Thanks for the suggestion @Lassulus and @ryantm
