@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Log stage-{1,2} output to secondary consoles
-Date: Wed, 21 Jul 2021 00:12:13 +0000
-Message-ID: <42255.c883786918@nixpkgs.nixlore.dev>
-In-Reply-To: <42255@nixpkgs.nixlore.dev>
-References: <42255@nixpkgs.nixlore.dev>
+Subject: Re: sign bootloader to make it compatible with UEFI secure boot?
+Date: Fri, 24 Sep 2021 14:49:02 +0000
+Message-ID: <42127.c926687684@nixpkgs.nixlore.dev>
+In-Reply-To: <42127@nixpkgs.nixlore.dev>
+References: <42127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42255#issuecomment-883786918
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-926687684
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+For future reference, since I will almost certainly come back here to check for the latest state again, #53901 was ultimately rejected, with @grahamc stating that he would share a counter proposal when it's ready.
+
+In the mean time, I don't think there is currently another proposal.
