@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The switch-to-configuration.pl logic is hard to follow and not really documented
-Date: Thu, 23 Sep 2021 10:50:21 +0000
-Message-ID: <24409.c925701995@nixpkgs.nixlore.dev>
-In-Reply-To: <24409@nixpkgs.nixlore.dev>
-References: <24409@nixpkgs.nixlore.dev>
+Subject: Re: Provide options for storing secrets outside the Nix store
+Date: Fri, 24 Sep 2021 06:59:00 +0000
+Message-ID: <24288.c926392668@nixpkgs.nixlore.dev>
+In-Reply-To: <24288@nixpkgs.nixlore.dev>
+References: <24288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24409#issuecomment-925701995
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24288#issuecomment-926392668
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I'm trying to fix wpa_supplicant (`networking.wireless`) in #134618. Could anyone help by reviewing it?
