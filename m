@@ -1,17 +1,17 @@
-From: "seghers" <seghers@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] live555: 2018.02.28 -> 2018.10.17
-Date: Wed, 08 Sep 2021 14:36:59 +0000
-Message-ID: <48825.c915296186@nixpkgs.nixlore.dev>
-In-Reply-To: <48825@nixpkgs.nixlore.dev>
-References: <48825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] weblate: init at 3.2.1
+Date: Fri, 24 Sep 2021 14:50:08 +0000
+Message-ID: <48726.c926688474@nixpkgs.nixlore.dev>
+In-Reply-To: <48726@nixpkgs.nixlore.dev>
+References: <48726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48825#issuecomment-915296186
-X-GitHub-Login: seghers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48726#issuecomment-926688474
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it's more important to get vlc working on aarch64 than have live555 support. If somebody cares a lot, we can always reintroduce live555 support.
+I'm currently writing a Weblate module and package [here](https://github.com/ngi-nix/weblate) as part of the Summer of Nix.
 
-@peterhoeg I'd like to use rtsp on rpi4. How could I reintroduce live555 support for aarch64?
+The goal is to bring this into Nixpkgs in the next few weeks.
