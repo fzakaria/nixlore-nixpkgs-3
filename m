@@ -1,15 +1,15 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "garrison" <garrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vvvvvv: init at 2.3-git-2020-11-22
-Date: Sat, 11 Sep 2021 22:56:58 +0000
-Message-ID: <79068.c917497959@nixpkgs.nixlore.dev>
-In-Reply-To: <79068@nixpkgs.nixlore.dev>
-References: <79068@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Sandstorm.io
+Date: Fri, 24 Sep 2021 00:36:56 +0000
+Message-ID: <79204.c926260742@nixpkgs.nixlore.dev>
+In-Reply-To: <79204@nixpkgs.nixlore.dev>
+References: <79204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79068#issuecomment-917497959
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79204#issuecomment-926260742
+X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just saw this. I plan to work on this
+@zenhack and I have achieved a working build of ekam at https://github.com/zenhack/ekam-nix.  There's still a bit of work to do before adding it to nixpkgs, but at least it builds now.
