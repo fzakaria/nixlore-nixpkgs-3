@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Removes zfs from only the "new_kernel" installer variants
-Date: Thu, 23 Sep 2021 20:12:23 +0000
-Message-ID: <59863.c926120191@nixpkgs.nixlore.dev>
-In-Reply-To: <59863@nixpkgs.nixlore.dev>
-References: <59863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] SWT reproducibility
+Date: Sat, 25 Sep 2021 16:46:32 +0000
+Message-ID: <59999.rc716069814@nixpkgs.nixlore.dev>
+In-Reply-To: <59999.patch.a1ed62e586a5@nixpkgs.nixlore.dev>
+References: <59999@nixpkgs.nixlore.dev> <59999.patch.a1ed62e586a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59863#issuecomment-926120191
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59999#discussion_r716069814
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -150,6 +150,12 @@ with pkgs;
+>  
+>    appindicator-sharp = callPackage ../development/libraries/appindicator-sharp { };
+>  
+> +  canonicalize-jar = callPackage ../build-support/java/canonicalize-jar.nix { };
+> +  canonicalize-jars-hook = makeSetupHook {
 
-https://discourse.nixos.org/t/package-zfs-kernel-2-0-5-5-14-5-is-marked-as-broken-refusing-to-evaluate/15139/11
+Maybe the commit that adds these hook and script should use them in `pkgs/build-support/release/functions.sh` somehow? I dislike that we have such code duplication.
