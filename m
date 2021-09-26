@@ -1,15 +1,17 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sign bootloader to make it compatible with UEFI secure boot?
-Date: Sun, 26 Sep 2021 06:59:09 +0000
-Message-ID: <42127.c927246290@nixpkgs.nixlore.dev>
-In-Reply-To: <42127@nixpkgs.nixlore.dev>
-References: <42127@nixpkgs.nixlore.dev>
+Subject: Re: NixOS setuid wrapper prevent running sudo in user namespace
+Date: Sun, 26 Sep 2021 17:08:26 +0000
+Message-ID: <42117.c927338582@nixpkgs.nixlore.dev>
+In-Reply-To: <42117@nixpkgs.nixlore.dev>
+References: <42117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-927246290
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-927338582
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lennart Poettering recently wrote  [Authenticated Boot and Disk Encryption on Linux](http://0pointer.net/blog/authenticated-boot-and-disk-encryption-on-linux.html) from the systemd perspective, which also touches how the boot process should be signed and verified.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/build-a-yocto-rootfs-inside-nix/2643/28
