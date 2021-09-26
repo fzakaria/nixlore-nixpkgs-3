@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: changing part of a declarative container restarts the whole container
-Date: Thu, 16 Sep 2021 20:49:10 +0000
-Message-ID: <82217.c921234647@nixpkgs.nixlore.dev>
-In-Reply-To: <82217@nixpkgs.nixlore.dev>
-References: <82217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-containers can depend on arbitrary systemd services
+Date: Sun, 26 Sep 2021 18:15:29 +0000
+Message-ID: <82102.c927347826@nixpkgs.nixlore.dev>
+In-Reply-To: <82102@nixpkgs.nixlore.dev>
+References: <82102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82217#issuecomment-921234647
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82102#issuecomment-927347826
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it does :) I have a prototype where `switch-to-configuration.pl` actually checks what has changed in a nspawn-unit and decides whether a reload (i.e. a `switch-to-configuration` inside the container) is sufficient or a reboot is necessary (e.g. if bind-mounts have changed).
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
