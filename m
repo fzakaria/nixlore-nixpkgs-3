@@ -1,22 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dylanowen" <dylanowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/xserver: add option to install custom xkb layouts
-Date: Sun, 26 Sep 2021 08:08:35 +0000
-Message-ID: <47764.c927255491@nixpkgs.nixlore.dev>
+Date: Sun, 26 Sep 2021 23:12:41 +0000
+Message-ID: <47764.c927389224@nixpkgs.nixlore.dev>
 In-Reply-To: <47764@nixpkgs.nixlore.dev>
 References: <47764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#issuecomment-927255491
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#issuecomment-927389224
+X-GitHub-Login: dylanowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know how `types` files work, is it always necessary to update `types/complete` after a new one is added?
-I see there are a number of types files that are not references by `types/complete`.
-
-Anyway, If you need to replace an existing file in xkb, you could try to define another layout like:
-```
-extraLayouts.complete.typesFile = ...;
-```
-This should override `types/complete`. Otherwise, you have to extend the script in `pkgs/servers/x11/xorg/overrides.nix:483`.
+@rnhmjoj Thanks for the quick response. After looking at your comment I did some more research and I think your work on the rules file should cover what I was imagining. I'll give it a try when I'm back to a computer.
