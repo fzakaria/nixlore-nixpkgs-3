@@ -1,16 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS setuid wrapper prevent running sudo in user namespace
-Date: Sun, 26 Sep 2021 18:04:13 +0000
-Message-ID: <42117.c927346155@nixpkgs.nixlore.dev>
-In-Reply-To: <42117@nixpkgs.nixlore.dev>
-References: <42117@nixpkgs.nixlore.dev>
+Subject: Re: sign bootloader to make it compatible with UEFI secure boot?
+Date: Sun, 26 Sep 2021 21:31:20 +0000
+Message-ID: <42127.c927375005@nixpkgs.nixlore.dev>
+In-Reply-To: <42127@nixpkgs.nixlore.dev>
+References: <42127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-927346155
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-927375005
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer: Might be related:
-Was bitten by this when attempting to deploy a script that used sudo alongside with its dependency using [nix-bundle](https://github.com/matthewbauer/nix-bundle). Found no way to make `sudo` available to the bundled script. Only workaround I found was to adapt my script so that `sudo` is not required (root access already available) and requiring my client to invoke the bundle using sudo (external to the bundle).
+> Every single component of the boot process and OS needs to be authenticated, i.e. all of shim (done), boot loader (done), kernel (done), initrd (missing so far), OS binary resources (missing so far), OS configuration and state (missing so far), the user's home (missing so far).
+
+Authentication of OS binary resources and OS configuration/state would be an ideal use-case for Nix since all our paths are read-only and could therefore be covered by fsverity: https://github.com/NixOS/nix/issues/4917
