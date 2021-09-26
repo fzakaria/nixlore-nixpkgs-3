@@ -1,17 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: sign bootloader to make it compatible with UEFI secure boot?
-Date: Sun, 26 Sep 2021 21:31:20 +0000
-Message-ID: <42127.c927375005@nixpkgs.nixlore.dev>
+Date: Sun, 26 Sep 2021 22:06:45 +0000
+Message-ID: <42127.c927380101@nixpkgs.nixlore.dev>
 In-Reply-To: <42127@nixpkgs.nixlore.dev>
 References: <42127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-927375005
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-927380101
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Every single component of the boot process and OS needs to be authenticated, i.e. all of shim (done), boot loader (done), kernel (done), initrd (missing so far), OS binary resources (missing so far), OS configuration and state (missing so far), the user's home (missing so far).
+I think we're also uniquely in a good position to make initrd signing happen without the suggested modular approach. This is all a fair bit of work though (inspiring as it is), and requires booting with systemd which we also still don't do after several years of drafts from various people (latest, most likely one being #120015).
 
-Authentication of OS binary resources and OS configuration/state would be an ideal use-case for Nix since all our paths are read-only and could therefore be covered by fsverity: https://github.com/NixOS/nix/issues/4917
+We should probably keep discussion on the issue at hand, which is just implementing signed boot at all. Some separate issues to support each of the features drafted in that blog post with an overall tracking issue likely makes more sense.
+
+This issue *is* the first step of that big plan, it'd just be a shame if we still couldn't use secure boot at all in 3 years because we're too busy implementing some cutting edge initrd module system :)
