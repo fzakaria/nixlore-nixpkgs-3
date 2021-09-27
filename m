@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: btcpay
-Date: Sun, 26 Sep 2021 21:09:32 +0000
-Message-ID: <64330.closed.1632690572@nixpkgs.nixlore.dev>
-In-Reply-To: <64330@nixpkgs.nixlore.dev>
-References: <64330@nixpkgs.nixlore.dev>
+Subject: Re: django.gis: cannot use GDAL in python project
+Date: Mon, 27 Sep 2021 10:02:34 +0000
+Message-ID: <64451.c927714508@nixpkgs.nixlore.dev>
+In-Reply-To: <64451@nixpkgs.nixlore.dev>
+References: <64451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64330
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64451#issuecomment-927714508
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Nope,still needed
