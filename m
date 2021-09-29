@@ -1,15 +1,17 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X11 crash at end of nixos-rebuild switch --upgrade
-Date: Mon, 13 Sep 2021 19:02:40 +0000
-Message-ID: <44344.closed.1631559760@nixpkgs.nixlore.dev>
-In-Reply-To: <44344@nixpkgs.nixlore.dev>
-References: <44344@nixpkgs.nixlore.dev>
+Subject: Re: Amdgpu driver with newest kernel has no display at all
+Date: Wed, 29 Sep 2021 22:37:26 +0000
+Message-ID: <44183.c930596131@nixpkgs.nixlore.dev>
+In-Reply-To: <44183@nixpkgs.nixlore.dev>
+References: <44183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44344
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-930596131
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/amd-gpu-next-to-an-nvidia-one-no-video-output-from-the-former/15277/1
