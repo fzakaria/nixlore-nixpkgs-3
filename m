@@ -1,13 +1,13 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] iptables: switch from iptables-legacy to iptables-nftables-compat
-Date: Wed, 29 Sep 2021 15:17:50 +0000
-Message-ID: <81172.rc718627326@nixpkgs.nixlore.dev>
+Date: Wed, 29 Sep 2021 15:29:21 +0000
+Message-ID: <81172.rc718638437@nixpkgs.nixlore.dev>
 In-Reply-To: <81172.rc718510103@nixpkgs.nixlore.dev>
 References: <81172@nixpkgs.nixlore.dev> <81172.rc718510103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#discussion_r718627326
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#discussion_r718638437
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,16 +20,7 @@ Content-Transfer-Encoding: 8bit
 > -, withXtables ? false , iptables
 > +, withXtables ? true , iptables
 
-http://git.netfilter.org/nftables/tree/configure.ac#n94
+> it doesn't make sense to link that against the iptables-based-on-nft variant.
 
-```
-AC_ARG_WITH([xtables], [AS_HELP_STRING([--with-xtables],
-            [Use libxtables for iptables interaction])],
-	    [], [with_xtables=no])
-AS_IF([test "x$with_xtables" != xno], [
-PKG_CHECK_MODULES([XTABLES], [xtables >= 1.6.1])
-AC_DEFINE([HAVE_LIBXTABLES], [1], [0])
-])
-AM_CONDITIONAL([BUILD_XTABLES], [test "x$with_xtables" = xyes])
-```
-it doesn't make sense to link that against the iptables-based-on-nft variant.
+I doubt it matters, and I don't want two `iptables` packages in system closure. You should ask upstream if it makes sense or not. I don't really care, as long as it works as expected (and it does, see https://github.com/NixOS/nixpkgs/pull/81172#issuecomment-592927273).
+Do you think Arch and Debian compile nft-compatible AND legacy variants of `iptables` package just to enable this option?
