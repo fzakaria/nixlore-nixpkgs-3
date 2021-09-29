@@ -1,13 +1,13 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] iptables: switch from iptables-legacy to iptables-nftables-compat
-Date: Wed, 29 Sep 2021 13:25:14 +0000
-Message-ID: <81172.rc718510103@nixpkgs.nixlore.dev>
-In-Reply-To: <81172.patch.cf9ac2b544ac@nixpkgs.nixlore.dev>
-References: <81172@nixpkgs.nixlore.dev> <81172.patch.cf9ac2b544ac@nixpkgs.nixlore.dev>
+Date: Wed, 29 Sep 2021 14:29:45 +0000
+Message-ID: <81172.rc718578869@nixpkgs.nixlore.dev>
+In-Reply-To: <81172.rc718510103@nixpkgs.nixlore.dev>
+References: <81172@nixpkgs.nixlore.dev> <81172.rc718510103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#discussion_r718510103
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#discussion_r718578869
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,7 @@ Content-Transfer-Encoding: 8bit
 > -, withXtables ? false , iptables
 > +, withXtables ? true , iptables
 
-I still think this should refer to `iptables-compat` instead based on intuition... was the xtables support of nftables tested? what does it even do?
+`withXtables = false` https://github.com/NixOS/nixpkgs/pull/81172#issuecomment-592500459
+`withXtables = true` https://github.com/NixOS/nixpkgs/pull/81172#issuecomment-592927273
+You should consult upstream for what exactly it does. This is enabled on Arch, I don't see why we shouldn't.
+`iptables-nftables-compat` is an alias and probably should go away.
