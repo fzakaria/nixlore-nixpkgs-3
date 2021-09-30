@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amdgpu driver with newest kernel has no display at all
-Date: Wed, 29 Sep 2021 22:37:26 +0000
-Message-ID: <44183.c930596131@nixpkgs.nixlore.dev>
-In-Reply-To: <44183@nixpkgs.nixlore.dev>
-References: <44183@nixpkgs.nixlore.dev>
+Subject: Re: teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
+Date: Thu, 30 Sep 2021 21:17:07 +0000
+Message-ID: <44307.c931711474@nixpkgs.nixlore.dev>
+In-Reply-To: <44307@nixpkgs.nixlore.dev>
+References: <44307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-930596131
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307#issuecomment-931711474
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/amd-gpu-next-to-an-nvidia-one-no-video-output-from-the-former/15277/1
+See <https://community.teamviewer.com/English/discussion/110576/teamviewerd-service-cant-open-pid-file-var-run-teamviewerd-pid-yet-after-start-no-such-file> for identical bug filed on their forum / bug tracker.
