@@ -1,17 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Do not set DESTDIR in makeFlags
-Date: Tue, 17 Aug 2021 17:39:31 +0000
-Message-ID: <65718.c900501652@nixpkgs.nixlore.dev>
-In-Reply-To: <65718@nixpkgs.nixlore.dev>
-References: <65718@nixpkgs.nixlore.dev>
+Subject: Re: Firefox tries to set itself as a default browser on every run
+Date: Thu, 30 Sep 2021 23:14:54 +0000
+Message-ID: <65679.c931769680@nixpkgs.nixlore.dev>
+In-Reply-To: <65679@nixpkgs.nixlore.dev>
+References: <65679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65718#issuecomment-900501652
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65679#issuecomment-931769680
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we update the nixpkgs manual to include this under the https://nixos.org/manual/nixpkgs/stable/#var-stdenv-makefile section and close this issue?
-
-It would also be a lot more discoverable
+Stupid workaround for lazy home-manager users:
+add `"browser.shell.checkDefaultBrowser" = false;` to `programs.firefox.profiles.<name>.settings`.
