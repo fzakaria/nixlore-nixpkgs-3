@@ -1,15 +1,15 @@
-From: "Leznom-zz" <Leznom-zz@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Needed `/run/nginx` for nginx directory absent in 20.03
-Date: Thu, 30 Sep 2021 14:25:10 +0000
-Message-ID: <85706.c931372062@nixpkgs.nixlore.dev>
-In-Reply-To: <85706@nixpkgs.nixlore.dev>
-References: <85706@nixpkgs.nixlore.dev>
+Subject: Re: Change the order of locale archive search path
+Date: Fri, 01 Oct 2021 23:26:18 +0000
+Message-ID: <85823.c932631803@nixpkgs.nixlore.dev>
+In-Reply-To: <85823@nixpkgs.nixlore.dev>
+References: <85823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85706#issuecomment-931372062
-X-GitHub-Login: Leznom-zz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85823#issuecomment-932631803
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This work?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
