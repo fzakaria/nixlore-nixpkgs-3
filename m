@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscodium: Unable to find pkexec or kdesudo.
-Date: Mon, 20 Sep 2021 22:16:53 +0000
-Message-ID: <76526.closed.1632176213@nixpkgs.nixlore.dev>
-In-Reply-To: <76526@nixpkgs.nixlore.dev>
-References: <76526@nixpkgs.nixlore.dev>
+Subject: Re: package request: Raccoon
+Date: Fri, 01 Oct 2021 23:26:19 +0000
+Message-ID: <76173.c932631804@nixpkgs.nixlore.dev>
+In-Reply-To: <76173@nixpkgs.nixlore.dev>
+References: <76173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76526
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76173#issuecomment-932631804
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
