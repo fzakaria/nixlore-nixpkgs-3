@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kwin_x11 crashes when switching virtual desktop
-Date: Sun, 26 Sep 2021 18:16:17 +0000
-Message-ID: <60312.c927347976@nixpkgs.nixlore.dev>
-In-Reply-To: <60312@nixpkgs.nixlore.dev>
-References: <60312@nixpkgs.nixlore.dev>
+Subject: Re: General problems with environment variable wrappers
+Date: Fri, 01 Oct 2021 23:26:19 +0000
+Message-ID: <60260.c932631806@nixpkgs.nixlore.dev>
+In-Reply-To: <60260@nixpkgs.nixlore.dev>
+References: <60260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60312#issuecomment-927347976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-932631806
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
