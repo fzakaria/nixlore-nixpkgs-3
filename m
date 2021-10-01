@@ -1,56 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] SWT reproducibility
-Date: Thu, 30 Sep 2021 08:31:33 +0000
-Message-ID: <59999.r767538765@nixpkgs.nixlore.dev>
-In-Reply-To: <59999@nixpkgs.nixlore.dev>
-References: <59999@nixpkgs.nixlore.dev>
+Subject: Re: cura: weird non-deterministic corruption of larger meshes
+Date: Fri, 01 Oct 2021 23:26:13 +0000
+Message-ID: <59901.c932631784@nixpkgs.nixlore.dev>
+In-Reply-To: <59901@nixpkgs.nixlore.dev>
+References: <59901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59999#pullrequestreview-767538765
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59901#issuecomment-932631784
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed some dependencies can be cleaned and added:
-
-```diff
-diff --git i/pkgs/development/libraries/java/swt/default.nix w/pkgs/development/libraries/java/swt/default.nix
-index 348af9d255d..f965a1dc3c5 100644
---- i/pkgs/development/libraries/java/swt/default.nix
-+++ w/pkgs/development/libraries/java/swt/default.nix
-@@ -1,6 +1,15 @@
--{ lib, stdenv, fetchzip, pkgsBuildHost
--, atk, glib, gtk2, jdk, libGL, libGLU, libXi, libXt, libXtst, libsoup
--, webkitgtk, xorg
-+{ lib
-+, stdenv
-+, fetchzip
-+, pkgsBuildHost
-+, atk
-+, glib
-+, gtk2
-+, jdk
-+, libGL
-+, libGLU
-+, libXtst
-+, gnome2
- }:
- 
- let
-@@ -56,11 +65,10 @@ in stdenv.mkDerivation rec {
-     jdk
-     libGL
-     libGLU
--    libXi
--    libXt
-     libXtst
--    libsoup
--    webkitgtk
-+    gnome2.gnome_vfs
-+    gnome2.libgnomeui
-+    gnome2.libgnome
-   ];
- 
-   patches = [ ./awt-libs.patch ./gtk-libs.patch ];
-```
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
