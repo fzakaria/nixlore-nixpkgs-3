@@ -1,15 +1,15 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd user-units can't be easily enabled/disabled per user
-Date: Mon, 09 Aug 2021 21:48:25 +0000
-Message-ID: <21460.c895573374@nixpkgs.nixlore.dev>
-In-Reply-To: <21460@nixpkgs.nixlore.dev>
-References: <21460@nixpkgs.nixlore.dev>
+Subject: Re: Bundle an expression that produces the smallest viable NixOS image
+Date: Fri, 01 Oct 2021 23:26:25 +0000
+Message-ID: <21315.c932631836@nixpkgs.nixlore.dev>
+In-Reply-To: <21315@nixpkgs.nixlore.dev>
+References: <21315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21460#issuecomment-895573374
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21315#issuecomment-932631836
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This caused some confusion here since pipewire is launching on the root user, even though it won't get access to a dbus instance and therefore do nothing: https://discourse.nixos.org/t/cannot-get-sound-to-work-at-all-please-help/14453
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
