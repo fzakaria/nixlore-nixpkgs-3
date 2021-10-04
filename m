@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Helm synthesizer does NOT allow saving or loading
-Date: Fri, 01 Oct 2021 19:32:13 +0000
-Message-ID: <79177.closed.1633116733@nixpkgs.nixlore.dev>
-In-Reply-To: <79177@nixpkgs.nixlore.dev>
-References: <79177@nixpkgs.nixlore.dev>
+Subject: Re: systemd-homed
+Date: Mon, 04 Oct 2021 07:08:25 +0000
+Message-ID: <79263.c933205037@nixpkgs.nixlore.dev>
+In-Reply-To: <79263@nixpkgs.nixlore.dev>
+References: <79263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79177
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79263#issuecomment-933205037
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+still important. related: #91243
