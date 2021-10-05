@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zoneminder has unpatched absolute paths
-Date: Wed, 22 Sep 2021 03:40:45 +0000
-Message-ID: <83260.c924556217@nixpkgs.nixlore.dev>
-In-Reply-To: <83260@nixpkgs.nixlore.dev>
-References: <83260@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Jami desktop client
+Date: Tue, 05 Oct 2021 13:35:32 +0000
+Message-ID: <83411.c934421883@nixpkgs.nixlore.dev>
+In-Reply-To: <83411@nixpkgs.nixlore.dev>
+References: <83411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83260#issuecomment-924556217
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83411#issuecomment-934421883
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zoneminder is currently unmaintained in nixpkgs/nixos. @unya , might you be interested in maintaining it?
+I'm going to open a PR later. You can test it in https://github.com/linsui/nixpkgs/tree/jami. It seems audio and video are broken.
