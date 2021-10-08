@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtv: remove
-Date: Fri, 17 Sep 2021 04:11:22 +0000
-Message-ID: <75821.closed.1631851882@nixpkgs.nixlore.dev>
-In-Reply-To: <75821@nixpkgs.nixlore.dev>
-References: <75821@nixpkgs.nixlore.dev>
+Subject: Re: Package pixelfed
+Date: Fri, 08 Oct 2021 19:28:34 +0000
+Message-ID: <75858.c939069102@nixpkgs.nixlore.dev>
+In-Reply-To: <75858@nixpkgs.nixlore.dev>
+References: <75858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75821
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75858#issuecomment-939069102
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Well, I was only asking about it because it was a more popular open source version of Instagram. You can safely close this if you wish.
