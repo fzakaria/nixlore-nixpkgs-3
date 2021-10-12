@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opengl: provide swrast as fallback when no GL drivers are found
-Date: Tue, 12 Oct 2021 14:43:51 +0000
-Message-ID: <62177.c941079592@nixpkgs.nixlore.dev>
+Date: Tue, 12 Oct 2021 23:39:04 +0000
+Message-ID: <62177.c941745997@nixpkgs.nixlore.dev>
 In-Reply-To: <62177@nixpkgs.nixlore.dev>
 References: <62177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62177#issuecomment-941079592
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62177#issuecomment-941745997
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+sigh
