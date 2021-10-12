@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS tests waitForUnit does not handle oneshots
-Date: Thu, 23 Sep 2021 10:50:15 +0000
-Message-ID: <62155.c925701938@nixpkgs.nixlore.dev>
-In-Reply-To: <62155@nixpkgs.nixlore.dev>
-References: <62155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengl: provide swrast as fallback when no GL drivers are found
+Date: Tue, 12 Oct 2021 14:43:51 +0000
+Message-ID: <62177.c941079592@nixpkgs.nixlore.dev>
+In-Reply-To: <62177@nixpkgs.nixlore.dev>
+References: <62177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62155#issuecomment-925701938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62177#issuecomment-941079592
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
