@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] nixos/systemd-boot: boot counting and automatic fallback
-Date: Tue, 21 Sep 2021 19:24:48 +0000
-Message-ID: <84204.c924314689@nixpkgs.nixlore.dev>
-In-Reply-To: <84204@nixpkgs.nixlore.dev>
-References: <84204@nixpkgs.nixlore.dev>
+Subject: Re: package request: musikcube
+Date: Tue, 12 Oct 2021 18:47:32 +0000
+Message-ID: <84318.c941288128@nixpkgs.nixlore.dev>
+In-Reply-To: <84318@nixpkgs.nixlore.dev>
+References: <84318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84204#issuecomment-924314689
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84318#issuecomment-941288128
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Is now [available](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=musikcube).
