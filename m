@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Add Crossfire and Deliantra multiplayer RPG servers
-Date: Sun, 12 Sep 2021 20:13:02 +0000
-Message-ID: <66415.merged.1631477582@nixpkgs.nixlore.dev>
-In-Reply-To: <66415@nixpkgs.nixlore.dev>
-References: <66415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2-instance-connect-cli: init at 1.0.0
+Date: Tue, 12 Oct 2021 14:43:52 +0000
+Message-ID: <66466.c941079608@nixpkgs.nixlore.dev>
+In-Reply-To: <66466@nixpkgs.nixlore.dev>
+References: <66466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66415
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66466#issuecomment-941079608
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4b50b4821027c85fd7d2f559adad18a637e1a3a.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
