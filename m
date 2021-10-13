@@ -1,15 +1,15 @@
-From: "sjfloat" <sjfloat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jack Audio does not present any valid output devices
-Date: Sun, 10 Oct 2021 17:27:58 +0000
-Message-ID: <74742.c939520607@nixpkgs.nixlore.dev>
-In-Reply-To: <74742@nixpkgs.nixlore.dev>
-References: <74742@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: rocket.chat
+Date: Wed, 13 Oct 2021 14:54:46 +0000
+Message-ID: <74686.closed.1634136886@nixpkgs.nixlore.dev>
+In-Reply-To: <74686@nixpkgs.nixlore.dev>
+References: <74686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74742#issuecomment-939520607
-X-GitHub-Login: sjfloat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74686
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Umm. Can we unstale this?
+Closed.
