@@ -1,16 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] display-manager: systemd-udev-settle serves no purpose, boot 10% faster
-Date: Wed, 22 Sep 2021 20:27:58 +0000
-Message-ID: <25311.c925305020@nixpkgs.nixlore.dev>
-In-Reply-To: <25311@nixpkgs.nixlore.dev>
-References: <25311@nixpkgs.nixlore.dev>
+Subject: Re: matplotlib is missing GSettings
+Date: Wed, 13 Oct 2021 17:35:07 +0000
+Message-ID: <25351.c942556600@nixpkgs.nixlore.dev>
+In-Reply-To: <25351@nixpkgs.nixlore.dev>
+References: <25351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25311#issuecomment-925305020
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25351#issuecomment-942556600
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Look at https://github.com/NixOS/nixpkgs/issues/73095#issuecomment-784895582
-Basically ZFS is the only module still using it.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/jupyter-breaks-matplotlib/15468/2
