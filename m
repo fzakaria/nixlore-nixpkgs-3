@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] iptables: switch from iptables-legacy to iptables-nftables-compat
-Date: Tue, 12 Oct 2021 10:39:52 +0000
-Message-ID: <81172.c940886955@nixpkgs.nixlore.dev>
-In-Reply-To: <81172@nixpkgs.nixlore.dev>
-References: <81172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: Add metadata from lutris-unwrapped also to lutris
+Date: Fri, 15 Oct 2021 22:01:40 +0000
+Message-ID: <81107.closed.1634335300@nixpkgs.nixlore.dev>
+In-Reply-To: <81107@nixpkgs.nixlore.dev>
+References: <81107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#issuecomment-940886955
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81107
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's see what this will break :laughing:
+Closed without merging.
