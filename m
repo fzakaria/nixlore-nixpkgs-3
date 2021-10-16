@@ -1,18 +1,15 @@
-From: "Aubreymcfato" <Aubreymcfato@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack crashes on upload
-Date: Thu, 23 Sep 2021 08:20:04 +0000
-Message-ID: <58273.c925599267@nixpkgs.nixlore.dev>
-In-Reply-To: <58273@nixpkgs.nixlore.dev>
-References: <58273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: make mimeapps desktop specific
+Date: Sat, 16 Oct 2021 20:49:17 +0000
+Message-ID: <58203.closed.1634417357@nixpkgs.nixlore.dev>
+In-Reply-To: <58203@nixpkgs.nixlore.dev>
+References: <58203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58273#issuecomment-925599267
-X-GitHub-Login: Aubreymcfato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58203
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cache clearing doesn't work for me, neither uninstall/reinstall through snap does. :(
-Do I have to manually remove the `~/snap/slack/common/.cache` folder?
-
-EDIT: removing manually the folder, it worked.
+Closed without merging.
