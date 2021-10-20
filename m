@@ -1,27 +1,21 @@
 From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/rasdaemon: init with 0.6.7
-Date: Wed, 20 Oct 2021 04:03:23 +0000
-Message-ID: <85039.rc732398989@nixpkgs.nixlore.dev>
-In-Reply-To: <85039.rc732394217@nixpkgs.nixlore.dev>
-References: <85039@nixpkgs.nixlore.dev> <85039.rc732394217@nixpkgs.nixlore.dev>
+Date: Wed, 20 Oct 2021 04:22:27 +0000
+Message-ID: <85039.c947316641@nixpkgs.nixlore.dev>
+In-Reply-To: <85039@nixpkgs.nixlore.dev>
+References: <85039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r732398989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#issuecomment-947316641
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/rasdaemon.nix b/nixos/modules/services/hardware/rasdaemon.nix
-> @@ -0,0 +1,171 @@
-> [...]
-> +      ]);
-> +
-> +    boot.initrd.kernelModules = cfg.extraModules
-> +      ++ optionals (cfg.testing) [
-> +        # edac_core and amd64_edac should get loaded automatically
-> +        # i7core_edac may not be, and may not be required, but should load successfully
-> +        "edac_core"
-> +        "amd64_edac"
+Checked linux 4.19, 5.10 and 5.14:
+ - devlink works on 5.10 and 5.14, the subsystem doesn't exist in 4.x.
+ - memory_failure_event doesn't work on any of the three, afaict because CONFIG_MEMORY_FAILURE isn't enabled in the NixOS kernel config. Despite the name, this isn't logging events related to ECC errors, but events related to the kernel trying to survive uncorrectable ECC errors (e.g. by realizing the error is in a harmless buffer cache page it can dump and quarantine).
 
-Doesn't seem to have fixed it :( AFAICT amd64_edac just doesn't get built for me, and as a result building the initrd fails down the road.
+In both cases, the errors are benign: rasdaemon is correctly reporting that some kernels are missing some features that it _could_ monitor, if you enabled them. But it keeps logging everything else it can.
+
+So, LGTM on my machines. It can see a whole bunch of hardware stuff, maps my DIMM layout correctly, and generally works as well as the running kernel allows it to. I look forward to seeing this merged so I can enable it on my servers :)
