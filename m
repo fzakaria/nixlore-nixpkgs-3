@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove perl dependency in activation scripts
-Date: Sat, 21 Aug 2021 02:55:14 +0000
-Message-ID: <51198.c903043433@nixpkgs.nixlore.dev>
-In-Reply-To: <51198@nixpkgs.nixlore.dev>
-References: <51198@nixpkgs.nixlore.dev>
+Subject: Re: Teamviewer 13 doesn't accept connections on NixOS on 18.09 with KDE Plasma/sddm while logged in
+Date: Thu, 21 Oct 2021 21:10:41 +0000
+Message-ID: <51320.c949005925@nixpkgs.nixlore.dev>
+In-Reply-To: <51320@nixpkgs.nixlore.dev>
+References: <51320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51198#issuecomment-903043433
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51320#issuecomment-949005925
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closing teamviewer related issues due to #140076 likely fixing most of them
