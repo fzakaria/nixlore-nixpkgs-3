@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Restarting socket units
-Date: Fri, 22 Oct 2021 04:51:32 +0000
-Message-ID: <73853.c949285390@nixpkgs.nixlore.dev>
+Date: Fri, 22 Oct 2021 08:04:58 +0000
+Message-ID: <73853.c949386137@nixpkgs.nixlore.dev>
 In-Reply-To: <73853@nixpkgs.nixlore.dev>
 References: <73853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73853#issuecomment-949285390
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73853#issuecomment-949386137
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasJ just to confirm: #141192 fixes exactly this, right?
+With a lot of bells and whistles, yes. I'm not exactly doing what Domen is suggesting here but rather I'm restarting sockets and stopping associated services, both conditionally on what changed and how the units are configured.
