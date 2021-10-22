@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "haizaar" <haizaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package pixelfed
-Date: Fri, 08 Oct 2021 19:28:34 +0000
-Message-ID: <75858.c939069102@nixpkgs.nixlore.dev>
-In-Reply-To: <75858@nixpkgs.nixlore.dev>
-References: <75858@nixpkgs.nixlore.dev>
+Subject: Re: Conflicting definitions for programs.ssh.askPassword in plasma5 and seahorse
+Date: Fri, 22 Oct 2021 11:28:35 +0000
+Message-ID: <75867.c949542936@nixpkgs.nixlore.dev>
+In-Reply-To: <75867@nixpkgs.nixlore.dev>
+References: <75867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75858#issuecomment-939069102
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75867#issuecomment-949542936
+X-GitHub-Login: haizaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I was only asking about it because it was a more popular open source version of Instagram. You can safely close this if you wish.
+For anyone reading this in Oct 2022, the correct override is now:
+```
+  programs.ssh.askPassword = pkgs.lib.mkForce "${pkgs.ksshaskpass.out}/bin/ksshaskpass";
+```
+(ksshaskpass was moved out of plasma5 it appears)
