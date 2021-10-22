@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.parole: add gst-libav
-Date: Sat, 16 Oct 2021 20:48:21 +0000
-Message-ID: <85505.closed.1634417301@nixpkgs.nixlore.dev>
-In-Reply-To: <85505@nixpkgs.nixlore.dev>
-References: <85505@nixpkgs.nixlore.dev>
+Subject: Re: lektor: JavaScript files (and maybe other "static" files) missing
+Date: Fri, 22 Oct 2021 10:07:29 +0000
+Message-ID: <85476.c949479460@nixpkgs.nixlore.dev>
+In-Reply-To: <85476@nixpkgs.nixlore.dev>
+References: <85476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85505
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85476#issuecomment-949479460
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
