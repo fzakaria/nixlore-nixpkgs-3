@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Are there any package include libdbus-1.so.3 in nixpkgs
-Date: Thu, 21 Oct 2021 21:12:08 +0000
-Message-ID: <84480.closed.1634850728@nixpkgs.nixlore.dev>
-In-Reply-To: <84480@nixpkgs.nixlore.dev>
-References: <84480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs-replication.nix: expose port in config.
+Date: Fri, 22 Oct 2021 09:07:39 +0000
+Message-ID: <84226.c949431449@nixpkgs.nixlore.dev>
+In-Reply-To: <84226@nixpkgs.nixlore.dev>
+References: <84226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84480
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84226#issuecomment-949431449
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
