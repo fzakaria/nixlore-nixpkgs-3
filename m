@@ -1,15 +1,17 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash vs bashInteractive not discoverable
-Date: Fri, 03 Sep 2021 19:24:07 +0000
-Message-ID: <59209.c912760161@nixpkgs.nixlore.dev>
-In-Reply-To: <59209@nixpkgs.nixlore.dev>
-References: <59209@nixpkgs.nixlore.dev>
+Subject: Re: ghc 8.6.3 binary cache
+Date: Fri, 22 Oct 2021 01:05:36 +0000
+Message-ID: <59132.c949144836@nixpkgs.nixlore.dev>
+In-Reply-To: <59132@nixpkgs.nixlore.dev>
+References: <59132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59209#issuecomment-912760161
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59132#issuecomment-949144836
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just spent over an hour debugging a process substitution failing with `/dev/fd/63: line 14: complete: command not found`. This issue was the cause and `bashInteractive` solved it (I had not even know there is a distinction between `bash` and `bashInteractive`).
+As pointed out by @pennae on Matrix, this is likely no longer relevant.
+
+Recent versions of nixpkgs normally do have have all distributed versions of GHC available from the cache.  (The only exception is sometimes with Darwin.)
