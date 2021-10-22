@@ -1,28 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: gobject-introspection: Support cross
-Date: Fri, 22 Oct 2021 01:47:50 +0000
-Message-ID: <88222.c949192191@nixpkgs.nixlore.dev>
-In-Reply-To: <88222@nixpkgs.nixlore.dev>
-References: <88222@nixpkgs.nixlore.dev>
+Subject: Re: gcc7 cannot be (cross-)built
+Date: Fri, 22 Oct 2021 20:03:38 +0000
+Message-ID: <88554.c949926089@nixpkgs.nixlore.dev>
+In-Reply-To: <88554@nixpkgs.nixlore.dev>
+References: <88554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88222#issuecomment-949192191
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88554#issuecomment-949926089
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased in https://github.com/Artturin/nixpkgs/tree/gobject-introspectcross
-left the source at the normal gi src
+> Since `cudatoolkit` and thus `nvcc` is distributed as a binary, it can only do host-host compilation (without hacking it up and with how the derivation is written, anyway). This to me seems to indicate that `gcc7` being specified there is correct, so having `gcc7` cross-building would be great.
 
+If you're doing native building in the end, why not use a natively built compiler too? We already have aarch64-linux gcc7 in the hydra cache so you won't even have to build that.
 
-during build it fails with 
-```
-gobject-introspection> substitute(): ERROR: file '/nix/store/zq92yh2l39qnjmjdn6zmiyav9ai6yb7i-gobject-introspection-hook'does not exist
-```
-
-> What's the status on this?
-> 
-> One of the patches was merged a few months ago.
-
-need this for tests https://gitlab.gnome.org/GNOME/gobject-introspection/-/merge_requests/224
+In any case, pkgsCross.aarch64-multiplatform.gcc7 builds on current nixos-unstable (34ad3ffe08adfca17fcb4e4a47bb5f3b113687be) so I think this can be closed.
