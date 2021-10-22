@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvls: init at 0.20
-Date: Sat, 16 Oct 2021 20:48:34 +0000
-Message-ID: <83386.closed.1634417314@nixpkgs.nixlore.dev>
-In-Reply-To: <83386@nixpkgs.nixlore.dev>
-References: <83386@nixpkgs.nixlore.dev>
+Subject: Re: Rygel module needs to link /etc/rygel.conf
+Date: Fri, 22 Oct 2021 09:26:44 +0000
+Message-ID: <83108.c949448360@nixpkgs.nixlore.dev>
+In-Reply-To: <83108@nixpkgs.nixlore.dev>
+References: <83108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83386
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83108#issuecomment-949448360
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Does this mean one cannot use it with `nix-shell -p gnome.rygel` as a user?
