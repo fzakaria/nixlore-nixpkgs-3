@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redshift-plasma-applet appears to add filters to the screen but never remove them
-Date: Sat, 23 Oct 2021 12:12:13 +0000
-Message-ID: <83250.closed.1634991133@nixpkgs.nixlore.dev>
-In-Reply-To: <83250@nixpkgs.nixlore.dev>
-References: <83250@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Jami desktop client
+Date: Sun, 24 Oct 2021 20:36:34 +0000
+Message-ID: <83411.closed.1635107794@nixpkgs.nixlore.dev>
+In-Reply-To: <83411@nixpkgs.nixlore.dev>
+References: <83411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83250
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83411
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
