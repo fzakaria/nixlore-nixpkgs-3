@@ -1,19 +1,28 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: telepresence doesn't build due to fuse dependency
-Date: Wed, 11 Aug 2021 08:21:03 +0000
-Message-ID: <57680.c896613034@nixpkgs.nixlore.dev>
-In-Reply-To: <57680@nixpkgs.nixlore.dev>
-References: <57680@nixpkgs.nixlore.dev>
+Subject: Re: sway: Optimal NixOS integration
+Date: Sun, 24 Oct 2021 23:18:26 +0000
+Message-ID: <57602.c950413577@nixpkgs.nixlore.dev>
+In-Reply-To: <57602@nixpkgs.nixlore.dev>
+References: <57602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57680#issuecomment-896613034
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57602#issuecomment-950413577
+X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Telepresence v2 is now the official version](https://www.telepresence.io/announcing-telepresence-2/). 
-Telepresence v1 probably won't be maintained any more.
-There's already a nix package for it `telepresence2` ( since https://github.com/NixOS/nixpkgs/pull/119063 ) so I suggest everyone to look into using that instead.
+`vlc` stopped working for me on `unstable` recently: it's only able to load the CLI interface for some reason. Has anyone experienced this? Google doesn't show up anything for the error I see except something from the past related to Raspberry Pi... I'm on pure Wayland (XWayland is disabled). It works fine on GNOME/XOrg.
 
-Eventually I think we'll mark the `telepresence` package as an alias for `telepresence2` (or is it the other way around? not sure how things like this are usually handled)
+```
+❯ vlc
+VLC media player 3.0.16 Vetinari (revision 3.0.13-8-g41878ff4f2)
+[0000000001c67290] main interface error: no suitable interface module
+[0000000001b66610] main libvlc error: interface "globalhotkeys,none" initialization failed
+[0000000001b66610] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
+[0000000001c67290] skins2 interface error: cannot initialize OSFactory
+[0000000001bf5960] main playlist: playlist is empty
+[0000000001c67290] [cli] lua interface: Listening on host "*console".
+VLC media player 3.0.16 Vetinari
+Command Line Interface initialized. Type `help' for help.
+```
