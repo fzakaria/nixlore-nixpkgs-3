@@ -1,15 +1,34 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard module issue / upgrade 18.09 -> 19.03
-Date: Fri, 01 Oct 2021 23:26:24 +0000
-Message-ID: <56040.c932631834@nixpkgs.nixlore.dev>
-In-Reply-To: <56040@nixpkgs.nixlore.dev>
-References: <56040@nixpkgs.nixlore.dev>
+Subject: Re: Implement permittedUnfreePackages
+Date: Sun, 24 Oct 2021 16:07:34 +0000
+Message-ID: <55674.c950350916@nixpkgs.nixlore.dev>
+In-Reply-To: <55674@nixpkgs.nixlore.dev>
+References: <55674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56040#issuecomment-932631834
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55674#issuecomment-950350916
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+meanwhile, this works
+
+```nix
+{
+# allow ALL unfree packages
+#nixpkgs.config.allowUnfree = true;
+
+# allow some unfree packages
+nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+  "osu-lazer"
+  "flashplayer"
+  "vscode"
+  "cnijfilter2" # canon printer
+  "font-bh-lucidatypewriter-75dpi" # https://github.com/NixOS/nixpkgs/issues/99014
+  "corefonts"
+];
+}
+```
+
+via https://discourse.nixos.org/t/cant-make-allowunfreepredicate-in-configuration-nix/10882/3
