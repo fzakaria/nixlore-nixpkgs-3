@@ -1,18 +1,55 @@
-From: "mzabani" <mzabani@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Does runInLinuxVM really need "kvm" in systemFeatures?
-Date: Wed, 15 Sep 2021 20:46:52 +0000
-Message-ID: <67079.c920364273@nixpkgs.nixlore.dev>
-In-Reply-To: <67079@nixpkgs.nixlore.dev>
-References: <67079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: Switch to lib.makeScope for `overrideScope` support
+Date: Mon, 25 Oct 2021 21:40:41 +0000
+Message-ID: <67422.c951354038@nixpkgs.nixlore.dev>
+In-Reply-To: <67422@nixpkgs.nixlore.dev>
+References: <67422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67079#issuecomment-920364273
-X-GitHub-Login: mzabani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67422#issuecomment-951354038
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case anyone bumps into this trying to build docker images without support for kvm, I just created an overlay that implements @christian-marie 's suggestion at https://github.com/mzabani/codd/blob/7b6502b7b8e6d4a9c238f9c235cc105eca5ab5e4/nix/docker/no-kvm-overlay.nix
+> Am bummed that this never merged; it would have been a nice solution for composable Python overrides.
 
-It's hacky, as the comments in the file say.
-Also, I tested both with and without kvm enabled and verified that md5 sums of the results differ (at least for my project), so apparently it would really have to be an explicit flag.
+@mikepurvis `pythonPackages` now uses `lib.makeScopeWithSplicing`, a variant of `lib.makeScope` that supports splicing properly. Override via `.overrideScope`. I currently use the following Nixpkgs overlay to overlay all Python interpreters at once via `pkgsFinal: pkgsPrev: { pythonInterpreters = pkgsPrev.pythonInterpreters.overrideScope (pyFinal: pyPrev: …); }`:
+
+```nix
+let
+  inherit (builtins) hasAttr listToAttrs map;
+
+  flow = f: g: x: g (f x);
+
+  mapAttr = name: f: set: set // { ${name} = f set.${name}; };
+  mapAttrOr = name: f: nul: set: if hasAttr name set then mapAttr name f set else nul;
+  mapAttrOrElse = name: f: nulF: set: mapAttrOr name f (nulF name set) set;
+
+  isOverridable = hasAttr "override";
+  isScope = hasAttr "overrideScope";
+in
+pkgsFinal: pkgsPrev: let
+  inherit (pkgsFinal.lib) composeExtensions makeOverridable;
+  attachScope = f: genFinal:
+    let final = genFinal final // {
+      overrideScope = g: attachScope (composeExtensions f g) genFinal;
+      overrideScopeGenFinal = g: attachScope f (g genFinal);
+      scopeGenFinal = genFinal;
+      scopeOverrides = f;
+    }; in final;
+  attachEmptyScope = attachScope (final: prev: { });
+in {
+  pythonInterpreters = let
+    pyInterpsPrev = pkgsPrev.pythonInterpreters;
+  in if isScope pyInterpsPrev then pyInterpsPrev else attachEmptyScope (final:
+    pyInterpsPrev.override (mapAttr "pkgs" (pkgs':
+      mapAttr "callPackage" (callPackage:
+        fn: flow (mapAttrOrElse "overrides" (overrides:
+          pkgs'.lib.composeExtensions final.scopeOverrides overrides
+        ) (pyFinal: pyPrev: pyPrev)) (callPackage fn)
+      ) pkgs'
+    ))
+  );
+}
+```
