@@ -1,26 +1,26 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pam_mount: do not re-prompt for password
-Date: Tue, 26 Oct 2021 08:29:30 +0000
-Message-ID: <49896.c951706994@nixpkgs.nixlore.dev>
+Date: Tue, 26 Oct 2021 19:38:56 +0000
+Message-ID: <49896.c952258131@nixpkgs.nixlore.dev>
 In-Reply-To: <49896@nixpkgs.nixlore.dev>
 References: <49896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49896#issuecomment-951706994
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49896#issuecomment-952258131
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr , the only case that "breaks" (and the reason for quotes is the fact that it really isn't) with this change is the following:
+Sorry, never had strong objections, only concerns since I didn't "get" everything, as I'm not using `pam_mount`
 
-1. a generation is created without any encrypted homes for user xxx
-2. user xxx logs in and adds encrypted home config to `configuration.nix`
-3. user xxx runs `nixos-rebuild switch` (or test)
-4. encrypted home for xxx is not decrypted and mounted
+Do not block on these.
 
-*But*, having your `$HOME` get remounted underneath you seems like a really bad idea anyway.
 
-So while there is a change in how things work for one very special case, in general this makes things *much* nicer when using encrypted homes.
+Anyway:
 
-Any strong objections? If not, let's get this shipped.
+ - You're daily driving it
+ - You understand the underlying use cases
+ - No one else seems to have had any concerns
+
+Feel free to take ownership I guess!
