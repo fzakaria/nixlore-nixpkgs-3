@@ -1,19 +1,51 @@
-From: "queezle42" <queezle42@users.noreply.github.com>
+From: "colinramsay" <colinramsay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libgcc_s is from bootstrap tools??
-Date: Thu, 30 Sep 2021 04:16:51 +0000
-Message-ID: <36947.c930767831@nixpkgs.nixlore.dev>
-In-Reply-To: <36947@nixpkgs.nixlore.dev>
-References: <36947@nixpkgs.nixlore.dev>
+Subject: Re: package request: flutter
+Date: Thu, 28 Oct 2021 11:21:07 +0000
+Message-ID: <36759.c953751281@nixpkgs.nixlore.dev>
+In-Reply-To: <36759@nixpkgs.nixlore.dev>
+References: <36759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36947#issuecomment-930767831
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36759#issuecomment-953751281
+X-GitHub-Login: colinramsay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I stumbled on this while debugging https://github.com/NixOS/nixpkgs/pull/136574. The problem is, that recent GCCs add more symbols to `libgcc_s` which are not available in the version copied to `glibc`. In particular this breaks usage of atomics on aarch64, which breaks `llvmPackages_13` and `chromium`. The linker fails with missing symbols, so patchelf is not an option.
+I was able to get a linux application to run in the following shell:
+```
+{ pkgs ? import <nixpkgs> { } }:
 
-A [previous fix](https://github.com/NixOS/nixpkgs/pull/36948) has removed `libgcc` from `glibc` which would solve the problem but was reverted because it caused other issues.
+pkgs.mkShell {
+  nativeBuildInputs = with pkgs; [
+    gdk_pixbuf
+    glib
+    epoxy
+    atk
+    harfbuzz
+    pango
+    cairo
+    libselinux
+    libsepol
+    xorg.xorgproto
+    xorg.libXft
+    xorg.libXinerama
+    pcre
+    xorg.libX11.dev
+    xorg.libX11
+    flutter
+    cmake
+    ninja
+    clang
+    pkg-config
+    gtk3-x11
+    gtk3.dev
+    util-linux
+  ];
 
-We (@BBBSnowball and I) have explored another option: Instead of removing `libgcc_s`, we have replaced it with the correct version whenever the compiler is replaced in the stdenv. It needs more polish (e.g. it does not fix it for the normal stdenv right now), but it works for llvm:  https://github.com/queezle42/nixpkgs/commit/2cdd8e45881664f40a74d0a729b3b56ddede6bf1
+  CPATH = "${pkgs.xorg.libX11.dev}/include:${pkgs.xorg.xorgproto}/include:${pkgs.epoxy}/lib";
+
+  LD_LIBRARY_PATH = with pkgs; pkgs.lib.makeLibraryPath [ pango epoxy gtk3 harfbuzz atk cairo gdk_pixbuf glib ];
+}
+```
+This was built up bit by bit as it complained about various things. Unfortunately I don't know Nix well enough to contribute this back to the flutter package but it may give someone else a clue.
