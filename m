@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "dermetfan" <dermetfan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: bash vs bashInteractive not discoverable
-Date: Thu, 28 Oct 2021 21:09:43 +0000
-Message-ID: <59209.c954219874@nixpkgs.nixlore.dev>
+Date: Fri, 29 Oct 2021 07:26:32 +0000
+Message-ID: <59209.c954495104@nixpkgs.nixlore.dev>
 In-Reply-To: <59209@nixpkgs.nixlore.dev>
 References: <59209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59209#issuecomment-954219874
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59209#issuecomment-954495104
+X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What even is `bashInteractive`? My `config.environment.systemPackages` only has `bash`, and I've yet to find any issues with my shell. The [package description](https://search.nixos.org/packages?channel=21.05&show=bashInteractive&from=0&size=50&sort=relevance&type=packages&query=bash) is literally identical in 21.05 `bash` and `bashInteractive`.
+@l0b0 It's bash [with readline](https://github.com/NixOS/nixpkgs/blob/master/pkgs/shells/bash/5.1.nix#L54). The bash NixOS module is [always enabled](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/bash/bash.nix#L114) and `bashInteractive` is set to your [default user shell](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/bash/bash.nix#L201).
