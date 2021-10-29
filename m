@@ -1,13 +1,13 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/rasdaemon: init with 0.6.7
-Date: Fri, 29 Oct 2021 00:08:15 +0000
-Message-ID: <85039.rc738852628@nixpkgs.nixlore.dev>
+Date: Fri, 29 Oct 2021 00:09:58 +0000
+Message-ID: <85039.rc738853150@nixpkgs.nixlore.dev>
 In-Reply-To: <85039.rc732394217@nixpkgs.nixlore.dev>
 References: <85039@nixpkgs.nixlore.dev> <85039.rc732394217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r738852628
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r738853150
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "edac_core"
 > +        "amd64_edac"
 
-odd, besides my generated `hardware-configuration.nix` having `kvm-amd`, i don't think there's anything AMD specific in my config (nixos-unstable on ryzen)
+If hydra doesn't complain while building, I think it's fine to assume my system is wonky somehow. This is only relevant when building for fault injection testing, so, meh.
