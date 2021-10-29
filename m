@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.pkgsCross.raspberryPi.stdenv works but not pkgs.pkgsCross.raspberryPi.clangStdenv
-Date: Fri, 22 Oct 2021 19:54:57 +0000
-Message-ID: <61205.closed.1634932497@nixpkgs.nixlore.dev>
-In-Reply-To: <61205@nixpkgs.nixlore.dev>
-References: <61205@nixpkgs.nixlore.dev>
+Subject: Re: Issues starting gnome-keyring outside MATE or GNOME
+Date: Fri, 29 Oct 2021 19:00:03 +0000
+Message-ID: <61539.c954978385@nixpkgs.nixlore.dev>
+In-Reply-To: <61539@nixpkgs.nixlore.dev>
+References: <61539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61205
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61539#issuecomment-954978385
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GRBurst Is this still an issue?
