@@ -1,19 +1,35 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/rasdaemon: init with 0.6.7
-Date: Fri, 29 Oct 2021 09:26:47 +0000
-Message-ID: <85039.r792821639@nixpkgs.nixlore.dev>
-In-Reply-To: <85039@nixpkgs.nixlore.dev>
-References: <85039@nixpkgs.nixlore.dev>
+Date: Fri, 29 Oct 2021 22:18:45 +0000
+Message-ID: <85039.rc739557285@nixpkgs.nixlore.dev>
+In-Reply-To: <85039.rc732082494@nixpkgs.nixlore.dev>
+References: <85039@nixpkgs.nixlore.dev> <85039.rc732082494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#pullrequestreview-792821639
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r739557285
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/hardware/rasdaemon.nix b/nixos/modules/services/hardware/rasdaemon.nix
+> @@ -0,0 +1,171 @@
+> [...]
+> +      ++ optionals (cfg.testing) [
+> +        # edac_core and amd64_edac should get loaded automatically
+> +        # i7core_edac may not be, and may not be required, but should load successfully
+> +        "edac_core"
+> +        "amd64_edac"
+> +        "i7core_edac"
+> +        "mce-inject"
+> +        "aer-inject"
 
-I have been using this module for over half a year and it LGTM.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+confirmed i get
+`rasdaemon[710]: Enabled event ras:memory_failure_event` with this in my nixos config
+```
+boot.kernelPatches = [ {
+  name = "memory_failure";
+  patch = null;
+  extraConfig = "MEMORY_FAILURE y";
+} ];
+```
