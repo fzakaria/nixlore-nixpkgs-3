@@ -1,13 +1,13 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/rasdaemon: init with 0.6.7
-Date: Fri, 29 Oct 2021 00:05:45 +0000
-Message-ID: <85039.rc738851852@nixpkgs.nixlore.dev>
+Date: Fri, 29 Oct 2021 00:07:36 +0000
+Message-ID: <85039.rc738852441@nixpkgs.nixlore.dev>
 In-Reply-To: <85039.rc732386485@nixpkgs.nixlore.dev>
 References: <85039@nixpkgs.nixlore.dev> <85039.rc732386485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r738851852
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#discussion_r738852441
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "amd64_edac"
 > +        "i7core_edac"
 
-are you saying you had to load these manually on NixOS, or that they got loaded automatically (on NixOS or another OS?)
+They were loaded automatically, I didn't have to modprobe.
