@@ -1,30 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tor: better support non-anonymous services
-Date: Sat, 30 Oct 2021 16:37:24 +0000
-Message-ID: <48625.c955445305@nixpkgs.nixlore.dev>
+Date: Sat, 30 Oct 2021 16:56:54 +0000
+Message-ID: <48625.c955477649@nixpkgs.nixlore.dev>
 In-Reply-To: <48625@nixpkgs.nixlore.dev>
 References: <48625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48625#issuecomment-955445305
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48625#issuecomment-955477649
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If the configuration doesn't enable Tor client features,
-> > generate a configuration file that explicitly includes this disabling
-> > to allow such non-anonymous hidden services to be created
-> 
-> both should be possible
-> 
-> i mean, i want to use tor to both
-> 
->     * provide non-anonymous hidden services with `HiddenServiceSingleHopMode = true`
-> 
->     * have an anonymous system-wide tor client with the usual 3 hops
-> 
-> 
-> seems like this requires running two separate tor daemons
+> One tor daemon could run in a nixos container with port forwarding.
 
-One tor daemon could run in a nixos container with port forwarding.
+sounds too complicated ...
+
+the non-anonymous tor daemon is not listening (`SocksPort 0`)
+but needs to connect to local servers (http server, etc)
+
+it just needs a separate `DataDirectory`, for example `/var/lib/tor_insecure`
+and `HiddenServiceDir /var/lib/tor_insecure/onion/service-name`
+
+to clarify, the "insecure" mode of tor is useful for NAT punching
+
+* [Non Anonymous Onion Encryption and NAT Traversal](https://www.whonix.org/wiki/Non_Anonymous_Onion_Encryption_and_NAT_Traversal)
+* [Can NAT traversal be Tor's killer feature?](https://news.ycombinator.com/item?id=12230897)
+* [Direct onion services over Tor](https://lwn.net/Articles/640295/)
