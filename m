@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/qemu-vm: Option to use squashfs Nix store closure instead of virtfs access to host's store
-Date: Mon, 25 Oct 2021 21:17:58 +0000
-Message-ID: <72354.c951339582@nixpkgs.nixlore.dev>
-In-Reply-To: <72354@nixpkgs.nixlore.dev>
-References: <72354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] WIP: Windows cross compilation via LLVM
+Date: Sat, 30 Oct 2021 17:09:29 +0000
+Message-ID: <72366.c955498261@nixpkgs.nixlore.dev>
+In-Reply-To: <72366@nixpkgs.nixlore.dev>
+References: <72366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72354#issuecomment-951339582
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366#issuecomment-955498261
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! It's good to know my cleanup has been useful.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
