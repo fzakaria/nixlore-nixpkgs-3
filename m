@@ -1,15 +1,15 @@
-From: "maydayv7" <maydayv7@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fonts.fontconfig.defaultFonts.emoji` does not work for some fonts
-Date: Tue, 05 Oct 2021 08:21:20 +0000
-Message-ID: <86713.c934179317@nixpkgs.nixlore.dev>
-In-Reply-To: <86713@nixpkgs.nixlore.dev>
-References: <86713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Add Themix GUI theme designer (a.k.a. Oomox) packages
+Date: Sat, 30 Oct 2021 17:09:04 +0000
+Message-ID: <87054.c955497568@nixpkgs.nixlore.dev>
+In-Reply-To: <87054@nixpkgs.nixlore.dev>
+References: <87054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86713#issuecomment-934179317
-X-GitHub-Login: maydayv7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87054#issuecomment-955497568
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
