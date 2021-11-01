@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] WIP: Windows cross compilation via LLVM
-Date: Sat, 30 Oct 2021 17:09:29 +0000
-Message-ID: <72366.c955498261@nixpkgs.nixlore.dev>
-In-Reply-To: <72366@nixpkgs.nixlore.dev>
-References: <72366@nixpkgs.nixlore.dev>
+Subject: Re: snappy does not provide a pkg-config
+Date: Mon, 01 Nov 2021 10:09:09 +0000
+Message-ID: <72179.closed.1635761349@nixpkgs.nixlore.dev>
+In-Reply-To: <72179@nixpkgs.nixlore.dev>
+References: <72179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366#issuecomment-955498261
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72179
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
