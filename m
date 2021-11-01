@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teamviewer 13 doesn't accept connections on NixOS on 18.09 with KDE Plasma/sddm while logged in
-Date: Thu, 21 Oct 2021 21:10:41 +0000
-Message-ID: <51320.closed.1634850641@nixpkgs.nixlore.dev>
-In-Reply-To: <51320@nixpkgs.nixlore.dev>
-References: <51320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos: make time-sync.target block until initial adjustment with all NTP daemons
+Date: Mon, 01 Nov 2021 05:26:08 +0000
+Message-ID: <51338.c955944505@nixpkgs.nixlore.dev>
+In-Reply-To: <51338@nixpkgs.nixlore.dev>
+References: <51338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51320
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51338#issuecomment-955944505
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/systemd-wait-for-timesync/15808/1
