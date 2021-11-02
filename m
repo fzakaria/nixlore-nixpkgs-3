@@ -1,34 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell deps that use backpack get mangled
-Date: Sat, 21 Aug 2021 07:14:21 +0000
-Message-ID: <40128.c903073362@nixpkgs.nixlore.dev>
-In-Reply-To: <40128@nixpkgs.nixlore.dev>
-References: <40128@nixpkgs.nixlore.dev>
+Subject: Re: warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+Date: Tue, 02 Nov 2021 18:37:36 +0000
+Message-ID: <40165.c958027222@nixpkgs.nixlore.dev>
+In-Reply-To: <40165@nixpkgs.nixlore.dev>
+References: <40165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40128#issuecomment-903073362
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40165#issuecomment-958027222
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-On Sat, 21 Aug 2021, 10:55 am stale[bot], ***@***.***> wrote:
-
-> I marked this as stale due to inactivity. → More info
-> <https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md>
->
-> —
-> You are receiving this because you are subscribed to this thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/40128#issuecomment-903043402>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAGRJXALAPCO4OGR2SGZEKLT54IQ7ANCNFSM4E6URGSA>
-> .
-> Triage notifications on the go with GitHub Mobile for iOS
-> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
-> or Android
-> <https://play.google.com/store/apps/details?id=com.github.android&utm_campaign=notification-email>
-> .
->
+https://discourse.nixosstag.fcio.net/t/warning-nix-search-path-entry-nix-var-nix-profiles-per-user-root-channels-does-not-exist-ignoring/5170/1
