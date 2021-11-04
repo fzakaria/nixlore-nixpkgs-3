@@ -1,15 +1,28 @@
-From: "leifhelm" <leifhelm@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] polychromatic: init at 0.7.3
-Date: Wed, 27 Oct 2021 10:01:23 +0000
-Message-ID: <82609.c952751646@nixpkgs.nixlore.dev>
-In-Reply-To: <82609@nixpkgs.nixlore.dev>
-References: <82609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Minor module improvements
+Date: Thu, 04 Nov 2021 00:59:03 +0000
+Message-ID: <82751.c960349031@nixpkgs.nixlore.dev>
+In-Reply-To: <82751@nixpkgs.nixlore.dev>
+References: <82751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609#issuecomment-952751646
-X-GitHub-Login: leifhelm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751#issuecomment-960349031
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `wrapGAppsHook` to `nativeBuildInputs` and `libappindicator-gtk3` to `propagatedBuildInputs` does seem to work for the tray
+@Infinisil I used the following as an evaluation-time check against accidentally mis-spelling systemd service names, like so:
+
+```nix
+# Example:
+#   serviceUnitOf cfg.systemd.services.myservice == "myservice.service"
+
+serviceUnitOf = service: "${service._module.args.name}.service";
+```
+
+It errored nicely when you tried to refer to a service that wasn't actually available.
+
+This now no longer works in the places I use it (e.g. top-level nixops deployments).
+
+Do you happen to know what I can use instead?
