@@ -1,17 +1,27 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] raspberrypi-bootloader: support new firmware partition concept
-Date: Sat, 06 Nov 2021 22:45:45 +0000
-Message-ID: <67902.r799481304@nixpkgs.nixlore.dev>
-In-Reply-To: <67902@nixpkgs.nixlore.dev>
-References: <67902@nixpkgs.nixlore.dev>
+Date: Sat, 06 Nov 2021 22:55:00 +0000
+Message-ID: <67902.rc744177224@nixpkgs.nixlore.dev>
+In-Reply-To: <67902.rc744176552@nixpkgs.nixlore.dev>
+References: <67902@nixpkgs.nixlore.dev> <67902.rc744176552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67902#pullrequestreview-799481304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67902#discussion_r744177224
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/system/boot/loader/raspberrypi/firmware-builder.nix b/nixos/modules/system/boot/loader/raspberrypi/firmware-builder.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +      pkgs.ubootRaspberryPi2
+> +    else if version == 3 then
+> +      if stdenv.hostPlatform.isAarch64 then
+> +        pkgs.ubootRaspberryPi3_64bit
+> +      else
+> +        pkgs.ubootRaspberryPi3_32bit
+> +    else
+> +      throw "U-Boot is not yet supported on the Raspberry Pi 4.";
 
-Overall the diff seems rather large could we maybe split this into the fix for `config.txt` and the refactoring?
+Huh, but apparently this still shouldn't work. Now I'm really curious why this works on my current config (based on unstable)
