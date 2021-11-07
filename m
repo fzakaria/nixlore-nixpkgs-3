@@ -1,13 +1,13 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] raspberrypi-bootloader: support new firmware partition concept
-Date: Sat, 06 Nov 2021 23:28:10 +0000
-Message-ID: <67902.rc744179653@nixpkgs.nixlore.dev>
+Date: Sun, 07 Nov 2021 00:30:49 +0000
+Message-ID: <67902.rc744184041@nixpkgs.nixlore.dev>
 In-Reply-To: <67902.rc744176552@nixpkgs.nixlore.dev>
 References: <67902@nixpkgs.nixlore.dev> <67902.rc744176552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67902#discussion_r744179653
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67902#discussion_r744184041
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    else
 > +      throw "U-Boot is not yet supported on the Raspberry Pi 4.";
 
-Good point, and thanks for the pointers!
+Nope, `nixos-install` is only a fancy wrapper around `nixos-rebuild`. If it can't be done with `nixos-rebuild` it can't be done with `nixos-install`.
 
-I was actually wondering if I could use `nixos-install` to refresh the firmware (and `config.txt` along with it) ...
+The reason the SD image has the *Platform Firmware* (U-Boot) available at the front of the disk is because it's being put there during the image build. The *Platform Firmware* partition for the Raspberry Pi is totally decoupled from the actual in-use system.
