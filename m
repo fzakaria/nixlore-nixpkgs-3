@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start X11 in Hyper-V VM because "no screen detected"
-Date: Sat, 26 Jun 2021 00:12:38 +0000
-Message-ID: <57290.c868892223@nixpkgs.nixlore.dev>
-In-Reply-To: <57290@nixpkgs.nixlore.dev>
-References: <57290@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild --switch` too slow, tracking issue
+Date: Tue, 09 Nov 2021 19:21:39 +0000
+Message-ID: <57477.c964461395@nixpkgs.nixlore.dev>
+In-Reply-To: <57477@nixpkgs.nixlore.dev>
+References: <57477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57290#issuecomment-868892223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57477#issuecomment-964461395
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
