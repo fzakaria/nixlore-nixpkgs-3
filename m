@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] perl: build deterministically
-Date: Tue, 26 Oct 2021 10:51:00 +0000
-Message-ID: <45064.c951815195@nixpkgs.nixlore.dev>
+Date: Thu, 11 Nov 2021 16:43:36 +0000
+Message-ID: <45064.closed.1636649016@nixpkgs.nixlore.dev>
 In-Reply-To: <45064@nixpkgs.nixlore.dev>
 References: <45064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45064#issuecomment-951815195
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#142942
+Closed without merging.
