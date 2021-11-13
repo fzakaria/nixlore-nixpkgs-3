@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "willian" <willian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
-Date: Tue, 09 Nov 2021 19:20:20 +0000
-Message-ID: <56227.c964460278@nixpkgs.nixlore.dev>
-In-Reply-To: <56227@nixpkgs.nixlore.dev>
-References: <56227@nixpkgs.nixlore.dev>
+Subject: Re: elasticsearch-6.5.1 fails to build on darwin
+Date: Sat, 13 Nov 2021 04:34:37 +0000
+Message-ID: <56536.c967778882@nixpkgs.nixlore.dev>
+In-Reply-To: <56536@nixpkgs.nixlore.dev>
+References: <56536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#issuecomment-964460278
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56536#issuecomment-967778882
+X-GitHub-Login: willian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@emptyflask have you found a fix for this? I am having the same problem and I can't use `elasticsearch7` as suggested by @tobim.
