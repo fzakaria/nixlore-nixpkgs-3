@@ -1,21 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Consider building unfreeRedistributable Packages
-Date: Sat, 13 Nov 2021 15:13:02 +0000
-Message-ID: <83884.c968083749@nixpkgs.nixlore.dev>
+Date: Sat, 13 Nov 2021 15:20:28 +0000
+Message-ID: <83884.c968084777@nixpkgs.nixlore.dev>
 In-Reply-To: <83884@nixpkgs.nixlore.dev>
 References: <83884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-968083749
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-968084777
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The quick fix for hydra would be this:
-
-```
-nixpkgs.config.allowUnfreePredicate = (x: if x ? meta.license then x.meta.license.redistributable else false);
-```
-
-It only checks redistributable but this is true automatically for all free licenses and being redistributable is all that matters in the case of hydra builds, I suppose.
+Is anything preventing us from making that change on Hydra, like, now?
