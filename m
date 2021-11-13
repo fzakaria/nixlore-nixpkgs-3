@@ -1,18 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Consider building unfreeRedistributable Packages
-Date: Sat, 13 Nov 2021 15:46:31 +0000
-Message-ID: <83884.c968088684@nixpkgs.nixlore.dev>
+Date: Sat, 13 Nov 2021 15:49:09 +0000
+Message-ID: <83884.c968089054@nixpkgs.nixlore.dev>
 In-Reply-To: <83884@nixpkgs.nixlore.dev>
 References: <83884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-968088684
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-968089054
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabling hydra to build redistributable unfree jobs/tests would allow testing for unfree packages aswell, which might not even be such a bad idea.
-But then some "is vanilla nixOS still fsf free" tests would be need
+> vanilla nixOS still fsf free
 
-Edit: Which isn't really the case right now either because of the linux unfree firmware that is shipped in some installation images.
+Note that our concept of "Free" is not really documented and doesn't have a well defined philosophy, and already does not mirror FSF or OSI Free. In other words, there are lots of related improvements to be made.
+
+A related issue: https://github.com/NixOS/nixpkgs/issues/83433
