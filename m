@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "indiv0" <indiv0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Optimize Nix build CPU utilization with NIX_MAX_CORES
-Date: Mon, 01 Nov 2021 13:06:56 +0000
-Message-ID: <31965.closed.1635772016@nixpkgs.nixlore.dev>
-In-Reply-To: <31965@nixpkgs.nixlore.dev>
-References: <31965@nixpkgs.nixlore.dev>
+Subject: Re: parallels-guest.nix is broken
+Date: Sun, 14 Nov 2021 05:59:32 +0000
+Message-ID: <31882.c968212392@nixpkgs.nixlore.dev>
+In-Reply-To: <31882@nixpkgs.nixlore.dev>
+References: <31882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31965
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31882#issuecomment-968212392
+X-GitHub-Login: indiv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bump on this. Trying to get it working on M1 mac.
