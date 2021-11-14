@@ -1,24 +1,15 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List-generations and rollback to any configuration
-Date: Thu, 21 Oct 2021 18:39:55 +0000
-Message-ID: <24374.c948900470@nixpkgs.nixlore.dev>
-In-Reply-To: <24374@nixpkgs.nixlore.dev>
-References: <24374@nixpkgs.nixlore.dev>
+Subject: Re: Get IntelliJ Idea suite of programs running on Darwin
+Date: Sun, 14 Nov 2021 02:29:12 +0000
+Message-ID: <24296.c968193471@nixpkgs.nixlore.dev>
+In-Reply-To: <24296@nixpkgs.nixlore.dev>
+References: <24296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24374#issuecomment-948900470
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24296#issuecomment-968193471
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those looking for a way to do this now:
-
- - Boot into the desired generation via the boot menu
- - Run `/run/current-system/bin/switch-to-configuration boot` ([source code](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/activation/switch-to-configuration.pl))
-
-This sets the current generation as the active one, with the advantage that you've just tested it's bootable.
-
-via: https://www.reddit.com/r/NixOS/comments/ni9u5l/nixos_rollback_questions/
-
-Added to wiki: https://nixos.wiki/wiki/NixOS#Generations
+fixed in 01f0c10ba229f281dcf7caa6e4cbaaade97f0197
