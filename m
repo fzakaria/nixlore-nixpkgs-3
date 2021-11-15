@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "nova-nowiz" <nova-nowiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Arduino: binaries installed through Boards Manager fail to run
-Date: Tue, 09 Nov 2021 15:52:02 +0000
-Message-ID: <73965.c964281575@nixpkgs.nixlore.dev>
-In-Reply-To: <73965@nixpkgs.nixlore.dev>
-References: <73965@nixpkgs.nixlore.dev>
+Subject: Re: accountsservice .face icons/avatars do not work out of the box on NixOS
+Date: Mon, 15 Nov 2021 02:01:41 +0000
+Message-ID: <73976.c968450184@nixpkgs.nixlore.dev>
+In-Reply-To: <73976@nixpkgs.nixlore.dev>
+References: <73976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73965#issuecomment-964281575
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73976#issuecomment-968450184
+X-GitHub-Login: nova-nowiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if someone can confirm that my PR #144772 fixes this issue, we maybe could get this merged into "21.11"
+I have the same issue.
+I'm willing to make a pull request but how is this file generated?
+Would someone here know who to ping?
