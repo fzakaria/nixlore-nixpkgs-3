@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to use buildRustCrate?
-Date: Fri, 29 Oct 2021 06:43:59 +0000
-Message-ID: <32720.closed.1635489839@nixpkgs.nixlore.dev>
-In-Reply-To: <32720@nixpkgs.nixlore.dev>
-References: <32720@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: generate updateMicrocode
+Date: Mon, 15 Nov 2021 20:20:29 +0000
+Message-ID: <33018.c969286648@nixpkgs.nixlore.dev>
+In-Reply-To: <33018@nixpkgs.nixlore.dev>
+References: <33018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32720
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33018#issuecomment-969286648
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/pull/146179
