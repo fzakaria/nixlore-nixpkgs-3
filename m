@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bind: allow zone declaration in nix expression
-Date: Tue, 16 Nov 2021 12:20:55 +0000
-Message-ID: <87973.c970217863@nixpkgs.nixlore.dev>
-In-Reply-To: <87973@nixpkgs.nixlore.dev>
-References: <87973@nixpkgs.nixlore.dev>
+Subject: Re: `pythonPackages.pwntools` needs cross-compiled version of `binutils`
+Date: Tue, 16 Nov 2021 12:22:05 +0000
+Message-ID: <87978.c970218756@nixpkgs.nixlore.dev>
+In-Reply-To: <87978@nixpkgs.nixlore.dev>
+References: <87978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87973#issuecomment-970217863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87978#issuecomment-970218756
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
