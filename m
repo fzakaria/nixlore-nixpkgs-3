@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
-Date: Tue, 09 Nov 2021 19:20:14 +0000
-Message-ID: <79171.c964460195@nixpkgs.nixlore.dev>
-In-Reply-To: <79171@nixpkgs.nixlore.dev>
-References: <79171@nixpkgs.nixlore.dev>
+Subject: Re: Error work systemd-sysctl service with kernel 5.5 and hardened profile
+Date: Wed, 17 Nov 2021 16:15:24 +0000
+Message-ID: <79294.c971733942@nixpkgs.nixlore.dev>
+In-Reply-To: <79294@nixpkgs.nixlore.dev>
+References: <79294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#issuecomment-964460195
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79294#issuecomment-971733942
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+maybe something to do with `security.lockKernelModules = mkDefault true;`
