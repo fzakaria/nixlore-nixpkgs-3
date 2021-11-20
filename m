@@ -1,33 +1,30 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hyperspace: init at 1.1.4
-Date: Thu, 18 Nov 2021 23:25:35 +0000
-Message-ID: <73564.c973418645@nixpkgs.nixlore.dev>
-In-Reply-To: <73564@nixpkgs.nixlore.dev>
-References: <73564@nixpkgs.nixlore.dev>
+Date: Sat, 20 Nov 2021 18:52:36 +0000
+Message-ID: <73564.rc753703120@nixpkgs.nixlore.dev>
+In-Reply-To: <73564.patch.b155ba0ce63b@nixpkgs.nixlore.dev>
+References: <73564@nixpkgs.nixlore.dev> <73564.patch.b155ba0ce63b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73564#issuecomment-973418645
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73564#discussion_r753703120
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates/notes for anyone reading this in the future:
+> diff --git a/pkgs/applications/misc/hyperspace/default.nix b/pkgs/applications/misc/hyperspace/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "hyperspace";
+> +  version = "1.1.4";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/hyperspacedev/${pname}/releases/download/v${version}/${pname}_${version}_amd64.deb";
 
-* NPL is a bit of a mess, it seems? Not free (I think we discussed this somewhere previously too), according to hyperspace discussion on changing its license (not linking to avoiding bombing them with mention, LMK if curious/can't find), bumped to v4 from the v1 included with this PR originally.  Authoritative URL for this version is tricky, it seems NPL author wants folks using v7+ and deprecated the v4 repository ... anyway this seems correct for hyperspace, which explicitly uses "NPLv4".
-* As I recall, the runtime deps are needed because they're looked for but not linked against explicitly, now that we have to pull in mesa for libgbm I'm unsure if that makes sense re:libGL.  Leaving as I think libGL is preferred unless mesa itself is explicitly needed.
-* There's an appimage alternative they provide which might be preferred (if simpler to package), I don't know if there's a reason I went for the .deb.  Seems less opaque :).  In theory we could maybe bundle this ourselves but I haven't explored this, as the tooling isn't very Nix-compat (node).  Staying the course for now.
-
----
-
-Addressed review feedback, thank you! Sorry for delay! :)
-
-----
-
-Tested the result and seems to work as expected so far.
-
-The icon is... X11 logo? Which suggests something strange happening but I don't think is critical.
-
---
-
-Well anyway, here's the latest hyperspace :).
+```suggestion
+    url = "https://github.com/hyperspacedev/hyperspace/releases/download/v${version}/hyperspace_${version}_amd64.deb";
+```
+easy to visit links are important if you want to research with one click if this can be build from source.
