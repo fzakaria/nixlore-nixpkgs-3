@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pythonPackages.pwntools` needs cross-compiled version of `binutils`
-Date: Tue, 16 Nov 2021 12:22:05 +0000
-Message-ID: <87978.c970218756@nixpkgs.nixlore.dev>
-In-Reply-To: <87978@nixpkgs.nixlore.dev>
-References: <87978@nixpkgs.nixlore.dev>
+Subject: Re: nvidia.nix provides wrong udev when nvidia is card1
+Date: Tue, 23 Nov 2021 19:58:48 +0000
+Message-ID: <87788.c977101810@nixpkgs.nixlore.dev>
+In-Reply-To: <87788@nixpkgs.nixlore.dev>
+References: <87788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87978#issuecomment-970218756
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87788#issuecomment-977101810
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I think I might have just had this issue. I reset my bios settings and it took me a while to realize it had re-enabled the Intel iGPU, and the display manager was failing to show up. I didn't realize until I saw 2 nodes in /dev/dri. It was working some of the time, I think it could be due to random module loading order? I think https://github.com/NixOS/nixpkgs/issues/128591 could be a related issue too.
