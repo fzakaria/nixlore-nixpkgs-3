@@ -1,28 +1,19 @@
-From: "DerickEddington" <DerickEddington@users.noreply.github.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Have git ask password in the terminal as the default option.
-Date: Fri, 26 Nov 2021 11:49:33 +0000
-Message-ID: <24311.c979920820@nixpkgs.nixlore.dev>
+Date: Fri, 26 Nov 2021 13:50:01 +0000
+Message-ID: <24311.c979991908@nixpkgs.nixlore.dev>
 In-Reply-To: <24311@nixpkgs.nixlore.dev>
 References: <24311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24311#issuecomment-979920820
-X-GitHub-Login: DerickEddington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24311#issuecomment-979991908
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, my approach to preventing Git from trying to use `SSH_ASKPASS` is to prevent it from being set in the system-wide environment:
+Setting `GIT_ASKPASS=""` also seems to work, which may be the "correct" way of doing all this :) Setting that variable to an empty string should be much safer than setting/unsetting `SSH_ASKPASS`.
 
-```
-  environment.extraInit = ''
-    # Do not want this in the environment. NixOS always sets it and does not
-    # provide any option not to, so I must unset it myself via the
-    # environment.extraInit option.
-    unset -v SSH_ASKPASS
-  '';
-```
+Personally I'll stick to un-setting `SSH_ASKPASS`, because I generally don't want a graphical askpass, but I still agree that the default for git should probably be to disable graphical askpass, since it's usually either used as a terminal application or through some porcelain in an editor that'll break if it's set to x11 (even if they shouldn't, it's probably worth raising an issue with magit that it should set the `GIT_ASKPASS` variable to empty as well). I believe defaulting to non-graphical will result in less headscratching, especially if this is exposed through an option.
 
-When you don't really want `SSH_ASKPASS`, this seems a little cleaner than defining `programs.ssh.askPassword = ""`, which allows `SSH_ASKPASS=""` to remain in the environment, which might be undesirable, as #25290 also mentions.
-
-With NixOS 21.05, MATE Desktop, Emacs, and Magit, when attempting to push to an upstream git repo, I encountered the problem that `x11-ssh-askpass` would fail to even show its GUI window for some reason, leaving Magit silently waiting, leaving me mystified.  With the problematic `SSH_ASKPASS` no longer in my environment, Magit now asks for my git credentials in the Emacs minibuffer, as desired.
+@calvertvl would you accept a PR that sets `GIT_ASKPASS` to empty by default, and adds a `programs.git` option to enable graphical prompts?
