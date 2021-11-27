@@ -1,15 +1,15 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyspark: call wrapped python script correctly
-Date: Thu, 04 Nov 2021 18:46:41 +0000
-Message-ID: <64740.closed.1636051601@nixpkgs.nixlore.dev>
-In-Reply-To: <64740@nixpkgs.nixlore.dev>
-References: <64740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalyr: init at git-20190628
+Date: Sat, 27 Nov 2021 18:22:43 +0000
+Message-ID: <64721.c980780670@nixpkgs.nixlore.dev>
+In-Reply-To: <64721@nixpkgs.nixlore.dev>
+References: <64721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64740
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64721#issuecomment-980780670
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing. Can be reopened or preferably, resubmitted if someone still finds this useful.
