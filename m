@@ -1,33 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx: /var/spool/nginx/proxy_temp/2/03/0000000032" failed (13: Permission denied)
-Date: Wed, 17 Nov 2021 11:49:26 +0000
-Message-ID: <87698.c971505170@nixpkgs.nixlore.dev>
-In-Reply-To: <87698@nixpkgs.nixlore.dev>
-References: <87698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easysnap: unstable-2020-04-04 -> unstable-2020-05-12
+Date: Sat, 27 Nov 2021 18:37:49 +0000
+Message-ID: <87643.c980782614@nixpkgs.nixlore.dev>
+In-Reply-To: <87643@nixpkgs.nixlore.dev>
+References: <87643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87698#issuecomment-971505170
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87643#issuecomment-980782614
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aopom check this fix variant:
-```diff
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index be589e42ddd..89a0523e6c5 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -829,6 +829,10 @@ in
-       }
-     ];
-
-+    systemd.tmpfiles.rules = [
-+      "Z '/var/cache/nginx' 0750 ${cfg.user} ${cfg.group} -"
-+    ];
-+
-     systemd.services.nginx = {
-       description = "Nginx Web Server";
-       wantedBy = [ "multi-user.target" ];
-
-```
+If this is still relevant, it needs a rebase. It's probably wise to then ask in discourse for a review, it may speed up the merge.
