@@ -1,59 +1,32 @@
-From: "Philipp Mildenberger" <philipp@mildenberger.me>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sanoid: add options for frequent snapshots of datasets
-Date: Fri, 29 Oct 2021 23:56:42 +0000
-Message-ID: <143781.patch.c02b3fa3fea5@nixpkgs.nixlore.dev>
-In-Reply-To: <143781@nixpkgs.nixlore.dev>
-References: <143781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sanoid: add options for frequent snapshots of datasets
+Date: Sat, 27 Nov 2021 05:55:00 +0000
+Message-ID: <143781.rc757745751@nixpkgs.nixlore.dev>
+In-Reply-To: <143781.patch.c02b3fa3fea5@nixpkgs.nixlore.dev>
+References: <143781@nixpkgs.nixlore.dev> <143781.patch.c02b3fa3fea5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143781/commits/c02b3fa3fea5c13d38c32852bdb710005d9e7089
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143781#discussion_r757745751
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20211127055500.dKUEA6WhSKd6Ia2cvX_yNINR9_pDNp3UhEVVRY4Mzp0@z>
 
-Co-authored-by: Ben Wolsieffer <benwolsieffer@gmail.com>
----
- nixos/modules/services/backup/sanoid.nix | 15 +++++++++++++++
- nixos/tests/sanoid.nix                   |  2 ++
- 2 files changed, 17 insertions(+)
+> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
+> @@ -11,6 +11,21 @@ let
+> [...]
+> +        <varname>services.sanoid.interval</varname> should be less than or equal to this
+> +      '';
+> +      type = with types; nullOr ints.unsigned;
+> +      default = null;
+> +    };
+> +
+> +    frequently = mkOption {
+> +      description = "Number of frequently snapshots.";
 
-diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
-index ff033e0e2a94..1f247324e99b 100644
---- a/nixos/modules/services/backup/sanoid.nix
-+++ b/nixos/modules/services/backup/sanoid.nix
-@@ -22,6 +22,21 @@ let
-     };
- 
-   commonOptions = {
-+    frequent_period = lib.mkOption {
-+      description = ''
-+        Period in minutes for frequent snapshots,
-+        {option}`services.sanoid.interval` should be less than or equal to this.
-+      '';
-+      type = with lib.types; nullOr (ints.between 1 59);
-+      default = null;
-+    };
-+
-+    frequently = lib.mkOption {
-+      description = "Number of frequent snapshots.";
-+      type = with lib.types; nullOr ints.unsigned;
-+      default = null;
-+    };
-+
-     hourly = lib.mkOption {
-       description = "Number of hourly snapshots.";
-       type = with lib.types; nullOr ints.unsigned;
-diff --git a/nixos/tests/sanoid.nix b/nixos/tests/sanoid.nix
-index e42fd54dfd82..7b6584bb9097 100644
---- a/nixos/tests/sanoid.nix
-+++ b/nixos/tests/sanoid.nix
-@@ -34,6 +34,8 @@ in
-         services.sanoid = {
-           enable = true;
-           templates.test = {
-+            frequent_period = 15;
-+            frequently = 2;
-             hourly = 12;
-             daily = 1;
-             monthly = 1;
+```suggestion
+      description = "Number of frequent snapshots.";
+```
+
+Sounds more grammatically correct, and this is what the documentation calls them.
