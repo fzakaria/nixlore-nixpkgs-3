@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ wifi does not work until the service is restarted
-Date: Sun, 28 Nov 2021 13:09:34 +0000
-Message-ID: <82462.c981083029@nixpkgs.nixlore.dev>
-In-Reply-To: <82462@nixpkgs.nixlore.dev>
-References: <82462@nixpkgs.nixlore.dev>
+Subject: Re: Home-assistant package integration test failure
+Date: Sun, 28 Nov 2021 15:06:17 +0000
+Message-ID: <82441.c981101027@nixpkgs.nixlore.dev>
+In-Reply-To: <82441@nixpkgs.nixlore.dev>
+References: <82441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82462#issuecomment-981083029
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82441#issuecomment-981101027
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue seems to be still present. `wlan0` doesn't even show up on the Pi 3. The only workaround is to use an older version of firmware-linux.
+I don't really have interest in pursuing this. I'll close this. Open a new issue or (preferably) a PR if you want to see this fixed :smile:.
