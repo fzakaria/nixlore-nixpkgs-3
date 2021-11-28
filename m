@@ -1,38 +1,38 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "cxandru" <cxandru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support both efiInstallAsRemovable and canTouchEfiVariables
-Date: Tue, 19 Oct 2021 08:58:50 +0000
-Message-ID: <62585.c946505717@nixpkgs.nixlore.dev>
-In-Reply-To: <62585@nixpkgs.nixlore.dev>
-References: <62585@nixpkgs.nixlore.dev>
+Subject: Re: Pinning nixpkgs in configuration.nix?
+Date: Sun, 28 Nov 2021 16:09:23 +0000
+Message-ID: <62832.c981110524@nixpkgs.nixlore.dev>
+In-Reply-To: <62832@nixpkgs.nixlore.dev>
+References: <62832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62585#issuecomment-946505717
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62832#issuecomment-981110524
+X-GitHub-Login: cxandru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> boot.loader.grub.efiInstallAsRemovable = true;
-> boot.loader.efi.canTouchEfiVariables = true;
-> ```
+
+
+
+
+> @nh2 asked me to contribute what I use:
 > 
-> You'll get the following error when you run `nixos-rebuild`:
+> This is in the `shell.nix` in my config repo:
 > 
 > ```
-> Failed assertions:
-> - If you wish to to use boot.loader.grub.efiInstallAsRemovable, then turn off boot.loader.efi.canTouchEfiVariables
+>   shellHook = ''
+>     rebuild () {
+>       sudo nixos-rebuild -I "nixpkgs=${sources.nixpkgs}" $@
+>     }
+>   '';
 > ```
-
-Yes, I ran into this, but what I expected turning both of these options on is not:
- 
-> * Install grub to `/boot/efi/EFI/NixOS-boot-efi`, setting a EFI boot entry to point to the `grubx64.efi` therein, _and_
+what functions return a set accepted as an entry in `sources` set? This is why it sucks that nix doesn't have a type system. I find the docs difficult to navigate so I have to ask. And what is the advantage over just storing a reference as a reference to the tar archive on github and using that in `"nixpkgs=${nixpkgsGitHubArchiveUrl}"`?
 > 
-> * Install grub directly to `/boot/efi/EFI/Boot/bootx64.efi`.
-
-But:
-
-* Install grub directly to `/boot/efi/EFI/Boot/bootx64.efi`.
-* Make sure a boot option exists in the EFI variables for it. I'm just assuming that it's possible.
-
-I'm not sure which is a better solution. Perhaps let the user decide somehow?
+> And this is in my aliases file:
+> 
+> ```
+> rebuild () {
+>   cd ~/src/nix-depot && sudo echo "getting sudo early" && nix-shell --run "rebuild $@"
+> }
+> ```
