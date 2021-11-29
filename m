@@ -1,15 +1,15 @@
-From: "kvark" <kvark@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MozPhab: init at 0.1.74
-Date: Wed, 17 Nov 2021 04:05:43 +0000
-Message-ID: <79012.c971159394@nixpkgs.nixlore.dev>
-In-Reply-To: <79012@nixpkgs.nixlore.dev>
-References: <79012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: Add `buildNixShellImage`
+Date: Mon, 29 Nov 2021 19:05:12 +0000
+Message-ID: <78967.c981927848@nixpkgs.nixlore.dev>
+In-Reply-To: <78967@nixpkgs.nixlore.dev>
+References: <78967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79012#issuecomment-971159394
-X-GitHub-Login: kvark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78967#issuecomment-981927848
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm interested to bring this back to life
+I don't have any interest in this anymore. I think this would be really nice to get in, but I'll leave it up to someone that actually wants to use it ;). Anybody feel free to use the code from this PR
