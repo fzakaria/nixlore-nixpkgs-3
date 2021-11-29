@@ -1,15 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: VMWare Workstation
-Date: Fri, 12 Nov 2021 00:00:39 +0000
-Message-ID: <56814.c966710215@nixpkgs.nixlore.dev>
-In-Reply-To: <56814@nixpkgs.nixlore.dev>
-References: <56814@nixpkgs.nixlore.dev>
+Subject: Re: Provide regulatory.db info via /lib/firmware when supported
+Date: Mon, 29 Nov 2021 11:23:53 +0000
+Message-ID: <57053.c981544394@nixpkgs.nixlore.dev>
+In-Reply-To: <57053@nixpkgs.nixlore.dev>
+References: <57053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56814#issuecomment-966710215
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57053#issuecomment-981544394
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still interested in this. Please don't mark it as stale.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/direct-firmware-load-for-regulatory-db-failed/16317/1
