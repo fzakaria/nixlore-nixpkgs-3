@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gimp3: init at 3.0.2
-Date: Tue, 16 Nov 2021 12:20:52 +0000
-Message-ID: <67576.c970217815@nixpkgs.nixlore.dev>
-In-Reply-To: <67576@nixpkgs.nixlore.dev>
-References: <67576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Invidious: init
+Date: Tue, 30 Nov 2021 18:07:53 +0000
+Message-ID: <67664.c982888574@nixpkgs.nixlore.dev>
+In-Reply-To: <67664@nixpkgs.nixlore.dev>
+References: <67664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#issuecomment-970217815
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67664#issuecomment-982888574
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Awesome, above PR is merged!
