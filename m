@@ -1,26 +1,48 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: generate-config.pl does not work well with boot.kernelPatches.extraConfig
-Date: Mon, 01 Nov 2021 17:55:19 +0000
-Message-ID: <59914.c956451959@nixpkgs.nixlore.dev>
-In-Reply-To: <59914@nixpkgs.nixlore.dev>
-References: <59914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] SWT reproducibility
+Date: Sat, 04 Dec 2021 04:34:41 +0000
+Message-ID: <59999.rc762384449@nixpkgs.nixlore.dev>
+In-Reply-To: <59999.rc716070451@nixpkgs.nixlore.dev>
+References: <59999@nixpkgs.nixlore.dev> <59999.rc716070451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59914#issuecomment-956451959
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59999#discussion_r762384449
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> spews out tons of `Error in reading or end of file`
+> diff --git a/pkgs/development/libraries/java/swt/default.nix b/pkgs/development/libraries/java/swt/default.nix
+> @@ -49,37 +63,84 @@ in stdenv.mkDerivation rec {
+> [...]
+> +  patches = [ ./awt-libs.patch ./gtk-libs.patch ];
+> +
+> +  prePatch = ''
+> +    # clear whitespace from makefiles (since we match on EOL later)
+> +    sed -i 's/ \+$//' ./*.mak
+> +  '';
+> +
+> +  postPatch = let makefile-sed = builtins.toFile "swt-makefile.sed" (''
 
-same with [linuxManualConfig](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/manual-config.nix)
+Do you still plan to update SWT now that this PR has been merged? @bb010g 
 
-https://github.com/NixOS/nixpkgs/blob/d917b8cdb3f692e604594d7732acd88eb684c3d1/pkgs/os-specific/linux/kernel/manual-config.nix#L161-L163
+I'm trying to fix `ipscan`, which fails to start up, with:
+```
+***WARNING: GTK+ version too new (major mismatch)
+***WARNING: SWT requires GTK 2.18.0
+***WARNING: Detected: 2.24.33
+```
 
-but i dont see how the interactive prompt is answered 0__o
-when i run `make oldconfig` in a terminal, it blocks waiting for my input
+And then a JVM segfault:
+```
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007fe4605448bc, pid=2188, tid=2189
+#
+# JRE version: OpenJDK Runtime Environment (17.0.1+12) (build 17.0.1+12-nixos)
+# Java VM: OpenJDK 64-Bit Server VM (17.0.1+12-nixos, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
+# Problematic frame:
+# C  [libX11.so.6+0x308bc]  XInternAtom+0x3c
+```
 
-> it keeps failing with `repeated question`
-
-not here. [in my case](https://github.com/milahu/nur-packages/blob/master/pkgs/linux-firecracker/default.nix) the build continues
+Hoping an updated SWT will fix this...
