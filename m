@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
-Date: Sat, 27 Nov 2021 07:47:56 +0000
-Message-ID: <72074.c980520183@nixpkgs.nixlore.dev>
-In-Reply-To: <72074@nixpkgs.nixlore.dev>
-References: <72074@nixpkgs.nixlore.dev>
+Subject: Re: Could not resolve flake reference 'null'
+Date: Sat, 04 Dec 2021 15:04:24 +0000
+Message-ID: <72083.c986041806@nixpkgs.nixlore.dev>
+In-Reply-To: <72083@nixpkgs.nixlore.dev>
+References: <72083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-980520183
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72083#issuecomment-986041806
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least making it so this change can be split up seems like a good idea to me. I don't mind hacking at this, but doing everything at once is very hard to do, it'll also quickly have conflicts.
+assuming this is no longer relevant
