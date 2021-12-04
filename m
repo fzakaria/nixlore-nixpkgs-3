@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X11 fails intermittently with linux 5.3
-Date: Sun, 19 Sep 2021 01:24:12 +0000
-Message-ID: <69862.c922398223@nixpkgs.nixlore.dev>
-In-Reply-To: <69862@nixpkgs.nixlore.dev>
-References: <69862@nixpkgs.nixlore.dev>
+Subject: Re: Renoise 3.2 removed 32 bit support
+Date: Sat, 04 Dec 2021 16:20:12 +0000
+Message-ID: <69873.c986052938@nixpkgs.nixlore.dev>
+In-Reply-To: <69873@nixpkgs.nixlore.dev>
+References: <69873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69862#issuecomment-922398223
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69873#issuecomment-986052938
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+looks like there's no demand for this
