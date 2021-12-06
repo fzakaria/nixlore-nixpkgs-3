@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [WIP] llvm 9 update
-Date: Sat, 27 Nov 2021 18:33:57 +0000
-Message-ID: <85151.c980782084@nixpkgs.nixlore.dev>
-In-Reply-To: <85151@nixpkgs.nixlore.dev>
-References: <85151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] colobot: init at 0.1.12-alpha
+Date: Mon, 06 Dec 2021 08:38:29 +0000
+Message-ID: <85419.c986553181@nixpkgs.nixlore.dev>
+In-Reply-To: <85419@nixpkgs.nixlore.dev>
+References: <85419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85151#issuecomment-980782084
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85419#issuecomment-986553181
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still relevant?
+PR #103077 added the same package.
