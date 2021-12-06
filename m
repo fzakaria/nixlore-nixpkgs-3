@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Provide more assistance for users to find SSL certificates (the "unable to get local issuer certificate" problem)
-Date: Fri, 17 Sep 2021 09:19:02 +0000
-Message-ID: <3382.c921644182@nixpkgs.nixlore.dev>
+Date: Mon, 06 Dec 2021 19:16:47 +0000
+Message-ID: <3382.c987102562@nixpkgs.nixlore.dev>
 In-Reply-To: <3382@nixpkgs.nixlore.dev>
 References: <3382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-921644182
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-987102562
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/138011
+Please note that curl reporting `unable to get local issuer certificate` can mean that the bundle was found, but something with the certificates still doesn't work. To distinguish, pass `CURL_CA_BUNDLE=/etc/ssl/certs/ca-bundle.crt` as an environment variable to `curl`. That path is appropriate for NixOS but I'm not sure how to find the correct path in other environments.
