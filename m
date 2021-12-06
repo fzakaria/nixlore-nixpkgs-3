@@ -1,15 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move wayland compositors in a separate module
-Date: Tue, 16 Nov 2021 12:45:48 +0000
-Message-ID: <53394.closed.1637066748@nixpkgs.nixlore.dev>
-In-Reply-To: <53394@nixpkgs.nixlore.dev>
-References: <53394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugtrain: init at 0.4.1
+Date: Mon, 06 Dec 2021 08:32:37 +0000
+Message-ID: <53407.c986549264@nixpkgs.nixlore.dev>
+In-Reply-To: <53407@nixpkgs.nixlore.dev>
+References: <53407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53394
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53407#issuecomment-986549264
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+PR #100333 added the same application.
