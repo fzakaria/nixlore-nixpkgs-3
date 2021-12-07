@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenith: re-enable aarch64
-Date: Sat, 13 Nov 2021 08:53:39 +0000
-Message-ID: <88616.c967853894@nixpkgs.nixlore.dev>
-In-Reply-To: <88616@nixpkgs.nixlore.dev>
-References: <88616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django-rq: init at 2.3.2
+Date: Tue, 07 Dec 2021 22:14:33 +0000
+Message-ID: <88962.closed.1638915273@nixpkgs.nixlore.dev>
+In-Reply-To: <88962@nixpkgs.nixlore.dev>
+References: <88962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88616#issuecomment-967853894
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88962
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will open a separate issue to see if we can generalise the fix.
+Closed without merging.
