@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kicad-unstable-small: init to build kicad-unstable's base on hydra
-Date: Sat, 04 Dec 2021 18:29:29 +0000
-Message-ID: <82634.c986072358@nixpkgs.nixlore.dev>
-In-Reply-To: <82634@nixpkgs.nixlore.dev>
-References: <82634@nixpkgs.nixlore.dev>
+Subject: Re: Suggestion: add an aarch64 channel
+Date: Tue, 07 Dec 2021 04:22:02 +0000
+Message-ID: <83049.c987555585@nixpkgs.nixlore.dev>
+In-Reply-To: <83049@nixpkgs.nixlore.dev>
+References: <83049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82634#issuecomment-986072358
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83049#issuecomment-987555585
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/kicad-suddenly-getting-rebuilt-from-source/16315/8
+we got it now https://status.nixos.org/
