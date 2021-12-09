@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] NixOS/auto-upgrade: offer the possibility to define a reboot window during which the system may be automatically rebooted
-Date: Thu, 09 Dec 2021 22:15:30 +0000
-Message-ID: <77622.rc766196543@nixpkgs.nixlore.dev>
-In-Reply-To: <77622.patch.39f3eb30048e@nixpkgs.nixlore.dev>
-References: <77622@nixpkgs.nixlore.dev> <77622.patch.39f3eb30048e@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 22:16:22 +0000
+Message-ID: <77622.rc766197011@nixpkgs.nixlore.dev>
+In-Reply-To: <77622.rc766196543@nixpkgs.nixlore.dev>
+References: <77622@nixpkgs.nixlore.dev> <77622.rc766196543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77622#discussion_r766196543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77622#discussion_r766197011
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +          Define a lower and upper time value (in HH:MM format) which
 > +          constitute a time window during which reboots are allowed.
 
-```suggestion
-          Define a lower and upper time value (in HH:MM format) which
-          constitute a time window during which reboots are allowed after an upgrade.
-          This option only has an effect when `allowReboots` is enabled.
-          The default value of `null` means that reboots are allowed all the time.
-```
+Also, the `allowReboots` option should have a reference to the `rebootWindow` option like
+
+> See `rebootWindow` for configuring the times at which a reboot is allowed.
