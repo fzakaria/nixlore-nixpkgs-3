@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libEGL.so.1: undefined reference to `wl_proxy_*`
-Date: Thu, 18 Nov 2021 07:12:43 +0000
-Message-ID: <16779.c972596796@nixpkgs.nixlore.dev>
-In-Reply-To: <16779@nixpkgs.nixlore.dev>
-References: <16779@nixpkgs.nixlore.dev>
+Subject: Re: Override options of modules (documentation wanted)
+Date: Thu, 09 Dec 2021 20:35:03 +0000
+Message-ID: <16884.c990227259@nixpkgs.nixlore.dev>
+In-Reply-To: <16884@nixpkgs.nixlore.dev>
+References: <16884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16779#issuecomment-972596796
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16884#issuecomment-990227259
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, we were always injecting libGL impurely.  EDIT: originally by setting `$LD_LIBRARY_PATH`.
+Yeah, `apply` is no good and I think it should be deprecated at some point because as @tomprince says it's not composable.
+
+But yeah, `mkBefore` can be used to order definitions, so to answer the original question: This is how to prepend a string to a string option (notably `types.lines` which is the type of `preStart`, `types.str` doesn't work because it doesn't allow merging of definitions):
+
+```nix
+{ lib, ... }: {
+  systemd.services.hydra-init.preStart = lib.mkBefore ''
+    echo foo
+  '';
+}
+```
