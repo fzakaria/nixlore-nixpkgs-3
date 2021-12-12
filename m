@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The `prepatch' of py3status should be updated.
-Date: Sat, 04 Dec 2021 15:15:18 +0000
-Message-ID: <70302.closed.1638630918@nixpkgs.nixlore.dev>
-In-Reply-To: <70302@nixpkgs.nixlore.dev>
-References: <70302@nixpkgs.nixlore.dev>
+Subject: Re: AppCenter for Pantheon desktop with our Flatpak backend
+Date: Sun, 12 Dec 2021 05:30:53 +0000
+Message-ID: <70214.closed.1639287053@nixpkgs.nixlore.dev>
+In-Reply-To: <70214@nixpkgs.nixlore.dev>
+References: <70214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70302
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70214
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
