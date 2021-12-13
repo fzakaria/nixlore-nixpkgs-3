@@ -1,15 +1,16 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dogunbound" <dogunbound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] comby: init at 0.12.1
-Date: Sun, 21 Nov 2021 18:07:46 +0000
-Message-ID: <76828.closed.1637518066@nixpkgs.nixlore.dev>
-In-Reply-To: <76828@nixpkgs.nixlore.dev>
-References: <76828@nixpkgs.nixlore.dev>
+Subject: Re: Can't install a new KDE theme
+Date: Mon, 13 Dec 2021 04:54:03 +0000
+Message-ID: <76615.c992109887@nixpkgs.nixlore.dev>
+In-Reply-To: <76615@nixpkgs.nixlore.dev>
+References: <76615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76828
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76615#issuecomment-992109887
+X-GitHub-Login: dogunbound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Same issue:
+`Installation of /tmp/clEouS-Sweet.tar.xz failed: Could not install dependency: 'kns://colorschemes.knsrc/api.kde-look.org/1294011'`
