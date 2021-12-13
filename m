@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmake default install prefix is wrong
-Date: Sun, 12 Dec 2021 23:16:32 +0000
-Message-ID: <24215.c991990116@nixpkgs.nixlore.dev>
-In-Reply-To: <24215@nixpkgs.nixlore.dev>
-References: <24215@nixpkgs.nixlore.dev>
+Subject: Re: Can I replace systemd with OpenRC or runit on NixOS?
+Date: Mon, 13 Dec 2021 03:02:44 +0000
+Message-ID: <24346.c992064258@nixpkgs.nixlore.dev>
+In-Reply-To: <24346@nixpkgs.nixlore.dev>
+References: <24346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24215#issuecomment-991990116
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24346#issuecomment-992064258
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just hit this. I think it has to do with what is discussed in #118781
+If you hate systemd that much and think it's some kind of monstorous crap, then you should use GNU's Guix system instead of NixOS because it uses the shepherd init system. Nix is directly integrated with systemd to boot up and manage daemons efficiently, and adding an extra init system will only make the developers cry as they struggle to implement a wrapper for them too.
