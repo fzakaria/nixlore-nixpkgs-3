@@ -1,15 +1,17 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: missing commands: gcov, gcc-ar, gcc-ranlib and others
-Date: Thu, 09 Dec 2021 15:29:21 +0000
-Message-ID: <86272.c989958592@nixpkgs.nixlore.dev>
-In-Reply-To: <86272@nixpkgs.nixlore.dev>
-References: <86272@nixpkgs.nixlore.dev>
+Subject: Re: macOS libSystem and other libraries haven't been updated since macOS Sierra
+Date: Tue, 14 Dec 2021 04:25:25 +0000
+Message-ID: <86299.c993146508@nixpkgs.nixlore.dev>
+In-Reply-To: <86299@nixpkgs.nixlore.dev>
+References: <86299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86272#issuecomment-989958592
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86299#issuecomment-993146508
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/changing-the-stdenv-on-x86-64-darwin-to-use-the-apple-command-line-tools/16593/1
