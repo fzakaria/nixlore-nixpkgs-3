@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FSharp is out of date
-Date: Sun, 12 Dec 2021 15:35:35 +0000
-Message-ID: <60242.closed.1639323335@nixpkgs.nixlore.dev>
-In-Reply-To: <60242@nixpkgs.nixlore.dev>
-References: <60242@nixpkgs.nixlore.dev>
+Subject: Re: General problems with environment variable wrappers
+Date: Wed, 15 Dec 2021 11:28:02 +0000
+Message-ID: <60260.c994699995@nixpkgs.nixlore.dev>
+In-Reply-To: <60260@nixpkgs.nixlore.dev>
+References: <60260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60242
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-994699995
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still interested.
