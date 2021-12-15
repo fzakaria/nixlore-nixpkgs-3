@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pytorchWithCuda does not install with CUDA
-Date: Tue, 07 Dec 2021 16:58:34 +0000
-Message-ID: <69424.c988106758@nixpkgs.nixlore.dev>
-In-Reply-To: <69424@nixpkgs.nixlore.dev>
-References: <69424@nixpkgs.nixlore.dev>
+Subject: Re: Bonded network not working on Packet.net
+Date: Wed, 15 Dec 2021 11:59:17 +0000
+Message-ID: <69360.c994722105@nixpkgs.nixlore.dev>
+In-Reply-To: <69360@nixpkgs.nixlore.dev>
+References: <69360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69424#issuecomment-988106758
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69360#issuecomment-994722105
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ashkan-leo Please file a new issue
+I opened an RFE over at https://github.com/systemd/systemd/issues/21783 to get back the old mac address generation mechanism for bond interfaces, so this can be solved in a generic fashion, without having to hardcode the mac addresses.
