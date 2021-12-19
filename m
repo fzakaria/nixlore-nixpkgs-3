@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "yesbox" <yesbox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide options for storing secrets outside the Nix store
-Date: Thu, 16 Dec 2021 16:21:15 +0000
-Message-ID: <24288.c995970813@nixpkgs.nixlore.dev>
-In-Reply-To: <24288@nixpkgs.nixlore.dev>
-References: <24288@nixpkgs.nixlore.dev>
+Subject: Re: When and why did NixOS stop keeping the booted-system bootable?
+Date: Sun, 19 Dec 2021 12:48:01 +0000
+Message-ID: <24158.c997386493@nixpkgs.nixlore.dev>
+In-Reply-To: <24158@nixpkgs.nixlore.dev>
+References: <24158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24288#issuecomment-995970813
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24158#issuecomment-997386493
+X-GitHub-Login: yesbox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can probably tick the `networking.wireless.networks.*.psk` box now that https://github.com/NixOS/nixpkgs/pull/134618 was merged.
+It would be excellent to keep around the last successfully booted generation, selectable if booting a later generation fails, as a fallback.
