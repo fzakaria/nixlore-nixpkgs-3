@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/languagetool-http: added services.languageToolHttp option
-Date: Mon, 22 Nov 2021 14:04:19 +0000
-Message-ID: <84115.c975560398@nixpkgs.nixlore.dev>
+Date: Tue, 21 Dec 2021 08:18:39 +0000
+Message-ID: <84115.c998565277@nixpkgs.nixlore.dev>
 In-Reply-To: <84115@nixpkgs.nixlore.dev>
 References: <84115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84115#issuecomment-975560398
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84115#issuecomment-998565277
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase this PR on master.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/426
