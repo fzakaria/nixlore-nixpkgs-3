@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 79: gnome-font-viewer-3.34.0: 1 advisory
-Date: Thu, 16 Dec 2021 11:44:45 +0000
-Message-ID: <75977.closed.1639655085@nixpkgs.nixlore.dev>
-In-Reply-To: <75977@nixpkgs.nixlore.dev>
-References: <75977@nixpkgs.nixlore.dev>
+Subject: Re: package request: guix
+Date: Wed, 22 Dec 2021 08:07:20 +0000
+Message-ID: <75669.c999367207@nixpkgs.nixlore.dev>
+In-Reply-To: <75669@nixpkgs.nixlore.dev>
+References: <75669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75977
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75669#issuecomment-999367207
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@mehlon What's the status on your branch? Or is it @pukkamustard?
