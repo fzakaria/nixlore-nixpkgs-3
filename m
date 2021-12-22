@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unwrapped GCC is propagated to user environments
-Date: Wed, 22 Dec 2021 18:26:45 +0000
-Message-ID: <21751.c999779829@nixpkgs.nixlore.dev>
+Date: Wed, 22 Dec 2021 18:52:29 +0000
+Message-ID: <21751.c999793214@nixpkgs.nixlore.dev>
 In-Reply-To: <21751@nixpkgs.nixlore.dev>
 References: <21751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21751#issuecomment-999779829
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21751#issuecomment-999793214
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann I am not sure CC_FOR_BUILD is set at all in this case, I think autoconf is just guessing names, tries with the prefix first, and then slips passed the wrapped one to find the unwrapped one. But I am not sure.
+Yes, exactly, `CC_FOR_BUILD` is not set on the corresponding `nix develop` shell, since the derivation didn't have the native compiler in `depsBuildBuild`. Arguably this is a problem with the derivation, since `depsBuildBuild` should be set if the build will require something that is definitely a native compiler. But the fact that post-https://github.com/autoconf-archive/autoconf-archive/pull/207 autoconf finds the prefixed (and unwrapped) version automatically on a native build and then fails to generate executables with it leads to very confusing error messages, especially since things work fine on x86_64 (autoconf guesses the wrong prefix there) but fail on aarch64.
