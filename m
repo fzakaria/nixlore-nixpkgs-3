@@ -1,21 +1,25 @@
-From: "ominusliticus" <ominusliticus@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-lsp: init at 2019-12-17
-Date: Thu, 16 Dec 2021 22:51:55 +0000
-Message-ID: <76109.c996254685@nixpkgs.nixlore.dev>
-In-Reply-To: <76109@nixpkgs.nixlore.dev>
-References: <76109@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox "Kernel driver not accessible"
+Date: Thu, 23 Dec 2021 21:41:04 +0000
+Message-ID: <76108.c1000534877@nixpkgs.nixlore.dev>
+In-Reply-To: <76108@nixpkgs.nixlore.dev>
+References: <76108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76109#issuecomment-996254685
-X-GitHub-Login: ominusliticus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76108#issuecomment-1000534877
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, 
-I am not using nix. I simply installed neovim using apt.
-I should also mention that I am on WSL2. 
-The offending line for me is precisely line 34 in log.lua (`mkdir -p` command).
-It is not clear to what the work around is.
+> OP posted that he had already taken this measure.
 
-I could remove neovim and clone neovim in a non readonly directory, but I am lazy and don't want to have to worry about making sure every future dev environment needs to have the path automatically set. So besides this suggestion, is there a solution?
+The OP wrote:
+
+>  But I don't have virtualbox in my user environment
+
+I wonder if they really meant they don't have it in `users.users.<name>.packages`.  This seems like a more reasonable interpretation of "user environment" than `environment.systemPackages`.
+
+If they meant the former and they have the package in the latter then the fix described by others, removing it from `environment.systemPackages`, might help.
+
+Independent of that, maybe `virtualisation.virtualbox.host.enable` should come along with an assertion that `virtualbox` isn't in `environment.systemPackages`?  Maybe only when hardening is enabled.
