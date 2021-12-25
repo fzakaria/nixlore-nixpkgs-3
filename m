@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash vs bashInteractive not discoverable
-Date: Sat, 18 Dec 2021 18:53:29 +0000
-Message-ID: <59209.c997268734@nixpkgs.nixlore.dev>
-In-Reply-To: <59209@nixpkgs.nixlore.dev>
-References: <59209@nixpkgs.nixlore.dev>
+Subject: Re: Change virtualization-options for nixos-rebuild build-vm
+Date: Sat, 25 Dec 2021 03:31:30 +0000
+Message-ID: <59219.c1000967336@nixpkgs.nixlore.dev>
+In-Reply-To: <59219@nixpkgs.nixlore.dev>
+References: <59219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59209#issuecomment-997268734
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59219#issuecomment-1000967336
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/151227
+I have ran into same issue, but @bobvanderlinden solutions works for me
