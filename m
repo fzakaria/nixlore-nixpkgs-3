@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Arduino: binaries installed through Boards Manager fail to run
-Date: Mon, 06 Dec 2021 16:06:40 +0000
-Message-ID: <73965.closed.1638806800@nixpkgs.nixlore.dev>
-In-Reply-To: <73965@nixpkgs.nixlore.dev>
-References: <73965@nixpkgs.nixlore.dev>
+Subject: Re: Package request: kcmsystemd
+Date: Sun, 26 Dec 2021 17:26:44 +0000
+Message-ID: <73794.closed.1640539604@nixpkgs.nixlore.dev>
+In-Reply-To: <73794@nixpkgs.nixlore.dev>
+References: <73794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73965
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73794
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
