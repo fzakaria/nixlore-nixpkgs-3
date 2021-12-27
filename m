@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: initrd ssh: cp: cannot stat '/etc/secrets/initrd/ssh_host_ed25519_key': No such file or directory
-Date: Thu, 18 Nov 2021 21:15:08 +0000
-Message-ID: <84976.c973277172@nixpkgs.nixlore.dev>
-In-Reply-To: <84976@nixpkgs.nixlore.dev>
-References: <84976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] stdenv: support __structuredAttrs, opt-in per package
+Date: Mon, 27 Dec 2021 14:58:24 +0000
+Message-ID: <85042.c1001605688@nixpkgs.nixlore.dev>
+In-Reply-To: <85042@nixpkgs.nixlore.dev>
+References: <85042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84976#issuecomment-973277172
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85042#issuecomment-1001605688
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/early-boot-remote-decryption/16146/1
+`nix-shell` support for structured attrs made it into the Nix 2.4 release, is there anything else still blocking this...?
