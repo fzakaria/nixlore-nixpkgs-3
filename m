@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teamviewer portable should be as a new package
-Date: Thu, 21 Oct 2021 21:16:20 +0000
-Message-ID: <26137.closed.1634850980@nixpkgs.nixlore.dev>
-In-Reply-To: <26137@nixpkgs.nixlore.dev>
-References: <26137@nixpkgs.nixlore.dev>
+Subject: Re: Manual networking on NixOS install
+Date: Sun, 02 Jan 2022 19:55:15 +0000
+Message-ID: <26186.c1003766669@nixpkgs.nixlore.dev>
+In-Reply-To: <26186@nixpkgs.nixlore.dev>
+References: <26186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26137
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26186#issuecomment-1003766669
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/rebuild-nixos-offline/3679/6
