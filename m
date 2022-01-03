@@ -1,27 +1,26 @@
-From: "petrosagg" <petrosagg@users.noreply.github.com>
+From: "MMesch" <MMesch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd user-units can't be easily enabled/disabled per user
-Date: Sat, 01 Jan 2022 11:52:38 +0000
-Message-ID: <21460.c1003547083@nixpkgs.nixlore.dev>
-In-Reply-To: <21460@nixpkgs.nixlore.dev>
-References: <21460@nixpkgs.nixlore.dev>
+Subject: Re: languagetool: desn't work with language other than english.
+Date: Mon, 03 Jan 2022 11:31:08 +0000
+Message-ID: <21283.c1004031789@nixpkgs.nixlore.dev>
+In-Reply-To: <21283@nixpkgs.nixlore.dev>
+References: <21283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21460#issuecomment-1003547083
-X-GitHub-Login: petrosagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21283#issuecomment-1004031789
+X-GitHub-Login: MMesch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also just hit this problem. My usecase is that I have a set top box on which I want to run an application that plays audio (so it needs pulseaudio, which needs a non-root user). The end state should be a user systemd service that is only enabled for a specific user. I've tried numerous things and right now I settled for this very suboptimal solution:
+This in home manager worked for me:
 
-```nix
-  # TODO: do this declaratively
-  system.activationScripts.multimedia.text = ''
-    rm -rf /home/multimedia/.config/systemd
-    mkdir -p /home/multimedia/.config/systemd/user/default.target.wants
-    ln -s /etc/systemd/user/taped.service /home/multimedia/.config/systemd/user/default.target.wants/
-    chown -R multimedia:multimedia /home/multimedia/.config/systemd
-  '';
 ```
-
-I'm running pipewire-pulse to provide the pulseaudio socket so `pulseaudio.systemWide` isn't an option (nor desirable).
+    languagetool
+  (myHunspell = hunspellWithDicts [
+    hunspellDicts.en-gb-ise
+    hunspellDicts.en-gb-ize
+    hunspellDicts.en-us
+    hunspellDicts.fr-any
+    hunspellDicts.fr-moderne
+  ])
+```
