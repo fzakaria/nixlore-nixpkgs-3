@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rescuetime in stable is broken because of hash-mismatch
-Date: Mon, 25 Oct 2021 17:46:33 +0000
-Message-ID: <87226.closed.1635183993@nixpkgs.nixlore.dev>
-In-Reply-To: <87226@nixpkgs.nixlore.dev>
-References: <87226@nixpkgs.nixlore.dev>
+Subject: Re: luks encryption manual on homepage not correct
+Date: Mon, 03 Jan 2022 20:35:41 +0000
+Message-ID: <87153.c1004343444@nixpkgs.nixlore.dev>
+In-Reply-To: <87153@nixpkgs.nixlore.dev>
+References: <87153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87226
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87153#issuecomment-1004343444
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
