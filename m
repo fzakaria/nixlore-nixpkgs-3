@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Add Themix GUI theme designer (a.k.a. Oomox) packages
-Date: Sat, 30 Oct 2021 17:09:04 +0000
-Message-ID: <87054.c955497568@nixpkgs.nixlore.dev>
-In-Reply-To: <87054@nixpkgs.nixlore.dev>
-References: <87054@nixpkgs.nixlore.dev>
+Subject: Re: libheif: Add gdk-pixbuf module
+Date: Mon, 03 Jan 2022 20:35:27 +0000
+Message-ID: <87033.c1004343344@nixpkgs.nixlore.dev>
+In-Reply-To: <87033@nixpkgs.nixlore.dev>
+References: <87033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87054#issuecomment-955497568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87033#issuecomment-1004343344
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
