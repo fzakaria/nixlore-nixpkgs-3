@@ -1,15 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "anilanar" <anilanar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Firefox missing Narrate feature
-Date: Tue, 04 Jan 2022 10:59:45 +0000
-Message-ID: <78880.c1004711986@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 11:48:44 +0000
+Message-ID: <78880.c1004742345@nixpkgs.nixlore.dev>
 In-Reply-To: <78880@nixpkgs.nixlore.dev>
 References: <78880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78880#issuecomment-1004711986
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78880#issuecomment-1004742345
+X-GitHub-Login: anilanar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So if someone could find out why `321 ERR MODULE CANT REPORT VOICES` occurs, that would be helpful. Maybe by digging through the [speechd source code](https://github.com/brailcom/speechd/blob/afb77a2c7f76a9fa1ebf3d2fb8976564bd384232/src/server/parse.c#L968). Or by trying speechd from [Nixpkgs repo at the time it worked](https://github.com/NixOS/nixpkgs/tree/HEAD@%7B2020-01-30T17:37:34Z%7D). Check its expression as well. Possibly it is connected with espeak-ng or mbrola backend changes. But `$(nix-build -A speechd --no-out-link)/bin/spd-say "Hello word! I am testing the speech dispatcher output modules."` does work so not everything is borked.
+```
+> spd-say -L
+Failed to get voice list.
+
+> spd-say -O
+OUTPUT MODULES
+espeak-ng
+pico
+flite
+
+> spd-say -o espeak-ng -L
+# Prints a lot of voices
+
+> spd-say -o pico -L
+# Prints few voices
+
+> spd-say -o flite -L
+# Prints NO voices
+```
+
+So I assume firefox must be using an output module that is not available.
