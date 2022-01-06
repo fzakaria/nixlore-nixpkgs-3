@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How should we build packages with clang and OpenMP?
-Date: Fri, 17 Dec 2021 18:29:43 +0000
-Message-ID: <79818.c996931938@nixpkgs.nixlore.dev>
-In-Reply-To: <79818@nixpkgs.nixlore.dev>
-References: <79818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode: Added libdbusmenu support
+Date: Thu, 06 Jan 2022 02:24:23 +0000
+Message-ID: <79889.c1006233214@nixpkgs.nixlore.dev>
+In-Reply-To: <79889@nixpkgs.nixlore.dev>
+References: <79889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79818#issuecomment-996931938
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79889#issuecomment-1006233214
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/150912 is another example where it would be useful to pull `openmp` for `clang` based stdenv.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
