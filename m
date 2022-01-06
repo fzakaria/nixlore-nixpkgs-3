@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Connecting an Android MTP device fails
-Date: Mon, 20 Dec 2021 08:02:18 +0000
-Message-ID: <71509.c997683995@nixpkgs.nixlore.dev>
-In-Reply-To: <71509@nixpkgs.nixlore.dev>
-References: <71509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Merge funkwhale python packages
+Date: Thu, 06 Jan 2022 02:22:04 +0000
+Message-ID: <71262.c1006232229@nixpkgs.nixlore.dev>
+In-Reply-To: <71262@nixpkgs.nixlore.dev>
+References: <71262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71509#issuecomment-997683995
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262#issuecomment-1006232229
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks for getting these in! :star2: 
 
-https://discourse.nixos.org/t/android-file-transfert-mtp-support-has-always-been-half-broken-in-kde/16694/1
+ Made my life alot easier when giving this another shot.
