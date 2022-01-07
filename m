@@ -1,15 +1,15 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aws-sdk-cpp does not work with cmake's find_package()
-Date: Mon, 27 Dec 2021 20:25:34 +0000
-Message-ID: <70075.c1001740119@nixpkgs.nixlore.dev>
-In-Reply-To: <70075@nixpkgs.nixlore.dev>
-References: <70075@nixpkgs.nixlore.dev>
+Subject: Re: chef-dk is broken and missing some utils
+Date: Fri, 07 Jan 2022 08:56:34 +0000
+Message-ID: <70171.c1007240202@nixpkgs.nixlore.dev>
+In-Reply-To: <70171@nixpkgs.nixlore.dev>
+References: <70171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70075#issuecomment-1001740119
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70171#issuecomment-1007240202
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(As far as I can tell #85254 by @thequux doesn't seem to have resolved the issue)
+@Informatic I don't know the ruby tooling in nix enough to know if there's any downsides or upsides of making that change. however, I'm not sure why version is removed? If you would make a PR of that we could ask someone with more ruby insights.
