@@ -1,18 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jkarpov" <jkarpov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Streamline DPI settings
-Date: Mon, 20 Dec 2021 12:35:58 +0000
-Message-ID: <25892.c997886678@nixpkgs.nixlore.dev>
-In-Reply-To: <25892@nixpkgs.nixlore.dev>
-References: <25892@nixpkgs.nixlore.dev>
+Subject: Re: silent microphone
+Date: Sat, 08 Jan 2022 22:30:50 +0000
+Message-ID: <25993.c1008165670@nixpkgs.nixlore.dev>
+In-Reply-To: <25993@nixpkgs.nixlore.dev>
+References: <25993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25892#issuecomment-997886678
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25993#issuecomment-1008165670
+X-GitHub-Login: jkarpov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just updated from 21.05 and found that `fonts.fontconfig.dpi` was removed and that I leapfrogged over the deprecation warning:)
-Somehow, `fonts.fontconfig.dpi` was the only option I found on my laptop to get a consistent dpi across all of gtk, qt, and lightdm system-wide on my laptop (without the need for a dozen of variables like GDK_SCALE or need for per-user Xresources). Using `services.xserver.dpi` instead gets the correct scale in e.g. `alacritty`, but scales things down in e.g. `firefox`.
-
-Meanwhile, I also have `DisplaySize` set in `xrandrHeads`, but it doesn't help
+My mic was auto muted and capture audio was off. I went through alsamixer and just messed with it.. You have to make sure auto mute is off and capture audio is on(the higher, the better your mic pics up). To see all sound options use f1 to see what sound card options you have(I'm running headphones with mic on them). f6 for sound card then see what other options you have for sound cards. If any options, mess around with them, find mic options and capture and that should do it. I fixed it without having to mess with any code. (I know this post is closed, but i hope this saves you some time and hassle).
