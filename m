@@ -1,18 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we make it easier to make a derivation with no source?
-Date: Tue, 09 Nov 2021 10:39:23 +0000
-Message-ID: <23099.c964024407@nixpkgs.nixlore.dev>
-In-Reply-To: <23099@nixpkgs.nixlore.dev>
-References: <23099@nixpkgs.nixlore.dev>
+Subject: Re: Python packages installing absolute paths to $out/lib/python-xxx/site-packages
+Date: Sun, 09 Jan 2022 17:07:00 +0000
+Message-ID: <23438.c1008337092@nixpkgs.nixlore.dev>
+In-Reply-To: <23438@nixpkgs.nixlore.dev>
+References: <23438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23099#issuecomment-964024407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23438#issuecomment-1008337092
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this is a top google result I think it is important to point out some changes:
-
-- Overwriting phases is an anti pattern and not allowed for normal packages in nixpkgs.
-- Please use ``dontUnpack = true;`` instead of ``unpackPhase = "true";``.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
