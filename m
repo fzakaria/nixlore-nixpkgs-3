@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of gnome2 package set
-Date: Sun, 02 Jan 2022 04:21:12 +0000
-Message-ID: <39976.c1003661812@nixpkgs.nixlore.dev>
-In-Reply-To: <39976@nixpkgs.nixlore.dev>
-References: <39976@nixpkgs.nixlore.dev>
+Subject: Re: Update default attributes to latest version available
+Date: Sun, 09 Jan 2022 18:06:56 +0000
+Message-ID: <40015.c1008346857@nixpkgs.nixlore.dev>
+In-Reply-To: <40015@nixpkgs.nixlore.dev>
+References: <40015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39976#issuecomment-1003661812
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40015#issuecomment-1008346857
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant for the python2 removal effort (pygtk, pygobject2, etc.).
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
