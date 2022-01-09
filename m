@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: Force "dev" output in case of static builds
-Date: Sun, 09 Jan 2022 00:07:11 +0000
-Message-ID: <83793.c1008189962@nixpkgs.nixlore.dev>
-In-Reply-To: <83793@nixpkgs.nixlore.dev>
-References: <83793@nixpkgs.nixlore.dev>
+Subject: Re: graalvm8: fails on darwin with "Error compiling query code"
+Date: Sun, 09 Jan 2022 18:07:25 +0000
+Message-ID: <83772.c1008346960@nixpkgs.nixlore.dev>
+In-Reply-To: <83772@nixpkgs.nixlore.dev>
+References: <83772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83793#issuecomment-1008189962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83772#issuecomment-1008346960
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
