@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could not resolve flake reference 'null'
-Date: Sat, 04 Dec 2021 15:04:24 +0000
-Message-ID: <72083.closed.1638630264@nixpkgs.nixlore.dev>
-In-Reply-To: <72083@nixpkgs.nixlore.dev>
-References: <72083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softether: add vpnserver.settings option
+Date: Sun, 09 Jan 2022 00:07:15 +0000
+Message-ID: <72296.c1008189983@nixpkgs.nixlore.dev>
+In-Reply-To: <72296@nixpkgs.nixlore.dev>
+References: <72296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72083
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72296#issuecomment-1008189983
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
