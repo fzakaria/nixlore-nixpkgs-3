@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken cmake file with Qt5.10 full
-Date: Fri, 26 Nov 2021 03:07:39 +0000
-Message-ID: <40706.closed.1637896059@nixpkgs.nixlore.dev>
-In-Reply-To: <40706@nixpkgs.nixlore.dev>
-References: <40706@nixpkgs.nixlore.dev>
+Subject: Re: Make netrc actually useful
+Date: Sun, 09 Jan 2022 17:07:01 +0000
+Message-ID: <41000.c1008337096@nixpkgs.nixlore.dev>
+In-Reply-To: <41000@nixpkgs.nixlore.dev>
+References: <41000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40706
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41000#issuecomment-1008337096
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
