@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.30 libraries link to glibc-2.27
-Date: Mon, 03 Jan 2022 20:36:05 +0000
-Message-ID: <84043.c1004343651@nixpkgs.nixlore.dev>
-In-Reply-To: <84043@nixpkgs.nixlore.dev>
-References: <84043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: Force "dev" output in case of static builds
+Date: Sun, 09 Jan 2022 00:07:11 +0000
+Message-ID: <83793.c1008189962@nixpkgs.nixlore.dev>
+In-Reply-To: <83793@nixpkgs.nixlore.dev>
+References: <83793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-1004343651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83793#issuecomment-1008189962
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
