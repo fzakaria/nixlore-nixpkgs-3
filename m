@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "dustinlacewell" <dustinlacewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: adding widevine CDM support for qutebrowser
-Date: Sun, 09 Jan 2022 09:07:14 +0000
-Message-ID: <46506.c1008258274@nixpkgs.nixlore.dev>
-In-Reply-To: <46506@nixpkgs.nixlore.dev>
-References: <46506@nixpkgs.nixlore.dev>
+Subject: Re: Provide builder or tool for Electron
+Date: Sun, 09 Jan 2022 20:38:43 +0000
+Message-ID: <46382.c1008384273@nixpkgs.nixlore.dev>
+In-Reply-To: <46382@nixpkgs.nixlore.dev>
+References: <46382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46506#issuecomment-1008258274
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46382#issuecomment-1008384273
+X-GitHub-Login: dustinlacewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Not stale... It's 4 years later, but still badly needed.
