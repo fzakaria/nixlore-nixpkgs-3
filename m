@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS setuid wrapper prevent running sudo in user namespace
-Date: Fri, 17 Dec 2021 13:42:00 +0000
-Message-ID: <42117.c996731579@nixpkgs.nixlore.dev>
-In-Reply-To: <42117@nixpkgs.nixlore.dev>
-References: <42117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mutable users vs authorizedKeysFiles
+Date: Sun, 09 Jan 2022 07:07:10 +0000
+Message-ID: <42526.c1008242791@nixpkgs.nixlore.dev>
+In-Reply-To: <42526@nixpkgs.nixlore.dev>
+References: <42526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-996731579
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42526#issuecomment-1008242791
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had a look into how Flatpak solves this issue and it seems like most apps use Polkit to authenticate. SteamVR (the main reason I'm here) uses it too.
-
-AFAIUI, it's an IPC-based privilege escalation mechanism which enables it to work in containers. It needs a privileged daemon on the host of course though.
-
-Perhaps we could build a sudo substitute on top of polkit?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
