@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains IDEs on darwin not linked to bin/mac binaries (fsnotifier, libnst64.dylib, etc)
-Date: Sun, 09 Jan 2022 18:07:22 +0000
-Message-ID: <87609.c1008346951@nixpkgs.nixlore.dev>
-In-Reply-To: <87609@nixpkgs.nixlore.dev>
-References: <87609@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains IDEs on darwin cannot load native pty executor library
+Date: Sun, 09 Jan 2022 18:07:23 +0000
+Message-ID: <87607.c1008346955@nixpkgs.nixlore.dev>
+In-Reply-To: <87607@nixpkgs.nixlore.dev>
+References: <87607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87609#issuecomment-1008346951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87607#issuecomment-1008346955
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
