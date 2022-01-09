@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fbthrift: init at 2019.06.10.00
-Date: Sun, 09 Jan 2022 00:07:02 +0000
-Message-ID: <63097.c1008189904@nixpkgs.nixlore.dev>
-In-Reply-To: <63097@nixpkgs.nixlore.dev>
-References: <63097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: add mkUnset, mkOverrideUnset
+Date: Sun, 09 Jan 2022 00:07:10 +0000
+Message-ID: <63553.c1008189955@nixpkgs.nixlore.dev>
+In-Reply-To: <63553@nixpkgs.nixlore.dev>
+References: <63553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63097#issuecomment-1008189904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63553#issuecomment-1008189955
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
