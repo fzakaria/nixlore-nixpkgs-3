@@ -1,15 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packageOverrides not applied to replaceStdenv's argument. Breaks ccacheStdenv
-Date: Thu, 06 Jan 2022 18:53:59 +0000
-Message-ID: <62121.c1006835109@nixpkgs.nixlore.dev>
-In-Reply-To: <62121@nixpkgs.nixlore.dev>
-References: <62121@nixpkgs.nixlore.dev>
+Subject: Re: RMariaDB fails to build
+Date: Sun, 09 Jan 2022 09:07:15 +0000
+Message-ID: <62412.c1008258276@nixpkgs.nixlore.dev>
+In-Reply-To: <62412@nixpkgs.nixlore.dev>
+References: <62412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62121#issuecomment-1006835109
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62412#issuecomment-1008258276
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-got ccache working for one derivation, see https://nixos.wiki/wiki/Ccache
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
