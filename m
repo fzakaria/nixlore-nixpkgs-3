@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "mm--" <mm--@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: RMariaDB fails to build
-Date: Sun, 09 Jan 2022 09:07:15 +0000
-Message-ID: <62412.c1008258276@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jan 2022 20:22:39 +0000
+Message-ID: <62412.c1010330509@nixpkgs.nixlore.dev>
 In-Reply-To: <62412@nixpkgs.nixlore.dev>
 References: <62412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62412#issuecomment-1008258276
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62412#issuecomment-1010330509
+X-GitHub-Login: mm--
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+RMariaDB probably still fails to build, as there's no fix in `r-modules/default.nix`. I just need to port my fix from 19.09 to master.
