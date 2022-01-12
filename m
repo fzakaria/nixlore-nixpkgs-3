@@ -1,17 +1,18 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: evolution doesn't work
-Date: Mon, 10 Jan 2022 08:54:06 +0000
-Message-ID: <12756.c1008658128@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jan 2022 10:37:29 +0000
+Message-ID: <12756.c1010899169@nixpkgs.nixlore.dev>
 In-Reply-To: <12756@nixpkgs.nixlore.dev>
 References: <12756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12756#issuecomment-1008658128
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12756#issuecomment-1010899169
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @raboof is this fixed for you?
+I just discovered that since a year ago there's a `programs.evolution.enable` option: https://github.com/NixOS/nixpkgs/blame/386234e2a61e1e8acf94dfa3a3d3ca19a6776efb/nixos/modules/services/desktops/gnome/evolution-data-server.nix#L37-L38
 
-I'm still getting "The name org.gnome.evolution.dataserver.Sources5 was not provided by any .service files" when I `nix-shell evolution` and try to go through the account configuration dialog, on nixos-unstable ff377a78794d412a35245e05428c8f95fef3951f
+I think it can be expected that programs that have a `programs.*.enabled` option fail to launch if that's not enabled.
+Maybe that could be better documented? There could be a section for evolution in the nixos manual, or even a generic section similar to the systemd one: https://nixos.org/manual/nixos/stable/index.html#sect-nixos-systemd-nixos
