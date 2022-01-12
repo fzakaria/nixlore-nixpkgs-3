@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam / steam-run: make it possible / document how to override steamrt dependencies
-Date: Mon, 03 Jan 2022 20:36:03 +0000
-Message-ID: <32881.c1004343631@nixpkgs.nixlore.dev>
-In-Reply-To: <32881@nixpkgs.nixlore.dev>
-References: <32881@nixpkgs.nixlore.dev>
+Subject: Re: DisplayLink segfaults
+Date: Wed, 12 Jan 2022 11:55:44 +0000
+Message-ID: <32623.c1010969509@nixpkgs.nixlore.dev>
+In-Reply-To: <32623@nixpkgs.nixlore.dev>
+References: <32623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32881#issuecomment-1004343631
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32623#issuecomment-1010969509
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@davidak Is this still relevant for you or can we close it? As there are several new releases of DisplayLink driver since report, this could be resolved :)
