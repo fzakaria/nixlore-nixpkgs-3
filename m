@@ -1,15 +1,15 @@
-From: "kvark" <kvark@users.noreply.github.com>
+From: "psydvl" <psydvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] LIBCLANG_PATH hook [updated]
-Date: Thu, 13 Jan 2022 23:44:18 +0000
-Message-ID: <85489.c1012619294@nixpkgs.nixlore.dev>
-In-Reply-To: <85489@nixpkgs.nixlore.dev>
-References: <85489@nixpkgs.nixlore.dev>
+Subject: Re: Setting profile picture in gnome-control-center no longer works
+Date: Sun, 16 Jan 2022 13:36:47 +0000
+Message-ID: <85357.c1013877834@nixpkgs.nixlore.dev>
+In-Reply-To: <85357@nixpkgs.nixlore.dev>
+References: <85357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85489#issuecomment-1012619294
-X-GitHub-Login: kvark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85357#issuecomment-1013877834
+X-GitHub-Login: psydvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JJJollyjim could you resolve merge conflicts? The fix is very much needed, still.
+Still actual
