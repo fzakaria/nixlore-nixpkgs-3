@@ -1,15 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: General problems with environment variable wrappers
-Date: Thu, 16 Dec 2021 08:46:26 +0000
-Message-ID: <60260.c995560867@nixpkgs.nixlore.dev>
-In-Reply-To: <60260@nixpkgs.nixlore.dev>
-References: <60260@nixpkgs.nixlore.dev>
+Subject: Re: Change default date of nix store to increase compatibility?
+Date: Sun, 16 Jan 2022 08:04:29 +0000
+Message-ID: <60446.c1013829601@nixpkgs.nixlore.dev>
+In-Reply-To: <60446@nixpkgs.nixlore.dev>
+References: <60446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-995560867
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60446#issuecomment-1013829601
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked and the recent PR does not solve the issue I mentioned.
+stdenv was changed in https://github.com/NixOS/nixpkgs/pull/89794
