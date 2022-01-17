@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vsftpd: mistake in module help text. 'sslEnable' doesn't exist
-Date: Sun, 09 Jan 2022 17:07:11 +0000
-Message-ID: <84188.c1008337140@nixpkgs.nixlore.dev>
-In-Reply-To: <84188@nixpkgs.nixlore.dev>
-References: <84188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat: rewrite module
+Date: Mon, 17 Jan 2022 03:34:01 +0000
+Message-ID: <84377.c1014109090@nixpkgs.nixlore.dev>
+In-Reply-To: <84377@nixpkgs.nixlore.dev>
+References: <84377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84188#issuecomment-1008337140
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84377#issuecomment-1014109090
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Unfortunately I don't have reason to finish this.
