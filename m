@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fonts: provide opentype files for X11 bitmap fonts
-Date: Mon, 10 Jan 2022 00:10:21 +0000
-Message-ID: <75160.closed.1641773421@nixpkgs.nixlore.dev>
-In-Reply-To: <75160@nixpkgs.nixlore.dev>
-References: <75160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: add option to make systemd timer persistent
+Date: Tue, 18 Jan 2022 12:32:36 +0000
+Message-ID: <75056.c1015367021@nixpkgs.nixlore.dev>
+In-Reply-To: <75056@nixpkgs.nixlore.dev>
+References: <75056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75160
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75056#issuecomment-1015367021
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+fixed in #153346
