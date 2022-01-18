@@ -1,19 +1,19 @@
-From: "bmwalters" <bmwalters@users.noreply.github.com>
+From: "bluesquall" <bluesquall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carthage: init at 0.34.0
-Date: Sun, 16 Jan 2022 03:48:07 +0000
-Message-ID: <87199.c1013804948@nixpkgs.nixlore.dev>
-In-Reply-To: <87199@nixpkgs.nixlore.dev>
-References: <87199@nixpkgs.nixlore.dev>
+Subject: Re: luks encryption manual on homepage not correct
+Date: Tue, 18 Jan 2022 20:54:06 +0000
+Message-ID: <87153.c1015825236@nixpkgs.nixlore.dev>
+In-Reply-To: <87153@nixpkgs.nixlore.dev>
+References: <87153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87199#issuecomment-1013804948
-X-GitHub-Login: bmwalters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87153#issuecomment-1015825236
+X-GitHub-Login: bluesquall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's my shot at packaging carthage using code from https://euandreh.xyz/swift2nix.git:
+Recreated this problem today while I was reconfiguring a Surface Go.
 
-https://github.com/bmwalters/nixpkgs/tree/carthage/pkgs/development/mobile/carthage/default.nix
+It looks like `cryptsetup luksFormat …` has a side-effect of removing the endpoints under `/dev/disk/by-uuid/` and `/dev/disk/by-label/`. As @parsifallo noted, the `partuuid` endpoint remains, so that is one workaround. At least on my machine, the `partlabel` endpoint also persists after `luksFormat`, and that’s the one I tend to operate with, especially when I want something repeatable for automation (e.g., the [preinstall script](https://github.com/bluesquall/kauhale/blob/main/os/preinstall) in my NixOS config & dotfiles repo).
 
-It avoids hardcoding dependencies while still fetching them through nix. It has several unsolved problems before it's ready for nixpkgs though. For example it may be cleaner to rely on editing Package.swift to point to local checkouts of dependencies as you've done here and as is done in this other swift2nix: https://github.com/zachcoyle/swift2nix.
+I’ll circle back after I finish reconfiguring this machine to see about a PR to update the docs.
