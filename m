@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us can't change pulseaudio sinks
-Date: Sun, 09 Jan 2022 17:07:17 +0000
-Message-ID: <80042.c1008337166@nixpkgs.nixlore.dev>
-In-Reply-To: <80042@nixpkgs.nixlore.dev>
-References: <80042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix canon-cups-ufr2 for previously broken printers
+Date: Thu, 20 Jan 2022 16:55:48 +0000
+Message-ID: <79689.closed.1642697748@nixpkgs.nixlore.dev>
+In-Reply-To: <79689@nixpkgs.nixlore.dev>
+References: <79689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80042#issuecomment-1008337166
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79689
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
