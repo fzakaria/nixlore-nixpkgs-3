@@ -1,29 +1,18 @@
-From: "HeinrichHartmann" <HeinrichHartmann@users.noreply.github.com>
+From: "busti" <busti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_whois_doesn=E2=80=99t_work?=
-Date: Wed, 29 Dec 2021 16:18:24 +0000
-Message-ID: <28787.c1002671390@nixpkgs.nixlore.dev>
-In-Reply-To: <28787@nixpkgs.nixlore.dev>
-References: <28787@nixpkgs.nixlore.dev>
+Subject: Re: nixos forwardports not working for me
+Date: Fri, 21 Jan 2022 20:34:10 +0000
+Message-ID: <28721.c1018839619@nixpkgs.nixlore.dev>
+In-Reply-To: <28721@nixpkgs.nixlore.dev>
+References: <28721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28787#issuecomment-1002671390
-X-GitHub-Login: HeinrichHartmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28721#issuecomment-1018839619
+X-GitHub-Login: busti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this issue re-surfaced, on latest nixos. I can reproduce it as follows:
+I had to add the following iptables rule to make it work
 ```
-; docker run -it --rm nixos/nix nix-shell '<nixpkgs>' -p inetutils --run 'whois nixos.org'
-...
-getaddrinfo: Servname not supported for ai_socktype
-# FAILED(1) after 11.305s
-```
-Interestingly the same command works on my debian machine, even when using exactly the same nixpkgs release/checkout. My hunch is, that this has something todo with the missing /etc/services file.
-
-Fetchmail was failing with a similar error, but worked after providing a port for pop3 access:
-```
-; fetchmail -f fetchmailrc.tmp
-fetchmail: getaddrinfo("wp12252871.mail.server-he.de","pop3") error: Servname not supported for ai_socktype
-fetchmail: Try adding the --service option (see also FAQ item R12).
-```
+networking.firewall.extraCommands = "iptables -t nat -A POSTROUTING -d <destination_ip> -p tcp -m tcp --dport <destination_port> -j MASQUERADE";
+```works for both tcp and udp
