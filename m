@@ -1,17 +1,15 @@
-From: "bhagwandassoni1953" <bhagwandassoni1953@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to set GTKLookAndFeel in Java (Swing) applications
-Date: Fri, 09 Jul 2021 09:22:41 +0000
-Message-ID: <12472.c877046866@nixpkgs.nixlore.dev>
-In-Reply-To: <12472@nixpkgs.nixlore.dev>
-References: <12472@nixpkgs.nixlore.dev>
+Subject: Re: HiDPI support
+Date: Fri, 21 Jan 2022 17:03:35 +0000
+Message-ID: <12345.c1018692775@nixpkgs.nixlore.dev>
+In-Reply-To: <12345@nixpkgs.nixlore.dev>
+References: <12345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12472#issuecomment-877046866
-X-GitHub-Login: bhagwandassoni1953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12345#issuecomment-1018692775
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-root@localhost:/LIST/Test1/DEMO25/jaydeepharmaceuticalssystem-code/JayDee/dist# java -jar JayDee.jar                                                              
-
-Exception in thread "main" java.lang.Error: Cannot load com.sun.java.swing.plaf.gtk.GTKLookAndFeel                                                                        at java.desktop/javax.swing.UIManager.initializeDefaultLAF(UIManager.java:1406)                                                                                   at java.desktop/javax.swing.UIManager.initialize(UIManager.java:1517)            at java.desktop/javax.swing.UIManager.maybeInitialize(UIManager.java:1483)                                                                                        at java.desktop/javax.swing.UIManager.getInstalledLookAndFeels(UIManager.java:422)                                                                                at jaydee.Main.main(Main.java:53)
+I hope dpi can be detected dynamically when we switch between different monitors
