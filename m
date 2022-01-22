@@ -1,15 +1,15 @@
-From: "TheJeterLP" <TheJeterLP@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
-Date: Wed, 27 Oct 2021 07:25:55 +0000
-Message-ID: <44307.c952616373@nixpkgs.nixlore.dev>
-In-Reply-To: <44307@nixpkgs.nixlore.dev>
-References: <44307@nixpkgs.nixlore.dev>
+Subject: Re: konsole: segfault
+Date: Sat, 22 Jan 2022 20:43:16 +0000
+Message-ID: <44388.c1019354787@nixpkgs.nixlore.dev>
+In-Reply-To: <44388@nixpkgs.nixlore.dev>
+References: <44388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307#issuecomment-952616373
-X-GitHub-Login: TheJeterLP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44388#issuecomment-1019354787
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue still exists for me on latest Teamviewer version.
+Apparently no longer an issue.
