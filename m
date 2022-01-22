@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_stage-1.nix_/_mktemp:_failed_to_create_directory_via_templa?= =?utf-8?q?te_=E2=80=98initrd-secrets.XXXXXXXXXX=E2=80=99:_Read-only_file_?= =?utf-8?q?system?=
-Date: Tue, 18 Jan 2022 16:38:30 +0000
-Message-ID: <73404.c1015592599@nixpkgs.nixlore.dev>
-In-Reply-To: <73404@nixpkgs.nixlore.dev>
-References: <73404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP p11-kit: use meson
+Date: Sat, 22 Jan 2022 03:00:03 +0000
+Message-ID: <73341.rc790094932@nixpkgs.nixlore.dev>
+In-Reply-To: <73341.rc345886437@nixpkgs.nixlore.dev>
+References: <73341@nixpkgs.nixlore.dev> <73341.rc345886437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73404#issuecomment-1015592599
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73341#discussion_r790094932
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+> @@ -16,17 +16,12 @@ stdenv.mkDerivation rec {
+>    outputs = [ "out" "dev"];
+>    outputBin = "dev";
+>  
+> -  nativeBuildInputs = [ autoreconfHook pkgconfig which ];
+> +  nativeBuildInputs = [ meson pkgconfig which ninja ];
+>    buildInputs = [ gettext libffi libiconv libtasn1 ];
 
-https://discourse.nixos.org/t/flake-nixos-install-fails-mktemp-failed-to-create-file-via-template-run-user-0-tmp-xxxxxxxxxx-no-such-file-or-directory/17176/2
+Oh, then it should actually be `libintl`.
