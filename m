@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tensorflow (python 2.7) breaks at runtime if listed after protobuf in buildInputs
-Date: Fri, 26 Nov 2021 05:18:47 +0000
-Message-ID: <37609.closed.1637903927@nixpkgs.nixlore.dev>
-In-Reply-To: <37609@nixpkgs.nixlore.dev>
-References: <37609@nixpkgs.nixlore.dev>
+Subject: Re: Firefox configuration problem
+Date: Sat, 22 Jan 2022 19:51:08 +0000
+Message-ID: <37898.c1019347356@nixpkgs.nixlore.dev>
+In-Reply-To: <37898@nixpkgs.nixlore.dev>
+References: <37898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37609
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37898#issuecomment-1019347356
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`toolkit.telemetry.enabled` is locked to false by now.
