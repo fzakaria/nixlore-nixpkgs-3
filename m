@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meson does not set rpath for non-pkg-config dependencies
-Date: Sun, 09 Jan 2022 17:07:02 +0000
-Message-ID: <43546.c1008337097@nixpkgs.nixlore.dev>
-In-Reply-To: <43546@nixpkgs.nixlore.dev>
-References: <43546@nixpkgs.nixlore.dev>
+Subject: Re: wrong XDG_RUNTIME_DIR inside tmux
+Date: Sat, 22 Jan 2022 20:40:04 +0000
+Message-ID: <43254.c1019354371@nixpkgs.nixlore.dev>
+In-Reply-To: <43254@nixpkgs.nixlore.dev>
+References: <43254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43546#issuecomment-1008337097
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43254#issuecomment-1019354371
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+XDG_RUNTIME_DIR is set correctly for me, feel free to reopen if this is still an issue on your machine.
