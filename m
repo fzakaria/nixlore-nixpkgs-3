@@ -1,15 +1,24 @@
-From: "jkarpov" <jkarpov@users.noreply.github.com>
+From: "ivantomac" <ivantomac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: silent microphone
-Date: Sat, 08 Jan 2022 22:30:50 +0000
-Message-ID: <25993.c1008165670@nixpkgs.nixlore.dev>
-In-Reply-To: <25993@nixpkgs.nixlore.dev>
-References: <25993@nixpkgs.nixlore.dev>
+Subject: Re: Customizing vim breaks gvim and xxd symlinks
+Date: Tue, 25 Jan 2022 10:46:03 +0000
+Message-ID: <25970.c1021051683@nixpkgs.nixlore.dev>
+In-Reply-To: <25970@nixpkgs.nixlore.dev>
+References: <25970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25993#issuecomment-1008165670
-X-GitHub-Login: jkarpov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25970#issuecomment-1021051683
+X-GitHub-Login: ivantomac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My mic was auto muted and capture audio was off. I went through alsamixer and just messed with it.. You have to make sure auto mute is off and capture audio is on(the higher, the better your mic pics up). To see all sound options use f1 to see what sound card options you have(I'm running headphones with mic on them). f6 for sound card then see what other options you have for sound cards. If any options, mess around with them, find mic options and capture and that should do it. I fixed it without having to mess with any code. (I know this post is closed, but i hope this saves you some time and hassle).
+> I'm pretty sure the way to fix this is to pass `wrapGui = true`:
+> 
+> https://github.com/NixOS/nixpkgs/blob/1c145df9ae6f06d96e1e3127011ec3513b09dd3e/pkgs/misc/vim-plugins/vim-utils.nix#L438
+> 
+> (though I have only tested with home-manager's home.packages, not environment.systemPackages, so there could be some difference).
+
+Thank you.
+
+I can confirm that fixes the problem for `gvim`.
+`gvimdiff` is still not working but I'll close the ticket since it was specifically about `gvim` and `xxd`.
