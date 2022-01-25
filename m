@@ -1,17 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mycroft-core,mycroft-gui
-Date: Sun, 09 Jan 2022 01:51:33 +0000
-Message-ID: <73769.c1008210550@nixpkgs.nixlore.dev>
-In-Reply-To: <73769@nixpkgs.nixlore.dev>
-References: <73769@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 77: opencv-3.4.8: 2 advisories
+Date: Tue, 25 Jan 2022 14:44:16 +0000
+Message-ID: <73671.c1021255532@nixpkgs.nixlore.dev>
+In-Reply-To: <73671@nixpkgs.nixlore.dev>
+References: <73671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73769#issuecomment-1008210550
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73671#issuecomment-1021255532
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I gave it a go here: https://github.com/newAM/nixpkgs/tree/mycroft
-
-It isn't complete, I just wanted to try it out.  I got half way through (10 python packages added) before I realized this is more than I can maintain, and I didn't even get to the hacks for [pako](https://pypi.org/project/pako/).
+Fixed in #67362, second issue is fixed in 3.4.8 already.
