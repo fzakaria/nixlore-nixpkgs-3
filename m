@@ -1,27 +1,19 @@
-From: "akaihola" <akaihola@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] DisplayLink driver and module
-Date: Wed, 22 Dec 2021 09:35:28 +0000
-Message-ID: <18041.rc773740495@nixpkgs.nixlore.dev>
-In-Reply-To: <18041.rc773657791@nixpkgs.nixlore.dev>
-References: <18041@nixpkgs.nixlore.dev> <18041.rc773657791@nixpkgs.nixlore.dev>
+Subject: Re: standardize multi-versioning suffix pattern in all-packages.nix
+Date: Wed, 26 Jan 2022 10:34:02 +0000
+Message-ID: <17625.c1022070625@nixpkgs.nixlore.dev>
+In-Reply-To: <17625@nixpkgs.nixlore.dev>
+References: <17625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18041#discussion_r773740495
-X-GitHub-Login: akaihola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17625#issuecomment-1022070625
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/displaylink.nix b/nixos/modules/hardware/video/displaylink.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +
-> +    services.udev.extraRules = ''
-> +      ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="17e9", ATTR{bNumInterfaces}=="*5", TAG+="uaccess"
-> +    '';
-> +
-> +    powerManagement.powerDownCommands = ''
-> +      #flush any bytes in pipe
-> +      while read -n 1 -t 1 SUSPEND_RESULT < /tmp/PmMessagesPort_out; do : ; done;
+We should definitely change the docs to something else because it's out of touch by two orders of magnitude.
 
-See #151706. Unfortunately I can't reproduce this any more. Strange.
+8 attributes satisfy `[a-zA-Z]-[0-9]+(-[0-9]+)+ =.`  (`nix-2-5`)
+689 attributes satisfy `[a-zA-Z]_[0-9]+(_[0-9]+)+ =` (`nix_2_5`)
+17 attributes satisfy `[a-zA-Z]-[0-9]+(_[0-9]+)+ =` (`nix-2_5`)
