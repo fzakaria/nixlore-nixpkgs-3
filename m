@@ -1,31 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Enable debug symbols for all packages
-Date: Tue, 04 Jan 2022 03:50:20 +0000
-Message-ID: <18530.c1004508903@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jan 2022 12:11:27 +0000
+Message-ID: <18530.c1022141368@nixpkgs.nixlore.dev>
 In-Reply-To: <18530@nixpkgs.nixlore.dev>
 References: <18530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-1004508903
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-1022141368
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Want to chime in here.
-
-I went through the process of building _glibc_ with debug symbols to triage a linker error.
-The documentation in https://nixos.wiki/wiki/Debug_Symbols was amazing; as an aside it should definitely work it's way into the official documentation.
-
-I definitely agree that conflating building by default all debug symbols and whether or not to store them are two separate things.
-Having _potential_ automatic debug symbols for NixOS / Nix would be such a game changer, and would also highlight the power of the fact that it's a source based build system.
-
-Perhaps even the $$ discussion can be revisited. Hopefully after the years since this ticket has been open, the monetary outlook and funding of NixOS is different and this can be reviewed.
-
-Doing this for only x68-64 to start is also extremely sensible.
-
-Two improvements I could see as well:
-1. enableDebugging that also perhaps turns off "separateDebugInfo". Sometimes it's easier just to have it in the binary
-2. enableDebugging that also applies itself transitively to all build dependencies of the package.
-
-<3
+I'm inclined to agree with the approach of not keeping and serving debug symbols other than for packages like glibc. The missing piece for this, as far as I know, is support in hydra for only keeping a subset of outputs. Perhaps this would be best achieved by an extra `meta` field which defines outputs to discard or outputs to keep?
