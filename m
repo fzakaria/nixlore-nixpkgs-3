@@ -1,19 +1,21 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Enable debug symbols for all packages
-Date: Wed, 26 Jan 2022 18:03:10 +0000
-Message-ID: <18530.c1022453122@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jan 2022 22:09:09 +0000
+Message-ID: <18530.c1023682853@nixpkgs.nixlore.dev>
 In-Reply-To: <18530@nixpkgs.nixlore.dev>
 References: <18530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-1022453122
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-1023682853
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discarding debug outputs seems the best way to go for now. Adding them to the cache for a fixed amount of time may come second, as a nice-to-have feature. So :+1: for me.
+That's a very good point. I think (hope) that it would be rare enough for debug symbols to be incompatible with the binaries that this isn't a major issue, but if it ever does happen we need a way to get a derivation rebuilt with the outputs replacing the previous versions... and I'm not sure what the best ergonomics for that would be. I have three ideas currently:
 
-We should however keep in mind that it is not perfect. There is a risk of franken(debug)builds, namely the possibility that you associate a locally re-generated `*-debug` output with a cached output, and get mismatches because of build impurities. This would not happen if all the builds were perfectly reproducible, but that is not the case. See https://gist.github.com/layus/2a91694be330d5f2591dab9a52c47548 for a mwe.
+- Alter `nix-store --repair-path` so that it will rebuild the path even if it's not corrupted; this would allow solving the problem with `nix-store --repair-path $path --substituters ''`. This is the closest we already have to this functionality, AFAIK;
+- A new flag for `nix-build` and `nix-store -r` which would behave sort of like `--check` (in that it rebuilds the path even if it's already there or if it can be substituted) and sort of like `--repair-path` (replacing what's currently in the store);
+- A new command, `nix rebuild`.
 
-Nix managed to avoid showing that issue by never garbage collecting its cache (!), and always uploading the full closure and outputs set of any cached path.
+I'm not very happy with any of these, if anyone has any good ideas I'd appreciate them!
