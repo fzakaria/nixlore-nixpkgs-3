@@ -1,15 +1,20 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "tv42" <tv42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocl-icd: 2.2.10 -> 2.2.12 and move to GitHub
-Date: Sat, 20 Nov 2021 06:12:58 +0000
-Message-ID: <64201.closed.1637388778@nixpkgs.nixlore.dev>
-In-Reply-To: <64201@nixpkgs.nixlore.dev>
-References: <64201@nixpkgs.nixlore.dev>
+Subject: Re: pkg-config does not know any libraries.
+Date: Fri, 04 Feb 2022 01:27:13 +0000
+Message-ID: <64530.c1029556241@nixpkgs.nixlore.dev>
+In-Reply-To: <64530@nixpkgs.nixlore.dev>
+References: <64530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64201
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64530#issuecomment-1029556241
+X-GitHub-Login: tv42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The command from https://github.com/NixOS/nixpkgs/issues/64530#issuecomment-509695590 does not set PKG_CONFIG_PATH:
+
+```console
+$ nix-shell -p systemd pkgconfig --run 'echo $PKG_CONFIG_PATH'
+
+```
