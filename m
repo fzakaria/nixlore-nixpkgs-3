@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/dconf: Allow creating custom databases
-Date: Thu, 02 Dec 2021 10:32:16 +0000
-Message-ID: <54150.c984498952@nixpkgs.nixlore.dev>
-In-Reply-To: <54150@nixpkgs.nixlore.dev>
-References: <54150@nixpkgs.nixlore.dev>
+Subject: Re: Remaining failures from qt-5.12 upgrade
+Date: Sat, 05 Feb 2022 18:01:28 +0000
+Message-ID: <54107.c1030670637@nixpkgs.nixlore.dev>
+In-Reply-To: <54107@nixpkgs.nixlore.dev>
+References: <54107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54150#issuecomment-984498952
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54107#issuecomment-1030670637
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/desync-between-scalling-governeror-and-gnome-power-profile/16387/1
+calligra was fixed in #95893, and qmc2 is broken for unrelated reasons.
