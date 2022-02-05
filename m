@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos: make time-sync.target block until initial adjustment with all NTP daemons
-Date: Mon, 01 Nov 2021 05:26:08 +0000
-Message-ID: <51338.c955944505@nixpkgs.nixlore.dev>
-In-Reply-To: <51338@nixpkgs.nixlore.dev>
-References: <51338@nixpkgs.nixlore.dev>
+Subject: Re: Document how to "determined the impact on package closure size"
+Date: Sat, 05 Feb 2022 17:42:23 +0000
+Message-ID: <51368.c1030667295@nixpkgs.nixlore.dev>
+In-Reply-To: <51368@nixpkgs.nixlore.dev>
+References: <51368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51338#issuecomment-955944505
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51368#issuecomment-1030667295
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/systemd-wait-for-timesync/15808/1
+This line was removed from the PR template by now (#117537), but it would still be a good idea to document this somewhere..
