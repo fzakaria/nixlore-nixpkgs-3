@@ -1,17 +1,41 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aws-sdk-cpp does not work with cmake's find_package()
-Date: Sat, 22 Jan 2022 18:38:16 +0000
-Message-ID: <70075.c1019331039@nixpkgs.nixlore.dev>
-In-Reply-To: <70075@nixpkgs.nixlore.dev>
-References: <70075@nixpkgs.nixlore.dev>
+Subject: Re: How to add further targets to rustc?
+Date: Mon, 07 Feb 2022 03:26:59 +0000
+Message-ID: <70238.c1031035777@nixpkgs.nixlore.dev>
+In-Reply-To: <70238@nixpkgs.nixlore.dev>
+References: <70238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70075#issuecomment-1019331039
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70238#issuecomment-1031035777
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like https://github.com/NixOS/nixpkgs/commit/ff3f5bb60c7f27c45832ae73eeacce931f77b625#diff-bb198faaa0e40668ef72c8354e3e431dfd37426d45229c6f3c6fa3174652d570 removes the code in `cmake-dirs.patch` that deals with this.
+> I am experimenting with an overlay like
+>
+> ```
+>         (self: super: {
+>           rustc = super.rustc.overrideAttrs (old: {
+> 	    configureFlags = self.lib.lists.forEach old.configureFlags (flag:
+>               if self.lib.strings.hasPrefix "--target=" flag
+>               then flag + ",wasm32-unknown-unknown"
+>               else flag
+>             );
+>           });
+>         })
+> ```
+>
+> but direct support in `nixpkgs` would indeed be neat.
 
-Partially rolling back this change appears as though it might solve the problem.
+How to add `nvptx64-nvidia-cuda` ?
+This trick does not work, the build of `rustc` fails with
+```
+Copying stage2 std from stage2 (x86_64-unknown-linux-gnu -> x86_64-unknown-linux-gnu / nvptx64-nvidia-cuda)
+error: The argument '--package <SPEC>' was provided more than once, but cannot be used multiple times
+
+USAGE:
+    .cargo-wrapped rustdoc --features <FEATURES>... --frozen --jobs <N> --manifest-path <PATH> --package <SPEC> --release --target <TRIPLE>... -Z <FLAG>...
+
+For more information try --help
+```
