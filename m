@@ -1,13 +1,13 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chef-dk is broken and missing some utils
-Date: Wed, 09 Feb 2022 22:42:27 +0000
-Message-ID: <70171.closed.1644446547@nixpkgs.nixlore.dev>
-In-Reply-To: <70171@nixpkgs.nixlore.dev>
-References: <70171@nixpkgs.nixlore.dev>
+Subject: Re: AppCenter for Pantheon desktop with our Flatpak backend
+Date: Thu, 10 Feb 2022 04:56:27 +0000
+Message-ID: <70214.closed.1644468987@nixpkgs.nixlore.dev>
+In-Reply-To: <70214@nixpkgs.nixlore.dev>
+References: <70214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70171
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70214
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
