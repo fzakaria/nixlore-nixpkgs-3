@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: add command line options
-Date: Wed, 12 Jan 2022 17:15:08 +0000
-Message-ID: <64045.closed.1642007708@nixpkgs.nixlore.dev>
-In-Reply-To: <64045@nixpkgs.nixlore.dev>
-References: <64045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rust: fix building in debug mode
+Date: Sat, 12 Feb 2022 20:32:33 +0000
+Message-ID: <63666.c1037458008@nixpkgs.nixlore.dev>
+In-Reply-To: <63666@nixpkgs.nixlore.dev>
+References: <63666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64045
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63666#issuecomment-1037458008
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Enough has changed in the rust build helpers that this is mostly irrelevant now, closing.
