@@ -1,15 +1,17 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils override withAllTargets does not work
-Date: Tue, 01 Feb 2022 19:20:33 +0000
-Message-ID: <82792.c1027201092@nixpkgs.nixlore.dev>
-In-Reply-To: <82792@nixpkgs.nixlore.dev>
-References: <82792@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: switch-to-configuration script does not correctly add a boot entry when executed standalone
+Date: Sat, 12 Feb 2022 21:57:23 +0000
+Message-ID: <82851.c1037513125@nixpkgs.nixlore.dev>
+In-Reply-To: <82851@nixpkgs.nixlore.dev>
+References: <82851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82792#issuecomment-1027201092
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82851#issuecomment-1037513125
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm experiencing the same issue with 7e9b0dff974c89e070da1ad85713ff3c20b0ca97.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/proper-way-to-build-a-remote-system-with-flakes/17661/6
