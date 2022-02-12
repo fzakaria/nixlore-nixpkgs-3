@@ -1,43 +1,29 @@
 From: "matt-snider" <matt-snider@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-daemon.nix: Add option nix.registry
-Date: Sat, 12 Feb 2022 09:43:46 +0000
-Message-ID: <84125.c1037092854@nixpkgs.nixlore.dev>
+Date: Sat, 12 Feb 2022 10:15:40 +0000
+Message-ID: <84125.c1037107881@nixpkgs.nixlore.dev>
 In-Reply-To: <84125@nixpkgs.nixlore.dev>
 References: <84125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84125#issuecomment-1037092854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84125#issuecomment-1037107881
 X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth @edolstra 
+Ok I might have made a bit of progress.
 
-I'm using NixOS 21.11 and Nix 2.4. I'd like to globally pin the nixpkgs flake to the same version as my system.
-
+I tried this and now at least the build works:
 ```nix
 {
   # ...
-  nix.registry.nixpkgs.flake = pkgs;
+  nix.registry.nixpkgs.flake.outPath = toString <nixpkgs>;
 }
 ```
-
-But this causes an error:
-
+But when using `nixpkgs` as an input in a flake I get this error:
+```sh
+$ nix develop                                                                                                                                                                                
+warning: Git tree '/home/matt/projectxyz' is dirty
+error: access to path '/nix/store/nv5hy4qdqv1cqlhqg8wv3lpvjqn6jpdx-nixos-21.11.335443.e84444b14cc/nixos/flake.nix' is forbidden in restricted mode
 ```
-$ nixos-rebuild test                                                                                                                                                                     
-building Nix...
-building the system configuration...
-error: attribute 'outPath' missing
-
-       at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/misc/nix-daemon.nix:522:27:
-
-          521|                 ({ type = "path";
-          522|                    path = config.flake.outPath;
-             |                           ^
-          523|                  } // lib.filterAttrs
-(use '--show-trace' to show detailed location information)
-```
-
-Is the documentation out of date or am I doing something wrong?
