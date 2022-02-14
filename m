@@ -1,17 +1,22 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packagekit not compiling with Nix-backend enabled
-Date: Fri, 11 Feb 2022 20:17:46 +0000
-Message-ID: <21230.c1036585481@nixpkgs.nixlore.dev>
-In-Reply-To: <21230@nixpkgs.nixlore.dev>
-References: <21230@nixpkgs.nixlore.dev>
+Subject: Re: spotify segfault
+Date: Mon, 14 Feb 2022 19:42:28 +0000
+Message-ID: <21394.c1039482099@nixpkgs.nixlore.dev>
+In-Reply-To: <21394@nixpkgs.nixlore.dev>
+References: <21394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21230#issuecomment-1036585481
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21394#issuecomment-1039482099
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so... does that mean gnome-software actually uses nix-env now?
+still an issue
 
-Can we backport this to stable?
+https://stackoverflow.com/questions/137773/what-does-the-no-version-information-available-error-from-linux-dynamic-linker
+suggests that curl version is too old
+
+fixed by updating my system
+
+ideally spotify/default.nix should pin the right curl version
