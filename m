@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: rocket.chat
-Date: Wed, 13 Oct 2021 14:54:46 +0000
-Message-ID: <74686.closed.1634136886@nixpkgs.nixlore.dev>
-In-Reply-To: <74686@nixpkgs.nixlore.dev>
-References: <74686@nixpkgs.nixlore.dev>
+Subject: Re: nix-env -qa shows unfree software
+Date: Mon, 14 Feb 2022 18:46:30 +0000
+Message-ID: <74622.c1039430774@nixpkgs.nixlore.dev>
+In-Reply-To: <74622@nixpkgs.nixlore.dev>
+References: <74622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74686
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74622#issuecomment-1039430774
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+bug appears to still be present
