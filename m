@@ -1,15 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tad-lispy" <tad-lispy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Setting profile picture in gnome-control-center no longer works
-Date: Wed, 16 Feb 2022 08:19:48 +0000
-Message-ID: <85357.c1041229018@nixpkgs.nixlore.dev>
+Date: Thu, 17 Feb 2022 14:45:50 +0000
+Message-ID: <85357.c1043025605@nixpkgs.nixlore.dev>
 In-Reply-To: <85357@nixpkgs.nixlore.dev>
 References: <85357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85357#issuecomment-1041229018
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85357#issuecomment-1043025605
+X-GitHub-Login: tad-lispy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pointing that out, upstream issue: https://gitlab.gnome.org/GNOME/gnome-control-center/-/issues/1629
+Hi! I tried the solution by @OCharnyshevich but I'm getting this:
+
+```
+$ sudo systemctl edit accounts-daemon.service
+Failed to open "/etc/systemd/system/accounts-daemon.service.d/.#override.confb27f1af2eb35a46f": Read-only file system
+```
+
+I guess I need to make the change through `/etc/nixos/configuration.nix`, but I don't know how. Would anyone guide me please?
