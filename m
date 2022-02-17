@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cura needs LC_NUMERIC=C
-Date: Sat, 05 Feb 2022 18:09:30 +0000
-Message-ID: <53524.c1030672035@nixpkgs.nixlore.dev>
-In-Reply-To: <53524@nixpkgs.nixlore.dev>
-References: <53524@nixpkgs.nixlore.dev>
+Subject: Re: _module.args.name gets merged on assignment
+Date: Thu, 17 Feb 2022 18:24:21 +0000
+Message-ID: <53458.c1043271592@nixpkgs.nixlore.dev>
+In-Reply-To: <53458@nixpkgs.nixlore.dev>
+References: <53458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53524#issuecomment-1030672035
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53458#issuecomment-1043271592
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this an upstream problem? We possibly need to report it there. If this is a NixOS issue instead we need to research it further -- setting `LC_NUMERIC` may just hide a real problem.
+@Infinisil, replacing `types.unspecified` by `types.raw` (#160489) seems excessive, losing the ability to `mkForce`. What about `types.anything`? It seems to have a reasonable merge function.
