@@ -1,15 +1,15 @@
-From: "lapp0" <lapp0@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Kitty does not start more
-Date: Fri, 18 Feb 2022 03:38:25 +0000
-Message-ID: <80936.c1043829252@nixpkgs.nixlore.dev>
+Date: Fri, 18 Feb 2022 06:46:00 +0000
+Message-ID: <80936.c1044007403@nixpkgs.nixlore.dev>
 In-Reply-To: <80936@nixpkgs.nixlore.dev>
 References: <80936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-1043829252
-X-GitHub-Login: lapp0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-1044007403
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`export LD_LIBRARY_PATH="/run/opengl-driver/lib:/run/opengl-driver-32/lib"` resulted in `vglrun -d :2 glxgears` rendering a black screen rather than an error, so it seems I have an issue that is likely unrelated now. Thanks so much for getting me past that hurdle!
+That's not how finding OpenGL is supposed to work in NixOS (but we did use it in past).  Nowadays it should be indirected through libglvnd.  (well, I have no idea about virtualgl in particular...)
