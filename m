@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doesn't work autologin with Gnome 3
-Date: Fri, 26 Nov 2021 02:23:09 +0000
-Message-ID: <40178.closed.1637893389@nixpkgs.nixlore.dev>
-In-Reply-To: <40178@nixpkgs.nixlore.dev>
-References: <40178@nixpkgs.nixlore.dev>
+Subject: Re: Steam: games cannot find `libsteam_api.so` in root of game folder
+Date: Tue, 22 Feb 2022 03:23:23 +0000
+Message-ID: <40209.c1047388947@nixpkgs.nixlore.dev>
+In-Reply-To: <40209@nixpkgs.nixlore.dev>
+References: <40209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40178
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40209#issuecomment-1047388947
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I believe this has been fixed by valve upstream, as pressure-vessel should be adding pinned runtimes now
