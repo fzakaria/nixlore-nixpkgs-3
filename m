@@ -1,16 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python packages installing absolute paths to $out/lib/python-xxx/site-packages
-Date: Sun, 09 Jan 2022 19:03:16 +0000
-Message-ID: <23438.c1008355385@nixpkgs.nixlore.dev>
-In-Reply-To: <23438@nixpkgs.nixlore.dev>
-References: <23438@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Modularize the firewall and nixify the rules
+Date: Tue, 22 Feb 2022 22:57:14 +0000
+Message-ID: <23181.c1048290144@nixpkgs.nixlore.dev>
+In-Reply-To: <23181@nixpkgs.nixlore.dev>
+References: <23181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23438#issuecomment-1008355385
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23181#issuecomment-1048290144
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's still an upstream issue. There is no spec for dealing with these files when using wheels.
-https://discuss.python.org/t/should-there-be-a-new-standard-for-installing-arbitrary-data-files/7853
+Since https://github.com/NixOS/nixpkgs/pull/81172, `iptables` also just uses `nf_tables` under the hood.
+
+Considering there hasn't been a reaction from the author on https://github.com/NixOS/nixpkgs/issues/23181#issuecomment-533144606 since 2019, I propose we close this.
