@@ -1,15 +1,16 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: sudoers.so permission problem
-Date: Thu, 17 Feb 2022 17:04:05 +0000
-Message-ID: <62594.c1043193285@nixpkgs.nixlore.dev>
+Date: Tue, 22 Feb 2022 11:22:02 +0000
+Message-ID: <62594.c1047694888@nixpkgs.nixlore.dev>
 In-Reply-To: <62594@nixpkgs.nixlore.dev>
 References: <62594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62594#issuecomment-1043193285
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62594#issuecomment-1047694888
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@litchipi The flake.nix had some syntax errors, but I got it working. It does *not* reproduce the issue for me. I really think this is only an issue on single-user installs of Nix.  Can you try whether you see the same issue with a [multi-user install](https://nixos.org/manual/nix/stable/installation/installing-binary.html) of nix?
+@blitz Tried out with multi-user install (so with nix version 2.6.1) and everything seams to work now. However I don't know what to do with that information. Should a new issue be opened ? Or this one re-opened ?
+I feel like this problem should be addressed for single user installs
