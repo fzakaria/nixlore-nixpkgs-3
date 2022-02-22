@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] haskell: Fix developPackage ignoring extend
-Date: Mon, 03 Jan 2022 20:34:51 +0000
-Message-ID: <88841.c1004343079@nixpkgs.nixlore.dev>
-In-Reply-To: <88841@nixpkgs.nixlore.dev>
-References: <88841@nixpkgs.nixlore.dev>
+Subject: Re: nftables fails to restart after libvirtd gets started
+Date: Tue, 22 Feb 2022 22:41:47 +0000
+Message-ID: <88643.c1048281107@nixpkgs.nixlore.dev>
+In-Reply-To: <88643@nixpkgs.nixlore.dev>
+References: <88643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88841#issuecomment-1004343079
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88643#issuecomment-1048281107
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+With the switch to `iptables-nft`, the `nftables` NixOS module should probably be revisited. I opened https://github.com/NixOS/nixpkgs/issues/161428 as a proposal.
