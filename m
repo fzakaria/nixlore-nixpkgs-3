@@ -1,27 +1,43 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "kirinnee" <kirinnee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Limited documentation on the dotnet/mono framework
-Date: Tue, 22 Feb 2022 16:22:11 +0000
-Message-ID: <28294.c1047968885@nixpkgs.nixlore.dev>
+Date: Wed, 23 Feb 2022 01:50:57 +0000
+Message-ID: <28294.c1048381101@nixpkgs.nixlore.dev>
 In-Reply-To: <28294@nixpkgs.nixlore.dev>
 References: <28294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28294#issuecomment-1047968885
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28294#issuecomment-1048381101
+X-GitHub-Login: kirinnee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How does this work with fetchNuget functionality?
+Thank you so much for your reply!
 
-It doesn't use `fetchNuget` right now, instead we create our own nix-based lockfile containing version information and hashes for all nuget dependencies instead of fetching them manually.
+I'd like to use `dotnet-ef` and I've already made a packaging request about it [here](https://github.com/NixOS/nixpkgs/issues/161332). Personally, I have been testing on how to package the simplest CLI tool, [dotnetsay](https://www.nuget.org/packages/dotnetsay/).
 
-> Are there easy ways to convert already publish Nuget packages (such as global tools)?
+I am fairly limited in my knowledge of the inner workings and best-practice of .NET landscape, but would it be possible to use `makeWrapper` and use `${pkgs.dotnet}/bin ${self}/lib/..../tool.dll` where self is the `fetchNuget` already builds all `dll`. I assume this would make it platform and OS independent. What would be the caveats around this method?
 
-You could set the [`packNupkg`](https://nixos.org/manual/nixpkgs/unstable/#packaging-a-dotnet-application) attribute if you can compile it from source, but installing it as a dotnet tool might take a bit more effort. We currently don't have any setup in place for it, although I do plan to get on that in the future. Would you mind sharing what tool you need, and how you would like to use it? I'd be happy to test it while adding the functionality to install global tools to `buildDotnetModule`. 
+Here is my current implementation:
+```nix
+{ nixpkgs ? import <nixpkgs> { } }:
+with nixpkgs;
 
-> Apologise ahead of time, I am not too familiar with Nix itself
-
-No need to apologise! Always feel free to ask any questions :blush:
-
-Knowing what functionality the community needs is very benefitial for developing our dotnet framework, I'd heavily encourage anyone to open up an issue and tag me if you have any requests or questions.
+{
+  dotnetsay = (
+    let src = fetchNuGet {
+      pname = "dotnetsay";
+      baseName = "dotnetsay";
+      version = "2.1.7";
+      sha256 = "sha256-wZ/w1d4STZrOeeQQJH1EXF7LUhNLCodXmghEFUYhN4g=";
+      outputFiles = [ "*" ];
+      postUnpack = ''
+        chmod -R +r .
+      '';
+    }; in
+    pkgs.writeShellScriptBin "dotnetsay" ''
+      ${nixpkgs.dotnet-runtime}/bin/dotnet "${src}/lib/dotnet/dotnetsay/tools/netcoreapp2.1/any/dotnetsay.dll" $@
+    ''
+  );
+}
+```
