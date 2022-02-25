@@ -1,15 +1,15 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS AMI executes user data on restart
-Date: Sun, 09 Jan 2022 22:16:47 +0000
-Message-ID: <41826.c1008434558@nixpkgs.nixlore.dev>
-In-Reply-To: <41826@nixpkgs.nixlore.dev>
-References: <41826@nixpkgs.nixlore.dev>
+Subject: Re: Current phantomjs2 not being linked with libQt5Core.so.5?
+Date: Fri, 25 Feb 2022 08:59:25 +0000
+Message-ID: <41680.c1050661993@nixpkgs.nixlore.dev>
+In-Reply-To: <41680@nixpkgs.nixlore.dev>
+References: <41680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41826#issuecomment-1008434558
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41680#issuecomment-1050661993
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important, still need (at least) some documentation, and you're an annoying bot so please be quiet.
+This is fixed by now.
