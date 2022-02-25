@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flask patch reversion causing breakage in development mode
-Date: Sun, 16 Jan 2022 17:17:57 +0000
-Message-ID: <72345.c1013916163@nixpkgs.nixlore.dev>
-In-Reply-To: <72345@nixpkgs.nixlore.dev>
-References: <72345@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome-stable crashes when interacting with filesystem
+Date: Fri, 25 Feb 2022 08:56:26 +0000
+Message-ID: <72512.c1050659695@nixpkgs.nixlore.dev>
+In-Reply-To: <72512@nixpkgs.nixlore.dev>
+References: <72512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72345#issuecomment-1013916163
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72512#issuecomment-1050659695
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cannot-get-flask-cli-to-see-python-plugin-without-using-nix-shell/17158/4
+Works for me on NixOS 21.11
