@@ -1,28 +1,47 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nginx service: add nested locations support
-Date: Tue, 01 Mar 2022 01:18:54 +0000
-Message-ID: <40303.rc816376447@nixpkgs.nixlore.dev>
+Date: Tue, 01 Mar 2022 01:28:46 +0000
+Message-ID: <40303.rc816380169@nixpkgs.nixlore.dev>
 In-Reply-To: <40303.patch.36ee2688d059@nixpkgs.nixlore.dev>
 References: <40303@nixpkgs.nixlore.dev> <40303.patch.36ee2688d059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40303#discussion_r816376447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40303#discussion_r816380169
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
-> @@ -111,6 +112,21 @@ with lib;
->        '';
->      };
+> @@ -7,6 +7,7 @@
 >  
-> +    locations = mkOption {
-> +      type = types.attrsOf (types.hideSubTree (types.submodule self));
+>  with lib;
+>  
+> +let self =
 
-The `hideSubTree` hack is not necessary anymore thanks to @roberth with https://github.com/NixOS/nixpkgs/pull/143207/commits/64dfd983df61d9c427ac01d0d25b8d2f26b4c3d5. Now you can do
+Suggestion: Instead of doing the recursion here, do it in `./vhost-options.nix` by doing
 
-```suggestion
-      type = types.attrsOf (types.submodule self);
-      visible = "shallow";
+```diff
+diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+index c4e8285dc48..d687cb8ab2d 100644
+--- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
++++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+@@ -271,9 +271,12 @@ with lib;
+     };
+ 
+     locations = mkOption {
+-      type = types.attrsOf (types.submodule (import ./location-options.nix {
+-        inherit lib;
+-      }));
++      type =
++        let
++          locationsType = types.attrsOf (types.submodule (import ./location-options.nix {
++            inherit lib locationsType;
++          }));
++        in locationsType;
+       default = {};
+       example = literalExpression ''
+         {
 ```
+
+Then you can take the `locationsType` argument in this module (though it's passed a bit unconventional, but that's another issue), and use that directly as the type for the `locations` option.
