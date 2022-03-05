@@ -1,18 +1,18 @@
-From: "jmjw" <jmjw@users.noreply.github.com>
+From: "eramosr16" <eramosr16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Intel i915: *ERROR* failed to enable link training
-Date: Wed, 23 Feb 2022 14:00:59 +0000
-Message-ID: <36392.c1048811118@nixpkgs.nixlore.dev>
+Date: Sat, 05 Mar 2022 16:15:05 +0000
+Message-ID: <36392.c1059790134@nixpkgs.nixlore.dev>
 In-Reply-To: <36392@nixpkgs.nixlore.dev>
 References: <36392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-1048811118
-X-GitHub-Login: jmjw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-1059790134
+X-GitHub-Login: eramosr16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still occurs with 
-Linux xxxxxxxx 5.14.0-1024-oem #26-Ubuntu SMP Thu Feb 17 14:35:50 UTC 2022 x86_64 x86_64 x86_64 GNU/Linux
-Ubuntu 20.04
-HP Elitebook 840 G7
+Still having this issue in:
+- Ubuntu 21.10
+- Lenovo Lenovo YOGA 720-15IKB
+- NV137 / Mesa Intel® HD Graphics 630 (KBL GT2)
