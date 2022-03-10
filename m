@@ -1,15 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS for Pentesting Overview
-Date: Sat, 15 Jan 2022 16:48:44 +0000
-Message-ID: <81418.c1013714658@nixpkgs.nixlore.dev>
-In-Reply-To: <81418@nixpkgs.nixlore.dev>
-References: <81418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edid-generator: init at unstable-2018-03-15
+Date: Thu, 10 Mar 2022 23:52:32 +0000
+Message-ID: <81200.c1064631783@nixpkgs.nixlore.dev>
+In-Reply-To: <81200@nixpkgs.nixlore.dev>
+References: <81200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-1013714658
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81200#issuecomment-1064631783
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No. A long time ago I did some work on the other components, but not the frontend. I lost interest and didn't feel like packaging the frontend because the build system didn't make it easy on `nix`. I was pretty new to `nix` back then too, so not the best "getting started" project...
+Shouldn't this package actually install the edid-generator script as well @flokli? That was my expectation.
+It seems like it would be useful to couple this with a nixos module that can use it with the `cvt` command from `xorg.xorgserver` to generate a custom EDID from a list of modes and load it on boot. What do you all think?
