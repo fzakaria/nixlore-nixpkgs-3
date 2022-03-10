@@ -1,15 +1,36 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add support for burp client/server services
-Date: Tue, 01 Mar 2022 20:05:16 +0000
-Message-ID: <48762.r896759261@nixpkgs.nixlore.dev>
-In-Reply-To: <48762@nixpkgs.nixlore.dev>
-References: <48762@nixpkgs.nixlore.dev>
+Subject: Re: Unable to override "disabled" attribute with overridePythonAttrs
+Date: Thu, 10 Mar 2022 11:24:53 +0000
+Message-ID: <48663.c1063953359@nixpkgs.nixlore.dev>
+In-Reply-To: <48663@nixpkgs.nixlore.dev>
+References: <48663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48762#pullrequestreview-896759261
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48663#issuecomment-1063953359
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is still a problem. It prevents the use of overlays to downgrade to a supported version of the package for older python versions.
+```nix
+let
+  py = pkgs.python37.override {
+    self = py;
+    packageOverrides = with lib; foldr composeExtensions (self: super: {}) ([
+      (self: super: {
+        ipython = super.ipython.overridePythonAttrs (oldAttrs: rec {
+          version = "7.32.0";
+          pname = "ipython";
+          src = oldAttrs.src.override {
+            inherit version;
+          };
+          disabled = false;
+         });
+       })
+     ]);
+   };
+in
+
+py.withPackages ( p: with p; [ ipython ] )
+```
