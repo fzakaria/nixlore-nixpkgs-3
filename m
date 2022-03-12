@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "TheOPtimal" <TheOPtimal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] sage: make sage usable as a python library
-Date: Thu, 13 Jan 2022 14:34:43 +0000
-Message-ID: <58230.closed.1642084483@nixpkgs.nixlore.dev>
-In-Reply-To: <58230@nixpkgs.nixlore.dev>
-References: <58230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos/refind: init
+Date: Sat, 12 Mar 2022 18:49:28 +0000
+Message-ID: <58121.c1065940776@nixpkgs.nixlore.dev>
+In-Reply-To: <58121@nixpkgs.nixlore.dev>
+References: <58121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58230
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58121#issuecomment-1065940776
+X-GitHub-Login: TheOPtimal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+any update on this?
