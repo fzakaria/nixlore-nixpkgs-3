@@ -1,27 +1,24 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] machinectl compliant NixOS installation
-Date: Sat, 25 Dec 2021 11:42:42 +0000
-Message-ID: <67232.c1001007406@nixpkgs.nixlore.dev>
-In-Reply-To: <67232@nixpkgs.nixlore.dev>
-References: <67232@nixpkgs.nixlore.dev>
+Subject: Re: NixOS don't use CPUs full potential
+Date: Mon, 14 Mar 2022 21:02:59 +0000
+Message-ID: <67113.c1067284224@nixpkgs.nixlore.dev>
+In-Reply-To: <67113@nixpkgs.nixlore.dev>
+References: <67113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#issuecomment-1001007406
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67113#issuecomment-1067284224
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maxbrieiev The current instructions I have are:
+when i set `intel_pstate=passive` the issue is gone.
 
-- Download the latest container tarball here: https://hydra.nixos.org/job/nixos/release-21.11/nixos.containerTarball.x86_64-linux
+`intel_pstate=no_hwp` and `intel_pstate=disable` are not allowed
 
-- Extract it under `/var/lib/$MACHINE_NAME`
-- Then:
-
-```bash
-cp /var/lib/machines/$MACHINE_NAME/nix/store/*-etc-os-release /var/lib/machines/$MACHINE_NAME/etc/os-release`
-mkdir /var/lib/machines/$MACHINE_NAME/sbin
-ln -s /init /var/lib/machines/$MACHINE_NAME/sbin/init
-chattr -i /var/lib/machines/$MACHINE_NAME/var/empty
 ```
+[root@nixos:~]# echo "disable" >  /sys/devices/system/cpu/intel_pstate/status
+-bash: echo: write error: Invalid argument
+```
+
+When i suspend and resume the system, the CPU is limited to 3 or 2 GHz. So this is not a solution.
