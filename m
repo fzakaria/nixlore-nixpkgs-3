@@ -1,15 +1,17 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] allure: init at 2.7.0
-Date: Sat, 19 Mar 2022 23:49:43 +0000
-Message-ID: <47376.c1073131505@nixpkgs.nixlore.dev>
+Date: Sun, 20 Mar 2022 19:12:50 +0000
+Message-ID: <47376.c1073314372@nixpkgs.nixlore.dev>
 In-Reply-To: <47376@nixpkgs.nixlore.dev>
 References: <47376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#issuecomment-1073131505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#issuecomment-1073314372
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm interested in this. I don't think I'll be able to compile from source, I still think it's a valuable addition to nixpkgs. I do hope that someone with java experience can improve it down the line. Will have a go at it tomorrow.
+added in https://github.com/NixOS/nixpkgs/pull/165011
+not yet building from source, but I'm hoping some java wizard will improve it in the future.
+I think nixpkgs is more attractive from having such a popular package available.
