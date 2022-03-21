@@ -1,26 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildFHSChrootEnv: link gsettings-schemas to FHS location
-Date: Thu, 24 Feb 2022 23:16:56 +0000
-Message-ID: <83705.rc814351256@nixpkgs.nixlore.dev>
-In-Reply-To: <83705.rc429637824@nixpkgs.nixlore.dev>
-References: <83705@nixpkgs.nixlore.dev> <83705.rc429637824@nixpkgs.nixlore.dev>
+Subject: Re: Documentation request: FHS
+Date: Mon, 21 Mar 2022 07:56:25 +0000
+Message-ID: <83791.c1073569528@nixpkgs.nixlore.dev>
+In-Reply-To: <83791@nixpkgs.nixlore.dev>
+References: <83791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83705#discussion_r814351256
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83791#issuecomment-1073569528
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv/env.nix b/pkgs/build-support/build-fhs-userenv/env.nix
-> @@ -124,6 +124,25 @@ let
->      paths = [ etcPkg ] ++ basePkgs ++ targetPaths;
->      extraOutputsToInstall = [ "out" "lib" "bin" ] ++ extraOutputsToInstall;
->      ignoreCollisions = true;
-> +    postBuild = ''
-> +      if [[ -d  $out/share/gsettings-schemas/ ]]; then
-> +          # Create the standard schemas directory if needed
-> +          if [[ -L $out/share/glib-2.0 ]]; then
-> +              rm -rf $out/share/glib-2.0
-
-https://github.com/NixOS/nixpkgs/pull/161739
+Still relevant to me.
