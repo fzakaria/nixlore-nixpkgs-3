@@ -1,17 +1,19 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/drone-server: init
-Date: Wed, 23 Mar 2022 10:26:42 +0000
-Message-ID: <73971.c1076202001@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 16:20:50 +0000
+Message-ID: <73971.c1076531719@nixpkgs.nixlore.dev>
 In-Reply-To: <73971@nixpkgs.nixlore.dev>
 References: <73971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73971#issuecomment-1076202001
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73971#issuecomment-1076531719
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI: Drone is not fully open source anymore. There is a community fork of the last open version. https://woodpecker-ci.org/ We use it at https://codeberg.org/ and it works well. So i suggest to package that instead.
+>Drone still is fully open source, the licence just prohibits using certain parts for enterprise
 
-I looked into it, but it seems to only support container-based runners. I'm using the exec runner and the ssh runner in droneCI extensively. Not sure what other features are missing in woodpecker. Drone still is fully open source, the licence just prohibits using certain parts for enterprise if I'm not mistaken.
+That violates [freedom 0 of FSFs Free Software definition](https://www.gnu.org/philosophy/free-sw.html#four-freedoms) and is therefore not open source! It is source-available.
+
+You are right that woodpecker does not support all features (yet) that newer drone versions have.
