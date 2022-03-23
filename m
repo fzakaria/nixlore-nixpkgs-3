@@ -1,18 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gimp3: init at 3.0.2
-Date: Fri, 25 Feb 2022 21:26:28 +0000
-Message-ID: <67576.c1051282945@nixpkgs.nixlore.dev>
-In-Reply-To: <67576@nixpkgs.nixlore.dev>
-References: <67576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-manager-qt: build using Qt mkDerivation
+Date: Wed, 23 Mar 2022 05:54:42 +0000
+Message-ID: <67613.c1075945243@nixpkgs.nixlore.dev>
+In-Reply-To: <67613@nixpkgs.nixlore.dev>
+References: <67613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#issuecomment-1051282945
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67613#issuecomment-1075945243
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were two new releases since:
-
-- https://www.gimp.org/news/2021/10/20/gimp-2-99-8-released/
-- https://www.gimp.org/news/2022/02/25/gimp-2-99-10-released/
+Someone already did this. No longer needed.
