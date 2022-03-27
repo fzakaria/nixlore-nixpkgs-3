@@ -1,15 +1,15 @@
-From: "maydayv7" <maydayv7@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Make sure copyKernels enabled if you're using zfs
-Date: Tue, 11 Jan 2022 05:01:43 +0000
-Message-ID: <78721.c1009601211@nixpkgs.nixlore.dev>
-In-Reply-To: <78721@nixpkgs.nixlore.dev>
-References: <78721@nixpkgs.nixlore.dev>
+Subject: Re: [bounty] Package request: zapcc, a very fast C++ compiler (clang++ drop-in)
+Date: Sun, 27 Mar 2022 13:35:06 +0000
+Message-ID: <78809.c1079933341@nixpkgs.nixlore.dev>
+In-Reply-To: <78809@nixpkgs.nixlore.dev>
+References: <78809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78721#issuecomment-1009601211
-X-GitHub-Login: maydayv7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78809#issuecomment-1079933341
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping...
+Hey @nh2, is the bounty still open for this? I'll do this if it is!
