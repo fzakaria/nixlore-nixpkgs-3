@@ -1,15 +1,19 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: LLD linker does not have required nixpkgs wrapper script and flags
-Date: Tue, 15 Mar 2022 10:22:53 +0000
-Message-ID: <24744.c1067807297@nixpkgs.nixlore.dev>
+Date: Sun, 27 Mar 2022 22:17:24 +0000
+Message-ID: <24744.c1080030544@nixpkgs.nixlore.dev>
 In-Reply-To: <24744@nixpkgs.nixlore.dev>
 References: <24744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24744#issuecomment-1067807297
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24744#issuecomment-1080030544
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That raises the question whether `pkgs.lld` should also provide a wrapped lld so the next person doesn't have to go through the same journey. I'm not sure whether the unwrapped version actually provides any value.
+How did you make it work in the end exactly ?
+On ubuntu I tried the following
+- having `RUSTFLAGS="-Clink-arg=-fuse-ld=lld"` (not inside the cargo config, but as an env var).
+- As a build input, I added `llvmPackages.bintools` . I still ran into some linker errors.
+Just wondering if you have more knowledge on this.
