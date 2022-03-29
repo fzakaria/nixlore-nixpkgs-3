@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packagekit not compiling with Nix-backend enabled
-Date: Tue, 15 Feb 2022 12:42:34 +0000
-Message-ID: <21230.c1040227697@nixpkgs.nixlore.dev>
-In-Reply-To: <21230@nixpkgs.nixlore.dev>
-References: <21230@nixpkgs.nixlore.dev>
+Subject: Re: Always cross compile
+Date: Tue, 29 Mar 2022 12:41:06 +0000
+Message-ID: <21471.c1081822632@nixpkgs.nixlore.dev>
+In-Reply-To: <21471@nixpkgs.nixlore.dev>
+References: <21471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21230#issuecomment-1040227697
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21471#issuecomment-1081822632
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNOME Software is still empty – it probably depends on https://github.com/NixOS/nixpkgs/issues/15932.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixlang-how-do-you-find-all-uses-of-a-declaration/18369/13
