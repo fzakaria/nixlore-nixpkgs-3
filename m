@@ -1,15 +1,15 @@
-From: "dpaetzel" <dpaetzel@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia.nix provides wrong udev when nvidia is card1
-Date: Tue, 15 Feb 2022 15:58:52 +0000
-Message-ID: <87788.c1040454117@nixpkgs.nixlore.dev>
-In-Reply-To: <87788@nixpkgs.nixlore.dev>
-References: <87788@nixpkgs.nixlore.dev>
+Subject: Re: fetchurl "name" can be a little surprising when the url has parameters
+Date: Wed, 30 Mar 2022 03:01:46 +0000
+Message-ID: <88039.c1082571162@nixpkgs.nixlore.dev>
+In-Reply-To: <88039@nixpkgs.nixlore.dev>
+References: <88039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87788#issuecomment-1040454117
-X-GitHub-Login: dpaetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88039#issuecomment-1082571162
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#126604 might be related, too? (I may be wrong since I'm just starting to dig into this because I think I'm having a very similar problem with one GPU not being accessible after boot.)
+the fetchers already have a name attribute that can be set
