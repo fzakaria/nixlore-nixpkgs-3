@@ -1,36 +1,22 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unable to override "disabled" attribute with overridePythonAttrs
-Date: Thu, 10 Mar 2022 11:24:53 +0000
-Message-ID: <48663.c1063953359@nixpkgs.nixlore.dev>
+Date: Wed, 30 Mar 2022 11:40:24 +0000
+Message-ID: <48663.c1083031627@nixpkgs.nixlore.dev>
 In-Reply-To: <48663@nixpkgs.nixlore.dev>
 References: <48663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48663#issuecomment-1063953359
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48663#issuecomment-1083031627
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still a problem. It prevents the use of overlays to downgrade to a supported version of the package for older python versions.
-```nix
-let
-  py = pkgs.python37.override {
-    self = py;
-    packageOverrides = with lib; foldr composeExtensions (self: super: {}) ([
-      (self: super: {
-        ipython = super.ipython.overridePythonAttrs (oldAttrs: rec {
-          version = "7.32.0";
-          pname = "ipython";
-          src = oldAttrs.src.override {
-            inherit version;
-          };
-          disabled = false;
-         });
-       })
-     ]);
-   };
-in
+It is suggested to switch to `meta.broken`, which I think is good, however, I'd still like to add an additional message to it. The only way I see is to use trace, but I am not sure whether that is permitted. Since evaluation fails anyway, I think it should be OK.
 
-py.withPackages ( p: with p; [ ipython ] )
+In `mk-python-derivation` we would have then
 ```
+broken = lib.traceIf disabled "${name} not supported for interpreter ${python.executable}" disabled;
+```
+
+See also https://github.com/NixOS/nixpkgs/pull/109407 and it's follow-up https://github.com/NixOS/nixpkgs/pull/140325. I like https://github.com/NixOS/nixpkgs/pull/140325#issuecomment-981957417.
