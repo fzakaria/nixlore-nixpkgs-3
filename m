@@ -1,15 +1,16 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve callPackage error message!
-Date: Fri, 01 Apr 2022 20:03:05 +0000
-Message-ID: <79877.merged.1648843385@nixpkgs.nixlore.dev>
-In-Reply-To: <79877@nixpkgs.nixlore.dev>
-References: <79877@nixpkgs.nixlore.dev>
+Subject: Re: The package amdgpu-pro is packaged for any kernel version even though kernel version is fixed
+Date: Sat, 02 Apr 2022 19:29:43 +0000
+Message-ID: <79562.c1086707707@nixpkgs.nixlore.dev>
+In-Reply-To: <79562@nixpkgs.nixlore.dev>
+References: <79562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79562#issuecomment-1086707707
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c00bf394867b07ed7a908408d8bc1d0afd9fa49.
+I think this is connected to this issue #78031
+It's been 2 years and this bug is not yet fixed...
