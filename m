@@ -1,15 +1,15 @@
-From: "wwilson" <wwilson@users.noreply.github.com>
+From: "hello-smile6" <hello-smile6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildLayeredImage can fail when other nix builds are in progress
-Date: Wed, 16 Mar 2022 15:27:13 +0000
-Message-ID: <75888.c1069256569@nixpkgs.nixlore.dev>
-In-Reply-To: <75888@nixpkgs.nixlore.dev>
-References: <75888@nixpkgs.nixlore.dev>
+Subject: Re: Build Android tools from source (adb, SDK, Android Studio, etc.)
+Date: Sun, 03 Apr 2022 00:25:07 +0000
+Message-ID: <75603.c1086748661@nixpkgs.nixlore.dev>
+In-Reply-To: <75603@nixpkgs.nixlore.dev>
+References: <75603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75888#issuecomment-1069256569
-X-GitHub-Login: wwilson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75603#issuecomment-1086748661
+X-GitHub-Login: hello-smile6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What are the steps to getting this applied globally? We think this is potentially a big source of flakiness in Nix builds, and would prefer not to maintain our own separate cached build of all of nixpkgs.
+Is it likely that this will work soon?
