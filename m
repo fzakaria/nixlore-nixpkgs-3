@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-twitch: init a unstable-2019-05-20
-Date: Thu, 10 Mar 2022 09:21:53 +0000
-Message-ID: <72217.closed.1646904113@nixpkgs.nixlore.dev>
-In-Reply-To: <72217@nixpkgs.nixlore.dev>
-References: <72217@nixpkgs.nixlore.dev>
+Subject: Re: PSA: systemd in initramfs
+Date: Sun, 03 Apr 2022 20:06:16 +0000
+Message-ID: <72401.c1086939390@nixpkgs.nixlore.dev>
+In-Reply-To: <72401@nixpkgs.nixlore.dev>
+References: <72401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72217
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72401#issuecomment-1086939390
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/164943 has been merged. Can this be closed?
