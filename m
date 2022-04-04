@@ -1,23 +1,37 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice spellcheck gb uk
-Date: Sat, 15 Aug 2020 17:57:18 +0000
-Message-ID: <13046.c674429716@nixpkgs.nixlore.dev>
-In-Reply-To: <13046@nixpkgs.nixlore.dev>
-References: <13046@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild ignores --no-build-output
+Date: Mon, 04 Apr 2022 17:49:32 +0000
+Message-ID: <12990.c1087842192@nixpkgs.nixlore.dev>
+In-Reply-To: <12990@nixpkgs.nixlore.dev>
+References: <12990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13046#issuecomment-674429716
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12990#issuecomment-1087842192
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+> `nixos-rebuild` doesn’t have a `--no-build-output` switch, because it kind of doesn’t make sense (it never creates a symlink to the created store paths).
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+@Profpatsch Unless there has been a regression in the mean time this hasn't been my experience with `nixos-rebuild test` at least:
 
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+```shell
+$ ls result -l
+ls: cannot access 'result': No such file or directory
 
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+$ sudo nixos-rebuild test --flake .#nixos
+building the system configuration...
 
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+$ ls result -l
+lrwxrwxrwx 1 root root 90 Apr  4 17:36 result -> /nix/store/rgxhfwj0skdv5h3frra8c494464hfgz3-nixos-system-nixos-22.05.20220320.9bc841f
+```
+
+Looks like nowadays it rejects `--no-build-output` outright
+
+```shell
+$ nixos-rebuild test --flake .#nixos --no-build-output
+building the system configuration...
+error: unrecognised flag '--no-build-output'
+Try 'nix --help' for more information.
+```
