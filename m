@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Rygel
-Date: Wed, 02 Feb 2022 17:17:27 +0000
-Message-ID: <45045.c1028167327@nixpkgs.nixlore.dev>
-In-Reply-To: <45045@nixpkgs.nixlore.dev>
-References: <45045@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.lib.cleanSourceFilter doesn't clean .git file (for sub-modules)
+Date: Fri, 08 Apr 2022 15:01:28 +0000
+Message-ID: <45027.c1092961826@nixpkgs.nixlore.dev>
+In-Reply-To: <45027@nixpkgs.nixlore.dev>
+References: <45027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45045#issuecomment-1028167327
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45027#issuecomment-1092961826
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/firewall-rules-with-rygel-gnome-sharing/17471/1
+Looking at the source of `cleanSourceFilter`, I believe this has been fixed.
