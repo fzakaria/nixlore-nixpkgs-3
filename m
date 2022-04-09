@@ -1,33 +1,19 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Sanaebadi97" <Sanaebadi97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIX_PATH is polluted when setting nix.nixPath
-Date: Tue, 22 Feb 2022 11:55:58 +0000
-Message-ID: <55273.c1047721069@nixpkgs.nixlore.dev>
-In-Reply-To: <55273@nixpkgs.nixlore.dev>
-References: <55273@nixpkgs.nixlore.dev>
+Subject: Re: API_ID_PUBLISHED_FLOOD at Telegram Desktop (api_id override?)
+Date: Sat, 09 Apr 2022 11:54:33 +0000
+Message-ID: <55271.c1093956003@nixpkgs.nixlore.dev>
+In-Reply-To: <55271@nixpkgs.nixlore.dev>
+References: <55271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55273#issuecomment-1047721069
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55271#issuecomment-1093956003
+X-GitHub-Login: Sanaebadi97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For a fixed NIX_PATH, I create a symlink in the system so that the path remains the same between activations. Here's what I put in a flake:
+Using Telegram's open source code
+Everyone is welcome to use our open source code. We have included a sample API id with the code. This API id is limited on the server side and is not suitable for apps released to end-users — using it for anything but testing purposes will result in the API_ID_PUBLISHED_FLOOD error for your users. It is necessary that you obtain your own API id before you publish your app.
 
-```
-        {
-          nix.nixPath = [
-            # Point to a stable path so system updates immediately update
-            "nixpkgs=/run/current-system/nixpkgs"
-            # Allow using nixos-option to query current config
-            "nixos-config=/run/current-system/flake/configuration.nix"
-          ];
-          system.extraSystemBuilderCmds = ''
-            ln -s ${nixpkgs.outPath} $out/nixpkgs
-            ln -s ${self.outPath} $out/flake
-          '';
-          nix.registry.nixpkgs.flake = self.inputs.nixpkgs;
-        }
-```
 
-As for updating environment variables, see #161358
+https://core.telegram.org/api/obtaining_api_id
