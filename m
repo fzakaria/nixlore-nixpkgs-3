@@ -1,37 +1,23 @@
-From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
+From: "zwizwa" <zwizwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build fails with 8GB space on /tmp - No space left on device
-Date: Wed, 30 Mar 2022 15:48:42 +0000
-Message-ID: <54707.c1083313568@nixpkgs.nixlore.dev>
-In-Reply-To: <54707@nixpkgs.nixlore.dev>
-References: <54707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: link libXcursor when using lucid toolkit
+Date: Sun, 10 Apr 2022 13:01:10 +0000
+Message-ID: <54916.c1094268838@nixpkgs.nixlore.dev>
+In-Reply-To: <54916@nixpkgs.nixlore.dev>
+References: <54916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54707#issuecomment-1083313568
-X-GitHub-Login: AleXoundOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54916#issuecomment-1094268838
+X-GitHub-Login: zwizwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a workaround for being unable to change `$TMPDIR` for a running nix-daemon (i.e. you use NixOS), I wrote a little script for myself which increases `/tmp` size by adding swap (on a btrfs rootfs):
+{ toolkit = "lucid" } is broken in e.g. yesterday's unstable 29abf698b384258b540e39a86b53ea980495ac4c on Linux
 
-```shell
-readonly SWAPFILE="/swap/swapfile"
+the issue seems to be that patchelf is trying to patch the wrapper instead of the elf, and errors out with "patchelf: not an ELF executable"
 
-[ ! -d /swap ] && sudo btrfs subvolume create /swap
+i don't understand it enough to fix it properly other than adding another hack to make it point to the renamed ELF (why is this suddenly a problem? where does the wrapping actually happen?)
 
-if [ -f "$SWAPFILE" ]; then
-   echo "error, $SWAPFILE already exists"
-   exit 2
-fi
+removing the patchelf hack makes it compile again without the Xcursor lib linked in, see:
 
-sudo touch "$SWAPFILE"
-sudo chmod 600 "$SWAPFILE"
-sudo chattr -c "$SWAPFILE"
-sudo chattr +C "$SWAPFILE"
-sudo fallocate -l 32G "$SWAPFILE"
-sudo mkswap "$SWAPFILE"
-sudo swapon "$SWAPFILE"
-sudo mount -oremount,size=32G /tmp
-```
-
-It was really useful when building linux kernel several times (while 16 GiB RAM for `/tmp` is not enough for storing its temporary build products).
+https://github.com/zwizwa/nixpkgs/commit/9c92b3504bae26aa18102df8ba8d5e6695e7161e
