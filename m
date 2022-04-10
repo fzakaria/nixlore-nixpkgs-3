@@ -1,55 +1,22 @@
-From: "maydayv7" <maydayv7@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hide boot messages when plymouth is enabled
-Date: Mon, 07 Mar 2022 02:12:35 +0000
-Message-ID: <32556.c1060118989@nixpkgs.nixlore.dev>
-In-Reply-To: <32556@nixpkgs.nixlore.dev>
-References: <32556@nixpkgs.nixlore.dev>
+Subject: Re: networkmanagerapplet doesn't find icons as user package
+Date: Sun, 10 Apr 2022 08:37:48 +0000
+Message-ID: <32730.c1094219358@nixpkgs.nixlore.dev>
+In-Reply-To: <32730@nixpkgs.nixlore.dev>
+References: <32730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32556#issuecomment-1060118989
-X-GitHub-Login: maydayv7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32730#issuecomment-1094219358
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using `systemd-boot` with GDM and plymouth with the following configuration on 21.11:
+I'm still facing this issue when running via `nm-applet --indicator` with waybar under wayland.
 
-```nix
-{
-  console = {
-    font = "ter-132n";
-    packages = [pkgs.terminus_font];
-    useXkbConfig = true;
-    earlySetup = false;
-  };
-
-  boot = {
-    consoleLogLevel = 0;
-    initrd.verbose = false;
-    plymouth.enable = true;
-    kernelParams = [
-      "quiet"
-      "splash"
-      "boot.shell_on_fail"
-      "i915.fastboot=1"
-      "loglevel=3"
-      "rd.systemd.show_status=false"
-      "rd.udev.log_level=3"
-      "udev.log_priority=3"
-    ];
-
-    loader = {
-      timeout = lib.mkDefault 0;
-      efi.canTouchEfiVariables = true;
-      systemd-boot = {
-        enable = true;
-        editor = false;
-        configurationLimit = 100;
-      };
-    };
-  };
-}
+My configuration https://github.com/xanderio/nix-dotfiles
 
 ```
-
-It works flawlessly, displays the logo, without any text on boot/shutdown
+Apr 10 10:34:21 nixos waybar[2615]: [2022-04-10 10:34:21.432] [error] Item 'nm-applet': Icon 'nm-signal-100' not present in theme Adwaita
+Apr 10 10:34:21 nixos waybar[2615]: [2022-04-10 10:34:21.449] [error] Item 'nm-applet': Icon 'nm-signal-100' not present in theme Adwaita
+```
