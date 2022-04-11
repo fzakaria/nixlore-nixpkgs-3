@@ -1,17 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alacritty won't start - found no glX extensions
-Date: Wed, 02 Mar 2022 13:43:05 +0000
-Message-ID: <80702.c1056946311@nixpkgs.nixlore.dev>
-In-Reply-To: <80702@nixpkgs.nixlore.dev>
-References: <80702@nixpkgs.nixlore.dev>
+Subject: Re: Kitty does not start more
+Date: Mon, 11 Apr 2022 07:35:13 +0000
+Message-ID: <80936.c1094654051@nixpkgs.nixlore.dev>
+In-Reply-To: <80936@nixpkgs.nixlore.dev>
+References: <80936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80702#issuecomment-1056946311
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-1094654051
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried with nixgl and couldn't solve it. Same problem, home-manager on Ubuntu.
-Could you detail how you solved it when you have a moment ?
-(I tried re-installing the gpu (nvidia) drivers and I've verifed that the driver works properly).
+FYI: I use `nixos-unstable` as my system flake. Stuff works fine when running, e.g., `nix run nixos-unstable#glxinfo`. However, if I use an older flake such as `nix run nixos-21.11#glxinfo`, I get the same errors mentioned in this thread.
+
+I bumped into this because `nixos-unstable#calibre` is broken at the moment, and I cannot run `nixos-21-.11#calibre` either.
