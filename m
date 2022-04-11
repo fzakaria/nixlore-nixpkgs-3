@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Raikiri" <Raikiri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails, when xserver.videoDrivers is set to [ "amdgpu-pro" ]
-Date: Sat, 09 Apr 2022 17:02:44 +0000
-Message-ID: <78031.closed.1649523764@nixpkgs.nixlore.dev>
-In-Reply-To: <78031@nixpkgs.nixlore.dev>
-References: <78031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: suggest checking options for declarative package mgmt
+Date: Mon, 11 Apr 2022 11:45:38 +0000
+Message-ID: <77960.c1094951398@nixpkgs.nixlore.dev>
+In-Reply-To: <77960@nixpkgs.nixlore.dev>
+References: <77960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78031
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77960#issuecomment-1094951398
+X-GitHub-Login: Raikiri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Correct me if I'm wrong, but this page as of now is still missing any mention that packages can (and when possible, should?) be installed as modules: https://nixos.org/manual/nixos/stable/index.html#sec-package-management
