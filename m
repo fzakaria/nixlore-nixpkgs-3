@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] live555: 2018.02.28 -> 2018.10.17
-Date: Thu, 02 Sep 2021 21:40:44 +0000
-Message-ID: <50612.c912078005@nixpkgs.nixlore.dev>
-In-Reply-To: <50612@nixpkgs.nixlore.dev>
-References: <50612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redshift: rework to use config file
+Date: Mon, 11 Apr 2022 14:02:11 +0000
+Message-ID: <50979.c1095092346@nixpkgs.nixlore.dev>
+In-Reply-To: <50979@nixpkgs.nixlore.dev>
+References: <50979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50612#issuecomment-912078005
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979#issuecomment-1095092346
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-make-rpi4-aarch64-run-vlc-with-rtsp/14837/1
+seems like the other PRs were abandoned. Do you want to continue this?
