@@ -1,15 +1,15 @@
-From: "Raikiri" <Raikiri@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install a new KDE theme
-Date: Sun, 10 Apr 2022 10:42:04 +0000
-Message-ID: <76615.c1094241949@nixpkgs.nixlore.dev>
-In-Reply-To: <76615@nixpkgs.nixlore.dev>
-References: <76615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warsaw-bin: init at 2.21.1.13
+Date: Tue, 12 Apr 2022 14:53:48 +0000
+Message-ID: <76636.c1096835906@nixpkgs.nixlore.dev>
+In-Reply-To: <76636@nixpkgs.nixlore.dev>
+References: <76636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76615#issuecomment-1094241949
-X-GitHub-Login: Raikiri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76636#issuecomment-1096835906
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still happening
+Refactored to try to use `buildFHSUserEnv`.
