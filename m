@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Headers not linked from glibc-dev during buildFHSUserEnv
-Date: Sat, 26 Mar 2022 14:08:04 +0000
-Message-ID: <59745.c1079701727@nixpkgs.nixlore.dev>
-In-Reply-To: <59745@nixpkgs.nixlore.dev>
-References: <59745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Removes zfs from only the "new_kernel" installer variants
+Date: Sat, 16 Apr 2022 03:16:08 +0000
+Message-ID: <59863.c1100521177@nixpkgs.nixlore.dev>
+In-Reply-To: <59863@nixpkgs.nixlore.dev>
+References: <59863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59745#issuecomment-1079701727
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59863#issuecomment-1100521177
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/developing-clang-tools-within-nix-shell-how-to-wrap-the-program-within-a-nix-shell/18365/1
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
