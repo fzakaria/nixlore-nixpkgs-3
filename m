@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sebastianblunt" <sebastianblunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python{2,3}.pkgs.gobject3 with GTK3 - not found?
-Date: Thu, 17 Feb 2022 09:40:44 +0000
-Message-ID: <39637.c1042753124@nixpkgs.nixlore.dev>
-In-Reply-To: <39637@nixpkgs.nixlore.dev>
-References: <39637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Replace netcat-openbsd with libressl
+Date: Sat, 16 Apr 2022 07:07:22 +0000
+Message-ID: <39634.c1100591401@nixpkgs.nixlore.dev>
+In-Reply-To: <39634@nixpkgs.nixlore.dev>
+References: <39634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39637#issuecomment-1042753124
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39634#issuecomment-1100591401
+X-GitHub-Login: sebastianblunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/python-matplotlib-gtk-backend-not-working/17419/5
+FWIW https://github.com/NixOS/nixpkgs/issues/101601 - the one from debian appears to be more portable.
