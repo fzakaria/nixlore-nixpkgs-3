@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvpn: user, forwarding and local state dir
-Date: Wed, 23 Mar 2022 05:50:35 +0000
-Message-ID: <65878.c1075942758@nixpkgs.nixlore.dev>
-In-Reply-To: <65878@nixpkgs.nixlore.dev>
-References: <65878@nixpkgs.nixlore.dev>
+Subject: Re: Firefox tries to set itself as a default browser on every run
+Date: Sat, 16 Apr 2022 03:17:06 +0000
+Message-ID: <65679.c1100521436@nixpkgs.nixlore.dev>
+In-Reply-To: <65679@nixpkgs.nixlore.dev>
+References: <65679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65878#issuecomment-1075942758
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65679#issuecomment-1100521436
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been running with this for ages. Should be good to go - just cleaned up the commit.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
