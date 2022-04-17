@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build pim-data-exporter
-Date: Fri, 25 Feb 2022 09:06:56 +0000
-Message-ID: <69188.closed.1645780016@nixpkgs.nixlore.dev>
-In-Reply-To: <69188@nixpkgs.nixlore.dev>
-References: <69188@nixpkgs.nixlore.dev>
+Subject: Re: Implement NixOS container networking with networkd
+Date: Sun, 17 Apr 2022 07:16:55 +0000
+Message-ID: <69414.c1100820727@nixpkgs.nixlore.dev>
+In-Reply-To: <69414@nixpkgs.nixlore.dev>
+References: <69414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69188
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69414#issuecomment-1100820727
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
