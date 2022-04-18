@@ -1,17 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl "name" can be a little surprising when the url has parameters
-Date: Wed, 30 Mar 2022 03:40:40 +0000
-Message-ID: <88039.c1082588498@nixpkgs.nixlore.dev>
-In-Reply-To: <88039@nixpkgs.nixlore.dev>
-References: <88039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP agda: Add libraries semi-automatically from package-index
+Date: Mon, 18 Apr 2022 17:16:19 +0000
+Message-ID: <87903.c1101579203@nixpkgs.nixlore.dev>
+In-Reply-To: <87903@nixpkgs.nixlore.dev>
+References: <87903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88039#issuecomment-1082588498
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87903#issuecomment-1101579203
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin not sure thst implies the issue is fixed? For reference, here was the patch at the time: https://github.com/NixOS/nixpkgs/blob/50a5c1853d571c26bab9f22e49e94ff13e1ffc92/pkgs/development/libraries/attr/default.nix#L18
-
-If the API can be used in this way, and doing so yields a name with a query parameter in it, some people get spooked.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
