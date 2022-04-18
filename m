@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: suggest checking options for declarative package mgmt
-Date: Tue, 12 Apr 2022 19:47:36 +0000
-Message-ID: <77960.c1097147293@nixpkgs.nixlore.dev>
-In-Reply-To: <77960@nixpkgs.nixlore.dev>
-References: <77960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphui: init at 1.1.1
+Date: Mon, 18 Apr 2022 18:16:07 +0000
+Message-ID: <78021.c1101624735@nixpkgs.nixlore.dev>
+In-Reply-To: <78021@nixpkgs.nixlore.dev>
+References: <78021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77960#issuecomment-1097147293
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78021#issuecomment-1101624735
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @roberth
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
