@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sudoers.so permission problem
-Date: Wed, 16 Mar 2022 17:44:41 +0000
-Message-ID: <62594.c1069392346@nixpkgs.nixlore.dev>
-In-Reply-To: <62594@nixpkgs.nixlore.dev>
-References: <62594@nixpkgs.nixlore.dev>
+Subject: Re: Support both efiInstallAsRemovable and canTouchEfiVariables
+Date: Mon, 18 Apr 2022 18:17:00 +0000
+Message-ID: <62585.c1101625538@nixpkgs.nixlore.dev>
+In-Reply-To: <62585@nixpkgs.nixlore.dev>
+References: <62585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62594#issuecomment-1069392346
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62585#issuecomment-1101625538
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-generators-from-single-user-nix-install-has-ownership-issues/18216/1
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
