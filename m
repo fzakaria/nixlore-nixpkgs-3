@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-control-center crashes when connecting to new hidden network.
-Date: Sat, 26 Mar 2022 11:44:28 +0000
-Message-ID: <64269.closed.1648295068@nixpkgs.nixlore.dev>
-In-Reply-To: <64269@nixpkgs.nixlore.dev>
-References: <64269@nixpkgs.nixlore.dev>
+Subject: Re: django.gis: cannot use GDAL in python project
+Date: Tue, 19 Apr 2022 00:17:22 +0000
+Message-ID: <64451.c1101874228@nixpkgs.nixlore.dev>
+In-Reply-To: <64451@nixpkgs.nixlore.dev>
+References: <64451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64269
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64451#issuecomment-1101874228
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
