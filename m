@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unifi: add test and additional config options [WIP]
-Date: Sun, 09 Jan 2022 07:07:21 +0000
-Message-ID: <68884.c1008242822@nixpkgs.nixlore.dev>
-In-Reply-To: <68884@nixpkgs.nixlore.dev>
-References: <68884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aggregateModules: fix cross-compilation
+Date: Tue, 19 Apr 2022 00:15:49 +0000
+Message-ID: <68596.c1101873404@nixpkgs.nixlore.dev>
+In-Reply-To: <68596@nixpkgs.nixlore.dev>
+References: <68596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68884#issuecomment-1008242822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68596#issuecomment-1101873404
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
