@@ -1,17 +1,27 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] polychromatic: init at 0.7.3
-Date: Mon, 18 Apr 2022 21:01:36 +0000
-Message-ID: <82609.r944823725@nixpkgs.nixlore.dev>
+Date: Wed, 20 Apr 2022 17:35:55 +0000
+Message-ID: <82609.rc854391740@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609#pullrequestreview-944823725
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609#discussion_r854391740
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/polychromatic/default.nix b/pkgs/applications/misc/polychromatic/default.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +
+> +    substituteInPlace scripts/build-styles.sh \
+> +      --replace '$(which sassc 2>/dev/null)' '${sassc}/bin/sassc' \
+> +      --replace '$(which sass 2>/dev/null)' '${sassc}/bin/sass'
+> +
+> +    substituteInPlace pylib/common.py --replace "/usr/share/polychromatic" "$out/share/polychromatic"
+> +
+> +    scripts/build-styles.sh
 
-Reviewed-by: Icy-Thought <Icy-Thought@users.noreply.github.com>
+That should be done in pre- or postConfigure or preBuild.
