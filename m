@@ -1,17 +1,17 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/languagetool-http: added services.languageToolHttp option
-Date: Sat, 23 Apr 2022 16:31:58 +0000
-Message-ID: <84115.c1107530757@nixpkgs.nixlore.dev>
-In-Reply-To: <84115@nixpkgs.nixlore.dev>
-References: <84115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cpython: Use optimizations, for a 25% speedup.
+Date: Sat, 23 Apr 2022 19:35:57 +0000
+Message-ID: <84072.c1107637331@nixpkgs.nixlore.dev>
+In-Reply-To: <84072@nixpkgs.nixlore.dev>
+References: <84072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84115#issuecomment-1107530757
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#issuecomment-1107637331
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any progress on this?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It works and I'm using it on my system
+https://discourse.nixos.org/t/why-is-the-nix-compiled-python-slower/18717/13
