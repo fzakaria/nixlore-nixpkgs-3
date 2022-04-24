@@ -1,15 +1,15 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bzip2: 1.0.7
-Date: Tue, 12 Apr 2022 14:49:41 +0000
-Message-ID: <64817.c1096830703@nixpkgs.nixlore.dev>
-In-Reply-To: <64817@nixpkgs.nixlore.dev>
-References: <64817@nixpkgs.nixlore.dev>
+Subject: Re: mesa: cleanup s3tc + make gallium-xa pkg-config optional
+Date: Sun, 24 Apr 2022 00:33:06 +0000
+Message-ID: <65039.closed.1650760386@nixpkgs.nixlore.dev>
+In-Reply-To: <65039@nixpkgs.nixlore.dev>
+References: <65039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64817#issuecomment-1096830703
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65039
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What @tpwrules mentions is still an issue. I mentioned that just now on the closed PR to merge 1.0.8: https://github.com/NixOS/nixpkgs/pull/65029
+Closed.
