@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/synapse-bt: init
-Date: Tue, 19 Apr 2022 14:16:14 +0000
-Message-ID: <63916.c1102711655@nixpkgs.nixlore.dev>
-In-Reply-To: <63916@nixpkgs.nixlore.dev>
-References: <63916@nixpkgs.nixlore.dev>
+Subject: Re: DNS: regular problems again (unknown/captive APs)
+Date: Sun, 24 Apr 2022 15:51:19 +0000
+Message-ID: <63754.c1107867617@nixpkgs.nixlore.dev>
+In-Reply-To: <63754@nixpkgs.nixlore.dev>
+References: <63754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63916#issuecomment-1102711655
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63754#issuecomment-1107867617
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I am experiencing an issue where occasionally (often when reconnecting to a wireless network after sleep etc) Chromium, and only Chromium, will get in a bad state where it can't resolve anything, and must be restarted. nixos-unstable, ~~networkmanager~~ just wpa_supplicant, no systemd-resolved. I am wondering if this is a related issue.
