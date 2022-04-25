@@ -1,27 +1,15 @@
-From: "griff" <griff@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dovecot: More sieve options and precompiling of scripts
-Date: Wed, 20 Apr 2022 14:15:39 +0000
-Message-ID: <35536.rc854191364@nixpkgs.nixlore.dev>
-In-Reply-To: <35536.rc750530666@nixpkgs.nixlore.dev>
-References: <35536@nixpkgs.nixlore.dev> <35536.rc750530666@nixpkgs.nixlore.dev>
+Subject: Re: Depending on a lisp package in lispPackages doesn't make the package's asd files available to ASDF
+Date: Mon, 25 Apr 2022 09:23:15 +0000
+Message-ID: <35306.c1108313639@nixpkgs.nixlore.dev>
+In-Reply-To: <35306@nixpkgs.nixlore.dev>
+References: <35306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536#discussion_r854191364
-X-GitHub-Login: griff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35306#issuecomment-1108313639
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/compile.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/compile.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      cp -a "$k" "$out/sieve/$k"
-> +      if [[ ! -L "$k" ]]; then
-> +        echo "Compiling $k"
-> +        touch -m --date=@0 "$out/sieve/$k"
-> +      else
-> +        echo "Compiling $k -> $(readlink -f "$k")"
-> +      fi
-> +      ${dovecot_pigeonhole}/bin/sievec -c "${config}" "$out/sieve/$k"
-
-Done!
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
