@@ -1,18 +1,22 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos-rebuild should use nix.* options when building nixpkgs
-Date: Mon, 25 Apr 2022 14:21:33 +0000
-Message-ID: <8160.c1108642455@nixpkgs.nixlore.dev>
+Date: Mon, 25 Apr 2022 16:30:49 +0000
+Message-ID: <8160.c1108790900@nixpkgs.nixlore.dev>
 In-Reply-To: <8160@nixpkgs.nixlore.dev>
 References: <8160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8160#issuecomment-1108642455
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8160#issuecomment-1108790900
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great!
+in a flake only the config can be built like this `nix build '.#nixosConfigurations.vm.config.environment.etc."nix/nix.conf".source' --print-out-paths --no-link`
 
-Not sure what to do about problem 2) though.
-Maybe define a nix wrapper script that converts all configuration options that make sense into command line options, and then nixos-rebuild first builds that wrapper and uses it to build the system, just like it first builds Nix?
+so we can use that in addition to https://nixos.org/manual/nix/stable/command-ref/env-common.html?highlight=NIX_CONFIG#common-environment-variables
+
+to do 
+```
+NIX_CONFIG=$(cat $(nix build '.#nixosConfigurations.vm.config.environment.etc."nix/nix.conf".source' --print-out-paths --no-link)) nix show-config
+```
