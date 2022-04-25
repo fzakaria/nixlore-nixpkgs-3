@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egalaxtouch: init at 2.5.9321
-Date: Tue, 19 Apr 2022 00:16:04 +0000
-Message-ID: <65394.c1101873529@nixpkgs.nixlore.dev>
-In-Reply-To: <65394@nixpkgs.nixlore.dev>
-References: <65394@nixpkgs.nixlore.dev>
+Subject: Re: Document build-support package for substituteAll and substitute
+Date: Mon, 25 Apr 2022 12:27:49 +0000
+Message-ID: <65252.c1108507014@nixpkgs.nixlore.dev>
+In-Reply-To: <65252@nixpkgs.nixlore.dev>
+References: <65252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65394#issuecomment-1101873529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65252#issuecomment-1108507014
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
