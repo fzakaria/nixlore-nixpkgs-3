@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List-generations and rollback to any configuration
-Date: Mon, 25 Apr 2022 06:59:25 +0000
-Message-ID: <24374.c1108147671@nixpkgs.nixlore.dev>
-In-Reply-To: <24374@nixpkgs.nixlore.dev>
-References: <24374@nixpkgs.nixlore.dev>
+Subject: Re: kdenlive stores absolute path to melt in configuration file
+Date: Mon, 25 Apr 2022 09:21:14 +0000
+Message-ID: <24489.c1108311227@nixpkgs.nixlore.dev>
+In-Reply-To: <24489@nixpkgs.nixlore.dev>
+References: <24489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24374#issuecomment-1108147671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24489#issuecomment-1108311227
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
