@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] zkg: init at 2.0.7
-Date: Thu, 21 Apr 2022 04:43:42 +0000
-Message-ID: <76589.closed.1650516222@nixpkgs.nixlore.dev>
-In-Reply-To: <76589@nixpkgs.nixlore.dev>
-References: <76589@nixpkgs.nixlore.dev>
+Subject: Re: CRAN packages have no description
+Date: Mon, 25 Apr 2022 07:00:07 +0000
+Message-ID: <76999.c1108148341@nixpkgs.nixlore.dev>
+In-Reply-To: <76999@nixpkgs.nixlore.dev>
+References: <76999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76589
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76999#issuecomment-1108148341
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
