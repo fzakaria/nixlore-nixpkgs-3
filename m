@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open Stage Control
-Date: Tue, 26 Apr 2022 18:44:14 +0000
-Message-ID: <79637.c1110132386@nixpkgs.nixlore.dev>
-In-Reply-To: <79637@nixpkgs.nixlore.dev>
-References: <79637@nixpkgs.nixlore.dev>
+Subject: Re: NixOS evaluation speed regression
+Date: Wed, 27 Apr 2022 20:24:27 +0000
+Message-ID: <79943.c1111446645@nixpkgs.nixlore.dev>
+In-Reply-To: <79943@nixpkgs.nixlore.dev>
+References: <79943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79637#issuecomment-1110132386
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79943#issuecomment-1111446645
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened a PR to add this package! See #170464
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
