@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphui: init at 1.1.1
-Date: Mon, 18 Apr 2022 18:16:07 +0000
-Message-ID: <78021.c1101624735@nixpkgs.nixlore.dev>
-In-Reply-To: <78021@nixpkgs.nixlore.dev>
-References: <78021@nixpkgs.nixlore.dev>
+Subject: Re: Installing any libcontainer related software (runc, podman, cri-o) bricks nixos-container
+Date: Wed, 27 Apr 2022 06:50:25 +0000
+Message-ID: <77925.c1110610794@nixpkgs.nixlore.dev>
+In-Reply-To: <77925@nixpkgs.nixlore.dev>
+References: <77925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78021#issuecomment-1101624735
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77925#issuecomment-1110610794
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I have touched up #87268 which fixes this. PTAL.
