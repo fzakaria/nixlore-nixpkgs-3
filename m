@@ -1,20 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Biber and BibLatex incompatibility
-Date: Sat, 23 Apr 2022 16:24:28 +0000
-Message-ID: <88067.c1107529740@nixpkgs.nixlore.dev>
-In-Reply-To: <88067@nixpkgs.nixlore.dev>
-References: <88067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: gobject-introspection: Support cross
+Date: Wed, 27 Apr 2022 19:24:13 +0000
+Message-ID: <88222.c1111393333@nixpkgs.nixlore.dev>
+In-Reply-To: <88222@nixpkgs.nixlore.dev>
+References: <88222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88067#issuecomment-1107529740
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88222#issuecomment-1111393333
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nerosnm Which version of nixpkgs are you using?
-What is the output of:
-```
-biber --version
-realpath `which latex`
-```
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
