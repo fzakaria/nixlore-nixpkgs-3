@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Documentation fix: installing-pxe.xml now has a bullet list
-Date: Thu, 28 Apr 2022 18:19:58 +0000
-Message-ID: <64254.closed.1651169998@nixpkgs.nixlore.dev>
-In-Reply-To: <64254@nixpkgs.nixlore.dev>
-References: <64254@nixpkgs.nixlore.dev>
+Subject: Re: pyspark fails: `SyntaxError: invalid syntax`
+Date: Thu, 28 Apr 2022 19:24:24 +0000
+Message-ID: <64358.c1112575118@nixpkgs.nixlore.dev>
+In-Reply-To: <64358@nixpkgs.nixlore.dev>
+References: <64358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64254
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64358#issuecomment-1112575118
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
