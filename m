@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: game dev tycoon doesn't work
-Date: Tue, 19 Apr 2022 02:03:53 +0000
-Message-ID: <33218.c1101919600@nixpkgs.nixlore.dev>
-In-Reply-To: <33218@nixpkgs.nixlore.dev>
-References: <33218@nixpkgs.nixlore.dev>
+Subject: Re: kdeconnect: Mounting phone's filesystem relies on `sshfs`
+Date: Thu, 28 Apr 2022 06:24:16 +0000
+Message-ID: <33442.c1111794533@nixpkgs.nixlore.dev>
+In-Reply-To: <33442@nixpkgs.nixlore.dev>
+References: <33442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33218#issuecomment-1101919600
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33442#issuecomment-1111794533
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure when this was fixed precisely, but I'm able to launch this fine with an nvidia card
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
