@@ -1,15 +1,15 @@
-From: "573" <573@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Show IP in login prompt (?)
-Date: Fri, 22 Apr 2022 16:36:17 +0000
-Message-ID: <63322.c1106681115@nixpkgs.nixlore.dev>
-In-Reply-To: <63322@nixpkgs.nixlore.dev>
-References: <63322@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs manual has an insane number of dependencies
+Date: Thu, 28 Apr 2022 19:24:23 +0000
+Message-ID: <63513.c1112575102@nixpkgs.nixlore.dev>
+In-Reply-To: <63513@nixpkgs.nixlore.dev>
+References: <63513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63322#issuecomment-1106681115
-X-GitHub-Login: 573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63513#issuecomment-1112575102
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I would prefer to have it as a NixOS option.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
