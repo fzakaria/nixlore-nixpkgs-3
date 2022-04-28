@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rutorrent: init at 3.10-beta
-Date: Sun, 17 Apr 2022 07:15:42 +0000
-Message-ID: <85613.c1100820508@nixpkgs.nixlore.dev>
-In-Reply-To: <85613@nixpkgs.nixlore.dev>
-References: <85613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github: add title 'Package request' to issue template
+Date: Thu, 28 Apr 2022 18:21:59 +0000
+Message-ID: <85887.c1112524699@nixpkgs.nixlore.dev>
+In-Reply-To: <85887@nixpkgs.nixlore.dev>
+References: <85887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85613#issuecomment-1100820508
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85887#issuecomment-1112524699
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Since this didn't get any more attention and since the comment describing they didn't see a need for it only got upvotes, I'm gonna close this.
+
+Please reopen the discussion if you still think this is valuable, but I also don't see a lot of value in this.
