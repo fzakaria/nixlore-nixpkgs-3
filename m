@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Current phantomjs2 not being linked with libQt5Core.so.5?
-Date: Fri, 25 Feb 2022 08:59:25 +0000
-Message-ID: <41680.closed.1645779565@nixpkgs.nixlore.dev>
-In-Reply-To: <41680@nixpkgs.nixlore.dev>
-References: <41680@nixpkgs.nixlore.dev>
+Subject: Re: rsparkling - h2o: rWrapper.override 'Couldn't resolve host name'
+Date: Thu, 28 Apr 2022 06:24:22 +0000
+Message-ID: <41879.c1111794600@nixpkgs.nixlore.dev>
+In-Reply-To: <41879@nixpkgs.nixlore.dev>
+References: <41879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41680
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41879#issuecomment-1111794600
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
