@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: USB sound card is not detected after updating 19.09 channel
-Date: Mon, 25 Apr 2022 18:28:06 +0000
-Message-ID: <73531.c1108901570@nixpkgs.nixlore.dev>
-In-Reply-To: <73531@nixpkgs.nixlore.dev>
-References: <73531@nixpkgs.nixlore.dev>
+Subject: Re: systemd-udev-settle.service is overused
+Date: Thu, 28 Apr 2022 08:38:38 +0000
+Message-ID: <73095.c1111906647@nixpkgs.nixlore.dev>
+In-Reply-To: <73095@nixpkgs.nixlore.dev>
+References: <73095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73531#issuecomment-1108901570
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73095#issuecomment-1111906647
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Triage: still relevant?
+We *could* handle this by having a NixOS option that disables `systemd-udev-settle.service` by default unless zfs or openvswitch are enabled.
