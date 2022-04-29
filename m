@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "pingiun" <pingiun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/system/boot/stage-1.nix: Add support for mounting files encrypted with luks
-Date: Thu, 14 Apr 2022 11:01:34 +0000
-Message-ID: <53600.closed.1649934094@nixpkgs.nixlore.dev>
-In-Reply-To: <53600@nixpkgs.nixlore.dev>
-References: <53600@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cyrus-imap
+Date: Fri, 29 Apr 2022 11:52:18 +0000
+Message-ID: <54012.c1113214142@nixpkgs.nixlore.dev>
+In-Reply-To: <54012@nixpkgs.nixlore.dev>
+References: <54012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53600
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54012#issuecomment-1113214142
+X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+i would also like to have this
