@@ -1,17 +1,43 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Improvements for FHS user chrootenv
-Date: Tue, 24 Aug 2021 02:58:15 +0000
-Message-ID: <16030.c904282653@nixpkgs.nixlore.dev>
-In-Reply-To: <16030@nixpkgs.nixlore.dev>
-References: <16030@nixpkgs.nixlore.dev>
+Subject: Re: firejail [Error: the sandbox is not setuid root]
+Date: Fri, 29 Apr 2022 13:47:10 +0000
+Message-ID: <15970.c1113331600@nixpkgs.nixlore.dev>
+In-Reply-To: <15970@nixpkgs.nixlore.dev>
+References: <15970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16030#issuecomment-904282653
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15970#issuecomment-1113331600
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> ```nix
+> let # syntax highlighting
+> security.setuidPrograms = [ "firejail" ];
+> ```
 
-https://discourse.nixos.org/t/hardcoded-opt-paths-in-binary-files/14661/4
+gives
+
+```
+error:
+       Failed assertions:
+       - The option definition `security.setuidPrograms' in `configuration.nix' no longer has any effect; please remove it.
+       Use security.wrappers instead
+```
+
+so now its just
+
+```nix
+{
+  programs.firejail.enable = true;
+```
+
+
+```
+$ which firejail
+/run/wrappers/bin/firejail
+
+$ stat $(which firejail)
+Access: (4511/-r-s--x--x)  Uid: (    0/    root)   Gid: (    0/    root)
+```
