@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Certain paths don't link if multi outputs are used
-Date: Fri, 29 Apr 2022 06:24:34 +0000
-Message-ID: <65325.c1112914922@nixpkgs.nixlore.dev>
-In-Reply-To: <65325@nixpkgs.nixlore.dev>
-References: <65325@nixpkgs.nixlore.dev>
+Subject: Re: Chicken scheme doesn't work out of the box
+Date: Fri, 29 Apr 2022 07:24:33 +0000
+Message-ID: <65270.c1112949894@nixpkgs.nixlore.dev>
+In-Reply-To: <65270@nixpkgs.nixlore.dev>
+References: <65270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65325#issuecomment-1112914922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65270#issuecomment-1112949894
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
