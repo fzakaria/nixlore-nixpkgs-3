@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable debug symbols for all packages
-Date: Tue, 01 Mar 2022 18:33:57 +0000
-Message-ID: <18530.c1055737670@nixpkgs.nixlore.dev>
-In-Reply-To: <18530@nixpkgs.nixlore.dev>
-References: <18530@nixpkgs.nixlore.dev>
+Subject: Re: Support declarative container options in imperative setup
+Date: Fri, 29 Apr 2022 07:24:13 +0000
+Message-ID: <18355.c1112949644@nixpkgs.nixlore.dev>
+In-Reply-To: <18355@nixpkgs.nixlore.dev>
+References: <18355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-1055737670
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18355#issuecomment-1112949644
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(C.F. #4344)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
