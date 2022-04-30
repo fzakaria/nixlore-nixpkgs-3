@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC fails because argument list created by nix is too long
-Date: Mon, 25 Apr 2022 16:31:42 +0000
-Message-ID: <41340.c1108791742@nixpkgs.nixlore.dev>
-In-Reply-To: <41340@nixpkgs.nixlore.dev>
-References: <41340@nixpkgs.nixlore.dev>
+Subject: Re: Request for Package: 'jdownloader'
+Date: Sat, 30 Apr 2022 23:24:27 +0000
+Message-ID: <41321.c1114071341@nixpkgs.nixlore.dev>
+In-Reply-To: <41321@nixpkgs.nixlore.dev>
+References: <41321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-1108791742
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41321#issuecomment-1114071341
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/rust-lld-execv-argument-list-too-long/18842/5
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
