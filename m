@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ship usual Python packages with QGIS
-Date: Sat, 30 Apr 2022 09:24:28 +0000
-Message-ID: <59842.c1113956532@nixpkgs.nixlore.dev>
-In-Reply-To: <59842@nixpkgs.nixlore.dev>
-References: <59842@nixpkgs.nixlore.dev>
+Subject: Re: generate-config.pl does not work well with boot.kernelPatches.extraConfig
+Date: Sat, 30 Apr 2022 23:24:07 +0000
+Message-ID: <59914.c1114071281@nixpkgs.nixlore.dev>
+In-Reply-To: <59914@nixpkgs.nixlore.dev>
+References: <59914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59842#issuecomment-1113956532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59914#issuecomment-1114071281
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
