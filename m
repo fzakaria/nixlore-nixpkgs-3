@@ -1,18 +1,17 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] stdenv: always pass --build, --host to configure
-Date: Sat, 30 Apr 2022 15:09:02 +0000
-Message-ID: <87909.c1114003882@nixpkgs.nixlore.dev>
+Date: Sat, 30 Apr 2022 16:43:22 +0000
+Message-ID: <87909.c1114017469@nixpkgs.nixlore.dev>
 In-Reply-To: <87909@nixpkgs.nixlore.dev>
 References: <87909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87909#issuecomment-1114003882
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87909#issuecomment-1114017469
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I've built release-small on aarch64. Everything builds, except:
+@Gaelan I think this is older autoconf getting in the way, see https://www.gnu.org/software/autoconf/manual/autoconf-2.69/html_node/Hosts-and-Cross_002dCompilation.html
 
-- Building `tarball` runs out of memory while evaluating Nixpkgs - I think this is an issue with my Hydra setup, not this patch
-- `qemu`, `qemu_kvm`, and `webkitgtk` all depend on `cdparanoia`, which fails. `cdparanoia` invokes `aarch64-unknown-linux-gnu-gcc`; weirdly, `gcc-wrapper` doesn't wrap that binary, so it tries to invoke unwrapped GCC, which can't find libraries.
+Try adding `autoreconfHook` to that package to regenerate `configure`, and then it might work. Or just force `configurePlatforms` to be `[]` in the native case.
