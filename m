@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/languagetool-http: added services.languageToolHttp option
-Date: Sat, 30 Apr 2022 11:29:18 +0000
-Message-ID: <84115.r958480476@nixpkgs.nixlore.dev>
-In-Reply-To: <84115@nixpkgs.nixlore.dev>
-References: <84115@nixpkgs.nixlore.dev>
+Subject: Re: fetchFromGitHub is not reproducible when export-subst is used
+Date: Sun, 01 May 2022 14:24:14 +0000
+Message-ID: <84312.c1114252221@nixpkgs.nixlore.dev>
+In-Reply-To: <84312@nixpkgs.nixlore.dev>
+References: <84312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84115#pullrequestreview-958480476
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84312#issuecomment-1114252221
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
