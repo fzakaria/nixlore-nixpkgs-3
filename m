@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyspark fails: `SyntaxError: invalid syntax`
-Date: Thu, 28 Apr 2022 19:24:24 +0000
-Message-ID: <64358.c1112575118@nixpkgs.nixlore.dev>
-In-Reply-To: <64358@nixpkgs.nixlore.dev>
-References: <64358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.timew-report: init at 1.0.2
+Date: Sun, 01 May 2022 23:05:18 +0000
+Message-ID: <64240.closed.1651446318@nixpkgs.nixlore.dev>
+In-Reply-To: <64240@nixpkgs.nixlore.dev>
+References: <64240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64358#issuecomment-1112575118
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64240
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
