@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srt: Fix wrong `srt.pc` include path
-Date: Tue, 02 Nov 2021 00:48:17 +0000
-Message-ID: <71669.c957004486@nixpkgs.nixlore.dev>
-In-Reply-To: <71669@nixpkgs.nixlore.dev>
-References: <71669@nixpkgs.nixlore.dev>
+Subject: Re: firefox-bin should support darwin
+Date: Sun, 01 May 2022 14:24:18 +0000
+Message-ID: <71689.c1114252242@nixpkgs.nixlore.dev>
+In-Reply-To: <71689@nixpkgs.nixlore.dev>
+References: <71689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71669#issuecomment-957004486
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71689#issuecomment-1114252242
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linking issue that collects such CMake path issues: #144170
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
