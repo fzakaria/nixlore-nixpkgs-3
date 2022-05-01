@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Curl fails with a connection error when running nixos-install
-Date: Sun, 01 May 2022 14:24:24 +0000
-Message-ID: <27581.c1114252270@nixpkgs.nixlore.dev>
-In-Reply-To: <27581@nixpkgs.nixlore.dev>
-References: <27581@nixpkgs.nixlore.dev>
+Subject: Re: Consider lld as linker on ELF (Linux)
+Date: Sun, 01 May 2022 15:54:46 +0000
+Message-ID: <27951.c1114270545@nixpkgs.nixlore.dev>
+In-Reply-To: <27951@nixpkgs.nixlore.dev>
+References: <27951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27581#issuecomment-1114252270
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27951#issuecomment-1114270545
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This can be done using the `linker` field of the platform config, which is also set by `useLLVM = true` and `pkgsLLVM`. I think we are done here!
