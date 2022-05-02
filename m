@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infinite recursion in Haskell overlays for some packages
-Date: Fri, 29 Apr 2022 04:24:15 +0000
-Message-ID: <83098.c1112863753@nixpkgs.nixlore.dev>
-In-Reply-To: <83098@nixpkgs.nixlore.dev>
-References: <83098@nixpkgs.nixlore.dev>
+Subject: Re: Use `systemd-run` for `nixos-container run` again
+Date: Mon, 02 May 2022 07:24:43 +0000
+Message-ID: <83432.c1114571606@nixpkgs.nixlore.dev>
+In-Reply-To: <83432@nixpkgs.nixlore.dev>
+References: <83432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83098#issuecomment-1112863753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83432#issuecomment-1114571606
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
