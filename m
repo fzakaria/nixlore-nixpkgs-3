@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS evaluation speed regression
-Date: Wed, 27 Apr 2022 20:24:27 +0000
-Message-ID: <79943.c1111446645@nixpkgs.nixlore.dev>
-In-Reply-To: <79943@nixpkgs.nixlore.dev>
-References: <79943@nixpkgs.nixlore.dev>
+Subject: Re: systemd: improve our downstream patch situation
+Date: Mon, 02 May 2022 17:24:42 +0000
+Message-ID: <80038.c1115148007@nixpkgs.nixlore.dev>
+In-Reply-To: <80038@nixpkgs.nixlore.dev>
+References: <80038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79943#issuecomment-1111446645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80038#issuecomment-1115148007
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
