@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rpc.statd runs as root - it shouldn't
-Date: Sat, 30 Apr 2022 23:24:15 +0000
-Message-ID: <63756.c1114071307@nixpkgs.nixlore.dev>
-In-Reply-To: <63756@nixpkgs.nixlore.dev>
-References: <63756@nixpkgs.nixlore.dev>
+Subject: Re: Cargo build without cargoSha256, use Cargo.lock instead
+Date: Mon, 02 May 2022 07:24:16 +0000
+Message-ID: <63653.c1114571259@nixpkgs.nixlore.dev>
+In-Reply-To: <63653@nixpkgs.nixlore.dev>
+References: <63653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63756#issuecomment-1114071307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63653#issuecomment-1114571259
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
