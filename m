@@ -1,22 +1,15 @@
-From: "pachiras" <pachiras@users.noreply.github.com>
+From: "NoraCodes" <NoraCodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SSL peer certificate or SSH remote key was not OK (60)
-Date: Thu, 28 Apr 2022 08:41:39 +0000
-Message-ID: <70939.c1111909526@nixpkgs.nixlore.dev>
+Date: Mon, 02 May 2022 16:50:06 +0000
+Message-ID: <70939.c1115115007@nixpkgs.nixlore.dev>
 In-Reply-To: <70939@nixpkgs.nixlore.dev>
 References: <70939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70939#issuecomment-1111909526
-X-GitHub-Login: pachiras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70939#issuecomment-1115115007
+X-GitHub-Login: NoraCodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just installed nix multiuser mode today.
-```bash
-$ nix --version
-nix (Nix) 2.8.0
-```
-And encountered this problem.
-
-@zot's solution solved the problem completely. Thanks!
+@xbreak given that people are encountering this again, perhaps we could reopen this bug, or open a new one as a regression ticket?
