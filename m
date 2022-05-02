@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system.autoUpgrade causes high cpu and memory load
-Date: Thu, 28 Apr 2022 07:24:22 +0000
-Message-ID: <77971.c1111840912@nixpkgs.nixlore.dev>
-In-Reply-To: <77971@nixpkgs.nixlore.dev>
-References: <77971@nixpkgs.nixlore.dev>
+Subject: Re: Document nixos/virtualisation/docker-image.nix
+Date: Mon, 02 May 2022 07:24:23 +0000
+Message-ID: <77816.c1114571348@nixpkgs.nixlore.dev>
+In-Reply-To: <77816@nixpkgs.nixlore.dev>
+References: <77816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77971#issuecomment-1111840912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77816#issuecomment-1114571348
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
