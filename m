@@ -1,22 +1,32 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild should use nix.* options when building nixpkgs
-Date: Mon, 25 Apr 2022 16:30:49 +0000
-Message-ID: <8160.c1108790900@nixpkgs.nixlore.dev>
-In-Reply-To: <8160@nixpkgs.nixlore.dev>
-References: <8160@nixpkgs.nixlore.dev>
+Subject: Re: Too slow downloads from cache
+Date: Wed, 04 May 2022 11:32:12 +0000
+Message-ID: <8502.c1117204199@nixpkgs.nixlore.dev>
+In-Reply-To: <8502@nixpkgs.nixlore.dev>
+References: <8502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8160#issuecomment-1108790900
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8502#issuecomment-1117204199
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in a flake only the config can be built like this `nix build '.#nixosConfigurations.vm.config.environment.etc."nix/nix.conf".source' --print-out-paths --no-link`
+50 KByte = 0.4 Mbit on a 50 Mbit downlink. vpn via madrid, spain. normally much faster
+probably just this one file. package is jre &rarr; openjdk-17.0.3+7
 
-so we can use that in addition to https://nixos.org/manual/nix/stable/command-ref/env-common.html?highlight=NIX_CONFIG#common-environment-variables
+```
+curl -O https://cache.nixos.org/nar/01vxcvf7l3dc1b0rny68zs8gviygfaiz0cgbqs831v15d20dzywi.nar.xz
 
-to do 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0  337M    0 1163k    0     0  74237      0  1:19:22  0:00:16  1:19:06 40456
+  0  337M    0 1347k    0     0  71694      0  1:22:11  0:00:19  1:21:52 51594
+  0  337M    0 1855k    0     0  63066      0  1:33:25  0:00:30  1:32:55 55141
+
+dig +short cache.nixos.org
+dualstack.v2.shared.global.fastly.net.
+151.101.134.217
 ```
-NIX_CONFIG=$(cat $(nix build '.#nixosConfigurations.vm.config.environment.etc."nix/nix.conf".source' --print-out-paths --no-link)) nix show-config
-```
+
+edit: download finished fast. just the start was slow
