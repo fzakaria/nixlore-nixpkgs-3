@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-container with user namespace enabled
-Date: Mon, 02 May 2022 07:24:42 +0000
-Message-ID: <57083.c1114571591@nixpkgs.nixlore.dev>
-In-Reply-To: <57083@nixpkgs.nixlore.dev>
-References: <57083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos: Add 'confinement' options to systemd.services
+Date: Wed, 04 May 2022 01:01:13 +0000
+Message-ID: <57519.c1116842252@nixpkgs.nixlore.dev>
+In-Reply-To: <57519@nixpkgs.nixlore.dev>
+References: <57519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57083#issuecomment-1114571591
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57519#issuecomment-1116842252
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-policy-regarding-systemd-confinement/18976/1
