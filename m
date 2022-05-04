@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MenuLibre
-Date: Thu, 28 Apr 2022 07:24:17 +0000
-Message-ID: <84652.c1111840831@nixpkgs.nixlore.dev>
-In-Reply-To: <84652@nixpkgs.nixlore.dev>
-References: <84652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] stdenv: support __structuredAttrs, opt-in per package
+Date: Wed, 04 May 2022 19:59:21 +0000
+Message-ID: <85042.c1117825146@nixpkgs.nixlore.dev>
+In-Reply-To: <85042@nixpkgs.nixlore.dev>
+References: <85042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84652#issuecomment-1111840831
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85042#issuecomment-1117825146
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I'm not aware of any blockers but at least the merge conflicts need to be solved
