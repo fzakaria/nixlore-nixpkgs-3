@@ -1,23 +1,35 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "karantan" <karantan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [replace] doesn't replace in rustBuildPackage
-Date: Thu, 24 Mar 2022 16:15:32 +0000
-Message-ID: <22177.c1077799682@nixpkgs.nixlore.dev>
-In-Reply-To: <22177@nixpkgs.nixlore.dev>
-References: <22177@nixpkgs.nixlore.dev>
+Subject: Re: NixOS EBS AMI has a default root filesystem size that's uncomfortably small
+Date: Thu, 05 May 2022 09:40:55 +0000
+Message-ID: <22211.c1118362326@nixpkgs.nixlore.dev>
+In-Reply-To: <22211@nixpkgs.nixlore.dev>
+References: <22211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22177#issuecomment-1077799682
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22211#issuecomment-1118362326
+X-GitHub-Login: karantan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-replace now crashes the build with a bad symlink
-```txt
-error: builder for '/nix/store/g5k2iq1gn2bw7c967dx2g6hjj2ahdil4-cargo-vendor-dir.drv' failed with exit code 1;
-       last 1 log lines:
-       > ln: failed to create symbolic link '/nix/store/dshpabbp5irzg2001fg5kj1spngb0260-cargo-vendor-dir/rnix-0.10.1/y4xbapipnj4vpp7b24srw43scnl5k62m-rnix-0.10.1': Permission denied
-       For full logs, run 'nix log /nix/store/g5k2iq1gn2bw7c967dx2g6hjj2ahdil4-cargo-vendor-dir.drv'.
-```
+Not sure if this is still relevant. I successfully increased disk size on NixOS 21.05 with the following commands:
 
-Full log is just the same line
+```
+$ nix-shell -p cloud-utils
+...
+
+[nix-shell:~]# lsblk
+NAME    MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+xvda    202:0    0  50G  0 disk 
+├─xvda1 202:1    0   1M  0 part 
+└─xvda2 202:2    0  35G  0 part /
+
+[nix-shell:~]# growpart /dev/xvda 2
+CHANGED: partition=2 start=4096 old: size=73396191 end=73400287 new: size=104853471 end=104857567
+
+[nix-shell:~]# resize2fs /dev/xvda2
+resize2fs 1.46.2 (28-Feb-2021)
+Filesystem at /dev/xvda2 is mounted on /; on-line resizing required
+old_desc_blocks = 5, new_desc_blocks = 7
+The filesystem on /dev/xvda2 is now 13106683 (4k) blocks long.
+```
