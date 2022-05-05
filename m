@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mathematica: build fails when sandbox is enabled
-Date: Fri, 29 Apr 2022 06:24:24 +0000
-Message-ID: <66123.c1112914837@nixpkgs.nixlore.dev>
-In-Reply-To: <66123@nixpkgs.nixlore.dev>
-References: <66123@nixpkgs.nixlore.dev>
+Subject: Re: sweethome3d impure? copied package don't work
+Date: Thu, 05 May 2022 19:15:31 +0000
+Message-ID: <66471.closed.1651778131@nixpkgs.nixlore.dev>
+In-Reply-To: <66471@nixpkgs.nixlore.dev>
+References: <66471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66123#issuecomment-1112914837
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66471
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
