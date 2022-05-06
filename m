@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS setuid wrapper prevent running sudo in user namespace
-Date: Fri, 25 Mar 2022 09:06:22 +0000
-Message-ID: <42117.c1078803860@nixpkgs.nixlore.dev>
-In-Reply-To: <42117@nixpkgs.nixlore.dev>
-References: <42117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: Log stage-{1,2} output to secondary consoles
+Date: Fri, 06 May 2022 03:21:50 +0000
+Message-ID: <42255.closed.1651807310@nixpkgs.nixlore.dev>
+In-Reply-To: <42255@nixpkgs.nixlore.dev>
+References: <42255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-1078803860
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42255
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is quite annoying, it's not explained anywhere that `unshare` basically doesn't work on NixOS due to these wrappers. At least this should be documented somewhere and the fix is: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-974194691
+Closed without merging.
