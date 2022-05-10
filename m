@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: VVVVVV
-Date: Wed, 04 May 2022 19:19:21 +0000
-Message-ID: <77519.c1117723295@nixpkgs.nixlore.dev>
-In-Reply-To: <77519@nixpkgs.nixlore.dev>
-References: <77519@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: snipe-it
+Date: Tue, 10 May 2022 14:57:21 +0000
+Message-ID: <77446.closed.1652194641@nixpkgs.nixlore.dev>
+In-Reply-To: <77446@nixpkgs.nixlore.dev>
+References: <77446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77519#issuecomment-1117723295
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77446
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still interested in this.
+Closed.
