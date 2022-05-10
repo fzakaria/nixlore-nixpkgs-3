@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Stdenv setup: Process dependencies before dependents
-Date: Tue, 19 Apr 2022 08:16:06 +0000
-Message-ID: <31414.c1102265685@nixpkgs.nixlore.dev>
-In-Reply-To: <31414@nixpkgs.nixlore.dev>
-References: <31414@nixpkgs.nixlore.dev>
+Subject: Re: Solve the libGL ABI problem
+Date: Tue, 10 May 2022 19:23:56 +0000
+Message-ID: <31189.c1122776384@nixpkgs.nixlore.dev>
+In-Reply-To: <31189@nixpkgs.nixlore.dev>
+References: <31189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31414#issuecomment-1102265685
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31189#issuecomment-1122776384
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/problems-with-using-packages-from-unstable/18999/10
