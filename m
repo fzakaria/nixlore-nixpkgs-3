@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ldeck" <ldeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dbus-daemon expects a user "pulse", but it does not exist
-Date: Fri, 29 Apr 2022 05:24:14 +0000
-Message-ID: <79220.c1112887623@nixpkgs.nixlore.dev>
-In-Reply-To: <79220@nixpkgs.nixlore.dev>
-References: <79220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add AWS cli session manager plugin v1.1.54.0
+Date: Wed, 11 May 2022 10:39:17 +0000
+Message-ID: <79195.c1123557159@nixpkgs.nixlore.dev>
+In-Reply-To: <79195@nixpkgs.nixlore.dev>
+References: <79195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79220#issuecomment-1112887623
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79195#issuecomment-1123557159
+X-GitHub-Login: ldeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+What's the status of this?
