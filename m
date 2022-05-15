@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyqt4 and pyqt5 can no longer be installed simultaneously
-Date: Sat, 05 Feb 2022 12:23:23 +0000
-Message-ID: <74974.closed.1644063803@nixpkgs.nixlore.dev>
-In-Reply-To: <74974@nixpkgs.nixlore.dev>
-References: <74974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] NEW Athame-zsh
+Date: Sun, 15 May 2022 13:54:17 +0000
+Message-ID: <74804.closed.1652622857@nixpkgs.nixlore.dev>
+In-Reply-To: <74804@nixpkgs.nixlore.dev>
+References: <74804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74974
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74804
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
