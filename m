@@ -1,15 +1,24 @@
-From: "linminhtoo" <linminhtoo@users.noreply.github.com>
+From: "Slabity" <Slabity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to package jupyter-contrib-nbextensions
-Date: Wed, 11 May 2022 18:19:08 +0000
-Message-ID: <72750.c1124143992@nixpkgs.nixlore.dev>
-In-Reply-To: <72750@nixpkgs.nixlore.dev>
-References: <72750@nixpkgs.nixlore.dev>
+Subject: Re: fsck and mount systemd units fail on multidevice bcachefs filesystem
+Date: Sun, 15 May 2022 04:42:21 +0000
+Message-ID: <72970.c1126858416@nixpkgs.nixlore.dev>
+In-Reply-To: <72970@nixpkgs.nixlore.dev>
+References: <72970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72750#issuecomment-1124143992
-X-GitHub-Login: linminhtoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72970#issuecomment-1126858416
+X-GitHub-Login: Slabity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any fixes ?
+Oddly I am actually still running into the original issue even on unstable. If I add the following:
+
+```nix
+    fileSystems."/data" = {
+      device = "/dev/nvme1n1p1:/dev/nvme2n1p1:/dev/md127p1";
+      fsType = "bcachefs";
+    };
+```
+
+Then systemd times out with `Timed out waiting for device /dev/nvme1n1p1:/dev/nvme2n1p1:/dev/md127p1` and then fails to boot.
