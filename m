@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: language package management tooling missing hashes
-Date: Sat, 30 Apr 2022 23:24:19 +0000
-Message-ID: <65275.c1114071320@nixpkgs.nixlore.dev>
-In-Reply-To: <65275@nixpkgs.nixlore.dev>
-References: <65275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egalaxtouch: init at 2.5.9321
+Date: Tue, 17 May 2022 14:07:24 +0000
+Message-ID: <65394.closed.1652796444@nixpkgs.nixlore.dev>
+In-Reply-To: <65394@nixpkgs.nixlore.dev>
+References: <65394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65275#issuecomment-1114071320
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65394
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
