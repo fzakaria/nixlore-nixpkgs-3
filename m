@@ -1,13 +1,13 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: VMWare Workstation
-Date: Mon, 09 May 2022 15:44:17 +0000
-Message-ID: <56814.closed.1652111057@nixpkgs.nixlore.dev>
-In-Reply-To: <56814@nixpkgs.nixlore.dev>
-References: <56814@nixpkgs.nixlore.dev>
+Subject: Re: setup hook of gobject-introspection in nativeBuildInputs does not run with strictDeps
+Date: Wed, 18 May 2022 18:41:58 +0000
+Message-ID: <56943.closed.1652899318@nixpkgs.nixlore.dev>
+In-Reply-To: <56943@nixpkgs.nixlore.dev>
+References: <56943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56814
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56943
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
