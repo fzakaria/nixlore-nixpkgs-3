@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use Software Heritage as a fallback download location
-Date: Sun, 01 May 2022 13:24:32 +0000
-Message-ID: <53653.c1114238358@nixpkgs.nixlore.dev>
-In-Reply-To: <53653@nixpkgs.nixlore.dev>
-References: <53653@nixpkgs.nixlore.dev>
+Subject: Re: findutils locate is installed by default
+Date: Thu, 19 May 2022 21:44:25 +0000
+Message-ID: <53925.closed.1652996665@nixpkgs.nixlore.dev>
+In-Reply-To: <53925@nixpkgs.nixlore.dev>
+References: <53925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53653#issuecomment-1114238358
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53925
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
