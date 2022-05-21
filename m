@@ -1,17 +1,15 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build fails with 8GB space on /tmp - No space left on device
-Date: Fri, 20 May 2022 16:34:01 +0000
-Message-ID: <54707.c1133103357@nixpkgs.nixlore.dev>
+Date: Sat, 21 May 2022 14:46:33 +0000
+Message-ID: <54707.c1133646200@nixpkgs.nixlore.dev>
 In-Reply-To: <54707@nixpkgs.nixlore.dev>
 References: <54707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54707#issuecomment-1133103357
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54707#issuecomment-1133646200
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensuring that `/nix/store` shares a filesystem with builds may be helpful for making things like reflink and `copy_file_range` work for speeding up certain builds a bit. It feels reasonable to keep Nix contained to `/nix`, anyhow.
-
-In my specific case, `/nix` is its own ZFS dataset. [@grahamc does likewise](https://grahamc.com/blog/nixos-on-zfs), which is likely to serve as inspiration for others. ZFS doesn't _currently_ implement any significant optimisations for same-dataset copies, but those are being actively worked on.
+there is a use case against "build nix stuff completely in `/nix/store`" (it already builds the chroot directory there to be able to hardlink single-file store contents): `/nix` on SSDs. Some builds chew through massive amounts of memory, and produce only comparatively tiny outputs (some browsers and such come to mind), but building them on an SSD seems unwise. And afaik the build outputs already get put into `/nix/store` directly (as-in they get put into the chroot directory, then moved or such idk). But I'm also ok with the current state as-is (but I have 24GiB RAM + 24 GiB swap)...
