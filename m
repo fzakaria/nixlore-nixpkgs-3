@@ -1,24 +1,15 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iOS building is broken
-Date: Wed, 04 May 2022 14:26:56 +0000
-Message-ID: <55917.c1117381449@nixpkgs.nixlore.dev>
-In-Reply-To: <55917@nixpkgs.nixlore.dev>
-References: <55917@nixpkgs.nixlore.dev>
+Subject: Re: Should Lektor be packaged as Python application?
+Date: Sun, 22 May 2022 20:42:15 +0000
+Message-ID: <55820.c1133973734@nixpkgs.nixlore.dev>
+In-Reply-To: <55820@nixpkgs.nixlore.dev>
+References: <55820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55917#issuecomment-1117381449
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55820#issuecomment-1133973734
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.4.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.6`
- - channels(raskolnikov): `"darwin, nixpkgs-22.05pre374749.abfd3117917"`
- - nixpkgs: `/Users/raskolnikov/.nix-defexpr/channels/nixpkgs`
-```
+Lektor should also not offer the option to install packages using pip (when installed through Nixpkgs) and its dependency on pip should be removed: https://github.com/lektor/lektor/blob/2fb9b252c579193843f5d9e31339474f16e1075f/lektor/packages.py#L86-L91
