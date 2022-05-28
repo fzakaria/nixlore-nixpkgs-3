@@ -1,37 +1,17 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "claes" <claes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Enabling persistent user instance systemd
-Date: Mon, 16 May 2022 17:05:57 +0000
-Message-ID: <3702.c1127919170@nixpkgs.nixlore.dev>
+Date: Sat, 28 May 2022 11:16:41 +0000
+Message-ID: <3702.c1140241042@nixpkgs.nixlore.dev>
 In-Reply-To: <3702@nixpkgs.nixlore.dev>
 References: <3702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3702#issuecomment-1127919170
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3702#issuecomment-1140241042
+X-GitHub-Login: claes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe something similar to ↓ would feel cleaner (no lingering processes, everything still under systemd’s control) / acceptable to some:
+> It shouldn’t be up to the user whether to enable lingering, it’s system/root policy. We can remove a lot of complexity if we only allow this from declarative user configs (aka just generate the linger directory and symlink it based on the config).
 
-```nix
-{
-  systemd.services.my-gnu-screen = let
-    me = "NorfairKing"; 
-    constantSessionName = "7260c3b2-2e3d-4b22-8f8b-ab87de790446";
-  in {
-    serviceConfig = {
-      User = me;
-      Type = "forking";
-      Restart = "always";
-    };
-    wantedBy = [ "multi-user.target" ];
-    script = ''
-      ${lib.optionalString (me == "root") "export SHELL=${config.users.defaultUserShell}"}
-      source ${config.system.build.setEnvironment}
-      cd "$HOME"
-      exec "$SHELL" --login -c "exec ${pkgs.screen}/bin/screen -S ${constantSessionName} -d -m"
-    '';    
-  };
-}
-```
+I think in logind's design it is the options KillUserProcesses, KillOnlyUsers and KillExcludeUsers which are system / root policy. A regular user is able to enable lingering for him/herself using loginctl enable-linger
