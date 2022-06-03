@@ -1,17 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Get rid of gnome2 package set
-Date: Fri, 03 Jun 2022 17:21:10 +0000
-Message-ID: <39976.c1146196160@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jun 2022 19:11:09 +0000
+Message-ID: <39976.c1146279871@nixpkgs.nixlore.dev>
 In-Reply-To: <39976@nixpkgs.nixlore.dev>
 References: <39976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39976#issuecomment-1146196160
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39976#issuecomment-1146279871
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went through the whole list and checked anything that was removed or didn't contain a reference to `{gtk2,GConf}`. Also updated some paths that were still relevant.
+With a few exceptions, yes. Note though that the list is incomplete, especially you are missing out on packages written using Gtk bindings (grep for gtk-sharp, gtkmm, etc. for these).
 
-Wouldn't surprise me if most of these packages were obsolete or don't really need them anymore.
+As much as I'd like to help with this, I'm still pretty burnt out after my (totally incomplete) libglade bulk removal. Therefore I won't do any mass removals until we have the proper infrastructure in place for doing them more easily. (I'm working on that part, but slowly and nothing to publicly show yet)
