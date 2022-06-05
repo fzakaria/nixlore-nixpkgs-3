@@ -1,15 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document nixos/virtualisation/docker-image.nix
-Date: Mon, 02 May 2022 07:24:23 +0000
-Message-ID: <77816.c1114571348@nixpkgs.nixlore.dev>
-In-Reply-To: <77816@nixpkgs.nixlore.dev>
-References: <77816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libguestfs: fix perl commands
+Date: Sun, 05 Jun 2022 04:41:44 +0000
+Message-ID: <77996.c1146740531@nixpkgs.nixlore.dev>
+In-Reply-To: <77996@nixpkgs.nixlore.dev>
+References: <77996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77816#issuecomment-1114571348
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77996#issuecomment-1146740531
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Seems `virt-list-partitions` or `virt-list-filesystems` have been replaced: https://libguestfs.org/virt-filesystems.1.html
+Is this PR still needed?
