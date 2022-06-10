@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden_rs: init at 1.8.0
-Date: Wed, 08 Jun 2022 13:39:47 +0000
-Message-ID: <55413.c1149929944@nixpkgs.nixlore.dev>
-In-Reply-To: <55413@nixpkgs.nixlore.dev>
-References: <55413@nixpkgs.nixlore.dev>
+Subject: Re: emacsclient does not work in Nix shells due to changed TMPDIR
+Date: Fri, 10 Jun 2022 18:22:35 +0000
+Message-ID: <55201.c1152623113@nixpkgs.nixlore.dev>
+In-Reply-To: <55201@nixpkgs.nixlore.dev>
+References: <55201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55413#issuecomment-1149929944
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55201#issuecomment-1152623113
+X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does the conversion also handle the case of the keys already being environment variables? If so that could also be mentioned here.
-
-I made this more explicit in PR https://github.com/NixOS/nixpkgs/pull/176903
+I see the issue is solved for nix-direnv, but did you ever find a workaround for nix-shell (and by extension `nix develop`) @Blaisorblade ?
