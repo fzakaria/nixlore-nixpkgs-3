@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: fix gtk wrapper
-Date: Fri, 03 Jun 2022 23:21:21 +0000
-Message-ID: <86960.c1146446474@nixpkgs.nixlore.dev>
-In-Reply-To: <86960@nixpkgs.nixlore.dev>
-References: <86960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashtop: init at 0.8.23
+Date: Fri, 17 Jun 2022 09:57:41 +0000
+Message-ID: <86673.closed.1655459861@nixpkgs.nixlore.dev>
+In-Reply-To: <86673@nixpkgs.nixlore.dev>
+References: <86673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86960#issuecomment-1146446474
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86673
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/some-lose-ends-for-sway-on-nixos-which-we-should-fix/17728/6
+Closed without merging.
