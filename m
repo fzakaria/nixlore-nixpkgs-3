@@ -1,36 +1,24 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "Creator54" <Creator54@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for Package: 'jdownloader'
-Date: Sat, 07 May 2022 14:14:56 +0000
-Message-ID: <41321.c1120217437@nixpkgs.nixlore.dev>
-In-Reply-To: <41321@nixpkgs.nixlore.dev>
-References: <41321@nixpkgs.nixlore.dev>
+Subject: Re: Zoom black video on NixOS
+Date: Sat, 18 Jun 2022 12:12:00 +0000
+Message-ID: <41203.c1159453956@nixpkgs.nixlore.dev>
+In-Reply-To: <41203@nixpkgs.nixlore.dev>
+References: <41203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41321#issuecomment-1120217437
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41203#issuecomment-1159453956
+X-GitHub-Login: Creator54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> command `java -jar JDownloader.jar` successfully launches it on nixos.
+same issue with zoom `5.10.6.3192` on
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.40-xanmod1, NixOS, 22.05 (Quokka), 22.05.915.9ff91ce2e4c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05.915.9ff91ce2e4c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-now jdownloader has access to your clipboard, screen, files, ...
-it's a security risk, as jdownloader is closed source, while being advertised as "open source"
-
-better security:
-[docker](https://nixos.wiki/wiki/Docker) + jdownloader + vnc webinterface = https://hub.docker.com/r/jlesage/jdownloader-2/
-
-> ```docker pull jlesage/jdownloader-2```
-> 
-> ```docker run -d --name=jdownloader-2 -p 5800:5800 -v /docker/appdata/jdownloader-2:/config:rw -v $HOME/Downloads/jd:/output:rw jlesage/jdownloader-2```
-> 
-> ```xdg-open http://localhost:5800/```
-
-shell: ```docker exec -it jdownloader-2 sh```
-
-i use `$HOME/Downloads/jd` so that jdownloader cannot see files in my `$HOME/Downloads`
-
-> vnc webinterface
-
-or use the official webinterface at [my.jdownloader.org](https://my.jdownloader.org/)
-you will need the [my jdownloader browser extension](https://my.jdownloader.org/apps/) to solve captchas
+then installed via flatpak, and it works :)
