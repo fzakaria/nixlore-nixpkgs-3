@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modprobe vboxsf breaks boot
-Date: Fri, 17 Jun 2022 13:14:46 +0000
-Message-ID: <58127.c1158860059@nixpkgs.nixlore.dev>
-In-Reply-To: <58127@nixpkgs.nixlore.dev>
-References: <58127@nixpkgs.nixlore.dev>
+Subject: Re: package request: gamehub
+Date: Sun, 19 Jun 2022 09:52:02 +0000
+Message-ID: <58189.closed.1655632322@nixpkgs.nixlore.dev>
+In-Reply-To: <58189@nixpkgs.nixlore.dev>
+References: <58189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58127#issuecomment-1158860059
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58189
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/virtualbox-modprobe-error-could-not-insert-vboxsf-no-such-device/19810/2
+Closed.
