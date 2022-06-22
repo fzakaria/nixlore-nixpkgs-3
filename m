@@ -1,15 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Decide on a single vim plugin infrastructure
-Date: Wed, 15 Jun 2022 21:28:27 +0000
-Message-ID: <56338.c1156963588@nixpkgs.nixlore.dev>
-In-Reply-To: <56338@nixpkgs.nixlore.dev>
-References: <56338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [wip] Statically built Nix
+Date: Wed, 22 Jun 2022 15:37:25 +0000
+Message-ID: <56281.c1163273761@nixpkgs.nixlore.dev>
+In-Reply-To: <56281@nixpkgs.nixlore.dev>
+References: <56281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56338#issuecomment-1156963588
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56281#issuecomment-1163273761
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've deprecated pathogen in https://github.com/NixOS/nixpkgs/pull/154814 because it brings nothing that I know of compared to vim packaging system. I would like to remove the rest as well. Well-designed plugins should not need plugin manager customizations to shave off 2ms. More advanced frameworks can live in flakes as for instance https://github.com/vi-tality/neovitality
+The link above is dead now, it takes you to the nix docs.
+Instead use:
+- x86_64: https://hydra.nixos.org/job/nix/maintenance-2.9/buildStatic.x86_64-linux/latest/download/1
+- aarch64: https://hydra.nixos.org/job/nix/maintenance-2.9/buildStatic.aarch64-linux/latest/download/1
+
+To view all static builds you can start at https://hydra.nixos.org/jobset/nix/maintenance-2.9#tabs-jobs and search for "buildStatic"
