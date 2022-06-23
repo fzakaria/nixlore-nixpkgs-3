@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ccie18643" <ccie18643@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building python3Packages.protobuf3_2 on OS X fails due to string include
-Date: Mon, 01 Nov 2021 11:59:01 +0000
-Message-ID: <26531.c956171873@nixpkgs.nixlore.dev>
-In-Reply-To: <26531@nixpkgs.nixlore.dev>
-References: <26531@nixpkgs.nixlore.dev>
+Subject: Re: Use fallback mechanism in GRUB to automatically recover unbootable system
+Date: Thu, 23 Jun 2022 17:55:20 +0000
+Message-ID: <26332.c1164706273@nixpkgs.nixlore.dev>
+In-Reply-To: <26332@nixpkgs.nixlore.dev>
+References: <26332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26531#issuecomment-956171873
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26332#issuecomment-1164706273
+X-GitHub-Login: ccie18643
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/tensorflow-on-20-09-mac/11931/5
+This is still relevant.
