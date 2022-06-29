@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ibus no longer works in firefox or chromium with gnome 3.28
-Date: Sun, 26 Jun 2022 14:51:04 +0000
-Message-ID: <37853.closed.1656255064@nixpkgs.nixlore.dev>
-In-Reply-To: <37853@nixpkgs.nixlore.dev>
-References: <37853@nixpkgs.nixlore.dev>
+Subject: Re: Packaging up libpostal
+Date: Wed, 29 Jun 2022 20:06:18 +0000
+Message-ID: <38024.c1170444412@nixpkgs.nixlore.dev>
+In-Reply-To: <38024@nixpkgs.nixlore.dev>
+References: <38024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37853
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38024#issuecomment-1170444412
+X-GitHub-Login: MasseGuillaume
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/pull/179613
