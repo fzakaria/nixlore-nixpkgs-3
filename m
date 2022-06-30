@@ -1,28 +1,15 @@
-From: "sigprof" <sigprof@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus-font: enable characters variants switching
-Date: Mon, 20 Jun 2022 08:01:56 +0000
-Message-ID: <63724.c1160106931@nixpkgs.nixlore.dev>
-In-Reply-To: <63724@nixpkgs.nixlore.dev>
-References: <63724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openhab: init at 2.5.9 and NixOS module [WIP]
+Date: Thu, 30 Jun 2022 13:47:30 +0000
+Message-ID: <63814.c1171242190@nixpkgs.nixlore.dev>
+In-Reply-To: <63814@nixpkgs.nixlore.dev>
+References: <63814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63724#issuecomment-1160106931
-X-GitHub-Login: sigprof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63814#issuecomment-1171242190
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the override in the [comment above](https://github.com/NixOS/nixpkgs/pull/63724#issuecomment-706126143) is subtly incorrect — it replaces the value of `patches` completely, but the current version of the `terminus_font` package actually has a patch inside, and that patch gets removed by the override.
-
-The correct override should use `(old.patches or [])` to make sure that any Nixpkgs-provided patches are still applied:
-```nix
-self: super:
-{
-  terminus_font = super.terminus_font.overrideAttrs (old: {
-      patches = (old.patches or []) ++ [
-        "alt/ll2.diff"
-	"alt/td1.diff"
-      ];
-    });
-}
-```
+I do apologize to everyone who's been waiting for this. I'm currently flakyfying this so people can get started on it. I've been using openHAB since way before this draft PR - it's great!
