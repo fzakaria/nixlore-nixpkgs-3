@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] faust: 2.5.23 -> 2.20.2
-Date: Mon, 04 Jul 2022 01:41:01 +0000
-Message-ID: <78613.rc912571372@nixpkgs.nixlore.dev>
-In-Reply-To: <78613.patch.a6ccae1135da@nixpkgs.nixlore.dev>
-References: <78613@nixpkgs.nixlore.dev> <78613.patch.a6ccae1135da@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jul 2022 13:00:01 +0000
+Message-ID: <78613.rc912981362@nixpkgs.nixlore.dev>
+In-Reply-To: <78613.rc912571372@nixpkgs.nixlore.dev>
+References: <78613@nixpkgs.nixlore.dev> <78613.rc912571372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78613#discussion_r912571372
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78613#discussion_r912981362
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cmakeFlags = ''
 > +      -C ../backends/all.cmake -C  ../targets/all.cmake ..
 
-were the trailing `..` added on purpose?
-
-https://github.com/NixOS/nixpkgs/pull/180067
+I just tested without them, and all seems fine, so I guess they weren't on purpose.
