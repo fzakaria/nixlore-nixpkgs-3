@@ -1,13 +1,13 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github: add title 'Package request' to issue template
-Date: Thu, 28 Apr 2022 18:21:59 +0000
-Message-ID: <85887.closed.1651170119@nixpkgs.nixlore.dev>
-In-Reply-To: <85887@nixpkgs.nixlore.dev>
-References: <85887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dropbox: new module
+Date: Tue, 05 Jul 2022 22:11:47 +0000
+Message-ID: <85699.closed.1657059107@nixpkgs.nixlore.dev>
+In-Reply-To: <85699@nixpkgs.nixlore.dev>
+References: <85699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85887
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85699
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
