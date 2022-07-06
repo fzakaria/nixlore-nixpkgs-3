@@ -1,15 +1,15 @@
-From: "a-berg" <a-berg@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin fails to build due to broken curl
-Date: Sun, 19 Jun 2022 16:54:45 +0000
-Message-ID: <58210.c1159775085@nixpkgs.nixlore.dev>
-In-Reply-To: <58210@nixpkgs.nixlore.dev>
-References: <58210@nixpkgs.nixlore.dev>
+Subject: Re: /etc/ethertypes missing
+Date: Wed, 06 Jul 2022 21:40:27 +0000
+Message-ID: <58200.c1176777690@nixpkgs.nixlore.dev>
+In-Reply-To: <58200@nixpkgs.nixlore.dev>
+References: <58200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58210#issuecomment-1159775085
-X-GitHub-Login: a-berg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58200#issuecomment-1176777690
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having this exact same problem for version 11.0.13, anyone?
+Why does this add `iptables` to my system path? I don't see how that's related
