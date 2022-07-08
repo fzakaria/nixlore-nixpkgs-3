@@ -1,15 +1,19 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
-Date: Fri, 03 Jun 2022 00:11:29 +0000
-Message-ID: <59211.c1145461988@nixpkgs.nixlore.dev>
-In-Reply-To: <59211@nixpkgs.nixlore.dev>
-References: <59211@nixpkgs.nixlore.dev>
+Subject: Re: More GDM Pam configuration
+Date: Fri, 08 Jul 2022 04:16:26 +0000
+Message-ID: <59477.c1178529116@nixpkgs.nixlore.dev>
+In-Reply-To: <59477@nixpkgs.nixlore.dev>
+References: <59477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#issuecomment-1145461988
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59477#issuecomment-1178529116
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for this big noise ... will re-open a new one
+> @worldofpeace I've got fingerprint enrollment set up (via `fprintd-enroll`) but I'm not seeing any mention of fingerprint in Gnome ([users panel](https://i0.wp.com/itsfoss.com/wp-content/uploads/2021/02/enable-fingerprint-ubuntu.png?resize=800%2C607&ssl=1)).
+> 
+> Is this related?
+
+I have this issue too. Did you end up making a new issue?
