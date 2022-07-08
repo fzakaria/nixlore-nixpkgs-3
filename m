@@ -1,27 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust: 2.5.23 -> 2.20.2
-Date: Mon, 04 Jul 2022 13:00:01 +0000
-Message-ID: <78613.rc912981362@nixpkgs.nixlore.dev>
-In-Reply-To: <78613.rc912571372@nixpkgs.nixlore.dev>
-References: <78613@nixpkgs.nixlore.dev> <78613.rc912571372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.vim-instant-markdown: init at 2019-09-06
+Date: Fri, 08 Jul 2022 15:42:41 +0000
+Message-ID: <78579.c1179130170@nixpkgs.nixlore.dev>
+In-Reply-To: <78579@nixpkgs.nixlore.dev>
+References: <78579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78613#discussion_r912981362
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78579#issuecomment-1179130170
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
-> @@ -50,50 +55,20 @@ let
-> [...]
-> 
-> -    postPatch = ''
-> -      # fix build with llvm 5.0.2 by adding it to the list of known versions
-> -      # TODO: check if still needed on next update
-> -      substituteInPlace compiler/Makefile.unix \
-> -        --replace "5.0.0 5.0.1" "5.0.0 5.0.1 5.0.2"
-> +    cmakeFlags = ''
-> +      -C ../backends/all.cmake -C  ../targets/all.cmake ..
-
-I just tested without them, and all seems fine, so I guess they weren't on purpose.
+feel free to reopen when rebasing/updating the PR
