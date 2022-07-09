@@ -1,24 +1,21 @@
-From: "Creator54" <Creator54@users.noreply.github.com>
+From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zoom black video on NixOS
-Date: Sat, 18 Jun 2022 12:12:00 +0000
-Message-ID: <41203.c1159453956@nixpkgs.nixlore.dev>
-In-Reply-To: <41203@nixpkgs.nixlore.dev>
-References: <41203@nixpkgs.nixlore.dev>
+Subject: Re: GCC fails because argument list created by nix is too long
+Date: Sat, 09 Jul 2022 06:40:17 +0000
+Message-ID: <41340.c1179490624@nixpkgs.nixlore.dev>
+In-Reply-To: <41340@nixpkgs.nixlore.dev>
+References: <41340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41203#issuecomment-1159453956
-X-GitHub-Login: Creator54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-1179490624
+X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same issue with zoom `5.10.6.3192` on
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.40-xanmod1, NixOS, 22.05 (Quokka), 22.05.915.9ff91ce2e4c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05.915.9ff91ce2e4c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+I'm getting this issue when i run shake in `nix-shell` but not in `nix-shell --pure`. 
 
-then installed via flatpak, and it works :)
+I'm using https://github.com/tweag/haskell-stack-nix-example to build our build system, which is written in shake. And then running shake after that. I can't share the project because it isn't public.
+
+On mac `nix-shell --pure` won't work because there some dependencies are missing in nixpkgs.
+
+Can we somehow only pass the needed `-L` path flags to `gcc`?
