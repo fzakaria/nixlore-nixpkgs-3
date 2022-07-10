@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `buildOcaml` in `nix-shell` results in error about mkdir
-Date: Sun, 20 Mar 2022 10:28:50 +0000
-Message-ID: <51658.closed.1647772130@nixpkgs.nixlore.dev>
-In-Reply-To: <51658@nixpkgs.nixlore.dev>
-References: <51658@nixpkgs.nixlore.dev>
+Subject: Re: nixos: Decide and document scope of configuration
+Date: Sun, 10 Jul 2022 01:22:04 +0000
+Message-ID: <51630.c1179633437@nixpkgs.nixlore.dev>
+In-Reply-To: <51630@nixpkgs.nixlore.dev>
+References: <51630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51658
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51630#issuecomment-1179633437
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+rm stale
