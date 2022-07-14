@@ -1,15 +1,15 @@
-From: "0009-0009-1013-986X" <0009-0009-1013-986X@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PowerShell: init at 6.0.2
-Date: Mon, 11 Jul 2022 01:13:24 +0000
-Message-ID: <41242.c1179852323@nixpkgs.nixlore.dev>
-In-Reply-To: <41242@nixpkgs.nixlore.dev>
-References: <41242@nixpkgs.nixlore.dev>
+Subject: Re: Unable to install GOG games
+Date: Thu, 14 Jul 2022 10:18:56 +0000
+Message-ID: <41364.c1184265174@nixpkgs.nixlore.dev>
+In-Reply-To: <41364@nixpkgs.nixlore.dev>
+References: <41364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41242#issuecomment-1179852323
-X-GitHub-Login: 0009-0009-1013-986X
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41364#issuecomment-1184265174
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does support for macOS exist yet?
+@MohammadAlsayed49 https://search.nixos.org/packages?channel=22.05&show=steam-run&from=0&size=50&sort=relevance&type=packages&query=steam-run
