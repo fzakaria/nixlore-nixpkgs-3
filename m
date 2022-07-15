@@ -1,21 +1,19 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS for Pentesting Overview
-Date: Thu, 14 Jul 2022 17:49:02 +0000
-Message-ID: <81418.c1184733272@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jul 2022 12:57:54 +0000
+Message-ID: <81418.c1185520167@nixpkgs.nixlore.dev>
 In-Reply-To: <81418@nixpkgs.nixlore.dev>
 References: <81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-1184733272
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-1185520167
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone please add https://github.com/epi052/feroxbuster to the list here ? 
+We have over 200 new tools which are not on the initial [list](https://github.com/NixOS/nixpkgs/issues/81418#issue-573452170). 
 
-It is a fuzzing tool written in Rust.
+From my point of view it doesn't make sense to start listing tools in retrospective.
 
-It is already packaged in NixOS 22.05 : https://search.nixos.org/packages?channel=unstable&show=feroxbuster&from=0&size=50&sort=relevance&type=packages&query=feroxbuster
-
-I will also make a PR in [AreWeHackersYet](https://github.com/JJJollyjim/arewehackersyet) so that it gets added to the list.
+I'm tracking the available tools at https://fabaff.github.io/nix-security-box/ and t try to keep the list up-to-date.
