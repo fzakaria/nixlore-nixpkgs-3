@@ -1,19 +1,22 @@
-From: "senorsmile" <senorsmile@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki: upgrade to latest release
-Date: Fri, 13 May 2022 22:37:58 +0000
-Message-ID: <78449.c1126556528@nixpkgs.nixlore.dev>
-In-Reply-To: <78449@nixpkgs.nixlore.dev>
-References: <78449@nixpkgs.nixlore.dev>
+Subject: Re: Declarative printer configuration fails if printer unavailable
+Date: Tue, 19 Jul 2022 20:52:26 +0000
+Message-ID: <78535.c1189539068@nixpkgs.nixlore.dev>
+In-Reply-To: <78535@nixpkgs.nixlore.dev>
+References: <78535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78449#issuecomment-1126556528
-X-GitHub-Login: senorsmile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78535#issuecomment-1189539068
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For some reason, `anki-bin` is broken for me, so I use the flatpak version. It's interesting to hear that is not the case for everyone - this is the first time I encountered 'works fine on my machine' type of problem on NixOS.
+@snicket2100 Please excuse the enormous delay. The difference between my and your config is indeed that I do not have any IPP Everywhere printer, and your diagnosis seems right hat IPP everywhere printers cannot rebuild when they are offline.
 
-This could be due to the version and whether or not you're using xorg vs wayland.  See my comment regarding issues with anki-bin: https://github.com/ankitects/anki/issues/1767#issuecomment-1126555752
+From the current manpage of the `lpadmin -m` [option](https://www.cups.org/doc/man-lpadmin.html):
+```
+Sets a standard PPD file for the printer from the model directory or using one of the driver interfaces. Use the -m option with the lpinfo(8) command to get a list of supported models. The model "raw" clears any existing PPD file and the model "everywhere" queries the printer referred to by the specified IPP device-uri. Note: Models other than "everywhere" are deprecated and will not be supported in a future version of CUPS.
+```
 
-In short, anki-bin works fine from the 21.11 channel, but doesn't from unstable when using sway.
+The “queries the printer referred to by the specified IPP device-uri” specifically sounds like what you have experienced back then already. As the following deprecation note sounds quite concerning and might threaten the NixOS declarative printer configuration, I wanted to ask where you went from there and whether you found a solution that we might are able to integrate for whenever that deprecation notice actually becomes reality.
