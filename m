@@ -1,34 +1,17 @@
-From: "naufik" <naufik@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plymouth does not show password prompt with encrypted root
-Date: Wed, 22 Jun 2022 14:03:00 +0000
-Message-ID: <26722.c1163141138@nixpkgs.nixlore.dev>
-In-Reply-To: <26722@nixpkgs.nixlore.dev>
-References: <26722@nixpkgs.nixlore.dev>
+Subject: Re: KDE/Plasma: support spellchecking / dictionaries
+Date: Tue, 19 Jul 2022 20:15:20 +0000
+Message-ID: <26654.c1189509481@nixpkgs.nixlore.dev>
+In-Reply-To: <26654@nixpkgs.nixlore.dev>
+References: <26654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26722#issuecomment-1163141138
-X-GitHub-Login: naufik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26654#issuecomment-1189509481
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 22.05, I managed to have a minimal nixos-branded plymouth password prompt using the following config:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```nix
-{config, pkgs, lib, ...}:
-{
-  # ...
-  boot.plymouth = {
-    enable = true;
-    theme = "breeze";
-  };
-
-  boot.initrd.systemd.enable = true;
-}
-```
-
-The text "Starting Plymouth" appears beforehand, and afterwards a graphical prompt appears.
-
-According to the [documentation](https://search.nixos.org/options?channel=22.05&show=boot.plymouth.themePackages&from=0&size=50&sort=relevance&type=packages&query=boot.plymouth) for `boot.plymouth.themePackages` a package is only specified by default for theme "breeze".
-
-I got the same result from testing the code [above](https://github.com/NixOS/nixpkgs/issues/26722#issuecomment-1147735675), getting a text prompt after "Starting Plymouth". So potentially it's the default theme `"bgrt"` not including a graphical prompt.
+https://discourse.nixos.org/t/how-to-activate-spellcheck-in-kde-plasma-and-kate/20450/2
