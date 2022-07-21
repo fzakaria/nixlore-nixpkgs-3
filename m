@@ -1,35 +1,15 @@
-From: "ranfdev" <ranfdev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support declarative container options in imperative setup
-Date: Sun, 15 May 2022 07:51:57 +0000
-Message-ID: <18355.c1126880523@nixpkgs.nixlore.dev>
-In-Reply-To: <18355@nixpkgs.nixlore.dev>
-References: <18355@nixpkgs.nixlore.dev>
+Subject: Re: xalan-c: executable not added to PATH
+Date: Thu, 21 Jul 2022 22:52:35 +0000
+Message-ID: <18300.c1192008358@nixpkgs.nixlore.dev>
+In-Reply-To: <18300@nixpkgs.nixlore.dev>
+References: <18300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18355#issuecomment-1126880523
-X-GitHub-Login: ranfdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18300#issuecomment-1192008358
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's worth taking a look at [microvm](https://github.com/astro/microvm.nix), which is setting up vm options as nixos modules:
-
-```nix
-outputs = { self, nixpkgs, microvm }: {
-    # Example nixosConfigurations entry
-    nixosConfigurations.my-microvm = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      modules = [
-        # Include the microvm module
-        microvm.nixosModules.microvm
-        # Add more modules here
-        {
-          networking.hostName = "my-microvm";
-          microvm.hypervisor = "cloud-hypervisor";
-        }
-      ];
-    };
-  };
-```
-
-It should be possible to create a module defining container options, to be put _inside_ the container definition, as microvm is doing
+fixed in 2e0dfb49f7a973e8701e00c88c4e97340fa6c623
