@@ -1,15 +1,18 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Heliumrich" <Heliumrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warsaw-bin: init at 2.21.1.13
-Date: Tue, 05 Jul 2022 22:10:41 +0000
-Message-ID: <76636.closed.1657059041@nixpkgs.nixlore.dev>
-In-Reply-To: <76636@nixpkgs.nixlore.dev>
-References: <76636@nixpkgs.nixlore.dev>
+Subject: Re: Can't install a new KDE theme
+Date: Fri, 22 Jul 2022 21:50:24 +0000
+Message-ID: <76615.c1192957421@nixpkgs.nixlore.dev>
+In-Reply-To: <76615@nixpkgs.nixlore.dev>
+References: <76615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76636
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76615#issuecomment-1192957421
+X-GitHub-Login: Heliumrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I still get 
+`Erreur : l'installation de /home/niels/Téléchargements/KDE/kde-store-archives/global-theme/catppuccin.tar.gz a échoué : Impossible d'installer la dépendance : « kns://colorschemes.knsrc/api.kde-look.org/1690362 »`
+same in terminal or in global theme settings. 
+on NixOS unstable
