@@ -1,15 +1,23 @@
-From: "burdiyan" <burdiyan@users.noreply.github.com>
+From: "maxhaiduk" <maxhaiduk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC has unwanted flags
-Date: Thu, 24 Mar 2022 11:31:54 +0000
-Message-ID: <18995.c1077528305@nixpkgs.nixlore.dev>
-In-Reply-To: <18995@nixpkgs.nixlore.dev>
-References: <18995@nixpkgs.nixlore.dev>
+Subject: Re: Slack URL handler
+Date: Mon, 25 Jul 2022 11:53:45 +0000
+Message-ID: <18791.c1193952677@nixpkgs.nixlore.dev>
+In-Reply-To: <18791@nixpkgs.nixlore.dev>
+References: <18791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-1077528305
-X-GitHub-Login: burdiyan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18791#issuecomment-1193952677
+X-GitHub-Login: maxhaiduk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got hit by that too in 2022. So apparently it's not fixed. Been using gcc in a Nix shell, and couldn't perform debug on tests in Go because of the fortify flag.
+The only workaround that helped me to log in to desktop slack on Manjaro Linux is: 
+1. Add an argument logging to the xdg-open script
+Paste it after the shebang of the script `which xdg-open`
+`echo $1 > /some-log-file`
+3. Press the button **Sign in to Slack** in the desktop app
+4. Choose your workspace and press xdg-open
+5. Go to the `some-log-file` and copy the URL
+6. Run in the terminal
+`xdg-open slack://TRB94HEAU/magic-login...`
