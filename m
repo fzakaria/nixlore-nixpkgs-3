@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use `systemd-run` for `nixos-container run` again
-Date: Mon, 02 May 2022 07:24:43 +0000
-Message-ID: <83432.c1114571606@nixpkgs.nixlore.dev>
-In-Reply-To: <83432@nixpkgs.nixlore.dev>
-References: <83432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.opensimplex: init at 2.0
+Date: Sun, 31 Jul 2022 14:07:40 +0000
+Message-ID: <83387.c1200432497@nixpkgs.nixlore.dev>
+In-Reply-To: <83387@nixpkgs.nixlore.dev>
+References: <83387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83432#issuecomment-1114571606
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83387#issuecomment-1200432497
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closing stale PR as opensimplex is now available in nixpkgs :)
