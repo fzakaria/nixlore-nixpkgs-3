@@ -1,17 +1,15 @@
 From: "willbush" <willbush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add installed tests
-Date: Sun, 31 Jul 2022 23:05:26 +0000
-Message-ID: <34987.c1200520284@nixpkgs.nixlore.dev>
+Date: Mon, 01 Aug 2022 05:58:50 +0000
+Message-ID: <34987.c1200744475@nixpkgs.nixlore.dev>
 In-Reply-To: <34987@nixpkgs.nixlore.dev>
 References: <34987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34987#issuecomment-1200520284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34987#issuecomment-1200744475
 X-GitHub-Login: willbush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Took a while to get over the learning curve, but I think json-glib PR is inline with how others were done.
-
-I noticed that graphene and json-glib tests execute very fast. I was wondering why a VM has to be spun up for them? Is it because we don't know how they modify their environment?
+@jtojnar I noticed that gtksourceview5 runs [meson test](https://github.com/NixOS/nixpkgs/blob/7b9be38c7250b22d829ab6effdee90d5e40c6e5c/pkgs/development/libraries/gtksourceview/5.x.nix#L85) in the checkPase. Would installed tests still be desired?
