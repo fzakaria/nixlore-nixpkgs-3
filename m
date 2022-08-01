@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: pptp in NetworkManager requires kernel module nf_conntrack_pptp, which is not present by default
-Date: Thu, 23 Jun 2022 07:21:28 +0000
-Message-ID: <30756.c1164046454@nixpkgs.nixlore.dev>
-In-Reply-To: <30756@nixpkgs.nixlore.dev>
-References: <30756@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage: found duplicate version of package
+Date: Mon, 01 Aug 2022 22:40:11 +0000
+Message-ID: <30742.c1201803905@nixpkgs.nixlore.dev>
+In-Reply-To: <30742@nixpkgs.nixlore.dev>
+References: <30742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30756#issuecomment-1164046454
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30742#issuecomment-1201803905
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Can we get rid of broken `cargo vendor` for the purpose of `buildRustPackage`?
 
-https://discourse.nixos.org/t/connect-to-a-vpn-over-pptp/13299/3
+We could reconstruct repository at `$HOME/.cargo` instead of `./vendor` directory (akin to `$HOME/.m2` is reconstructed for java projects, which lack any `maven vendor`).
