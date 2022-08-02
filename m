@@ -1,15 +1,15 @@
-From: "chaoflow" <chaoflow@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC 55 - Remove inactive Nixpkgs committers
-Date: Fri, 17 Jun 2022 10:38:08 +0000
-Message-ID: <88867.c1158742143@nixpkgs.nixlore.dev>
-In-Reply-To: <88867@nixpkgs.nixlore.dev>
-References: <88867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: Extend test with site-packages import
+Date: Tue, 02 Aug 2022 07:38:35 +0000
+Message-ID: <88970.closed.1659425915@nixpkgs.nixlore.dev>
+In-Reply-To: <88970@nixpkgs.nixlore.dev>
+References: <88970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88867#issuecomment-1158742143
-X-GitHub-Login: chaoflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88970
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar I got notified when at-mentioned here. Maybe this is the right place to provide further information, if any. Though for me it's pretty clear.
+Closed without merging.
