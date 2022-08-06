@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "lihop" <lihop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: split the (mostly empty) runtime dependencies of static builds into a separate output
-Date: Tue, 26 Jul 2022 02:56:07 +0000
-Message-ID: <87879.closed.1658804167@nixpkgs.nixlore.dev>
-In-Reply-To: <87879@nixpkgs.nixlore.dev>
-References: <87879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: add mono support
+Date: Sat, 06 Aug 2022 10:45:07 +0000
+Message-ID: <88006.c1207192681@nixpkgs.nixlore.dev>
+In-Reply-To: <88006@nixpkgs.nixlore.dev>
+References: <88006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87879
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88006#issuecomment-1207192681
+X-GitHub-Login: lihop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed in favor of https://github.com/NixOS/nixpkgs/pull/177578.
