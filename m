@@ -1,15 +1,16 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xterm: Replace by nixos/xsession
-Date: Tue, 26 Apr 2022 20:21:40 +0000
-Message-ID: <68371.closed.1651004500@nixpkgs.nixlore.dev>
-In-Reply-To: <68371@nixpkgs.nixlore.dev>
-References: <68371@nixpkgs.nixlore.dev>
+Subject: Re: bloomrpc - A UI for working with grpc services alternative to grpcui
+Date: Sun, 07 Aug 2022 06:23:30 +0000
+Message-ID: <68526.c1207340423@nixpkgs.nixlore.dev>
+In-Reply-To: <68526@nixpkgs.nixlore.dev>
+References: <68526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68371
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68526#issuecomment-1207340423
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This appears to have been added in:
+- https://github.com/NixOS/nixpkgs/pull/120292
