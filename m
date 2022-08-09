@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [WIP] nixos/systemd-boot: boot counting and automatic fallback
-Date: Mon, 08 Aug 2022 09:35:12 +0000
-Message-ID: <84204.c1207891483@nixpkgs.nixlore.dev>
+Date: Tue, 09 Aug 2022 04:13:47 +0000
+Message-ID: <84204.c1208890261@nixpkgs.nixlore.dev>
 In-Reply-To: <84204@nixpkgs.nixlore.dev>
 References: <84204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84204#issuecomment-1207891483
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84204#issuecomment-1208890261
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of [Cachix Deploy](https://blog.cachix.org/posts/2022-07-29-cachix-deploy-public-beta/), I'd very much like to sponsor this work to get it fixed for everyone in NixOS itself. Let me know if someone is willing to get it done :)
+@domenkozar I'm actually currently working on bringing this PR up-to-date with master right now. I know I've been meaning to work on this for a while now, and I don't want to prevent you from sponsoring someone else to work on this if needed. But if I don't have something within ~2 weeks, then take that as a sign that I might not get to it for a while longer.
