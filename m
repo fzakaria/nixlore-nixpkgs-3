@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "wadewilliams" <wadewilliams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terminator terminal application breaks $PATH in nix
-Date: Mon, 25 Apr 2022 07:02:31 +0000
-Message-ID: <47290.c1108150515@nixpkgs.nixlore.dev>
-In-Reply-To: <47290@nixpkgs.nixlore.dev>
-References: <47290@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use the docker daemon
+Date: Fri, 12 Aug 2022 17:21:36 +0000
+Message-ID: <47201.c1213344673@nixpkgs.nixlore.dev>
+In-Reply-To: <47201@nixpkgs.nixlore.dev>
+References: <47201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47290#issuecomment-1108150515
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47201#issuecomment-1213344673
+X-GitHub-Login: wadewilliams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Any hints as to what "configuring it in a very different way" would look like on a non-NixOS system???
