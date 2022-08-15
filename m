@@ -1,34 +1,42 @@
 From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/languagetool-http: added services.languageToolHttp option
-Date: Mon, 15 Aug 2022 11:35:22 +0000
-Message-ID: <84115.rc945642874@nixpkgs.nixlore.dev>
-In-Reply-To: <84115.rc944408895@nixpkgs.nixlore.dev>
-References: <84115@nixpkgs.nixlore.dev> <84115.rc944408895@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 12:01:15 +0000
+Message-ID: <84115.rc945658406@nixpkgs.nixlore.dev>
+In-Reply-To: <84115.patch.bcd463ce85cf@nixpkgs.nixlore.dev>
+References: <84115@nixpkgs.nixlore.dev> <84115.patch.bcd463ce85cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84115#discussion_r945642874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84115#discussion_r945658406
 X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/languagetool.nix b/nixos/modules/services/web-apps/languagetool.nix
-> @@ -0,0 +1,73 @@
+> @@ -0,0 +1,67 @@
 > [...]
-> +        User = "langtool";
-> +        Group = "langtool";
-> +        Type = "simple";
-> +        ExecStart = "${pkgs.languagetool}/bin/languagetool-http-server ${cli.toGNUCommandLineShell {} cfg.args}";
-> +        PrivateTmp = true;
-> +        NoNewPrivileges = true;
-> +        PrivateDevices = true;
-> +        PrivateMounts = true;
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    services.languageToolHttp.args = {
+> +      allow-origin = mkIf cfg.allowBrowserPluginAccess (mkDefault "*");
+> +      config = format.generate "LanguageTool.cfg" cfg.settings;
+> +      public = mkIf cfg.public "";
 
-`BindReadOnlyPaths=` did not work for me, with the same result:
+Note that the documentation says the following:
 ```
-Exception in thread "main" java.lang.RuntimeException: LanguageModel directory not found or is not a directory: "/var/lib/languagetool/languageModel"
+  --allow-origin [ORIGIN] set the Access-Control-Allow-Origin header in the HTTP response,
+                         used for direct (non-proxy) JavaScript-based access from browsers.
+                         Example: --allow-origin "https://my-website.org"
+                         Don't set a parameter for `*`, i.e. access from all websites.
 ```
 
-But I now noticed the problem: TOML is the wrong format, the configuration is actually a Java properties file, similar to what [minecraft `server.properties`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/games/minecraft-server.nix#L18-L23) does. Comparing the outputs configurations, the main difference is the **absence of quotations**. So obviously, the path `"/var/lib/...` will not exist, because it tries to open the (relative) directory `./"/var/lib/...`.
+But also note that using `mkDefault ""` will cause `Allow-Origin` to be empty.
 
-With this change in mind, `BindReadOnlyPaths` works - actually, no additional configuration is needed at all with the current state of this PR, i.e. with `DynamicUser=true`.
+`toGNUCommandLineShell` *should* translate bools to flags:
+```
+nix-repl> lib.cli.toGNUCommandLineShell {} {foo = true;}               
+"'--foo'"
+```
+but I wasn't able to make it work here.
