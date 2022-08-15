@@ -1,13 +1,13 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/languagetool-http: added services.languageToolHttp option
-Date: Sun, 14 Aug 2022 17:58:57 +0000
-Message-ID: <84115.rc945323668@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 11:35:22 +0000
+Message-ID: <84115.rc945642874@nixpkgs.nixlore.dev>
 In-Reply-To: <84115.rc944408895@nixpkgs.nixlore.dev>
 References: <84115@nixpkgs.nixlore.dev> <84115.rc944408895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84115#discussion_r945323668
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84115#discussion_r945642874
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +        PrivateDevices = true;
 > +        PrivateMounts = true;
 
-I would ask you, as I do not use that functionality, what would be a good interface.
+`BindReadOnlyPaths=` did not work for me, with the same result:
+```
+Exception in thread "main" java.lang.RuntimeException: LanguageModel directory not found or is not a directory: "/var/lib/languagetool/languageModel"
+```
 
-In the interim, have you tried [BindReadOnlyPaths=](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#BindPaths=)?
+But I now noticed the problem: TOML is the wrong format, the configuration is actually a Java properties file, similar to what [minecraft `server.properties`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/games/minecraft-server.nix#L18-L23) does. Comparing the outputs configurations, the main difference is the **absence of quotations**. So obviously, the path `"/var/lib/...` will not exist, because it tries to open the (relative) directory `./"/var/lib/...`.
+
+With this change in mind, `BindReadOnlyPaths` works - actually, no additional configuration is needed at all with the current state of this PR, i.e. with `DynamicUser=true`.
