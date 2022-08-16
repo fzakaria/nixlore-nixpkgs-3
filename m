@@ -1,16 +1,15 @@
-From: "elikoga" <elikoga@users.noreply.github.com>
+From: "jdheyburn" <jdheyburn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A sensible config.cache in our stdenv to speed up autoconf builds?
-Date: Sun, 05 Jun 2022 20:53:22 +0000
-Message-ID: <14586.c1146881647@nixpkgs.nixlore.dev>
-In-Reply-To: <14586@nixpkgs.nixlore.dev>
-References: <14586@nixpkgs.nixlore.dev>
+Subject: Re: caddy: add all addons
+Date: Tue, 16 Aug 2022 07:02:46 +0000
+Message-ID: <14671.c1216229049@nixpkgs.nixlore.dev>
+In-Reply-To: <14671@nixpkgs.nixlore.dev>
+References: <14671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14586#issuecomment-1146881647
-X-GitHub-Login: elikoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14671#issuecomment-1216229049
+X-GitHub-Login: jdheyburn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks interesting and I might want to try at implementing it sometime
-Just commenting so I can find the issue later
+If anyone was getting some errors when building after updating their nixos-unstable commit, the fix for me was to replace `buildGoModule` with `buildGo117Module` - helpfully highlighted in [this post](https://discourse.nixos.org/t/unable-to-build-caddy-with-custom-modules/19125/4).
