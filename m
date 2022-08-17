@@ -1,21 +1,15 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemctl kexec always boots /nix/var/nix/profiles/system even if custom profile is selected in nixos-rebuild
-Date: Tue, 10 May 2022 09:52:39 +0000
-Message-ID: <50300.c1122175190@nixpkgs.nixlore.dev>
-In-Reply-To: <50300@nixpkgs.nixlore.dev>
-References: <50300@nixpkgs.nixlore.dev>
+Subject: Re: pam_mount and systemd-user - (pam_mount.c:477): warning: could not obtain password interactively
+Date: Wed, 17 Aug 2022 03:33:54 +0000
+Message-ID: <50447.c1217420040@nixpkgs.nixlore.dev>
+In-Reply-To: <50447@nixpkgs.nixlore.dev>
+References: <50447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50300#issuecomment-1122175190
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50447#issuecomment-1217420040
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, on NixOS 21.11, I have the following problem. Not sure if it's related.
-
-```
-# systemctl kexec
-No kexec kernel loaded and autodetection failed.
-Cannot automatically load kernel: ESP mount point not found.
-```
+I have fixed this a while ago in #182413 and #167215 so this should be solved now.
