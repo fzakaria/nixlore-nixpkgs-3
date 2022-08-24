@@ -1,15 +1,36 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "PedroRegisPOAR" <PedroRegisPOAR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssh: Consider using Apple's source release on darwin
-Date: Mon, 18 Jul 2022 16:20:08 +0000
-Message-ID: <62353.c1187701522@nixpkgs.nixlore.dev>
-In-Reply-To: <62353@nixpkgs.nixlore.dev>
-References: <62353@nixpkgs.nixlore.dev>
+Subject: Re: Delete NIXOS_EXTRA_MODULE_PATH environment variable?
+Date: Wed, 24 Aug 2022 04:35:56 +0000
+Message-ID: <62116.c1225180043@nixpkgs.nixlore.dev>
+In-Reply-To: <62116@nixpkgs.nixlore.dev>
+References: <62116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62353#issuecomment-1187701522
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62116#issuecomment-1225180043
+X-GitHub-Login: PedroRegisPOAR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about having an additional ssh derivation like the one including gssapi ?
+
+Came here because of [#50301](https://github.com/NixOS/nixpkgs/issues/50301)
+
+Updated the reproducer:
+```bash
+nix \
+build \
+--impure \
+--expr \
+'
+(
+  import (builtins.getFlake "github:NixOS/nixpkgs/963d27a0767422be9b8686a8493dcade6acee992") 
+  { 
+    overlays = [ (final: prev: { nginxStable = null; }) ]; 
+  }
+).nixosTests.nginx
+'
+```
+
+It works but it should not.
+> Overlays have no effect on `nixosTests`
+https://github.com/NixOS/nixpkgs/issues/62116#issuecomment-637700503
