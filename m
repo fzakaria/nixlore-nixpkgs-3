@@ -1,24 +1,25 @@
 From: "pmarreck" <pmarreck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SteamPlay Compatibility Tools: Proton-GE, Boxtron, Roberta, Luxtorpeda
-Date: Wed, 24 Aug 2022 17:00:48 +0000
-Message-ID: <73323.c1225993839@nixpkgs.nixlore.dev>
-In-Reply-To: <73323@nixpkgs.nixlore.dev>
-References: <73323@nixpkgs.nixlore.dev>
+Subject: Re: systemd-udev-settle.service is overused
+Date: Wed, 24 Aug 2022 20:03:51 +0000
+Message-ID: <73095.c1226217455@nixpkgs.nixlore.dev>
+In-Reply-To: <73095@nixpkgs.nixlore.dev>
+References: <73095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73323#issuecomment-1225993839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73095#issuecomment-1226217455
 X-GitHub-Login: pmarreck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to @kira-bruneau 's tip about having to set the `STEAM_EXTRA_COMPAT_TOOLS_PATHS` environment variable in my config (for noobs: under `environment.variables`), my Steam on NixOS can finally see my Proton-GE, lol. Thanks!
-
-One note, does it need to be an absolute path? (i.e., is it resolved at boot time, or after `$HOME` is set?) Ideally I'd like it to be relative to the logged-in user's home directory.
-
-(Ah. I just realized that home-manager would basically solve this problem out of the box. Haven't set that up yet.)
-(Or literally what @Shawn8901 just said, which I just noticed. Whoops.)
-
-Maybe the same source code in nix that does all the magic when you simply set `programs.steam.enable = true` should also set this environment variable to `$HOME/.steam/root/compatibilitytools.d` for now? (Resolving $HOME in a declarative way that is not dependent on the logged-in user, perhaps by deferring evaluation until an interactive session (`sessionVariables`?) happens, would be tricky, I guess)
-
-EDIT: Oooh, this is doable: https://nixos.wiki/wiki/Environment_variables
+Is there any way to reduce the amount of time it waits? I'm root on ZFS (which is very nice otherwise, but otherwise makes this check futile, since the pools are obviously already mounted at that point or it wouldn't be booting) and it adds 7 seconds to my boot time, and is currently also the most time-consuming thing in my boot:
+```
+❯ systemd-analyze blame
+7.101s systemd-udev-settle.service
+```
+Attempting to mask it in my configuration results in this, probably due to the zfs dependency:
+```
+Failed to start zfs-import.target: Unit systemd-udev-settle.service is masked.
+warning: error(s) occurred while switching to the new configuration
+```
+I will ping the other ticket on openzfs as well
