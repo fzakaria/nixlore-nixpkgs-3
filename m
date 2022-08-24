@@ -1,44 +1,17 @@
-From: "em-winterschon" <em-winterschon@users.noreply.github.com>
+From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: non-nixos: Could not initialize GLX, Aborted (core dumped)
-Date: Wed, 10 Aug 2022 19:48:29 +0000
-Message-ID: <82959.c1211193965@nixpkgs.nixlore.dev>
-In-Reply-To: <82959@nixpkgs.nixlore.dev>
-References: <82959@nixpkgs.nixlore.dev>
+Subject: Re: Reduce some node packages technical debt
+Date: Wed, 24 Aug 2022 20:32:22 +0000
+Message-ID: <82662.c1226276732@nixpkgs.nixlore.dev>
+In-Reply-To: <82662@nixpkgs.nixlore.dev>
+References: <82662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82959#issuecomment-1211193965
-X-GitHub-Login: em-winterschon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82662#issuecomment-1226276732
+X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gslin 
-> My workaround is to use QT_XCB_GL_INTEGRATION=xcb_egl instead of QT_XCB_GL_INTEGRATION=none 
+On this topic, it would be nice if there was a way to run `generate.sh` for a single package. Right now I'm trying to add a package for the first time, and so far I've been waiting about an hour despite being on a fast fiber connection... it's rather offputting.
 
-After trying that, with the following executed via CLI instead of using Gnome's app icon to start Zoom, my video (Logitech C930e) is working when testing a session via a single user video call, but this is not a long term solution that I trust when needing to be on corporate meetings where career requirements are on the line. 
-
-`QT_XCB_GL_INTEGRATION=xcb_egl flatpak run us.zoom.Zoom`
-
-Running with the following versions:
-```
-Flatpak: us.zoom.Zoom = 5.11.3.3882
-RHEL 8.6 x86_64
-Kernel 5.18.5-1.el8.elrepo.x86_64
-Nvidia related RPMs:
-dnf-plugin-nvidia-2.0-1.el8.noarch
-kmod-nvidia-latest-dkms-515.65.01-1.el8.x86_64
-nvidia-driver-515.65.01-1.el8.x86_64
-nvidia-driver-cuda-515.65.01-1.el8.x86_64
-nvidia-driver-cuda-libs-515.65.01-1.el8.x86_64
-nvidia-driver-devel-515.65.01-1.el8.x86_64
-nvidia-driver-libs-515.65.01-1.el8.x86_64
-nvidia-driver-NvFBCOpenGL-515.65.01-1.el8.x86_64
-nvidia-driver-NVML-515.65.01-1.el8.x86_64
-nvidia-kmod-common-515.65.01-1.el8.noarch
-nvidia-libXNVCtrl-515.65.01-1.el8.x86_64
-nvidia-libXNVCtrl-devel-515.65.01-1.el8.x86_64
-nvidia-modprobe-515.65.01-1.el8.x86_64
-nvidia-persistenced-515.65.01-1.el8.x86_64
-nvidia-settings-515.65.01-1.el8.x86_64
-nvidia-xconfig-515.65.01-1.el8.x86_64
-```
+Also it looks like the script updates every single Node package, which doesn't seem great when I want to make a PR to add one new package, not update the world.
