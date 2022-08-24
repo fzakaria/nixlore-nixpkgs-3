@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lubuntu 12.04 lightdm login to linux domain problem
-Date: Thu, 21 Jul 2022 22:43:36 +0000
-Message-ID: <25711.closed.1658443416@nixpkgs.nixlore.dev>
-In-Reply-To: <25711@nixpkgs.nixlore.dev>
-References: <25711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby-modules bundler-env: support `gemspec` keyword
+Date: Wed, 24 Aug 2022 00:39:25 +0000
+Message-ID: <25737.c1225030412@nixpkgs.nixlore.dev>
+In-Reply-To: <25737@nixpkgs.nixlore.dev>
+References: <25737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25711
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25737#issuecomment-1225030412
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as it is basically abandoned, if any objection you can open another PR or reopen this (I don't know if you can).
