@@ -1,19 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bugeats" <bugeats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS system misconfiguration: ldconfig -p has exit status 1
-Date: Fri, 26 Aug 2022 07:04:41 +0000
-Message-ID: <35387.c1228131677@nixpkgs.nixlore.dev>
+Date: Fri, 26 Aug 2022 18:30:00 +0000
+Message-ID: <35387.c1228797671@nixpkgs.nixlore.dev>
 In-Reply-To: <35387@nixpkgs.nixlore.dev>
 References: <35387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35387#issuecomment-1228131677
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35387#issuecomment-1228797671
+X-GitHub-Login: bugeats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tensorflow CUDA config scripts [currently use `ldconfig -p`](https://github.com/tensorflow/tensorflow/blob/f4dac8ea5e9262912ac809f719ef58b5e312b98f/third_party/gpus/find_cuda_config.py#L135) and break [tensorflow-sys](https://github.com/tensorflow/rust/tree/v0.19.0/tensorflow-sys) builds in NixOS.
+> This line probably needs to be changed
 
-This line probably needs to be changed in NixOS, to look from a hard coded path.
+I mean, yes, maybe? The way I read this particular script is that it will work fine in NixOS just as long as the call to `ldconfig -p` doesn't return an error. I suspect it's the same for all the other external projects mentioned in this issue. 
 
-https://github.com/tensorflow/tensorflow/blob/f4dac8ea5e9262912ac809f719ef58b5e312b98f/third_party/gpus/find_cuda_config.py#L166
+FWIW, I think that @abbradar had the right idea. An empty `ld.so.cache` should do the trick. I also think it's arguable the semantically correct thing to do. In the context of NixOS, all cache queries should be misses.
