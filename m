@@ -1,15 +1,15 @@
-From: "kelvin0371" <kelvin0371@users.noreply.github.com>
+From: "fstamour" <fstamour@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could not import the zenmapGUI.App module: 'No module named gtk'.
-Date: Mon, 22 Aug 2022 01:53:19 +0000
-Message-ID: <78211.c1221699144@nixpkgs.nixlore.dev>
-In-Reply-To: <78211@nixpkgs.nixlore.dev>
-References: <78211@nixpkgs.nixlore.dev>
+Subject: Re: anki: upgrade to latest release
+Date: Sat, 27 Aug 2022 00:53:44 +0000
+Message-ID: <78449.c1229077675@nixpkgs.nixlore.dev>
+In-Reply-To: <78449@nixpkgs.nixlore.dev>
+References: <78449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78211#issuecomment-1221699144
-X-GitHub-Login: kelvin0371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78449#issuecomment-1229077675
+X-GitHub-Login: fstamour
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still having the same problem, please any help
+If I understand correctly, this package (`anki`) is built from source, and the package `anki-bin` downloads pre-built binaries and patch them?
