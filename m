@@ -1,19 +1,17 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "AdsonCicilioti" <AdsonCicilioti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hide boot messages when plymouth is enabled
-Date: Mon, 25 Jul 2022 10:11:18 +0000
-Message-ID: <32556.c1193849207@nixpkgs.nixlore.dev>
-In-Reply-To: <32556@nixpkgs.nixlore.dev>
-References: <32556@nixpkgs.nixlore.dev>
+Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
+Date: Mon, 29 Aug 2022 10:29:55 +0000
+Message-ID: <32580.c1230099765@nixpkgs.nixlore.dev>
+In-Reply-To: <32580@nixpkgs.nixlore.dev>
+References: <32580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32556#issuecomment-1193849207
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-1230099765
+X-GitHub-Login: AdsonCicilioti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It works flawlessly, displays the logo, without any text on boot/shutdown
+> I'm glad I discovered this issue, I was having a problem developing an app using tauri, and it uses webkitgk on linux, and it wasn't displaying the webpage with react, passing `WEBKIT_DISABLE_COMPOSITING_MODE=1 yarn tauri dev` it worked
 
-That "flawlessly" is somewhat arguable, the point of plymouth in my mind has always been that you *can* get logs by pressing escape, in case you need them, so disabling all logging seems a bit counter that :)
-
-Using [boot.initrd.systemd.enable](https://search.nixos.org/options?channel=22.05&show=boot.initrd.systemd.enable&from=0&size=50&sort=relevance&type=packages&query=boot.initrd.systemd) is probably the way forward,  but from my experimentation this still shows the stage1 logs (and a line stating something along the lines of "starting plymouth"), followed by some console flickering when switching to lightdm.
+This is a beautiful workaround that, despite displaying the web pages, everything is extremely laggy: scrolling pages, css animations, etc.
