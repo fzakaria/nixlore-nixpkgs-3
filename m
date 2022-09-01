@@ -1,27 +1,18 @@
-From: "JunaidMQ" <JunaidMQ@users.noreply.github.com>
+From: "MikiVanousek" <MikiVanousek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: octave cannot read image (imread)
-Date: Sun, 21 Aug 2022 09:04:18 +0000
-Message-ID: <54929.c1221503414@nixpkgs.nixlore.dev>
-In-Reply-To: <54929@nixpkgs.nixlore.dev>
-References: <54929@nixpkgs.nixlore.dev>
+Subject: Re: Build fails with 8GB space on /tmp - No space left on device
+Date: Thu, 01 Sep 2022 12:32:59 +0000
+Message-ID: <54707.c1234216799@nixpkgs.nixlore.dev>
+In-Reply-To: <54707@nixpkgs.nixlore.dev>
+References: <54707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54929#issuecomment-1221503414
-X-GitHub-Login: JunaidMQ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54707#issuecomment-1234216799
+X-GitHub-Login: MikiVanousek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So @pca006132 did you test overriding `graphicsmagick` for `octave`?
-> 
-> ```nix
->     (octaveFull.override {
->       graphicsmagick = (graphicsmagick.override {
->         quantumdepth = 32;
->       });
->     })
-> ```
-> 
-> I did this in my package list and fixed the problem.
+@neilmayhew 
+> Use boot.tmpOnTmpfsSize in configuration.nix
 
-I am having the same issue, I used conda to install the octave on MacOS, octave version is 6.2.0.May I know In which directory should I create the file to override graphicsmagick` for `octave`. if you could elaborate on the steps, that would be helpful. Thanks. Really appreciate your help.
+That is a percentage, [right](https://search.nixos.org/options?channel=22.05&from=0&size=50&sort=relevance&type=packages&query=boot.tmpOnTmpfsSize)? Setting that to 100% would mean what size? I tried it and /tmp appears to be 1.9G.
