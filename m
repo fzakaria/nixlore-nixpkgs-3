@@ -1,19 +1,21 @@
-From: "io12" <io12@users.noreply.github.com>
+From: "yawnt" <yawnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Snap support
-Date: Sat, 06 Aug 2022 07:03:49 +0000
-Message-ID: <30336.c1207163222@nixpkgs.nixlore.dev>
+Date: Fri, 02 Sep 2022 19:06:58 +0000
+Message-ID: <30336.c1235819622@nixpkgs.nixlore.dev>
 In-Reply-To: <30336@nixpkgs.nixlore.dev>
 References: <30336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-1207163222
-X-GitHub-Login: io12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-1235819622
+X-GitHub-Login: yawnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @iavael.
+I took a bit of a different approach from @io12 (although big inspiration, thanks!!)
 
-Also, apparently Nix doesn't let build outputs hard link to dependencies (https://github.com/NixOS/nix/issues/1272), so deduplication might be hard. It might be better to just rely on `nix-store --optimize` for now.
+https://github.com/yawnt/declarative-nix-flatpak
 
-Also, I made a repo at https://github.com/io12/nix-flatpak. I think it mostly works, but it's really slow. It takes ~5 hours for me to install a Flatpak vs a few minutes without Nix. I'm not really sure why, maybe something about how `fetchOstree` is implemented? The build also hits the open file limit, but running `ulimit -n unlimited` before building fixes this.
+seems to work and is quite fast. doesn't really much deal with dedup because if you update a runtime, all apps under that runtime are supposed to be compatible so you only ever need one copy of each "branch" (i think).
+
+it's kinda a rough PoC but if there's some interest i'm happy to maybe clean it up?
