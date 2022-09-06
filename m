@@ -1,17 +1,17 @@
-From: "AdsonCicilioti" <AdsonCicilioti@users.noreply.github.com>
+From: "pmarreck" <pmarreck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
-Date: Mon, 29 Aug 2022 10:29:55 +0000
-Message-ID: <32580.c1230099765@nixpkgs.nixlore.dev>
-In-Reply-To: <32580@nixpkgs.nixlore.dev>
-References: <32580@nixpkgs.nixlore.dev>
+Subject: Re: hide boot messages when plymouth is enabled
+Date: Tue, 06 Sep 2022 15:31:39 +0000
+Message-ID: <32556.c1238313361@nixpkgs.nixlore.dev>
+In-Reply-To: <32556@nixpkgs.nixlore.dev>
+References: <32556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-1230099765
-X-GitHub-Login: AdsonCicilioti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32556#issuecomment-1238313361
+X-GitHub-Login: pmarreck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm glad I discovered this issue, I was having a problem developing an app using tauri, and it uses webkitgk on linux, and it wasn't displaying the webpage with react, passing `WEBKIT_DISABLE_COMPOSITING_MODE=1 yarn tauri dev` it worked
+Stuck on grub2 for now due to zfs-on-root (although if someone wants to provide a guide to get zfs-on-root working with systemd-boot, that'd be great!), and would also like the option to see a nicer boot and making console text optional. When you work on your nixos config for hours to get things just right, this kind of thing is the icing on the cake.
 
-This is a beautiful workaround that, despite displaying the web pages, everything is extremely laggy: scrolling pages, css animations, etc.
+I don't use LUKS, so I'm fine with an option that doesn't yet work with LUKS (some protection in place for those who do but try to enable plymouth, might be warranted)
