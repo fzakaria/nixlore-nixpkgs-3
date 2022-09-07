@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: switch-to-configuration script does not correctly add a boot entry when executed standalone
-Date: Mon, 05 Sep 2022 16:58:27 +0000
-Message-ID: <82851.c1237308721@nixpkgs.nixlore.dev>
-In-Reply-To: <82851@nixpkgs.nixlore.dev>
-References: <82851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyexiv2: 0.3.2 -> 2.1.0
+Date: Wed, 07 Sep 2022 06:50:48 +0000
+Message-ID: <82771.c1238979327@nixpkgs.nixlore.dev>
+In-Reply-To: <82771@nixpkgs.nixlore.dev>
+References: <82771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82851#issuecomment-1237308721
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82771#issuecomment-1238979327
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/introducing-bento-a-nixos-deployment-framework/21446/16
+Please rebase
