@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python: propagate makeWrapper arguments
-Date: Tue, 23 Aug 2022 09:26:17 +0000
-Message-ID: <83321.c1223803850@nixpkgs.nixlore.dev>
-In-Reply-To: <83321@nixpkgs.nixlore.dev>
-References: <83321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.soundcard: init at 0.3.3
+Date: Wed, 07 Sep 2022 06:49:45 +0000
+Message-ID: <83065.c1238978543@nixpkgs.nixlore.dev>
+In-Reply-To: <83065@nixpkgs.nixlore.dev>
+References: <83065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#issuecomment-1223803850
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83065#issuecomment-1238978543
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/low-effort-and-high-impact-tasks/21095/41
+Not using it anymore so closing this
