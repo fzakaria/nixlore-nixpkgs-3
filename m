@@ -2,14 +2,14 @@ From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: get rid of libkrb5 in the darwin closure
 Date: Sun, 11 Sep 2022 16:01:56 +0000
-Message-ID: <52591.c1242993989@nixpkgs.nixlore.dev>
+Message-ID: <52591.closed.1662912116@nixpkgs.nixlore.dev>
 In-Reply-To: <52591@nixpkgs.nixlore.dev>
 References: <52591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52591#issuecomment-1242993989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52591
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4 years old, closing.
+Closed without merging.
