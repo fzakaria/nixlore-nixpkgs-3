@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /etc/ethertypes missing
-Date: Wed, 06 Jul 2022 21:40:27 +0000
-Message-ID: <58200.c1176777690@nixpkgs.nixlore.dev>
-In-Reply-To: <58200@nixpkgs.nixlore.dev>
-References: <58200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security: don't use sudo.extraRules for wheel rule
+Date: Mon, 12 Sep 2022 16:25:06 +0000
+Message-ID: <58396.c1243984860@nixpkgs.nixlore.dev>
+In-Reply-To: <58396@nixpkgs.nixlore.dev>
+References: <58396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58200#issuecomment-1176777690
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58396#issuecomment-1243984860
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why does this add `iptables` to my system path? I don't see how that's related
+@mhuesch I'd like to help pick this up too, I'll be looking at the tests and hopefully PR a fix, and link this issue.
