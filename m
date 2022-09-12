@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Repackage rust nightly
-Date: Sun, 07 Aug 2022 16:25:38 +0000
-Message-ID: <51208.closed.1659889538@nixpkgs.nixlore.dev>
-In-Reply-To: <51208@nixpkgs.nixlore.dev>
-References: <51208@nixpkgs.nixlore.dev>
+Subject: Re: Remove perl dependency in activation scripts
+Date: Mon, 12 Sep 2022 16:38:03 +0000
+Message-ID: <51198.c1244000160@nixpkgs.nixlore.dev>
+In-Reply-To: <51198@nixpkgs.nixlore.dev>
+References: <51198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51208
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51198#issuecomment-1244000160
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Gaelan So is a Rust pre-built binary something of interest or not worth it at all ?
