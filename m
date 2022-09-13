@@ -1,15 +1,15 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "ebauger" <ebauger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dynomite: init at 0.6.15
-Date: Mon, 11 Jul 2022 17:40:02 +0000
-Message-ID: <67243.closed.1657561202@nixpkgs.nixlore.dev>
-In-Reply-To: <67243@nixpkgs.nixlore.dev>
-References: <67243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwimap: Fixed cross-compilation
+Date: Tue, 13 Sep 2022 18:23:59 +0000
+Message-ID: <67202.c1245795732@nixpkgs.nixlore.dev>
+In-Reply-To: <67202@nixpkgs.nixlore.dev>
+References: <67202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67243
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67202#issuecomment-1245795732
+X-GitHub-Login: ebauger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bump #191099
