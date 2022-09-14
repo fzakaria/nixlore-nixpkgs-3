@@ -1,12 +1,12 @@
 From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] Module system improvements
-Date: Wed, 14 Sep 2022 12:18:06 +0000
-Message-ID: <6794.rc970730794@nixpkgs.nixlore.dev>
+Date: Wed, 14 Sep 2022 12:28:46 +0000
+Message-ID: <6794.rc970742490@nixpkgs.nixlore.dev>
 In-Reply-To: <6794.rc970695455@nixpkgs.nixlore.dev>
 References: <6794@nixpkgs.nixlore.dev> <6794.rc970695455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794#discussion_r970730794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794#discussion_r970742490
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      check = value: isList value && all elemType.check value;
 > +      check = isList;
 
-So perhaps the solution is to stop using `type.check` externally, instead call `mergeDefinitions` with a single definition (maybe make a `checkType` wrapper around that).
+(And whatever we do, this *really* needs more documentation, for example the manual doesn't mention that `type.check` only checks one "layer" of types.)
