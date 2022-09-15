@@ -1,13 +1,13 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] Module system improvements
-Date: Wed, 14 Sep 2022 12:46:42 +0000
-Message-ID: <6794.rc970761461@nixpkgs.nixlore.dev>
+Date: Thu, 15 Sep 2022 20:06:45 +0000
+Message-ID: <6794.rc972377858@nixpkgs.nixlore.dev>
 In-Reply-To: <6794.rc970695455@nixpkgs.nixlore.dev>
 References: <6794@nixpkgs.nixlore.dev> <6794.rc970695455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794#discussion_r970761461
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794#discussion_r972377858
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,17 +20,11 @@ Content-Transfer-Encoding: 8bit
 > -      check = value: isList value && all elemType.check value;
 > +      check = isList;
 
-Thanks for the input. How about type checking the `meta` attribute as an entire module system like in NixOS, instead of doing things manually?
+> I'm sorry, but why the hell was this done? Please explain otherwise I am going to revert this. (Same for all other changed `check` functions)
 
-```nix
-      attrs = (lib.evalModules {
-        modules = [ {
-          options = metaTypes;
-          config = meta;
-        } ];
-      }).config;
-```
+Previous attempts at fixing this:
 
-This allows us to leverage all of the existing infrastructure, and the only thing that needs to change for that is to modify `metaTypes` to become a "module" instead of just a type declaration.
+- https://github.com/NixOS/nixpkgs/pull/173568
+- https://github.com/NixOS/nixpkgs/pull/168295
 
-(Alternatively, how would `checkType` look like? How do I even use `mergeDefinitions`?)
+I think there are several others.
