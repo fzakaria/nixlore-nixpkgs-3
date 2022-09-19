@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] AMDGPU-PRO 17.40 -> 18.03 for use with 4.18 kernel
-Date: Sun, 04 Sep 2022 20:27:03 +0000
-Message-ID: <46765.closed.1662323223@nixpkgs.nixlore.dev>
-In-Reply-To: <46765@nixpkgs.nixlore.dev>
-References: <46765@nixpkgs.nixlore.dev>
+Subject: Re: datadog 6: logging agent
+Date: Mon, 19 Sep 2022 15:15:52 +0000
+Message-ID: <46660.c1251164657@nixpkgs.nixlore.dev>
+In-Reply-To: <46660@nixpkgs.nixlore.dev>
+References: <46660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46765
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46660#issuecomment-1251164657
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+this works in v7
