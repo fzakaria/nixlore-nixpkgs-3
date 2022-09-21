@@ -1,19 +1,30 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: caddy: add all addons
-Date: Wed, 21 Sep 2022 02:29:20 +0000
-Message-ID: <14671.c1253129220@nixpkgs.nixlore.dev>
+Date: Wed, 21 Sep 2022 16:32:28 +0000
+Message-ID: <14671.c1253951257@nixpkgs.nixlore.dev>
 In-Reply-To: <14671@nixpkgs.nixlore.dev>
 References: <14671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14671#issuecomment-1253129220
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14671#issuecomment-1253951257
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and no new calls to download dependencies using `go`
+@winterqt 
 
-FWIW, I think `go mod tidy` *may* download dependencies (could be wrong, can't check right now), but that doesn't affect the output considering everything in Caddy and the plugins are locked with `go.sum`.
+I was perusing xcaddy's code, and this part looks interesting to me:
 
-I'm going to try to polish this up when I get a chance and can ask some more knowledgable people to take a look at that point.
+https://github.com/caddyserver/xcaddy/blob/master/environment.go#L142
+
+It seems to follow a similar strategy to yours, so it might be possible to fetch modules locally and use `xcaddy` to build it without accessing the network.
+
+Though, I see that the implication of the following lines need to be considered:
+
+```
+// doing an empty "go get -d" can potentially resolve some
+// ambiguities introduced by one of the plugins;
+// see https://github.com/caddyserver/xcaddy/pull/92
+err = env.execGoGet(ctx, "", "", "", "")
+```
