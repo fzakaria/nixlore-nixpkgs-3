@@ -1,33 +1,25 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "sash-kan" <sash-kan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-pdf: init at 3.0.1
-Date: Wed, 07 Sep 2022 08:02:49 +0000
-Message-ID: <82270.c1239047993@nixpkgs.nixlore.dev>
-In-Reply-To: <82270@nixpkgs.nixlore.dev>
-References: <82270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] FreeBSD packages: Init at 13.1
+Date: Thu, 22 Sep 2022 15:59:30 +0000
+Message-ID: <82131.c1255233870@nixpkgs.nixlore.dev>
+In-Reply-To: <82131@nixpkgs.nixlore.dev>
+References: <82131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82270#issuecomment-1239047993
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82131#issuecomment-1255233870
+X-GitHub-Login: sash-kan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a really cool addition. Might need an update
+i tried to build "hello" from this branch: https://github.com/Ericson2314/nixpkgs/tree/bsd-cross
+and got an error from bmake:
 ```
-$ git merge --no-commit --no-ff c1d52ea4c4818e994b646e1a2c5cbb26301d72e4
-Auto-merging pkgs/top-level/all-packages.nix
-Automatic merge went well; stopped before committing as requested
-error: attribute 'lib' missing
-
-       at /home/onny/.cache/nixpkgs-review/pr-82270/nixpkgs/pkgs/misc/cups/drivers/cups-pdf/default.nix:56:15:
-
-           55|
-           56|   meta = with stdenv.lib; {
-             |               ^
-           57|     description = "A virtual PDF printer for CUPS";
-       Did you mean glibc?
-(use '--show-trace' to show detailed location information)
-nix --experimental-features nix-command --system x86_64-linux eval --json --impure --expr (import /nix/store/migyqw96w36hb22cyh5sjv07l6khnd4f-nixpkgs-review-2.7.0/lib/python3.10/site-packages/nixpkgs_review/nix/evalAttrs.nix { allowAliases = false; attr-json = /tmp/tmp64_pxdae; }) failed to run, /tmp/tmp64_pxdae was stored inspection
-https://github.com/NixOS/nixpkgs/pull/82270 failed to build
-$ git worktree prune
+$ nix-build . -A pkgsCross.x86_64-freebsd.hello
+...
+make[1]: "/nix/store/j4z7lyxrn29lzibfykg24d2plfwq1nfg-bmake-freebsd-13.0.0/share/mk/src.libnames.mk" line 701: /build/libc-freebsd-filtered-src/lib/msun: Missing or incorrect value for LIBMDIR in src.libnames.mk: lib/msun
+make: "/build/libc-freebsd-filtered-src/lib/libc/Makefile" line 197: warning: "make MK_MAKE_CHECK_USE_SANDBOX=yes -B -C ../../lib/msun -V ARCH_SUBDIR" returned non-zero status
+make: make: don't know how to make asctime.c. Stop
+make: stopped in /build/libc-freebsd-filtered-src/lib/libc
+error: builder for '/nix/store/w5z1a58lcd23miyjw5z7lrg6phplrp88-libc-x86_64-unknown-freebsd-13.0.0.drv' failed with exit code 2;
 ```
