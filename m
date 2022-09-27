@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: xwax
-Date: Sun, 07 Aug 2022 06:41:43 +0000
-Message-ID: <77136.closed.1659854503@nixpkgs.nixlore.dev>
-In-Reply-To: <77136@nixpkgs.nixlore.dev>
-References: <77136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nixpkgs support warnings
+Date: Tue, 27 Sep 2022 19:46:15 +0000
+Message-ID: <77434.c1259972395@nixpkgs.nixlore.dev>
+In-Reply-To: <77434@nixpkgs.nixlore.dev>
+References: <77434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77136
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77434#issuecomment-1259972395
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I'd be happy to see this land eventually, but first some of the old comments need to be addressed.
