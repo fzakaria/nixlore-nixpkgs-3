@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "scarf005" <scarf005@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn2nix
-Date: Mon, 12 Sep 2022 16:48:57 +0000
-Message-ID: <20637.c1244016841@nixpkgs.nixlore.dev>
-In-Reply-To: <20637@nixpkgs.nixlore.dev>
-References: <20637@nixpkgs.nixlore.dev>
+Subject: Re: Application launcher menu is not updated
+Date: Thu, 29 Sep 2022 15:33:50 +0000
+Message-ID: <20776.c1262453937@nixpkgs.nixlore.dev>
+In-Reply-To: <20776@nixpkgs.nixlore.dev>
+References: <20776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20637#issuecomment-1244016841
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20776#issuecomment-1262453937
+X-GitHub-Login: scarf005
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch's yarn2nix is compliant with my provisional https://github.com/NixOS/rfcs/pull/109 I believe. I don't know whether the one in Nixpkgs is.
+hi, could you reopen this issue? installed `ark,` `kdeconnect` and `filelight` and had to use the method in [comment](https://github.com/NixOS/nixpkgs/issues/20776#issuecomment-263951927) above to create program icons. using nixos 22.05 with unstable channel.
