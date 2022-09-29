@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "subterfugue" <subterfugue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia optimus: display-manager restarts on system upgrades
-Date: Sun, 07 Aug 2022 16:52:22 +0000
-Message-ID: <86123.closed.1659891142@nixpkgs.nixlore.dev>
-In-Reply-To: <86123@nixpkgs.nixlore.dev>
-References: <86123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-oss: init at 1.44.2
+Date: Thu, 29 Sep 2022 15:41:57 +0000
+Message-ID: <86122.c1262464782@nixpkgs.nixlore.dev>
+In-Reply-To: <86122@nixpkgs.nixlore.dev>
+References: <86122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86123
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86122#issuecomment-1262464782
+X-GitHub-Login: subterfugue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@offlinehacker @Mic92 Maybe we should just merge this with just x86 support, then a new PR for other architectures. This would be nice to have.
