@@ -1,39 +1,27 @@
-From: "matta" <matta@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Git and SSL do not work in nix-shell
-Date: Mon, 12 Sep 2022 20:33:28 +0000
-Message-ID: <64212.c1244404378@nixpkgs.nixlore.dev>
-In-Reply-To: <64212@nixpkgs.nixlore.dev>
-References: <64212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dj-static: init at 0.0.6
+Date: Sat, 01 Oct 2022 04:35:59 +0000
+Message-ID: <64527.rc985047990@nixpkgs.nixlore.dev>
+In-Reply-To: <64527.rc919056572@nixpkgs.nixlore.dev>
+References: <64527@nixpkgs.nixlore.dev> <64527.rc919056572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64212#issuecomment-1244404378
-X-GitHub-Login: matta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64527#discussion_r985047990
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I landed here first via a websearch of "nixpkgs git ssl github" I thought I'd say that as of today including both `pkgs.git` and `pkgs.cacert` in my `shell.nix` was enough to teach `cmake` and `git` to successfully fetch repos from github, even when using `nix-shell --pure`. I am using nixpkgs on a Debian Testing host.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2464,16 +2464,18 @@ in {
+> [...]
+> +  djmail = callPackage ../development/python-modules/djmail { };
+> +
+>    dj-database-url = callPackage ../development/python-modules/dj-database-url { };
+>  
+>    dj-email-url = callPackage ../development/python-modules/dj-email-url { };
+>  
+> -  djmail = callPackage ../development/python-modules/djmail { };
+> -
 
-I.e. when I have this as my `shell.nix`:
-```nix
-{ pkgs ? import <nixpkgs> { } }:
-pkgs.mkShell {
-  nativeBuildInputs = [
-    pkgs.cmake
-    pkgs.ninja
-    pkgs.clang_14
-    pkgs.gcc12
-
-    pkgs.cacert  # git needs this to interact with github
-    pkgs.git
-  ];
-}
-```
-Then a pure shell shows this:
-```bash
-[nix-shell:~/notrelevant]$ env | grep crt
-SYSTEM_CERTIFICATE_PATH=/nix/store/ahz1n1ykc5gjizmb3yrbbk15pv3fjrky-nss-cacert-3.80/etc/ssl/certs/ca-bundle.crt
-NIX_SSL_CERT_FILE=/nix/store/ahz1n1ykc5gjizmb3yrbbk15pv3fjrky-nss-cacert-3.80/etc/ssl/certs/ca-bundle.crt
-SSL_CERT_FILE=/nix/store/ahz1n1ykc5gjizmb3yrbbk15pv3fjrky-nss-cacert-3.80/etc/ssl/certs/ca-bundle.crt
-```
-Related issues: https://github.com/NixOS/nix/issues/795, https://github.com/NixOS/nixpkgs/issues/3382 (especially https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-513596055).
+Fixed! Thanks!
