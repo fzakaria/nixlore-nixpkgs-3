@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jlamur" <jlamur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-vm-tools: Shared folders not working
-Date: Mon, 25 Apr 2022 09:21:52 +0000
-Message-ID: <46529.c1108311983@nixpkgs.nixlore.dev>
-In-Reply-To: <46529@nixpkgs.nixlore.dev>
-References: <46529@nixpkgs.nixlore.dev>
+Subject: Re: adding widevine CDM support for qutebrowser
+Date: Tue, 04 Oct 2022 20:47:55 +0000
+Message-ID: <46506.c1267559614@nixpkgs.nixlore.dev>
+In-Reply-To: <46506@nixpkgs.nixlore.dev>
+References: <46506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46529#issuecomment-1108311983
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46506#issuecomment-1267559614
+X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+FYI, I have opened a PR that basically imitates what was done on `chromium` with the flag `enableWideVine` : https://github.com/NixOS/nixpkgs/pull/194479.
