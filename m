@@ -1,23 +1,38 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS setuid wrapper prevent running sudo in user namespace
-Date: Sun, 21 Aug 2022 16:18:08 +0000
-Message-ID: <42117.c1221576691@nixpkgs.nixlore.dev>
-In-Reply-To: <42117@nixpkgs.nixlore.dev>
-References: <42117@nixpkgs.nixlore.dev>
+Subject: Re: `haskell.lib.justStaticExecutables` doesn't seem to reduce closure size
+Date: Wed, 05 Oct 2022 23:06:11 +0000
+Message-ID: <42095.c1269085814@nixpkgs.nixlore.dev>
+In-Reply-To: <42095@nixpkgs.nixlore.dev>
+References: <42095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-1221576691
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42095#issuecomment-1269085814
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created an [FHS environment](https://nixos.org/manual/nixpkgs/stable/#sec-fhs-environments) so that I could run some `#!/bin/bash` scripts, and I ran into this bug. The workaround that I came up with is to have the user run
-```bash
-sudo nix-shell
+This *is* a duplicate of that issue for pandoc (that issue is scoped to just pandoc, however!), but strip does not seem to fix it on my aarch64-darwin, while building a large (currently proprietary) binary with GHC-9.2.4.
+
+Nixpkgs commit d6490a0bd9dfb298fcd8382d3363b86870dc7340
+
+Paths to libraries that are affected (big app!):
+
 ```
-, and then, once the shell starts, run
-```bash
-sudo -u <their-username> bash
+/nix/store/cjwzzk4lwkzhl5d81ycxll46v7lkh04q-warp-3.3.21/etc
+/nix/store/cjwzzk4lwkzhl5d81ycxll46v7lkh04q-warp-3.3.21/libexec/aarch64-osx-ghc-9.2.4/warp-3.3.21
+/nix/store/cjwzzk4lwkzhl5d81ycxll46v7lkh04q-warp-3.3.21/share/aarch64-osx-ghc-9.2.4/warp-3.3.21
+/nix/store/cjwzzk4lwkzhl5d81ycxll46v7lkh04q-warp-3.3.21/lib/ghc-9.2.4/aarch64-osx-ghc-9.2.4
+/nix/store/cjwzzk4lwkzhl5d81ycxll46v7lkh04q-warp-3.3.21/lib/ghc-9.2.4/aarch64-osx-ghc-9.2.4/warp-3.3.21-KgMrgV3QBolBwpD4
+ttB2Wl
+/nix/store/cjwzzk4lwkzhl5d81ycxll46v7lkh04q-warp-3.3.21/bin
+/nix/store/rpva2yd70cisdq7a0w88b1s834m39llz-hs-opentelemetry-sdk-0.0.3.3/etc
+/nix/store/rpva2yd70cisdq7a0w88b1s834m39llz-hs-opentelemetry-sdk-0.0.3.3/libexec/aarch64-osx-ghc-9.2.4/hs-opentelemetry-
+sdk-0.0.3.3
+/nix/store/rpva2yd70cisdq7a0w88b1s834m39llz-hs-opentelemetry-sdk-0.0.3.3/share/aarch64-osx-ghc-9.2.4/hs-opentelemetry-sd
+k-0.0.3.3
+/nix/store/rpva2yd70cisdq7a0w88b1s834m39llz-hs-opentelemetry-sdk-0.0.3.3/lib/ghc-9.2.4/aarch64-osx-ghc-9.2.4
+/nix/store/rpva2yd70cisdq7a0w88b1s834m39llz-hs-opentelemetry-sdk-0.0.3.3/lib/ghc-9.2.4/aarch64-osx-ghc-9.2.4/hs-opentele
+metry-sdk-0.0.3.3-4okP8RUIhRPJ82kxo9f3AG
+/nix/store/rpva2yd70cisdq7a0w88b1s834m39llz-hs-opentelemetry-sdk-0.0.3.3/bin
 ```
-[I also created an example implementation of this workaround.](https://gist.github.com/Jayman2000/366d389f5d54cc3ea762e0a7b142dfe9)
