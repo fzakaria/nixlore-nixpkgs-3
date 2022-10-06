@@ -1,15 +1,27 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] FreeBSD packages: Init at 13.1
-Date: Thu, 06 Oct 2022 20:48:35 +0000
-Message-ID: <82131.c1270670826@nixpkgs.nixlore.dev>
-In-Reply-To: <82131@nixpkgs.nixlore.dev>
-References: <82131@nixpkgs.nixlore.dev>
+Date: Thu, 06 Oct 2022 20:57:28 +0000
+Message-ID: <82131.rc989476561@nixpkgs.nixlore.dev>
+In-Reply-To: <82131.rc666846524@nixpkgs.nixlore.dev>
+References: <82131@nixpkgs.nixlore.dev> <82131.rc666846524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82131#issuecomment-1270670826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82131#discussion_r989476561
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Temporary changing the target branch so we get smaller change until `staging` hits `master`.
+> diff --git a/pkgs/os-specific/bsd/freebsd/default.nix b/pkgs/os-specific/bsd/freebsd/default.nix
+> @@ -0,0 +1,347 @@
+> [...]
+> +    noCC = true;
+> +    dontBuild = true;
+> +    installPhase = ''
+> +      mkdir -p "$out/bin" "$man/share/man"
+> +      mv "$BSDSRCDIR/${path}/lorder.sh" "$out/bin/lorder"
+> +      chmod +x "$out/bin/lorder"
+> +      mv "$BSDSRCDIR/${path}/lorder.1" "$man/share/man"
+> +      exit 0;
+
+Fixed.
