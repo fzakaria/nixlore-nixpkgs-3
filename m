@@ -1,27 +1,15 @@
-From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
+From: "henriod" <henriod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dj-static: init at 0.0.6
-Date: Sat, 01 Oct 2022 05:02:09 +0000
-Message-ID: <64527.rc985050191@nixpkgs.nixlore.dev>
-In-Reply-To: <64527.rc919057177@nixpkgs.nixlore.dev>
-References: <64527@nixpkgs.nixlore.dev> <64527.rc919057177@nixpkgs.nixlore.dev>
+Subject: Re: django.gis: cannot use GDAL in python project
+Date: Thu, 06 Oct 2022 11:11:26 +0000
+Message-ID: <64451.c1269831326@nixpkgs.nixlore.dev>
+In-Reply-To: <64451@nixpkgs.nixlore.dev>
+References: <64451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64527#discussion_r985050191
-X-GitHub-Login: MrMebelMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64451#issuecomment-1269831326
+X-GitHub-Login: henriod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/static3/default.nix b/pkgs/development/python-modules/static3/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  };
-> +
-> +  doCheck = false; # FIXME: ERROR: file or directory not found: tests
-> +
-> +  checkInputs = [ pytestcov webtest ];
-> +
-> +  meta = with lib; {
-> +    description = "A really simple WSGI way to serve static (or mixed) content.";
-
-Fixed :+1:
+This issue still persist
