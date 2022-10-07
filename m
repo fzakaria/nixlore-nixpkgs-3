@@ -1,23 +1,26 @@
-From: "maxhaiduk" <maxhaiduk@users.noreply.github.com>
+From: "dunnl" <dunnl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Slack URL handler
-Date: Mon, 25 Jul 2022 11:53:45 +0000
-Message-ID: <18791.c1193952677@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 18:49:38 +0000
+Message-ID: <18791.c1271967593@nixpkgs.nixlore.dev>
 In-Reply-To: <18791@nixpkgs.nixlore.dev>
 References: <18791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18791#issuecomment-1193952677
-X-GitHub-Login: maxhaiduk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18791#issuecomment-1271967593
+X-GitHub-Login: dunnl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only workaround that helped me to log in to desktop slack on Manjaro Linux is: 
-1. Add an argument logging to the xdg-open script
-Paste it after the shebang of the script `which xdg-open`
-`echo $1 > /some-log-file`
-3. Press the button **Sign in to Slack** in the desktop app
-4. Choose your workspace and press xdg-open
-5. Go to the `some-log-file` and copy the URL
-6. Run in the terminal
-`xdg-open slack://TRB94HEAU/magic-login...`
+I'm still having issues with Slack and its URLs. I'm on Nixos 22.05
+```
+>nixos-version
+22.05.2568.9b9f4bb4e11 (Quokka)
+```
+and Slack installed with `nix-env -iA nixos.slack` doesn't reliably handle magic links. I'm trying to open `slack://` URLs from Chrome, which is calling `xdg-open`. Running `slack` from a shell shows that Slack is in fact getting the message. I see
+```
+[10/07/22, 14:32:18:847] info: Store: HANDLE_DEEP_LINK {
+  "url": "slack://t01165hkflk/magic-login/<my magic login hash>"
+} 
+```
+However, nothing is happening in Slack's GUI. This behavior does not change when I install Slack system-wide. My DE is Plasma if that makes any difference. (Hard for me to tell with this sort of thing.)
