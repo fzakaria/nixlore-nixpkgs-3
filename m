@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Minion3665" <Minion3665@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: 1.10.0 -> 2.0.0
-Date: Wed, 17 Aug 2022 16:38:32 +0000
-Message-ID: <85700.c1218255362@nixpkgs.nixlore.dev>
-In-Reply-To: <85700@nixpkgs.nixlore.dev>
-References: <85700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] Pkg jetbrains toolbox
+Date: Wed, 12 Oct 2022 14:11:31 +0000
+Message-ID: <86020.c1276248836@nixpkgs.nixlore.dev>
+In-Reply-To: <86020@nixpkgs.nixlore.dev>
+References: <86020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85700#issuecomment-1218255362
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86020#issuecomment-1276248836
+X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I need JetBrains Toolbox to download JetBrains Fleet Beta, maybe I will take this outside work.
 
-https://discourse.nixos.org/t/should-we-support-encoding-runtime-dependencies-without-requiring-a-specific-implementation/21031/10
+Did you make any progress on this? Given fleet is now in public beta I'm quite interested in finding a way to support it
