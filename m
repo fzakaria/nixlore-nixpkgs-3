@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "winny-" <winny-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow using existing ACME certificate
-Date: Sun, 21 Aug 2022 00:27:04 +0000
-Message-ID: <33900.rc950764692@nixpkgs.nixlore.dev>
-In-Reply-To: <33900.rc950746877@nixpkgs.nixlore.dev>
-References: <33900@nixpkgs.nixlore.dev> <33900.rc950746877@nixpkgs.nixlore.dev>
+Subject: Re: /etc/skel is not being used for createHome
+Date: Sat, 15 Oct 2022 06:27:28 +0000
+Message-ID: <33586.c1279674503@nixpkgs.nixlore.dev>
+In-Reply-To: <33586@nixpkgs.nixlore.dev>
+References: <33586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33900#discussion_r950764692
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33586#issuecomment-1279674503
+X-GitHub-Login: winny-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -174,7 +177,7 @@ let
->  
->          redirectListen = filter (x: !x.ssl) defaultListen;
->  
-> -        acmeLocation = ''
-> +        acmeLocation = optionalString (vhost.enableACME || vhost.useACMEHost != null) ''
-
-Hmm, I actually have no idea if it is needed. I probably just kept it in case Let’s Encrypt runs the challenge on all subdomains in the certificate.
+Any possibility in getting traction on this issue?
