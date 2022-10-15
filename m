@@ -1,26 +1,18 @@
-From: "zeorin" <zeorin@users.noreply.github.com>
+From: "wolfsprite" <wolfsprite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-suspend.service doesn't support lib/systemd/system-sleep dropins
-Date: Thu, 13 Oct 2022 22:09:10 +0000
-Message-ID: <81136.c1278227805@nixpkgs.nixlore.dev>
-In-Reply-To: <81136@nixpkgs.nixlore.dev>
-References: <81136@nixpkgs.nixlore.dev>
+Subject: Re: Baloo file indexer runs at 100% CPU
+Date: Sat, 15 Oct 2022 21:18:49 +0000
+Message-ID: <81131.c1279834206@nixpkgs.nixlore.dev>
+In-Reply-To: <81131@nixpkgs.nixlore.dev>
+References: <81131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81136#issuecomment-1278227805
-X-GitHub-Login: zeorin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81131#issuecomment-1279834206
+X-GitHub-Login: wolfsprite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spikespaz if you yourself create the script in `/etc/systemd/system-sleep/` it'll work just fine. This issue is about *packages* that have included files at `/usr/lib/systemd/system-sleep` not working. I have the following in my `configuration.nix` and it works:
+Seems to still be an issue, at least in my case where I enabled syncthing to sync with someone that has lots of files. 
+Took a while to figure out what was locking up my system since my system kept locking up. :(
 
-```nix
-{
-  environment.etc."systemd/system-sleep/post-hibernate-pkill-slock.sh".source =
-    pkgs.writeShellScript "post-hibernate-pkill-slock.sh" ''
-      if [ "$1-$SYSTEMD_SLEEP_ACTION" = "post-hibernate" ]; then
-        ${pkgs.procps}/bin/pkill slock
-      fi
-    '';
-}
-```
+(to confirm, baloo was at the top of htop using significant amount of CPU with multiple processes, even after I had ended the syncthing process)
