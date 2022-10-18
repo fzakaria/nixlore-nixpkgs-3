@@ -1,17 +1,15 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "bronson" <bronson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nextcloud: rebuild does not change adminpass
-Date: Thu, 13 Oct 2022 06:54:02 +0000
-Message-ID: <84256.c1277115594@nixpkgs.nixlore.dev>
+Date: Tue, 18 Oct 2022 18:09:44 +0000
+Message-ID: <84256.c1282810434@nixpkgs.nixlore.dev>
 In-Reply-To: <84256@nixpkgs.nixlore.dev>
 References: <84256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84256#issuecomment-1277115594
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84256#issuecomment-1282810434
+X-GitHub-Login: bronson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's only complex if it's not packaged nicely,
-
-I'd prefer a sso over having to manage users in multiple services
+Well that's true, a low-configuration NixOS-wide SSO would be useful. If anyone is working on one, I hope you get ahold of me so I can try it!
