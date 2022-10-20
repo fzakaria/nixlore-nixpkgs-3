@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bzip2: 1.0.7
-Date: Sat, 16 Jul 2022 06:35:58 +0000
-Message-ID: <64817.closed.1657953358@nixpkgs.nixlore.dev>
-In-Reply-To: <64817@nixpkgs.nixlore.dev>
-References: <64817@nixpkgs.nixlore.dev>
+Subject: Re: KMail/Akonadi major memory leak and CPU usage in NixOS 19.03
+Date: Thu, 20 Oct 2022 22:43:55 +0000
+Message-ID: <65019.closed.1666305835@nixpkgs.nixlore.dev>
+In-Reply-To: <65019@nixpkgs.nixlore.dev>
+References: <65019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64817
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65019
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
