@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: manual: navigation sidebar
-Date: Sat, 22 Oct 2022 14:39:38 +0000
-Message-ID: <26932.c1287812972@nixpkgs.nixlore.dev>
-In-Reply-To: <26932@nixpkgs.nixlore.dev>
-References: <26932@nixpkgs.nixlore.dev>
+Subject: Re: Document makeExtensible & makeOverridable
+Date: Sat, 22 Oct 2022 14:39:40 +0000
+Message-ID: <26869.c1287812980@nixpkgs.nixlore.dev>
+In-Reply-To: <26869@nixpkgs.nixlore.dev>
+References: <26869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26932#issuecomment-1287812972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26869#issuecomment-1287812980
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
