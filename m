@@ -1,15 +1,17 @@
-From: "henriod" <henriod@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: django.gis: cannot use GDAL in python project
-Date: Thu, 06 Oct 2022 11:11:26 +0000
-Message-ID: <64451.c1269831326@nixpkgs.nixlore.dev>
-In-Reply-To: <64451@nixpkgs.nixlore.dev>
-References: <64451@nixpkgs.nixlore.dev>
+Subject: Re: Doc missing: Deprecation process
+Date: Sat, 22 Oct 2022 14:39:47 +0000
+Message-ID: <64296.c1287813012@nixpkgs.nixlore.dev>
+In-Reply-To: <64296@nixpkgs.nixlore.dev>
+References: <64296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64451#issuecomment-1269831326
-X-GitHub-Login: henriod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64296#issuecomment-1287813012
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue still persist
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2022-10-22-documentation-team-meeting-notes-12-nixcon-edition/22689/1
