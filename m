@@ -1,31 +1,17 @@
-From: "sminf" <sminf@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: tmpOnTmpfs size option
-Date: Sat, 26 Mar 2022 13:16:44 +0000
-Message-ID: <23912.c1079692626@nixpkgs.nixlore.dev>
-In-Reply-To: <23912@nixpkgs.nixlore.dev>
-References: <23912@nixpkgs.nixlore.dev>
+Subject: Re: Package MirageOS
+Date: Sat, 22 Oct 2022 17:54:17 +0000
+Message-ID: <23955.c1287869500@nixpkgs.nixlore.dev>
+In-Reply-To: <23955@nixpkgs.nixlore.dev>
+References: <23955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23912#issuecomment-1079692626
-X-GitHub-Login: sminf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23955#issuecomment-1287869500
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @pinpox have you tried increasing size of /tmp ? eg
-> 
-> ```
-> services.logind.extraConfig = ''
->     RuntimeDirectorySize=20G
->   '';
-> ```
-configuration.nix
-```nix
-{
-  services.logind.extraConfig = ''
-    RuntimeDirectorySize=8G
-    RuntimeDirectoryInodesMax=1048576  
-  '';
-}
-```
-Rebuild nixos and reboot.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/linux-unikernel/22648/2
