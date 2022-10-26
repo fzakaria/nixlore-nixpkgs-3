@@ -1,15 +1,29 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandem: init at 1.5.0 (help needed!)
-Date: Wed, 07 Sep 2022 06:46:22 +0000
-Message-ID: <83584.c1238975992@nixpkgs.nixlore.dev>
-In-Reply-To: <83584@nixpkgs.nixlore.dev>
-References: <83584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: 0.9.9 -> 0.9.12, refactor
+Date: Wed, 26 Oct 2022 23:13:36 +0000
+Message-ID: <83922.rc1006263590@nixpkgs.nixlore.dev>
+In-Reply-To: <83922.patch.d68135c80333@nixpkgs.nixlore.dev>
+References: <83922@nixpkgs.nixlore.dev> <83922.patch.d68135c80333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83584#issuecomment-1238975992
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83922#discussion_r1006263590
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 2.2.307 got released upstream
+> diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
+> @@ -1,105 +1,95 @@
+> [...]
+> +    rm $out/etc/xrdp/{rsakeys.ini,key.pem,cert.pem}
+> +
+> +    cp $src/keygen/openssl.conf $out/share/xrdp/openssl.conf
+> +
+> +    substituteInPlace $out/etc/xrdp/sesman.ini --replace /etc/xrdp/pulse $out/etc/xrdp/pulse
+> +
+> +    # remove all session types except Xorg (they are not supported by this setup)
+> +    ${perl}/bin/perl -i -ne 'print unless /\[(X11rdp|Xvnc|console|vnc-any|sesman-any|rdp-any|neutrinordp-any)\]/ .. /^$/' $out/etc/xrdp/xrdp.ini
+
+```suggestion
+    perl -i -ne 'print unless /\[(X11rdp|Xvnc|console|vnc-any|sesman-any|rdp-any|neutrinordp-any)\]/ .. /^$/' $out/etc/xrdp/xrdp.ini
+```
