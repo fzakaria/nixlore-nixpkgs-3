@@ -1,15 +1,15 @@
-From: "Petemir" <Petemir@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/calibre-server: Add address configuration
-Date: Thu, 20 Oct 2022 19:28:17 +0000
-Message-ID: <73110.c1286035660@nixpkgs.nixlore.dev>
-In-Reply-To: <73110@nixpkgs.nixlore.dev>
-References: <73110@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_stage-1.nix_/_mktemp:_failed_to_create_directory_via_templa?= =?utf-8?q?te_=E2=80=98initrd-secrets.XXXXXXXXXX=E2=80=99:_Read-only_file_?= =?utf-8?q?system?=
+Date: Thu, 27 Oct 2022 23:07:37 +0000
+Message-ID: <73404.c1294218018@nixpkgs.nixlore.dev>
+In-Reply-To: <73404@nixpkgs.nixlore.dev>
+References: <73404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73110#issuecomment-1286035660
-X-GitHub-Login: Petemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73404#issuecomment-1294218018
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@endocrimes Any chance of solving the conflict? Thanks!
+Is this a release blocker for 22.11 ? cc @mweinelt ?
