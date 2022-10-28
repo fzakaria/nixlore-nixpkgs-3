@@ -1,15 +1,15 @@
-From: "mastarija" <mastarija@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ALSA restore udev rule not working
-Date: Fri, 12 Aug 2022 21:52:18 +0000
-Message-ID: <54387.c1213545811@nixpkgs.nixlore.dev>
-In-Reply-To: <54387@nixpkgs.nixlore.dev>
-References: <54387@nixpkgs.nixlore.dev>
+Subject: Re: nondeterministic behaviour of nixos containers
+Date: Fri, 28 Oct 2022 22:51:13 +0000
+Message-ID: <54389.c1295597095@nixpkgs.nixlore.dev>
+In-Reply-To: <54389@nixpkgs.nixlore.dev>
+References: <54389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54387#issuecomment-1213545811
-X-GitHub-Login: mastarija
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54389#issuecomment-1295597095
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this? I'm having problems with alsa settings not being restored on startup.
+Has this been solved yet?
