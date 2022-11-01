@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] FreeBSD packages: Init at 13.1
-Date: Tue, 01 Nov 2022 13:29:19 +0000
-Message-ID: <82131.rc1010425562@nixpkgs.nixlore.dev>
-In-Reply-To: <82131.patch.66aa02f190d1@nixpkgs.nixlore.dev>
-References: <82131@nixpkgs.nixlore.dev> <82131.patch.66aa02f190d1@nixpkgs.nixlore.dev>
+Date: Tue, 01 Nov 2022 15:34:57 +0000
+Message-ID: <82131.rc1010574899@nixpkgs.nixlore.dev>
+In-Reply-To: <82131.rc1010425562@nixpkgs.nixlore.dev>
+References: <82131@nixpkgs.nixlore.dev> <82131.rc1010425562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82131#discussion_r1010425562
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82131#discussion_r1010574899
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    freebsd12 = { execFormat = elf;     families = { inherit bsd; }; name = "freebsd"; version = 12; };
 > +    freebsd13 = { execFormat = elf;     families = { inherit bsd; }; name = "freebsd"; version = 13; };
 
-IIRC Nix's configure script makes a point of stripping version information from system doubles, so it might be impossible to get such a double as `builtins.currentSystem`.
+You and @alyssais should work that out :) I am not sure what is more correct. If what we have is more correct, that is fine with me we can worry about native compilation later! :D
+
+(i.e. `system`s that `builtins.currentSystem` would never produce are not a problem for cross compilation only,)
