@@ -1,15 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Swapspace: dynamically manage swapspace on NixOS
-Date: Sun, 30 Oct 2022 18:43:17 +0000
-Message-ID: <88093.c1296324420@nixpkgs.nixlore.dev>
-In-Reply-To: <88093@nixpkgs.nixlore.dev>
-References: <88093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: rewrite in Rust
+Date: Wed, 02 Nov 2022 17:00:48 +0000
+Message-ID: <88517.c1300915171@nixpkgs.nixlore.dev>
+In-Reply-To: <88517@nixpkgs.nixlore.dev>
+References: <88517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88093#issuecomment-1296324420
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88517#issuecomment-1300915171
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should reuse the [upstream systemd unit file](https://github.com/Tookmund/Swapspace/blob/master/swapspace.service) by copying it to the package output and then using it in the NixOS module. Let me know if you need help with that. I'll be happy to help you on this.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/why-isnt-there-an-official-built-in-way-to-find-what-package-provides-a-specific-executable/22937/3
