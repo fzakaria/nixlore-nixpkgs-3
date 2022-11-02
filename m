@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg + SDL
+Subject: Re: ffmpeg-full: ffplay is missing
 Date: Wed, 02 Nov 2022 15:15:42 +0000
-Message-ID: <24658.c1300648266@nixpkgs.nixlore.dev>
-In-Reply-To: <24658@nixpkgs.nixlore.dev>
-References: <24658@nixpkgs.nixlore.dev>
+Message-ID: <24783.c1300648229@nixpkgs.nixlore.dev>
+In-Reply-To: <24783@nixpkgs.nixlore.dev>
+References: <24783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24658#issuecomment-1300648266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24783#issuecomment-1300648229
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
