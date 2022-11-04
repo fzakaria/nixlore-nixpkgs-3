@@ -1,15 +1,31 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The result of (nixos-install && nixos-enter) lacks the /tmp directory
-Date: Thu, 03 Nov 2022 22:36:05 +0000
-Message-ID: <39140.c1302756185@nixpkgs.nixlore.dev>
-In-Reply-To: <39140@nixpkgs.nixlore.dev>
-References: <39140@nixpkgs.nixlore.dev>
+Subject: Re: kubernetes support is missing some documentation
+Date: Fri, 04 Nov 2022 09:07:52 +0000
+Message-ID: <39327.c1303148880@nixpkgs.nixlore.dev>
+In-Reply-To: <39327@nixpkgs.nixlore.dev>
+References: <39327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39140#issuecomment-1302756185
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39327#issuecomment-1303148880
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding my previous comment, I have confirmed that systemd-tmpfiles is indeed not in the PATH and one should not assume that it would be there. That is because the dependency of nixos-enter on systemd hasn't been declared in [`tools.nix`](https://github.com/Mikilio/nixpkgs/blob/e0b861b3275ded7f7ae91386c2b39787478b56ec/nixos/modules/installer/tools/tools.nix#L64-L68) where it should be. The fix should be easy, so I will submit a pull request.
+Go to https://search.nixos.org/packages?channel=22.05&from=0&size=50&sort=relevance&type=packages&query=helmplugins and see that there are no results. However, there are a bunch of plugins available.
+
+In https://nixos.org/manual/nixpkgs/stable/ there are no docs about how to create a plugin-ed helm.
+
+This works, but there's no way to discover it unless you read the code:
+
+```nix
+      overlays.helm = final: prev: {
+        kubernetes-helm-wrapped = final.wrapHelm prev.kubernetes-helm {
+          plugins = with final.kubernetes-helmPlugins; [
+            helm-diff
+          ];
+        };
+      };
+```
+
+@moduon MT-1503 https://github.com/NixOS/nixos-search/issues/560
