@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "haampie" <haampie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg-full: ffplay is missing
-Date: Wed, 02 Nov 2022 15:15:42 +0000
-Message-ID: <24783.c1300648229@nixpkgs.nixlore.dev>
-In-Reply-To: <24783@nixpkgs.nixlore.dev>
-References: <24783@nixpkgs.nixlore.dev>
+Subject: Re: Link to libraries through absolute paths?
+Date: Fri, 04 Nov 2022 10:36:33 +0000
+Message-ID: <24844.c1303238338@nixpkgs.nixlore.dev>
+In-Reply-To: <24844@nixpkgs.nixlore.dev>
+References: <24844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24783#issuecomment-1300648229
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-1303238338
+X-GitHub-Login: haampie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-isnt-there-an-official-built-in-way-to-find-what-package-provides-a-specific-executable/22937/1
+In the [Spack package manager](https://spack.readthedocs.io/en/latest/config_yaml.html#shared-linking-bind) we now enable this feature under a config flag.
