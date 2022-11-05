@@ -1,27 +1,17 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pandoc - statically linked closure-size
-Date: Sat, 05 Nov 2022 07:01:04 +0000
-Message-ID: <34376.c1304426235@nixpkgs.nixlore.dev>
+Date: Sat, 05 Nov 2022 10:41:13 +0000
+Message-ID: <34376.c1304493789@nixpkgs.nixlore.dev>
 In-Reply-To: <34376@nixpkgs.nixlore.dev>
 References: <34376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34376#issuecomment-1304426235
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34376#issuecomment-1304493789
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the cabal issue, looks like there's a 3-week-old PR to add package info without paths. Maybe some nix Haskellers would want to have a look? https://github.com/haskell/cabal/pull/8534
+> but [hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.pandoc.x86_64-linux#tabs-charts](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.pandoc.x86_64-linux#tabs-charts) shows a closure size of only 223MiB. Am I measuring incorrectly?
 
-----
-
-I see a large closure size locally:
-```
-$ nix path-info -S $(which pandoc)
-/nix/store/w63pgjhzgk0bnizszkdbr6qid7a1aiq1-pandoc-2.17.1.1	5047408816
-```
-but https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.pandoc.x86_64-linux#tabs-charts shows a closure size of only 223MiB. Am I measuring incorrectly?
-
-
-downstream: https://github.com/NixOS/nixpkgs/pull/199442, https://github.com/EmaApps/emanote/issues/295
+This PR was mostly about `pandoc` referencing `ghc`, as pointed out in [the 1st comment of this thread](https://github.com/NixOS/nixpkgs/issues/34376#issuecomment-362634650). Now, on `master` it's not, you can test this for yourself with `nix why-depends` or `nix-store --query --references`.
