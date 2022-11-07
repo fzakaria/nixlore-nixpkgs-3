@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: createRustPackage fails for packages which use the patch feature in Cargo.toml
-Date: Tue, 01 Nov 2022 11:28:05 +0000
-Message-ID: <72859.c1298382914@nixpkgs.nixlore.dev>
-In-Reply-To: <72859@nixpkgs.nixlore.dev>
-References: <72859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-packages.pyswip: init at 0.2.9
+Date: Mon, 07 Nov 2022 23:17:19 +0000
+Message-ID: <72803.c1306353838@nixpkgs.nixlore.dev>
+In-Reply-To: <72803@nixpkgs.nixlore.dev>
+References: <72803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72859#issuecomment-1298382914
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72803#issuecomment-1306353838
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/fixing-the-polars-package-cargo-patch-frozen/22901/1
+Closing due to inactivity from author.
