@@ -1,15 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xrandrHeads doesnt seem to work (maybe nvidia related)
-Date: Thu, 03 Nov 2022 23:40:33 +0000
-Message-ID: <72250.c1302794573@nixpkgs.nixlore.dev>
-In-Reply-To: <72250@nixpkgs.nixlore.dev>
-References: <72250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: delay/remove 4 deprecation warnings
+Date: Mon, 07 Nov 2022 23:27:30 +0000
+Message-ID: <72260.c1306366858@nixpkgs.nixlore.dev>
+In-Reply-To: <72260@nixpkgs.nixlore.dev>
+References: <72260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72250#issuecomment-1302794573
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72260#issuecomment-1306366858
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue in unstable.
+This PR is really old and we are not going to undeprecate functions years later.
