@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools.diskImageFuns.debian9x86_64: update source url
-Date: Thu, 20 Oct 2022 09:00:37 +0000
-Message-ID: <86575.closed.1666256437@nixpkgs.nixlore.dev>
-In-Reply-To: <86575@nixpkgs.nixlore.dev>
-References: <86575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyln-client: init at 0.8.0
+Date: Mon, 07 Nov 2022 23:22:58 +0000
+Message-ID: <86882.c1306360963@nixpkgs.nixlore.dev>
+In-Reply-To: <86882@nixpkgs.nixlore.dev>
+References: <86882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86575
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86882#issuecomment-1306360963
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval
