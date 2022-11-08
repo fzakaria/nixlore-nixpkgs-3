@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doc: missing for writeScriptBin etc.
-Date: Sat, 22 Oct 2022 14:39:39 +0000
-Message-ID: <85885.c1287812974@nixpkgs.nixlore.dev>
-In-Reply-To: <85885@nixpkgs.nixlore.dev>
-References: <85885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rutorrent: init at 3.10-beta
+Date: Tue, 08 Nov 2022 00:22:33 +0000
+Message-ID: <85613.rc1016025095@nixpkgs.nixlore.dev>
+In-Reply-To: <85613.patch.862a4c1593df@nixpkgs.nixlore.dev>
+References: <85613@nixpkgs.nixlore.dev> <85613.patch.862a4c1593df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85885#issuecomment-1287812974
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85613#discussion_r1016025095
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/p2p/rutorrent/default.nix b/pkgs/applications/networking/p2p/rutorrent/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/
+> +    cp -r . $out/
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
 
-https://discourse.nixos.org/t/2022-10-22-documentation-team-meeting-notes-12-nixcon-edition/22689/1
+```suggestion
+  meta = with lib; {
+```
