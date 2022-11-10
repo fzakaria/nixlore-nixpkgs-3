@@ -1,17 +1,18 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jekyll does not include redcarpet
-Date: Tue, 11 Oct 2022 09:00:25 +0000
-Message-ID: <20617.c1274351257@nixpkgs.nixlore.dev>
-In-Reply-To: <20617@nixpkgs.nixlore.dev>
-References: <20617@nixpkgs.nixlore.dev>
+Subject: Re: yarn2nix
+Date: Thu, 10 Nov 2022 09:15:02 +0000
+Message-ID: <20637.c1309987335@nixpkgs.nixlore.dev>
+In-Reply-To: <20637@nixpkgs.nixlore.dev>
+References: <20637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20617#issuecomment-1274351257
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20637#issuecomment-1309987335
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue still exists on current nixos-unstable (37bd39839acf99c5b738319f42478296f827f274). It is also present when setting `withOptionalDependencies`.
+There’s also `js2nix` now 
 
-The reason it is not more often a problem is that the default markdown processor, kramdown, is included. redcarpet also seems in common use though.
+* https://discourse.nixos.org/t/announcing-js2nix-scale-your-node-js-project-builds-with-nix/23111
+* https://github.com/canva-public/js2nix/
