@@ -1,15 +1,16 @@
-From: "mfenniak" <mfenniak@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager: '/usr/libexec/qemu-bridge-helper' is not a suitable bridge helper
-Date: Fri, 11 Nov 2022 17:49:24 +0000
-Message-ID: <34972.c1311991368@nixpkgs.nixlore.dev>
-In-Reply-To: <34972@nixpkgs.nixlore.dev>
-References: <34972@nixpkgs.nixlore.dev>
+Subject: Re: Cursor is too tiny on HiDPI displays
+Date: Sat, 12 Nov 2022 10:16:39 +0000
+Message-ID: <34603.c1312446732@nixpkgs.nixlore.dev>
+In-Reply-To: <34603@nixpkgs.nixlore.dev>
+References: <34603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34972#issuecomment-1311991368
-X-GitHub-Login: mfenniak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34603#issuecomment-1312446732
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be fixed by the already-merged #187211, which I assume should be in upcoming NixOS 22.11.  It's working for me on unstable.
+This should have been fixed in dd38ae1f2c0ae9eb53a3454b0633c2b29f14a0ef.
+If you set `services.xserver.dpi` the default cursor will now be scaled automatically.
