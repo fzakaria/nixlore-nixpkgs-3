@@ -1,15 +1,18 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "weitzj" <weitzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `haskell.lib.justStaticExecutables` doesn't seem to reduce closure size
-Date: Wed, 05 Oct 2022 23:17:37 +0000
-Message-ID: <42095.closed.1665011857@nixpkgs.nixlore.dev>
-In-Reply-To: <42095@nixpkgs.nixlore.dev>
-References: <42095@nixpkgs.nixlore.dev>
+Subject: Re: sign bootloader to make it compatible with UEFI secure boot?
+Date: Sat, 12 Nov 2022 13:57:47 +0000
+Message-ID: <42127.c1312483509@nixpkgs.nixlore.dev>
+In-Reply-To: <42127@nixpkgs.nixlore.dev>
+References: <42127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42095
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-1312483509
+X-GitHub-Login: weitzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Just a hint:
+Would this project also be feasible to integrate with NixOs? Looks like it had secure boot available for ZFS
+
+https://github.com/zbm-dev/zfsbootmenu
