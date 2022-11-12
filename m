@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gpa: init at 20.1.1585397060
-Date: Mon, 07 Nov 2022 23:33:39 +0000
-Message-ID: <88851.r1171236024@nixpkgs.nixlore.dev>
-In-Reply-To: <88851@nixpkgs.nixlore.dev>
-References: <88851@nixpkgs.nixlore.dev>
+Subject: Re: projectm visualizations in clementine
+Date: Sat, 12 Nov 2022 20:14:05 +0000
+Message-ID: <89021.c1312563155@nixpkgs.nixlore.dev>
+In-Reply-To: <89021@nixpkgs.nixlore.dev>
+References: <89021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88851#pullrequestreview-1171236024
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89021#issuecomment-1312563155
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please update the PR to eval with current nixpkgs master.
+Personally i switched to Strawberry player a while ago and I am no longer interested in this issue, feel free to reopen if this bothers you.
