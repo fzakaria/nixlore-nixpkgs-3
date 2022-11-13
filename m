@@ -1,17 +1,15 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cpufreq: Remove the alias to set the cpu frequency governor
-Date: Fri, 04 Nov 2022 16:36:36 +0000
-Message-ID: <53301.c1303852223@nixpkgs.nixlore.dev>
-In-Reply-To: <53301@nixpkgs.nixlore.dev>
-References: <53301@nixpkgs.nixlore.dev>
+Subject: Re: QtWebKit needs to be deprecated
+Date: Sun, 13 Nov 2022 19:57:13 +0000
+Message-ID: <53079.c1312808135@nixpkgs.nixlore.dev>
+In-Reply-To: <53079@nixpkgs.nixlore.dev>
+References: <53079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53301#issuecomment-1303852223
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53079#issuecomment-1312808135
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why there is still a TODO says `This should be aliased to powerManagement.cpufreq.governor.` in the code if the alias is not a good idea?  Maybe we should delete the TODO?
-
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/tasks/cpu-freq.nix#L15
+apitrace is done: #201032
