@@ -1,15 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nblock" <nblock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam / steam-run: make it possible / document how to override steamrt dependencies
-Date: Tue, 18 Oct 2022 21:49:45 +0000
-Message-ID: <32881.closed.1666129785@nixpkgs.nixlore.dev>
-In-Reply-To: <32881@nixpkgs.nixlore.dev>
-References: <32881@nixpkgs.nixlore.dev>
+Subject: Re: networkmanagerapplet doesn't find icons as user package
+Date: Tue, 15 Nov 2022 22:03:01 +0000
+Message-ID: <32730.c1315917678@nixpkgs.nixlore.dev>
+In-Reply-To: <32730@nixpkgs.nixlore.dev>
+References: <32730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32881
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32730#issuecomment-1315917678
+X-GitHub-Login: nblock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> I'm still facing this issue when running via `nm-applet --indicator` with waybar under wayland.
+
+@xanderio In case you are missing parts of the icons/checkboxes - try to remove: 
+
+```css
+border: none;
+border-radius: 0;
+min-height: 0;
+```
+from https://github.com/xanderio/dotfiles/blob/main/home/desktop/wayland/waybar/style.css
