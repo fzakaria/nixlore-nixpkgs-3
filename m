@@ -1,15 +1,15 @@
-From: "9glenda" <9glenda@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] FreeBSD packages: Init at 13.1
-Date: Thu, 17 Nov 2022 19:06:36 +0000
-Message-ID: <82131.c1319078784@nixpkgs.nixlore.dev>
+Date: Thu, 17 Nov 2022 19:18:28 +0000
+Message-ID: <82131.c1319091398@nixpkgs.nixlore.dev>
 In-Reply-To: <82131@nixpkgs.nixlore.dev>
 References: <82131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82131#issuecomment-1319078784
-X-GitHub-Login: 9glenda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82131#issuecomment-1319091398
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally this is merged
+@Mic92 I built zstd and it worked so some C++ does, I thought.
