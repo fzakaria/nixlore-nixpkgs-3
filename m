@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam doesn't use KDE cursor
-Date: Sun, 13 Nov 2022 06:31:57 +0000
-Message-ID: <25444.closed.1668321117@nixpkgs.nixlore.dev>
-In-Reply-To: <25444@nixpkgs.nixlore.dev>
-References: <25444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add a fake uname implementation to the Linux stdenv (that returns hardcoded values)
+Date: Sun, 20 Nov 2022 19:33:58 +0000
+Message-ID: <25240.c1321222947@nixpkgs.nixlore.dev>
+In-Reply-To: <25240@nixpkgs.nixlore.dev>
+References: <25240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25444
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25240#issuecomment-1321222947
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This PR seems stalled. Closing.
