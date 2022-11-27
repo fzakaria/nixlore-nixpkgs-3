@@ -1,19 +1,17 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List-generations and rollback to any configuration
-Date: Sat, 22 Oct 2022 05:52:56 +0000
-Message-ID: <24374.c1287640020@nixpkgs.nixlore.dev>
-In-Reply-To: <24374@nixpkgs.nixlore.dev>
-References: <24374@nixpkgs.nixlore.dev>
+Subject: Re: Infinite recursion when using allowUnfree
+Date: Sun, 27 Nov 2022 03:11:46 +0000
+Message-ID: <24251.c1328160812@nixpkgs.nixlore.dev>
+In-Reply-To: <24251@nixpkgs.nixlore.dev>
+References: <24251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24374#issuecomment-1287640020
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24251#issuecomment-1328160812
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also it would be great if `nixos-rebuild boot` could be set to an old derivation. For some reasons I can't always choose that I startup (not sure why the raspberry pi does not always recognize the keyboard) and it would be great to have.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Use this to boot to a previous generation. Replace 28 with your generation.
-
-    nix-env --switch-generation 28 -p /nix/var/nix/profiles/system
+https://discourse.nixos.org/t/infinite-recursion-encountered-by-making-module-configurable/23508/2
