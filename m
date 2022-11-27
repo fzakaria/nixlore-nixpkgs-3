@@ -1,17 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: `steamlink`
-Date: Sat, 22 Oct 2022 23:07:20 +0000
-Message-ID: <77026.c1287942032@nixpkgs.nixlore.dev>
-In-Reply-To: <77026@nixpkgs.nixlore.dev>
-References: <77026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP grpc: fix static musl build
+Date: Sun, 27 Nov 2022 21:33:58 +0000
+Message-ID: <76877.c1328344994@nixpkgs.nixlore.dev>
+In-Reply-To: <76877@nixpkgs.nixlore.dev>
+References: <76877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77026#issuecomment-1287942032
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76877#issuecomment-1328344994
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This repo has Flatpak build scripts and patches for Steam Link: https://github.com/flathub/com.valvesoftware.SteamLink
-
-And here are tarballs with compiled binaries: https://repo.steampowered.com/steamlink/
+`pkgsStatic.grpc` builds successfully on nixpkgs-unstable. I guess this won't be necessary anymore.
