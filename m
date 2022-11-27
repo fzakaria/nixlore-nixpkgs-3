@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMD Optimization compiler aocc
-Date: Sun, 20 Nov 2022 10:25:31 +0000
-Message-ID: <80626.c1321091203@nixpkgs.nixlore.dev>
-In-Reply-To: <80626@nixpkgs.nixlore.dev>
-References: <80626@nixpkgs.nixlore.dev>
+Subject: Re: Package update: Freenet 1485
+Date: Sun, 27 Nov 2022 23:16:02 +0000
+Message-ID: <80964.closed.1669590962@nixpkgs.nixlore.dev>
+In-Reply-To: <80964@nixpkgs.nixlore.dev>
+References: <80964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80626#issuecomment-1321091203
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80964
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think AOCC should be maintained here and perhaps given a sub-package set like `pkgsLLVM`. An overlay doesn't really make sense for this.
+Closed.
