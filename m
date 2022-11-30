@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdeconnect: Mounting phone's filesystem relies on `sshfs`
-Date: Tue, 30 Aug 2022 01:49:15 +0000
-Message-ID: <33442.closed.1661824155@nixpkgs.nixlore.dev>
-In-Reply-To: <33442@nixpkgs.nixlore.dev>
-References: <33442@nixpkgs.nixlore.dev>
+Subject: Re: GSettings schema of installed software not available to gsettings program or dconf-editor
+Date: Wed, 30 Nov 2022 12:57:20 +0000
+Message-ID: <33277.c1332103451@nixpkgs.nixlore.dev>
+In-Reply-To: <33277@nixpkgs.nixlore.dev>
+References: <33277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33442
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33277#issuecomment-1332103451
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nautilus-extension-not-working/12072/11
