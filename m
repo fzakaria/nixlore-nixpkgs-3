@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-chili: init at 0.5.5
-Date: Mon, 07 Nov 2022 23:52:19 +0000
-Message-ID: <70495.closed.1667865139@nixpkgs.nixlore.dev>
-In-Reply-To: <70495@nixpkgs.nixlore.dev>
-References: <70495@nixpkgs.nixlore.dev>
+Subject: Re: UEFI Boot Option fails to start after fresh 19.03 install
+Date: Wed, 30 Nov 2022 17:27:34 +0000
+Message-ID: <70518.c1332504544@nixpkgs.nixlore.dev>
+In-Reply-To: <70518@nixpkgs.nixlore.dev>
+References: <70518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70518#issuecomment-1332504544
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+19.03 has been EOL for years. If this still happens in supported releases, please open new issues.
