@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doc missing: Deprecation process
-Date: Sat, 22 Oct 2022 14:39:47 +0000
-Message-ID: <64296.c1287813012@nixpkgs.nixlore.dev>
-In-Reply-To: <64296@nixpkgs.nixlore.dev>
-References: <64296@nixpkgs.nixlore.dev>
+Subject: Re: Cannot set default cpu frequency governor
+Date: Wed, 30 Nov 2022 19:40:28 +0000
+Message-ID: <64368.c1332654410@nixpkgs.nixlore.dev>
+In-Reply-To: <64368@nixpkgs.nixlore.dev>
+References: <64368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64296#issuecomment-1287813012
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64368#issuecomment-1332654410
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2022-10-22-documentation-team-meeting-notes-12-nixcon-edition/22689/1
+TLP overriding the governor when enabled is expected behaviour.
