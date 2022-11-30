@@ -1,15 +1,38 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong Nix expression URL for rxvt_unicode-with-plugins
-Date: Wed, 30 Nov 2022 17:49:54 +0000
-Message-ID: <68202.c1332529431@nixpkgs.nixlore.dev>
-In-Reply-To: <68202@nixpkgs.nixlore.dev>
-References: <68202@nixpkgs.nixlore.dev>
+Subject: Re: localtimed fails to set time zone
+Date: Wed, 30 Nov 2022 22:12:47 +0000
+Message-ID: <68489.c1332798989@nixpkgs.nixlore.dev>
+In-Reply-To: <68489@nixpkgs.nixlore.dev>
+References: <68489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68202#issuecomment-1332529431
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68489#issuecomment-1332798989
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/203778
+@lovesegfault I just applied [this change](https://gitlab.com/engmark/root/-/merge_requests/257/diffs) on 22.11, and it did not work. The relevant services just keep restarting:
+
+```console
+$ journalctl --follow --output=cat --unit geoclue.service
+Starting Location Lookup Service...
+Started Location Lookup Service.
+Service not used for 60 seconds. Shutting down..
+geoclue.service: Deactivated successfully.
+Starting Location Lookup Service...
+Started Location Lookup Service.
+Service not used for 60 seconds. Shutting down..
+geoclue.service: Deactivated successfully.
+Starting Location Lookup Service...
+Started Location Lookup Service.
+```
+
+```console
+$ journalctl --follow --output=cat --unit localtimed-geoclue-agent.service
+Starting localtimed-geoclue-agent.service...
+Started localtimed-geoclue-agent.service.
+Geolocation service not in use
+Geolocation service not in use
+[…]
+```
