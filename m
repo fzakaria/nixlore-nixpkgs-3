@@ -1,22 +1,17 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change virtualization-options for nixos-rebuild build-vm
-Date: Wed, 30 Nov 2022 14:59:18 +0000
-Message-ID: <59219.c1332300600@nixpkgs.nixlore.dev>
-In-Reply-To: <59219@nixpkgs.nixlore.dev>
-References: <59219@nixpkgs.nixlore.dev>
+Subject: Re: Cannot mount xfs root partition with kernel 4.19 or later
+Date: Wed, 30 Nov 2022 20:08:28 +0000
+Message-ID: <59384.c1332681670@nixpkgs.nixlore.dev>
+In-Reply-To: <59384@nixpkgs.nixlore.dev>
+References: <59384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59219#issuecomment-1332300600
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59384#issuecomment-1332681670
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that this is a workaround and not a good final solution, but if you want to do it in pure evaluation mode, this should work instead
-```
-{ modulesPath, ...}:
-{
-  imports = [ (modulesPath + "/virtualisation/qemu-vm.nix") ];
-  virtualisation.memorySize = "1G";
-}
-```
+Boot with `boot.shell_on_fail` and check what's up in `dmesg`. I doubt this is a NixOS issue though.
+
+If you have more concrete info and ideally a way we could reproduce this in a VM, please re-open the issue.
