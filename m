@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Nixpkgs manual structure: visibility of package usage notes
-Date: Sat, 22 Oct 2022 14:39:49 +0000
-Message-ID: <77555.c1287813021@nixpkgs.nixlore.dev>
-In-Reply-To: <77555@nixpkgs.nixlore.dev>
-References: <77555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/loolwsd: init - LibreOffice/Collabora Online
+Date: Thu, 01 Dec 2022 19:31:47 +0000
+Message-ID: <77383.c1334260159@nixpkgs.nixlore.dev>
+In-Reply-To: <77383@nixpkgs.nixlore.dev>
+References: <77383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77555#issuecomment-1287813021
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77383#issuecomment-1334260159
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2022-10-22-documentation-team-meeting-notes-12-nixcon-edition/22689/1
+How can I help to get this PR merged? It is super cool!
