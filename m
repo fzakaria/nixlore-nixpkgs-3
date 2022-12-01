@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-not-found: rewrite in Rust
-Date: Wed, 02 Nov 2022 17:00:48 +0000
-Message-ID: <88517.c1300915171@nixpkgs.nixlore.dev>
-In-Reply-To: <88517@nixpkgs.nixlore.dev>
-References: <88517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] find-libs: extract from stage-1 and turn into its own package
+Date: Thu, 01 Dec 2022 15:09:32 +0000
+Message-ID: <88070.c1333911821@nixpkgs.nixlore.dev>
+In-Reply-To: <88070@nixpkgs.nixlore.dev>
+References: <88070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88517#issuecomment-1300915171
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88070#issuecomment-1333911821
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-isnt-there-an-official-built-in-way-to-find-what-package-provides-a-specific-executable/22937/3
+Can I do something to help this PR?
