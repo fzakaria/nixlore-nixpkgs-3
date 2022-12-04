@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "augyg" <augyg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: warn if new release is out
-Date: Wed, 30 Nov 2022 17:53:12 +0000
-Message-ID: <20182.c1332532941@nixpkgs.nixlore.dev>
-In-Reply-To: <20182@nixpkgs.nixlore.dev>
-References: <20182@nixpkgs.nixlore.dev>
+Subject: Re: Option to disable binary cache
+Date: Sun, 04 Dec 2022 02:55:37 +0000
+Message-ID: <20542.c1336307668@nixpkgs.nixlore.dev>
+In-Reply-To: <20542@nixpkgs.nixlore.dev>
+References: <20542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20182#issuecomment-1332532941
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20542#issuecomment-1336307668
+X-GitHub-Login: augyg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RonnyPfannschmidt ah, I didn't see your comment. A MOTD also isn't bad but I think I like the eval warning/error better.
+How am I supposed to stop using a cache then? I am pretty sure that the cache I was pulling from is no longer in service but it's set in my nix.conf file
+
+besides passing the same option to not use caches each time.
