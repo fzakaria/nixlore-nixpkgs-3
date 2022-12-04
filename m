@@ -1,19 +1,17 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dj-static: init at 0.0.6
-Date: Sat, 03 Dec 2022 07:05:07 +0000
-Message-ID: <64527.r1203435159@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2022 08:45:08 +0000
+Message-ID: <64527.c1336351528@nixpkgs.nixlore.dev>
 In-Reply-To: <64527@nixpkgs.nixlore.dev>
 References: <64527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64527#pullrequestreview-1203435159
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64527#issuecomment-1336351528
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-if you can split each derivation into a distinct commit, it can make the git log more readable
-
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/706
