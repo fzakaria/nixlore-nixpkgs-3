@@ -1,19 +1,16 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request `zulip` (server, not `zulip-desktop`)
-Date: Sun, 20 Nov 2022 10:07:35 +0000
-Message-ID: <50209.c1321087778@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 09:37:46 +0000
+Message-ID: <50209.c1339037702@nixpkgs.nixlore.dev>
 In-Reply-To: <50209@nixpkgs.nixlore.dev>
 References: <50209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50209#issuecomment-1321087778
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50209#issuecomment-1339037702
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The package/lockfile reference is some sort of codeload.github.com path, is it normal?
-> 
-> Hmmm, @andersk can explain better. This is the [relevant commit](https://github.com/zulip/zulip/commit/27eed09a840c408d112205826d2639615d3e679a), and [this commit](https://github.com/zulip/zulip/commit/b5dc35ce47c06e56e53733fbb83a23cd6ab3f4fa) has the rationale.
-
-Hm I get it, but I think it made have sense at a moment, but I wonder if this is still needed. I imagine it would require patching `yarn2nix-moretea` to support this kind of URLs.
+On the Python end, I tried `poetry2nix` again, since https://github.com/nix-community/poetry2nix/issues/627 has been closed.
+Had to do https://github.com/python-poetry/poetry/issues/1917#issuecomment-1251667047 to generate the lock file. Encountered [this problem](https://github.com/nix-community/poetry2nix/issues/784) because I set `preferWheels = true`. I don't know how to apply the work arround in https://github.com/nix-community/poetry2nix/issues/784#issuecomment-1308586385.
