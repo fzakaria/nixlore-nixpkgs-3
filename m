@@ -1,24 +1,18 @@
-From: "pmarreck" <pmarreck@users.noreply.github.com>
+From: "RyzeNGrind" <RyzeNGrind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Snap support
-Date: Wed, 07 Sep 2022 20:38:10 +0000
-Message-ID: <30336.c1239847294@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 01:03:48 +0000
+Message-ID: <30336.c1338510412@nixpkgs.nixlore.dev>
 In-Reply-To: <30336@nixpkgs.nixlore.dev>
 References: <30336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-1239847294
-X-GitHub-Login: pmarreck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-1338510412
+X-GitHub-Login: RyzeNGrind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't get the majority of my Steam games to work in the "native" Steam install, but they all work fine via the flatpak (or at least, the same ones that are known to work fine on the Steam Deck or via Proton, now work fine on my NixOS install). That's how I found this thread.
+Hey everyone, fellow n00b here. I am looking to consider using either NixOS or Talos in order to reprovision and redeploy my microk8s home lab cluster. 
+I was wondering if there are any updates on Snap support as it seems to be a bottleneck in order for me to choose between NixOS or Talos as the base OS for the cluster. Based on my limited understanding of Nix to date, it seems Nix is well on its way to being an industry leader in declaratively configured and reproducible build environments but we still seem to be in progress on some major pain points. 
 
-I'm still holding out hope, though, and to that end I bind-mounted the expected flatpak location to the original "native" steam root 😊 (this also prevented me from having to re-download everything, although I could have just copied/moved...):
-```
-  # to get both flatpak steam and native steam to use the same install directory
-  fileSystems."/home/pmarreck/.var/app/com.valvesoftware.Steam/.local/share/Steam" = {
-    device = "/home/pmarreck/.local/share/Steam";
-    options = [ "bind" ];
-  };
-```
+I would like to contribute to building and testing microk8s snap support where possible as I am on the line between choosing to commit to NixOS or Talos as my base OS. It seems Nix can easily do what Talos does plus more. Thoughts?
