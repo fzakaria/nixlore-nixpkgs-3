@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Expose installer ISO's with a newer kernel
-Date: Tue, 06 Dec 2022 12:22:45 +0000
-Message-ID: <69687.c1339243800@nixpkgs.nixlore.dev>
+Date: Wed, 07 Dec 2022 01:23:25 +0000
+Message-ID: <69687.c1340246279@nixpkgs.nixlore.dev>
 In-Reply-To: <69687@nixpkgs.nixlore.dev>
 References: <69687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69687#issuecomment-1339243800
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69687#issuecomment-1340246279
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/204773 could fix the build issue for 21.11.
+Quoting from https://github.com/NixOS/nixos-channel-scripts/pull/57#issuecomment-1264209271
 
-After the linked PR is merged this most likely needs some changes in the channel scripts and/or website.
+> Before adding too much complexity to this script, we should probably think about implementing it in a way where it consumes data provided by the channel.
+> 
+> See for a once working demo: https://github.com/NixOS/nixos-channel-scripts/pull/25#issuecomment-521511375
+
+We need to tackle the way this is exposed for the release buckets.
