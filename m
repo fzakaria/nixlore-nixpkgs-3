@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: 0.2.1 -> 0.5.0
-Date: Mon, 07 Nov 2022 23:57:53 +0000
-Message-ID: <84408.closed.1667865473@nixpkgs.nixlore.dev>
-In-Reply-To: <84408@nixpkgs.nixlore.dev>
-References: <84408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs-replication.nix: expose port in config.
+Date: Thu, 08 Dec 2022 10:59:10 +0000
+Message-ID: <84226.closed.1670497150@nixpkgs.nixlore.dev>
+In-Reply-To: <84226@nixpkgs.nixlore.dev>
+References: <84226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84408
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84226
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
