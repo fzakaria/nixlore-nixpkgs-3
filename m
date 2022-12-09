@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.nix is not building
-Date: Wed, 30 Nov 2022 20:21:42 +0000
-Message-ID: <56106.closed.1669839702@nixpkgs.nixlore.dev>
-In-Reply-To: <56106@nixpkgs.nixlore.dev>
-References: <56106@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling haskell executables for Android
+Date: Fri, 09 Dec 2022 14:03:29 +0000
+Message-ID: <56493.c1344347025@nixpkgs.nixlore.dev>
+In-Reply-To: <56493@nixpkgs.nixlore.dev>
+References: <56493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56106
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56493#issuecomment-1344347025
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is now broken even earlier because aarch64-android-prebuilt has an infinite recursion somewhere in stdenv (maybe):
+
+```
+nix-repl> inputs.nixpkgs.legacyPackages.x86_64-linux.pkgsCross.aarch64-android-prebuilt.haskell.packages.ghc8107.SDL
+error: infinite recursion encountered
+
+       at /nix/store/jwk9dm1kwaplwac6smjl9dx145yrm744-source/pkgs/stdenv/generic/default.nix:133:14:
+
+          132|
+          133|       inherit initialPath shell
+             |              ^
+          134|         defaultNativeBuildInputs defaultBuildInputs;
+```
