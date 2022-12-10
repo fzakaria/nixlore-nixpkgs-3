@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] azure-cli: init at 2.0.76
-Date: Sat, 10 Dec 2022 16:44:25 +0000
-Message-ID: <71797.rc1045107121@nixpkgs.nixlore.dev>
+Date: Sat, 10 Dec 2022 16:59:40 +0000
+Message-ID: <71797.rc1045109010@nixpkgs.nixlore.dev>
 In-Reply-To: <71797.rc1044564890@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev> <71797.rc1044564890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797#discussion_r1045107121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797#discussion_r1045109010
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        };
 > +      });
 
-because they had some weird non pep420 logic to get namespaces to work prior to python2 becoming EOL, so it was necessary for a bit to remove the package as it didn't work with nix store paths.
+most of it is irrelevant now that python2 has been deprecated which is why it has been removed
