@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dj-static: init at 0.0.6
-Date: Sun, 04 Dec 2022 20:26:29 +0000
-Message-ID: <64527.r1203703432@nixpkgs.nixlore.dev>
-In-Reply-To: <64527@nixpkgs.nixlore.dev>
-References: <64527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: Add option to save passphrases.
+Date: Sun, 11 Dec 2022 13:33:28 +0000
+Message-ID: <64374.c1345555986@nixpkgs.nixlore.dev>
+In-Reply-To: <64374@nixpkgs.nixlore.dev>
+References: <64374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64527#pullrequestreview-1203703432
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64374#issuecomment-1345555986
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I know this is stale, but I find myself with a bit of time to try and work through the oldest, non-conflicting issues.
 
-You are missing pythonImportsCheck. Also please do two commits, one for each package
+For clarity, why can't you mount this in the initrd phase? Won't putting the key in `/run/initrd-saved-passphrases/` be the equivalent of putting the key on another encrypted drive that's been mounted in initrd? This turns the passphrase into a keyfile.
+
+Is it just another way of doing things that doesn't require a benefit? / What's the benefit?
