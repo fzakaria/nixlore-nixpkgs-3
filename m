@@ -1,8 +1,8 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: anki: impossible to install add-ons
-Date: Sun, 11 Dec 2022 15:39:31 +0000
-Message-ID: <54009.closed.1670773171@nixpkgs.nixlore.dev>
+Date: Sun, 11 Dec 2022 15:39:40 +0000
+Message-ID: <54009.closed.1670773180@nixpkgs.nixlore.dev>
 In-Reply-To: <54009@nixpkgs.nixlore.dev>
 References: <54009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
