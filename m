@@ -1,23 +1,15 @@
-From: "I60R" <I60R@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] page: init at 2.3.4
-Date: Thu, 08 Dec 2022 10:25:54 +0000
-Message-ID: <82949.c1342483459@nixpkgs.nixlore.dev>
+Date: Mon, 12 Dec 2022 08:39:21 +0000
+Message-ID: <82949.c1346094479@nixpkgs.nixlore.dev>
 In-Reply-To: <82949@nixpkgs.nixlore.dev>
 References: <82949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82949#issuecomment-1342483459
-X-GitHub-Login: I60R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82949#issuecomment-1346094479
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @s1341 
-
-page recently got `4.4.0` version, but nixpkgs displays outdated `3.1.2`.
-
-Could I ask you to bump the version?
-
----
-
-Also, there's another binary included called `nv` which is a replacement for `neovim-remote`, would you like to add it to package?
+@I60R see #205528
