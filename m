@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs release tarball won't build with strange "llegal name" error
-Date: Sun, 23 Oct 2022 17:10:17 +0000
-Message-ID: <22788.closed.1666545017@nixpkgs.nixlore.dev>
-In-Reply-To: <22788@nixpkgs.nixlore.dev>
-References: <22788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
+Date: Mon, 12 Dec 2022 08:25:32 +0000
+Message-ID: <22789.c1346080052@nixpkgs.nixlore.dev>
+In-Reply-To: <22789@nixpkgs.nixlore.dev>
+References: <22789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22788
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#issuecomment-1346080052
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I kinda need this, and it appears that @outergod did some impressive work... I may take this up and bump to the latest version of freeipa. Is there interest?
