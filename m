@@ -1,15 +1,39 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Lillecarl" <Lillecarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mf-install
-Date: Tue, 08 Nov 2022 04:19:04 +0000
-Message-ID: <86370.closed.1667881144@nixpkgs.nixlore.dev>
-In-Reply-To: <86370@nixpkgs.nixlore.dev>
-References: <86370@nixpkgs.nixlore.dev>
+Subject: Re: Undocumented / impossible: override go modules
+Date: Tue, 13 Dec 2022 16:12:34 +0000
+Message-ID: <86349.c1348921690@nixpkgs.nixlore.dev>
+In-Reply-To: <86349@nixpkgs.nixlore.dev>
+References: <86349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86370
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86349#issuecomment-1348921690
+X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@Mic92 Do you have a complete example for those of us who are still learning the language? :)
+
+```
+    zabbix-overlay =
+      (self: super: super.zabbix.agent2.overrideAttrs (
+            let
+              version = "5.4.11";
+              src = super.fetchurl {
+                url = "https://cdn.zabbix.com/zabbix/sources/oldstable/5.4/zabbix-5.4.11.tar.gz";
+                sha256 = "sha256-mxEsUFlnDB8MHWX6zWZaETNzNW6ut9ro28hXGG490kQ=";
+              };
+            in
+            rec {
+              name = "zabbix.agent2";
+              inherit src;
+              go-modules = (self.buildGoModule {
+                inherit name src;
+                vendorSha256 = "sha256-4Z4Fgv9zmAwp3tEvHj8yLOWkFY/zFz5VfehSWCuIUcI=";
+              }).go-modules;
+            }
+        )
+      );
+```
+
+I'm getting an infinite loop here.
