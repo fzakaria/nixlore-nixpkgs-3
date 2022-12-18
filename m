@@ -1,17 +1,15 @@
-From: "jsravn" <jsravn@users.noreply.github.com>
+From: "sgraf812" <sgraf812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot open qt cretor help
-Date: Thu, 01 Dec 2022 18:37:01 +0000
-Message-ID: <59580.c1334186997@nixpkgs.nixlore.dev>
-In-Reply-To: <59580@nixpkgs.nixlore.dev>
-References: <59580@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager-wait-online.service is broken
+Date: Sun, 18 Dec 2022 17:48:24 +0000
+Message-ID: <59603.c1356844284@nixpkgs.nixlore.dev>
+In-Reply-To: <59603@nixpkgs.nixlore.dev>
+References: <59603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59580#issuecomment-1334186997
-X-GitHub-Login: jsravn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59603#issuecomment-1356844284
+X-GitHub-Login: sgraf812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The withDocumentation flag is just plain broken. See: https://github.com/NixOS/nixpkgs/blob/8ff7b290e6dd47d7ed24c6d156ba60fc3c83f100/pkgs/development/tools/qtcreator/default.nix#L76
-
-Not sure why it's disabled by default in the first place - usually you always want the docs with an IDE.
+I think since about 22.11 my accidental fix in https://github.com/NixOS/nixpkgs/issues/59603#issuecomment-1242785385 doesn't work anymore. `systemd.services.NetworkManager-wait-online.enable = false` as suggested in https://github.com/NixOS/nixpkgs/issues/59603#issuecomment-1304869994 does work around the bug, though it's probably not a satisying solution either. Perhaps it helps until https://github.com/NixOS/nixpkgs/issues/180175 is fixed, which appears to be caused upstream in systemd. I'll continue discussion over there as it seems like the more appropriate place compared to a closed issue.
