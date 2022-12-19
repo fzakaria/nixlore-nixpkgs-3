@@ -1,15 +1,15 @@
-From: "nikp123" <nikp123@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: policykit is effectively broken for programs outside the global environment
-Date: Sat, 17 Dec 2022 21:30:25 +0000
-Message-ID: <29048.c1356476031@nixpkgs.nixlore.dev>
+Date: Mon, 19 Dec 2022 01:42:18 +0000
+Message-ID: <29048.c1356964421@nixpkgs.nixlore.dev>
 In-Reply-To: <29048@nixpkgs.nixlore.dev>
 References: <29048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29048#issuecomment-1356476031
-X-GitHub-Login: nikp123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29048#issuecomment-1356964421
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently still broken if you use sway. Is there any way to debug this behavior?
+It isn't really a matter of debugging it - it (polkit) is essentially working as expected, it's just that those expectations are different on NixOS. So what we need to do is to think really hard about the security implications of patching polkit and then subsequently do just that.
