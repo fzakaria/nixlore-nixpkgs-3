@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clangStdenv doesn't seem to work
-Date: Wed, 30 Nov 2022 17:03:56 +0000
-Message-ID: <20963.closed.1669827836@nixpkgs.nixlore.dev>
-In-Reply-To: <20963@nixpkgs.nixlore.dev>
-References: <20963@nixpkgs.nixlore.dev>
+Subject: Re: Julia Pkgs in NixOS
+Date: Tue, 20 Dec 2022 17:21:26 +0000
+Message-ID: <20649.c1359839634@nixpkgs.nixlore.dev>
+In-Reply-To: <20649@nixpkgs.nixlore.dev>
+References: <20649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20963
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-1359839634
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hi @samrose, did you make any progress on this?
