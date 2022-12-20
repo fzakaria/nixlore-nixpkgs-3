@@ -1,24 +1,33 @@
 From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS: nofail option breaks remounting changed filesystems
-Date: Tue, 20 Dec 2022 21:06:17 +0000
-Message-ID: <31260.c1360243592@nixpkgs.nixlore.dev>
+Date: Tue, 20 Dec 2022 22:22:43 +0000
+Message-ID: <31260.c1360394683@nixpkgs.nixlore.dev>
 In-Reply-To: <31260@nixpkgs.nixlore.dev>
 References: <31260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31260#issuecomment-1360243592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31260#issuecomment-1360394683
 X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not stale. This also occurs for VMware guests due to unsupported `remount` option. Here's a trivial reproduction if you have `virtualisation.vmware.guest = true`:
+Here's a stupid-but-simple workaround: if the mount unit changed, preemptively stop it in an activation script. This makes NixOS start the unit instead of attempting and failing to reload it.
+
+Here's an example for VMware guest's `run-vmblock\\x2dfuse.mount` unit. Adjust the `name` variable as needed if you're using this for a different unit:
 
 ```
-$ sudo systemctl reload run-vmblock\\x2dfuse.mount; journalctl -u run-vmblock\\x2dfuse.mount --since "-5s"
-Job failed. See "journalctl -xe" for details.
-Dec 20 15:02:43 my-name systemd[1]: Reloading VMware vmblock fuse mount...
-Dec 20 15:02:43 my-name mount[101993]: fuse: unknown option(s): `-o remount'
-Dec 20 15:02:43 my-name systemd[1]: run-vmblock\x2dfuse.mount: Mount process exited, code=exited, status=3/NOTIMPLEMENTED
-Dec 20 15:02:43 my-name systemd[1]: Reload failed for VMware vmblock fuse mount.
+system.activationScripts.vmware-mount-reload-workaround = {
+  deps = [ "etc" ];
+  text = ''
+    name=run-vmblock\\x2dfuse.mount
+    path=etc/systemd/system/$name
+    old_mount=/run/current-system/$path
+    new_mount=$systemConfig/$path
+
+    if ! ${pkgs.diffutils}/bin/diff "$old_mount" "$new_mount" >/dev/null 2>&1; then
+      ${pkgs.systemd}/bin/systemctl stop "$name"
+    fi
+  '';
+};
 ```
