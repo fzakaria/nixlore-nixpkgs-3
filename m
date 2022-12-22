@@ -1,15 +1,17 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
-Date: Wed, 21 Dec 2022 15:49:31 +0000
-Message-ID: <22789.c1361538206@nixpkgs.nixlore.dev>
-In-Reply-To: <22789@nixpkgs.nixlore.dev>
-References: <22789@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_haskellPackages.monky_doesn=E2=80=99t_work?=
+Date: Thu, 22 Dec 2022 05:04:47 +0000
+Message-ID: <22721.c1362423977@nixpkgs.nixlore.dev>
+In-Reply-To: <22721@nixpkgs.nixlore.dev>
+References: <22721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#issuecomment-1361538206
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22721#issuecomment-1362423977
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see #207115 which supersedes this.
+Looks like there hasn't been updates on this in a few years, I'll go ahead and close.
+
+If anyone is still running into this and hoping for it to get fixed, please post a comment and we can re-open.
