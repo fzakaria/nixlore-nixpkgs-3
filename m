@@ -1,15 +1,15 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "pyrotek45" <pyrotek45@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Possible to exclude some package from environment.systemPackages?
-Date: Fri, 25 Nov 2022 22:59:46 +0000
-Message-ID: <32405.c1327922302@nixpkgs.nixlore.dev>
-In-Reply-To: <32405@nixpkgs.nixlore.dev>
-References: <32405@nixpkgs.nixlore.dev>
+Subject: Re: add option for silent boot
+Date: Wed, 28 Dec 2022 05:52:30 +0000
+Message-ID: <32555.c1366387912@nixpkgs.nixlore.dev>
+In-Reply-To: <32555@nixpkgs.nixlore.dev>
+References: <32555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32405#issuecomment-1327922302
-X-GitHub-Login: Fryuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32555#issuecomment-1366387912
+X-GitHub-Login: pyrotek45
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other possible names would be `mkNegative`, `mkRemoved`, `mkWithout`, `mkLess`, `mkDrop`,...
+im surprised this isnt an option to have a silent boot up in ones nixos config
