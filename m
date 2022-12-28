@@ -1,30 +1,37 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Feature Request: define firefox settings from about:config declaratively
-Date: Wed, 28 Dec 2022 10:28:23 +0000
-Message-ID: <21244.c1366546004@nixpkgs.nixlore.dev>
+Date: Wed, 28 Dec 2022 16:40:42 +0000
+Message-ID: <21244.c1366781681@nixpkgs.nixlore.dev>
 In-Reply-To: <21244@nixpkgs.nixlore.dev>
 References: <21244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21244#issuecomment-1366546004
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21244#issuecomment-1366781681
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like [programs.firefox.preferences](https://search.nixos.org/options?channel=22.11&show=programs.firefox.preferences&from=0&size=50&sort=relevance&type=packages&query=firefox) and [programs.firefox.policies](https://search.nixos.org/options?channel=22.11&show=programs.firefox.policies&from=0&size=50&sort=relevance&type=packages&query=firefox) are in nixpkgs. Home-manager has more options starting at [programs.firefox.enable](https://rycee.gitlab.io/home-manager/options.html#opt-programs.firefox.enable)
+Or if you want to stick with Nixpkgs, you can override the [wrapper arguments](https://github.com/NixOS/nixpkgs/blob/fab9a5b367008dea29dc5c9d829a07f2b20773ea/pkgs/applications/networking/browsers/firefox/wrapper.nix#L26-L50):
 
 ```nix
-  programs.firefox = {
-    enable = true;
-    preferences = {
-      # force hardware decoding
-      "media.ffmpeg.vaapi.enabled" = true;
-      "gfx.webrender.all" = true;
-    };
+pkgs.firefox.override (args: args // {
+  cfg = args.cfg or {} // {
+    enableGnomeExtensions = true;
   };
+
+  extraPrefs = ''
+    // Downloading random PDFs from http website is super annoing with this.
+    lockPref("dom.block_download_insecure", false);
+
+    // Always use XDG portals for stuff
+    lockPref("widget.use-xdg-desktop-portal.file-picker", 1);
+
+    // Enable userChrome.css
+    lockPref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+
+    // Avoid cluttering ~/Downloads for the “Open” action on a file to download.
+    lockPref("browser.download.start_downloads_in_tmp_dir", true);
+  '';
+});
 ```
-
-https://github.com/nix-community/home-manager/issues/606 has more discussion on the topic. 
-
-I believe this issue can be closed.
