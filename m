@@ -1,13 +1,13 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Support patching nixpkgs
-Date: Tue, 27 Dec 2022 13:21:48 +0000
-Message-ID: <59990.rc1057676491@nixpkgs.nixlore.dev>
+Date: Thu, 29 Dec 2022 08:21:14 +0000
+Message-ID: <59990.rc1058806304@nixpkgs.nixlore.dev>
 In-Reply-To: <59990.rc279143585@nixpkgs.nixlore.dev>
 References: <59990@nixpkgs.nixlore.dev> <59990.rc279143585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59990#discussion_r1057676491
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59990#discussion_r1058806304
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > + <para>
 > +   Sometimes you want to track a specific branch of nixpkgs (like
 
-Hi Frederik, can I ask why? Do you have a link to more info on this? Is it a nix convention?
-
-I ask because I personally prefer reading this style of documentation, and all style guides I find on Google encourage using the second person.
+Actually I don't think we had a style guide at the time, but it was the common style at the time of writing and the way of writing I was used to from academia.
