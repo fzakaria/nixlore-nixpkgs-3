@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZIP does not support timestamps before 1980
-Date: Tue, 27 Dec 2022 14:12:25 +0000
-Message-ID: <20716.c1365930795@nixpkgs.nixlore.dev>
-In-Reply-To: <20716@nixpkgs.nixlore.dev>
-References: <20716@nixpkgs.nixlore.dev>
+Subject: Re: Julia Pkgs in NixOS
+Date: Fri, 30 Dec 2022 17:18:25 +0000
+Message-ID: <20649.c1368019367@nixpkgs.nixlore.dev>
+In-Reply-To: <20649@nixpkgs.nixlore.dev>
+References: <20649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20716#issuecomment-1365930795
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-1368019367
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/using-pip-in-a-nix-shell-source-date-epoch-not-helping/16882/5
+I've created PR #208379 that addresses this. Please help to review and check it.
