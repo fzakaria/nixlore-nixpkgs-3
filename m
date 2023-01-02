@@ -1,15 +1,15 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia Pkgs in NixOS
-Date: Fri, 30 Dec 2022 17:18:25 +0000
-Message-ID: <20649.c1368019367@nixpkgs.nixlore.dev>
-In-Reply-To: <20649@nixpkgs.nixlore.dev>
-References: <20649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adapta-backgrounds: init at 0.4.0.6
+Date: Mon, 02 Jan 2023 16:56:34 +0000
+Message-ID: <20877.c1369090415@nixpkgs.nixlore.dev>
+In-Reply-To: <20877@nixpkgs.nixlore.dev>
+References: <20877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-1368019367
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20877#issuecomment-1369090415
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created PR #208379 that addresses this. Please help to review and check it.
+Result of `nixpkgs-review pr 20877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
