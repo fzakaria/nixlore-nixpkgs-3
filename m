@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] azure-cli: init at 2.0.76
-Date: Sat, 10 Dec 2022 16:59:40 +0000
-Message-ID: <71797.rc1045109010@nixpkgs.nixlore.dev>
-In-Reply-To: <71797.rc1044564890@nixpkgs.nixlore.dev>
-References: <71797@nixpkgs.nixlore.dev> <71797.rc1044564890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: Custom ACME endpoint
+Date: Mon, 02 Jan 2023 22:23:12 +0000
+Message-ID: <72007.c1369247391@nixpkgs.nixlore.dev>
+In-Reply-To: <72007@nixpkgs.nixlore.dev>
+References: <72007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797#discussion_r1045109010
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72007#issuecomment-1369247391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
-> @@ -0,0 +1,247 @@
-> [...]
-> +
-> +        src = super.fetchPypi {
-> +          inherit (oldAttrs) pname;
-> +          inherit version;
-> +          sha256 = "1zna5vb887clvpyfp5439vhlz3j4z95blw9r7y86n6cfpzc65fyh";
-> +          extension = "zip";
-> +        };
-> +      });
+> Can we refactor the `production` option to influence `server`, or maybe just deprecate it alltogether?
 
-most of it is irrelevant now that python2 has been deprecated which is why it has been removed
+I don't think it was an improvement to the module to remove the option entirely. You can't remember the server URL and when testing you often want to switch to the staging server to not trigger the lets encrypt rate limit.
