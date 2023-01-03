@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UEFI Boot Option fails to start after fresh 19.03 install
-Date: Wed, 30 Nov 2022 17:27:39 +0000
-Message-ID: <70518.closed.1669829259@nixpkgs.nixlore.dev>
-In-Reply-To: <70518@nixpkgs.nixlore.dev>
-References: <70518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.*: set XFILESEARCHPATH for all xorg apps if applicable
+Date: Tue, 03 Jan 2023 16:52:39 +0000
+Message-ID: <70239.c1369998080@nixpkgs.nixlore.dev>
+In-Reply-To: <70239@nixpkgs.nixlore.dev>
+References: <70239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70518
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70239#issuecomment-1369998080
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Replaced by #208900
