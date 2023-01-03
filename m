@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox extension that uses native messaging does not work
-Date: Fri, 09 Dec 2022 03:44:32 +0000
-Message-ID: <47340.c1343807819@nixpkgs.nixlore.dev>
-In-Reply-To: <47340@nixpkgs.nixlore.dev>
-References: <47340@nixpkgs.nixlore.dev>
+Subject: Re: terminator terminal application breaks $PATH in nix
+Date: Tue, 03 Jan 2023 17:00:23 +0000
+Message-ID: <47290.c1370005722@nixpkgs.nixlore.dev>
+In-Reply-To: <47290@nixpkgs.nixlore.dev>
+References: <47290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47340#issuecomment-1343807819
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47290#issuecomment-1370005722
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is `enablePlasmaBrowserIntegration` expected to work with`librewolf`?
+Also: #186243
