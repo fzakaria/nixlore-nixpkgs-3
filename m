@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS initrd secrets fallback support shouldn't run as part of a build
-Date: Thu, 05 Jan 2023 21:12:05 +0000
-Message-ID: <85000.c1372770235@nixpkgs.nixlore.dev>
-In-Reply-To: <85000@nixpkgs.nixlore.dev>
-References: <85000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Olive snapshot
+Date: Sat, 07 Jan 2023 10:24:07 +0000
+Message-ID: <84731.c1374433218@nixpkgs.nixlore.dev>
+In-Reply-To: <84731@nixpkgs.nixlore.dev>
+References: <84731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85000#issuecomment-1372770235
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84731#issuecomment-1374433218
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still relevant afaik
+lost interest
