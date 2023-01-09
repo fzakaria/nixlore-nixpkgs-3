@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: roaming laptop: network proxy configuration
-Date: Tue, 06 Dec 2022 14:47:28 +0000
-Message-ID: <27535.c1339496409@nixpkgs.nixlore.dev>
-In-Reply-To: <27535@nixpkgs.nixlore.dev>
-References: <27535@nixpkgs.nixlore.dev>
+Subject: Re: Reduce redundant ways to inspect the platforms
+Date: Mon, 09 Jan 2023 04:10:08 +0000
+Message-ID: <27069.c1375083716@nixpkgs.nixlore.dev>
+In-Reply-To: <27069@nixpkgs.nixlore.dev>
+References: <27069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27535#issuecomment-1339496409
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27069#issuecomment-1375083716
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/use-nix-behind-proxy/23769/2
+moving `{build,host,target}Platform` to aliases https://github.com/NixOS/nixpkgs/pull/209816
