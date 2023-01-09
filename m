@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Olive snapshot
-Date: Sat, 07 Jan 2023 10:24:07 +0000
-Message-ID: <84731.closed.1673087047@nixpkgs.nixlore.dev>
-In-Reply-To: <84731@nixpkgs.nixlore.dev>
-References: <84731@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.vtk: can't be used to satisfy a dep on vtk due to missing packaging metadata
+Date: Mon, 09 Jan 2023 02:41:46 +0000
+Message-ID: <84774.c1375039115@nixpkgs.nixlore.dev>
+In-Reply-To: <84774@nixpkgs.nixlore.dev>
+References: <84774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84731
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84774#issuecomment-1375039115
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Will be closed by #208522.
