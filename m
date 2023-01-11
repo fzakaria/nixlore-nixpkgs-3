@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nixos-generate-config
-Date: Mon, 26 Dec 2022 14:43:18 +0000
-Message-ID: <54174.closed.1672065798@nixpkgs.nixlore.dev>
-In-Reply-To: <54174@nixpkgs.nixlore.dev>
-References: <54174@nixpkgs.nixlore.dev>
+Subject: Re: nixos/dconf: Allow creating custom databases
+Date: Wed, 11 Jan 2023 16:44:04 +0000
+Message-ID: <54150.c1379131945@nixpkgs.nixlore.dev>
+In-Reply-To: <54150@nixpkgs.nixlore.dev>
+References: <54150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54174
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54150#issuecomment-1379131945
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/need-help-for-nixos-gnome-scaling-settings/24590/5
