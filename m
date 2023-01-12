@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "cosmojg" <cosmojg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runInLinuxVM, test-driver: disable vmx cpu feature for guest vm
-Date: Tue, 03 Jan 2023 19:05:50 +0000
-Message-ID: <83920.closed.1672772750@nixpkgs.nixlore.dev>
-In-Reply-To: <83920@nixpkgs.nixlore.dev>
-References: <83920@nixpkgs.nixlore.dev>
+Subject: Re: Consider building unfreeRedistributable Packages
+Date: Thu, 12 Jan 2023 21:27:38 +0000
+Message-ID: <83884.c1381012903@nixpkgs.nixlore.dev>
+In-Reply-To: <83884@nixpkgs.nixlore.dev>
+References: <83884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83920
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-1381012903
+X-GitHub-Login: cosmojg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What's the status of this issue?
