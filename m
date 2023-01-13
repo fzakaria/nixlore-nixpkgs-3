@@ -1,17 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "camtauxe" <camtauxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Cockpit
-Date: Thu, 05 Jan 2023 16:20:08 +0000
-Message-ID: <38161.c1372432882@nixpkgs.nixlore.dev>
-In-Reply-To: <38161@nixpkgs.nixlore.dev>
-References: <38161@nixpkgs.nixlore.dev>
+Subject: Re: Bazel can't find ar
+Date: Fri, 13 Jan 2023 19:34:08 +0000
+Message-ID: <38471.c1382305121@nixpkgs.nixlore.dev>
+In-Reply-To: <38471@nixpkgs.nixlore.dev>
+References: <38471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38161#issuecomment-1372432882
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38471#issuecomment-1382305121
+X-GitHub-Login: camtauxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:eyes: 
-
-![Captura de tela_2023-01-05_13-19-21](https://user-images.githubusercontent.com/15693688/210828994-6d7b1f2c-c24c-413d-9d8a-5f0179e9d13a.png)
+I am still encountering this issue with Bazel v5.4.0. Adding `bintools` or `binutils` to `buildInputs` or `defaultShellUtils` did not help. I think this issue needs to be re-opened.
