@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_stage-1.nix_/_mktemp:_failed_to_create_directory_via_templa?= =?utf-8?q?te_=E2=80=98initrd-secrets.XXXXXXXXXX=E2=80=99:_Read-only_file_?= =?utf-8?q?system?=
-Date: Sun, 01 Jan 2023 11:56:36 +0000
-Message-ID: <73404.closed.1672574196@nixpkgs.nixlore.dev>
-In-Reply-To: <73404@nixpkgs.nixlore.dev>
-References: <73404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] wxGTK: use GTK 3 by default
+Date: Fri, 13 Jan 2023 16:29:02 +0000
+Message-ID: <73145.closed.1673627342@nixpkgs.nixlore.dev>
+In-Reply-To: <73145@nixpkgs.nixlore.dev>
+References: <73145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73404
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73145
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
