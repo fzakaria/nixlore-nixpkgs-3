@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/synapse-bt: init
-Date: Fri, 23 Dec 2022 04:42:10 +0000
-Message-ID: <63916.c1363610031@nixpkgs.nixlore.dev>
-In-Reply-To: <63916@nixpkgs.nixlore.dev>
-References: <63916@nixpkgs.nixlore.dev>
+Subject: Re: Wireguard doesn't bring up peers
+Date: Fri, 13 Jan 2023 11:05:10 +0000
+Message-ID: <63869.c1381688745@nixpkgs.nixlore.dev>
+In-Reply-To: <63869@nixpkgs.nixlore.dev>
+References: <63869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63916#issuecomment-1363610031
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63869#issuecomment-1381688745
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taking a brief look at the code these are the two that appear relevant:
-- https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md
-- https://github.com/NixOS/rfcs/blob/master/rfcs/0052-dynamic-ids.md
+Unfortunately #140890, which landed, did not appear to resolve this for me. On boot, the wireguard peer still fails to establish despite having WG_ENDPOINT_RESOLUTION_RETRIES=infinity in the peer unit.
 
-Please feel free to open a new PR. It shouldn't be too much work.
+Did anyone else see this fixed or otherwise find a workaround?
