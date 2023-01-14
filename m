@@ -1,16 +1,17 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: option request: services.baloo.enable
-Date: Fri, 13 Jan 2023 08:25:08 +0000
-Message-ID: <63489.c1381470211@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2023 16:33:11 +0000
+Message-ID: <63489.c1382846343@nixpkgs.nixlore.dev>
 In-Reply-To: <63489@nixpkgs.nixlore.dev>
 References: <63489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-1381470211
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-1382846343
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i made a feature request
-[feat: read system-wide default configs from /etc/kde/](https://bugs.kde.org/show_bug.cgi?id=464228)
+did some grepping and found that there's a defaultFolderExcludeFilters in the baloo source https://github.com/KDE/plasma-desktop/blob/d450e5605f4a5b2bf08054fe316b440400e5b3d7/kcms/baloo/fileexcludefilters.cpp#L68-L94
+
+don't know if it accepts `/nix/store` or just `store`
