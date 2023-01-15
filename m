@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "jhillyerd" <jhillyerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] VM test closure checks
-Date: Sat, 17 Dec 2022 00:06:47 +0000
-Message-ID: <70981.rc1051251153@nixpkgs.nixlore.dev>
-In-Reply-To: <70981.rc1042586310@nixpkgs.nixlore.dev>
-References: <70981@nixpkgs.nixlore.dev> <70981.rc1042586310@nixpkgs.nixlore.dev>
+Subject: Re: Duplicate entries on systemsettings with Plasma 5.16 (19.09)
+Date: Sun, 15 Jan 2023 17:43:48 +0000
+Message-ID: <71023.c1383210056@nixpkgs.nixlore.dev>
+In-Reply-To: <71023@nixpkgs.nixlore.dev>
+References: <71023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70981#discussion_r1051251153
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71023#issuecomment-1383210056
+X-GitHub-Login: jhillyerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
-> @@ -36,9 +36,15 @@ rec {
-> [...]
-> +          { key = "vm";
-> +            documentation.nixos.enable = false;
-> +            system.build.qemu = qemu;
-> +            _module.args.nodes = nodes;
-> +            # Ensure that NixOS configurations don't have -dev paths
-> +            # or gcc.out in their closures.
-> +            system.forbiddenDependencies = mkDefault "(-dev$)|(-gcc-[0-9\.]+$)|(gcc-wrapper)";
-> +            system.maxClosureSize = mkDefault (1024 * 1024 * 1024);
-
-Sounds good, I think.
+Seeing this on 22.11 release, only for breeze themes though.
