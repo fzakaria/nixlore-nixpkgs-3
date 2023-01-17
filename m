@@ -1,15 +1,15 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "louwers" <louwers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pandoc - statically linked closure-size
-Date: Sat, 05 Nov 2022 18:17:43 +0000
-Message-ID: <34376.c1304604779@nixpkgs.nixlore.dev>
-In-Reply-To: <34376@nixpkgs.nixlore.dev>
-References: <34376@nixpkgs.nixlore.dev>
+Subject: Re: nix-build of a Docker image misplaces env symlink
+Date: Tue, 17 Jan 2023 11:23:10 +0000
+Message-ID: <34240.c1385278193@nixpkgs.nixlore.dev>
+In-Reply-To: <34240@nixpkgs.nixlore.dev>
+References: <34240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34376#issuecomment-1304604779
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34240#issuecomment-1385278193
+X-GitHub-Login: louwers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, the emanote closure from the above PR somehow contains a pandoc that does depend on ghc.
+Still relevant.
