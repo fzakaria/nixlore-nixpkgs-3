@@ -1,23 +1,36 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Plymouth does not show password prompt with encrypted root
-Date: Thu, 19 Jan 2023 09:40:19 +0000
-Message-ID: <26722.c1396690823@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jan 2023 19:57:25 +0000
+Message-ID: <26722.c1400897954@nixpkgs.nixlore.dev>
 In-Reply-To: <26722@nixpkgs.nixlore.dev>
 References: <26722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26722#issuecomment-1396690823
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26722#issuecomment-1400897954
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you're using grub's cryptomount to unlock your luks you can't use plymouth for password prompt, because plymouth is part of the initrd and requires the kernel to already be running.
+That you @TLATER, I was able to reproduce the setup with /boot unencrypted and / encrypted, at first I was surprised that NixOS was not even asking for a password to boot. For that I had to comment the line
+`boot.initrd.luks.devices."luks-xxx".keyfile = "/crypto_keyfile.bin"`.
 
-It's arguably better to do what you're doing though, since it means you can encrypt your `/boot` as well, albeit at a performance cost/limitation to LUKS1, or having to type passwords multiple times. It also only really helps if you use secure boot to verify grub.
+I was always confused about why different distros had differences in luks unlocking, so thank you helping me understand the difference between grub unlocking and initrd unlocking.
 
-People here let the initrd unlock their devices, which means that the kernel must have already started. It's the setup most commonly used by Linux distros out there, but requires leaving `/boot` unencrypted and because the initrd is never verified with secure boot it leaves your system vulnerable to evil maid attacks that swap in a malicious initrd.
+However, even with 
+```
+boot.initrd.systemd.enable = true;
+boot.plymouth.enable = true;
+boot.plymouth.theme = "breeze";
+environment.systemPackages = with pkgs; [
+  plymouth
+  breeze-plymouth
+];
+```
+I get a line `Show Plymouth Boot Screen`, and then the text prompt as below:
+![VirtualBox_NixOS plymouth_24_01_2023_01_17_55](https://user-images.githubusercontent.com/10415894/214135558-e75b118f-d0dc-4bd4-8335-206564284fc6.png)
 
-Poettering has recently started a crusade against this poor state of affairs if you're curious about a potential better future approach: https://0pointer.de/blog/brave-new-trusted-boot-world.html
+I get the same result if I use bgrt theme for plymouth. What am I doing wrong this time?
 
-Probably will take a long time before adoption in NixOS though.
+PS: I get the attached in the logs about plymouth
+[plymouth.log](https://github.com/NixOS/nixpkgs/files/10483328/plymouth.log)
