@@ -1,23 +1,17 @@
-From: "fabrizioschiano" <fabrizioschiano@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Intel i915: *ERROR* failed to enable link training
-Date: Thu, 19 Jan 2023 19:43:34 +0000
-Message-ID: <36392.c1397509243@nixpkgs.nixlore.dev>
-In-Reply-To: <36392@nixpkgs.nixlore.dev>
-References: <36392@nixpkgs.nixlore.dev>
+Subject: Re: nixos 17.09.3023 installation via qemu fails to boot installer (Ubuntu 16.04.03 LTS)
+Date: Thu, 26 Jan 2023 04:24:06 +0000
+Message-ID: <36134.c1404551180@nixpkgs.nixlore.dev>
+In-Reply-To: <36134@nixpkgs.nixlore.dev>
+References: <36134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-1397509243
-X-GitHub-Login: fabrizioschiano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36134#issuecomment-1404551180
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem here.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```bash
-OS: Ubuntu 22.04
-Kernel: 5.15.0-58-generic
-Nvidia driver: 520.61.05
-```
-
-I noticed that this happens (supposedly) more often when I suspend the laptop and it is connected to a docking station and suspended. Then, on wake up I got this problem.
+https://discourse.nixos.org/t/nixos-vm-under-freebsd-bhyve-failing/24964/1
