@@ -1,19 +1,17 @@
-From: "fumieval" <fumieval@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chroot environments have no `/usr/bin/env`?
-Date: Thu, 08 Dec 2022 01:25:51 +0000
-Message-ID: <6227.c1341842735@nixpkgs.nixlore.dev>
-In-Reply-To: <6227@nixpkgs.nixlore.dev>
-References: <6227@nixpkgs.nixlore.dev>
+Subject: Re: Cannot boot live cd
+Date: Thu, 26 Jan 2023 04:24:07 +0000
+Message-ID: <6265.c1404551188@nixpkgs.nixlore.dev>
+In-Reply-To: <6265@nixpkgs.nixlore.dev>
+References: <6265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6227#issuecomment-1341842735
-X-GitHub-Login: fumieval
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6265#issuecomment-1404551188
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been bitten by this issue, due to webpack CLI's `/usr/bin/env node` in which `patchShebangs` does not affect. I took a really long time to figure this out so I'd like to leave a comment at least. Here is my workaround:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-    sed -i -e "s|#!/usr/bin/env node|#! ${pkgs.nodejs}/bin/node|" /build/frontend/node_modules/.bin/webpack
-```
+https://discourse.nixos.org/t/nixos-vm-under-freebsd-bhyve-failing/24964/1
