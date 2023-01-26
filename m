@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] restya-board: 0.6 -> 0.6.7
-Date: Wed, 07 Sep 2022 06:30:27 +0000
-Message-ID: <74888.c1238963705@nixpkgs.nixlore.dev>
-In-Reply-To: <74888@nixpkgs.nixlore.dev>
-References: <74888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtspim: init at 722
+Date: Thu, 26 Jan 2023 00:09:56 +0000
+Message-ID: <74999.c1404384531@nixpkgs.nixlore.dev>
+In-Reply-To: <74999@nixpkgs.nixlore.dev>
+References: <74999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74888#issuecomment-1238963705
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74999#issuecomment-1404384531
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase and update it to the latest release notes
+superseded by https://github.com/NixOS/nixpkgs/pull/131325
