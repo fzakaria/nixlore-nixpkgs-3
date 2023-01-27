@@ -1,17 +1,15 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "Gaelan" <Gaelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slim uses "Session: xterm" instead of "Session: none + xmonad"
-Date: Tue, 28 Jun 2022 19:30:41 +0000
-Message-ID: <4300.c1169145483@nixpkgs.nixlore.dev>
-In-Reply-To: <4300@nixpkgs.nixlore.dev>
-References: <4300@nixpkgs.nixlore.dev>
+Subject: Re: ant: missing dependency on JRE, needed at runtime
+Date: Fri, 27 Jan 2023 10:22:02 +0000
+Message-ID: <4105.c1406301757@nixpkgs.nixlore.dev>
+In-Reply-To: <4105@nixpkgs.nixlore.dev>
+References: <4105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4300#issuecomment-1169145483
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4105#issuecomment-1406301757
+X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-``` services.xserver.desktopManager.xterm.enable = false;``` doesn't work for me at all
-
-I end up getting 3 xterm windows when running startx
+Still broken; ant just hangs forever unless you do (e.g.) `nix shell nixpkgs#ant nixpkgs#jdk`
