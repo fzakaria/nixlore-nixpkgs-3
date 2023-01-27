@@ -1,29 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] light: support brightness control keys
-Date: Fri, 27 Jan 2023 11:34:59 +0000
-Message-ID: <60804.rc1088858163@nixpkgs.nixlore.dev>
-In-Reply-To: <60804.patch.5e329241e8b5@nixpkgs.nixlore.dev>
-References: <60804@nixpkgs.nixlore.dev> <60804.patch.5e329241e8b5@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jan 2023 13:49:57 +0000
+Message-ID: <60804.c1406534419@nixpkgs.nixlore.dev>
+In-Reply-To: <60804@nixpkgs.nixlore.dev>
+References: <60804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60804#discussion_r1088858163
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60804#issuecomment-1406534419
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/light.nix b/nixos/modules/programs/light.nix
-> @@ -17,11 +18,59 @@ in
-> [...]
-> +
-> +            This is mainly useful for minimalistic (desktop) environments. You
-> +            may want to leave this disabled if you run a feature-rich desktop
-> +            environment such as KDE, GNOME or Xfce as those handle the
-> +            brightness keys themselves. However, enabling brightness control
-> +            with this setting makes the control independent of X, so the keys
-> +            work in non-graphical ttys, so you might want to consider using this
-> +            instead of the default offered by the desktop environment.
+I started thinking about a minor improvement(?): Sending D-Bus events when these keys are pressed, so one can set up a desktop environment to show brightness notifications when the brightness is adjusted with these keys. I'll test whether I can make it work and perhaps add to this PR, unless it's not considered good. Otherwise, I don't know how a desktop environment could be configured to show something like this when actkbd captures the key presses:
 
-Good docs.
+![image](https://user-images.githubusercontent.com/2195834/215102172-f2e3a2cd-d96b-49d6-92ac-15c1ec000a32.png)
 
-Since this is a thing NixOS offers as an abstraction, you should leave some breadcrumbs on how it is implemented.
+And of course users don't need to care about the D-Bus events, so it shouldn't make anything worse. It would just make a nice notification feature possible.
