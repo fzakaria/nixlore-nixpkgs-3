@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reproducible builds: GZIP timestamps
-Date: Fri, 06 Jan 2023 20:25:43 +0000
-Message-ID: <86348.c1374093885@nixpkgs.nixlore.dev>
-In-Reply-To: <86348@nixpkgs.nixlore.dev>
-References: <86348@nixpkgs.nixlore.dev>
+Subject: Re: Radare2 with Ghidra
+Date: Sun, 29 Jan 2023 10:12:58 +0000
+Message-ID: <86448.c1407620725@nixpkgs.nixlore.dev>
+In-Reply-To: <86448@nixpkgs.nixlore.dev>
+References: <86448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86348#issuecomment-1374093885
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86448#issuecomment-1407620725
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wrapper fix https://github.com/NixOS/nixpkgs/pull/209371
+> Ideally `radare2` would accept environment variables to load plugins from.
+
+radare2 already accepts `R2_LIBR_PLUGINS` but that is just one path
+
+feature request for multiple paths in https://github.com/radareorg/radare2/issues/21300
