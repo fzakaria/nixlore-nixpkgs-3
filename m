@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyexiv2: 0.3.2 -> 2.1.0
-Date: Sat, 14 Jan 2023 01:30:44 +0000
-Message-ID: <82771.closed.1673659844@nixpkgs.nixlore.dev>
-In-Reply-To: <82771@nixpkgs.nixlore.dev>
-References: <82771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cura: Re-enable OpenMP. Fixes #59901.
+Date: Tue, 31 Jan 2023 16:44:07 +0000
+Message-ID: <82820.closed.1675183447@nixpkgs.nixlore.dev>
+In-Reply-To: <82820@nixpkgs.nixlore.dev>
+References: <82820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82771
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82820
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
