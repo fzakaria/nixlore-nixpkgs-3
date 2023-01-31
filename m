@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obs-ndi not working
-Date: Sun, 13 Nov 2022 14:43:42 +0000
-Message-ID: <82506.closed.1668350622@nixpkgs.nixlore.dev>
-In-Reply-To: <82506@nixpkgs.nixlore.dev>
-References: <82506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo: allow caller to override CARGO_HTTP_CAINFO
+Date: Tue, 31 Jan 2023 22:03:21 +0000
+Message-ID: <82496.c1411128829@nixpkgs.nixlore.dev>
+In-Reply-To: <82496@nixpkgs.nixlore.dev>
+References: <82496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82506
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82496#issuecomment-1411128829
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by https://github.com/NixOS/nixpkgs/pull/210366
