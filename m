@@ -1,27 +1,15 @@
-From: "ahirner" <ahirner@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-cloud-sdk-222.0.0: "The signurl command requires the pyopenssl library"
-Date: Sun, 29 Jan 2023 09:26:22 +0000
-Message-ID: <67094.c1407610039@nixpkgs.nixlore.dev>
-In-Reply-To: <67094@nixpkgs.nixlore.dev>
-References: <67094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimplugin-unison-syntax: init at 1.0M1c
+Date: Thu, 02 Feb 2023 18:03:08 +0000
+Message-ID: <67229.c1414151751@nixpkgs.nixlore.dev>
+In-Reply-To: <67229@nixpkgs.nixlore.dev>
+References: <67229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67094#issuecomment-1407610039
-X-GitHub-Login: ahirner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67229#issuecomment-1414151751
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felschr can confirm the error with recent pkgs:
-```
-❯ gcloud --version
-Google Cloud SDK 408.0.1
-bq 2.0.81
-core 2022.11.01
-gcloud-crc32c 1.0.0
-gsutil 5.16
-```
-
-> There's a comment about this change in the PR: https://github.com/NixOS/nixpkgs/pull/141773
-
-Couldn't find it in commit history nor github discussion thread. What was the comment? Knowing the reason for this change will be helpful to open a new issue.
+if you still want to add this then follow https://nixos.org/manual/nixpkgs/stable/#adding-new-plugins-to-nixpkgs
