@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [19.03] tensorflow-tensorboard requires tensorflow python module to be importable
-Date: Thu, 12 Jan 2023 00:36:38 +0000
-Message-ID: <61173.closed.1673483798@nixpkgs.nixlore.dev>
-In-Reply-To: <61173@nixpkgs.nixlore.dev>
-References: <61173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
+Date: Thu, 02 Feb 2023 18:13:03 +0000
+Message-ID: <61253.closed.1675361583@nixpkgs.nixlore.dev>
+In-Reply-To: <61253@nixpkgs.nixlore.dev>
+References: <61253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61173
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
