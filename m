@@ -1,15 +1,15 @@
-From: "Strazil001" <Strazil001@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Powertop no longer shows cpufreq_stats ( CPU_FREQ_STATS is turned off in kernel )
-Date: Wed, 18 Jan 2023 20:54:39 +0000
-Message-ID: <56102.c1396074145@nixpkgs.nixlore.dev>
-In-Reply-To: <56102@nixpkgs.nixlore.dev>
-References: <56102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-httpd: formating the config file
+Date: Thu, 02 Feb 2023 18:57:27 +0000
+Message-ID: <56286.closed.1675364247@nixpkgs.nixlore.dev>
+In-Reply-To: <56286@nixpkgs.nixlore.dev>
+References: <56286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56102#issuecomment-1396074145
-X-GitHub-Login: Strazil001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56286
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And still is
+Closed without merging.
