@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot override options with type of `attrs`
-Date: Sun, 25 Dec 2022 21:08:36 +0000
-Message-ID: <85508.c1364738650@nixpkgs.nixlore.dev>
-In-Reply-To: <85508@nixpkgs.nixlore.dev>
-References: <85508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lektor: make available as application
+Date: Thu, 02 Feb 2023 22:01:52 +0000
+Message-ID: <85475.c1414433307@nixpkgs.nixlore.dev>
+In-Reply-To: <85475@nixpkgs.nixlore.dev>
+References: <85475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85508#issuecomment-1364738650
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85475#issuecomment-1414433307
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Keep in mind the tradeoffs of `lazyAttrsOf` though (see docs). There's also `attrsOf raw` though which is similar
+Reopen and rebase if you're still interested in this.
