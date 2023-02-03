@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrdp: 0.9.9 -> 0.9.12, refactor
-Date: Sat, 14 Jan 2023 01:25:31 +0000
-Message-ID: <83922.closed.1673659531@nixpkgs.nixlore.dev>
-In-Reply-To: <83922@nixpkgs.nixlore.dev>
-References: <83922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandem: init at 1.5.0 (help needed!)
+Date: Fri, 03 Feb 2023 18:34:34 +0000
+Message-ID: <83584.closed.1675449274@nixpkgs.nixlore.dev>
+In-Reply-To: <83584@nixpkgs.nixlore.dev>
+References: <83584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83922
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83584
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
