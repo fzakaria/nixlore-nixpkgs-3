@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvb_apps: fix broken package
-Date: Tue, 24 Jan 2023 07:55:48 +0000
-Message-ID: <89023.closed.1674546948@nixpkgs.nixlore.dev>
-In-Reply-To: <89023@nixpkgs.nixlore.dev>
-References: <89023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parcellite: enable appindicator support
+Date: Fri, 03 Feb 2023 15:02:49 +0000
+Message-ID: <88785.merged.1675436569@nixpkgs.nixlore.dev>
+In-Reply-To: <88785@nixpkgs.nixlore.dev>
+References: <88785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89023
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88785
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 70bb20b7dc02f8d0b212079962a18c51b4cdfe07.
