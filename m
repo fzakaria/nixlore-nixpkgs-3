@@ -1,15 +1,15 @@
-From: "mystica555" <mystica555@users.noreply.github.com>
+From: "JalilArfaoui" <JalilArfaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Live USB/DVD fails in UEFI mode
-Date: Tue, 20 Sep 2022 03:17:36 +0000
-Message-ID: <7132.c1251785701@nixpkgs.nixlore.dev>
-In-Reply-To: <7132@nixpkgs.nixlore.dev>
-References: <7132@nixpkgs.nixlore.dev>
+Subject: Re: Programs run via systemd [user] services see substantially different environment
+Date: Sat, 04 Feb 2023 13:46:41 +0000
+Message-ID: <7329.c1416756287@nixpkgs.nixlore.dev>
+In-Reply-To: <7329@nixpkgs.nixlore.dev>
+References: <7329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7132#issuecomment-1251785701
-X-GitHub-Login: mystica555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7329#issuecomment-1416756287
+X-GitHub-Login: JalilArfaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, i cant hit 'e' to change anything. Once i see the weird graphical boot menu with oversized text and very slow to respond keystrokes, it just goes black screen as if i've selected something with enter. And i havent...
+Still important to me …
