@@ -1,17 +1,34 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LANopop" <LANopop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos 17.09.3023 installation via qemu fails to boot installer (Ubuntu 16.04.03 LTS)
-Date: Thu, 26 Jan 2023 04:24:06 +0000
-Message-ID: <36134.c1404551180@nixpkgs.nixlore.dev>
-In-Reply-To: <36134@nixpkgs.nixlore.dev>
-References: <36134@nixpkgs.nixlore.dev>
+Subject: Re: Intel i915: *ERROR* failed to enable link training
+Date: Thu, 09 Feb 2023 07:48:51 +0000
+Message-ID: <36392.c1423769040@nixpkgs.nixlore.dev>
+In-Reply-To: <36392@nixpkgs.nixlore.dev>
+References: <36392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36134#issuecomment-1404551180
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-1423769040
+X-GitHub-Login: LANopop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Same issue for me
+```
+Laptop: XPS 15 9520
+OS: Ubuntu 22.10
+Kernel: 5.19.0-23-generic
+Nvidia driver: 525.78.01
+```
 
-https://discourse.nixos.org/t/nixos-vm-under-freebsd-bhyve-failing/24964/1
+my machine almost always does not come out of sleep and usb c connection to the monitor is not always working
+
+error messages i see are
+
+```
+i915 0000:00:02.0: [drm] *ERROR* [ENCODER:271:DDI TC2/PHY TC2][DPRX] Failed to enable link training
+i915 0000:00:02.0: [drm] *ERROR* failed to allocate vcpi
+```
+
+and 
+
+`i915 0000:00:02.0: [drm] *ERROR* Got unknown reply 0x00 (GET_MSG_TRANSACTION_VERSION)`
