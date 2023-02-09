@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.vtk: can't be used to satisfy a dep on vtk due to missing packaging metadata
-Date: Mon, 09 Jan 2023 09:23:44 +0000
-Message-ID: <84774.closed.1673256224@nixpkgs.nixlore.dev>
-In-Reply-To: <84774@nixpkgs.nixlore.dev>
-References: <84774@nixpkgs.nixlore.dev>
+Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
+Date: Thu, 09 Feb 2023 13:41:38 +0000
+Message-ID: <84826.c1424209302@nixpkgs.nixlore.dev>
+In-Reply-To: <84826@nixpkgs.nixlore.dev>
+References: <84826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84774
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-1424209302
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/rethink-goproxy/23534/10
