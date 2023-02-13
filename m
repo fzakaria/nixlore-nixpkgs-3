@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] countdown: init at 1.0.0
-Date: Thu, 02 Feb 2023 19:38:03 +0000
-Message-ID: <65411.closed.1675366683@nixpkgs.nixlore.dev>
-In-Reply-To: <65411@nixpkgs.nixlore.dev>
-References: <65411@nixpkgs.nixlore.dev>
+Subject: Re: Request for fail-safe rollback feature
+Date: Mon, 13 Feb 2023 16:17:40 +0000
+Message-ID: <65477.c1428227052@nixpkgs.nixlore.dev>
+In-Reply-To: <65477@nixpkgs.nixlore.dev>
+References: <65477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65411
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65477#issuecomment-1428227052
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm going to see if I can tackle this in the coming weeks. I'm thinking a commit should consist of something like `cp /nix/var/nix/profiles/system /nix/var/nix/profiles/system-fallback` and a rollback should do the reverse, followed by `/nix/var/nix/profiles/system/bin/switch-to-configuration`. I'll probably make the choice of `switch` or `boot` a configuration choice as well.
