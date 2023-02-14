@@ -1,29 +1,72 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "umbertov" <umbertov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: introduce a patches file in <pkg>/nix-support/
-Date: Sun, 29 Jan 2023 14:50:19 +0000
-Message-ID: <61974.c1407683933@nixpkgs.nixlore.dev>
-In-Reply-To: <61974@nixpkgs.nixlore.dev>
-References: <61974@nixpkgs.nixlore.dev>
+Subject: Re: No -lgfortran when gcc and gfortran are installed
+Date: Tue, 14 Feb 2023 14:59:17 +0000
+Message-ID: <61736.c1429882762@nixpkgs.nixlore.dev>
+In-Reply-To: <61736@nixpkgs.nixlore.dev>
+References: <61736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61974#issuecomment-1407683933
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61736#issuecomment-1429882762
+X-GitHub-Login: umbertov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is assuming a very Nix expression driven world, but Nix store is a lower level primitive that can be used in more contexts than simply Nix expressions IMHO.
+Sorry for necrobumping, but 4 years later i stumbled upon this issue.
 
-I can't imagine how you'd arrive at output paths in any other way than Nix expressions outside of highly experimental tooling. (well, other than using GUIX); not something you'd do in a productive environment that cares about security enough to warrant checks.
+I have been trying to cross-compile OpenBLAS inside a `nix-shell` and had the issue of the `-lgfortran` switch causing failures in compilation when both aarch64 gcc8 & gfortran8 are in the `nativeBuildInputs`.
 
-> not all tooling is going to understand how to derive this information from Nix expressions
+I figured out that a shell with all of `aarch64-unknown-linux-gcc`, `aarch64-unknown-linux-g++` and `aarch64-unknown-linux-gfortran` can be obtained by doing so:
+```nix
+let 
+    ...
+     crosspkgs = import (builtins.fetchGit {
+         name = "any-name";                                                 
+         url = "https://github.com/NixOS/nixpkgs/";                       
+         ref = "refs/heads/nixos-22.11";                     
+         rev = "4d2b37a84fad1091b9de401eb450aae66f1a741e";                                           
+     }) { 
+         crossSystem = { config = "aarch64-unknown-linux-gnu"; }; 
+    };
+    crossGfortran = crosspkgs.buildPackages.wrapCC (crosspkgs.buildPackages.gcc8.cc.override {
+          name = "gfortran";
+          langFortran = true;
+          langCC = true;
+          langC = true;
+          profiledCompiler = false;
+      });
+in
+pkgs.stdenvNoCC.mkDerivation {
+    nativeBuildInputs = [
+        crossGfortran
+        crossGfortran.cc
+       # more dependencies...
+  ];
+}
+```
 
-If you care about security at all, you should teach the tooling how to get the info from Nix expressions or use better tooling.
+Leaving this here so that either this is useful to future adventurers, or someone with more experience tells me whether there's a better way for this, or there are unforeseen problems with this approach.
 
-> having them as part of derivations is a neat way to make them understandable for "simple tooling" (scanners, compliance, etc.).
-
-Good point.
-
-I'm not against optional support for this sort of thing. If you are forced to use bad tooling for security audits etc., there's no other way. I'd be fine with an opt-in flag to store patches, SBOM or whatever lesser source information in the output.
-
-Not on my machine though please. I don't need thousands of useless patches in my closure.
+For reference, my initial problematic `shell.nix` was something like:
+```nix
+let 
+    ...
+     crosspkgs = import (builtins.fetchGit {
+         name = "any-name";                                                 
+         url = "https://github.com/NixOS/nixpkgs/";                       
+         ref = "refs/heads/nixos-22.11";                     
+         rev = "4d2b37a84fad1091b9de401eb450aae66f1a741e";                                           
+     }) { 
+         crossSystem = { config = "aarch64-unknown-linux-gnu"; }; 
+    };
+in
+pkgs.stdenvNoCC.mkDerivation {
+    nativeBuildInputs = [
+      crosspkgs.buildPackages.gfortran8
+      crosspkgs.buildPackages.gfortran8.cc
+      crosspkgs.buildPackages.gcc8
+      # more dependencies...
+  ];
+}
+```
+I think the issue was that both `crosspkgs.buildPackages.gcc8` and `crosspkgs.buildPackages.gfortran8`  provide the `aarch64-unknown-linux-ld` binary, and one would shadow the other, causing this unexpected behaviour.
