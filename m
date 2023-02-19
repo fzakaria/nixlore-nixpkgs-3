@@ -1,19 +1,15 @@
-From: "Guekka" <Guekka@users.noreply.github.com>
+From: "luciusf" <luciusf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc.static breaks gcc
-Date: Fri, 17 Feb 2023 21:31:48 +0000
-Message-ID: <59267.c1435293865@nixpkgs.nixlore.dev>
-In-Reply-To: <59267@nixpkgs.nixlore.dev>
-References: <59267@nixpkgs.nixlore.dev>
+Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
+Date: Sun, 19 Feb 2023 17:43:05 +0000
+Message-ID: <59364.c1436049337@nixpkgs.nixlore.dev>
+In-Reply-To: <59364@nixpkgs.nixlore.dev>
+References: <59364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59267#issuecomment-1435293865
-X-GitHub-Login: Guekka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-1436049337
+X-GitHub-Login: luciusf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> _@Guekka, I'm afraid the "ping" didn't work, because it's inside the code section :)_
-
-Oh, good catch. Thanks! Moving it here:
-
-Since it is recommended by the bot, I'm pinging @edolstra  and @Ma27
+Still seeing this on a fresh VM with 22.11. [Following the official documentation](https://nixos.org/manual/nixos/stable/index.html#sec-kubernetes) get's me the same error. I was not able so far, to use the workarounds in this thread successfully.
