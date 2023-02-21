@@ -1,16 +1,15 @@
-From: "Jack-Chou-HZ" <Jack-Chou-HZ@users.noreply.github.com>
+From: "benstockil" <benstockil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Intel i915: *ERROR* failed to enable link training
-Date: Wed, 15 Feb 2023 11:21:59 +0000
-Message-ID: <36392.c1431200304@nixpkgs.nixlore.dev>
+Date: Tue, 21 Feb 2023 21:55:00 +0000
+Message-ID: <36392.c1439140181@nixpkgs.nixlore.dev>
 In-Reply-To: <36392@nixpkgs.nixlore.dev>
 References: <36392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-1431200304
-X-GitHub-Login: Jack-Chou-HZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-1439140181
+X-GitHub-Login: benstockil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue, with Ubuntu 22.04.1 LTS, HP ZBook, Intel + Nvidia display card.
-I can't resume from suspend, it's very annoying.
+Same black screen after suspend issue here (HP Spectre X360, Linux 6.1.12, NixOS unstable channel). Can't enter virtual TTYs, plugging in external monitors doesn't work either.
