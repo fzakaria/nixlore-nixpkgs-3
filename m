@@ -1,17 +1,19 @@
-From: "zopsicle" <zopsicle@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Remove NIX_CFLAGS_COMPILE where possible
-Date: Tue, 21 Feb 2023 23:50:25 +0000
-Message-ID: <79303.c1439238118@nixpkgs.nixlore.dev>
+Date: Thu, 23 Feb 2023 14:51:28 +0000
+Message-ID: <79303.c1441923546@nixpkgs.nixlore.dev>
 In-Reply-To: <79303@nixpkgs.nixlore.dev>
 References: <79303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79303#issuecomment-1439238118
-X-GitHub-Login: zopsicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79303#issuecomment-1441923546
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nixpkgs should assume that if you add packages to buildInputs you want them available to the compiler.
+`nix-shell`, as a buildsystem-universal tool, provides an environment intended to be comfortable for developing the software no matter what buildsystem it uses, including the case it uses a makefile of «just install things globally» variety, and including the case of a shell script launching different build systems in different subdirectories. This is useful and important, and in conflict with the goals you describe.
 
-Nixpkgs is not only used for packaging software for Nixpkgs, it is also used for obtaining development environments with nix-shell, for developing software that might be used on non-Nix platforms. In this case, the compiler implicitly finding headers due to `-isystem` flags in `NIX_CFLAGS_COMPILE` can mask a poorly configured build system (such as a `find_package` call missing in CMakeLists.txt). In fact, in the case of nix-shell (apart from the other use case of nix-shell that is debugging Nixpkgs packages), poorly configured build systems _should_ cause the build to fail, instead of Nixpkgs “helpfully” inserting workarounds for such misconfigurations, so that the developer can notice and correct them.
+An environment tuned to a specific choice of buildsystem is a useful thing, but it probably should be defined separately per-build-system, and it is a different thing from `nix-shell`. 
+
+To go to an extreme example, we suppress some `-Werror` flags in builds in Nixpkgs instead of patching the warning reasons. Maybe we should have «DeathStation 9000» mode environments easily available, but we will not use them by default.
