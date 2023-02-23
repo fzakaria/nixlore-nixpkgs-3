@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "petrodavi" <petrodavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtspim: init at 722
-Date: Thu, 26 Jan 2023 00:09:57 +0000
-Message-ID: <74999.closed.1674691797@nixpkgs.nixlore.dev>
-In-Reply-To: <74999@nixpkgs.nixlore.dev>
-References: <74999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gertty: init at 1.6.0
+Date: Thu, 23 Feb 2023 09:15:54 +0000
+Message-ID: <74998.closed.1677143754@nixpkgs.nixlore.dev>
+In-Reply-To: <74998@nixpkgs.nixlore.dev>
+References: <74998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74999
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74998
+X-GitHub-Login: petrodavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
