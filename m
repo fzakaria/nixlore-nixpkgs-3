@@ -1,19 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos-rebuild switch seems to hang (waiting for a password?)
-Date: Thu, 23 Feb 2023 08:30:28 +0000
-Message-ID: <23323.c1441370359@nixpkgs.nixlore.dev>
+Date: Thu, 23 Feb 2023 08:36:54 +0000
+Message-ID: <23323.c1441376991@nixpkgs.nixlore.dev>
 In-Reply-To: <23323@nixpkgs.nixlore.dev>
 References: <23323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23323#issuecomment-1441370359
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23323#issuecomment-1441376991
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not actually asking for a password; systemd apparently always start that second process and it's not waiting for it.
-
-As said in the other issue linked above, run `systemctl list-jobs` and look for what could be running -- something's just not starting properly (or ^C also probably prints what), and that's what needs fixing for you.
-
-Well, I agree some sort of timeout might also make sense, nothing done on switch should take more than a few minutes.. But I also have veeeery slow servers so I bet that'll bite me at some point.
+How about no timeout, but every 3 minutes print the jobs so that you can see what's going on
