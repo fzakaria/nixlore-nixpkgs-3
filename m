@@ -1,34 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sdk-cpp: Enable on Darwin systems
-Date: Tue, 31 Jan 2023 19:53:47 +0000
-Message-ID: <21165.c1410975163@nixpkgs.nixlore.dev>
-In-Reply-To: <21165@nixpkgs.nixlore.dev>
-References: <21165@nixpkgs.nixlore.dev>
+Subject: Re: `nix-instantiate --strict --eval` not terminating
+Date: Mon, 27 Feb 2023 01:23:45 +0000
+Message-ID: <21309.c1445537883@nixpkgs.nixlore.dev>
+In-Reply-To: <21309@nixpkgs.nixlore.dev>
+References: <21309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21165#issuecomment-1410975163
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21309#issuecomment-1445537883
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why was it reverted by https://github.com/NixOS/nixpkgs/commit/ef65353c73bccbedb60603725ca230fd1d4fc2ae ?
-
-It break darwin.opencflite:
-
-```
-$ nix build .#darwin.opencflite
-error: value is null while a set was expected
-
-       at /nix/store/bp70yjxsfkcamiq5m19phbkjk9rnrm61-source/pkgs/os-specific/darwin/opencflite/default.nix:12:37:
-
-           11|
-           12|   configureFlags = [ "--with-uuid=${libuuid.dev}" ];
-             |                                     ^
-           13|   buildInputs = [ icu tzdata.dev ];
-(use '--show-trace' to show detailed location information)
-```
-
-@LnL7 
-
-I see the official implementation is open source https://github.com/apple-oss-distributions/xnu/blob/5c2921b07a2480ab43ec66f5b9e41cb872bc554f/libkern/uuid/uuid.c
+this is going to be fundamentally unresolvable as long as packages include themselves in `passthru` like perl does (https://github.com/NixOS/nixpkgs/blob/5d447a9e7009a116ab1e62dd5599b9272206067f/pkgs/development/interpreters/perl/default.nix#L154-L157)
