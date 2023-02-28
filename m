@@ -1,15 +1,15 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Unable to find an etc directory with fstab" upon launching NixOS on EC2
-Date: Wed, 22 Feb 2023 10:05:52 +0000
-Message-ID: <71770.c1439742597@nixpkgs.nixlore.dev>
-In-Reply-To: <71770@nixpkgs.nixlore.dev>
-References: <71770@nixpkgs.nixlore.dev>
+Subject: Re: Volume wheel on Corsair K70 erratic (debouncing?) since 19.09
+Date: Tue, 28 Feb 2023 16:13:10 +0000
+Message-ID: <72035.c1448458518@nixpkgs.nixlore.dev>
+In-Reply-To: <72035@nixpkgs.nixlore.dev>
+References: <72035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71770#issuecomment-1439742597
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72035#issuecomment-1448458518
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those who come across this: you should use `aws ec2 import-snapshot`, not `aws ec2 import-image`
+is this still an issue?
