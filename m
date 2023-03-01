@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grpc: fix build on armv6l
-Date: Wed, 01 Mar 2023 01:32:07 +0000
-Message-ID: <74882.c1449182080@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2023 01:34:22 +0000
+Message-ID: <74882.c1449183793@nixpkgs.nixlore.dev>
 In-Reply-To: <74882@nixpkgs.nixlore.dev>
 References: <74882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74882#issuecomment-1449182080
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74882#issuecomment-1449183793
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch doesn't apply anymore, and I hope it is not needed anymore three years later :see_no_evil:
+It is likely still needed; upstream ["declared bankruptcy"](https://github.com/grpc/grpc/pull/21341#issuecomment-921764206) on supporting armv6l.
