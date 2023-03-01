@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request `zulip` (server, not `zulip-desktop`)
-Date: Tue, 13 Dec 2022 23:43:34 +0000
-Message-ID: <50209.c1350072923@nixpkgs.nixlore.dev>
-In-Reply-To: <50209@nixpkgs.nixlore.dev>
-References: <50209@nixpkgs.nixlore.dev>
+Subject: Re: Harmonize nix and nixos "binaryCache" / "substituter" options
+Date: Wed, 01 Mar 2023 13:34:58 +0000
+Message-ID: <50165.c1450163542@nixpkgs.nixlore.dev>
+In-Reply-To: <50165@nixpkgs.nixlore.dev>
+References: <50165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50209#issuecomment-1350072923
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50165#issuecomment-1450163542
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s a reasonable wishlist item, but unlikely to be a priority any time soon. Even if you were to tear out the frontend, the backend depends on generated files too (e.g. `static/webpack-bundles/katex-cli.js`, `static/generated/{bots,emoji/*.json,pygments_data.json,timezones.json`, `templates/zerver/emails/compiled`). The closest thing to an overview of all there is to set up might be the `scripts/lib/upgrade-zulip-stage-2` and `tools/update-prod-static` scripts.
+fixed in 4a9d9928dc01421b878cfe4a16961c1e4862d846
