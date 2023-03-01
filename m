@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Subsequent nixos-rebuild switch fails on wrongly modified nix.conf
-Date: Wed, 01 Mar 2023 13:13:40 +0000
-Message-ID: <21576.closed.1677676420@nixpkgs.nixlore.dev>
-In-Reply-To: <21576@nixpkgs.nixlore.dev>
-References: <21576@nixpkgs.nixlore.dev>
+Subject: Re: Make fetchzip support urls like fetchurl does
+Date: Wed, 01 Mar 2023 15:20:23 +0000
+Message-ID: <21769.c1450327736@nixpkgs.nixlore.dev>
+In-Reply-To: <21769@nixpkgs.nixlore.dev>
+References: <21769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21769#issuecomment-1450327736
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed in 9f78dd4a1cb4b20c820ed98c7a69e9c6534fff71
