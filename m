@@ -1,18 +1,19 @@
-From: "adrianopol" <adrianopol@users.noreply.github.com>
+From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to fix "warning: not applying UID change ..." warnings
-Date: Thu, 12 Jan 2023 10:17:01 +0000
-Message-ID: <19599.c1380104860@nixpkgs.nixlore.dev>
-In-Reply-To: <19599@nixpkgs.nixlore.dev>
-References: <19599@nixpkgs.nixlore.dev>
+Subject: Re: openssl.bin depends on perl because of c_rehash
+Date: Wed, 01 Mar 2023 17:22:27 +0000
+Message-ID: <19965.c1450536731@nixpkgs.nixlore.dev>
+In-Reply-To: <19965@nixpkgs.nixlore.dev>
+References: <19965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19599#issuecomment-1380104860
-X-GitHub-Login: adrianopol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19965#issuecomment-1450536731
+X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just leave it here: I was trying to change a normal user's ID by setting `users.users.somename.uid = 1234;`, but `nixos-rebuild switch` failed to do it with the same warning even after making `chown -R 1234:users /home/someuser`. In order to make it work you should also change the UID in /etc/passwd:
-```
-someuser:x:1234:100::/home/...
-```
+> > replace the c_rehash script with a tiny shell script that invokes `openssl rehash "$@"`
+> 
+> Sounds amazing, want to make the PR?
+
+might be relevant: https://github.com/vmware/photon/commit/875d985717579e0042e356cf59bd9d9190b36200#diff-d65f4e155b4acda25e9e4c7c87be1ee83a6537666e3a0f1c52a8bdbef2f0d507R8
