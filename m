@@ -1,15 +1,15 @@
-From: "AshleyYakeley" <AshleyYakeley@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mate weather applet fails to get weather
-Date: Tue, 28 Feb 2023 22:21:58 +0000
-Message-ID: <53700.c1449005200@nixpkgs.nixlore.dev>
-In-Reply-To: <53700@nixpkgs.nixlore.dev>
-References: <53700@nixpkgs.nixlore.dev>
+Subject: Re: Create compilation database for C/C++ packages
+Date: Wed, 01 Mar 2023 14:11:03 +0000
+Message-ID: <53832.closed.1677679863@nixpkgs.nixlore.dev>
+In-Reply-To: <53832@nixpkgs.nixlore.dev>
+References: <53832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53700#issuecomment-1449005200
-X-GitHub-Login: AshleyYakeley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53832
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into this, please reopen. I'm running MATE on NixOS, but not Gnome.
+Closed as not planned.
