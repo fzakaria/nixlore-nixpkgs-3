@@ -1,15 +1,15 @@
-From: "marcosrdac" <marcosrdac@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AWS stage-1 xen modprobe errors
-Date: Wed, 08 Feb 2023 02:22:53 +0000
-Message-ID: <46881.c1421886136@nixpkgs.nixlore.dev>
-In-Reply-To: <46881@nixpkgs.nixlore.dev>
-References: <46881@nixpkgs.nixlore.dev>
+Subject: Re: datadog 6: Sending flares does not work
+Date: Wed, 01 Mar 2023 14:46:20 +0000
+Message-ID: <46776.c1450270093@nixpkgs.nixlore.dev>
+In-Reply-To: <46776@nixpkgs.nixlore.dev>
+References: <46776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46881#issuecomment-1421886136
-X-GitHub-Login: marcosrdac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46776#issuecomment-1450270093
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem. Did you manage to solve it?
+We don't have this package anymore i think
