@@ -1,15 +1,15 @@
-From: "subterfugue" <subterfugue@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-oss: init at 1.44.2
-Date: Fri, 30 Sep 2022 10:23:43 +0000
-Message-ID: <86122.c1263392384@nixpkgs.nixlore.dev>
-In-Reply-To: <86122@nixpkgs.nixlore.dev>
-References: <86122@nixpkgs.nixlore.dev>
+Subject: Re: zramSwap.enable doesn't work with nixos-rebuild build-vm
+Date: Thu, 02 Mar 2023 15:16:54 +0000
+Message-ID: <86061.c1452040299@nixpkgs.nixlore.dev>
+In-Reply-To: <86061@nixpkgs.nixlore.dev>
+References: <86061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86122#issuecomment-1263392384
-X-GitHub-Login: subterfugue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86061#issuecomment-1452040299
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything else that needs to be done other than rebasing with master then, for the x86 support to be merged in @offlinehacker? if not, it might be good to unset this as a draft and request review.
+zram.nix has been changed a lot and doesn't use swapDevices anymore
