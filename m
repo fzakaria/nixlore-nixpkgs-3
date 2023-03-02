@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plymouth does not show password prompt with encrypted root
-Date: Tue, 24 Jan 2023 19:10:40 +0000
-Message-ID: <26722.c1402456149@nixpkgs.nixlore.dev>
-In-Reply-To: <26722@nixpkgs.nixlore.dev>
-References: <26722@nixpkgs.nixlore.dev>
+Subject: Re: Sane config dir saved in environment variable, requiring logout/login on switch
+Date: Thu, 02 Mar 2023 10:26:43 +0000
+Message-ID: <26727.c1451639316@nixpkgs.nixlore.dev>
+In-Reply-To: <26727@nixpkgs.nixlore.dev>
+References: <26727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26722#issuecomment-1402456149
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26727#issuecomment-1451639316
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Ideally, we should make every package that interacts with sane backends, look them up in `/etc/sane-libs`, and then we'd be able to remove the insane :drum: usage of `LD_LIBRARY_PATH`. I asked upstream whether an alternative solution is possible / available:
 
-https://discourse.nixos.org/t/get-plymouth-to-show-password-prompt-for-encrypted-root/24916/1
+https://gitlab.com/sane-project/backends/-/issues/660
