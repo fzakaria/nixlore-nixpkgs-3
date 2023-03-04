@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Don't depend `curl-config` when cross-compiling.
-Date: Fri, 03 Feb 2023 16:37:03 +0000
-Message-ID: <61552.c1416115891@nixpkgs.nixlore.dev>
-In-Reply-To: <61552@nixpkgs.nixlore.dev>
-References: <61552@nixpkgs.nixlore.dev>
+Subject: Re: Justify and document use of repositories.git meta attribute or remove it
+Date: Sat, 04 Mar 2023 13:26:14 +0000
+Message-ID: <61435.c1454739755@nixpkgs.nixlore.dev>
+In-Reply-To: <61435@nixpkgs.nixlore.dev>
+References: <61435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61552#issuecomment-1416115891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61435#issuecomment-1454739755
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgsStatic.git almost builds but fails at `t2082-parallel-checkout-attributes.sh` so closing this
+removed them in https://github.com/NixOS/nixpkgs/pull/165512
