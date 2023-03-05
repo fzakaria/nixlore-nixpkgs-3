@@ -1,15 +1,18 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove myEnvFun
-Date: Mon, 27 Feb 2023 20:00:26 +0000
-Message-ID: <18315.c1446996680@nixpkgs.nixlore.dev>
-In-Reply-To: <18315@nixpkgs.nixlore.dev>
-References: <18315@nixpkgs.nixlore.dev>
+Subject: Re: Enable debug symbols for all packages
+Date: Sun, 05 Mar 2023 14:24:37 +0000
+Message-ID: <18530.c1455106843@nixpkgs.nixlore.dev>
+In-Reply-To: <18530@nixpkgs.nixlore.dev>
+References: <18530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18315#issuecomment-1446996680
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-1455106843
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. I still use my `myEnvFun` functions daily.
+> We should however keep in mind that it is not perfect. There is a risk of franken(debug)builds, namely the possibility that you associate a locally re-generated *-debug output with a cached output, and get mismatches because of build impurities. This would not happen if all the builds were perfectly reproducible, but that is not the case. See https://gist.github.com/layus/2a91694be330d5f2591dab9a52c47548 for a mwe.
+
+
+this is already happening for qemu https://github.com/NixOS/nix/issues/7756
