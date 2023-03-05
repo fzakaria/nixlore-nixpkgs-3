@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: setuptools-scm was unable to detect version
-Date: Mon, 18 Apr 2022 11:55:52 +0000
-Message-ID: <41136.c1101342698@nixpkgs.nixlore.dev>
-In-Reply-To: <41136@nixpkgs.nixlore.dev>
-References: <41136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warn differently about collisions of identical paths
+Date: Sun, 05 Mar 2023 00:34:56 +0000
+Message-ID: <41144.c1454937855@nixpkgs.nixlore.dev>
+In-Reply-To: <41144@nixpkgs.nixlore.dev>
+References: <41144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41136#issuecomment-1101342698
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41144#issuecomment-1454937855
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I ran into this when a module started using setuptools-scm in an upgrade, so in my case besides adding `SETUPTOOLS_SCM_PRETEND_VERSION = version` I also had to add `nativeBuildInputs = [ setuptools-scm ];`.
+Closing as dead.
