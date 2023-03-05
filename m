@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: K3b doesn't work
-Date: Fri, 03 Feb 2023 12:56:28 +0000
-Message-ID: <19154.c1415835162@nixpkgs.nixlore.dev>
-In-Reply-To: <19154@nixpkgs.nixlore.dev>
-References: <19154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Clang link time optimization for darwin
+Date: Sun, 05 Mar 2023 00:28:00 +0000
+Message-ID: <19312.c1454936235@nixpkgs.nixlore.dev>
+In-Reply-To: <19312@nixpkgs.nixlore.dev>
+References: <19312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-1415835162
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19312#issuecomment-1454936235
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened #214363 to address that warning.
+Closing as dead
