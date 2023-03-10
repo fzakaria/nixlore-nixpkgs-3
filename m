@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenVPN service does not reconnect from suspend
-Date: Tue, 07 Feb 2023 00:06:26 +0000
-Message-ID: <52528.closed.1675728386@nixpkgs.nixlore.dev>
-In-Reply-To: <52528@nixpkgs.nixlore.dev>
-References: <52528@nixpkgs.nixlore.dev>
+Subject: Re: bash.bashrc
+Date: Fri, 10 Mar 2023 22:26:29 +0000
+Message-ID: <52431.closed.1678487189@nixpkgs.nixlore.dev>
+In-Reply-To: <52431@nixpkgs.nixlore.dev>
+References: <52431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52528
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52431
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
