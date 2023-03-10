@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Files with names matching "nix-shell*" with shebangs exhibit unexpected behaviour
-Date: Fri, 10 Mar 2023 22:21:58 +0000
-Message-ID: <55239.closed.1678486918@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2023 22:22:02 +0000
+Message-ID: <55239.closed.1678486922@nixpkgs.nixlore.dev>
 In-Reply-To: <55239@nixpkgs.nixlore.dev>
 References: <55239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
