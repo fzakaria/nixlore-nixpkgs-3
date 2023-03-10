@@ -1,15 +1,17 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Show that we have patches in version?
-Date: Thu, 02 Mar 2023 07:09:47 +0000
-Message-ID: <73228.c1451396072@nixpkgs.nixlore.dev>
-In-Reply-To: <73228@nixpkgs.nixlore.dev>
-References: <73228@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_stage-1.nix_/_mktemp:_failed_to_create_directory_via_templa?= =?utf-8?q?te_=E2=80=98initrd-secrets.XXXXXXXXXX=E2=80=99:_Read-only_file_?= =?utf-8?q?system?=
+Date: Fri, 10 Mar 2023 00:57:45 +0000
+Message-ID: <73404.c1463049293@nixpkgs.nixlore.dev>
+In-Reply-To: <73404@nixpkgs.nixlore.dev>
+References: <73404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73228#issuecomment-1451396072
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73404#issuecomment-1463049293
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update on this being documented?
+well done all! super glad to see this wrapped up!
+
+(I know I'm late with my congratulations but it was such a long-running issue that I figure that's fine)
