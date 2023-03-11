@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "ralismark" <ralismark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.nixosManual fallout
-Date: Sat, 25 Feb 2023 18:51:16 +0000
-Message-ID: <83651.c1445180890@nixpkgs.nixlore.dev>
-In-Reply-To: <83651@nixpkgs.nixlore.dev>
-References: <83651@nixpkgs.nixlore.dev>
+Subject: Re: clight module doesn't assert latitude and longitude are set
+Date: Sat, 11 Mar 2023 05:32:41 +0000
+Message-ID: <83923.c1464832265@nixpkgs.nixlore.dev>
+In-Reply-To: <83923@nixpkgs.nixlore.dev>
+References: <83923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83651#issuecomment-1445180890
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83923#issuecomment-1464832265
+X-GitHub-Login: ralismark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat  is this still relevant after all this time?
+PR https://github.com/NixOS/nixpkgs/pull/84154 was made to address this issue, but doesn't seem to resolve it since the assertion tries to read `location.latitude`, raising `error: The option 'location.latitude' is used but not defined`.
+
+However, is this really an issue? `services.redshift` similarly uses location.latitude/longitude without any sort of explicit documentation or assertions, and the error message points to the exact option you need to look into.
