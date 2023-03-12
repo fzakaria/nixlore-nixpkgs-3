@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Undocumented / impossible: override go modules
-Date: Thu, 02 Feb 2023 15:59:50 +0000
-Message-ID: <86349.c1413975691@nixpkgs.nixlore.dev>
-In-Reply-To: <86349@nixpkgs.nixlore.dev>
-References: <86349@nixpkgs.nixlore.dev>
+Subject: Re: Radare2 with Ghidra
+Date: Sun, 12 Mar 2023 19:54:52 +0000
+Message-ID: <86448.c1465285150@nixpkgs.nixlore.dev>
+In-Reply-To: <86448@nixpkgs.nixlore.dev>
+References: <86448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86349#issuecomment-1413975691
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86448#issuecomment-1465285150
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This is my attempt at packaging rz-ghidra https://github.com/NixOS/nixpkgs/pull/220885
 
-https://discourse.nixos.org/t/inconsistent-vendoring-in-buildgomodule-when-overriding-source/9225/7
+With this, you can do
+
+```nix
+cutter.withPlugins (ps: with ps; [ rz-ghidra ])
+```
+
+```nix
+rizin.withPlugins (ps: with ps; [ rz-ghidra ])
+```
