@@ -1,15 +1,17 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Listing clang before or after clang-tools in buildInputs results in a different clangd version.
-Date: Tue, 22 Nov 2022 15:06:59 +0000
-Message-ID: <76486.c1323823245@nixpkgs.nixlore.dev>
-In-Reply-To: <76486@nixpkgs.nixlore.dev>
-References: <76486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add NVIDIA licenses
+Date: Tue, 14 Mar 2023 08:35:36 +0000
+Message-ID: <76233.c1467639531@nixpkgs.nixlore.dev>
+In-Reply-To: <76233@nixpkgs.nixlore.dev>
+References: <76233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76486#issuecomment-1323823245
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#issuecomment-1467639531
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this is a silly question, but why don't we fix the version of `clangd` in the `clang` package?
+CC https://github.com/NVIDIA/build-system-archive-import-examples/issues/3
+
+Context: NVIDIA has been maintaining a collection of ["redistributable" CUDA components](https://developer.download.nvidia.com/compute/cuda/redist/) which we package in nixpkgs since https://github.com/NixOS/nixpkgs/pull/167016
