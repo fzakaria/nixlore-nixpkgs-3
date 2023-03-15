@@ -1,21 +1,54 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ezracelli" <ezracelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system.autoUpgrade causes high cpu and memory load
-Date: Wed, 08 Feb 2023 15:26:16 +0000
-Message-ID: <77971.c1422779997@nixpkgs.nixlore.dev>
-In-Reply-To: <77971@nixpkgs.nixlore.dev>
-References: <77971@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild fails, when xserver.videoDrivers is set to [ "amdgpu-pro" ]
+Date: Wed, 15 Mar 2023 15:21:08 +0000
+Message-ID: <78031.c1470206814@nixpkgs.nixlore.dev>
+In-Reply-To: <78031@nixpkgs.nixlore.dev>
+References: <78031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77971#issuecomment-1422779997
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78031#issuecomment-1470206814
+X-GitHub-Login: ezracelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ideally it'd update packages that it finds in cache (or that are simply pre-built binaries?) and skip the ones it doesn't find instead of falling back to building them from source.
+Looks like this may have cropped up again? I'm on unstable (5a1dc8acd977ff3dccd1328b7c4a6995429a656b), and getting the following:
 
-Generally speaking your system is updated or not updated with no middle state - this is the value behind NixOS.
+```console
+$ cat /etc/nixos/configuration.nix | grep "amdgpu"
+  services.xserver.videoDrivers = [ "amdgpu-pro" ];
+```
 
-> A toggle or way to compleatly prevent the update if any package is not found in cache would also be a solution, but a less desireable one by my view
+```console
+# nixos-rebuild switch --flake /etc/nixos#nixos
+building the system configuration...
+error: attribute 'name' missing
 
-If those are the options then this is the solution you should aim for.
+       at /nix/store/nbp8axqsz7zbkd03zia0v60jhi382ly9-source/pkgs/servers/x11/xorg/overrides.nix:653:67:
+
+          652|           }
+          653|         else throw "unsupported xorg abiCompat ${abiCompat} for ${attrs_passed.name}";
+             |                                                                   ^
+          654|
+       Did you mean pname?
+(use '--show-trace' to show detailed location information)
+```
+
+The error message seems to be due to #167893, but looks like it's _trying_ to throw this error.
+
+- `amdgpu-pro` has version `21.30` (note, there is actually a new version `22.40` out)
+- `"amdgpu-pro"` driver sets `abiCompat = "1.20"`
+- `xorg-server` has version `21.1.7`
+
+#### Metadata
+
+```console
+$ nix run nixpkgs#nix-info -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.18, NixOS, 23.05 (Stoat), 23.05.20230312.5a1dc8a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
