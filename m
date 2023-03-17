@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GSettings schema of installed software not available to gsettings program or dconf-editor
-Date: Wed, 30 Nov 2022 12:57:20 +0000
-Message-ID: <33277.c1332103451@nixpkgs.nixlore.dev>
-In-Reply-To: <33277@nixpkgs.nixlore.dev>
-References: <33277@nixpkgs.nixlore.dev>
+Subject: Re: Provide a way to customize the xdg-user-dirs
+Date: Fri, 17 Mar 2023 05:54:59 +0000
+Message-ID: <33282.c1473173938@nixpkgs.nixlore.dev>
+In-Reply-To: <33282@nixpkgs.nixlore.dev>
+References: <33282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33277#issuecomment-1332103451
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33282#issuecomment-1473173938
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@jtojnar @tiramiseb you probably want to reopen this, because functionality implemented here is currently broken. 
 
-https://discourse.nixos.org/t/nautilus-extension-not-working/12072/11
+Please see: #221604
