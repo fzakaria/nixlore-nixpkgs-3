@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS UEFI installation instructions incomplete
-Date: Sun, 26 Dec 2021 22:59:40 +0000
-Message-ID: <9096.c1001252144@nixpkgs.nixlore.dev>
-In-Reply-To: <9096@nixpkgs.nixlore.dev>
-References: <9096@nixpkgs.nixlore.dev>
+Subject: Re: libGL not working on non-NixOS (without setting up)
+Date: Sun, 19 Mar 2023 10:45:27 +0000
+Message-ID: <9415.c1475201027@nixpkgs.nixlore.dev>
+In-Reply-To: <9415@nixpkgs.nixlore.dev>
+References: <9415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9096#issuecomment-1001252144
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-1475201027
+X-GitHub-Login: dzmitry-lahoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/help-installing-uefi-nixos-with-root-partition-encryption-as-a-second-os/16801/2
+It took me 1 badly working app (fallback to software rendering) and 3 non working apps (failed with different errors) to get  here(final app had PR with update, tried to run it). nixGL worked for me to make anki work (seems QT 6). with wrapper like 
+```
+  anki-wrapper = pkgs.writeShellApplication {
+    name = "anki";
+    text = ''
+      ${pkgs.lib.meta.getExe pkgs.nixgl.nixGLIntel} ${pkgs.lib.meta.getExe pkgs.anki} 
+    '';
+  };
+```
+i am not experienced enough to write some `home-manager` extension to handle that uniformly or even write guide of possible fixes. so some list of possible fixes could help (may be each opengl app can reference it if run on non nix).
