@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
-Date: Thu, 09 Feb 2023 13:41:38 +0000
-Message-ID: <84826.c1424209302@nixpkgs.nixlore.dev>
-In-Reply-To: <84826@nixpkgs.nixlore.dev>
-References: <84826@nixpkgs.nixlore.dev>
+Subject: Re: pipenv fails to create python 2 environment
+Date: Tue, 21 Mar 2023 18:35:52 +0000
+Message-ID: <84568.c1478404021@nixpkgs.nixlore.dev>
+In-Reply-To: <84568@nixpkgs.nixlore.dev>
+References: <84568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-1424209302
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84568#issuecomment-1478404021
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/rethink-goproxy/23534/10
+python2 support in nixpkgs won't be worked on anymore
