@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LUKS single-password unlock
-Date: Sun, 29 Jan 2023 09:48:26 +0000
-Message-ID: <24386.c1407614892@nixpkgs.nixlore.dev>
-In-Reply-To: <24386@nixpkgs.nixlore.dev>
-References: <24386@nixpkgs.nixlore.dev>
+Subject: Re: NixOS install-grub.pl script doesn't handle GPT bios boot partition
+Date: Wed, 22 Mar 2023 08:13:08 +0000
+Message-ID: <24065.c1479080799@nixpkgs.nixlore.dev>
+In-Reply-To: <24065@nixpkgs.nixlore.dev>
+References: <24065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24386#issuecomment-1407614892
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24065#issuecomment-1479080799
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-unlock-some-luks-devices-with-a-keyfile-on-a-first-luks-device/18949/11
+GRUB does handle GPT-BIOS.  Currently [Root on ZFS guide](https://openzfs.github.io/openzfs-docs/Getting%20Started/NixOS/Root%20on%20ZFS.html) uses a GPT disk with both legacy BIOS and EFI enabled.  You just need to set `boot.loader.grub.devices` correctly.
