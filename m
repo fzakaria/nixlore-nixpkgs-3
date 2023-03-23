@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Shipping Security Updates
-Date: Sat, 22 Oct 2022 10:33:08 +0000
-Message-ID: <10851.c1287755830@nixpkgs.nixlore.dev>
-In-Reply-To: <10851@nixpkgs.nixlore.dev>
-References: <10851@nixpkgs.nixlore.dev>
+Subject: Re: Rename virtualisation.* namespace into virtualization.*
+Date: Thu, 23 Mar 2023 05:54:37 +0000
+Message-ID: <10723.c1480639973@nixpkgs.nixlore.dev>
+In-Reply-To: <10723@nixpkgs.nixlore.dev>
+References: <10723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10851#issuecomment-1287755830
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10723#issuecomment-1480639973
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+https://github.com/NixOS/nixpkgs/pull/222236
 
-https://discourse.nixos.org/t/2022-10-19-nixpkgs-architecture-team-meeting-14/22578/3
+`fonts.optimizeForVeryHighDPI` has been added. It would be really great if this project could seamlessly support both. Aspell still has its `en_gb-ize` dictionary too.
