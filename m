@@ -1,15 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromedriver can't find Chromium
-Date: Fri, 17 Jun 2022 16:29:58 +0000
-Message-ID: <12505.closed.1655483398@nixpkgs.nixlore.dev>
-In-Reply-To: <12505@nixpkgs.nixlore.dev>
-References: <12505@nixpkgs.nixlore.dev>
+Subject: Re: Emacs does not find my home directory on non-nixos (solution: install nscd)
+Date: Sun, 26 Mar 2023 18:57:00 +0000
+Message-ID: <12335.closed.1679857020@nixpkgs.nixlore.dev>
+In-Reply-To: <12335@nixpkgs.nixlore.dev>
+References: <12335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12505
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12335
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
