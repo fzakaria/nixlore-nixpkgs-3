@@ -1,15 +1,15 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "VitalyAnkh" <VitalyAnkh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-timesyncd fails at step STATE_DIRECTORY on semi-clean install
-Date: Wed, 07 Dec 2022 21:54:28 +0000
-Message-ID: <64922.closed.1670450068@nixpkgs.nixlore.dev>
-In-Reply-To: <64922@nixpkgs.nixlore.dev>
-References: <64922@nixpkgs.nixlore.dev>
+Subject: Re: stdenv cannot be built with keepDebugInfo
+Date: Mon, 27 Mar 2023 04:29:15 +0000
+Message-ID: <64980.c1484473504@nixpkgs.nixlore.dev>
+In-Reply-To: <64980@nixpkgs.nixlore.dev>
+References: <64980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64922
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64980#issuecomment-1484473504
+X-GitHub-Login: VitalyAnkh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Not stale.
