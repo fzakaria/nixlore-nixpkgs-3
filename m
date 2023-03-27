@@ -1,15 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "zot" <zot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack URL handler
-Date: Mon, 13 Feb 2023 15:41:57 +0000
-Message-ID: <18791.closed.1676302917@nixpkgs.nixlore.dev>
-In-Reply-To: <18791@nixpkgs.nixlore.dev>
-References: <18791@nixpkgs.nixlore.dev>
+Subject: Re: GCC has unwanted flags
+Date: Mon, 27 Mar 2023 13:23:48 +0000
+Message-ID: <18995.c1485085657@nixpkgs.nixlore.dev>
+In-Reply-To: <18995@nixpkgs.nixlore.dev>
+References: <18995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18791
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-1485085657
+X-GitHub-Login: zot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I was able to get go testing / delve working in VS Code by launching it as `NIX_HARDENING_ENABLE="" code`
