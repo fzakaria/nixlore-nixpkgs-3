@@ -1,18 +1,17 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List of all supported video drivers?
-Date: Tue, 28 Mar 2023 03:33:06 +0000
-Message-ID: <24801.c1486153007@nixpkgs.nixlore.dev>
-In-Reply-To: <24801@nixpkgs.nixlore.dev>
-References: <24801@nixpkgs.nixlore.dev>
+Subject: Re: "No layout section was found in the file: '/etc/X11/xorg.conf'" when running `aticonfig`
+Date: Tue, 28 Mar 2023 14:18:14 +0000
+Message-ID: <24873.c1486984310@nixpkgs.nixlore.dev>
+In-Reply-To: <24873@nixpkgs.nixlore.dev>
+References: <24873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24801#issuecomment-1486153007
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24873#issuecomment-1486984310
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I found my way around this. There are multiple drivers for multiple vendors: there is kernel gpu driver - some manufacturers have several; there is xorg driver which is 2d driver (xf86-), invoking which mainly forces kernel to load kernel driver; and there are opengl and vulkan libraries, that fit specific kernel driver.
+we don't have a package which provides `aticonfig` anymore
 
-The best place to sort things out is probably this Archlinux table: https://wiki.archlinux.org/title/Xorg#Driver_installation
-So, for example if you have an old AMD card "R260" then your kernel driver should be "radeon" and matching xorg driver should be "ati".  The rest is covered by few NixOS wiki articles that have hints specific to NixOS (Video, AMDGPU etc).
+https://search.nixos.org/options?channel=unstable&show=services.xserver.exportConfiguration&from=0&size=50&sort=relevance&type=packages&query=exportConfiguration has to be enabled to have a xorg.conf but it's not required for much i assume because it's false by default
