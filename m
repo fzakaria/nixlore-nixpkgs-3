@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-container: Use new configuration & state directories
-Date: Thu, 04 Aug 2022 12:34:27 +0000
-Message-ID: <87268.c1205196521@nixpkgs.nixlore.dev>
-In-Reply-To: <87268@nixpkgs.nixlore.dev>
-References: <87268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python packageOverrides improvements
+Date: Mon, 03 Apr 2023 20:22:32 +0000
+Message-ID: <87388.c1494931348@nixpkgs.nixlore.dev>
+In-Reply-To: <87388@nixpkgs.nixlore.dev>
+References: <87388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87268#issuecomment-1205196521
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87388#issuecomment-1494931348
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hello again, I would like to call on a decision for this.
 
-https://discourse.nixos.org/t/nixos-container-update-flake-fails/20755/4
+AFAIK, composing `packageOverrides` is still a hard thing, see #223268 for latest issue with it.
+
+If the `makeScope` helper is the way to go, could we document it and opt to close this PR (and document the idea of not going for this solution or explain why this is not necessarily a good thing)?
