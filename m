@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: introduce a patches file in <pkg>/nix-support/
-Date: Sun, 02 Apr 2023 14:07:15 +0000
-Message-ID: <61974.c1493344948@nixpkgs.nixlore.dev>
-In-Reply-To: <61974@nixpkgs.nixlore.dev>
-References: <61974@nixpkgs.nixlore.dev>
+Subject: Re: Packages should be able to easily depend on a pure software rendering version of libGL
+Date: Mon, 03 Apr 2023 11:59:24 +0000
+Message-ID: <62032.c1494189326@nixpkgs.nixlore.dev>
+In-Reply-To: <62032@nixpkgs.nixlore.dev>
+References: <62032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61974#issuecomment-1493344948
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62032#issuecomment-1494189326
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/tweag-nix-dev-update-46/26872/4
+It may be a good idea to have a standard way to get a software-only build of Mesa (you can already get it by overriding, but that's awkward), but packages depending on it is by default is something I'd be heavily against. "But it's more pure" is not a valid justification for delivering a bad user experience.
