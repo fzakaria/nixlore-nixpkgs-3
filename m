@@ -1,15 +1,16 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Feature/gcc ng
-Date: Wed, 13 Oct 2021 18:09:48 +0000
-Message-ID: <40637.closed.1634148588@nixpkgs.nixlore.dev>
-In-Reply-To: <40637@nixpkgs.nixlore.dev>
-References: <40637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xsslock: add module
+Date: Tue, 04 Apr 2023 19:03:37 +0000
+Message-ID: <40619.c1496459269@nixpkgs.nixlore.dev>
+In-Reply-To: <40619@nixpkgs.nixlore.dev>
+References: <40619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40637
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40619#issuecomment-1496459269
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Shouldn't this be under `services.xss-lock` instead of `programs.xss-lock`?
+I mean, it is basically just a wrapper for `systemd.user.services.xss-lock`...
