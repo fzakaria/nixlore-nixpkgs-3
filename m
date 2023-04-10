@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dunnl" <dunnl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-docker: handle overrides correctly
-Date: Mon, 03 Apr 2023 18:15:04 +0000
-Message-ID: <73120.closed.1680545704@nixpkgs.nixlore.dev>
-In-Reply-To: <73120@nixpkgs.nixlore.dev>
-References: <73120@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: Sign In with SSO hangs on "Connecting..."
+Date: Mon, 10 Apr 2023 16:17:48 +0000
+Message-ID: <73532.c1502018223@nixpkgs.nixlore.dev>
+In-Reply-To: <73532@nixpkgs.nixlore.dev>
+References: <73532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73120
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73532#issuecomment-1502018223
+X-GitHub-Login: dunnl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Signing in to Zoom via SSO works for me on 22.11.
