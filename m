@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doc: example dont work in 15.17.1.4. Including a derivation using callPackage
-Date: Tue, 21 Mar 2023 19:51:22 +0000
-Message-ID: <72167.c1478493452@nixpkgs.nixlore.dev>
-In-Reply-To: <72167@nixpkgs.nixlore.dev>
-References: <72167@nixpkgs.nixlore.dev>
+Subject: Re: Python: support poetry as a build system
+Date: Wed, 12 Apr 2023 07:02:27 +0000
+Message-ID: <72103.c1504767896@nixpkgs.nixlore.dev>
+In-Reply-To: <72103@nixpkgs.nixlore.dev>
+References: <72103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72167#issuecomment-1478493452
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72103#issuecomment-1504767896
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/222413
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/buildpythonpackage-pep518/27202/1
