@@ -1,19 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/upnp tests: NAT-PMP support and improvements
-Date: Sat, 18 Mar 2023 19:39:00 +0000
-Message-ID: <80984.c1474968475@nixpkgs.nixlore.dev>
-In-Reply-To: <80984@nixpkgs.nixlore.dev>
-References: <80984@nixpkgs.nixlore.dev>
+Subject: Re: Kitty does not start more
+Date: Wed, 12 Apr 2023 01:22:23 +0000
+Message-ID: <80936.c1504384214@nixpkgs.nixlore.dev>
+In-Reply-To: <80936@nixpkgs.nixlore.dev>
+References: <80936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80984#issuecomment-1474968475
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-1504384214
+X-GitHub-Login: jeff-hykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I've opened a PR with an equivalent of the `nftablesCompat` hack. https://github.com/NixOS/nixpkgs/pull/221831
-
-It is not ideal, but making iptables-nft <-> miniupnpd nftables backend compatible looks non-trivial as well.
-
-This PR is a great improvement to the tests, so I hope this can be merged after my PR!
+One year later, sadly still a problem. I've hit it with alacritty and realsense-viewer. Previously, multiple times, nixGL solved it for alacritty for me, but have issues with that currently. And as for realsense-viewer, nixGL doesn't work on arm which is where I'm using the realsense-viewer.
