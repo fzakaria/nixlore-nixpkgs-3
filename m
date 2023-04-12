@@ -1,15 +1,17 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild: Ask for admin privileges
-Date: Wed, 22 Mar 2023 18:47:08 +0000
-Message-ID: <55802.c1480087588@nixpkgs.nixlore.dev>
-In-Reply-To: <55802@nixpkgs.nixlore.dev>
-References: <55802@nixpkgs.nixlore.dev>
+Subject: Re: Python: support for PEP 517 (`build-backend` in `pyproject.toml`)
+Date: Wed, 12 Apr 2023 07:02:28 +0000
+Message-ID: <55961.c1504767914@nixpkgs.nixlore.dev>
+In-Reply-To: <55961@nixpkgs.nixlore.dev>
+References: <55961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55802#issuecomment-1480087588
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55961#issuecomment-1504767914
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem with that `nixos-rebuild --use-remote-sudo` is broken (see https://github.com/NixOS/nixpkgs/issues/118655)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/buildpythonpackage-pep518/27202/1
