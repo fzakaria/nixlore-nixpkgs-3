@@ -1,17 +1,22 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "shlok" <shlok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling persistent user instance systemd
-Date: Tue, 21 Mar 2023 08:51:38 +0000
-Message-ID: <3702.c1477463422@nixpkgs.nixlore.dev>
-In-Reply-To: <3702@nixpkgs.nixlore.dev>
-References: <3702@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit: support specifying location of public keys for ssh transport
+Date: Fri, 14 Apr 2023 12:16:44 +0000
+Message-ID: <4004.c1508415721@nixpkgs.nixlore.dev>
+In-Reply-To: <4004@nixpkgs.nixlore.dev>
+References: <4004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3702#issuecomment-1477463422
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4004#issuecomment-1508415721
+X-GitHub-Login: shlok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like @michalrus subsequently stopped using his module and deleted it. I updated it slightly to work with recent NixOS: https://gist.github.com/graham33/fdbdcc18317a621d9dd54beb36be6683
+I can confirm that `fetchGit` currently (Nix 2.13.3) works fine for grabbing private repositories. Here is a working example:
 
-I agree with @busti that this seems like it's good enough to just add as a regular user option. Happy to make a PR if that helps?
+```
+builtins.fetchGit {
+  url = "git@github.com:user/repo.git";
+  rev = "your commit hash";
+}
+```
