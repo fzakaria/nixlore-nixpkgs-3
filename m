@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "acarrico" <acarrico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to configure multiple instances of mysql?
-Date: Wed, 07 Sep 2022 18:12:20 +0000
-Message-ID: <2660.c1239719150@nixpkgs.nixlore.dev>
-In-Reply-To: <2660@nixpkgs.nixlore.dev>
-References: <2660@nixpkgs.nixlore.dev>
+Subject: Re: Removing users.extraUsers.<user>.openssh.authorizedKeys.keys does not remove /etc/ssh/authorized_keys.d/<user>
+Date: Fri, 21 Apr 2023 16:04:59 +0000
+Message-ID: <2559.c1518043058@nixpkgs.nixlore.dev>
+In-Reply-To: <2559@nixpkgs.nixlore.dev>
+References: <2559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2660#issuecomment-1239719150
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2559#issuecomment-1518043058
+X-GitHub-Login: acarrico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/any-roadmap-to-support-multiple-instances/15323/7
+~~@grahamc as far as I can tell, only the directory ```ssh/authorized_keys.d/user``` is tracked in ```/etc/.clean```, not the keys, and so old keys will still hang around when the user removes or changes them. I would say that is still a security issue.~~
