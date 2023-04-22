@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Teedy
-Date: Fri, 21 Apr 2023 10:04:21 +0000
-Message-ID: <79285.c1517593198@nixpkgs.nixlore.dev>
-In-Reply-To: <79285@nixpkgs.nixlore.dev>
-References: <79285@nixpkgs.nixlore.dev>
+Subject: Re: libnsgif needs to be exposed for other packages (imv)
+Date: Sat, 22 Apr 2023 10:08:01 +0000
+Message-ID: <79503.c1518586704@nixpkgs.nixlore.dev>
+In-Reply-To: <79503@nixpkgs.nixlore.dev>
+References: <79503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79285#issuecomment-1517593198
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79503#issuecomment-1518586704
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'm still running it yes, but I haven't messed with it for a while.
+It's been available as `netsurf.libnsgif` for a long time
