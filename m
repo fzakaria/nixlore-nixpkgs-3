@@ -1,38 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mount option x-systemd.makefs fails due to hardcoded path
-Date: Fri, 21 Apr 2023 21:22:29 +0000
-Message-ID: <41180.c1518347200@nixpkgs.nixlore.dev>
+Date: Sat, 22 Apr 2023 07:46:20 +0000
+Message-ID: <41180.c1518550146@nixpkgs.nixlore.dev>
 In-Reply-To: <41180@nixpkgs.nixlore.dev>
 References: <41180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41180#issuecomment-1518347200
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41180#issuecomment-1518550146
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-import <nixpkgs/nixos/tests/make-test-python.nix> ({ lib, pkgs, ... }: {
-  name = "foo";
+Ok, but this is not a hardcoded path in systemd, it's picking up from $PATH:
 
-  nodes.machine = { pkgs, ... }: {
-    virtualisation.emptyDiskImages = [ 512 ];
-    virtualisation.fileSystems."/foo" = {
-      device = "/dev/vdb";
-      fsType = "ext4";
-      options = ["x-systemd.makefs"];
-    };
-  };
+https://github.com/systemd/systemd/blob/750d9859c139e0fac9d29d3e3147a4367f0fc764/src/shared/mkfs-util.c#L502
 
-  testScript = ''
-    machine.wait_for_unit("multi-user.target")
-    print(machine.succeed("cat /etc/fstab"))
-    machine.succeed("mount | grep '/dev/vdb on /foo'")
-  '';
-})
-```
-```
-machine # [    2.182599] systemd[1]: Starting Make File System on /dev/vdb...
-machine # [    2.190177] systemd-makefs[523]: mkfs binary for ext4 is not available.
-```
+Do we maybe not provide the necessary binaries?
