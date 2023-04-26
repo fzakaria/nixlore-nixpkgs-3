@@ -1,21 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openhab: init at 2.5.9 and NixOS module [WIP]
-Date: Fri, 21 Apr 2023 14:16:54 +0000
-Message-ID: <63814.c1517904335@nixpkgs.nixlore.dev>
-In-Reply-To: <63814@nixpkgs.nixlore.dev>
-References: <63814@nixpkgs.nixlore.dev>
+Subject: Re: Adopt "clear linux" patches?
+Date: Wed, 26 Apr 2023 09:17:15 +0000
+Message-ID: <63708.c1523071804@nixpkgs.nixlore.dev>
+In-Reply-To: <63708@nixpkgs.nixlore.dev>
+References: <63708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63814#issuecomment-1517904335
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63708#issuecomment-1523071804
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, so partial progress.
-
-You can take a look here:
-
-<https://gitlab.com/peterhoeg/openhab-flake>
-
-But the module is a dump from much earlier that still hasn’t been cleaned up.
+low hanging fruit to increase performance would be to provide targets for `x86_64-v3`/`x86_64-v4` (not related to clear linux patches, only related to improved performance)
