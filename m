@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "cyber-murmel" <cyber-murmel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: Interactions of `restartIfChanged, reloadIfChanged, stopIfChanged` is fragile
-Date: Mon, 03 Apr 2023 12:15:02 +0000
-Message-ID: <49528.c1494214613@nixpkgs.nixlore.dev>
-In-Reply-To: <49528@nixpkgs.nixlore.dev>
-References: <49528@nixpkgs.nixlore.dev>
+Subject: Re: Please add netgen package
+Date: Tue, 02 May 2023 14:05:30 +0000
+Message-ID: <49532.c1531544353@nixpkgs.nixlore.dev>
+In-Reply-To: <49532@nixpkgs.nixlore.dev>
+References: <49532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49528#issuecomment-1494214613
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49532#issuecomment-1531544353
+X-GitHub-Login: cyber-murmel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to require a serious focus group to fix this issue.
+bump
