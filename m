@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switchboard-plug-display: crashes when mirroring display
-Date: Sat, 04 Mar 2023 20:08:17 +0000
-Message-ID: <57775.c1454860494@nixpkgs.nixlore.dev>
-In-Reply-To: <57775@nixpkgs.nixlore.dev>
-References: <57775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafx2: 2.4 -> 2.6
+Date: Wed, 03 May 2023 14:05:07 +0000
+Message-ID: <57739.c1533090212@nixpkgs.nixlore.dev>
+In-Reply-To: <57739@nixpkgs.nixlore.dev>
+References: <57739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57775#issuecomment-1454860494
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57739#issuecomment-1533090212
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. It does not crash. (It's still not working great https://github.com/elementary/switchboard-plug-display/issues/273)
+Closing as dead.
