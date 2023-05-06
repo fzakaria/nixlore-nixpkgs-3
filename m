@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building python3Packages.protobuf3_2 on OS X fails due to string include
-Date: Tue, 14 Mar 2023 15:30:38 +0000
-Message-ID: <26531.c1468323606@nixpkgs.nixlore.dev>
-In-Reply-To: <26531@nixpkgs.nixlore.dev>
-References: <26531@nixpkgs.nixlore.dev>
+Subject: Re: Python: support GitHub in update script
+Date: Sat, 06 May 2023 20:44:28 +0000
+Message-ID: <26320.c1537220204@nixpkgs.nixlore.dev>
+In-Reply-To: <26320@nixpkgs.nixlore.dev>
+References: <26320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26531#issuecomment-1468323606
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26320#issuecomment-1537220204
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-shells-and-python-packages-with-c-extensions/26326/1
+I assume #99635 should have closed this; reopen if I'm wrong.
