@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The result of (nixos-install && nixos-enter) lacks the /tmp directory
-Date: Sun, 01 Jan 2023 11:05:24 +0000
-Message-ID: <39140.closed.1672571124@nixpkgs.nixlore.dev>
-In-Reply-To: <39140@nixpkgs.nixlore.dev>
-References: <39140@nixpkgs.nixlore.dev>
+Subject: Re: Add speechd module
+Date: Fri, 12 May 2023 05:06:37 +0000
+Message-ID: <39500.c1545154035@nixpkgs.nixlore.dev>
+In-Reply-To: <39500@nixpkgs.nixlore.dev>
+References: <39500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39140
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39500#issuecomment-1545154035
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still relevant.
