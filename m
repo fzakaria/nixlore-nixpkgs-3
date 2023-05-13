@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages: Use lib.makeScope
-Date: Fri, 28 Apr 2023 09:14:47 +0000
-Message-ID: <53357.c1527246521@nixpkgs.nixlore.dev>
-In-Reply-To: <53357@nixpkgs.nixlore.dev>
-References: <53357@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fcitx sogou pinyin
+Date: Sat, 13 May 2023 16:38:37 +0000
+Message-ID: <53085.c1546706747@nixpkgs.nixlore.dev>
+In-Reply-To: <53085@nixpkgs.nixlore.dev>
+References: <53085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53357#issuecomment-1527246521
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53085#issuecomment-1546706747
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/install-ocaml-flambda-compiler/1618/3
+Is there any progress？
