@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sign bootloader to make it compatible with UEFI secure boot?
-Date: Sat, 18 Mar 2023 17:11:37 +0000
-Message-ID: <42127.c1474916784@nixpkgs.nixlore.dev>
-In-Reply-To: <42127@nixpkgs.nixlore.dev>
-References: <42127@nixpkgs.nixlore.dev>
+Subject: Re: NixOS setuid wrapper prevent running sudo in user namespace
+Date: Sat, 13 May 2023 13:51:04 +0000
+Message-ID: <42117.c1546657630@nixpkgs.nixlore.dev>
+In-Reply-To: <42117@nixpkgs.nixlore.dev>
+References: <42117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-1474916784
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-1546657630
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZFSBootMenu also uses `kexec`, which on x86_64 will most likely be fine, but is still YMMV.
+see https://github.com/NixOS/nixpkgs/pull/231673
