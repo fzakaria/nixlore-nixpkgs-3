@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "JustWhateverIOnlyWantBetterCodeView" <JustWhateverIOnlyWantBetterCodeView@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.input-overlay: init at 5.0.0
-Date: Sun, 13 Nov 2022 14:35:42 +0000
-Message-ID: <87521.merged.1668350142@nixpkgs.nixlore.dev>
-In-Reply-To: <87521@nixpkgs.nixlore.dev>
-References: <87521@nixpkgs.nixlore.dev>
+Subject: Re: gnuradio: incomplete dependencies for gnuradio-companion
+Date: Tue, 16 May 2023 14:10:47 +0000
+Message-ID: <87510.c1549756869@nixpkgs.nixlore.dev>
+In-Reply-To: <87510@nixpkgs.nixlore.dev>
+References: <87510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87521
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87510#issuecomment-1549756869
+X-GitHub-Login: JustWhateverIOnlyWantBetterCodeView
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c3248f5b15b93dbe8db046ba1f6e139a05228c1.
+This issue is still present today. (or did it arrive again in the meantime?)
