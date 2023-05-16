@@ -1,17 +1,21 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] acme-dns: init at 0.8
-Date: Mon, 15 May 2023 19:01:11 +0000
-Message-ID: <83474.c1548403416@nixpkgs.nixlore.dev>
+Date: Tue, 16 May 2023 13:44:25 +0000
+Message-ID: <83474.c1549704249@nixpkgs.nixlore.dev>
 In-Reply-To: <83474@nixpkgs.nixlore.dev>
 References: <83474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83474#issuecomment-1548403416
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83474#issuecomment-1549704249
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, the acme test suite uses rfc2136 for DNS-01 validation and [the manual covers](https://nixos.org/manual/nixos/stable/index.html#module-security-acme-config-dns) configuring it too. Potentially you could set up an rfc2136-capable DNS server within NixOS to do what acme-dns achieves, and in the same fashion (CNAME delegation).
+Granular API permissions on DNS is virtually non-existent amongst most providers.
 
-If there was still interest in an acme-dns-like solution, we could just write a manual section on how to configure a minimal bind to do the job.
+While we did work on acme-dns for internal use for a while, we have long switched to PowerDNS with a custom granular authorization proxy written in Haskell that wraps the PowerDNS API: https://github.com/wobcom/powerdns-gerd
+
+This allows us to grant individual users (or machines in our case) very limited access to the PowerDNS API (constrained by endpoint and a domain name pattern possibly with wildcards)
+
+With some work, it could be turned into a nixpkgs derivation along with a NixOS module, but it does require a PowerDNS API somewhere.
