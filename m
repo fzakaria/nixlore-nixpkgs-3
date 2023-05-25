@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: improve description of community tools
-Date: Fri, 03 Feb 2023 14:15:05 +0000
-Message-ID: <75074.closed.1675433705@nixpkgs.nixlore.dev>
-In-Reply-To: <75074@nixpkgs.nixlore.dev>
-References: <75074@nixpkgs.nixlore.dev>
+Subject: Re: Pytorch doesn't detect cuda 10-supported card
+Date: Thu, 25 May 2023 04:43:25 +0000
+Message-ID: <75079.c1562258212@nixpkgs.nixlore.dev>
+In-Reply-To: <75079@nixpkgs.nixlore.dev>
+References: <75079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75074
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75079#issuecomment-1562258212
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as resolved, feel free to reopen if that's not the case!
