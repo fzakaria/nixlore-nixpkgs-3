@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg has two different implementations
-Date: Sat, 28 Jan 2023 00:04:28 +0000
-Message-ID: <15930.closed.1674864268@nixpkgs.nixlore.dev>
-In-Reply-To: <15930@nixpkgs.nixlore.dev>
-References: <15930@nixpkgs.nixlore.dev>
+Subject: Re: autoupgrade not run when the machine doesn't run all the time
+Date: Fri, 26 May 2023 21:08:40 +0000
+Message-ID: <15689.c1564955235@nixpkgs.nixlore.dev>
+In-Reply-To: <15689@nixpkgs.nixlore.dev>
+References: <15689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15930
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15689#issuecomment-1564955235
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing since we have `system.autoUpgrade.persistent` option since NixOS 22.05 (from https://github.com/NixOS/nixpkgs/pull/107957).
