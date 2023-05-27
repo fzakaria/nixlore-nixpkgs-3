@@ -1,23 +1,18 @@
-From: "mmequignon" <mmequignon@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terminator terminal application breaks $PATH in nix
-Date: Sat, 20 May 2023 15:21:17 +0000
-Message-ID: <47290.c1555934654@nixpkgs.nixlore.dev>
-In-Reply-To: <47290@nixpkgs.nixlore.dev>
-References: <47290@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: clasp-common-lisp
+Date: Sat, 27 May 2023 10:25:49 +0000
+Message-ID: <47158.c1565336367@nixpkgs.nixlore.dev>
+In-Reply-To: <47158@nixpkgs.nixlore.dev>
+References: <47158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47290#issuecomment-1555934654
-X-GitHub-Login: mmequignon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47158#issuecomment-1565336367
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I have this same issue here.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-72-generic, Linux Mint, 21.1 (Vera), nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.0`
- - nixpkgs: `/home/mmequignon/.nix-defexpr/channels/nixpkgs`
-```
+Clasp has been building for a while.
+https://hydra.nixos.org/build/219780729
+
+Closing this as completed.
