@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python packageOverrides improvements
-Date: Tue, 04 Apr 2023 08:24:19 +0000
-Message-ID: <87388.c1495555432@nixpkgs.nixlore.dev>
-In-Reply-To: <87388@nixpkgs.nixlore.dev>
-References: <87388@nixpkgs.nixlore.dev>
+Subject: Re: Cannot find `~/.config/nixpkgs/config.nix` by following the documentation in `python.section.md`
+Date: Sat, 27 May 2023 23:14:31 +0000
+Message-ID: <87094.c1565731429@nixpkgs.nixlore.dev>
+In-Reply-To: <87094@nixpkgs.nixlore.dev>
+References: <87094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87388#issuecomment-1495555432
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87094#issuecomment-1565731429
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius strongly in favor of documenting the result. @NixOS/documentation-team can assist with making it nice. Who else should we involve in making the technical decision? @DavHau opinions?
+Closing since it sounds like https://github.com/NixOS/nixpkgs/pull/87450 at least attempted to directly address the main issues here. Happy to reopen if I'm mistaken (though it might also be best to re-float any outstanding problems listed here in a fresh issue where they'll be more obvious/actionable).
