@@ -1,15 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Current setup of IPFS_PATH is inconvenient.
-Date: Sat, 15 Apr 2023 23:48:04 +0000
-Message-ID: <82580.closed.1681602484@nixpkgs.nixlore.dev>
-In-Reply-To: <82580@nixpkgs.nixlore.dev>
-References: <82580@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: switch-to-configuration script does not correctly add a boot entry when executed standalone
+Date: Sat, 27 May 2023 09:04:45 +0000
+Message-ID: <82851.c1565291118@nixpkgs.nixlore.dev>
+In-Reply-To: <82851@nixpkgs.nixlore.dev>
+References: <82851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82580
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82851#issuecomment-1565291118
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tips-tricks-for-nixos-desktop/28488/5
