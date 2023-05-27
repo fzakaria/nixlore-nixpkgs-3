@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengl: provide swrast as fallback when no GL drivers are found
-Date: Mon, 03 Apr 2023 12:00:13 +0000
-Message-ID: <62177.closed.1680523213@nixpkgs.nixlore.dev>
-In-Reply-To: <62177@nixpkgs.nixlore.dev>
-References: <62177@nixpkgs.nixlore.dev>
+Subject: Re: Add missing KDE applications
+Date: Sat, 27 May 2023 11:52:01 +0000
+Message-ID: <62168.c1565369753@nixpkgs.nixlore.dev>
+In-Reply-To: <62168@nixpkgs.nixlore.dev>
+References: <62168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62177
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62168#issuecomment-1565369753
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+labplot & cantor was added. #179752
