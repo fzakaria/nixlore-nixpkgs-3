@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cargo build without cargoSha256, use Cargo.lock instead
-Date: Thu, 04 May 2023 21:58:59 +0000
-Message-ID: <63653.c1535462891@nixpkgs.nixlore.dev>
-In-Reply-To: <63653@nixpkgs.nixlore.dev>
-References: <63653@nixpkgs.nixlore.dev>
+Subject: Re: DNS: regular problems again (unknown/captive APs)
+Date: Sun, 28 May 2023 18:00:29 +0000
+Message-ID: <63754.c1566213683@nixpkgs.nixlore.dev>
+In-Reply-To: <63754@nixpkgs.nixlore.dev>
+References: <63754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63653#issuecomment-1535462891
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63754#issuecomment-1566213683
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi: #221716
+Just cross-referencing this with #24433 since they both seem to center on `dnsExtensionMechanism`.
