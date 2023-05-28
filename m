@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: improve our downstream patch situation
-Date: Mon, 03 Apr 2023 11:48:57 +0000
-Message-ID: <80038.c1494175960@nixpkgs.nixlore.dev>
-In-Reply-To: <80038@nixpkgs.nixlore.dev>
-References: <80038@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.os-prober is broken
+Date: Sun, 28 May 2023 20:16:39 +0000
+Message-ID: <80041.c1566250172@nixpkgs.nixlore.dev>
+In-Reply-To: <80041@nixpkgs.nixlore.dev>
+References: <80041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80038#issuecomment-1494175960
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80041#issuecomment-1566250172
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we do a round-up again on our current patches?
+Closing since #83894 indicates that it fixed this.
