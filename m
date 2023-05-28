@@ -1,15 +1,15 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: fcitx sogou pinyin
-Date: Sat, 13 May 2023 16:38:37 +0000
-Message-ID: <53085.c1546706747@nixpkgs.nixlore.dev>
-In-Reply-To: <53085@nixpkgs.nixlore.dev>
-References: <53085@nixpkgs.nixlore.dev>
+Subject: Re: groff PDF driver is broken
+Date: Sun, 28 May 2023 19:38:25 +0000
+Message-ID: <53056.c1566241164@nixpkgs.nixlore.dev>
+In-Reply-To: <53056@nixpkgs.nixlore.dev>
+References: <53056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53085#issuecomment-1546706747
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53056#issuecomment-1566241164
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any progress？
+Closing since it looks like this was fixed in #101866. Happy to reopen if I'm mistaken (but the output I get from `nix-shell --pure -p groff.out groff.perl --command 'man --troff-device=pdf man'` makes me think this is working).
