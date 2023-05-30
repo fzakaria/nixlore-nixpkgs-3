@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "YLChen-007" <YLChen-007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs manual has an insane number of dependencies
-Date: Tue, 28 Mar 2023 21:54:36 +0000
-Message-ID: <63513.c1487642359@nixpkgs.nixlore.dev>
-In-Reply-To: <63513@nixpkgs.nixlore.dev>
-References: <63513@nixpkgs.nixlore.dev>
+Subject: Re: qemu unexpectedly closed
+Date: Tue, 30 May 2023 06:24:19 +0000
+Message-ID: <63182.c1567837211@nixpkgs.nixlore.dev>
+In-Reply-To: <63182@nixpkgs.nixlore.dev>
+References: <63182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63513#issuecomment-1487642359
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63182#issuecomment-1567837211
+X-GitHub-Login: YLChen-007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is not yet fully implemented. Only NixOS manual is no longer using the DocBook pipeline (since https://github.com/NixOS/nixpkgs/pull/217342), Nixpkgs still uses it.
+I meet this error, too. Have you solved this problem?
