@@ -1,18 +1,26 @@
-From: "0xameer" <0xameer@users.noreply.github.com>
+From: "rskew" <rskew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using nerd-fonts to patch arbitrary fonts
-Date: Mon, 29 May 2023 19:48:18 +0000
-Message-ID: <44329.c1567462620@nixpkgs.nixlore.dev>
-In-Reply-To: <44329@nixpkgs.nixlore.dev>
-References: <44329@nixpkgs.nixlore.dev>
+Subject: Re: Python's packageOverrides isn't composable
+Date: Tue, 30 May 2023 08:31:05 +0000
+Message-ID: <44426.c1567999076@nixpkgs.nixlore.dev>
+In-Reply-To: <44426@nixpkgs.nixlore.dev>
+References: <44426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44329#issuecomment-1567462620
-X-GitHub-Login: 0xameer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44426#issuecomment-1567999076
+X-GitHub-Login: rskew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
+@WizardUli It looks like `withPackages` doesn't pick up the overriden `python3.pkgs`, instead it keeps referring to `pythonPackages` from the `let` block:
 
-I am using this atm ( not mine) , but I find it neat, wrt hashing/downloading problem of with nix,fetchzip + mammoth clone of newdfonts
-https://dee.underscore.world/blog/home-manager-fonts/
+https://github.com/NixOS/nixpkgs/blob/2ad9cc7792ef1c245f44192ea3a6e176b05b329e/pkgs/development/interpreters/python/default.nix#L100-L101
+
+(although I don't understand how `passthruFun` works and how it would be updated to pick up an overriden `pkgs`)
+
+I've had success with this kind of usage:
+```
+    (python3.withPackages (_: with python3.pkgs; [
+      solidpython2
+    ]))
+```
