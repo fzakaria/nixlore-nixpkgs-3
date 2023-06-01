@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "citriqa" <citriqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Split boost into multiple packages
-Date: Mon, 03 Apr 2023 11:59:58 +0000
-Message-ID: <45462.c1494190223@nixpkgs.nixlore.dev>
-In-Reply-To: <45462@nixpkgs.nixlore.dev>
-References: <45462@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/testing/minimal-kernel does not build
+Date: Thu, 01 Jun 2023 17:49:45 +0000
+Message-ID: <45427.c1572525768@nixpkgs.nixlore.dev>
+In-Reply-To: <45427@nixpkgs.nixlore.dev>
+References: <45427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45462#issuecomment-1494190223
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45427#issuecomment-1572525768
+X-GitHub-Login: citriqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I have time, I would try to bring this change for 23.11.
+obviated by #207095, which removes the module in question.
