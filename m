@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package pixelfed
-Date: Wed, 24 May 2023 04:35:43 +0000
-Message-ID: <75858.closed.1684902943@nixpkgs.nixlore.dev>
-In-Reply-To: <75858@nixpkgs.nixlore.dev>
-References: <75858@nixpkgs.nixlore.dev>
+Subject: Re: buildGoModule appears to fail to find a mod file, even when the go build/go install/go mod download works
+Date: Tue, 06 Jun 2023 08:33:29 +0000
+Message-ID: <75926.reopened.1686040409@nixpkgs.nixlore.dev>
+In-Reply-To: <75926@nixpkgs.nixlore.dev>
+References: <75926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75858
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75926
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
