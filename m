@@ -1,17 +1,24 @@
-From: "saikatdas0790" <saikatdas0790@users.noreply.github.com>
+From: "elmarsto" <elmarsto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: howdy Windows Hello face recognition on linux
-Date: Wed, 07 Jun 2023 10:03:29 +0000
-Message-ID: <76928.c1580370230@nixpkgs.nixlore.dev>
-In-Reply-To: <76928@nixpkgs.nixlore.dev>
-References: <76928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_mounting_NFS_=E2=80=93_unit_rpcstatd.service_not_found?=
+Date: Thu, 08 Jun 2023 04:40:28 +0000
+Message-ID: <76671.c1581881054@nixpkgs.nixlore.dev>
+In-Reply-To: <76671@nixpkgs.nixlore.dev>
+References: <76671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76928#issuecomment-1580370230
-X-GitHub-Login: saikatdas0790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76671#issuecomment-1581881054
+X-GitHub-Login: elmarsto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, as per the latest comments in the PR, Howdy's PAM module is poorly written and it will likely crash your screen locker/display manager sooner or later (usually when it cannot detect your face). We cannot merge it knowing this, so it will likely need a stable rewrite before we can consider merging it.
+> Adding (on 22.11):
+> 
+> ```
+> boot.supportedFilesystems = [ "nfs" ];
+> services.rpcbind.enable = true;
+> ```
+> 
+> seems to fix this without requiring nfs server to be enabled.
 
-Thank you for the response. I will wait for that in that case :)
+For me as well. 23.05
