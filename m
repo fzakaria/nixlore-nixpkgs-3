@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: switch-to-configuration script does not correctly add a boot entry when executed standalone
-Date: Sat, 27 May 2023 09:04:45 +0000
-Message-ID: <82851.c1565291118@nixpkgs.nixlore.dev>
-In-Reply-To: <82851@nixpkgs.nixlore.dev>
-References: <82851@nixpkgs.nixlore.dev>
+Subject: Re: Tor Browser: poorly readable fonts
+Date: Thu, 08 Jun 2023 23:40:43 +0000
+Message-ID: <82600.c1583607408@nixpkgs.nixlore.dev>
+In-Reply-To: <82600@nixpkgs.nixlore.dev>
+References: <82600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82851#issuecomment-1565291118
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82600#issuecomment-1583607408
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Tor Browser comes with its own set of fonts to prevent fingerprinting. But since you mentioned it also looks different than Tor Browser on Tails, I'll look into it.
 
-https://discourse.nixos.org/t/tips-tricks-for-nixos-desktop/28488/5
+If you still have a Tails installation at hand you could compare the fonts fingerprints using this website: https://browserleaks.com/fonts
