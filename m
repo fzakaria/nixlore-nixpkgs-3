@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autoupgrade not run when the machine doesn't run all the time
-Date: Fri, 26 May 2023 21:08:40 +0000
-Message-ID: <15689.closed.1685135320@nixpkgs.nixlore.dev>
-In-Reply-To: <15689@nixpkgs.nixlore.dev>
-References: <15689@nixpkgs.nixlore.dev>
+Subject: Re: Error description for option conflicts
+Date: Fri, 09 Jun 2023 09:18:55 +0000
+Message-ID: <15747.c1584249880@nixpkgs.nixlore.dev>
+In-Reply-To: <15747@nixpkgs.nixlore.dev>
+References: <15747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15689
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15747#issuecomment-1584249880
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think this is solved by https://github.com/NixOS/nixpkgs/pull/62712, https://github.com/NixOS/nixpkgs/commit/b3cc29c288b6ac5e2fa71477cabb2d088f568001 and https://github.com/NixOS/nixpkgs/commit/fe734efc9c2c0a42b9c34dfd6280d82558744a06
