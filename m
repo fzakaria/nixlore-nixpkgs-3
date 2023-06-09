@@ -1,15 +1,17 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "ElectricRCAircraftGuy" <ElectricRCAircraftGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Intel i915: *ERROR* failed to enable link training
-Date: Thu, 18 May 2023 14:04:14 +0000
-Message-ID: <36392.c1553109740@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jun 2023 03:56:29 +0000
+Message-ID: <36392.c1583934335@nixpkgs.nixlore.dev>
 In-Reply-To: <36392@nixpkgs.nixlore.dev>
 References: <36392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-1553109740
-X-GitHub-Login: vale981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-1583934335
+X-GitHub-Login: ElectricRCAircraftGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got the same issue with an XPS 13 pro after connecting a USB-C dock. Additionally, the CTRL and SHIFT keys seem to be logically stuck.
+Possible fix: see bullet 2 from my answer here: [Ask Ubuntu: ucsi_acpi PPM init failed (-110)](https://askubuntu.com/a/1471585/327339)
+
+I just tried bullet 1 so far, and it seems to *not* have fixed it.
