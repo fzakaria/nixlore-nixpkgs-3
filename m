@@ -1,17 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "croissong" <croissong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc: Strip bonus libraries
-Date: Mon, 03 Apr 2023 12:31:57 +0000
-Message-ID: <37056.c1494239172@nixpkgs.nixlore.dev>
-In-Reply-To: <37056@nixpkgs.nixlore.dev>
-References: <37056@nixpkgs.nixlore.dev>
+Subject: Re: isDir in pkgs/top-level/impure.nix always succeeds if path exists
+Date: Thu, 15 Jun 2023 06:40:40 +0000
+Message-ID: <37332.c1592453709@nixpkgs.nixlore.dev>
+In-Reply-To: <37332@nixpkgs.nixlore.dev>
+References: <37332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37056#issuecomment-1494239172
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37332#issuecomment-1592453709
+X-GitHub-Login: croissong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] libcrypt split in #181764
-- [x] libpthread was merged into libc upstream, I think; e.g. see
-  https://developers.redhat.com/articles/2021/12/17/why-glibc-234-removed-libpthread
+I encountered this issue now, after using an overlays.nix file without problems for a long time.
+Not sure was has changed...
