@@ -1,15 +1,15 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building a react-native Android project fails (gradle)
-Date: Sun, 18 Jun 2023 20:10:58 +0000
-Message-ID: <72220.c1596253502@nixpkgs.nixlore.dev>
-In-Reply-To: <72220@nixpkgs.nixlore.dev>
-References: <72220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softether: add vpnserver.settings option
+Date: Sun, 18 Jun 2023 22:39:43 +0000
+Message-ID: <72296.c1596293017@nixpkgs.nixlore.dev>
+In-Reply-To: <72296@nixpkgs.nixlore.dev>
+References: <72296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72220#issuecomment-1596253502
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72296#issuecomment-1596293017
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Philipp-M I think your solution is the cleanest. I tried `$GRADLE_USER_HOME/gradle.properties` and it didn't work, so this seems like the only decent solution.
+@fricklerhandwerk @mjsir911 what has to happen to unstale this/to get this merged?
