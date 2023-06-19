@@ -1,15 +1,22 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] softether: add vpnserver.settings option
-Date: Sun, 18 Jun 2023 22:39:43 +0000
-Message-ID: <72296.c1596293017@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jun 2023 10:12:33 +0000
+Message-ID: <72296.c1596908775@nixpkgs.nixlore.dev>
 In-Reply-To: <72296@nixpkgs.nixlore.dev>
 References: <72296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72296#issuecomment-1596293017
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72296#issuecomment-1596908775
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fricklerhandwerk @mjsir911 what has to happen to unstale this/to get this merged?
+I still have it on my list, but free time to hack on stuff is not a thing any more. Sorry for the infinite delay.
+
+From a quick glance:
+- Rebase
+- Use markdown for all docs
+- Fix typos
+
+I won't be able to test it any time soon, but the code change is small enough and if anyone but the author will vouch for it to work for them, I can merge it (after nitpicking the docs, as I expect to use them myself at a far-away point in the future).
