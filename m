@@ -1,15 +1,15 @@
-From: "chriswininger" <chriswininger@users.noreply.github.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Intel i915: *ERROR* failed to enable link training
-Date: Tue, 20 Jun 2023 21:43:55 +0000
-Message-ID: <36392.c1599603281@nixpkgs.nixlore.dev>
-In-Reply-To: <36392@nixpkgs.nixlore.dev>
-References: <36392@nixpkgs.nixlore.dev>
+Subject: Re: Cross Compiling Haskell to Windows
+Date: Wed, 21 Jun 2023 15:39:10 +0000
+Message-ID: <36200.c1601074945@nixpkgs.nixlore.dev>
+In-Reply-To: <36200@nixpkgs.nixlore.dev>
+References: <36200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36392#issuecomment-1599603281
-X-GitHub-Login: chriswininger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36200#issuecomment-1601074945
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep seeing much the same as others. I'm on popos with nvidia and intel. As others have mentioned this mostly happens if I suspend while connected to usbc monitor
+is there any progress on this? Having nix cross compile a haskell program would save me a lot of tedious windows based building.
