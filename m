@@ -1,19 +1,25 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrap CUDA without modifying binary
-Date: Tue, 14 Mar 2023 09:09:43 +0000
-Message-ID: <76512.c1467688351@nixpkgs.nixlore.dev>
-In-Reply-To: <76512@nixpkgs.nixlore.dev>
-References: <76512@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox "Kernel driver not accessible"
+Date: Thu, 22 Jun 2023 13:43:20 +0000
+Message-ID: <76108.c1602664473@nixpkgs.nixlore.dev>
+In-Reply-To: <76108@nixpkgs.nixlore.dev>
+References: <76108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76512#issuecomment-1467688351
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76108#issuecomment-1602664473
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For context: switching from patched runpaths to `LD_LIBRARY_PATH`, as suggested in the discourse thread, would be quite involved if feasible. It's "easy" to wrap executables, but CUDA is mostly shared libraries. Further, we now use the redistributable cuda components, cf. https://github.com/NVIDIA/build-system-archive-import-examples/issues/3 and https://github.com/NixOS/nixpkgs/pull/167016
+I have a similar issue, I installed it with Debian instead of NixOS with `nix-env -iA nixpkgs.virtualbox`. When I try to do a `vagrant up` of a VM in VB I get:
 
-The MKL situation may differ
+```
+There was an error while executing `VBoxManage`, a CLI used by Vagrant
+for controlling VirtualBox. The command and stderr is shown below.
 
-_P.S. Sorry for the notification noise, I post because this issue was recently referenced in the CUDA Triage gh project_
+Command: ["startvm", "d302cd36-e959-4e5b-8aeb-31fc75417d0e", "--type", "headless"]
+
+Stderr: VBoxManage: error: VirtualBox kernel driver is not accessible, permission problem. If you have built VirtualBox yourself, make sure that you do not have the vboxdrv kernel module from a different build or installation loaded. Also, make sure the vboxdrv udev rule gives you the permission you need to access the device. (VERR_VM_DRIVER_NOT_ACCESSIBLE)
+VBoxManage: error: Details: code NS_ERROR_FAILURE (0x80004005), component ConsoleWrap, interface IConsole
+```
