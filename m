@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document makeExtensible & makeOverridable
-Date: Tue, 23 May 2023 13:07:29 +0000
-Message-ID: <26869.c1559301200@nixpkgs.nixlore.dev>
-In-Reply-To: <26869@nixpkgs.nixlore.dev>
-References: <26869@nixpkgs.nixlore.dev>
+Subject: Re: Support non-Linux kernels in NixOS
+Date: Sun, 25 Jun 2023 21:39:56 +0000
+Message-ID: <26850.c1606271316@nixpkgs.nixlore.dev>
+In-Reply-To: <26850@nixpkgs.nixlore.dev>
+References: <26850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26869#issuecomment-1559301200
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26850#issuecomment-1606271316
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I too noticed today that all functions in `lib/fixed-points.nix` are not documented in Nixpkgs' docs - only in the source code. Seems like something that will be easy to fix.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/is-nixbsd-a-posibility/29612/4
