@@ -1,20 +1,23 @@
-From: "dryya" <dryya@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MIME-type association: Calibre regularly makes itself the default application
-Date: Mon, 01 May 2023 18:32:35 +0000
-Message-ID: <85587.c1530052174@nixpkgs.nixlore.dev>
-In-Reply-To: <85587@nixpkgs.nixlore.dev>
-References: <85587@nixpkgs.nixlore.dev>
+Subject: Re: flutter-dev: Crashes when building web app (ro filesystem)
+Date: Mon, 26 Jun 2023 16:32:11 +0000
+Message-ID: <85574.c1607830232@nixpkgs.nixlore.dev>
+In-Reply-To: <85574@nixpkgs.nixlore.dev>
+References: <85574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85587#issuecomment-1530052174
-X-GitHub-Login: dryya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85574#issuecomment-1607830232
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for stalebot: I'm still encountering this issue / this is important to me.
+Cannot reproduce anymore.
 
-I can't seem to find where calibre is being set as the default: it's not in `~/.config/mimeapps.list`, and `/etc/xdg/mimeapps.list` doesn't exist.
-
-For now, an easy workaround is to set
-`xdg.mimeApps.defaultApplications."application/vnd.oasis.open document.text" = "writer.desktop";` in one's home manager config.
+```
+cd $(mktemp -d)
+flutter create test
+cd test
+flutter run -d chrome
+```
+works just fine.
