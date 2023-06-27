@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdeDerivation / kdeApp should be documented in the manual
-Date: Sun, 28 May 2023 18:30:23 +0000
-Message-ID: <19793.closed.1685298623@nixpkgs.nixlore.dev>
-In-Reply-To: <19793@nixpkgs.nixlore.dev>
-References: <19793@nixpkgs.nixlore.dev>
+Subject: Re: localectl fails to find x11 keyboard definitions
+Date: Tue, 27 Jun 2023 09:40:15 +0000
+Message-ID: <19629.c1609146677@nixpkgs.nixlore.dev>
+In-Reply-To: <19629@nixpkgs.nixlore.dev>
+References: <19629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19793
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19629#issuecomment-1609146677
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think that `services.xserver.exportConfiguration = true;` should be the default. This problem persists even in 2023.
