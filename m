@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnu-crypt.h missing, causes `pip install bcrypt==1.0.2` to fail
-Date: Fri, 10 Mar 2023 22:33:22 +0000
-Message-ID: <49724.closed.1678487602@nixpkgs.nixlore.dev>
-In-Reply-To: <49724@nixpkgs.nixlore.dev>
-References: <49724@nixpkgs.nixlore.dev>
+Subject: Re: Chromecast doesn't work with NixOS firewall enabled
+Date: Mon, 03 Jul 2023 17:18:26 +0000
+Message-ID: <49630.c1618910260@nixpkgs.nixlore.dev>
+In-Reply-To: <49630@nixpkgs.nixlore.dev>
+References: <49630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49724
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49630#issuecomment-1618910260
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This needs an entry in NixOS manual, chromecast support requires running avahi.
