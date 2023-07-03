@@ -1,15 +1,15 @@
-From: "Xses-1" <Xses-1@users.noreply.github.com>
+From: "admercs" <admercs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Powertop no longer shows cpufreq_stats ( CPU_FREQ_STATS is turned off in kernel )
-Date: Sun, 02 Jul 2023 14:47:26 +0000
-Message-ID: <56102.c1616687285@nixpkgs.nixlore.dev>
-In-Reply-To: <56102@nixpkgs.nixlore.dev>
-References: <56102@nixpkgs.nixlore.dev>
+Subject: Re: Visual Studio Code is broken after an update
+Date: Mon, 03 Jul 2023 19:27:35 +0000
+Message-ID: <56236.c1619045600@nixpkgs.nixlore.dev>
+In-Reply-To: <56236@nixpkgs.nixlore.dev>
+References: <56236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56102#issuecomment-1616687285
-X-GitHub-Login: Xses-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56236#issuecomment-1619045600
+X-GitHub-Login: admercs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And still is
+The same problem occurs with the latest NixOS 23.05.1501 on kernel 6.1.36 and VS Code 1.78.2 on amd64 x86_64.
