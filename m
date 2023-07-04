@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtorrent-ps, libtorrent-ps: init at 1.1-37c9d4b
-Date: Thu, 06 Apr 2023 09:51:30 +0000
-Message-ID: <60982.closed.1680774690@nixpkgs.nixlore.dev>
-In-Reply-To: <60982@nixpkgs.nixlore.dev>
-References: <60982@nixpkgs.nixlore.dev>
+Subject: Re: fortify hardening still overrides debug builds in many cases
+Date: Tue, 04 Jul 2023 23:24:02 +0000
+Message-ID: <60919.c1620825236@nixpkgs.nixlore.dev>
+In-Reply-To: <60919@nixpkgs.nixlore.dev>
+References: <60919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60982
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60919#issuecomment-1620825236
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This also impact scala-native - can't seem to *not* have fortify hardening applied.
