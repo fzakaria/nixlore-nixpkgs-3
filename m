@@ -1,15 +1,15 @@
-From: "sandangel" <sandangel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNS: regular problems again (unknown/captive APs)
-Date: Fri, 09 Jun 2023 13:09:13 +0000
-Message-ID: <63754.c1584551932@nixpkgs.nixlore.dev>
-In-Reply-To: <63754@nixpkgs.nixlore.dev>
-References: <63754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/synapse-bt: init
+Date: Tue, 04 Jul 2023 22:24:46 +0000
+Message-ID: <63916.c1620795749@nixpkgs.nixlore.dev>
+In-Reply-To: <63916@nixpkgs.nixlore.dev>
+References: <63916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63754#issuecomment-1584551932
-X-GitHub-Login: sandangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63916#issuecomment-1620795749
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still have this issue whenever I run `Lazy` to update my neovim plugins
+Closing because the PR is stale and the original author did not react in over a year.
