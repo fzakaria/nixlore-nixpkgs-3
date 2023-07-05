@@ -1,15 +1,15 @@
-From: "paigeadelethompson" <paigeadelethompson@users.noreply.github.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nftables: iif/oif startup problems
-Date: Fri, 26 May 2023 21:55:32 +0000
-Message-ID: <71227.c1564999478@nixpkgs.nixlore.dev>
-In-Reply-To: <71227@nixpkgs.nixlore.dev>
-References: <71227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: fix linking problems
+Date: Wed, 05 Jul 2023 06:55:12 +0000
+Message-ID: <71326.c1621137433@nixpkgs.nixlore.dev>
+In-Reply-To: <71326@nixpkgs.nixlore.dev>
+References: <71326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71227#issuecomment-1564999478
-X-GitHub-Login: paigeadelethompson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71326#issuecomment-1621137433
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also my understanding is that if expense ever does become a deal killer for nftables, they have something called flowtables in nftables which helps you offload with cards that support fastpath though it may not be the solution you're looking for depending on what your needs are.
+Closing this as I'm not going to be coming back to it and I'm not sure it's still needed. If it is, let someone else take over.
