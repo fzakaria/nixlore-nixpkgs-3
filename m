@@ -1,15 +1,16 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "Tanish2002" <Tanish2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sdistTarball requires all dependencies to be built, but this is not necessary
-Date: Mon, 23 Jan 2023 11:38:59 +0000
-Message-ID: <45020.closed.1674473939@nixpkgs.nixlore.dev>
-In-Reply-To: <45020@nixpkgs.nixlore.dev>
-References: <45020@nixpkgs.nixlore.dev>
+Subject: Re: Qtile missing optional python modules
+Date: Wed, 05 Jul 2023 20:13:18 +0000
+Message-ID: <45039.c1622431576@nixpkgs.nixlore.dev>
+In-Reply-To: <45039@nixpkgs.nixlore.dev>
+References: <45039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45020
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45039#issuecomment-1622431576
+X-GitHub-Login: Tanish2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+`iwlib` and `pythonwifi` `keyring` are in nixpkgs now, and other modules have already been added.
+Can we these three final packages to qtile?
