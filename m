@@ -1,17 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "1nv0k32" <1nv0k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request intel oneapi
-Date: Tue, 09 May 2023 09:56:12 +0000
-Message-ID: <74148.c1539821546@nixpkgs.nixlore.dev>
-In-Reply-To: <74148@nixpkgs.nixlore.dev>
-References: <74148@nixpkgs.nixlore.dev>
+Subject: Re: Can't continue boot with missing LUKS disk
+Date: Wed, 12 Jul 2023 23:17:05 +0000
+Message-ID: <74281.c1633323999@nixpkgs.nixlore.dev>
+In-Reply-To: <74281@nixpkgs.nixlore.dev>
+References: <74281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74148#issuecomment-1539821546
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74281#issuecomment-1633323999
+X-GitHub-Login: 1nv0k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bzizou - what's in the way of merging your OneAPI directly into nixpkgs?
-
-@nviets The problem is that my package only builds with `sandbox=false`
++1 here. One the system users has their partition on a portable disk encrypted with Luks. Not having the drive, causes system to be unusable.
