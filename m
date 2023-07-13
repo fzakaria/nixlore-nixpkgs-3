@@ -1,29 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Mingw fixes
-Date: Thu, 13 Apr 2023 12:55:46 +0000
-Message-ID: <43890.c1506918571@nixpkgs.nixlore.dev>
-In-Reply-To: <43890@nixpkgs.nixlore.dev>
-References: <43890@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Thu, 13 Jul 2023 20:24:43 +0000
+Message-ID: <43795.c1634856093@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43890#issuecomment-1506918571
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-1634856093
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @matthewbauer , hope you don't mind me resurrecting a (super) old PR. Do you manage to cross compile `file` to windows?
+Update:
 
-```
-$ nix build -Lf. pkgsCross.mingw32.file
-file-i686-w64-mingw32> /nix/store/3six896mnb1qxgc2k3aqaznnw0bqm3ip-i686-w64-mingw32-binutils-2.40/bin/i686-w64-mingw32-ld: .libs/funcs.o: in function `file_pipe_closexec':
-file-i686-w64-mingw32> /build/file-5.44/src/funcs.c:884: undefined reference to `pipe'
-file-i686-w64-mingw32> collect2: error: ld returned 1 exit status
-file-i686-w64-mingw32> make[3]: *** [Makefile:500: libmagic.la] Error 1
-file-i686-w64-mingw32> make[3]: Leaving directory '/build/file-5.44/src'
-file-i686-w64-mingw32> make[2]: *** [Makefile:381: all] Error 2
-file-i686-w64-mingw32> make[2]: Leaving directory '/build/file-5.44/src'
-file-i686-w64-mingw32> make[1]: *** [Makefile:462: all-recursive] Error 1
-file-i686-w64-mingw32> make[1]: Leaving directory '/build/file-5.44'
-file-i686-w64-mingw32> make: *** [Makefile:371: all] Error 2
-```
+* New release of [`static-haskell-nix`](https://github.com/nh2/static-haskell-nix) on top of `nixos-23.05`. See [release details](https://github.com/nh2/static-haskell-nix/releases/tag/2023-07-13).
+* Main PR: https://github.com/nh2/static-haskell-nix/pull/116
+  * Lots of fixes upstreamed to nixpkgs
+  * Better bazel / rules-haskell support (for and with help of @aherrmann and @jonathanlking)
+  * Figured out a difficult GHC crash as part of that
+* Improved README that explains relation to `pkgsStatic`
+* Successfully builds `368` Stackage executables statically, fails on `28`.
+  * That's **93% of Stackage executables!** *
+
+---
+
+`*` We don't aim for 100% because some need OpenGL and that's currently impossible.
