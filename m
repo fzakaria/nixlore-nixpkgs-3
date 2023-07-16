@@ -1,15 +1,29 @@
-From: "kubkon" <kubkon@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc.static breaks gcc
-Date: Wed, 12 Jul 2023 18:44:57 +0000
-Message-ID: <59267.c1633036454@nixpkgs.nixlore.dev>
-In-Reply-To: <59267@nixpkgs.nixlore.dev>
-References: <59267@nixpkgs.nixlore.dev>
+Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
+Date: Sun, 16 Jul 2023 19:06:30 +0000
+Message-ID: <59364.c1637165037@nixpkgs.nixlore.dev>
+In-Reply-To: <59364@nixpkgs.nixlore.dev>
+References: <59364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59267#issuecomment-1633036454
-X-GitHub-Login: kubkon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-1637165037
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have encountered the same issue while working on TLS general dynamic model in Zig's zld linker. It seems that with `glibc.static` the linker ends up receiving both static and dynamic version of glibc resulting in link errors (if you're lucky), or worse, in loader errors.
+I had this issue when following the [wiki article for kubernetes](https://nixos.wiki/wiki/Kubernetes#Master) (on NixOS 23.11 (Tapir)). I used an identical configuration to the wiki.
+
+First I had the issue with ETCD being unable to find the certs. I removed the old certs:
+
+```shell
+sudo rm /var/lib/kubernetes/secrets/ /var/lib/cfssl/ -rf
+```
+
+Then I changed the `kubeMasterHostname = "api.kube"` to `kubeMasterHostname = "localhost";`
+
+Finally, I commented out the kubernetes configuration from my config. Ran rebuild switch. Then removed the comments, ran rebuild switch again.
+
+Now I have a working master node :D 
+
+(also, if you follow the wiki, you'll need to run `kubectl` with `sudo -E`, or change the permissions of the certificate dirs, good luck!)
