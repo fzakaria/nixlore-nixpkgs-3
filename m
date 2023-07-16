@@ -1,15 +1,17 @@
-From: "alexpear" <alexpear@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libmtp error: Error getting friendlyname.
-Date: Sun, 02 Jul 2023 03:40:20 +0000
-Message-ID: <60384.c1616337127@nixpkgs.nixlore.dev>
-In-Reply-To: <60384@nixpkgs.nixlore.dev>
-References: <60384@nixpkgs.nixlore.dev>
+Subject: Re: meta.platforms is broken
+Date: Sun, 16 Jul 2023 16:00:47 +0000
+Message-ID: <60345.c1637126808@nixpkgs.nixlore.dev>
+In-Reply-To: <60345@nixpkgs.nixlore.dev>
+References: <60345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60384#issuecomment-1616337127
-X-GitHub-Login: alexpear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60345#issuecomment-1637126808
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Still important to me. Seen with a .jpg file in a similar file transfer situation.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgs-cli-working-group/30517/1
