@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NonVideri" <NonVideri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome Activities icons should appear on app install
-Date: Sun, 30 Apr 2023 15:58:45 +0000
-Message-ID: <12757.c1529060313@nixpkgs.nixlore.dev>
-In-Reply-To: <12757@nixpkgs.nixlore.dev>
-References: <12757@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild pollutes current directory with "result" symlink
+Date: Tue, 18 Jul 2023 18:25:57 +0000
+Message-ID: <12665.c1640736488@nixpkgs.nixlore.dev>
+In-Reply-To: <12665@nixpkgs.nixlore.dev>
+References: <12665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12757#issuecomment-1529060313
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12665#issuecomment-1640736488
+X-GitHub-Login: NonVideri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-make-home-packages-show-in-gnome-search/27748/3
+This is still around AFAIK. Just got a "result" symlink in my home directory.
