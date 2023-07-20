@@ -1,15 +1,17 @@
-From: "nopiz" <nopiz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: loginctl attach fails with "Could not attach device: Read-only file system" message
-Date: Thu, 29 Jun 2023 09:36:51 +0000
-Message-ID: <86581.c1612715241@nixpkgs.nixlore.dev>
-In-Reply-To: <86581@nixpkgs.nixlore.dev>
-References: <86581@nixpkgs.nixlore.dev>
+Subject: Re: fontconfig: Enable color emoji as a fallback
+Date: Thu, 20 Jul 2023 07:40:00 +0000
+Message-ID: <86601.c1643432607@nixpkgs.nixlore.dev>
+In-Reply-To: <86601@nixpkgs.nixlore.dev>
+References: <86601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86581#issuecomment-1612715241
-X-GitHub-Login: nopiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86601#issuecomment-1643432607
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also intended to use multiseat on NixOS but I struggle with `services.udev.extraRules`. It would be nice if there was a way to use `loginctl attach`.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/kde-doesnt-render-nerd-font-glyphs/30153/5
