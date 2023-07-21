@@ -1,15 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "EternityForest" <EternityForest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia Pkgs in NixOS
-Date: Tue, 11 Apr 2023 19:18:29 +0000
-Message-ID: <20649.c1503969360@nixpkgs.nixlore.dev>
-In-Reply-To: <20649@nixpkgs.nixlore.dev>
-References: <20649@nixpkgs.nixlore.dev>
+Subject: Re: Application launcher menu is not updated
+Date: Fri, 21 Jul 2023 08:06:58 +0000
+Message-ID: <20776.c1645182012@nixpkgs.nixlore.dev>
+In-Reply-To: <20776@nixpkgs.nixlore.dev>
+References: <20776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-1503969360
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20776#issuecomment-1645182012
+X-GitHub-Login: EternityForest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sbh69840 fixed! Now we have Python provided to Julia earlier in the process, and also a mapping to provide extra Python packages for Julia packages which need them. There's some related discussion in the PR thread. Please keep the feedback coming :)
+Is there any chance of solving this with a more general cache management solution?  Something that can track when a folder is changed(Rechecked when something is installed or removed) and auto-run a command?
