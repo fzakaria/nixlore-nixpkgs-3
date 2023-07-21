@@ -1,17 +1,28 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zerotierone doesn't leave networks if they are removed from nix config
-Date: Sat, 01 Jul 2023 18:11:43 +0000
-Message-ID: <61079.c1616029966@nixpkgs.nixlore.dev>
-In-Reply-To: <61079@nixpkgs.nixlore.dev>
-References: <61079@nixpkgs.nixlore.dev>
+Subject: Re: PYTHONPATH is not available in environment when using python.buildEnv or python.withPackages
+Date: Fri, 21 Jul 2023 03:45:46 +0000
+Message-ID: <61144.c1644942671@nixpkgs.nixlore.dev>
+In-Reply-To: <61144@nixpkgs.nixlore.dev>
+References: <61144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61079#issuecomment-1616029966
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61144#issuecomment-1644942671
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i stumbled upon this today and was surprised as well.
+For a shell I don't think you need the wrappers:
 
-how about we add a boolean option like `clearOtherNetworksOnStartup` that does what it says?
+```
+  mkShell {
+    propagatedBuildInputs = [
+      R
+      rPackages.reticulate
+      rPackages.keras
+      python3
+      python3Packages.keras
+      python3Packages.tensorflow
+    ];
+  }
+```
