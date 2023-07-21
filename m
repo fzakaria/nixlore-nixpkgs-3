@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudatoolkit not able to build on recent versions of release-19.03 and master
-Date: Thu, 25 May 2023 04:44:35 +0000
-Message-ID: <57939.closed.1684989875@nixpkgs.nixlore.dev>
-In-Reply-To: <57939@nixpkgs.nixlore.dev>
-References: <57939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: add mapAttrsToString and mapAttrsToStringSep
+Date: Fri, 21 Jul 2023 16:55:35 +0000
+Message-ID: <57584.c1645990801@nixpkgs.nixlore.dev>
+In-Reply-To: <57584@nixpkgs.nixlore.dev>
+References: <57584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57939
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57584#issuecomment-1645990801
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Killing as already dead :(
