@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 Present windows feature is broken
-Date: Thu, 22 Jun 2023 14:55:46 +0000
-Message-ID: <44542.closed.1687445746@nixpkgs.nixlore.dev>
-In-Reply-To: <44542@nixpkgs.nixlore.dev>
-References: <44542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pkgs.overrideWithScope
+Date: Mon, 24 Jul 2023 00:17:19 +0000
+Message-ID: <44196.c1647007056@nixpkgs.nixlore.dev>
+In-Reply-To: <44196@nixpkgs.nixlore.dev>
+References: <44196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44542
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44196#issuecomment-1647007056
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Relevant to no one else.  I will close this.
+Feel free to restart.
