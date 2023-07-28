@@ -1,8 +1,8 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Enhancing `lib.makeScope`
-Date: Fri, 28 Jul 2023 01:52:34 +0000
-Message-ID: <68967.closed.1690509154@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jul 2023 01:52:38 +0000
+Message-ID: <68967.reopened.1690509158@nixpkgs.nixlore.dev>
 In-Reply-To: <68967@nixpkgs.nixlore.dev>
 References: <68967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
