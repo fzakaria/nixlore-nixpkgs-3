@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dj-static: init at 0.0.6
-Date: Tue, 06 Jun 2023 22:04:45 +0000
-Message-ID: <64527.closed.1686089085@nixpkgs.nixlore.dev>
-In-Reply-To: <64527@nixpkgs.nixlore.dev>
-References: <64527@nixpkgs.nixlore.dev>
+Subject: Re: pkg-config does not know any libraries.
+Date: Tue, 01 Aug 2023 18:03:27 +0000
+Message-ID: <64530.c1660832148@nixpkgs.nixlore.dev>
+In-Reply-To: <64530@nixpkgs.nixlore.dev>
+References: <64530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64527
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64530#issuecomment-1660832148
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It doesn't seem like pkg-config is picking up anything?
+
+```
+$ nix shell nixpkgs#systemd nixpkgs#pkgconfig nixpkgs#zlib -c pkg-config --list-all
+[ no output ]
+```
