@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: beaker browser
-Date: Wed, 28 Dec 2022 14:06:30 +0000
-Message-ID: <38037.closed.1672236390@nixpkgs.nixlore.dev>
-In-Reply-To: <38037@nixpkgs.nixlore.dev>
-References: <38037@nixpkgs.nixlore.dev>
+Subject: Re: QT version mismatch error
+Date: Fri, 04 Aug 2023 21:39:25 +0000
+Message-ID: <37864.c1666205980@nixpkgs.nixlore.dev>
+In-Reply-To: <37864@nixpkgs.nixlore.dev>
+References: <37864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38037
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37864#issuecomment-1666205980
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cannot-mix-incompatible-qt-library/31313/1
