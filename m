@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tgunnoe" <tgunnoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Shipping Security Updates
-Date: Mon, 19 Jun 2023 10:13:18 +0000
-Message-ID: <10851.c1596909889@nixpkgs.nixlore.dev>
-In-Reply-To: <10851@nixpkgs.nixlore.dev>
-References: <10851@nixpkgs.nixlore.dev>
+Subject: Re: live kernel patching using kexec
+Date: Fri, 04 Aug 2023 18:43:37 +0000
+Message-ID: <10726.c1666034774@nixpkgs.nixlore.dev>
+In-Reply-To: <10726@nixpkgs.nixlore.dev>
+References: <10726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10851#issuecomment-1596909889
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10726#issuecomment-1666034774
+X-GitHub-Login: tgunnoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/timely-updates-for-nixos/29231/7
+semi-relevant magic
+https://github.com/cleverca22/nix-tests/tree/master/kexec#readme
