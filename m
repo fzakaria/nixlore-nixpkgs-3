@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Enable testing in core scientific python libraries and move to github as src
-Date: Thu, 29 Jun 2023 00:35:17 +0000
-Message-ID: <65344.closed.1687998917@nixpkgs.nixlore.dev>
-In-Reply-To: <65344@nixpkgs.nixlore.dev>
-References: <65344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make nixos.stateVersion mandatory
+Date: Mon, 07 Aug 2023 19:29:37 +0000
+Message-ID: <65314.c1668460002@nixpkgs.nixlore.dev>
+In-Reply-To: <65314@nixpkgs.nixlore.dev>
+References: <65314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65344
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65314#issuecomment-1668460002
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this still relevant?
