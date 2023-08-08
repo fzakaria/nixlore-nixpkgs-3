@@ -1,16 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to enable serial console tty
-Date: Sun, 06 Aug 2023 20:52:02 +0000
-Message-ID: <84105.c1666965190@nixpkgs.nixlore.dev>
-In-Reply-To: <84105@nixpkgs.nixlore.dev>
-References: <84105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] nixos/systemd-boot: boot counting and automatic fallback
+Date: Tue, 08 Aug 2023 00:15:37 +0000
+Message-ID: <84204.c1668732305@nixpkgs.nixlore.dev>
+In-Reply-To: <84204@nixpkgs.nixlore.dev>
+References: <84204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84105#issuecomment-1666965190
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84204#issuecomment-1668732305
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those defaults work quite well for servers and virtual machines: https://github.com/numtide/srvos/blob/main/nixos/common/serial.nix
-They are inspired by ubuntu and alpine + some nicer defaults to set terminal size and defaults on serial consoles
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/where-did-you-get-stuck-in-the-nix-ecosystem-tell-me-your-story/31415/6
