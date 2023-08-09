@@ -1,17 +1,17 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add Apache Guacamole
-Date: Wed, 09 Aug 2023 08:43:27 +0000
-Message-ID: <17879.c1670916729@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 08:45:31 +0000
+Message-ID: <17879.c1670920069@nixpkgs.nixlore.dev>
 In-Reply-To: <17879@nixpkgs.nixlore.dev>
 References: <17879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17879#issuecomment-1670916729
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17879#issuecomment-1670920069
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How to use it without proxy? I tried to access it directly by ip address and port - no luck. And I also tried with caddy but no luck also.
+The webserver is by default on port 8080, that's the reason why I used caddy in my config, see line 27: https://github.com/drupol/nixos-x260/blob/17393d655712f5a01175a910ae4e553a49c20510/hosts/nixos/guacamole.nix#L27
 
-In your caddy setup I don't understand this: `reverse_proxy nixos.lan:8080 {`. Don't you have guac running on port 4822. Then why proxy to 8080?
+I guess you just have to access http://127.0.0.1:8080/
