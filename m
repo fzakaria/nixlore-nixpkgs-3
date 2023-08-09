@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add Apache Guacamole
-Date: Wed, 09 Aug 2023 08:41:07 +0000
-Message-ID: <17879.c1670913253@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 08:43:27 +0000
+Message-ID: <17879.c1670916729@nixpkgs.nixlore.dev>
 In-Reply-To: <17879@nixpkgs.nixlore.dev>
 References: <17879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17879#issuecomment-1670913253
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17879#issuecomment-1670916729
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to me that the discussion is shifting more towards the configuration of the proxy rather than focusing on Guacamole itself.
+How to use it without proxy? I tried to access it directly by ip address and port - no luck. And I also tried with caddy but no luck also.
 
-I must confess, I'm unfamiliar with nginx, as my experience is primarily with [Caddy](https://caddyserver.com/) — which I highly recommend you give a try, by the way! 😉
-
-To approach this issue more systematically, I suggest first setting up Guacamole without the proxy. This should be a fairly straightforward process. Once you've successfully configured Guacamole, you can then layer the proxy on top. Breaking it down into these two separate steps may simplify the process and help identify any underlying issues more clearly.
+In your caddy setup I don't understand this: `reverse_proxy nixos.lan:8080 {`. Don't you have guac running on port 4822. Then why proxy to 8080?
