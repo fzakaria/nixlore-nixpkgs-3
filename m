@@ -1,27 +1,19 @@
-From: "TyberiusPrime" <TyberiusPrime@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Overlays: allow overlays to be specified as a file
-Date: Fri, 21 Jul 2023 11:52:38 +0000
-Message-ID: <28228.rc1270590824@nixpkgs.nixlore.dev>
-In-Reply-To: <28228.rc177129217@nixpkgs.nixlore.dev>
-References: <28228@nixpkgs.nixlore.dev> <28228.rc177129217@nixpkgs.nixlore.dev>
+Subject: Re: feature request: a way to put a build in a GRUB submenu without making it the default
+Date: Tue, 15 Aug 2023 05:25:11 +0000
+Message-ID: <28262.c1678443128@nixpkgs.nixlore.dev>
+In-Reply-To: <28262@nixpkgs.nixlore.dev>
+References: <28262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28228#discussion_r1270590824
-X-GitHub-Login: TyberiusPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28262#issuecomment-1678443128
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
-> @@ -40,18 +40,36 @@ in
-> [...]
-> -      dirHome = homeDir + "/.config/nixpkgs/overlays";
-> -      dirCheck = dir: dir != "" && pathExists (dir + "/.");
-> -      overlays = dir:
-> -        let content = readDir dir; in
-> -        map (n: import (dir + ("/" + n)))
-> -          (builtins.filter (n: builtins.match ".*\.nix" n != null || pathExists (dir + ("/" + n + "/default.nix")))
-> -            (attrNames content));
-> +      isDir = path: pathExists (path + "/.");
+I believe this is exactly what `specialisations` are meant to be used for.
 
-6 years later, I do second solsons opinion on this, that only works on strings, not actual paths.
+ - https://search.nixos.org/options?channel=unstable&size=50&sort=relevance&type=packages&query=specialisation
+
+If it's not working out for your needs, care to elaborate?
