@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-power-man crash on resume from suspend
-Date: Mon, 06 Mar 2023 12:33:33 +0000
-Message-ID: <8595.c1456053814@nixpkgs.nixlore.dev>
-In-Reply-To: <8595@nixpkgs.nixlore.dev>
-References: <8595@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container: wrong message for --show-trace
+Date: Wed, 16 Aug 2023 19:09:33 +0000
+Message-ID: <8970.c1681137749@nixpkgs.nixlore.dev>
+In-Reply-To: <8970@nixpkgs.nixlore.dev>
+References: <8970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8595#issuecomment-1456053814
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8970#issuecomment-1681137749
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The gtk3 version of the power manager is no longer available in nixpkgs.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It's the other way around.  It's gtk3-only now.
+https://discourse.nixos.org/t/how-to-get-a-meaningful-trace-on-a-nixos-container-build-fail/31818/1
