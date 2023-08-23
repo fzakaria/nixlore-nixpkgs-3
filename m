@@ -1,34 +1,55 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meta priority is ignored
-Date: Mon, 24 Jul 2023 12:35:47 +0000
-Message-ID: <7425.c1647830996@nixpkgs.nixlore.dev>
-In-Reply-To: <7425@nixpkgs.nixlore.dev>
-References: <7425@nixpkgs.nixlore.dev>
+Subject: Re: [python] ctypes.util.find_library should return full path to the library
+Date: Wed, 23 Aug 2023 10:05:30 +0000
+Message-ID: <7307.c1689673234@nixpkgs.nixlore.dev>
+In-Reply-To: <7307@nixpkgs.nixlore.dev>
+References: <7307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7425#issuecomment-1647830996
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7307#issuecomment-1689673234
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [addMetaAttrs](https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/lib/meta.nix#L16) and its friends lowPrio/hiPrio doesn't use overrideAttrs, I'm not sure if they should.
+I've went really deep into this one after all this time, so I'll document my findings.
 
-I am using home-manager, and the current implementation of [`addMetaAttrs`](https://github.com/NixOS/nixpkgs/blob/7abd12618d005146c9544e692c48a9eca69e252c/lib/meta.nix#L15) and friends (e.g. [`setPrio`](https://github.com/NixOS/nixpkgs/blob/7abd12618d005146c9544e692c48a9eca69e252c/lib/meta.nix#L50C3-L50C10)) does **not** work for me. The home generation goes through without error, but the linked binary is wrong (due to the wrong priority).
+I've pushed the changes into https://github.com/cachix/devenv/pull/745, but the crucial bit is here:
 
-On the other hand, `overrideAttrs` does work:
+https://github.com/cachix/devenv/blob/7bbcb9f53a6c8e0ced952feeb1a01ccff6e362cb/src/modules/languages/python.nix#L13
+
+We wrap LD_LIBRARY_PATH around python interpreter and give it an explicit list of packages it will be able to link from.
+
+This relies on https://github.com/python/cpython/commit/82df3b3071bb003247c33eac4670775e9883c994, which is only present in Python 3.6 or higher. (note for older interpreter I've opened https://github.com/cachix/nixpkgs-python/issues/17 that I plan to address one day).
+
+I've added support for manylinux too, but libraries like `stdc++` still can't be loaded:
+
+```
+ld -t -L $(nix-build -A pythonManylinuxPackages.manylinux2014Package)/lib -lstdc++
+/nix/store/zkjq96ik8cbv6ijh1lylnkk2bni9qvas-binutils-2.40/bin/ld: cannot find -lstdc++: No such file or directory
+
+ld -t -L $(nix-build -A stdenv.cc.cc.lib)/lib -lstdc++
+/nix/store/c50v7bf341jsza0n07784yvzp5fzjpn5-gcc-12.3.0-lib/lib/libstdc++.so
+```
+
+If I name it `libstdc++.so` instead of `libstdc++.so.6` in manylinux wheel it works, but I don't understand what's going on.
+
+Last but not least, for `venv` to work we need to merge https://github.com/NixOS/nixpkgs/pull/250935 to pick up the right interpreter.
+
+Using all this the following `devenv.nix` works (on a branch I have, to be 1.0):
 
 ```nix
-{ ## home.nix excerpt
-  home.packages = with pkgs; [
-    ## ...
-    (inetutils.overrideAttrs (prev: {
-      meta = lib.recursiveUpdate prev.meta {
-        priority = 7;  ## default = 5, util-linux = 6
-      };
-    }))
-  ];
+{ pkgs, ... }: {
+  packages = [ pkgs.cairo ];
+
+  languages.python = {
+    enable = true;
+    venv.enable = true;
+    venv.requirements = ''
+      pillow
+    '';
+  };
 }
 ```
 
-I don't understand why. Maybe one should really use `overrideAttrs`?
+And test it using `devenv shell python -c "from PIL import Image"`.
