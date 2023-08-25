@@ -1,18 +1,17 @@
-From: "p01arst0rm" <p01arst0rm@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support non-Linux kernels in NixOS
-Date: Tue, 08 Aug 2023 18:04:43 +0000
-Message-ID: <26850.c1670067358@nixpkgs.nixlore.dev>
-In-Reply-To: <26850@nixpkgs.nixlore.dev>
-References: <26850@nixpkgs.nixlore.dev>
+Subject: Re: Plymouth does not show password prompt with encrypted root
+Date: Fri, 25 Aug 2023 14:56:47 +0000
+Message-ID: <26722.c1693500074@nixpkgs.nixlore.dev>
+In-Reply-To: <26722@nixpkgs.nixlore.dev>
+References: <26722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26850#issuecomment-1670067358
-X-GitHub-Login: p01arst0rm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26722#issuecomment-1693500074
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closing this as completed. For future readers, LUKS+Plymouth works if you set `boot.initrd.systemd.enable = true`. This enables the systemd initrd, which replaces the older script-based stage 1 initrd.
 
-> @p01arst0rm do you think we should wait for the Meson Builds Nix be effectively implemented before pushing it to NetBSD pkgsrc?
-
-i think meson builds nix will greatly increase portability making the process much easier. although, i have previouly committed compatibility updates for *BSD , so i dont see it being strictly required :)
+See https://github.com/NixOS/nixpkgs/issues/44965 for a similar issue about ZFS+Plymouth.
