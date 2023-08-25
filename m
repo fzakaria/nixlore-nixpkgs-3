@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl throws implementation cannot deal with > 32-bit integers
-Date: Sat, 11 Mar 2023 03:24:40 +0000
-Message-ID: <44717.closed.1678505080@nixpkgs.nixlore.dev>
-In-Reply-To: <44717@nixpkgs.nixlore.dev>
-References: <44717@nixpkgs.nixlore.dev>
+Subject: Re: Enabling plymouth hides ZFS password prompt
+Date: Fri, 25 Aug 2023 14:57:11 +0000
+Message-ID: <44965.c1693500592@nixpkgs.nixlore.dev>
+In-Reply-To: <44965@nixpkgs.nixlore.dev>
+References: <44965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44717
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44965#issuecomment-1693500592
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closing this as completed. For future readers, ZFS+Plymouth works if you set `boot.initrd.systemd.enable = true`. This enables the systemd initrd, which replaces the older script-based stage 1 initrd.
+
+See https://github.com/NixOS/nixpkgs/issues/26722 for a similar issue about LUKS+Plymouth.
