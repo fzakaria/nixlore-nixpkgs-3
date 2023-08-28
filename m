@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ns-usbloader
-Date: Mon, 31 Jul 2023 09:56:31 +0000
-Message-ID: <85652.closed.1690797391@nixpkgs.nixlore.dev>
-In-Reply-To: <85652@nixpkgs.nixlore.dev>
-References: <85652@nixpkgs.nixlore.dev>
+Subject: Re: Qt applications cannot find qt translations
+Date: Mon, 28 Aug 2023 11:24:13 +0000
+Message-ID: <86054.c1695522054@nixpkgs.nixlore.dev>
+In-Reply-To: <86054@nixpkgs.nixlore.dev>
+References: <86054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85652
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86054#issuecomment-1695522054
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed.
