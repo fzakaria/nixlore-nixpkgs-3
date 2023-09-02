@@ -1,131 +1,187 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python310Packages.torch-sparse: init at 0.6.17
-Date: Sat, 02 Sep 2023 03:42:04 +0000
-Message-ID: <252880.patch.3df7aac31249@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python310Packages.torch-geometric: init at 2.3.1
+Date: Sat, 02 Sep 2023 03:42:05 +0000
+Message-ID: <252880.patch.4e984631c890@nixpkgs.nixlore.dev>
 In-Reply-To: <252880@nixpkgs.nixlore.dev>
 References: <252880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252880/commits/3df7aac312494fc5c46a74c60d980e4071cc05b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252880/commits/4e984631c890336f7d7523f8368aa37889a5c679
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20230902034204.QArEl__8KuQI8KS6_8xSlDMSOTrE7efWs3oBhM0w1eQ@z>
+Message-ID: <20230902034205.7uel4EJO8Nyi30bwtbW6gmE4uPOu87Ww9b1i0PKfHf0@z>
 
 ---
- .../python-modules/torch-sparse/default.nix   | 91 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 93 insertions(+)
- create mode 100644 pkgs/development/python-modules/torch-sparse/default.nix
+ .../torch-geometric/default.nix               | 147 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 149 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torch-geometric/default.nix
 
-diff --git a/pkgs/development/python-modules/torch-sparse/default.nix b/pkgs/development/python-modules/torch-sparse/default.nix
+diff --git a/pkgs/development/python-modules/torch-geometric/default.nix b/pkgs/development/python-modules/torch-geometric/default.nix
 new file mode 100644
-index 000000000000..bc9d96289eba
+index 000000000000..5bb0c91e700b
 --- /dev/null
-+++ b/pkgs/development/python-modules/torch-sparse/default.nix
-@@ -0,0 +1,91 @@
++++ b/pkgs/development/python-modules/torch-geometric/default.nix
+@@ -0,0 +1,147 @@
 +{ lib
++, stdenv
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pytestCheckHook
 +, pythonOlder
-+, parallel-hashmap
-+, which
-+, pybind11
++, pytestCheckHook
++, util-linux
++, setuptools
++, ase
++, graphviz
++, h5py
++, huggingface-hub
++, hydra-core
++, jinja2
++, matplotlib
++, networkx
++, numba
++, numpy
++, opt-einsum
++, pandas
++, pgmpy
++, protobuf
++, psutil
++, pyparsing
++, pytorch-lightning
++, rdflib
++, requests
++, scikit-image
++, scikit-learn
 +, scipy
++, statsmodels
++, sympy
++, tabulate
 +, torch
-+, torch-scatter
-+, symlinkJoin
++, torch-cluster
++, torch-sparse
++, torchmetrics
++, tqdm
++, trimesh
++, yacs
 +}:
-+let
-+  inherit (torch) cudaCapabilities cudaPackages cudaSupport;
-+  inherit (cudaPackages) backendStdenv cudaVersion;
-+
-+  cuda-redist = symlinkJoin {
-+    name = "cuda-redist-${cudaVersion}";
-+    paths = with cudaPackages; [
-+      cuda_cccl
-+      cuda_cudart
-+      cuda_nvcc
-+      libcublas
-+      libcusolver
-+      libcusparse
-+    ];
-+  };
-+in
 +
 +buildPythonPackage rec {
-+  pname = "torch-sparse";
-+  version = "0.6.17";
-+  format = "setuptools";
++  pname = "torch-geometric";
++  version = "2.3.1";
++  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "rusty1s";
-+    repo = "pytorch_sparse";
++    owner = "pyg-team";
++    repo = "pytorch_geometric";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-SCBSWt2uDfHL/Bnv0xrZ0T2DagTGIU2+jwxPMtDAAWU=";
++    hash = "sha256-69I54tVnPLz0GSpvgFxhiUkvrUqutRxfBi1TULjfqgw=";
 +  };
 +
 +  nativeBuildInputs = [
-+    which
-+  ] ++ lib.optionals cudaSupport [
-+    cuda-redist
++    setuptools
 +  ];
-+
-+  buildInputs = [
-+    parallel-hashmap
-+    pybind11
-+  ];
-+
-+  preBuild = lib.optionalString cudaSupport ''
-+    export CC=${backendStdenv.cc}/bin/cc
-+    export CXX=${backendStdenv.cc}/bin/c++
-+  '';
-+
-+  env = lib.optionalAttrs cudaSupport {
-+    FORCE_CUDA = lib.optionalString cudaSupport "1";
-+    TORCH_CUDA_ARCH_LIST = lib.concatStringsSep ";" cudaCapabilities;
-+  };
-+
-+  enableParallelBuilding = true;
 +
 +  propagatedBuildInputs = [
++    jinja2
++    numpy
++    psutil
++    pyparsing
++    requests
++    scikit-learn
 +    scipy
 +    torch
-+    torch-scatter
++    tqdm
 +  ];
++
++  passthru.optional-dependencies = {
++    graphgym = [
++      hydra-core
++      protobuf
++      pytorch-lightning
++      yacs
++    ];
++    modelhub = [
++      huggingface-hub
++    ];
++    full = [
++      ase
++      # captum
++      graphviz
++      h5py
++      matplotlib
++      networkx
++      numba
++      opt-einsum
++      pandas
++      pgmpy
++      # pytorch-memlab
++      rdflib
++      scikit-image
++      statsmodels
++      sympy
++      tabulate
++      torchmetrics
++      trimesh
++    ] ++ passthru.optional-dependencies.graphgym
++      ++ passthru.optional-dependencies.modelhub;
++  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    torch-cluster
++    torch-sparse
++  ] ++ lib.optionals stdenv.isLinux [
++    util-linux
 +  ];
 +
 +  preCheck = ''
-+    rm -r torch_sparse
++    export HOME=$TMPDIR
 +  '';
 +
-+  pythonImportsCheck = [ "torch_sparse" ];
++  disabledTests = [
++    # raise urllib.error.URLError
++    "test_appnp"
++    "test_basic_gnn_inference"
++    "test_basic_gnn_inference"
++    "test_citeseer"
++    "test_citeseer_with_full_split"
++    "test_citeseer_with_random_split"
++    "test_cleaned_enzymes"
++    "test_enzymes"
++    "test_enzymes_with_node_attr"
++    "test_hetero_neighbor_loader_on_cora"
++    "test_hgt_loader_on_cora"
++    "test_homo_neighbor_loader_on_cora"
++    "test_mutag"
++    "test_mutag_with_node_attr"
++    "test_neighbor_sampler_on_cora"
++    "test_torch_profile"
++  ];
++
++  pythonImportsCheck = [ "torch_geometric" ];
 +
 +  meta = with lib; {
-+    description = "PyTorch Extension Library of Optimized Autograd Sparse Matrix Operations";
-+    homepage = "https://github.com/rusty1s/pytorch_sparse";
-+    changelog = "https://github.com/rusty1s/pytorch_sparse/releases/tag/${src.rev}";
++    description = "Graph Neural Network Library for PyTorch";
++    homepage = "https://github.com/pyg-team/pytorch_geometric";
++    changelog = "https://github.com/pyg-team/pytorch_geometric/blob/${src.rev}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ natsukium ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6b1a56168de..d5af8eb518bf 100644
+index d5af8eb518bf..5ce058483386 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12926,6 +12926,8 @@ self: super: with self; {
+@@ -12924,6 +12924,8 @@ self: super: with self; {
  
+   torch-cluster = callPackage ../development/python-modules/torch-cluster { };
+ 
++  torch-geometric = callPackage ../development/python-modules/torch-geometric { };
++
    torch-scatter = callPackage ../development/python-modules/torch-scatter { };
  
-+  torch-sparse = callPackage ../development/python-modules/torch-sparse { };
-+
-   torch-spline-conv = callPackage ../development/python-modules/torch-spline-conv { };
- 
-   torch-tb-profiler = callPackage ../development/python-modules/torch-tb-profiler/default.nix { };
+   torch-sparse = callPackage ../development/python-modules/torch-sparse { };
