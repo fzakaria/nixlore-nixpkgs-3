@@ -1,89 +1,128 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] parallel-hashmap: init at 1.3.11
-Date: Sat, 02 Sep 2023 03:42:00 +0000
-Message-ID: <252880.patch.02601f61b943@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python310Packages.torch-cluster: init at 1.6.1
+Date: Sat, 02 Sep 2023 03:42:01 +0000
+Message-ID: <252880.patch.4b426cc60ad1@nixpkgs.nixlore.dev>
 In-Reply-To: <252880@nixpkgs.nixlore.dev>
 References: <252880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252880/commits/02601f61b943b53937213b7bcc3f4ac2f8c87c12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252880/commits/4b426cc60ad1342fa2ef8fb8b3ebc84e94bf77bb
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20230902034200.hJXPlqyUkgSeal5bNWwINgU1vFvRN97_hm3QKWLS-tw@z>
+Message-ID: <20230902034201.iaBmIGEFA942UV9dybPlUq01jIBzURXyFnVun4fAhhw@z>
 
 ---
- .../libraries/parallel-hashmap/default.nix    | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/libraries/parallel-hashmap/default.nix
+ .../python-modules/torch-cluster/default.nix  | 88 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 90 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torch-cluster/default.nix
 
-diff --git a/pkgs/development/libraries/parallel-hashmap/default.nix b/pkgs/development/libraries/parallel-hashmap/default.nix
+diff --git a/pkgs/development/python-modules/torch-cluster/default.nix b/pkgs/development/python-modules/torch-cluster/default.nix
 new file mode 100644
-index 000000000000..d422ab1d4509
+index 000000000000..4571909b8caa
 --- /dev/null
-+++ b/pkgs/development/libraries/parallel-hashmap/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/torch-cluster/default.nix
+@@ -0,0 +1,88 @@
 +{ lib
-+, stdenv
++, buildPythonPackage
 +, fetchFromGitHub
-+, cmake
-+, gtest
++, pytestCheckHook
++, pythonOlder
++, which
++, pybind11
++, scipy
++, torch
++, symlinkJoin
 +}:
++let
++  inherit (torch) cudaCapabilities cudaPackages cudaSupport;
++  inherit (cudaPackages) backendStdenv cudaVersion;
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "parallel-hashmap";
-+  version = "1.3.11";
++  cuda-redist = symlinkJoin {
++    name = "cuda-redist-${cudaVersion}";
++    paths = with cudaPackages; [
++      cuda_cccl
++      cuda_cudart
++      cuda_nvcc
++      libcublas
++      libcurand
++      libcusolver
++      libcusparse
++    ];
++  };
++in
++
++buildPythonPackage rec {
++  pname = "torch-cluster";
++  version = "1.6.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "greg7mdp";
-+    repo = "parallel-hashmap";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-NxQL+VtWsXwFFcGq6jgn1NQswNveXH5JPyn3STX60oU=";
++    owner = "rusty1s";
++    repo = "pytorch_cluster";
++    rev = "refs/tags/${version}";
++    hash = "sha256-ok3rFjp+Q/oqIRBSIHJy6yvhELkOSzwgtAcJTZO6ZS8=";
 +  };
 +
-+  postPatch = ''
-+    # don't download googletest, but build it from source
-+    # https://github.com/greg7mdp/parallel-hashmap/blob/be6a2c79857c9ea76760ca6ce782e1609713428e/CMakeLists.txt#L98
-+    substituteInPlace CMakeLists.txt \
-+      --replace "include(cmake/DownloadGTest.cmake)" "add_subdirectory(${gtest.src} ./googletest-build EXCLUDE_FROM_ALL)"
-+  '';
-+
 +  nativeBuildInputs = [
-+    cmake
++    which
++  ] ++ lib.optionals cudaSupport [
++    cuda-redist
 +  ];
 +
-+  cmakeFlags = [
-+    "-DPHMAP_BUILD_TESTS=${if finalAttrs.doCheck then "ON" else "OFF"}"
-+    "-DPHMAP_BUILD_EXAMPLES=OFF"
++  buildInputs = [
++    pybind11
++  ];
++
++  preBuild = lib.optionalString cudaSupport ''
++    export CC=${backendStdenv.cc}/bin/cc
++    export CXX=${backendStdenv.cc}/bin/c++
++  '';
++
++  env = lib.optionalAttrs cudaSupport {
++    FORCE_CUDA = lib.optionalString cudaSupport "1";
++    TORCH_CUDA_ARCH_LIST = lib.concatStringsSep ";" cudaCapabilities;
++  };
++
++  enableParallelBuilding = true;
++
++  propagatedBuildInputs = [
++    scipy
++    torch
 +  ];
 +
 +  nativeCheckInputs = [
-+    gtest
++    pytestCheckHook
 +  ];
 +
-+  doCheck = true;
++  preCheck = ''
++    rm -r torch_cluster
++  '';
++
++  pythonImportsCheck = [ "torch_cluster" ];
 +
 +  meta = with lib; {
-+    description = "A family of header-only, very fast and memory-friendly hashmap and btree containers";
-+    homepage = "https://github.com/greg7mdp/parallel-hashmap";
-+    changelog = "https://github.com/greg7mdp/parallel-hashmap/releases/tag/${finalAttrs.src.rev}";
-+    license = licenses.asl20;
-+    platforms = platforms.unix;
++    description = "PyTorch Extension Library of Optimized Graph Cluster Algorithms";
++    homepage = "https://github.com/rusty1s/pytorch_cluster";
++    changelog = "https://github.com/rusty1s/pytorch_cluster/releases/tag/${src.rev}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ natsukium ];
 +  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index af37e4eb4fee..aadc9cd3d9ea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24566,6 +24566,8 @@ with pkgs;
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ed1951b06d49..83fb9071a2eb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12922,6 +12922,8 @@ self: super: with self; {
+     rocmSupport = false;
+   };
  
-   paperkey = callPackage ../tools/security/paperkey { };
- 
-+  parallel-hashmap = callPackage ../development/libraries/parallel-hashmap { };
++  torch-cluster = callPackage ../development/python-modules/torch-cluster { };
 +
-   parsero = callPackage ../tools/security/parsero { };
+   torch-tb-profiler = callPackage ../development/python-modules/torch-tb-profiler/default.nix { };
  
-   pcaudiolib = callPackage ../development/libraries/pcaudiolib { };
+   torchaudio = callPackage ../development/python-modules/torchaudio { };
