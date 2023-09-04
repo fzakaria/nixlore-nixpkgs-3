@@ -1,22 +1,25 @@
-From: "sepiabrown" <sepiabrown@users.noreply.github.com>
+From: "aschleck" <aschleck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: chrome remote desktop
-Date: Tue, 18 Jul 2023 02:25:54 +0000
-Message-ID: <34084.c1639181024@nixpkgs.nixlore.dev>
-In-Reply-To: <34084@nixpkgs.nixlore.dev>
-References: <34084@nixpkgs.nixlore.dev>
+Subject: Re: aspell cannot find installed dictionaries when using nix-shell
+Date: Mon, 04 Sep 2023 17:00:10 +0000
+Message-ID: <34308.c1705540597@nixpkgs.nixlore.dev>
+In-Reply-To: <34308@nixpkgs.nixlore.dev>
+References: <34308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34084#issuecomment-1639181024
-X-GitHub-Login: sepiabrown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34308#issuecomment-1705540597
+X-GitHub-Login: aschleck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Curious, have you been using `chrome-remote-desktop` on NixOS since then?
+@alkeryn I may be misunderstanding you but here's a `default.nix` that works for me:
+```
+{ pkgs ? import <nixpkgs> {} }:
 
-I was using it 6 months ago at my graduate school lab machine. But after graduation, I had no time to package 
-`chrome-remote-desktop` because I was adapting to my first job.
-
-> Curious how much work you think might be remaining.
-
-The remaining problem is that `https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb` is a moving target which means 1) its `sha256` changes often and 2) one needs a bit of knowledge to fix the nix code to adapt to the changes in the deb file. I heard that there are packages with similar problems but I had no time to invest further.
+let
+  aspellWithEn = pkgs.aspellWithDicts(ps: [ps.en]);
+in
+pkgs.mkShell {
+  nativeBuildInputs = with pkgs.buildPackages; [ aspellWithEn ];
+}
+```
