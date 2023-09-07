@@ -1,15 +1,15 @@
-From: "dezren39" <dezren39@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beep: can not open device
-Date: Sun, 27 Aug 2023 00:21:24 +0000
-Message-ID: <31112.c1694530406@nixpkgs.nixlore.dev>
-In-Reply-To: <31112@nixpkgs.nixlore.dev>
-References: <31112@nixpkgs.nixlore.dev>
+Subject: Re: LXD should have more tools in its path
+Date: Thu, 07 Sep 2023 10:18:57 +0000
+Message-ID: <31117.closed.1694081937@nixpkgs.nixlore.dev>
+In-Reply-To: <31117@nixpkgs.nixlore.dev>
+References: <31117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31112#issuecomment-1694530406
-X-GitHub-Login: dezren39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31117
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-am i able to modify ubuntu.conf from nixos configuration?
+Closed.
