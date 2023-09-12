@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "krafi-code" <krafi-code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pytorch doesn't detect cuda 10-supported card
-Date: Thu, 25 May 2023 04:43:25 +0000
-Message-ID: <75079.closed.1684989805@nixpkgs.nixlore.dev>
-In-Reply-To: <75079@nixpkgs.nixlore.dev>
-References: <75079@nixpkgs.nixlore.dev>
+Subject: Re: Unit -.mount is masked.
+Date: Tue, 12 Sep 2023 13:14:00 +0000
+Message-ID: <75233.c1715703260@nixpkgs.nixlore.dev>
+In-Reply-To: <75233@nixpkgs.nixlore.dev>
+References: <75233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75079
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75233#issuecomment-1715703260
+X-GitHub-Login: krafi-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+after doing sudo **nix-collect-garbage -d** i am facing this issue 
+
+no mabe just because my gparted is running
