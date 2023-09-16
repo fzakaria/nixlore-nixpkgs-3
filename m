@@ -1,55 +1,19 @@
-From: "michaelCTS" <michaelCTS@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Surf display kiosk session
-Date: Fri, 15 Sep 2023 12:03:41 +0000
-Message-ID: <65860.c1721163674@nixpkgs.nixlore.dev>
+Date: Sat, 16 Sep 2023 07:21:46 +0000
+Message-ID: <65860.c1722162040@nixpkgs.nixlore.dev>
 In-Reply-To: <65860@nixpkgs.nixlore.dev>
 References: <65860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860#issuecomment-1721163674
-X-GitHub-Login: michaelCTS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65860#issuecomment-1722162040
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can this be used? 
+@michaelCTS Hello, first of all I want to note that 4 year old pull requests aren't a support forum. For support please turn to support channels such as Matrix or Discourse mentioned here: https://nixos.org/community/
 
-This simple configuration drops me into fluxbox and not surf-display
+Then second of all, if you read what you have written in your config it should be fairly obvious why you get fluxbox and not surf-display since... you have fluxbox enabled and surf-display disabled.
 
-```nix
-{ pkgs, ... }:                                   
-{                                                
-                                                 
-  users.users.user = {                           
-    isNormalUser = true;                         
-    extraGroups = [ "wheel" ];                   
-    initialPassword = "";                        
-    home = "/home/user";                         
-  };                                             
-                                                 
-                                                 
-  environment.systemPackages = with pkgs; [      
-    alacritty                                    
-  ];                                             
-                                                 
-  programs.git.enable = true;                    
-  services = {                                   
-    openssh.enable = true;                       
-    spice-vdagentd.enable = true;                
-    qemuGuest.enable = true;                     
-                                                 
-    xserver = {                                  
-      enable = true;                             
-                                                 
-      desktopManager.surf-display.enable = false;
-      windowManager.fluxbox.enable = true;       
-      displayManager = {                         
-          #defaultSession = "surf-display";      
-          autoLogin.enable = true;               
-          autoLogin.user = "user";               
-      };                                         
-    };                                           
-  };                                                                                           
-}                                                
-
-```
+I personally haven't had the need for surf-display for a couple of years so I'm a bit unsure of the current state. But I would expect that it works.
