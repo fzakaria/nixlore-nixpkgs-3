@@ -1,17 +1,21 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC fails because argument list created by nix is too long
-Date: Fri, 15 Sep 2023 22:56:46 +0000
-Message-ID: <41340.c1721977657@nixpkgs.nixlore.dev>
-In-Reply-To: <41340@nixpkgs.nixlore.dev>
-References: <41340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add video recording to NixOS VM tests
+Date: Mon, 18 Sep 2023 12:01:06 +0000
+Message-ID: <41165.r1630880621@nixpkgs.nixlore.dev>
+In-Reply-To: <41165@nixpkgs.nixlore.dev>
+References: <41165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-1721977657
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165#pullrequestreview-1630880621
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, limiting `argv` is not enough to avoid `E2BIG` on linux. The kernel checks if there is enough stack space for _both argv and environ_ before `exec`ing anything: https://github.com/torvalds/linux/blob/4eb2bd24756e0c8e254de8931ba7ee4346e75bbc/fs/exec.c#L509 
+Changes requested.
 
-Edit: This link does not really capture just how much of a risk E2BIG is. For reference, just search through this file for E2BIG.
+As much as I appreciate the work put into this, I still don't think patching qemu downstream is the right way forward. Quoting [my original comment from three years ago](https://github.com/NixOS/nixpkgs/pull/41165#issuecomment-690640540):
+
+> Did you try approaching upstream qemu with the problems you're facing? I'm not sure if we do ourselves much of a favor shipping our own custom fork of qemu, and tooling to produce a somewhat ffmpeg-specific intermediate format etc. We certainly can't be the only ones facing this. I'd rather see this somewhere inside or alongside qemu, or spice being fixed to not drop frames (if the underlying architecture allows this).
+
+Please approach upstream to get either this or another reliable way of video recording merged. I don't think this is suitable to ship in nixpkgs only.
