@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Cannot override options with type of `attrs`
-Date: Wed, 13 Sep 2023 21:59:23 +0000
-Message-ID: <85508.c1718371668@nixpkgs.nixlore.dev>
+Date: Tue, 19 Sep 2023 17:43:14 +0000
+Message-ID: <85508.c1726210720@nixpkgs.nixlore.dev>
 In-Reply-To: <85508@nixpkgs.nixlore.dev>
 References: <85508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85508#issuecomment-1718371668
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85508#issuecomment-1726210720
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Nyabinary See `lazyAttrsOf` in the manual: https://nixos.org/manual/nixos/stable/#sec-option-types-composed
+@infinisil What happened with deprecating `attrs`? @whentze and I encountered this footgun today.
