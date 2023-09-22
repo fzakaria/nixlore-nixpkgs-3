@@ -1,30 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Module system improvements
-Date: Thu, 15 Sep 2022 20:06:45 +0000
-Message-ID: <6794.rc972377858@nixpkgs.nixlore.dev>
-In-Reply-To: <6794.rc970695455@nixpkgs.nixlore.dev>
-References: <6794@nixpkgs.nixlore.dev> <6794.rc970695455@nixpkgs.nixlore.dev>
+Subject: Re: document locale issues
+Date: Fri, 22 Sep 2023 09:43:45 +0000
+Message-ID: <6878.c1731127840@nixpkgs.nixlore.dev>
+In-Reply-To: <6878@nixpkgs.nixlore.dev>
+References: <6878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794#discussion_r972377858
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6878#issuecomment-1731127840
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -109,24 +110,30 @@ rec {
->  
->      listOf = elemType: mkOptionType {
->        name = "list of ${elemType.name}s";
-> -      check = value: isList value && all elemType.check value;
-> +      check = isList;
+This issue still persists. Can anyone share what's the status of this? I'm trying to use `en_IN`, but in vain. I also believe this issue also is causing issues with `tmux`, as NerdFont isn't being rendered.
 
-> I'm sorry, but why the hell was this done? Please explain otherwise I am going to revert this. (Same for all other changed `check` functions)
-
-Previous attempts at fixing this:
-
-- https://github.com/NixOS/nixpkgs/pull/173568
-- https://github.com/NixOS/nixpkgs/pull/168295
-
-I think there are several others.
+Edit: doesn't look like it is limited to just NerdFont, but all the Unicode characters too. I opened a new issue for this at #256688 .
