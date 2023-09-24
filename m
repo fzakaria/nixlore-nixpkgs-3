@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling OpenSSL 1.1 is broken on most platforms
-Date: Wed, 26 Jul 2023 18:21:58 +0000
-Message-ID: <82924.closed.1690395718@nixpkgs.nixlore.dev>
-In-Reply-To: <82924@nixpkgs.nixlore.dev>
-References: <82924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onionbalance: init at 0.2.0
+Date: Sun, 24 Sep 2023 00:21:23 +0000
+Message-ID: <82638.c1732440349@nixpkgs.nixlore.dev>
+In-Reply-To: <82638@nixpkgs.nixlore.dev>
+References: <82638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82924
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82638#issuecomment-1732440349
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I haven't thought about this in ages. Closing.
