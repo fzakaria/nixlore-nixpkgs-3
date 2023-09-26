@@ -1,15 +1,15 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kde5: cannot modify screen, kscreen is missing
-Date: Sun, 07 May 2023 04:37:29 +0000
-Message-ID: <11244.c1537287307@nixpkgs.nixlore.dev>
-In-Reply-To: <11244@nixpkgs.nixlore.dev>
-References: <11244@nixpkgs.nixlore.dev>
+Subject: Re: firefox/thunderbird: no applications are offered to open downloaded files
+Date: Tue, 26 Sep 2023 03:34:17 +0000
+Message-ID: <11355.c1734773259@nixpkgs.nixlore.dev>
+In-Reply-To: <11355@nixpkgs.nixlore.dev>
+References: <11355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11244#issuecomment-1537287307
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11355#issuecomment-1734773259
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had this issue on NixOS 22.11 and wasn't able to resolve it by installing manually `kscreen`. However, I also manually installed libkscreen (`sudo nix-env -iA libsForQt5.libkscreen`) and after rebooting it worked.
+Seemingly still happens -- for what it's worth, I've noticed when clicking "show in folder" on a download and then right clicking on it in nemo and selecting "open with -> Other application" only some random wine entries show up, so whatever is wrong its getting passed down to child processes.
