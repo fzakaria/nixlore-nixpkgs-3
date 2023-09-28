@@ -1,29 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/knot: allow full configuration by nix values
-Date: Thu, 28 Sep 2023 14:09:18 +0000
-Message-ID: <81460.rc1340217005@nixpkgs.nixlore.dev>
-In-Reply-To: <81460.rc1340207289@nixpkgs.nixlore.dev>
-References: <81460@nixpkgs.nixlore.dev> <81460.rc1340207289@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2023 14:14:27 +0000
+Message-ID: <81460.c1739320171@nixpkgs.nixlore.dev>
+In-Reply-To: <81460@nixpkgs.nixlore.dev>
+References: <81460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81460#discussion_r1340217005
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81460#issuecomment-1739320171
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
-> @@ -5,10 +5,110 @@ with lib;
-> [...]
-> +    quoteString = s: ''"${if builtins.typeOf s == "path" then s else toString s}"'';
-> +    # We don't want to walk the insides of derivation attributes.
-> +    doRecurse = val: isAttrs val && !isDerivation val;
-> +
-> +  in result;
-> +
-> +  configFile = if cfg.settingsFile != null then
-> +    assert cfg.settings == {} && cfg.keyFiles == [];
+> Feel free to improve on that nit, I'm very much inclined to include this in NixOS 23.11 either way. Even in its current state, it is a big improvement.
 
-If you switch to `settings` instead of `extraConfig`, you can keep `keyFiles`.
-
-As for the module, one way is to make the assertion better (as you suggest), another way is to implement full compatibility.
+I don't think it is that much currently. I mostly configured my knot by copying the yaml from the documentation page section by section. Now I would need to translate it to nix code and make sure that the limited parser still understands what I am doing. It would mean I could built my own functions to generate repetitive sections but there are currently no value adding options like nginx' enableACME or complete location blocks like nextcloud or mastodon has.
