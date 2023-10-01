@@ -1,17 +1,17 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash builtins not working
-Date: Fri, 22 Sep 2023 02:55:08 +0000
-Message-ID: <25746.c1730734141@nixpkgs.nixlore.dev>
-In-Reply-To: <25746@nixpkgs.nixlore.dev>
-References: <25746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python: add sitecustomize.py, listen to NIX_PYTHONPATH and NIX_PYTHON_SCRIPT_NAME
+Date: Sun, 01 Oct 2023 05:08:18 +0000
+Message-ID: <25985.c1741960736@nixpkgs.nixlore.dev>
+In-Reply-To: <25985@nixpkgs.nixlore.dev>
+References: <25985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25746#issuecomment-1730734141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25985#issuecomment-1741960736
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/non-interactive-bash-errors-from-flake-nix-mkshell/33310/1
+https://discourse.nixos.org/t/terminal-emulator-leaks-environment-variables-to-shell/33673/11
