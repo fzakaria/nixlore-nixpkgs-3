@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Nick1296" <Nick1296@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC too big for Hydra (aarch64 ATM)
-Date: Sat, 24 Jun 2023 10:10:30 +0000
-Message-ID: <66277.c1605357077@nixpkgs.nixlore.dev>
-In-Reply-To: <66277@nixpkgs.nixlore.dev>
-References: <66277@nixpkgs.nixlore.dev>
+Subject: Re: swapDevices.*.encrypted doesn't work
+Date: Tue, 03 Oct 2023 18:27:09 +0000
+Message-ID: <66406.c1745503850@nixpkgs.nixlore.dev>
+In-Reply-To: <66406@nixpkgs.nixlore.dev>
+References: <66406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66277#issuecomment-1605357077
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66406#issuecomment-1745503850
+X-GitHub-Login: Nick1296
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#239548
+I have the same problem as the original issue. (using nixos-unstable) it seems that the luks device is not getting unlocked automatically at boot. So in stage 2 nixos is waiting for the swap device to get online and it will eventually boot without the swap partition.
