@@ -1,27 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "plarpoon" <plarpoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] win-dll-link: Fix to look for DLLs in lib/
-Date: Tue, 05 Sep 2023 15:42:08 +0000
-Message-ID: <38632.rc1316085264@nixpkgs.nixlore.dev>
-In-Reply-To: <38632.patch.409e07cd0c6d@nixpkgs.nixlore.dev>
-References: <38632@nixpkgs.nixlore.dev> <38632.patch.409e07cd0c6d@nixpkgs.nixlore.dev>
+Subject: Re: latte-dock: customizations are not preserved after process ends
+Date: Wed, 04 Oct 2023 06:43:06 +0000
+Message-ID: <38938.c1746234449@nixpkgs.nixlore.dev>
+In-Reply-To: <38938@nixpkgs.nixlore.dev>
+References: <38938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38632#discussion_r1316085264
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38938#issuecomment-1746234449
+X-GitHub-Login: plarpoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/win-dll-link.sh b/pkgs/build-support/setup-hooks/win-dll-link.sh
-> @@ -1,45 +1,112 @@
-> [...]
-> +    unset -v flag
-> +
-> +    # Collect lib dirs of current outputs
-> +    local outputsDllPath=""
->      local outName
->      for outName in $outputs; do
-> -        addToSearchPath DLLPATH "${!outName}/bin"
-> +        addToSearchPath outputsDllPath "${!outName}/lib64"
+I hope this won't count as necro since it's so fresh but I have just done a clean installation of NixOS and I am on the same exact version as @Zahrun (latte-dock 0.10.77 (unstable 2023-03-31)) but the problem is still present.
 
-the new PR does not check lib64
+I could fix it exclusively by making all of my latte profiles readable as described in the workaround before. But the issue is still present unfortunately..
