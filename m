@@ -1,15 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to install pyside with nix on osx sierra
-Date: Wed, 04 Oct 2023 16:28:33 +0000
-Message-ID: <25619.closed.1696436913@nixpkgs.nixlore.dev>
-In-Reply-To: <25619@nixpkgs.nixlore.dev>
-References: <25619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib platform parsing: Fix windows support to conform to LLVM, take 2
+Date: Thu, 05 Oct 2023 15:06:24 +0000
+Message-ID: <25859.c1749095855@nixpkgs.nixlore.dev>
+In-Reply-To: <25859@nixpkgs.nixlore.dev>
+References: <25859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25619
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25859#issuecomment-1749095855
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2023-10-05-documentation-team-meeting-notes-84/33877/1
