@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "monomycelium" <monomycelium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neo4j permissions fail on config, log, and data directories
-Date: Wed, 04 Oct 2023 08:12:17 +0000
-Message-ID: <21688.c1746361743@nixpkgs.nixlore.dev>
-In-Reply-To: <21688@nixpkgs.nixlore.dev>
-References: <21688@nixpkgs.nixlore.dev>
+Subject: Re: Cbatticon has no icon
+Date: Fri, 06 Oct 2023 11:08:38 +0000
+Message-ID: <21731.c1750421936@nixpkgs.nixlore.dev>
+In-Reply-To: <21731@nixpkgs.nixlore.dev>
+References: <21731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21688#issuecomment-1746361743
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21731#issuecomment-1750421936
+X-GitHub-Login: monomycelium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See this line:
-
-> org.neo4j.server.startup.BootFailureException: Unexpected error while starting. Aborting. FileSystemException : /nix/store/b6dgxh8yjqxwsrw8ichqz625w6xqc60s-neo4j-4.4.11/share/neo4j/run/neo4j.pid: Read-only file system
-
-As well as all paths after "Directories in use:". They point to the nix store, which can't be writable. Please open a new issue for this problem.
+I am using Waybar `v0.9.22` on Sway WM `1.8.1`, and I am also facing a similar problem, where a system tray icon is not visible. The debug information shows that the icon name is `battery-good-symbolic`, which is available in my current icon theme (`/usr/share/icons/Adwaita/symbolic/legacy/battery-good-symbolic.svg`).
