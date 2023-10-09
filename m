@@ -1,25 +1,28 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: systemd user-units can't be easily enabled/disabled per user
-Date: Sat, 07 Oct 2023 19:44:54 +0000
-Message-ID: <21460.c1751803548@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 18:23:02 +0000
+Message-ID: <21460.c1753458091@nixpkgs.nixlore.dev>
 In-Reply-To: <21460@nixpkgs.nixlore.dev>
 References: <21460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21460#issuecomment-1751803548
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21460#issuecomment-1753458091
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT this is still relevant?
+> I'm running pipewire-pulse to provide the pulseaudio socket so `pulseaudio.systemWide` isn't an option (nor desirable).
 
-The UX of defining an auto-enable and auto-start user service could be improved. Maybe we could add an optional `wantedByFor` that works like this:
+This is not a general solution to this problem, but for this _specific_ use case, where you have a systemd service that you want to start on boot and run as a single specific user, you can just do something like:
 
+```nix
+systemd.services.taped.serviceConfig = {
+  User = "multimedia";
+  Group = "users";
+};
 ```
-wantedByFor = [ "default.target" ]  [ "user1" "user2" ];
-```
 
-The submodule logic would then override `wantedBy` with `wantedByFor` if specified, and apply accordingly.
+I.e. don't use a user-unit at all, use a system unit that runs as that user. I've used this approach for both snapclient and calibre-server in the past. Depending on what taped does, you might also need to add some stuff to its `environment`.
 
-Or, alternatively have an `installFor [ "user1" "user2" ]` that takes a list of user names and/or maybe the special keywords (as string) `systemUsers` or `normalUsers`
+This bug is primarily a problem when you want to declare a user-unit, and want to run it for >1, but not necessarily all, users, and/or want users to be able to manage it themselves using `systemctl enable`, neither of which are the case for you.
