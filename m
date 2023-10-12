@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SUID wrappers (i.e. `sudo`) do not work in FHSEnvs
-Date: Thu, 10 Aug 2023 10:24:22 +0000
-Message-ID: <69338.reopened.1691663062@nixpkgs.nixlore.dev>
-In-Reply-To: <69338@nixpkgs.nixlore.dev>
-References: <69338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yakyak init at 1.5.4-beta-rolling and (patched) electron-packager init at 14.0.6
+Date: Thu, 12 Oct 2023 04:55:26 +0000
+Message-ID: <69393.c1758910808@nixpkgs.nixlore.dev>
+In-Reply-To: <69393@nixpkgs.nixlore.dev>
+References: <69393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69338
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69393#issuecomment-1758910808
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+If this PR is still important to anyone, could this person feel responsible for applying reviewer's suggestions and resolving conflicts?
