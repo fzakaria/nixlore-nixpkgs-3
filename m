@@ -1,24 +1,15 @@
-From: "pdg137" <pdg137@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Specifying a trailing-slash-less path with nginx alias feature results in path traversal error
-Date: Sat, 23 Sep 2023 00:18:37 +0000
-Message-ID: <86025.c1732143697@nixpkgs.nixlore.dev>
-In-Reply-To: <86025@nixpkgs.nixlore.dev>
-References: <86025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/programs.npm: Fix rebuild of nixos system
+Date: Thu, 12 Oct 2023 04:42:52 +0000
+Message-ID: <85581.c1758901903@nixpkgs.nixlore.dev>
+In-Reply-To: <85581@nixpkgs.nixlore.dev>
+References: <85581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86025#issuecomment-1732143697
-X-GitHub-Login: pdg137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85581#issuecomment-1758901903
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For people who come here searching for this error, if you want to alias a single file, you can do something like this:
-
-```conf
-    location = /assets/whatever.css {
-        root /;
-        try_files ${./myfile.css} ${./myfile.css};
-    }
-```
-
-[source](https://serverfault.com/questions/817607/most-efficient-way-to-serve-a-single-file-for-entire-server-block)
+Because this issue is marked as stale for so long I'm closing it. Feel free to reopen it if it makes sense.
