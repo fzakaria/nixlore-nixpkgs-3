@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mboisson" <mboisson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GCC has unwanted flags
-Date: Mon, 16 Oct 2023 07:20:07 +0000
-Message-ID: <18995.c1763875193@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2023 12:51:25 +0000
+Message-ID: <18995.c1764420524@nixpkgs.nixlore.dev>
 In-Reply-To: <18995@nixpkgs.nixlore.dev>
 References: <18995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-1763875193
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-1764420524
+X-GitHub-Login: mboisson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I don't see it as simply.  It's mostly described above in years old posts, but let me reiterate shortly.  When you build a package with nixpkgs stdenv (via nix-shell, nix-build, etc.), naturally everything is as close as possible to building an actual nixpkgs package.  That includes the hardening options that are default in nixpkgs packages.
-
-First we'd have to find a good way how to tell if the user's intention is to contribute to nixpkgs (i.e. use nixpkgs hardening) or something else.  And even then I'd think hard whether it's worth creating another set of _default_ behavior.
-
-(I'm not really considering running a compiler outside of nix-shell or nix-build.  It isn't well usable when you need libraries.)
+We tried for years to use Nix as a basis for something else on top, and because of issues like this, we just gave up. Nix is all beautifully coherent when you build within Nix, not when you want to build *on top* of Nix. My recommendation is if you want to use Nix, use it all the way, don't build things outside of it. If you don't want to do that, use something else than Nix (we went for Gentoo Prefix).
