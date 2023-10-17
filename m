@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Renoise 3.2 removed 32 bit support
-Date: Wed, 19 Apr 2023 00:54:58 +0000
-Message-ID: <69873.closed.1681865698@nixpkgs.nixlore.dev>
-In-Reply-To: <69873@nixpkgs.nixlore.dev>
-References: <69873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: allow static compilation
+Date: Tue, 17 Oct 2023 07:58:02 +0000
+Message-ID: <70024.c1765874418@nixpkgs.nixlore.dev>
+In-Reply-To: <70024@nixpkgs.nixlore.dev>
+References: <70024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69873
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70024#issuecomment-1765874418
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/where-can-i-get-a-statically-built-nix/34253/1
