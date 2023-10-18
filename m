@@ -1,17 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot override options with type of `attrs`
-Date: Tue, 19 Sep 2023 17:52:19 +0000
-Message-ID: <85508.c1726225699@nixpkgs.nixlore.dev>
-In-Reply-To: <85508@nixpkgs.nixlore.dev>
-References: <85508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/installer: test full disk encryption with both luks formats
+Date: Wed, 18 Oct 2023 14:43:01 +0000
+Message-ID: <85154.c1768618909@nixpkgs.nixlore.dev>
+In-Reply-To: <85154@nixpkgs.nixlore.dev>
+References: <85154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85508#issuecomment-1726225699
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85154#issuecomment-1768618909
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately types are kind of hard to properly deprecate, see the reverted https://github.com/NixOS/nixpkgs/pull/99132 and https://github.com/NixOS/nixpkgs/pull/248278.
+I've adapted this to use FDE test by @rnhmjoj but the `LUKS2` variant with `--type=LUKS2 --pbkdf pbkdf2` takes 10 times longer to fully execute (around 45 minutes, compared to 5 minutes of the original test using LUKS1).
 
-I don't have the time to work on this really though, so I'd appreciate others going for it instead.
+It seems to consistently hang early in boot (Linux 6.1)
+```
+boot-after-install # [    1.309611] cdrom: Uniform CD-ROM driver Revision: 3.20
+boot-after-install # [  737.820858] Key type encrypted registered
+```
+
+so no dice again. Keeping as draft..
