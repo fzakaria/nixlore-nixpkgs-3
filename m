@@ -1,15 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages: make package set extensible
-Date: Tue, 13 Jun 2023 22:48:49 +0000
-Message-ID: <87299.c1590154024@nixpkgs.nixlore.dev>
-In-Reply-To: <87299@nixpkgs.nixlore.dev>
-References: <87299@nixpkgs.nixlore.dev>
+Subject: Re: Declarative partitioning with systemd-repart/growfs/makefs
+Date: Mon, 30 Oct 2023 22:58:18 +0000
+Message-ID: <87073.c1786175411@nixpkgs.nixlore.dev>
+In-Reply-To: <87073@nixpkgs.nixlore.dev>
+References: <87073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87299#issuecomment-1590154024
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87073#issuecomment-1786175411
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I find myself wanting of this. Are folks still amenable to it being merged after a rebase? @B4dM4n if you’re unwilling I can rebase and open a new PR.
+Is this solved with `image.repart`: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/image/repart.md ?
+
+/cc @nikstur
