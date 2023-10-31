@@ -1,13 +1,13 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "mitchellh" <mitchellh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyp: init at 1.0.0
-Date: Mon, 24 Jul 2023 14:52:35 +0000
-Message-ID: <87605.closed.1690210355@nixpkgs.nixlore.dev>
-In-Reply-To: <87605@nixpkgs.nixlore.dev>
-References: <87605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimUtils: customize accepts alternate {g}vimExecutable value
+Date: Tue, 31 Oct 2023 21:05:20 +0000
+Message-ID: <87639.closed.1698786320@nixpkgs.nixlore.dev>
+In-Reply-To: <87639@nixpkgs.nixlore.dev>
+References: <87639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87605
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87639
+X-GitHub-Login: mitchellh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
