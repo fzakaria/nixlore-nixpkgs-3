@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-udev-settle.service is overused
-Date: Sat, 02 Sep 2023 23:01:10 +0000
-Message-ID: <73095.closed.1693695670@nixpkgs.nixlore.dev>
-In-Reply-To: <73095@nixpkgs.nixlore.dev>
-References: <73095@nixpkgs.nixlore.dev>
+Subject: Re: Krita crashes when using Wacom stylus in drawing area (similiar to #54470)
+Date: Mon, 06 Nov 2023 12:50:49 +0000
+Message-ID: <73477.c1794747842@nixpkgs.nixlore.dev>
+In-Reply-To: <73477@nixpkgs.nixlore.dev>
+References: <73477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73095
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73477#issuecomment-1794747842
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@KennethJ-USC can you still reproduce ?
