@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "io12" <io12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Snap support
-Date: Sat, 09 Sep 2023 05:09:17 +0000
-Message-ID: <30336.c1712417206@nixpkgs.nixlore.dev>
+Date: Wed, 08 Nov 2023 05:10:04 +0000
+Message-ID: <30336.c1801095409@nixpkgs.nixlore.dev>
 In-Reply-To: <30336@nixpkgs.nixlore.dev>
 References: <30336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-1712417206
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-1801095409
+X-GitHub-Login: io12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/enable-snap-and-install-snap-applications/32834/2
+I have an initial attempt at https://github.com/io12/nix-snapd. So far it works with most of the snaps I've been using for testing.
