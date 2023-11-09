@@ -1,19 +1,19 @@
-From: "mirrorwitch" <mirrorwitch@users.noreply.github.com>
+From: "arcayr" <arcayr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: allow services.mingetty.autologinUser to only work on certain ttys
-Date: Tue, 24 Oct 2023 09:07:19 +0000
-Message-ID: <81552.c1776816719@nixpkgs.nixlore.dev>
-In-Reply-To: <81552@nixpkgs.nixlore.dev>
-References: <81552@nixpkgs.nixlore.dev>
+Subject: Re: NixOS for Pentesting Overview
+Date: Thu, 09 Nov 2023 07:14:54 +0000
+Message-ID: <81418.c1803278125@nixpkgs.nixlore.dev>
+In-Reply-To: <81418@nixpkgs.nixlore.dev>
+References: <81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81552#issuecomment-1776816719
-X-GitHub-Login: mirrorwitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-1803278125
+X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I broke my NixOS in a way that I couldn't roll back due to using `system.getty.autologinUser`, so I'll advance that single-VT autologin should be the default, as resilience against clumsy people like me.
+**update:** merged, thanks. :)
 
-What I did is, I misconfigured home-manager in a way that made my user's login shell unusable.  Because `autologinUser` will log that user into every VT, there was no way to get a shell to fix it, and because home-manager is outside the scope of system-wide rollbacks, that wouldn't help either.  I had to boot a rescue system and fix the home-manager files manually.
+the burpsuite in nixpkgs is getting a bit long in the tooth - missing many browser security updates and some features. if anyone with commit privs can merge in https://github.com/NixOS/nixpkgs/pull/251397 i'd be grateful. it has a lot of comments but it's because i've been maintaining it in that pr since version 2023.7.2.
 
-In general having VTs you can log in as root is a safeguard against misconfigurations of the autologged user.
+it has an approval from an existing committer, but wasn't merged.
