@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is it still worth splitting up gcc/gfortran/etc. into completely separate derivations?
-Date: Wed, 22 Nov 2023 19:42:48 +0000
-Message-ID: <24708.c1823415140@nixpkgs.nixlore.dev>
-In-Reply-To: <24708@nixpkgs.nixlore.dev>
-References: <24708@nixpkgs.nixlore.dev>
+Subject: Re: Pharo VM is old
+Date: Wed, 22 Nov 2023 19:48:56 +0000
+Message-ID: <24616.c1823422111@nixpkgs.nixlore.dev>
+In-Reply-To: <24616@nixpkgs.nixlore.dev>
+References: <24616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24708#issuecomment-1823415140
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24616#issuecomment-1823422111
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still a good idea, and hopefully @amjoseph-nixpkgs and I will soon do something quite related.
+Hello @lukego 👋
+
+If I see rhings correctly then I think the Pharo VM has been updated by now. Would you mind closing this issue if it has been resolved for you?
+
+(I'm going through issues marked as stale to see what can be triaged)
