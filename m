@@ -1,17 +1,19 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnucash: cannot open help files
-Date: Fri, 10 Nov 2023 08:33:34 +0000
-Message-ID: <60361.c1805305634@nixpkgs.nixlore.dev>
-In-Reply-To: <60361@nixpkgs.nixlore.dev>
-References: <60361@nixpkgs.nixlore.dev>
+Subject: Re: kwin_x11 crashes when switching virtual desktop
+Date: Thu, 23 Nov 2023 17:01:57 +0000
+Message-ID: <60312.c1824733288@nixpkgs.nixlore.dev>
+In-Reply-To: <60312@nixpkgs.nixlore.dev>
+References: <60312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60361#issuecomment-1805305634
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60312#issuecomment-1824733288
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If an application shipped its help files as HTML and required you to have a web browser installed to view them, I think it would be silly to add a dependency on any specific web browser. Likewise with help files - if (at least theoretically) Yelp is just one of several possible help file viewers, I don't think it makes sense to add a dependency on it.
+Hello @jluttine and @solson :wave: 
 
-A better indication of what's wrong ("you need to install a help viewer" rather than "couldn't find the docs") *would* be nice, though, which I presume is only really doable upstream.
+I was wondering if this issue is still a problem, or if it has been resolved by now. If it has been resolved, would you be able to close this issue?
+
+(I'm going through issues marked as stale to see what can be resolved. If this is still an issue then don't mind me).
