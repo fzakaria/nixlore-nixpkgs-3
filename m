@@ -1,17 +1,41 @@
-From: "Luz" <Luz@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt applications fail due to xcb plugin mismatch
-Date: Mon, 18 Sep 2023 18:22:02 +0000
-Message-ID: <24256.c1724145403@nixpkgs.nixlore.dev>
-In-Reply-To: <24256@nixpkgs.nixlore.dev>
-References: <24256@nixpkgs.nixlore.dev>
+Subject: Re: Provide options for storing secrets outside the Nix store
+Date: Thu, 23 Nov 2023 10:31:12 +0000
+Message-ID: <24288.c1824152861@nixpkgs.nixlore.dev>
+In-Reply-To: <24288@nixpkgs.nixlore.dev>
+References: <24288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24256#issuecomment-1724145403
-X-GitHub-Login: Luz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24288#issuecomment-1824152861
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not found my desired solution in this thread, but in [that other one](https://discourse.nixos.org/t/how-can-i-build-a-python-package-that-uses-qt/7657). So I'd like to link it to here, in case anyone else is stumbling upon this.
-I suggest to add the following line to the nix-shell file (in my case to a `default.nix`):
-`QT_QPA_PLATFORM_PLUGIN_PATH="${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins";`
+Some boxes can be checked (✅ done, 🙅 module removed, ❓ option doesn't seem to exist anymore):
+- `basicAuth` ✅
+- `services.almir.director_password` 🙅
+- `services.btsync.httpPass` 🙅
+- `services.buildbot-worker.workerPass` ✅
+- `services.cassandra.keyStorePassword` ❓
+- `services.cassandra.trustStorePassword` ❓
+- `services.cfdyndns.apikey` ✅
+- `services.coturn.cli-password` ✅ (can be stored as a hash)
+- `services.coturn.static-auth-secret` ✅
+- `services.crowd.openidPassword` ✅
+- `services.dd-agent.api_key` ✅ (now `services.datadog-agent.apiKeyFile`)
+- `services.ddclient.password` ✅
+- `services.frab.secretKeyBas` 🙅
+- `services.grafana.database.password` ✅ (grafana-specific alternative pointed in option's doc)
+- `services.grafana.security.adminPassword` ✅ (grafana-specific alternative pointed in option's doc)
+- `services.grafana.security.secretKey` ✅ (grafana-specific alternative pointed in option's doc)
+- `services.httpd.extraSubservices.*` ❓ (maybe I'm missing something)
+- `services.panamax.secretKey` 🙅
+- `services.prometheus.*.consul_sd_config.password` ✅ (now `services.prometheus.scrapeConfigs.*.consul_sd_configs.*.basic_auth.password_file`)
+- `services.prometheus.*.scrape_config.basic_auth.password` ✅ (now `services.prometheus.scrapeConfigs.*.consul_sd_configs.*.basic_auth.password_file`)
+- `services.redis.requirePass` ✅ (now `services.redis.servers.<name>.requirePassFile`)
+- `services.tor.torsocks.socks5Password` ✅ (although it should maybe first be better documented that using `systemd.services.tor.serviceConfig.EnvironmentFile` is possible)
+- `services.tt-rss.database.password` ✅
+- `services.wakeonlan.interfaces.*.password` 🙅
+
+Maybe some unsecure options appeared in new modules since then!
