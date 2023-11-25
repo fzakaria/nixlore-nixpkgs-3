@@ -1,26 +1,19 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd user-units can't be easily enabled/disabled per user
-Date: Mon, 09 Oct 2023 19:00:53 +0000
-Message-ID: <21460.c1753505709@nixpkgs.nixlore.dev>
-In-Reply-To: <21460@nixpkgs.nixlore.dev>
-References: <21460@nixpkgs.nixlore.dev>
+Subject: Re: languagetool: desn't work with language other than english.
+Date: Sat, 25 Nov 2023 18:08:10 +0000
+Message-ID: <21283.c1826389543@nixpkgs.nixlore.dev>
+In-Reply-To: <21283@nixpkgs.nixlore.dev>
+References: <21283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21460#issuecomment-1753505709
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21283#issuecomment-1826389543
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking about this a bit more, and refreshing my memory on what the module looks like:
-1. if you set `enabled = false`, an appropriately named unit file is still created but is a symlink to `/dev/null`.
-2. if you set `enabled = true` but neither `wantedBy` nor `requiredBy`, the service is defined but not started. It can be enabled on a per-user basis by creating the appropriate symlinks.
-3. if you set `enabled = true` and also at least one of `wantedBy` or `requiredBy`, the service starts for all users.
+Hello @mikefaille :wave: 
 
-And there are two problems here, which are kind of conflated in this bug but which, I think, are _different problems_:
-- in case (2), the service cannot be mutably managed by individual users using `systemctl --user enable/disable`. (It can still be managed but you have to do the `mkdir` and `ln` commands by hand.)
-- there is no _declarative_ intermediate case between (2) and (3) where you can write a nixos config that enables it for some, but not all, users.
+I tried to reproduce this issue, but it seems like everything seems to be working. Is this still an issue you experience? If not, would you be able to close this issue?
 
-The first problem is fixed by `[Install]` and if I can scrape together the free time, I'll try to write a patch for it. This is the capability I actually want, so that e.g. family members can enable or disable services like `syncthing` on a shared machine on a self-serve basis.
-
-The second problem involves editing the contents of the user's home directory and thus may more properly belong to `home-manager` than `nixos`.
+(I'm going through issues marked as stale to see what can be resolved. If this is still an issue that you have then don't mind me).
