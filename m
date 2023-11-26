@@ -1,27 +1,17 @@
-From: "justinTM" <justinTM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use the docker daemon
-Date: Tue, 07 Nov 2023 01:04:28 +0000
-Message-ID: <47201.c1797108236@nixpkgs.nixlore.dev>
-In-Reply-To: <47201@nixpkgs.nixlore.dev>
-References: <47201@nixpkgs.nixlore.dev>
+Subject: Re: Firefox extension that uses native messaging does not work
+Date: Sun, 26 Nov 2023 23:39:46 +0000
+Message-ID: <47340.c1826940237@nixpkgs.nixlore.dev>
+In-Reply-To: <47340@nixpkgs.nixlore.dev>
+References: <47340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47201#issuecomment-1797108236
-X-GitHub-Login: justinTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47340#issuecomment-1826940237
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ devbox add docker
-Info: Package "docker@latest" already in devbox.json
-✓ Computed the Devbox environment.
-Info: Package "docker@latest" was already in devbox.json and was not modified
-```
+@K900 @mweinelt what do you think about this?
 
-```console
-$ docker build .
-Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
-```
-
-hmm...
+I think this might be only necessary for users of firefox-bin thought.
