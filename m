@@ -1,17 +1,17 @@
-From: "TuringTestTwister" <TuringTestTwister@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gimp3: init at 3.0.2
-Date: Thu, 16 Nov 2023 01:32:58 +0000
-Message-ID: <67576.c1813601150@nixpkgs.nixlore.dev>
-In-Reply-To: <67576@nixpkgs.nixlore.dev>
-References: <67576@nixpkgs.nixlore.dev>
+Subject: Re: services.postfix.{aliasFiles/mapFiles} fails if the file is not owned by root
+Date: Tue, 28 Nov 2023 12:26:13 +0000
+Message-ID: <67630.c1829741640@nixpkgs.nixlore.dev>
+In-Reply-To: <67630@nixpkgs.nixlore.dev>
+References: <67630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#issuecomment-1813601150
-X-GitHub-Login: TuringTestTwister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67630#issuecomment-1829741640
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can one build this properly? I've tried several commits on this thread, and they call come back with something like
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`meson.build:323:0: ERROR: Dependency "babl" not found, tried pkgconfig`
+https://discourse.nixos.org/t/porting-my-postfix-gmail-smtp-to-nixos/30286/7
