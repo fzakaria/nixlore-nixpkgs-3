@@ -1,29 +1,32 @@
-From: "lykso" <lykso@users.noreply.github.com>
+From: "tupo2" <tupo2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ALSA restore udev rule not working
-Date: Mon, 06 Nov 2023 04:50:20 +0000
-Message-ID: <54387.c1794082157@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 17:13:56 +0000
+Message-ID: <54387.c1832362686@nixpkgs.nixlore.dev>
 In-Reply-To: <54387@nixpkgs.nixlore.dev>
 References: <54387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54387#issuecomment-1794082157
-X-GitHub-Login: lykso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54387#issuecomment-1832362686
+X-GitHub-Login: tupo2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[I am also having this problem](https://codeberg.org/lykso/hardware-mnt-reform/issues/3). I found [a workaround](https://codeberg.org/lykso/hardware-mnt-reform/src/commit/19d1c317b36ccfa98296f6dad8ed6c0e2559e907/flake.nix#L137-L146), but [my machine is a little unusual](https://shop.mntre.com/products/mnt-reform) so YMMV. You'll likely want to leave out line 138, at any rate, as that's specific to my particular setup.
+Other workaround if PulseAudio is installed:
 
-The workaround, minus line 138, for your convenience:
-
+Edit the file `/usr/share/pulseaudio/alsa-mixer/paths/analog-output.conf.common` (on Debian)
+Add or modify those element examples to not be altered by PulseAudio:
 ```
-services.udev.extraRules = ''
-ACTION=="add", SUBSYSTEM=="sound", KERNEL=="controlC*", KERNELS!="card*", TEST="${pkgs.alsa-utils}", TEST="/var/lib/alsa/asound.state, GOTO="alsa_restore_go", GOTO="alsa_restore_end"
+[Element Master]
+switch = ignore
+volume = ignore
 
-LABEL="alsa_restore_go"
-TEST!="/etc/alsa/state-daemon.conf",RUN+="${pkgs.alsa-utils}/bin/alsactl restore $attr{device/number}"
-TEST=="/etc/alsa/state-daemon.conf",RUN+="${pkgs.alsa-utils}/bin/alsactl nrestore $attr{device/number}"
+[Element PCM]
+switch = ignore
+volume = ignore
 
-LABEL="alsa_restore_end"
-'';
+[Element Front]
+switch = ignore
+volume = ignore
 ```
+There is an equivalent for PipeWire.
