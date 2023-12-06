@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gr4phite" <gr4phite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: accountsservice .face icons/avatars do not work out of the box on NixOS
-Date: Thu, 30 Nov 2023 07:45:20 +0000
-Message-ID: <73976.c1833257505@nixpkgs.nixlore.dev>
-In-Reply-To: <73976@nixpkgs.nixlore.dev>
-References: <73976@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mycroft-core,mycroft-gui
+Date: Wed, 06 Dec 2023 20:59:22 +0000
+Message-ID: <73769.c1843681699@nixpkgs.nixlore.dev>
+In-Reply-To: <73769@nixpkgs.nixlore.dev>
+References: <73769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73976#issuecomment-1833257505
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73769#issuecomment-1843681699
+X-GitHub-Login: gr4phite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/setting-the-user-profile-image-under-gnome/36233/1
+Any progress? The PR seems to have been abandoned.
