@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra: refactor
-Date: Wed, 08 Nov 2023 23:59:15 +0000
-Message-ID: <60664.closed.1699487955@nixpkgs.nixlore.dev>
-In-Reply-To: <60664@nixpkgs.nixlore.dev>
-References: <60664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] light: support brightness control keys
+Date: Sat, 09 Dec 2023 11:50:54 +0000
+Message-ID: <60804.r1773684574@nixpkgs.nixlore.dev>
+In-Reply-To: <60804@nixpkgs.nixlore.dev>
+References: <60804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60664
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60804#pullrequestreview-1773684574
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Looks like a useful change.
+
+Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>
