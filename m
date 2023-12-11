@@ -1,15 +1,15 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "zoechi" <zoechi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: isDir in pkgs/top-level/impure.nix always succeeds if path exists
-Date: Fri, 01 Sep 2023 13:25:48 +0000
-Message-ID: <37332.c1702747089@nixpkgs.nixlore.dev>
-In-Reply-To: <37332@nixpkgs.nixlore.dev>
-References: <37332@nixpkgs.nixlore.dev>
+Subject: Re: SSH substituter with nologin as shell should not result in serialized integer error
+Date: Mon, 11 Dec 2023 15:13:03 +0000
+Message-ID: <37287.c1850277476@nixpkgs.nixlore.dev>
+In-Reply-To: <37287@nixpkgs.nixlore.dev>
+References: <37287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37332#issuecomment-1702747089
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37287#issuecomment-1850277476
+X-GitHub-Login: zoechi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's unclear to me whether this has been fixed and regressed again since 2018, but the most recent form of this I've seen was caused by https://github.com/NixOS/nix/issues/8838 (just fixed).
+I just run into this error running `nixos-rebuild --target-host --flake .#my-host ...`
