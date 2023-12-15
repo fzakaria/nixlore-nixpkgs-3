@@ -1,15 +1,15 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome: can't edit user profile
-Date: Wed, 20 Sep 2023 08:13:03 +0000
-Message-ID: <10025.c1727199490@nixpkgs.nixlore.dev>
-In-Reply-To: <10025@nixpkgs.nixlore.dev>
-References: <10025@nixpkgs.nixlore.dev>
+Subject: Re: Installing NixOS in a container with a non-NixOS host is painful
+Date: Fri, 15 Dec 2023 13:45:30 +0000
+Message-ID: <9884.c1857906835@nixpkgs.nixlore.dev>
+In-Reply-To: <9884@nixpkgs.nixlore.dev>
+References: <9884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10025#issuecomment-1727199490
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9884#issuecomment-1857906835
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this issue still not fixed? Can anyone verify this?
+Given the age of this, I'm going to close this. If this is still an issue, please feel free to open and add more up to date context.
