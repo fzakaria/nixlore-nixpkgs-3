@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] {python{Full,Packages},pypyPackages}: move unversioned aliases to aliases.nix
-Date: Tue, 10 Oct 2023 21:05:10 +0000
-Message-ID: <77535.closed.1696971910@nixpkgs.nixlore.dev>
-In-Reply-To: <77535@nixpkgs.nixlore.dev>
-References: <77535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.caldav: unbreak now that xandikos is packaged, touchups
+Date: Sat, 16 Dec 2023 03:46:12 +0000
+Message-ID: <77493.c1858703136@nixpkgs.nixlore.dev>
+In-Reply-To: <77493@nixpkgs.nixlore.dev>
+References: <77493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77493#issuecomment-1858703136
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by #274603
