@@ -1,19 +1,21 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "Al-Ghoul" <Al-Ghoul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Keyboard backlight doesn't work
-Date: Sat, 25 Nov 2023 16:08:22 +0000
-Message-ID: <59421.c1826367418@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 08:24:39 +0000
+Message-ID: <59421.c1859760608@nixpkgs.nixlore.dev>
 In-Reply-To: <59421@nixpkgs.nixlore.dev>
 References: <59421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59421#issuecomment-1826367418
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59421#issuecomment-1859760608
+X-GitHub-Login: Al-Ghoul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @patka-123,
-
-Yes, i didn't find a way to fix that
-
-It is not a major issue, if you need to close minor issue, i could understand
+Well I've the same issue (My keyboard isn't supported) I usually turn my keyboard's backlight with Scroll Lock (on windows);
+I've had the same issue earlier with Archlinux and they had the following solution in their docs/wiki and that works on NixOS for me 
+```bash
+echo 1 > /sys/class/leds/tpacpi::kbd_backlight/brightness # For me I replaced tpacpi::kbd_backlight with input3::scrolllock
+```
+However you'll need sudo or root user for this.
+Reference: https://wiki.archlinux.org/title/keyboard_backlight
