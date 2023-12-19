@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prebuilt lxc/lxd images of nixos?
-Date: Tue, 05 Sep 2023 18:36:58 +0000
-Message-ID: <43781.closed.1693939018@nixpkgs.nixlore.dev>
-In-Reply-To: <43781@nixpkgs.nixlore.dev>
-References: <43781@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Tue, 19 Dec 2023 00:53:40 +0000
+Message-ID: <43795.c1861927208@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43781
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-1861927208
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Note: Currently static GHC 9.8.1 builds are broken due to #275304 .
