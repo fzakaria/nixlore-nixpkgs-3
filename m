@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt4 deprecation tracking issue
-Date: Mon, 04 Sep 2023 12:29:11 +0000
-Message-ID: <33248.closed.1693830551@nixpkgs.nixlore.dev>
-In-Reply-To: <33248@nixpkgs.nixlore.dev>
-References: <33248@nixpkgs.nixlore.dev>
+Subject: Re: GSettings schema of installed software not available to gsettings program or dconf-editor
+Date: Fri, 29 Dec 2023 12:49:31 +0000
+Message-ID: <33277.c1872057816@nixpkgs.nixlore.dev>
+In-Reply-To: <33277@nixpkgs.nixlore.dev>
+References: <33277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33248
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33277#issuecomment-1872057816
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gnome-extention-hanabi-on-nixos/36750/12
