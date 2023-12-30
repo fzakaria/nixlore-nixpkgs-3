@@ -1,41 +1,33 @@
-From: "asininemonkey" <asininemonkey@users.noreply.github.com>
+From: "bugQ" <bugQ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BD+ decoding library does not work
-Date: Wed, 29 Nov 2023 22:56:00 +0000
-Message-ID: <75646.c1832829819@nixpkgs.nixlore.dev>
-In-Reply-To: <75646@nixpkgs.nixlore.dev>
-References: <75646@nixpkgs.nixlore.dev>
+Subject: Re: Conflicting definitions for programs.ssh.askPassword in plasma5 and seahorse
+Date: Sat, 30 Dec 2023 02:25:59 +0000
+Message-ID: <75867.c1872430475@nixpkgs.nixlore.dev>
+In-Reply-To: <75867@nixpkgs.nixlore.dev>
+References: <75867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75646#issuecomment-1832829819
-X-GitHub-Login: asininemonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75867#issuecomment-1872430475
+X-GitHub-Login: bugQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue using the latest 23.11 beta and the following configuration:
+> For anyone reading this in Oct 2022, the correct override is now:
+> 
+> ```
+>   programs.ssh.askPassword = pkgs.lib.mkForce "${pkgs.ksshaskpass.out}/bin/ksshaskpass";
+> ```
+> 
+> (ksshaskpass was moved out of plasma5 it appears)
 
-```
-{ config, pkgs, ... }:
 
-let
-  libbluray = pkgs.libbluray.override {
-    withAACS = true;
-    withBDplus = true;
-    withJava = true;
-  };
 
-  vlc = pkgs.vlc.override { inherit libbluray; };
-in
+> Or
+> 
+> ```
+> programs.ssh.askPassword = pkgs.lib.mkForce "${pkgs.gnome.seahorse.out}/libexec/seahorse/ssh-askpass";
+> ```
 
-{ environment.systemPackages = [ vlc ] }
-```
+I'm grateful to know the latest workarounds (although `mkForce` is not necessary, because explicit options override implicit ones) but we all agree that it would be better to have a definitive solution to this problem, right ?
 
-I get the following similar errors:
-
-```
-bdj.c:795: BD-J check: Failed to load JVM library
-bdj.c:795: BD-J check: Failed to load JVM library
-[00007face4001190] libbluray demux: First play: 1, Top menu: 0
-HDMV Titles: 0, BD-J Titles: 4, Other: 4
-[00007face4001190] libbluray demux error: BD-J menus not supported. Playing without menus. BD-J support: 1, JVM found: 0, JVM usable: 0
-```
+I know @worldofpeace has already abandoned their idea of per-session settings but it is exactly what I would want for my setup and I think it has potential to be useful for other DE-specific settings as well.
