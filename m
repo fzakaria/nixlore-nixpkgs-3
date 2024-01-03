@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: open-vm-tools: Shared folders not working
-Date: Wed, 03 Jan 2024 11:10:27 +0000
-Message-ID: <46529.c1875199100@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 12:31:08 +0000
+Message-ID: <46529.c1875300242@nixpkgs.nixlore.dev>
 In-Reply-To: <46529@nixpkgs.nixlore.dev>
 References: <46529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46529#issuecomment-1875199100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46529#issuecomment-1875300242
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/how-to-setup-s3fs-mount/6283/5
+https://discourse.nixos.org/t/how-to-setup-s3fs-mount/6283/6
