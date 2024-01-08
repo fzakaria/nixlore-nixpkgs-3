@@ -1,15 +1,17 @@
-From: "agraven" <agraven@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE / KOrganizer Dependencies Missing
-Date: Mon, 27 Nov 2023 19:37:16 +0000
-Message-ID: <38887.c1828482669@nixpkgs.nixlore.dev>
-In-Reply-To: <38887@nixpkgs.nixlore.dev>
-References: <38887@nixpkgs.nixlore.dev>
+Subject: Re: nix-env uses a ton of memory
+Date: Mon, 08 Jan 2024 14:26:42 +0000
+Message-ID: <38635.c1881114665@nixpkgs.nixlore.dev>
+In-Reply-To: <38635@nixpkgs.nixlore.dev>
+References: <38635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38887#issuecomment-1828482669
-X-GitHub-Login: agraven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38635#issuecomment-1881114665
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing seems to be missing, trying to run the import wizard via Tools > Import from another mail client… gives an error message pop up saying "Could not start the import wizard. Please make sure you have ImportWizard properly installed."
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/reduce-nix-env-u-memory-usage/37954/2
