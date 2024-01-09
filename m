@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "YarekTyshchenko" <YarekTyshchenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-vm-tools: Shared folders not working
-Date: Wed, 03 Jan 2024 12:31:08 +0000
-Message-ID: <46529.c1875300242@nixpkgs.nixlore.dev>
-In-Reply-To: <46529@nixpkgs.nixlore.dev>
-References: <46529@nixpkgs.nixlore.dev>
+Subject: Re: Provide builder or tool for Electron
+Date: Tue, 09 Jan 2024 11:11:06 +0000
+Message-ID: <46382.c1882874840@nixpkgs.nixlore.dev>
+In-Reply-To: <46382@nixpkgs.nixlore.dev>
+References: <46382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46529#issuecomment-1875300242
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46382#issuecomment-1882874840
+X-GitHub-Login: YarekTyshchenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-setup-s3fs-mount/6283/6
+Ouch, atom got deprecated and removed
