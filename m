@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factor-lang: 0.97 -> 0.98
-Date: Sat, 06 Jan 2024 17:53:24 +0000
-Message-ID: <48727.c1879767566@nixpkgs.nixlore.dev>
-In-Reply-To: <48727@nixpkgs.nixlore.dev>
-References: <48727@nixpkgs.nixlore.dev>
+Subject: Re: cups pppd file contains invalid path to samsung printer driver after garbage collection
+Date: Wed, 10 Jan 2024 05:43:38 +0000
+Message-ID: <48701.c1884227840@nixpkgs.nixlore.dev>
+In-Reply-To: <48701@nixpkgs.nixlore.dev>
+References: <48701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48727#issuecomment-1879767566
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48701#issuecomment-1884227840
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I think I ran into this problem but finding this issue I realized splix works too so thanks.
 
-https://discourse.nixos.org/t/factor-language-factor-lang-on-nixos/37246/4
+CUPS was looking for an inexistent /nix/store/i8mnndh4qxc97yy9ykkl6jpz6lvrplqx-samsung-UnifiedLinuxDriver-4.01.17/lib/cups/filter/pstospl
+
+ Problem seems to be /etc/cups/ppd/ML-2160-Series.ppd containing a line `*cupsFilter:  "application/vnd.cups-postscript 0 /nix/store/i8mnndh4qxc97yy9ykkl6jpz6lvrplqx-samsung-UnifiedLinuxDriver-4.01.17/lib/cups/filter/pstospl"`. I tried editing the file to troubleshoot and restated CUPS again and printing succeeded and the file was overwritten with the correct cupsFilter value.
+
+Rebooting without touching this file had not fixed the problem. Is there some logic in nix CUPS that knows when to rebuild that file?
