@@ -1,15 +1,15 @@
-From: "griff" <griff@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/dovecot: More sieve options and precompiling of scripts
-Date: Thu, 02 Nov 2023 10:42:58 +0000
-Message-ID: <35536.c1790486426@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2024 19:24:50 +0000
+Message-ID: <35536.c1889833280@nixpkgs.nixlore.dev>
 In-Reply-To: <35536@nixpkgs.nixlore.dev>
 References: <35536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536#issuecomment-1790486426
-X-GitHub-Login: griff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536#issuecomment-1889833280
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius this has been ready to merge for years so I wasn't that motivated to rebase it again and again. In the meantime the patch to pigeonhole has been rejected so I also needed to move the 2 line patch into nixpkgs.
+Apologies for the delay, I missed your message… @2xsaiko became maintainer of that module, can I let you shepherd this PR and give me the go for a merge?
