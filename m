@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "brianfabre" <brianfabre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Properly deprecate types.string
-Date: Thu, 14 Dec 2023 11:40:11 +0000
-Message-ID: <66346.c1855691258@nixpkgs.nixlore.dev>
-In-Reply-To: <66346@nixpkgs.nixlore.dev>
-References: <66346@nixpkgs.nixlore.dev>
+Subject: Re: swapDevices.*.encrypted doesn't work
+Date: Mon, 15 Jan 2024 18:34:43 +0000
+Message-ID: <66406.c1892627804@nixpkgs.nixlore.dev>
+In-Reply-To: <66406@nixpkgs.nixlore.dev>
+References: <66406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66346#issuecomment-1855691258
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66406#issuecomment-1892627804
+X-GitHub-Login: brianfabre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://nixos.wiki/wiki/Declaration
+> I have the same problem as the original issue. (using nixos-unstable) it seems that the luks device is not getting unlocked automatically at boot. So in stage 2 nixos is waiting for the swap device to get online and it will eventually boot without the swap partition.
 
-Everyone can edit their, including you. I fixed it now.
+I'm having the same issue as well.  I just disabled my swap until I figure out how to fix it.
