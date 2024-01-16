@@ -1,15 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bazel fails to execute in a project containing a .bazelversion file
-Date: Tue, 02 Jan 2024 08:23:34 +0000
-Message-ID: <80950.closed.1704183814@nixpkgs.nixlore.dev>
-In-Reply-To: <80950@nixpkgs.nixlore.dev>
-References: <80950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gtk: init
+Date: Tue, 16 Jan 2024 04:37:11 +0000
+Message-ID: <80865.c1893058520@nixpkgs.nixlore.dev>
+In-Reply-To: <80865@nixpkgs.nixlore.dev>
+References: <80865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80950
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80865#issuecomment-1893058520
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I might try to pick this up and make a new pr could be useful. If anyone has any concerns to raise about a new pr lmk.
