@@ -1,15 +1,15 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide options for storing secrets outside the Nix store
-Date: Tue, 12 Dec 2023 11:16:29 +0000
-Message-ID: <24288.c1851836999@nixpkgs.nixlore.dev>
-In-Reply-To: <24288@nixpkgs.nixlore.dev>
-References: <24288@nixpkgs.nixlore.dev>
+Subject: Re: Disabling pulseaudio headphone mic boost
+Date: Thu, 18 Jan 2024 06:36:29 +0000
+Message-ID: <24184.c1897887681@nixpkgs.nixlore.dev>
+In-Reply-To: <24184@nixpkgs.nixlore.dev>
+References: <24184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24288#issuecomment-1851836999
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24184#issuecomment-1897887681
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone edit the issue? @basvandijk maybe :)
+Haven't verified, but will go ahead and close this trusting the comment that it's been fixed upstream in the kernel.
