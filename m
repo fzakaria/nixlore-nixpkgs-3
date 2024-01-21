@@ -1,17 +1,17 @@
-From: "zoechi" <zoechi@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative printer configuration fails if printer unavailable
-Date: Fri, 17 Nov 2023 19:23:09 +0000
-Message-ID: <78535.c1816963102@nixpkgs.nixlore.dev>
-In-Reply-To: <78535@nixpkgs.nixlore.dev>
-References: <78535@nixpkgs.nixlore.dev>
+Subject: Re: package request: Peergos
+Date: Sun, 21 Jan 2024 01:08:46 +0000
+Message-ID: <78362.c1902467911@nixpkgs.nixlore.dev>
+In-Reply-To: <78362@nixpkgs.nixlore.dev>
+References: <78362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78535#issuecomment-1816963102
-X-GitHub-Login: zoechi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78362#issuecomment-1902467911
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it failed even when the printer was available.
+I've a working package of peergos. after some testing i've experienced it a little buggy, so i don't want to push it into release. Let's see what i can do as it's my first package.
 
-With just avahi (without `hardware.printers.ensurePrinters`) the printer was found and working as IPP everywhere (Canon MG3600 series over WiFi).
+The example bug: after i've created task, clicking "tasks" from left menu forces me to create new task. However thecreated task is visible in my drive.
