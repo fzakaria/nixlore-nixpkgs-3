@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "elbaro" <elbaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reduce redundant ways to inspect the platforms
-Date: Sun, 07 Jan 2024 13:43:51 +0000
-Message-ID: <27069.c1880063974@nixpkgs.nixlore.dev>
-In-Reply-To: <27069@nixpkgs.nixlore.dev>
-References: <27069@nixpkgs.nixlore.dev>
+Subject: Re: Add release test for installing NixOS without internet connection
+Date: Sun, 21 Jan 2024 17:01:59 +0000
+Message-ID: <27255.c1902696168@nixpkgs.nixlore.dev>
+In-Reply-To: <27255@nixpkgs.nixlore.dev>
+References: <27255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27069#issuecomment-1880063974
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27255#issuecomment-1902696168
+X-GitHub-Login: elbaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+![image](https://github.com/NixOS/nixpkgs/assets/1851290/7b626ab4-9f3e-417b-b408-5004f39ff793)
 
-https://discourse.nixos.org/t/stdenv-isdarwin-stdenv-isaarch64-vs-aarch64-darwin/37922/1
+Can't install without internet in 2024.
+`nixos-gnome-23.11.3326.d2003f2223cb-x86_64-linux.iso` is already 2.5GB. It should contain the all required packages. A graphical Debian 12 net-installer iso is 659MB.
