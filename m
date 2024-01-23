@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Split boost into multiple packages
-Date: Mon, 27 Nov 2023 16:08:54 +0000
-Message-ID: <45462.c1828144255@nixpkgs.nixlore.dev>
-In-Reply-To: <45462@nixpkgs.nixlore.dev>
-References: <45462@nixpkgs.nixlore.dev>
+Subject: Re: VLC segfaults on opening of a file
+Date: Tue, 23 Jan 2024 09:56:24 +0000
+Message-ID: <45508.c1905690288@nixpkgs.nixlore.dev>
+In-Reply-To: <45508@nixpkgs.nixlore.dev>
+References: <45508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45462#issuecomment-1828144255
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45508#issuecomment-1905690288
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2023-11-27-nix-team-meeting-minutes-107/36112/1
+Closing this as the issue is very stale and this was likely a specific configuration issue.
