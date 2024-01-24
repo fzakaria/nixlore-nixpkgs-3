@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild switch --upgrade` over ssh may put system into an unusable state
-Date: Mon, 02 Oct 2023 12:02:10 +0000
-Message-ID: <39118.c1742889208@nixpkgs.nixlore.dev>
-In-Reply-To: <39118@nixpkgs.nixlore.dev>
-References: <39118@nixpkgs.nixlore.dev>
+Subject: Re: Support user-data in minimal ISO image (Was: Add cloud-init service to minimal ISO)
+Date: Wed, 24 Jan 2024 18:48:53 +0000
+Message-ID: <39076.c1908725885@nixpkgs.nixlore.dev>
+In-Reply-To: <39076@nixpkgs.nixlore.dev>
+References: <39076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39118#issuecomment-1742889208
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-1908725885
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened a PR to fix this issue: https://github.com/NixOS/nixpkgs/pull/258571.
-
-Would be nice to have some reviews there.
+Some form of `cloud-init` support (doesn't have to be in minimal image) would allow fast/easy creation of NixOS instances with [Lima](https://lima-vm.io), see: https://github.com/lima-vm/lima/discussions/430
