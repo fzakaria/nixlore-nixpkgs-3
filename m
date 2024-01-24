@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cantarell-fonts build broken (GNOME 3 dependency)
-Date: Mon, 13 Nov 2023 22:54:34 +0000
-Message-ID: <50855.closed.1699916074@nixpkgs.nixlore.dev>
-In-Reply-To: <50855@nixpkgs.nixlore.dev>
-References: <50855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gettext: remove cross suffix from envHook
+Date: Wed, 24 Jan 2024 18:21:18 +0000
+Message-ID: <50881.c1908685628@nixpkgs.nixlore.dev>
+In-Reply-To: <50881@nixpkgs.nixlore.dev>
+References: <50881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50855
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50881#issuecomment-1908685628
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/use-buildinputs-or-nativebuildinputs-for-nix-shell/8464/2
