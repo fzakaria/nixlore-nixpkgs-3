@@ -1,15 +1,15 @@
-From: "rosefromthedead" <rosefromthedead@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Maildir option not taken into account in postfix
-Date: Fri, 04 Aug 2023 17:37:51 +0000
-Message-ID: <27689.c1665964497@nixpkgs.nixlore.dev>
-In-Reply-To: <27689@nixpkgs.nixlore.dev>
-References: <27689@nixpkgs.nixlore.dev>
+Subject: Re: KDE: Cannot print test page from System Settings
+Date: Wed, 24 Jan 2024 14:46:02 +0000
+Message-ID: <27819.c1908276727@nixpkgs.nixlore.dev>
+In-Reply-To: <27819@nixpkgs.nixlore.dev>
+References: <27819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27689#issuecomment-1665964497
-X-GitHub-Login: rosefromthedead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27819#issuecomment-1908276727
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Err, extraConfig was undeprecated, and my use case was fulfilled already anyway. I guess this should be closed.
+Is this still relevant ?
