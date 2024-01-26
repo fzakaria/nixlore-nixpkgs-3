@@ -1,18 +1,17 @@
-From: "relief-melone" <relief-melone@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker: fails because no /var/run/docker.sock
-Date: Wed, 18 Oct 2023 22:22:35 +0000
-Message-ID: <6616.c1769493530@nixpkgs.nixlore.dev>
-In-Reply-To: <6616@nixpkgs.nixlore.dev>
-References: <6616@nixpkgs.nixlore.dev>
+Subject: Re: alsa-lib looking for plugin .so in the wong derivation
+Date: Fri, 26 Jan 2024 20:09:19 +0000
+Message-ID: <6860.c1912628396@nixpkgs.nixlore.dev>
+In-Reply-To: <6860@nixpkgs.nixlore.dev>
+References: <6860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6616#issuecomment-1769493530
-X-GitHub-Login: relief-melone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6860#issuecomment-1912628396
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While usually signing off is enough in my case I had to restart nixos after adding me to the docker group again with
-```nix
-users.users.<username>.extraGroups = [ "docker" ];
-```
+> An aggregate package seems to be a viable solution
+
+I implemented the aggregate package approach (https://github.com/NixOS/nixpkgs/pull/277180) and appreciate your thoughts on it.
