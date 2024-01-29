@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Saturn745" <Saturn745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Replace overridePythonAttrs with overrideArgs, add for Rust and Go as well
-Date: Tue, 19 Dec 2023 15:40:39 +0000
-Message-ID: <46842.c1863003842@nixpkgs.nixlore.dev>
-In-Reply-To: <46842@nixpkgs.nixlore.dev>
-References: <46842@nixpkgs.nixlore.dev>
+Subject: Re: Container forwardPorts get filtered
+Date: Mon, 29 Jan 2024 03:49:28 +0000
+Message-ID: <46975.c1913914107@nixpkgs.nixlore.dev>
+In-Reply-To: <46975@nixpkgs.nixlore.dev>
+References: <46975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46842#issuecomment-1863003842
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46975#issuecomment-1913914107
+X-GitHub-Login: Saturn745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be closed, right? Since it uh pretty stale
+Having the same issue. Any fixes?
