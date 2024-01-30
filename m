@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "masaeedu" <masaeedu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libGL not working on non-NixOS (without setting up)
-Date: Fri, 19 Jan 2024 08:19:43 +0000
-Message-ID: <9415.c1899956784@nixpkgs.nixlore.dev>
-In-Reply-To: <9415@nixpkgs.nixlore.dev>
-References: <9415@nixpkgs.nixlore.dev>
+Subject: Re: System switching overwrites user-set autorepeat
+Date: Tue, 30 Jan 2024 21:38:22 +0000
+Message-ID: <9364.c1917938449@nixpkgs.nixlore.dev>
+In-Reply-To: <9364@nixpkgs.nixlore.dev>
+References: <9364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-1899956784
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9364#issuecomment-1917938449
+X-GitHub-Login: masaeedu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We get issues even with glibc on NixOS, as it's only compatible in a single way (upgrading, not downgrading).  Other C libraries are even worse, e.g. libwayland IIRC.
+This isn't actually fixed (even with #19143), would you mind just leaving this issue open @Profpatsch?
