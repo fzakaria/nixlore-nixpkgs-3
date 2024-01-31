@@ -1,19 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot enable GeoIP2 within Matomo
-Date: Sat, 25 Nov 2023 08:14:44 +0000
-Message-ID: <64759.c1826251100@nixpkgs.nixlore.dev>
-In-Reply-To: <64759@nixpkgs.nixlore.dev>
-References: <64759@nixpkgs.nixlore.dev>
+Subject: Re: `ghc` does not support Unicode, reports locale encoding ASCII.
+Date: Wed, 31 Jan 2024 23:34:13 +0000
+Message-ID: <64603.c1920177664@nixpkgs.nixlore.dev>
+In-Reply-To: <64603@nixpkgs.nixlore.dev>
+References: <64603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64759#issuecomment-1826251100
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64603#issuecomment-1920177664
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @joseph-long :wave:
-
-Is this still an issue or has this been resolved by now? Based on reading [this commit](https://github.com/NixOS/nixpkgs/commit/7852ea15964f685bd73eaa7e11279668ec5c0d40) it should now work. If it is now working, would you be able to resolve this issue?
-
-(I'm going through issues marked as stale to see what can be resolved. If this is still an issue that you experience, then don't mind me.)
+FYI: I think one can make the program locale independent by calling `setLocaleEncoding utf8`. (compare https://hackage.haskell.org/package/base-4.19.0.0/docs/GHC-IO-Encoding.html#v:setLocaleEncoding)
