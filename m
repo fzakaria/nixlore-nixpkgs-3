@@ -1,17 +1,17 @@
-From: "StratumWare" <StratumWare@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: programs.gnupg.agent.enable = true generates warnings when .gnupg does not exist
-Date: Sat, 19 Aug 2023 17:06:47 +0000
-Message-ID: <29331.c1685052451@nixpkgs.nixlore.dev>
-In-Reply-To: <29331@nixpkgs.nixlore.dev>
-References: <29331@nixpkgs.nixlore.dev>
+Subject: Re: Aspell returns an empty dictionary list
+Date: Sat, 03 Feb 2024 20:50:31 +0000
+Message-ID: <29492.c1925452207@nixpkgs.nixlore.dev>
+In-Reply-To: <29492@nixpkgs.nixlore.dev>
+References: <29492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29331#issuecomment-1685052451
-X-GitHub-Login: StratumWare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29492#issuecomment-1925452207
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this same error when trying to install Indy deb packages on 22.04:
-```sudo gpg --no-default-keyring --keyring /etc/apt/keyrings/indy.gpg --keyserver keyserver.ubuntu.com --recv-keys CE7709D068DB5E88```
-Solved with the obvious workaround, just by creating the directory.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/aspell-dictionaries-are-not-available-to-enchant/39254/1
