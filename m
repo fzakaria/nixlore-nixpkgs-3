@@ -1,15 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Azure version of NixOS blob
-Date: Tue, 07 Nov 2023 02:08:30 +0000
-Message-ID: <36262.c1797165029@nixpkgs.nixlore.dev>
-In-Reply-To: <36262@nixpkgs.nixlore.dev>
-References: <36262@nixpkgs.nixlore.dev>
+Subject: Re: Report undeclared gio-unix-2.0 upstream
+Date: Sun, 04 Feb 2024 12:48:44 +0000
+Message-ID: <36468.c1925737571@nixpkgs.nixlore.dev>
+In-Reply-To: <36468@nixpkgs.nixlore.dev>
+References: <36468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36262#issuecomment-1797165029
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36468#issuecomment-1925737571
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi again @colemickens, I'd like to push forward an official NixOS image for gen 1 and 2 virtual machines, would you mind telling me what you'd believe would be requirements for that ? I need to package the [Linux Azure Agent](https://github.com/Azure/WALinuxAgent) in Nixpkgs first of all and I guess make sure it works properly on images running on Azure ?
+I submitted a patch upstream for [`pkgs/applications/window-managers/phosh/default.nix`](https://github.com/NixOS/nixpkgs/blob/4ec0020e841be6f186b712fd90e4cad5c40712e1/pkgs/applications/window-managers/phosh/default.nix#L96-L97): https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1363
