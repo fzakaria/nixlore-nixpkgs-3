@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: alsa-lib looking for plugin .so in the wong derivation
-Date: Thu, 01 Feb 2024 00:02:27 +0000
-Message-ID: <6860.closed.1706745747@nixpkgs.nixlore.dev>
-In-Reply-To: <6860@nixpkgs.nixlore.dev>
-References: <6860@nixpkgs.nixlore.dev>
+Subject: Re: document locale issues
+Date: Tue, 06 Feb 2024 22:58:40 +0000
+Message-ID: <6878.c1930910658@nixpkgs.nixlore.dev>
+In-Reply-To: <6878@nixpkgs.nixlore.dev>
+References: <6878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6860
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6878#issuecomment-1930910658
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there a reason that there isn't a default path to a locale archive in the nix store for when the LOCALE_ARCHIVE env var is unset?
