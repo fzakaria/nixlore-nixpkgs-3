@@ -1,27 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "jasonwalks" <jasonwalks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitk does not run
-Date: Fri, 24 Nov 2023 00:32:22 +0000
-Message-ID: <86003.c1825021479@nixpkgs.nixlore.dev>
-In-Reply-To: <86003@nixpkgs.nixlore.dev>
-References: <86003@nixpkgs.nixlore.dev>
+Subject: Re: MIME-type association: Calibre regularly makes itself the default application
+Date: Thu, 08 Feb 2024 08:49:18 +0000
+Message-ID: <85587.c1933611050@nixpkgs.nixlore.dev>
+In-Reply-To: <85587@nixpkgs.nixlore.dev>
+References: <85587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86003#issuecomment-1825021479
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85587#issuecomment-1933611050
+X-GitHub-Login: jasonwalks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tracked this down a bit further.
-
-This issue is entirely unrelated to gitk. Already pure Tk has this issue. You can reproduce as follows:
-
-```
-$ nix-shell -p tk
-[nix-shell:~]$ echo "*font: xft:Bitstream Vera Sans Mono" | xrdb -merge
-[nix-shell:~]$ wish
-% button .a
-expected integer but got "Vera"
-```
-
-If you configure a font name without spaces, the bug does not surface.
+Archcraft Openbox with Rofi as launcher. After installing Calibre (flatpak), this very same problem is bothering the nerves out of me.
