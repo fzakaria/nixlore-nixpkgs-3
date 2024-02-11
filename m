@@ -1,17 +1,17 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libclang doesn't respect NIX_CFLAGS_COMPILE
-Date: Mon, 12 Dec 2022 01:38:03 +0000
-Message-ID: <43366.c1345748915@nixpkgs.nixlore.dev>
-In-Reply-To: <43366@nixpkgs.nixlore.dev>
-References: <43366@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate packageOverrides?
+Date: Sun, 11 Feb 2024 06:29:35 +0000
+Message-ID: <43266.c1937447939@nixpkgs.nixlore.dev>
+In-Reply-To: <43266@nixpkgs.nixlore.dev>
+References: <43266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43366#issuecomment-1345748915
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43266#issuecomment-1937447939
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running into this in my attempt to package the Kotlin/Native compiler, which uses both the clang wrapper and libclang, obviously blowing up when libclang is invoked.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Was the plan to introduce patches to emulate the cc-wrapper behavior in libclang itself? Or some kind of LD_PRELOAD hijacking for the entry points, such as `clang_parseTranslationUnit` and friends?
+https://discourse.nixos.org/t/how-is-fixed-point-used-for-overriding-nixpkgs-packages/35476/4
