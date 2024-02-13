@@ -1,19 +1,17 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "CamoCatX" <CamoCatX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Have git ask password in the terminal as the default option.
-Date: Tue, 30 Jan 2024 21:58:27 +0000
-Message-ID: <24311.c1917964752@nixpkgs.nixlore.dev>
-In-Reply-To: <24311@nixpkgs.nixlore.dev>
-References: <24311@nixpkgs.nixlore.dev>
+Subject: Re: Can I replace systemd with OpenRC or runit on NixOS?
+Date: Tue, 13 Feb 2024 02:08:28 +0000
+Message-ID: <24346.c1940236176@nixpkgs.nixlore.dev>
+In-Reply-To: <24346@nixpkgs.nixlore.dev>
+References: <24346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24311#issuecomment-1917964752
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24346#issuecomment-1940236176
+X-GitHub-Login: CamoCatX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > * Git is misusing `SSH_ASKPASS`, which is the root of our problem.
-> 
-> If this is true @DerickEddington, perhaps we should simply report this upstream to Git?
+@crocket mentioned gentoo, and I know this is an old issue, but it might be worth looking at this overlay:
 
-I think reporting upstream to Git could be a good idea.
+https://github.com/trofi/nix-guix-gentoo
