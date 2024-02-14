@@ -1,15 +1,17 @@
-From: "vishnu-prasad-kurupath" <vishnu-prasad-kurupath@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphical applications do not use Ubuntu's gtk theme correctly
-Date: Tue, 26 Dec 2023 18:32:48 +0000
-Message-ID: <24006.c1869708291@nixpkgs.nixlore.dev>
-In-Reply-To: <24006@nixpkgs.nixlore.dev>
-References: <24006@nixpkgs.nixlore.dev>
+Subject: Re: When /boot is full, system rebuilds fail
+Date: Wed, 14 Feb 2024 14:17:33 +0000
+Message-ID: <23926.c1943871536@nixpkgs.nixlore.dev>
+In-Reply-To: <23926@nixpkgs.nixlore.dev>
+References: <23926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24006#issuecomment-1869708291
-X-GitHub-Login: vishnu-prasad-kurupath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23926#issuecomment-1943871536
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue with tidal-hifi and flameshot on debian. Any help would be appreciated !!
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-can-i-clean-up-boot-without-a-reboot/39778/2
