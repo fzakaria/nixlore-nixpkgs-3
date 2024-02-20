@@ -1,34 +1,19 @@
-From: "demsking" <demsking@users.noreply.github.com>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: flutter
-Date: Wed, 09 Aug 2023 06:28:06 +0000
-Message-ID: <36759.c1670746711@nixpkgs.nixlore.dev>
-In-Reply-To: <36759@nixpkgs.nixlore.dev>
-References: <36759@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage does not work with private/ssh dependencies
+Date: Tue, 20 Feb 2024 22:49:24 +0000
+Message-ID: <37010.c1955248718@nixpkgs.nixlore.dev>
+In-Reply-To: <37010@nixpkgs.nixlore.dev>
+References: <37010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36759#issuecomment-1670746711
-X-GitHub-Login: demsking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37010#issuecomment-1955248718
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @colinramsay turning your config into a flake, I am able to build template project - but when running it I get blank window and this warning:
-> 
-> ```
-> ** (experiments:78658): WARNING **: 13:17:01.479: Failed to start Flutter renderer: No available configurations for the given pixel format
-> ```
+Just chiming in to say we just ran into this too.
 
-@colinramsay  I have the same issue on Ubuntu 23.04 with Nix 2.15.0
+Having some option to opt-in to the impurity of forwarding SSH agent to the Nix sandbox (https://github.com/NixOS/nix/issues/1256) sounds like a decent solution?
 
-```sh
-flutter run --device-id linux --hot --debug
-Launching lib/main.dart on Linux in debug mode...
-Building Linux application...                                   
-
-(oremi:994249): Gtk-WARNING **: 08:24:02.827: Locale not supported by C library.
-        Using the fallback 'C' locale.
-
-** (oremi:994249): WARNING **: 08:24:02.927: Failed to start Flutter renderer: No available configurations for the given pixel format
-```
-
-Is there a way to fix this?
+If anyone has any other workarounds for this (like overriding the `buildRustPackage` derivation or something somehow) that'd be much appreciated :pray:
