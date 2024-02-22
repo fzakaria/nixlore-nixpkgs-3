@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "danielgafni" <danielgafni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild does not apply UID/GID change when mutableUsers = false
-Date: Tue, 16 Jan 2024 07:26:42 +0000
-Message-ID: <12170.c1893195417@nixpkgs.nixlore.dev>
-In-Reply-To: <12170@nixpkgs.nixlore.dev>
-References: <12170@nixpkgs.nixlore.dev>
+Subject: Re: idea-ultimate: idea fails to start when hidpi mode is enabled
+Date: Thu, 22 Feb 2024 11:36:44 +0000
+Message-ID: <12228.c1959269089@nixpkgs.nixlore.dev>
+In-Reply-To: <12228@nixpkgs.nixlore.dev>
+References: <12228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12170#issuecomment-1893195417
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12228#issuecomment-1959269089
+X-GitHub-Login: danielgafni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hey @datakurre ! 
 
-https://discourse.nixos.org/t/set-default-user-in-wsl2-nixos-distro/38328/3
+Sorry for necro posting, but it seems like the issue is still present, or at least hidpi doesn't work well out of the box. 
+
+Is there any specific NixOS configuration code required to make it work in e.g. PyCharm? 
+
+To be clear, the IDE does not crash, but has blurry text.
