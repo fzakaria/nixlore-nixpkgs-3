@@ -1,18 +1,15 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: nix.binaryCachePublicKeys isn't validated
-Date: Thu, 18 Jan 2024 02:49:56 +0000
-Message-ID: <38909.c1897685687@nixpkgs.nixlore.dev>
-In-Reply-To: <38909@nixpkgs.nixlore.dev>
-References: <38909@nixpkgs.nixlore.dev>
+Subject: Re: nix-env uses a ton of memory
+Date: Fri, 23 Feb 2024 22:35:45 +0000
+Message-ID: <38635.c1962090411@nixpkgs.nixlore.dev>
+In-Reply-To: <38635@nixpkgs.nixlore.dev>
+References: <38635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38909#issuecomment-1897685687
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38635#issuecomment-1962090411
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bit of a necropost, but as per https://github.com/NixOS/nixpkgs/issues/20542, you can use `--option substitute false` to override this on a per-command basis. I do agree that cache keys should probably be verified on build though.
-
-**Edit:** you can avoid rebuilding every single binary by overriding the public key with a good one:
-`--option trusted-public-keys 'cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY='`
+I'm also hitting this issue with nix-review, that uses nix-env under the hood… 11Gb of RAM used for a really basic package, even before compilation starts. Is there any alternative here or plans to fix this?
