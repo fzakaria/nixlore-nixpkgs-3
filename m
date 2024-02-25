@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Aspell returns an empty dictionary list
-Date: Sat, 03 Feb 2024 20:50:31 +0000
-Message-ID: <29492.c1925452207@nixpkgs.nixlore.dev>
-In-Reply-To: <29492@nixpkgs.nixlore.dev>
-References: <29492@nixpkgs.nixlore.dev>
+Subject: Re: python-trollius status
+Date: Sun, 25 Feb 2024 22:03:12 +0000
+Message-ID: <29208.c1963075848@nixpkgs.nixlore.dev>
+In-Reply-To: <29208@nixpkgs.nixlore.dev>
+References: <29208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29492#issuecomment-1925452207
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29208#issuecomment-1963075848
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/aspell-dictionaries-are-not-available-to-enchant/39254/1
+Trollius has been removed from nixpkgs for some time now, so I'll close this issue.
