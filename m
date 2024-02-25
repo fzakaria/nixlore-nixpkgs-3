@@ -1,15 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plymouth does not show password prompt with encrypted root
-Date: Fri, 09 Feb 2024 18:29:30 +0000
-Message-ID: <26722.c1936412762@nixpkgs.nixlore.dev>
-In-Reply-To: <26722@nixpkgs.nixlore.dev>
-References: <26722@nixpkgs.nixlore.dev>
+Subject: Re: doc: Add TODO element
+Date: Sun, 25 Feb 2024 21:53:16 +0000
+Message-ID: <26833.c1963073371@nixpkgs.nixlore.dev>
+In-Reply-To: <26833@nixpkgs.nixlore.dev>
+References: <26833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26722#issuecomment-1936412762
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26833#issuecomment-1963073371
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@WillPower3309 I'm not exactly sure why that happens, but it's a red herring. I see that on my system (during stage 2) and plymouth's password prompt works fine (even for passwords in stage 2)
+Hello @Ericson2314 :wave: 
+
+Is this still something you'd want or can this be closed by now?
+
+(I'm going through old issues to see what can be triaged. If this is still something you'd want then don't mind me.)
