@@ -1,12 +1,12 @@
 From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: remove node packages
-Date: Sun, 25 Feb 2024 21:22:32 +0000
-Message-ID: <14532.c1963065607@nixpkgs.nixlore.dev>
-In-Reply-To: <14532@nixpkgs.nixlore.dev>
-References: <14532@nixpkgs.nixlore.dev>
+Subject: Re: Printer driver for Canon MG5650 missing
+Date: Sun, 25 Feb 2024 21:24:35 +0000
+Message-ID: <14214.c1963066120@nixpkgs.nixlore.dev>
+In-Reply-To: <14214@nixpkgs.nixlore.dev>
+References: <14214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14532#issuecomment-1963065607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14214#issuecomment-1963066120
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
