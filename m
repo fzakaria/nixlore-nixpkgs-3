@@ -1,17 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-nspawn does not work with debootstrap created systems
-Date: Wed, 31 Jan 2024 13:14:44 +0000
-Message-ID: <20116.c1919082449@nixpkgs.nixlore.dev>
-In-Reply-To: <20116@nixpkgs.nixlore.dev>
-References: <20116@nixpkgs.nixlore.dev>
+Subject: Re: quvi: can't find binary module 'socket.core' from luasockets
+Date: Sun, 25 Feb 2024 21:36:34 +0000
+Message-ID: <20268.c1963069114@nixpkgs.nixlore.dev>
+In-Reply-To: <20268@nixpkgs.nixlore.dev>
+References: <20268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20116#issuecomment-1919082449
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20268#issuecomment-1963069114
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update January 2024: Still present, still works.
-
-But I'm wondering where this issue is most appropriately fixed. Perhaps in systemd's core/main.c?
+Quvi is no longer available in nixpkgs so I'm closing this issue.
