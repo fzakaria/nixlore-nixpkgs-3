@@ -1,36 +1,19 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLD linker does not have required nixpkgs wrapper script and flags
-Date: Mon, 05 Feb 2024 15:26:15 +0000
-Message-ID: <24744.c1927254475@nixpkgs.nixlore.dev>
-In-Reply-To: <24744@nixpkgs.nixlore.dev>
-References: <24744@nixpkgs.nixlore.dev>
+Subject: Re: Polkit working incorrectly, always asks for password
+Date: Sun, 25 Feb 2024 21:45:02 +0000
+Message-ID: <25052.c1963071393@nixpkgs.nixlore.dev>
+In-Reply-To: <25052@nixpkgs.nixlore.dev>
+References: <25052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24744#issuecomment-1927254475
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25052#issuecomment-1963071393
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used the following to make `lld` work:
+Hello @johnramsden :wave: 
 
-```nix
+I'm wondering if you are still experiencing this issue. If you think it has been resolved by now would you be able to close this issue?
 
- # Define settings
-  # Toolchain.
-  gccVersion = "13";
-  gccPkg = pkgs."gcc${gccVersion}";
-
-  llvmVersion = "17";
-  llvmPkgs = pkgs."llvmPackages_${llvmVersion}";
-
-  clangStdEnv = pkgs.stdenvAdapters.overrideCC llvmPkgs.stdenv (
-    llvmPkgs.clang.override {
-      bintools = llvmPkgs.bintools;
-      gccForLibs = gccPkg.cc; # This is the unwrapped gcc.
-    }
-  ); 
-  
-
-  clangStdEnv.mkDerivation( ... )
-```
+(I'm going through issues marked as stale to see what can be triaged. If this issue still exists then don't mind me)
