@@ -1,15 +1,15 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "cherouvim" <cherouvim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When a local kernel build is needed, there needs to be a way to only build modules that are actually used.
-Date: Fri, 12 Jan 2024 19:53:47 +0000
-Message-ID: <17949.c1889869378@nixpkgs.nixlore.dev>
-In-Reply-To: <17949@nixpkgs.nixlore.dev>
-References: <17949@nixpkgs.nixlore.dev>
+Subject: Re: Running pkexec without a graphical agent fails even with falling back onto pkttyagent - polkit-agent-helper-1: error response to PolicyKit daemon: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: No session for cookie
+Date: Mon, 26 Feb 2024 08:22:42 +0000
+Message-ID: <18012.c1963555628@nixpkgs.nixlore.dev>
+In-Reply-To: <18012@nixpkgs.nixlore.dev>
+References: <18012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17949#issuecomment-1889869378
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-1963555628
+X-GitHub-Login: cherouvim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any progress on this? I need a kernel patch because of my hardware, and building all the modules I am not going to use is not fun...
+@EstalillaJ I cannot thank you enough for your comment at https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-335350903
