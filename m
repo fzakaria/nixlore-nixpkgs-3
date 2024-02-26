@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP grpc: fix static musl build
-Date: Fri, 10 Nov 2023 17:35:45 +0000
-Message-ID: <76877.closed.1699637745@nixpkgs.nixlore.dev>
-In-Reply-To: <76877@nixpkgs.nixlore.dev>
-References: <76877@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: `steamlink`
+Date: Mon, 26 Feb 2024 01:38:19 +0000
+Message-ID: <77026.c1963171457@nixpkgs.nixlore.dev>
+In-Reply-To: <77026@nixpkgs.nixlore.dev>
+References: <77026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76877
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77026#issuecomment-1963171457
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I tried to package steamlink before and because of the qt patches I don't it is feasable to build it from source for us.
+
+Were you able to patch the binary version from a tarball either? I couldn't.
