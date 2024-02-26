@@ -1,17 +1,19 @@
-From: "brianfabre" <brianfabre@users.noreply.github.com>
+From: "JosephLucas" <JosephLucas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: swapDevices.*.encrypted doesn't work
-Date: Mon, 15 Jan 2024 18:34:43 +0000
-Message-ID: <66406.c1892627804@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 19:55:24 +0000
+Message-ID: <66406.c1965141880@nixpkgs.nixlore.dev>
 In-Reply-To: <66406@nixpkgs.nixlore.dev>
 References: <66406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66406#issuecomment-1892627804
-X-GitHub-Login: brianfabre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66406#issuecomment-1965141880
+X-GitHub-Login: JosephLucas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have the same problem as the original issue. (using nixos-unstable) it seems that the luks device is not getting unlocked automatically at boot. So in stage 2 nixos is waiting for the swap device to get online and it will eventually boot without the swap partition.
+FYI I found one hibernation/resume success on encrypted swap partition in 2022
 
-I'm having the same issue as well.  I just disabled my swap until I figure out how to fix it.
+https://discourse.nixos.org/t/unable-hibernate-with-encrypted-swap/23418/4
+
+Otherwise there seems to be [another way](https://www.worldofbs.com/nixos-framework/) through a swap file, on a partition system encrypted with LUKS. And [another success](https://notes.tiredofit.ca/books/linux/page/installing-nixos-encrypted-btrfs-impermanance/revisions/76/changes) here too.
