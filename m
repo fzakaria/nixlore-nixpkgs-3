@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Bitwarden Client (GUI & CLI) & Server
-Date: Thu, 23 Nov 2023 10:56:12 +0000
-Message-ID: <51212.closed.1700736972@nixpkgs.nixlore.dev>
-In-Reply-To: <51212@nixpkgs.nixlore.dev>
-References: <51212@nixpkgs.nixlore.dev>
+Subject: Re: Remove perl dependency in activation scripts
+Date: Wed, 28 Feb 2024 16:54:04 +0000
+Message-ID: <51198.c1969420536@nixpkgs.nixlore.dev>
+In-Reply-To: <51198@nixpkgs.nixlore.dev>
+References: <51198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51212
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51198#issuecomment-1969420536
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'd love to see this moving forward; this reduces the size of minimal images and helps to boost the maintenance in long term.
