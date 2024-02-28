@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide builder or tool for Electron
-Date: Thu, 11 Jan 2024 09:31:44 +0000
-Message-ID: <46382.c1886712954@nixpkgs.nixlore.dev>
-In-Reply-To: <46382@nixpkgs.nixlore.dev>
-References: <46382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos: add environment.gnome3.enableExtensions
+Date: Wed, 28 Feb 2024 16:39:06 +0000
+Message-ID: <46433.c1969388971@nixpkgs.nixlore.dev>
+In-Reply-To: <46433@nixpkgs.nixlore.dev>
+References: <46433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46382#issuecomment-1886712954
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46433#issuecomment-1969388971
+X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be good to just plop a link to whatever replaced atomEnv, so people aren't stranded here
-
-You shouldn't be using atomEnv or any replacement at all but the compiled/bin electron from nixpkgs. The only exception I know to this is vscode which uses a fork.
-
-> @SuperSandro2000 just for the record, `buildNpmPackage` is the solution?
-
-or mkYarnPackage or anything similar.
-
-> From what I can tell, the only Electron apps available in nixpkgs are Atom and nyalas-mail-bin, and both have very long custom build commands.
-
-This no longer helds true. Almost all electron apps we have have pretty short and standard phases.
+https://github.com/NixOS/nixpkgs/issues/54150 has ben merged. Anything else left before this one can land?
