@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: allow static compilation
-Date: Tue, 17 Oct 2023 07:58:02 +0000
-Message-ID: <70024.c1765874418@nixpkgs.nixlore.dev>
-In-Reply-To: <70024@nixpkgs.nixlore.dev>
-References: <70024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Clarissa: init at 1.0-80-g00c2581
+Date: Thu, 29 Feb 2024 08:02:51 +0000
+Message-ID: <69660.reopened.1709193771@nixpkgs.nixlore.dev>
+In-Reply-To: <69660@nixpkgs.nixlore.dev>
+References: <69660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70024#issuecomment-1765874418
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69660
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/where-can-i-get-a-statically-built-nix/34253/1
+Reopened.
