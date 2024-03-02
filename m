@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: improve our downstream patch situation
-Date: Thu, 28 Dec 2023 23:45:55 +0000
-Message-ID: <80038.c1871628172@nixpkgs.nixlore.dev>
-In-Reply-To: <80038@nixpkgs.nixlore.dev>
-References: <80038@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSUserEnv on non-x86
+Date: Sat, 02 Mar 2024 07:18:39 +0000
+Message-ID: <79926.c1974620022@nixpkgs.nixlore.dev>
+In-Reply-To: <79926@nixpkgs.nixlore.dev>
+References: <79926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80038#issuecomment-1871628172
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79926#issuecomment-1974620022
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I plan to continue this effort. After we merge https://github.com/NixOS/nixpkgs/pull/265951, I'll extend/update on @flokli list on how/if we can remove these patches.
+Already fixed for bubblewrap and chroot
+
+https://github.com/NixOS/nixpkgs/blob/df41961bd4b7e838cb997543ea1297f4cbd7da15/pkgs/build-support/build-fhsenv-chroot/env.nix#L30
