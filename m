@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doublevoid" <doublevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dvorak keyboard layout disappeared from NixOS/Xorg
-Date: Wed, 03 Jan 2024 13:47:28 +0000
-Message-ID: <25526.c1875397189@nixpkgs.nixlore.dev>
-In-Reply-To: <25526@nixpkgs.nixlore.dev>
-References: <25526@nixpkgs.nixlore.dev>
+Subject: Re: Steam doesn't use KDE cursor
+Date: Mon, 04 Mar 2024 20:40:38 +0000
+Message-ID: <25444.c1977416787@nixpkgs.nixlore.dev>
+In-Reply-To: <25444@nixpkgs.nixlore.dev>
+References: <25444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25526#issuecomment-1875397189
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25444#issuecomment-1977416787
+X-GitHub-Login: doublevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/dvorak-layout-disappeared-in-23-11/37679/2
+Breeze cursor _does not_ work fine on my end. I'm on Plasma 6 on the unstable channel.
+![image](https://github.com/NixOS/nixpkgs/assets/28327839/61020ba9-c9b3-4e44-9fe3-29af86c6ad82)
+Adding an override to the steam package fixes the cursor.
+```nix
+  programs.steam.package = pkgs.steam.override {
+    extraPkgs = p: [
+      p.kdePackages.breeze
+    ];
+  };
+```
