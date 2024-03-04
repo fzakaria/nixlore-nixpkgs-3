@@ -1,15 +1,18 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "karkusviktor" <karkusviktor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add NVIDIA licenses
-Date: Thu, 09 Nov 2023 00:01:32 +0000
-Message-ID: <76233.closed.1699488092@nixpkgs.nixlore.dev>
-In-Reply-To: <76233@nixpkgs.nixlore.dev>
-References: <76233@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox "Kernel driver not accessible"
+Date: Mon, 04 Mar 2024 22:30:03 +0000
+Message-ID: <76108.c1977580798@nixpkgs.nixlore.dev>
+In-Reply-To: <76108@nixpkgs.nixlore.dev>
+References: <76108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76108#issuecomment-1977580798
+X-GitHub-Login: karkusviktor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For me "virtualisation.virtualbox.host.enableHardening = false;" fixed the issue.
+
+I checked the process and ran from /etc/profiles/per-user/${USER}/bin/VirtualBox so I gave the option a try and it worked.
+Maybe #5283 is related?
