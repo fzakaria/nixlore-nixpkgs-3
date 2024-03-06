@@ -1,17 +1,27 @@
-From: "glacambre" <glacambre@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firenvim: use neovim within your browser
-Date: Fri, 24 Nov 2023 05:21:09 +0000
-Message-ID: <77633.c1825161828@nixpkgs.nixlore.dev>
-In-Reply-To: <77633@nixpkgs.nixlore.dev>
-References: <77633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ignite: init at 0.2.1
+Date: Wed, 06 Mar 2024 02:34:35 +0000
+Message-ID: <77685.rc1513737849@nixpkgs.nixlore.dev>
+In-Reply-To: <77685.patch.1c613434c5c0@nixpkgs.nixlore.dev>
+References: <77685@nixpkgs.nixlore.dev> <77685.patch.1c613434c5c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77633#issuecomment-1825161828
-X-GitHub-Login: glacambre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77685#discussion_r1513737849
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@patka-123 I don't know much about Nix, but it seems that this only installs the Firenvim plugin for NeoVim and does not install its manifest (a JSON file generated through a call to `nvim --headless "+call firenvim#install(0) | q"` and that lives in `~/.mozilla/native-messaging-hosts` for Firefox, with other browsers having different installation paths). It does not seem to install the corresponding browser add-on either. Without these two things, the Neovim plugin is useless.
+> diff --git a/pkgs/development/python-modules/pynvml/default.nix b/pkgs/development/python-modules/pynvml/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  propagatedBuildInputs = [ cudatoolkit ];
+> +
+> +  doCheck = false;  # no tests in PyPi dist
+> +  pythonImportsCheck = [ "pynvml" "pynvml.smi" ];
+> +
+> +  meta = with lib; {
+> +    description = "Python bindings for the NVIDIA Management Library";
+> +    homepage = https://www.nvidia.com;
 
-I don't use Nix, so I'm fine with whatever decision you guys make with regards to nix, I just wanted to let you know that at the moment, what exists in Nix is not sufficient to install Firenvim :)
+This is not a proper homepage! Fixed in https://github.com/NixOS/nixpkgs/pull/293631.
