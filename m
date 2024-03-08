@@ -1,15 +1,15 @@
-From: "jmarmstrong1207" <jmarmstrong1207@users.noreply.github.com>
+From: "zopsicle" <zopsicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GCC has unwanted flags
-Date: Fri, 08 Mar 2024 09:08:48 +0000
-Message-ID: <18995.c1985319916@nixpkgs.nixlore.dev>
+Date: Fri, 08 Mar 2024 10:18:25 +0000
+Message-ID: <18995.c1985426154@nixpkgs.nixlore.dev>
 In-Reply-To: <18995@nixpkgs.nixlore.dev>
 References: <18995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-1985319916
-X-GitHub-Login: jmarmstrong1207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-1985426154
+X-GitHub-Login: zopsicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what the issue is though. These flags can be disabled and they are enabled by default not just in NixOS, but also in other distros such as Fedora and Ubuntu to increase security. Is there something I'm missing?
+Other distroes enable these flags when building packages, but not for general purpose compiler use (i.e. if the user is a programmer writing their own programs, not distro packages). Nixpkgs wraps the compilers to always set these flags, regardless of use case.
