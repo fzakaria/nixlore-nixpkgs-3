@@ -1,27 +1,24 @@
-From: "acuteaura" <acuteaura@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: use nginxfmt and gixy
-Date: Sun, 25 Feb 2024 09:51:26 +0000
-Message-ID: <57979.rc1501784670@nixpkgs.nixlore.dev>
-In-Reply-To: <57979.rc267795420@nixpkgs.nixlore.dev>
-References: <57979@nixpkgs.nixlore.dev> <57979.rc267795420@nixpkgs.nixlore.dev>
+Subject: Re: Refresh the font cache after a `nixos-rebuild switch`
+Date: Sun, 10 Mar 2024 13:06:16 +0000
+Message-ID: <57780.c1987223129@nixpkgs.nixlore.dev>
+In-Reply-To: <57780@nixpkgs.nixlore.dev>
+References: <57780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57979#discussion_r1501784670
-X-GitHub-Login: acuteaura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57780#issuecomment-1987223129
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-> @@ -178,6 +178,16 @@ rec {
-> [...]
-> +  writeNginxConfig = name: text: pkgs.runCommand name {
-> +    inherit text;
-> +    passAsFile = [ "text" ];
-> +  } /* sh */ ''
-> +    cp "$textPath" $out
-> +    ${pkgs.nginx-config-formatter}/bin/nginxfmt $out
-> +    ${pkgs.gnused}/bin/sed -i '/^$/d' $out
-> +    ${pkgs.gixy}/bin/gixy $out
+I think I've just run into this, symptoms being that kitty fails to launch with:
 
-here to complain about it, breaks generic forward proxy configs
+```
+fast_data_types.FreeTypeError: Failed to load face from path: /home/ash/.nix-profile/share/fonts/truetype/iosevka-regular.ttf with error: cannot open resource
+[070 12:56:59.491789] Failed to convert descriptor to face for medium font
+```
+
+`fc-list Iosevka` printed that path too, but the real path ended with `Iosevka-Regular.ttf`. I have no idea what caused the change. Rebooting didn't fix it.
+
+`fc-cache -rf` fixed it and took less than three seconds, so would seem potentially worth doing in the activation script or similar... (maybe at least in home-manager if not directly in nixos-rebuild)
