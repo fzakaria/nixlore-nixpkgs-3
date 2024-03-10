@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "AliSajid" <AliSajid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: while setting up the build environment: getting attributes of path '/etc/hosts': Permission denied
-Date: Thu, 05 Oct 2023 23:44:51 +0000
-Message-ID: <41651.c1749800723@nixpkgs.nixlore.dev>
-In-Reply-To: <41651@nixpkgs.nixlore.dev>
-References: <41651@nixpkgs.nixlore.dev>
+Subject: Re: NixOS AMI executes user data on restart
+Date: Sun, 10 Mar 2024 21:48:47 +0000
+Message-ID: <41826.c1987373408@nixpkgs.nixlore.dev>
+In-Reply-To: <41826@nixpkgs.nixlore.dev>
+References: <41826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41651#issuecomment-1749800723
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41826#issuecomment-1987373408
+X-GitHub-Login: AliSajid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into this error when running `nixos-install` on a new SSD from an already established nixos install. The issue was that I was using `su` , using `sudo -i` seems to not cause issues.
-
-More context: nix daemon was refrencing paths from `/run/user/$UID` which was the cause of the issue.
+Bumping so this becomes fresh again. This is still an issue I'm dealing with.
