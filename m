@@ -1,15 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "ethindp" <ethindp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM crashes in nixos-unstable
-Date: Sun, 25 Feb 2024 22:38:15 +0000
-Message-ID: <61840.closed.1708900695@nixpkgs.nixlore.dev>
-In-Reply-To: <61840@nixpkgs.nixlore.dev>
-References: <61840@nixpkgs.nixlore.dev>
+Subject: Re: MATE Applications menu does not update after installing a package
+Date: Mon, 11 Mar 2024 05:57:16 +0000
+Message-ID: <61696.c1987683825@nixpkgs.nixlore.dev>
+In-Reply-To: <61696@nixpkgs.nixlore.dev>
+References: <61696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61840
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61696#issuecomment-1987683825
+X-GitHub-Login: ethindp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reviving this issue because I, too, am suffering it, and it's becoming very annoying. Can this issue be resolved?
