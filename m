@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "codingcoffee" <codingcoffee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dovecot: More sieve options and precompiling of scripts
-Date: Sat, 17 Feb 2024 19:59:07 +0000
-Message-ID: <35536.closed.1708199947@nixpkgs.nixlore.dev>
-In-Reply-To: <35536@nixpkgs.nixlore.dev>
-References: <35536@nixpkgs.nixlore.dev>
+Subject: Re: GPG: No pinentry
+Date: Sun, 17 Mar 2024 20:35:07 +0000
+Message-ID: <35464.c2002609029@nixpkgs.nixlore.dev>
+In-Reply-To: <35464@nixpkgs.nixlore.dev>
+References: <35464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35464#issuecomment-2002609029
+X-GitHub-Login: codingcoffee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Faced this issue on `nixos-unstable` branch, but `gpgconf --reload gpg-agent` fixed it for me
