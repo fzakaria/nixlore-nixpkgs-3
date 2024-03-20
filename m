@@ -1,15 +1,28 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mtwie" <mtwie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xkbvalidate does not consult the services.xserver.xkbDir option
-Date: Thu, 18 Jan 2024 20:56:41 +0000
-Message-ID: <31138.closed.1705611401@nixpkgs.nixlore.dev>
-In-Reply-To: <31138@nixpkgs.nixlore.dev>
-References: <31138@nixpkgs.nixlore.dev>
+Subject: Re: beep: can not open device
+Date: Wed, 20 Mar 2024 16:07:21 +0000
+Message-ID: <31112.c2009943909@nixpkgs.nixlore.dev>
+In-Reply-To: <31112@nixpkgs.nixlore.dev>
+References: <31112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31138
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31112#issuecomment-2009943909
+X-GitHub-Login: mtwie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I had the same issue with ubuntu.conf preventing me from loading the pcspkr module.
+This overlay takes care of it by commenting out the offending line:
+```
+nixpkgs.overlays = [(
+  self: super: {
+    kmod-blacklist-ubuntu = super.kmod-blacklist-ubuntu.overrideAttrs (old: {
+      fixupPhase = ''
+        substituteInPlace "$out"/modprobe.conf \
+        --replace "blacklist pcspkr" "#blacklist pcspkr"
+      '';
+    });
+  }
+)];
+```
