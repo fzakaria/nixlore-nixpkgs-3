@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request `zulip` (server, not `zulip-desktop`)
-Date: Fri, 27 Oct 2023 14:33:55 +0000
-Message-ID: <50209.c1783022874@nixpkgs.nixlore.dev>
-In-Reply-To: <50209@nixpkgs.nixlore.dev>
-References: <50209@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: make upgrades more robust
+Date: Thu, 21 Mar 2024 12:50:47 +0000
+Message-ID: <50251.c2012205938@nixpkgs.nixlore.dev>
+In-Reply-To: <50251@nixpkgs.nixlore.dev>
+References: <50251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50209#issuecomment-1783022874
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50251#issuecomment-2012205938
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/pre-rfc-call-for-discussion-opening-a-new-chat-collaboration-platform/34693/1
+I think this got fixed in the meantime, at least the last updates for nextcloud went really smooth for me. So I think we can close this. Any objections?
