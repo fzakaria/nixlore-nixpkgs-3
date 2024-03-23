@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove NIX_CFLAGS_COMPILE where possible
-Date: Fri, 10 Nov 2023 21:27:26 +0000
-Message-ID: <79303.c1806455584@nixpkgs.nixlore.dev>
-In-Reply-To: <79303@nixpkgs.nixlore.dev>
-References: <79303@nixpkgs.nixlore.dev>
+Subject: Re: Fetch source and log hash when hash is missing instead of exploding
+Date: Sat, 23 Mar 2024 17:27:43 +0000
+Message-ID: <79077.c2016554351@nixpkgs.nixlore.dev>
+In-Reply-To: <79077@nixpkgs.nixlore.dev>
+References: <79077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79303#issuecomment-1806455584
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79077#issuecomment-2016554351
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/single-cmakebuildtype-shared-between-derivation-and-dependency/35184/6
+proper solution is `lib.fakeHash`, which i believe gets automatically used whenever a hash is set to `""`.
