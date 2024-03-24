@@ -1,15 +1,19 @@
-From: "returnofblank" <returnofblank@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging requests: eddie-ui
-Date: Fri, 16 Feb 2024 17:32:11 +0000
-Message-ID: <73233.c1948955159@nixpkgs.nixlore.dev>
-In-Reply-To: <73233@nixpkgs.nixlore.dev>
-References: <73233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kubernetes: ensure kubelet cert contains a well-formed user
+Date: Sun, 24 Mar 2024 19:30:59 +0000
+Message-ID: <73139.r1956635631@nixpkgs.nixlore.dev>
+In-Reply-To: <73139@nixpkgs.nixlore.dev>
+References: <73139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73233#issuecomment-1948955159
-X-GitHub-Login: returnofblank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73139#pullrequestreview-1956635631
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still important to me
+Approved.
+
+LGTM
+
+Reviewed-by: skykanin <skykanin@users.noreply.github.com>
