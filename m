@@ -1,15 +1,17 @@
-From: "codingcoffee" <codingcoffee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GPG: No pinentry
-Date: Sun, 17 Mar 2024 20:35:07 +0000
-Message-ID: <35464.c2002609029@nixpkgs.nixlore.dev>
-In-Reply-To: <35464@nixpkgs.nixlore.dev>
-References: <35464@nixpkgs.nixlore.dev>
+Subject: Re: installing VirtualBox from unstable
+Date: Sun, 31 Mar 2024 15:14:57 +0000
+Message-ID: <35440.c2028794342@nixpkgs.nixlore.dev>
+In-Reply-To: <35440@nixpkgs.nixlore.dev>
+References: <35440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35464#issuecomment-2002609029
-X-GitHub-Login: codingcoffee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35440#issuecomment-2028794342
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Faced this issue on `nixos-unstable` branch, but `gpgconf --reload gpg-agent` fixed it for me
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/install-unstable-virtualbox-7-0-14/42502/1
