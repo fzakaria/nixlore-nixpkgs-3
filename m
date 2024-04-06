@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package youtube-dl-gui
-Date: Sun, 17 Mar 2024 22:27:13 +0000
-Message-ID: <69334.closed.1710714433@nixpkgs.nixlore.dev>
-In-Reply-To: <69334@nixpkgs.nixlore.dev>
-References: <69334@nixpkgs.nixlore.dev>
+Subject: Re: Easy wins for the `mono` closure size
+Date: Sat, 06 Apr 2024 19:12:46 +0000
+Message-ID: <69146.c2041170490@nixpkgs.nixlore.dev>
+In-Reply-To: <69146@nixpkgs.nixlore.dev>
+References: <69146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69334
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69146#issuecomment-2041170490
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Not seeing Python 2 in the closure of `mono-6.12.0.122`. Was this fixed?
+
+[This change](https://github.com/mono/mono/commit/524a8298d0c8cda332c17a743eaed69ce78f392d) first appeared in `mono-6.12.0.86`. Seems like this was resolved upstream.
