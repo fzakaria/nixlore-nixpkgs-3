@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "apteryks" <apteryks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Clarify nixos-test screenshot name.
-Date: Fri, 01 Mar 2024 00:17:00 +0000
-Message-ID: <71123.closed.1709252220@nixpkgs.nixlore.dev>
-In-Reply-To: <71123@nixpkgs.nixlore.dev>
-References: <71123@nixpkgs.nixlore.dev>
+Subject: Re: CMake can't find gdkconfig.h and glibconfig.h
+Date: Mon, 08 Apr 2024 14:22:20 +0000
+Message-ID: <71091.c2042889388@nixpkgs.nixlore.dev>
+In-Reply-To: <71091@nixpkgs.nixlore.dev>
+References: <71091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71123
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71091#issuecomment-2042889388
+X-GitHub-Login: apteryks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I stumbled on this using Guix while trying to build Overgrowth.  Same problem.  Annoying.
