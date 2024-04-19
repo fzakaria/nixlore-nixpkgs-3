@@ -1,21 +1,26 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS for Pentesting Overview
-Date: Thu, 18 Apr 2024 21:24:52 +0000
-Message-ID: <81418.c2065348952@nixpkgs.nixlore.dev>
-In-Reply-To: <81418@nixpkgs.nixlore.dev>
-References: <81418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/knot: allow full configuration by nix values
+Date: Fri, 19 Apr 2024 14:33:46 +0000
+Message-ID: <81460.rc1572471702@nixpkgs.nixlore.dev>
+In-Reply-To: <81460.rc1434612569@nixpkgs.nixlore.dev>
+References: <81460@nixpkgs.nixlore.dev> <81460.rc1434612569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-2065348952
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81460#discussion_r1572471702
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plaso and its dependencies don't seem to be in the above list, while being listed in https://github.com/AkechiShiro/arewehackersyet
+> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+> @@ -60,11 +160,21 @@ in {
+>          '';
+>        };
+>  
+> -      extraConfig = mkOption {
+> -        type = types.lines;
+> -        default = "";
+> +      settings = mkOption {
+> +        type = types.attrs;
 
-I intend to create a new PR related to it; with efforts to date as per: https://github.com/NixOS/nixpkgs/pull/232046 (but more changes that resolve issues such as use of doCheck tracked in my personal configs + hydra: https://github.com/JayRovacsek/nix-config/blob/main/packages/python/plaso/default.nix / https://hydra.rovacsek.com/build/15435)
-
-Are we happy to add it to this issue under forensics? 
-
-Edit; if okay to add to the issue; I'm happy to continue efforts or enable someone else to utilise what I'd created to date
+That should be in PR #304373
