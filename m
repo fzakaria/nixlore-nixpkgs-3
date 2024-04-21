@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSH substituter with nologin as shell should not result in serialized integer error
-Date: Thu, 01 Feb 2024 11:15:08 +0000
-Message-ID: <37287.c1921085009@nixpkgs.nixlore.dev>
-In-Reply-To: <37287@nixpkgs.nixlore.dev>
-References: <37287@nixpkgs.nixlore.dev>
+Subject: Re: No manual entry for nixos-rebuild without the nixos manual service enabled
+Date: Sun, 21 Apr 2024 22:29:05 +0000
+Message-ID: <37282.c2068228611@nixpkgs.nixlore.dev>
+In-Reply-To: <37282@nixpkgs.nixlore.dev>
+References: <37282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37287#issuecomment-1921085009
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37282#issuecomment-2068228611
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I believe this is not an issue since #248701.
 
-https://discourse.nixos.org/t/how-can-i-nixos-rebuild-on-the-pi-without-getting-the-error-serialized-integer-is-too-large-for-type/39108/2
+If this is wrong, feel free to re-open and/or comment about your observations.
