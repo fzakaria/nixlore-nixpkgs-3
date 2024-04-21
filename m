@@ -1,17 +1,16 @@
-From: "brookst" <brookst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: option request: services.baloo.enable
-Date: Tue, 09 Apr 2024 21:11:08 +0000
-Message-ID: <63489.c2046058993@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2024 14:57:35 +0000
+Message-ID: <63489.c2068074413@nixpkgs.nixlore.dev>
 In-Reply-To: <63489@nixpkgs.nixlore.dev>
 References: <63489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-2046058993
-X-GitHub-Login: brookst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-2068074413
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I came through here looking to outright remove Baloo. I found there's a [environment.plasma6.excludePackages](https://search.nixos.org/options?channel=unstable&show=environment.plasma6.excludePackages&from=0&size=50&sort=relevance&type=packages&query=environment.plasma6.excludePackages) which can be set to a list like `[ pkgs.kdePackages.baloo ]`. There's a matching version for plasma5 also.
-
-I'm not even sure how I came across this option but it's worked for me so thought I ought to post it in case it's what anyone else is looking for.
+Since plasma6 baloo by default only indexes the users home directory which shouldn't be such a big problem. For anyone still wanting to disable it, they got multiple options mentioned in the thread.
+Because of the changed default setting, I don't think we need to add any option here.
