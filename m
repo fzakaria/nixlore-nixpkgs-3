@@ -1,21 +1,25 @@
-From: "s-and-witch" <s-and-witch@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell deps that use backpack get mangled
-Date: Wed, 03 Jan 2024 10:42:22 +0000
-Message-ID: <40128.c1875163881@nixpkgs.nixlore.dev>
-In-Reply-To: <40128@nixpkgs.nixlore.dev>
-References: <40128@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch restarted X server
+Date: Mon, 22 Apr 2024 20:29:32 +0000
+Message-ID: <40218.c2070897704@nixpkgs.nixlore.dev>
+In-Reply-To: <40218@nixpkgs.nixlore.dev>
+References: <40218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40128#issuecomment-1875163881
-X-GitHub-Login: s-and-witch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40218#issuecomment-2070897704
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello there.
+(Triaging)
 
-I want to investigate this issue, but I'm not familiar with haskell4nix infra and don't know much about Cabal, so, as the first step, I just came up with self-contained reproducer that works with modern nixpkgs: https://github.com/s-and-witch/backpack-example
+Hi @qknight,
 
-The error in my reproducer differs from the one mention in the topic start, and I don't actually know if this is the same issue, or I just found the other one. 
+With the changes over the past 6 years, including some I know about, I suspect this particular *shouldn't* be an issue anymore.
 
-Anyway, Cabal library want `usecases-0.1.0.0-5NHg...+HmuJ...` package to be produced from `usecases-0.1.0.0-5NHg... (UseCases as UseCasesProd) requires (Sig as Prod)` statement. May anyone guide me on how I may fix it (or at least point to the links to the related sources, so I would be able to came up with a fix prototype?).
+If you can still reproduce this issue, please feel free to re-open this issue.
+
+(@primeos: same goes to you, if you can reproduce the issue again, feel free to add details and re-open.)
+
+To anyone else: if you think you are experiencing a similar issue, please open a new issue. Feel free to cross-reference this issue. It is more likely that you are observing the same symptoms, but are having different issues.
