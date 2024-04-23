@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate packageOverrides?
-Date: Sun, 11 Feb 2024 06:29:35 +0000
-Message-ID: <43266.c1937447939@nixpkgs.nixlore.dev>
-In-Reply-To: <43266@nixpkgs.nixlore.dev>
-References: <43266@nixpkgs.nixlore.dev>
+Subject: Re: Fan on Thinkpad x270 often locks at maximum speed after resume from suspend
+Date: Tue, 23 Apr 2024 03:13:36 +0000
+Message-ID: <43517.c2071329664@nixpkgs.nixlore.dev>
+In-Reply-To: <43517@nixpkgs.nixlore.dev>
+References: <43517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43266#issuecomment-1937447939
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43517#issuecomment-2071329664
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+(Triaging)
 
-https://discourse.nixos.org/t/how-is-fixed-point-used-for-overriding-nixpkgs-packages/35476/4
+Hi @joepie91! Can you verify if this is still an issue?
