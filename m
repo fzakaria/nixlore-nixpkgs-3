@@ -1,26 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/knot: allow full configuration by nix values
-Date: Fri, 19 Apr 2024 14:33:46 +0000
-Message-ID: <81460.rc1572471702@nixpkgs.nixlore.dev>
-In-Reply-To: <81460.rc1434612569@nixpkgs.nixlore.dev>
-References: <81460@nixpkgs.nixlore.dev> <81460.rc1434612569@nixpkgs.nixlore.dev>
+Subject: Re: NixOS for Pentesting Overview
+Date: Tue, 23 Apr 2024 16:12:50 +0000
+Message-ID: <81418.c2072841915@nixpkgs.nixlore.dev>
+In-Reply-To: <81418@nixpkgs.nixlore.dev>
+References: <81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81460#discussion_r1572471702
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-2072841915
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
-> @@ -60,11 +160,21 @@ in {
->          '';
->        };
->  
-> -      extraConfig = mkOption {
-> -        type = types.lines;
-> -        default = "";
-> +      settings = mkOption {
-> +        type = types.attrs;
-
-That should be in PR #304373
+I did upgrade the Kali Linux list tools lists and there were more tools than before, it might explains why both lists are not equivalent anymore @JayRovacsek.
