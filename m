@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch kills the network
-Date: Mon, 22 Apr 2024 20:23:58 +0000
-Message-ID: <45740.closed.1713817438@nixpkgs.nixlore.dev>
-In-Reply-To: <45740@nixpkgs.nixlore.dev>
-References: <45740@nixpkgs.nixlore.dev>
+Subject: Re: Use nix 2.0 commands in nixos-rebuild
+Date: Tue, 23 Apr 2024 09:58:08 +0000
+Message-ID: <45595.c2071901460@nixpkgs.nixlore.dev>
+In-Reply-To: <45595@nixpkgs.nixlore.dev>
+References: <45595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45740
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45595#issuecomment-2071901460
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+As far as I'm concerned, the fact that using it with flakes gets the new UI is good enough for me. I'm going to close this unless someone else cares.
