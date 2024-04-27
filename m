@@ -1,17 +1,20 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Doc-Steve" <Doc-Steve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adopt "clear linux" patches?
-Date: Fri, 26 Jan 2024 07:58:02 +0000
-Message-ID: <63708.c1911629728@nixpkgs.nixlore.dev>
-In-Reply-To: <63708@nixpkgs.nixlore.dev>
-References: <63708@nixpkgs.nixlore.dev>
+Subject: Re: DHCP in initrd
+Date: Sat, 27 Apr 2024 18:43:03 +0000
+Message-ID: <63941.c2081126437@nixpkgs.nixlore.dev>
+In-Reply-To: <63941@nixpkgs.nixlore.dev>
+References: <63941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63708#issuecomment-1911629728
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63941#issuecomment-2081126437
+X-GitHub-Login: Doc-Steve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I like a well optimized system like the next person, I personally would like to see some easy to run benchmarks for NixOS. Ideally, something we can plot over time. Otherwise, we will just cargo cult compiler flags...
-
-Is there already a NixOS performance chat somewhere where some ideas can be discussed? Maybe that's the first step to get going. This is also related to #202526.
+I used these options (without `boot.kernelParams = [ "ip=dhcp" ];`)
+```
+boot.initrd.network.udhcpc.enable = true;
+boot.initrd.network.flushBeforeStage2 = true;
+```
+Then `networking.networkmanager.enable = true;` worked.
