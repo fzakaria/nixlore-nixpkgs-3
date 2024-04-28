@@ -1,15 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't run second Xorg session: Error compiling keymap (server-1)
-Date: Sat, 20 Apr 2024 03:46:35 +0000
-Message-ID: <16472.closed.1713584795@nixpkgs.nixlore.dev>
-In-Reply-To: <16472@nixpkgs.nixlore.dev>
-References: <16472@nixpkgs.nixlore.dev>
+Subject: Re: npm link fails due to read-only fs
+Date: Sun, 28 Apr 2024 19:45:02 +0000
+Message-ID: <16441.c2081628651@nixpkgs.nixlore.dev>
+In-Reply-To: <16441@nixpkgs.nixlore.dev>
+References: <16441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16472
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16441#issuecomment-2081628651
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/can-you-use-npm-link-with-a-nix-shell/40812/2
