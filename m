@@ -1,19 +1,15 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "jotapesse" <jotapesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Snap support
-Date: Mon, 29 Apr 2024 05:40:17 +0000
-Message-ID: <30336.c2081925033@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2024 07:55:04 +0000
+Message-ID: <30336.c2082093081@nixpkgs.nixlore.dev>
 In-Reply-To: <30336@nixpkgs.nixlore.dev>
 References: <30336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-2081925033
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-2082093081
+X-GitHub-Login: jotapesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the link above:
-
-> Hello, Skype users! 
-> 
-> We have some important news to share with you today. As you may know, Skype is available on various platforms, including Windows, Mac, Linux, Android, iOS, and web. However, maintaining different versions of Skype for different operating systems can be challenging and time-consuming. That's why we have decided to discontinue the distribution of Skype as DEB and RPM packages for Linux users, and instead focus on delivering Skype as a SNAP package.
+Yes, that's why I mentioned it is "currently available (updated) **only** as a SNAP package". The previous DEB and RPM packages on which the NixOS [skypeforlinux](https://search.nixos.org/packages?channel=unstable&show=skypeforlinux&from=0&size=50&sort=relevance&type=packages&query=skype) package is built are no longer maintained/updated. I tried it and it works with @io12's [nix-snap](https://github.com/io12/nix-snapd). Thank you for that! But not that good unfortunately, menus/options get stuck and lag greatly. Not sure if it is due to nix-snap implementation or the skype snap package itself. The web version of Skype works much better by the way.
