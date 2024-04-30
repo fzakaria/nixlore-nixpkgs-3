@@ -1,15 +1,17 @@
-From: "bwkam" <bwkam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nouveau needs video decode firmwares from the nvidia driver
-Date: Tue, 30 Apr 2024 14:07:57 +0000
-Message-ID: <51944.c2085434222@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2024 14:10:03 +0000
+Message-ID: <51944.c2085438683@nixpkgs.nixlore.dev>
 In-Reply-To: <51944@nixpkgs.nixlore.dev>
 References: <51944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51944#issuecomment-2085434222
-X-GitHub-Login: bwkam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51944#issuecomment-2085438683
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated nixpkgs, and I'm now stuck with this. Can't boot, and lightdm doesn't start.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cant-boot-after-updating/44515/1
