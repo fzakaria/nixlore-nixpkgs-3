@@ -1,19 +1,17 @@
-From: "zoechi" <zoechi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: create virtual ip
-Date: Sun, 21 Apr 2024 13:50:42 +0000
-Message-ID: <10909.c2068051540@nixpkgs.nixlore.dev>
-In-Reply-To: <10909@nixpkgs.nixlore.dev>
-References: <10909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Shipping Security Updates
+Date: Tue, 07 May 2024 12:51:19 +0000
+Message-ID: <10851.c2098335150@nixpkgs.nixlore.dev>
+In-Reply-To: <10851@nixpkgs.nixlore.dev>
+References: <10851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10909#issuecomment-2068051540
-X-GitHub-Login: zoechi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10851#issuecomment-2098335150
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/10909#issuecomment-375982216
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This doesn't work with DHCP and firewall rules, like opening a port only on a specific ip address also doesn't work.
-
-macvlan like suggested by https://github.com/NixOS/nixpkgs/issues/10909#issuecomment-1009554439 worked for me though
+https://discourse.nixos.org/t/correct-way-to-export-functions-in-overlays-and-use-them-in-others/45016/2
