@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "HammyHavoc" <HammyHavoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Black screen with amdgpu
-Date: Tue, 23 Apr 2024 03:16:38 +0000
-Message-ID: <54050.closed.1713842198@nixpkgs.nixlore.dev>
-In-Reply-To: <54050@nixpkgs.nixlore.dev>
-References: <54050@nixpkgs.nixlore.dev>
+Subject: Re: Mate weather applet fails to get weather
+Date: Sun, 12 May 2024 13:51:26 +0000
+Message-ID: <53700.c2106254033@nixpkgs.nixlore.dev>
+In-Reply-To: <53700@nixpkgs.nixlore.dev>
+References: <53700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54050
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53700#issuecomment-2106254033
+X-GitHub-Login: HammyHavoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yep, also seeing this: https://github.com/NixOS/nixpkgs/issues/311066
