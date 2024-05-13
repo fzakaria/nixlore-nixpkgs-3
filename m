@@ -1,17 +1,17 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Accessibility: blind user unable to install nixos
-Date: Thu, 02 May 2024 07:43:31 +0000
-Message-ID: <30760.c2089819705@nixpkgs.nixlore.dev>
-In-Reply-To: <30760@nixpkgs.nixlore.dev>
-References: <30760@nixpkgs.nixlore.dev>
+Subject: Re: Trying to package Manager.io
+Date: Mon, 13 May 2024 23:16:28 +0000
+Message-ID: <30926.c2108970212@nixpkgs.nixlore.dev>
+In-Reply-To: <30926@nixpkgs.nixlore.dev>
+References: <30926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30760#issuecomment-2089819705
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30926#issuecomment-2108970212
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RastislavKish I am the creator of `quickemu`, if you think you've found a bug please raise an issue on the upstream project and we'll take a look:
+> How does one use `appimage-run` with additional libraries? I think I already know about `icu` above.
 
-- https://github.com/quickemu-project/quickemu/issues/new
+I'd approach this by extracting the AppImage (`./Manager-linux-x64.AppImage --appimage-extract`) and then using `autoPatchelfHook` on the resulting binaries.
