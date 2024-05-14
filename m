@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AronNovak" <AronNovak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: documentation angle bracket syntax
-Date: Fri, 05 Apr 2024 16:38:59 +0000
-Message-ID: <63033.c2040234697@nixpkgs.nixlore.dev>
-In-Reply-To: <63033@nixpkgs.nixlore.dev>
-References: <63033@nixpkgs.nixlore.dev>
+Subject: Re: Upgrading EC2 from 18.09 to 19.03 fails
+Date: Tue, 14 May 2024 11:39:35 +0000
+Message-ID: <62824.c2109981882@nixpkgs.nixlore.dev>
+In-Reply-To: <62824@nixpkgs.nixlore.dev>
+References: <62824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63033#issuecomment-2040234697
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62824#issuecomment-2109981882
+X-GitHub-Login: AronNovak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/wiki-nixos-org-is-now-live/42570/59
+Let's see if #311633 is in the right direction.
