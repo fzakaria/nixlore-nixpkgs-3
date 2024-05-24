@@ -1,19 +1,16 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jon011235" <jon011235@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove NIX_CFLAGS_COMPILE where possible
-Date: Mon, 29 Apr 2024 15:55:16 +0000
-Message-ID: <79303.c2083098830@nixpkgs.nixlore.dev>
-In-Reply-To: <79303@nixpkgs.nixlore.dev>
-References: <79303@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Teedy
+Date: Fri, 24 May 2024 09:29:49 +0000
+Message-ID: <79285.c2129067830@nixpkgs.nixlore.dev>
+In-Reply-To: <79285@nixpkgs.nixlore.dev>
+References: <79285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79303#issuecomment-2083098830
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79285#issuecomment-2129067830
+X-GitHub-Login: jon011235
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While I understand the arguments for not using `NIX_CFLAGS_COMPILE` in recipes, I do not think it should be removed
-
-I don't think anybody is suggesting for this feature to be removed.
-
-The idea is that if there's a clean way to pass an option to the build system, that should be the default.
+Is there any progress? I'd love to have this package in nixpkgs!
+I do not know how to package it myself but if possible i'd like to assist
