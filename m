@@ -1,17 +1,17 @@
-From: "FabianRig" <FabianRig@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pi-hole
-Date: Mon, 08 Apr 2024 20:32:42 +0000
-Message-ID: <61617.c2043594774@nixpkgs.nixlore.dev>
-In-Reply-To: <61617@nixpkgs.nixlore.dev>
-References: <61617@nixpkgs.nixlore.dev>
+Subject: Re: Corruption of files used during init(rd) prevents boot
+Date: Tue, 28 May 2024 22:41:13 +0000
+Message-ID: <61755.c2136225062@nixpkgs.nixlore.dev>
+In-Reply-To: <61755@nixpkgs.nixlore.dev>
+References: <61755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61617#issuecomment-2043594774
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61755#issuecomment-2136225062
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> PSA: In addition to AdGuard Home, NixOS also has a module for [blocky](https://github.com/0xERR0R/blocky). Both seem like nice alternatives to Pi-hole.
+Sorry to reawaken this: Today I ran into this issue, on a family member's machine. It's nixpkgs unstable from a couple weeks ago. So #98544 did not fix this. That machine is on btrfs, don't know whether that's relevant.
 
-https://github.com/TechnitiumSoftware/DnsServer is another alternative. It replaced Pi-hole and Unbound for me. I recently added a package and a module for it.
+Until somebody has tuits for investigating this further, I suggest we just continue recording cases here.
