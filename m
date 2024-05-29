@@ -1,17 +1,22 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Corruption of files used during init(rd) prevents boot
-Date: Tue, 28 May 2024 22:41:13 +0000
-Message-ID: <61755.c2136225062@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2024 07:28:22 +0000
+Message-ID: <61755.c2136722182@nixpkgs.nixlore.dev>
 In-Reply-To: <61755@nixpkgs.nixlore.dev>
 References: <61755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61755#issuecomment-2136225062
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61755#issuecomment-2136722182
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry to reawaken this: Today I ran into this issue, on a family member's machine. It's nixpkgs unstable from a couple weeks ago. So #98544 did not fix this. That machine is on btrfs, don't know whether that's relevant.
+@iblech were you able to identify or diagnose what caused the failure?
 
-Until somebody has tuits for investigating this further, I suggest we just continue recording cases here.
+And given this report mentions several aspects, when you say you ran into this issue, do you mean:
+- the null-bytes on `/var/lib/nixos` files
+- the issue reported in #26788
+- the failure to boot
+- the btrfs partition running out of space
+- any combination of the above or related issues
