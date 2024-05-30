@@ -1,8 +1,8 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: RFC: remove node packages
-Date: Wed, 29 May 2024 10:27:07 +0000
-Message-ID: <14532.closed.1716978427@nixpkgs.nixlore.dev>
+Date: Thu, 30 May 2024 04:30:16 +0000
+Message-ID: <14532.closed.1717043416@nixpkgs.nixlore.dev>
 In-Reply-To: <14532@nixpkgs.nixlore.dev>
 References: <14532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
