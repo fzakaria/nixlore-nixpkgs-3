@@ -1,15 +1,17 @@
-From: "jotapesse" <jotapesse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Snap support
-Date: Mon, 29 Apr 2024 07:55:04 +0000
-Message-ID: <30336.c2082093081@nixpkgs.nixlore.dev>
-In-Reply-To: <30336@nixpkgs.nixlore.dev>
-References: <30336@nixpkgs.nixlore.dev>
+Subject: Re: Wireguard - waiting for DNS before trying to start the interface
+Date: Sun, 02 Jun 2024 12:05:17 +0000
+Message-ID: <30459.c2143821128@nixpkgs.nixlore.dev>
+In-Reply-To: <30459@nixpkgs.nixlore.dev>
+References: <30459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-2082093081
-X-GitHub-Login: jotapesse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-2143821128
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's why I mentioned it is "currently available (updated) **only** as a SNAP package". The previous DEB and RPM packages on which the NixOS [skypeforlinux](https://search.nixos.org/packages?channel=unstable&show=skypeforlinux&from=0&size=50&sort=relevance&type=packages&query=skype) package is built are no longer maintained/updated. I tried it and it works with @io12's [nix-snap](https://github.com/io12/nix-snapd). Thank you for that! But not that good unfortunately, menus/options get stuck and lag greatly. Not sure if it is due to nix-snap implementation or the skype snap package itself. The web version of Skype works much better by the way.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/why-do-i-have-to-restart-wireguard-on-every-reboot/46376/1
