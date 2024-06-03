@@ -1,15 +1,17 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt plugin paths handling in nixpkgs causes problems, software picking wrong plugins
-Date: Wed, 14 Feb 2024 18:25:15 +0000
-Message-ID: <86369.c1944371515@nixpkgs.nixlore.dev>
-In-Reply-To: <86369@nixpkgs.nixlore.dev>
-References: <86369@nixpkgs.nixlore.dev>
+Subject: Re: right click "format disk..." stopped working in Gnome Files
+Date: Mon, 03 Jun 2024 17:38:14 +0000
+Message-ID: <86315.c2145773413@nixpkgs.nixlore.dev>
+In-Reply-To: <86315@nixpkgs.nixlore.dev>
+References: <86315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86369#issuecomment-1944371515
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86315#issuecomment-2145773413
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This  breaks  `nix-shell -p k4dirstat` too. Unsetting `QT_PLUGIN_PATH` indeed solves the problem.
+> Just found out that this issue is also being tracked upstream: https://gitlab.gnome.org/GNOME/nautilus/issues/1265
+
+Looks like it got fixed upstream. Closing.
