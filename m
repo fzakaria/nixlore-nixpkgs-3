@@ -1,21 +1,17 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "MichelV69" <MichelV69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keyboard backlight doesn't work
-Date: Mon, 18 Dec 2023 22:48:28 +0000
-Message-ID: <59421.c1861813144@nixpkgs.nixlore.dev>
-In-Reply-To: <59421@nixpkgs.nixlore.dev>
-References: <59421@nixpkgs.nixlore.dev>
+Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
+Date: Wed, 05 Jun 2024 17:39:57 +0000
+Message-ID: <59364.c2150609022@nixpkgs.nixlore.dev>
+In-Reply-To: <59364@nixpkgs.nixlore.dev>
+References: <59364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59421#issuecomment-1861813144
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-2150609022
+X-GitHub-Login: MichelV69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to write on every `/sys/class/leds/*/brightness`
+Continues to be an issue in  : `system.stateVersion = "24.05";`
 
-```sh
-sudo sh -c 'for led in /sys/class/leds/*/brightness; do echo 1 > $led; done'
-```
-
-It changed nothing
+That's a bit disappointing, because it's causing a lot of annoyance in setting up a simple 2 Master / 3 Worker build
