@@ -1,19 +1,46 @@
-From: "poweredbypie" <poweredbypie@users.noreply.github.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot boot live cd
-Date: Sun, 26 May 2024 01:43:50 +0000
-Message-ID: <6265.c2131919570@nixpkgs.nixlore.dev>
-In-Reply-To: <6265@nixpkgs.nixlore.dev>
-References: <6265@nixpkgs.nixlore.dev>
+Subject: Re: chroot environments have no `/usr/bin/env`?
+Date: Sun, 09 Jun 2024 22:07:02 +0000
+Message-ID: <6227.c2156810534@nixpkgs.nixlore.dev>
+In-Reply-To: <6227@nixpkgs.nixlore.dev>
+References: <6227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6265#issuecomment-2131919570
-X-GitHub-Login: poweredbypie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6227#issuecomment-2156810534
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I've faced the same problem on an old Acer Aspire XC-603 with an Intel Pentium J2900 CPU. For some odd reason, when I plug in a USB WiFi adapter into the computer, both the NixOS live USB and the Arch Linux live USB fail to boot. On NixOS, it can't mount /dev/root. On Arch, a uevent hook times out and fails, it gets to the "welcome to Arch Linux" text, and then systemd fails to fork.
+Workaround:
+```nix
+{ pkgs ? import <nixpkgs> {}
+}:
 
-After unplugging the USB, the system boots sucessfully for both live environments. None of the fixes mentioned in this thread helped me, but I did notice that /dev/root symlinks to seemingly the wrong partition (the EFI image rather than the ISO). Just thought I would put this out here just in case someone else ran into the same problem.
+pkgs.runCommand "example" {} ''
+  # Ensure that /usr/bin/env exists in our build sandbox
+  mkdir -m 0755 -p /usr/bin && ln -sfn "${pkgs.coreutils}/bin/env" /usr/bin/env
 
-EDIT: After a bit of toying, I suspect the issue is a bad / buggy driver. The WiFi USB card is an old RealTek that uses a staging driver (rtlwifi/r8712u), and I've heard RealTek has a really bad reputation for unstable Linux drivers. Weirdly, the issue doesn't persist once I installed NixOS.
+  # Perform whatever build steps you want here
+  mkdir -p $out && cd $out
+  ${./some-script-that-uses-usr-bin-env.sh}
+''
+```
+This allows you to run scripts that use `#!/usr/bin/env bash` or similar shebangs without patching them.
+
+This could also be turned into a hook:
+```nix
+{ pkgs ? import <nixpkgs> {}
+}:
+let
+  usrBinEnvHook = pkgs.makeSetupHook { name = "usr-bin-env-hook"; } (pkgs.writeText "create-usr-bin-env.sh" ''
+    mkdir -m 0755 -p /usr/bin
+    ln -sfn "${pkgs.coreutils}/bin/env" /usr/bin/env
+  '');
+in
+pkgs.runCommand "example" { buildInputs = [ usrBinEnvHook ]; } ''
+  mkdir -p $out && cd $out
+  ${./some-script-that-uses-usr-bin-env.sh}
+''
+```
+So I guess a relevant question here is whether we would want this hook to be part of nixpkgs (for example pkgs.usrBinEnvHook).
