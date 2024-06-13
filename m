@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ditsuke" <ditsuke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gtk: init
-Date: Sat, 27 Jan 2024 20:17:21 +0000
-Message-ID: <80865.c1913324745@nixpkgs.nixlore.dev>
-In-Reply-To: <80865@nixpkgs.nixlore.dev>
-References: <80865@nixpkgs.nixlore.dev>
+Subject: Re: Kitty does not start more
+Date: Thu, 13 Jun 2024 07:39:33 +0000
+Message-ID: <80936.c2164860108@nixpkgs.nixlore.dev>
+In-Reply-To: <80936@nixpkgs.nixlore.dev>
+References: <80936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80865#issuecomment-1913324745
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-2164860108
+X-GitHub-Login: ditsuke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we want this, we will probably want to [not treat all GTK versions as monoliths](https://github.com/NixOS/nixpkgs/pull/80865#discussion_r382976636) and go [more in the direction of RFC 42](https://github.com/NixOS/nixpkgs/pull/80865#discussion_r382975271).
+Reproduced on nixpkgs `1a9df4f74273f90d04e621e8516777efcec2802a`, on Fedora 40. Neither Kitty nor Alacrity work.
