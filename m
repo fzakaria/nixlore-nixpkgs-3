@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: compiling Cuda >=9.2 fails, because of hardening flags
-Date: Tue, 30 Apr 2024 04:37:03 +0000
-Message-ID: <83348.closed.1714451823@nixpkgs.nixlore.dev>
-In-Reply-To: <83348@nixpkgs.nixlore.dev>
-References: <83348@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cwtch.im
+Date: Mon, 17 Jun 2024 00:53:59 +0000
+Message-ID: <83376.c2171978673@nixpkgs.nixlore.dev>
+In-Reply-To: <83376@nixpkgs.nixlore.dev>
+References: <83376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83348
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83376#issuecomment-2171978673
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hi, folks. I just opened a PR adding cwtch.im for Linux. I'd appreciate it if you could give it a try and let me know if you run in to any issues.
