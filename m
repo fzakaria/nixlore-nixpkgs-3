@@ -1,27 +1,27 @@
-From: "straight-shoota" <straight-shoota@users.noreply.github.com>
+From: "honza" <honza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crystal: 0.26.1 and introduce 0.25.1
-Date: Tue, 14 May 2024 12:30:31 +0000
-Message-ID: <47166.rc1599945217@nixpkgs.nixlore.dev>
-In-Reply-To: <47166.rc1599116027@nixpkgs.nixlore.dev>
-References: <47166@nixpkgs.nixlore.dev> <47166.rc1599116027@nixpkgs.nixlore.dev>
+Subject: Re: Firefox extension that uses native messaging does not work
+Date: Mon, 17 Jun 2024 17:39:10 +0000
+Message-ID: <47340.c2173972443@nixpkgs.nixlore.dev>
+In-Reply-To: <47340@nixpkgs.nixlore.dev>
+References: <47340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47166#discussion_r1599945217
-X-GitHub-Login: straight-shoota
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47340#issuecomment-2173972443
+X-GitHub-Login: honza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-> @@ -1,93 +1,142 @@
-> [...]
-> +
-> +    buildFlags = [
-> +      "all" "docs"
-> +    ];
-> +
-> +    FLAGS = [
-> +      "--release"
-> +      "--single-module" # needed for deterministic builds
+> FYI the workaround described [here](https://github.com/NixOS/nixpkgs/issues/47340#issuecomment-440645870) was not necessary in anymore in 23.05 but after updating to 23.11 browserpass seems to be broken again. The debug console of the extension shows:
+> 
+> ```
+> Error: No such native application com.github.browserpass.native
+> ```
+> 
+> So I've re-enabled the workaround but the native extension name has changed. The new version is:
+> 
+> ```nix
+> home.file.".mozilla/native-messaging-hosts/com.github.browserpass.native.json".source = "${pkgs.browserpass}/lib/mozilla/native-messaging-hosts/com.github.browserpass.native.json";
+> ```
 
-Oh that's nice to hear. I'm happy to help if you need any upstream support or expertise.
+This works for me.
