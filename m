@@ -1,15 +1,21 @@
-From: "I-Want-ToBelieve" <I-Want-ToBelieve@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install a new KDE theme
-Date: Fri, 14 Jun 2024 16:28:59 +0000
-Message-ID: <76615.c2168368276@nixpkgs.nixlore.dev>
-In-Reply-To: <76615@nixpkgs.nixlore.dev>
-References: <76615@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_mounting_NFS_=E2=80=93_unit_rpcstatd.service_not_found?=
+Date: Wed, 19 Jun 2024 12:51:50 +0000
+Message-ID: <76671.c2178645974@nixpkgs.nixlore.dev>
+In-Reply-To: <76671@nixpkgs.nixlore.dev>
+References: <76671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76615#issuecomment-2168368276
-X-GitHub-Login: I-Want-ToBelieve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76671#issuecomment-2178645974
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kde 6 same issues
+Repro on 23.11. `boot.supportedFilesystems = [ "nfs" ];` is sufficent for a fix: it starts the required service.
+
+What would be required for this issue to be closed? Is there a logical place to document this requirement? The manual lacks a file share chapter.
+
+----
+
+Tangential: not required for GNOME. If you get a `Permission denied: Perhaps this host is disallowed or a privileged port is needed`, ensure you allow non-root mounts on the server-side.
