@@ -1,17 +1,17 @@
-From: "rudra-code-creator" <rudra-code-creator@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/dconf: Allow creating custom databases
-Date: Fri, 21 Jun 2024 05:25:11 +0000
-Message-ID: <54150.c2182024303@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jun 2024 05:50:24 +0000
+Message-ID: <54150.c2182047678@nixpkgs.nixlore.dev>
 In-Reply-To: <54150@nixpkgs.nixlore.dev>
 References: <54150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54150#issuecomment-2182024303
-X-GitHub-Login: rudra-code-creator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54150#issuecomment-2182047678
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we deprecate extraGSettingsOverrides?
+One thing that `extraGSettingsOverrides` does is schema validation. So ideally, we would have a high-level GSettings module, that checks provided settings against specified schemas. **Edit:** Opened https://github.com/NixOS/nixpkgs/issues/321438
 
-Yes. I think deprecating extraGSettingsOverrides is the goal. From my understanding
+Deprecation will also include writing docs.
