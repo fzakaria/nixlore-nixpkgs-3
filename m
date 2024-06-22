@@ -1,33 +1,26 @@
 From: "MoshPitCodes" <MoshPitCodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nixos graphical install ISO results in black screen on vmware workstation
-Date: Sat, 22 Jun 2024 11:13:13 +0000
-Message-ID: <16569.c2183983307@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jun 2024 13:05:46 +0000
+Message-ID: <16569.c2184026236@nixpkgs.nixlore.dev>
 In-Reply-To: <16569@nixpkgs.nixlore.dev>
 References: <16569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16569#issuecomment-2183983307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16569#issuecomment-2184026236
 X-GitHub-Login: MoshPitCodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can anyone confirm that this issue is back with NixOS 24.05 graphical install and VMWare Workstation 17.5.2? VM Config as follows:
+So, I just went back to try again, and here is what I did so far:
 
-4 CPUs with 2 cores each
-16GB RAM
-3D Acceleration 8GB
-Boot Mode UEFI, no secure boot
-Side Channel Mitigations disabled
-250GB SSD NVMe
-Guest OS config: Linux, Other Linux 6.x kernel 64-bit
+Disabling 3D Acceleration completely
+- This makes the VM boot into the graphical ISO and the installer is started automatically
 
-I have been trying for days now and the non-graphical install just works fine. Even just booting into the graphical ISO (I can get to the point where the Nix logo is shown with a throbber), I only get a blackscreen with the mouse pointer displayed (but not reacting to inputs). VMWare process is running fine, other OS (Windows, Linux) work fine. 
+I have used guided partitioning and enabled SWAP with no hibernation. However, the installation fails with the following error message:
 
-Any information would be very much appreciated!
+`failed while activating:/dev/mapper//dev/sda3`
 
+Disabling the SWAP option completely seems to resolve the issue and the installer finishes successfully. However, the progress bar was sitting at 46% the entire time, logs showed packages being copied etc., so probably just a visual issue. I can boot into the installed OS and everything seems to work fine at this point.
 
-**EDIT:
-ISO used: nixos-gnome-24.05.1695.dd457de7e08c-x86_64-linux.iso
-Underlying hardware: 13700k, 32GB DDR5 5200, NVMe SSDs, 1GBit Ethernet/ISP
-VMWare Workstation version: 17.5.2 build-23775571
+Is anyone able and willing to explain to me what might be happening here? I can't make sense of any of this. I have also tried with Ubuntu 24.04 with the original settings posted above, works fine with no issues.
