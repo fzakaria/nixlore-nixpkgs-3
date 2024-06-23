@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemctl kexec always boots /nix/var/nix/profiles/system even if custom profile is selected in nixos-rebuild
-Date: Wed, 08 May 2024 09:15:35 +0000
-Message-ID: <50300.c2100130898@nixpkgs.nixlore.dev>
-In-Reply-To: <50300@nixpkgs.nixlore.dev>
-References: <50300@nixpkgs.nixlore.dev>
+Subject: Re: Package request `zulip` (server, not `zulip-desktop`)
+Date: Sun, 23 Jun 2024 08:33:42 +0000
+Message-ID: <50209.c2184902693@nixpkgs.nixlore.dev>
+In-Reply-To: <50209@nixpkgs.nixlore.dev>
+References: <50209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50300#issuecomment-2100130898
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50209#issuecomment-2184902693
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But I think the `/run/next-system` avenue is an OK one. Given it also helps with `soft-reboot`.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-community-zulip/11683/10
