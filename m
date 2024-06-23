@@ -1,17 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt: Can't migrate a VM to NixOS
-Date: Sun, 12 May 2024 22:34:50 +0000
-Message-ID: <32086.c2106396075@nixpkgs.nixlore.dev>
-In-Reply-To: <32086@nixpkgs.nixlore.dev>
-References: <32086@nixpkgs.nixlore.dev>
+Subject: Re: nixos/systemd-initrd: key sharing for encryption services
+Date: Sun, 23 Jun 2024 14:19:54 +0000
+Message-ID: <32279.c2185009110@nixpkgs.nixlore.dev>
+In-Reply-To: <32279@nixpkgs.nixlore.dev>
+References: <32279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32086#issuecomment-2106396075
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32279#issuecomment-2185009110
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like libvirt has a NixOS module; is there any way we can preset a working configuration value in that file?
-
-If not, I agree with the previous comment that this should be closed.
+Bug still present in NixOS 24.05. Added a note about this to the NixOS wiki https://nixos.wiki/wiki/Bcachefs#NixOS_installation_on_bcachefs
