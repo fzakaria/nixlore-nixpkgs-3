@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabianhauser" <fabianhauser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request `zulip` (server, not `zulip-desktop`)
-Date: Sun, 23 Jun 2024 08:33:42 +0000
-Message-ID: <50209.c2184902693@nixpkgs.nixlore.dev>
-In-Reply-To: <50209@nixpkgs.nixlore.dev>
-References: <50209@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: make upgrades more robust
+Date: Tue, 25 Jun 2024 10:14:08 +0000
+Message-ID: <50251.c2188517386@nixpkgs.nixlore.dev>
+In-Reply-To: <50251@nixpkgs.nixlore.dev>
+References: <50251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50209#issuecomment-2184902693
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50251#issuecomment-2188517386
+X-GitHub-Login: fabianhauser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I think this got fixed in the meantime, at least the last updates for nextcloud went really smooth for me. So I think we can close this. Any objections?
 
-https://discourse.nixos.org/t/nix-community-zulip/11683/10
+I agree :+1:
