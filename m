@@ -1,34 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "noisesfromspace" <noisesfromspace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: audit.log rotation
-Date: Wed, 26 Jun 2024 20:30:58 +0000
-Message-ID: <44059.c2192573301@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jun 2024 11:00:02 +0000
+Message-ID: <44059.c2196639027@nixpkgs.nixlore.dev>
 In-Reply-To: <44059@nixpkgs.nixlore.dev>
 References: <44059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44059#issuecomment-2192573301
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44059#issuecomment-2196639027
+X-GitHub-Login: noisesfromspace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i had a chance to look into this a little bit the other night
+I've tried setting up [`logrotate`](https://search.nixos.org/options?channel=24.05&from=0&size=50&sort=relevance&type=packages&query=services.logrotate) but set it to a week and don't know if it'll work yet. 
 
-the `audit` package has had a major version bump and appears to require a few changes... i suggest we entirely overhaul the `services.audit` and `services.auditd` modules and merge them into one when we do the major version bump... but this is probably a bit of a bigger job and requires more expertise with the `audit` stack than i currently have
-
-so what do we do in the meantime? at this very moment i suggest you add this configuration to your server:
-
-```
-{ config, pkgs, lib, ... }:
-{
-  environment.etc."audit/auditd.conf".text = ''
-    num_logs = 5
-  '';
-}
-```
-
-and then restart the `auditd` service
-
----
-
-so who has experience with `auditd` in the `4.x` series of releases? :thinking:
+I don't know how easy it is but adding a simple Wiki page on how to setup `auditd` with `logrotate` could be an idea?
