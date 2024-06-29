@@ -1,44 +1,17 @@
-From: "timlinux" <timlinux@users.noreply.github.com>
+From: "asonix" <asonix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ship usual Python packages with QGIS
-Date: Sat, 29 Jun 2024 16:47:04 +0000
-Message-ID: <59842.c2198258635@nixpkgs.nixlore.dev>
-In-Reply-To: <59842@nixpkgs.nixlore.dev>
-References: <59842@nixpkgs.nixlore.dev>
+Subject: Re: generate-config.pl does not work well with boot.kernelPatches.extraConfig
+Date: Sat, 29 Jun 2024 21:19:30 +0000
+Message-ID: <59914.c2198339373@nixpkgs.nixlore.dev>
+In-Reply-To: <59914@nixpkgs.nixlore.dev>
+References: <59914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59842#issuecomment-2198258635
-X-GitHub-Login: timlinux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59914#issuecomment-2198339373
+X-GitHub-Login: asonix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are new to nixos and looking for a working example of how to incorporate new python dependencies into your flake or configuration.nix without recompiling QGIS yourself, maybe this snippet will help you:
+Just ran into a similar issue where I had to use the kernelPatches extraConfig workaround.
 
-```
-{
-  config,
-  pkgs,
-  ...
-}: {
-  environment.systemPackages = with pkgs; [
-    (qgis.override {
-      extraPythonPackages = ps:
-        with ps; [
-          numpy
-          requests
-          debugpy
-          future
-          matplotlib
-          pandas
-          geopandas
-          plotly
-          pyqt5_with_qtwebkit
-          pyqtgraph
-          rasterio
-          sqlalchemy
-        ];
-    })
-    # other packages
-  ];
-}
-```
+the configuration script kept reading `DRM_PANEL_BOE_TH101MB31UIG002_28A` before its dependency `BACKLIGHT_CLASS_DEVICE` and would fail.
