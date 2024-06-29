@@ -1,17 +1,44 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "timlinux" <timlinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GSConnect does not work with GDM
-Date: Fri, 31 May 2024 16:53:16 +0000
-Message-ID: <59907.c2142642709@nixpkgs.nixlore.dev>
-In-Reply-To: <59907@nixpkgs.nixlore.dev>
-References: <59907@nixpkgs.nixlore.dev>
+Subject: Re: Ship usual Python packages with QGIS
+Date: Sat, 29 Jun 2024 16:47:04 +0000
+Message-ID: <59842.c2198258635@nixpkgs.nixlore.dev>
+In-Reply-To: <59842@nixpkgs.nixlore.dev>
+References: <59842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59907#issuecomment-2142642709
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59842#issuecomment-2198258635
+X-GitHub-Login: timlinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+If you are new to nixos and looking for a working example of how to incorporate new python dependencies into your flake or configuration.nix without recompiling QGIS yourself, maybe this snippet will help you:
 
-https://discourse.nixos.org/t/gsconnect-does-not-work-with-gdm/46271/1
+```
+{
+  config,
+  pkgs,
+  ...
+}: {
+  environment.systemPackages = with pkgs; [
+    (qgis.override {
+      extraPythonPackages = ps:
+        with ps; [
+          numpy
+          requests
+          debugpy
+          future
+          matplotlib
+          pandas
+          geopandas
+          plotly
+          pyqt5_with_qtwebkit
+          pyqtgraph
+          rasterio
+          sqlalchemy
+        ];
+    })
+    # other packages
+  ];
+}
+```
