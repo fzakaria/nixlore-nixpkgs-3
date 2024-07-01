@@ -1,17 +1,38 @@
-From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Declarative printer configuration fails if printer unavailable
-Date: Sat, 29 Jun 2024 01:27:31 +0000
-Message-ID: <78535.c2197820895@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 14:14:43 +0000
+Message-ID: <78535.c2200268221@nixpkgs.nixlore.dev>
 In-Reply-To: <78535@nixpkgs.nixlore.dev>
 References: <78535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78535#issuecomment-2197820895
-X-GitHub-Login: IreneKnapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78535#issuecomment-2200268221
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this bug definitely went away for a while, or else there are conditions under which it doesn't manifest (perhaps it doesn't break unless the existing CUPS config changes?)
+I can confirm that my solution works. So:
 
-anyway, it's a problem again for me in 24.05, just in case mentioning that is useful to diagnosis or prioritization
+1. add the printer manually
+2. grab the generated ppd from /var/lib/cups/ppd
+3. add the following to your config:
+
+```nix
+services.printing.enable = true;
+
+services.printing.drivers = lib.singleton (pkgs.linkFarm "drivers" [
+  { name = "share/cups/model/myprinter.ppd";
+    path = ./myprinter.ppd;
+  }
+]);
+
+hardware.printers.ensurePrinters = [
+  { name        = "my-printer";
+    description = "some random printer";
+    location    = "at home";
+    deviceUri   = "ipps://my-printer.local:631/ipp/print";
+    model       = "myprinter.ppd";
+  }
+];
+```
