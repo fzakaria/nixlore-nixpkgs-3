@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch to systemd-networkd
-Date: Wed, 12 Jun 2024 18:24:47 +0000
-Message-ID: <10001.c2163657134@nixpkgs.nixlore.dev>
-In-Reply-To: <10001@nixpkgs.nixlore.dev>
-References: <10001@nixpkgs.nixlore.dev>
+Subject: Re: fstab "user" and "users" options need setuid mount/umount commands
+Date: Tue, 16 Jul 2024 16:43:31 +0000
+Message-ID: <9848.c2231378157@nixpkgs.nixlore.dev>
+In-Reply-To: <9848@nixpkgs.nixlore.dev>
+References: <9848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10001#issuecomment-2163657134
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9848#issuecomment-2231378157
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This can be achieved by [systemd.network.wait-online.anyInterface = true;](https://search.nixos.org/options?channel=unstable&show=systemd.network.wait-online.anyInterface&from=0&size=50&sort=relevance&type=packages&query=systemd.network.wait-online.anyInterface) option too.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This is now the default behaviour for `networking.useNetworkd = true ` with `networking.useDHCP = true`
+https://discourse.nixos.org/t/cant-mount-samba-share-as-a-user/49171/1
