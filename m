@@ -1,18 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "christoph-blessing" <christoph-blessing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: okular warns about missing breeze icon theme
-Date: Sun, 07 Jul 2024 10:20:48 +0000
-Message-ID: <53750.c2212399031@nixpkgs.nixlore.dev>
-In-Reply-To: <53750@nixpkgs.nixlore.dev>
-References: <53750@nixpkgs.nixlore.dev>
+Subject: Re: Use Software Heritage as a fallback download location
+Date: Wed, 17 Jul 2024 17:57:17 +0000
+Message-ID: <53653.c2233895873@nixpkgs.nixlore.dev>
+In-Reply-To: <53653@nixpkgs.nixlore.dev>
+References: <53653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53750#issuecomment-2212399031
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53653#issuecomment-2233895873
+X-GitHub-Login: christoph-blessing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Same here. `apt install breeze-icon-theme` has fixed that for me for okular 21.12.3. But this is just a fix, not a solution.
-
-What? Are you using nix on Debian/Ubuntu? If you're not using nix, then this is the wrong repo to comment on.
-I don't see this warning on GNOME/Wayland on NixOS 24.05 with Okular 23.08.05.
+I stumbled across this when looking into combining the source code from SWH with the build instructions from nixpkgs for a work project but it seems to be abandoned. Does anyone know what the current status is?
