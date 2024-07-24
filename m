@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Rots" <Rots@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash segfaults on 20.03 when entering nix-shell using buildFHSUserEnv and 19.09 nixpkgs
-Date: Mon, 01 Apr 2024 02:31:18 +0000
-Message-ID: <85972.closed.1711938678@nixpkgs.nixlore.dev>
-In-Reply-To: <85972@nixpkgs.nixlore.dev>
-References: <85972@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: qt + glx broken / segfault / "Could not initialize GLX"
+Date: Wed, 24 Jul 2024 06:28:57 +0000
+Message-ID: <85866.c2247009174@nixpkgs.nixlore.dev>
+In-Reply-To: <85866@nixpkgs.nixlore.dev>
+References: <85866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85972
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85866#issuecomment-2247009174
+X-GitHub-Login: Rots
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+also a problem on WSL
