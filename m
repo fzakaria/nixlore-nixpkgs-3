@@ -1,26 +1,21 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: RFC 55 - Remove inactive Nixpkgs committers
-Date: Sun, 07 Jul 2024 21:30:09 +0000
-Message-ID: <88867.c2212582623@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 18:28:12 +0000
+Message-ID: <88867.c2253267554@nixpkgs.nixlore.dev>
 In-Reply-To: <88867@nixpkgs.nixlore.dev>
 References: <88867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88867#issuecomment-2212582623
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88867#issuecomment-2253267554
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I accept being removed of commit rights. Although I have made a few
-contributions, I always go through PR and wait for others to merge.
+> There are valid situations in which somebody get commit access without currently maintaining any packages.
 
-On Sun, Jul 07, 2024 at 12:35:22PM -0700, Jörg Thalheim wrote:
-> The maintainers is a straight forward to find someones contact details without requiring any api and the githubId will also allow to match users even when they change their usernames. I think this is the minimum of accountability that we can expect for people that can commit.
-> 
-> -- 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/88867#issuecomment-2212547579
-> You are receiving this because you were mentioned.
-> 
-> Message ID: ***@***.***>
+Having the commit bit implies having a maintainership role - not necessarily a *package* maintainership role.
+
+Indeed, sporadic package maintenance does not even require having a dedicated field in maintainers set. 
+
+Therefore, if the person relinquished the maintainership, it makes no sense to keep the commit bit.
