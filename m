@@ -1,23 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "goatastronaut0212" <goatastronaut0212@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Handling hunter package manager
-Date: Sun, 21 Apr 2024 22:22:20 +0000
-Message-ID: <27431.c2068222294@nixpkgs.nixlore.dev>
-In-Reply-To: <27431@nixpkgs.nixlore.dev>
-References: <27431@nixpkgs.nixlore.dev>
+Subject: Re: No support for canon lasor printer. (CAPT Printer Driver for Linux)
+Date: Sun, 04 Aug 2024 16:32:56 +0000
+Message-ID: <27323.c2267599048@nixpkgs.nixlore.dev>
+In-Reply-To: <27323@nixpkgs.nixlore.dev>
+References: <27323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27431#issuecomment-2068222294
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27323#issuecomment-2267599048
+X-GitHub-Login: goatastronaut0212
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While triaging, I'm noting here that the domain name lapsed.
+I don't know what about yours, but it seems like there is another community effort in reverse engineering these printers https://github.com/mounaiban/captdriver/wiki#supported-devices
 
-Some notes here:
-
- - https://www.fltk.org/str.php?L3505 (comment `#`7)
-
-The new(?) project is reportedly maintained(?) here:
-
- - https://github.com/cpp-pm/hunter
+I do test it recently via `canon-capt` already packaged in NixOS and it works quite great for me. Maybe you can try to test it? @wizzup
