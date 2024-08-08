@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installing VirtualBox from unstable
-Date: Sun, 31 Mar 2024 15:14:57 +0000
-Message-ID: <35440.c2028794342@nixpkgs.nixlore.dev>
-In-Reply-To: <35440@nixpkgs.nixlore.dev>
-References: <35440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/ceph: Add a service module that enables the configuration of ceph through nixos
+Date: Thu, 08 Aug 2024 03:20:45 +0000
+Message-ID: <35299.c2274876869@nixpkgs.nixlore.dev>
+In-Reply-To: <35299@nixpkgs.nixlore.dev>
+References: <35299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35440#issuecomment-2028794342
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35299#issuecomment-2274876869
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+```perl
+    $aio->mustFail(
+      "ceph osd pool ls | grep 'aio-test'",
+      "ceph osd pool delete aio-other-test aio-other-test --yes-i-really-really-mean-it"
+```
 
-https://discourse.nixos.org/t/install-unstable-virtualbox-7-0-14/42502/1
+@lejonet  Why do we expect that the above two commands fail?
+
+In https://github.com/NixOS/nixpkgs/pull/330226 it fails with
+
+```
+monA # Error EPERM: pool deletion is disabled; you must first set the mon_allow_pool_delete config option to true before you can destroy a pool
+```
+
+but I'm not sure that's what you wanted to test.
