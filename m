@@ -1,23 +1,19 @@
-From: "ShadowCreator" <ShadowCreator@users.noreply.github.com>
+From: "jdbosser" <jdbosser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: How to debug "waiting for device to appear".
-Date: Tue, 13 Aug 2024 02:29:39 +0000
-Message-ID: <24584.c2285226276@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2024 14:13:20 +0000
+Message-ID: <24584.c2286365796@nixpkgs.nixlore.dev>
 In-Reply-To: <24584@nixpkgs.nixlore.dev>
 References: <24584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24584#issuecomment-2285226276
-X-GitHub-Login: ShadowCreator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24584#issuecomment-2286365796
+X-GitHub-Login: jdbosser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jdbosser sorry haha, my eldest was a month old when I closed the issue so in my lack of sleep zombie state I didn't elaborate (I don't have access to the liamwigney account anymore but this was my alt).
+I failed myself and the community. I think I managed to solve my issue, but I no longer remember how I solved it. Maybe, I managed to do something with APCI. I should have posted it here.
 
-My issue was really simple, after install I was changing from APCI back to RAID in the BIOS. But I needed to just leave the disk setting as APCI to book NixOS. 
-
-The problem was that I was dual booting and windows was installed with RAID enabled so I had to manually swap between settings in the BIOS depending on which OS I was trying to use.
-
-So the issue was literally RAID mode didn't/doesn't work like my admittedly short comment says. These days I only run NixOS so I just keep it in APCI mode! 
-
-Hopefully this helps if you've got the same issue
+ I am impressed that you remember so many details, given that it was 7 years ago you found your fix. 
+ 
+Thank you so much for taking the time to get back to this issue and update it.
