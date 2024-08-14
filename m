@@ -1,25 +1,56 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Mon, 14 Dec 2026 09:36:56 +0000
-Message-ID: <547171.c7694053236@nixpkgs.nixlore.dev>
-In-Reply-To: <547171@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.args: drop
+Date: Wed, 14 Aug 2024 04:17:53 +0000
+Message-ID: <334535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#issuecomment-7694053236
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334535
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20240814041753.VnTS54T64Gjzn4tkxaFl9FfJryL-OLQl-xianR28hUE@z>
 
-> Vars takes care of how to generate secrets while the contract takes care of how a service can ask for a secret.
+## Description of changes
 
-Hence my proposal to separate consumer concerns out of the vars (provider/generator). Today there is this `deploy` flag: https://github.com/NixOS/nixpkgs/pull/547171/changes#diff-4870f84bd934b1e77301dff37b236ac73093b5e4c28d29e776f1b2bda88ec735R38
+packages depending on `clint`
 
-This duplicates the information a consumer edge already has.  If a services consumes it, the machine must get it. 
+- legit
+- knowsmore
+- itchiodl
+- fdroidserver
 
-In my zerotier example above, this leads to 2 problems:
-- jon must declare the identities of sara and bob to compute their IPs
-- If someone forgets deploy = false, jon receives the private keys of both machines.
+## Things done
 
-So I propose: Vars drops `deploy` (and potentially other consumer concerns) and fulfills only fileSecrets requests instead.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334535
+base-commit: ba3bae5c24cd81ca3494eb0149d1ca17a73bd005
