@@ -1,35 +1,86 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] itchiodl: remove clint dependency
-Date: Wed, 14 Aug 2024 04:17:54 +0000
-Message-ID: <334535.patch.d329a8409188@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.clint: drop
+Date: Wed, 14 Aug 2024 04:17:55 +0000
+Message-ID: <334535.patch.9d451bb405e2@nixpkgs.nixlore.dev>
 In-Reply-To: <334535@nixpkgs.nixlore.dev>
 References: <334535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334535/commits/d329a84091888af7f1405aaa0d92a86dc84744b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334535/commits/9d451bb405e2d69544c3f999b0e333320ad34ae2
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/it/itchiodl/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../python-modules/clint/default.nix          | 34 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/clint/default.nix
 
-diff --git a/pkgs/by-name/it/itchiodl/package.nix b/pkgs/by-name/it/itchiodl/package.nix
-index 7df0ac70b8e9..c38d4cb985e5 100644
---- a/pkgs/by-name/it/itchiodl/package.nix
-+++ b/pkgs/by-name/it/itchiodl/package.nix
-@@ -23,10 +23,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/development/python-modules/clint/default.nix b/pkgs/development/python-modules/clint/default.nix
+deleted file mode 100644
+index e95c6f26c397..000000000000
+--- a/pkgs/development/python-modules/clint/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  setuptools,
+-  pytestCheckHook,
+-  args,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "clint";
+-  version = "0.5.1";
+-  pyproject = true;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-BSJMMrEHVWPQsW0AFfqvnaQ6ohTkohQOUfCHieekxao=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [ args ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  pythonImportsCheck = [ "clint" ];
+-
+-  meta = {
+-    homepage = "https://github.com/kennethreitz/clint";
+-    description = "Python Command Line Interface Tools";
+-    license = lib.licenses.isc;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index cbea43fce52a..3c2c902aeaaf 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -179,6 +179,7 @@ mapAliases {
+   class-doc = throw "'class-doc' has been removed as its no longer used and no longer updated '"; # Added 2026-11-18
+   class-registry = throw "'class-registry' has been renamed to/replaced by 'phx-class-registry'"; # Converted to throw 2025-10-29
+   cmd2_4 = cmd2; # added 2026-11-14
++  clint = throw "'clint' has been removed as the upstream repository was archived in 2024"; # added 2026-12-14
+   ColanderAlchemy = throw "'ColanderAlchemy' has been renamed to/replaced by 'colanderalchemy'"; # Converted to throw 2025-10-29
+   command_runner = throw "'command_runner' has been renamed to/replaced by 'command-runner'"; # Converted to throw 2025-10-29
+   commitizen = throw "commitizen has been promoted to a top-level attribute name: `pkgs.commitizen`"; # added 2025-09-14
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 02eb2203c948..b58d06d1be6b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3349,8 +3349,6 @@ self: super: with self; {
+     }
+   );
  
-   propagatedBuildInputs = with python3Packages; [
-     beautifulsoup4
--    clint
-     requests
-   ];
+-  clint = callPackage ../development/python-modules/clint { };
+-
+   clintermission = callPackage ../development/python-modules/clintermission { };
  
-+  pythonRemoveDeps = [ "clint" ]; # unused upstream
-+
-   meta = {
-     homepage = "https://github.com/Emersont1/itchio";
-     description = "itch.io download tool";
+   clip = callPackage ../development/python-modules/clip { };
