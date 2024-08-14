@@ -1,86 +1,74 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.clint: drop
-Date: Wed, 14 Aug 2024 04:17:55 +0000
-Message-ID: <334535.patch.9d451bb405e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.args: drop
+Date: Wed, 14 Aug 2024 04:17:56 +0000
+Message-ID: <334535.patch.25b31ff0a58e@nixpkgs.nixlore.dev>
 In-Reply-To: <334535@nixpkgs.nixlore.dev>
 References: <334535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334535/commits/9d451bb405e2d69544c3f999b0e333320ad34ae2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334535/commits/25b31ff0a58ece82662586c63dbf131e149cbf68
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/clint/default.nix          | 34 -------------------
+ .../python-modules/args/default.nix           | 22 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/development/python-modules/clint/default.nix
+ 3 files changed, 1 insertion(+), 24 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/args/default.nix
 
-diff --git a/pkgs/development/python-modules/clint/default.nix b/pkgs/development/python-modules/clint/default.nix
+diff --git a/pkgs/development/python-modules/args/default.nix b/pkgs/development/python-modules/args/default.nix
 deleted file mode 100644
-index e95c6f26c397..000000000000
---- a/pkgs/development/python-modules/clint/default.nix
+index 8a4c132ecac9..000000000000
+--- a/pkgs/development/python-modules/args/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
+@@ -1,22 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  setuptools,
--  pytestCheckHook,
--  args,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "clint";
--  version = "0.5.1";
--  pyproject = true;
+-  pname = "args";
+-  version = "0.1.0";
+-  format = "setuptools";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-BSJMMrEHVWPQsW0AFfqvnaQ6ohTkohQOUfCHieekxao=";
+-    hash = "sha256-p4W42DdiXpthw5EIUy2VuFJ0rNZ5aTtx67UVaEj8+BQ=";
 -  };
 -
--  build-system = [ setuptools ];
--
--  dependencies = [ args ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  pythonImportsCheck = [ "clint" ];
--
 -  meta = {
--    homepage = "https://github.com/kennethreitz/clint";
--    description = "Python Command Line Interface Tools";
--    license = lib.licenses.isc;
--    maintainers = [ ];
+-    description = "Command Arguments for Humans";
+-    homepage = "https://github.com/kennethreitz/args";
+-    license = lib.licenses.bsd2;
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index cbea43fce52a..3c2c902aeaaf 100644
+index 3c2c902aeaaf..f78b60333246 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -179,6 +179,7 @@ mapAliases {
-   class-doc = throw "'class-doc' has been removed as its no longer used and no longer updated '"; # Added 2026-11-18
-   class-registry = throw "'class-registry' has been renamed to/replaced by 'phx-class-registry'"; # Converted to throw 2025-10-29
-   cmd2_4 = cmd2; # added 2026-11-14
-+  clint = throw "'clint' has been removed as the upstream repository was archived in 2024"; # added 2026-12-14
-   ColanderAlchemy = throw "'ColanderAlchemy' has been renamed to/replaced by 'colanderalchemy'"; # Converted to throw 2025-10-29
-   command_runner = throw "'command_runner' has been renamed to/replaced by 'command-runner'"; # Converted to throw 2025-10-29
-   commitizen = throw "commitizen has been promoted to a top-level attribute name: `pkgs.commitizen`"; # added 2025-09-14
+@@ -105,6 +105,7 @@ mapAliases {
+   arelle = arelle-release; # added 2026-11-11
+   arelle-headless = throw "'arelle-headless' has been removed. Please use `.override { gui = false; }` to disable the GUI instead."; # added 2026-11-11
+   argon2_cffi = throw "'argon2_cffi' has been renamed to/replaced by 'argon2-cffi'"; # Converted to throw 2025-10-29
++  args = throw "'args' has been removed as the upstream repository was archived in 2018"; # Added 2026-12-14
+   asmog = throw "'asmog' has been removed because the service it polled is offline and the library has been unmaintained since 2019"; # Added 2026-06-04
+   aspell-python = aspell-python-py3; # added 2026-06-18
+   aspy-refactor-imports = throw "'aspy-refactor-imports' has been renamed to/replaced by 'classify-imports'"; # Added 2026-05-22
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02eb2203c948..b58d06d1be6b 100644
+index b58d06d1be6b..470c5ec21f04 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3349,8 +3349,6 @@ self: super: with self; {
-     }
-   );
+@@ -1363,8 +1363,6 @@ self: super: with self; {
  
--  clint = callPackage ../development/python-modules/clint { };
+   argparse-manpage = callPackage ../development/python-modules/argparse-manpage { };
+ 
+-  args = callPackage ../development/python-modules/args { };
 -
-   clintermission = callPackage ../development/python-modules/clintermission { };
+   aria2p = callPackage ../development/python-modules/aria2p { };
  
-   clip = callPackage ../development/python-modules/clip { };
+   ariadne = callPackage ../development/python-modules/ariadne { };
