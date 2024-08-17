@@ -1,15 +1,15 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FSharp is out of date
-Date: Mon, 18 Dec 2023 17:27:57 +0000
-Message-ID: <60242.c1861130462@nixpkgs.nixlore.dev>
-In-Reply-To: <60242@nixpkgs.nixlore.dev>
-References: <60242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: Skip paths excluded by pathsToLink as soon as they are encountered.
+Date: Sat, 17 Aug 2024 22:37:03 +0000
+Message-ID: <60396.c2295014870@nixpkgs.nixlore.dev>
+In-Reply-To: <60396@nixpkgs.nixlore.dev>
+References: <60396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60242#issuecomment-1861130462
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60396#issuecomment-2295014870
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `fsharp` package is still there though, and it confused me at least. It may be good to remove, or at least add a comment to tell people that `dotnet-sdk` is more likely what they want.
+What with the constant moving milestones on this? (It's already uh pretty stale)
