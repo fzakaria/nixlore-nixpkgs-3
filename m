@@ -1,49 +1,51 @@
-From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
+From: "wildwestrom" <wildwestrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] gimp3: init at 3.0.2
-Date: Tue, 30 Jul 2024 13:45:55 +0000
-Message-ID: <67576.c2258393021@nixpkgs.nixlore.dev>
+Date: Tue, 20 Aug 2024 05:55:26 +0000
+Message-ID: <67576.c2298024333@nixpkgs.nixlore.dev>
 In-Reply-To: <67576@nixpkgs.nixlore.dev>
 References: <67576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#issuecomment-2258393021
-X-GitHub-Login: ulysses4ever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#issuecomment-2298024333
+X-GitHub-Login: wildwestrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[git.sr.ht/~fd/nix-configs#gimp-devel](https://git.sr.ht/~fd/nix-configs/tree/main/item/pkgs/gimp-devel) works great for me, thank you! I run it on Sway with Xwayland disabled, so the "normal" released version of Gimp from nixpkgs-24.05 gives me the pesky `Cannot open display: `.
+Something must have changed recently, but one of the tests fails to pass when building.
 
-One issue with this `gimp-devel` is that it crashes on exit for me. It doesn't make my life any harder but just wanted to share it...
+```console
+nix-build https://github.com/jtojnar/nixpkgs/archive/gimp-meson.tar.gz -A gimp
+# or
+nix run "github:jtojnar/nixpkgs/gimp-meson#gimp"
+```
 
 ```
-❯ nix run https://git.sr.ht/~fd/nix-configs/archive/c1230e2f6383a8982d74475b20219b9455b42ffe.tar.gz#gimp-devel
-This is a development version of GIMP.  Debug messages may appear here.
+Summary of Failures:
 
-gimp_font_factory_load_names: 141 unsupported fonts were ignored. Set the GIMP_DEBUG_FONTS environment variable for a listing.
-set device 'Wayland Pointer' to mode: disabled
-/usr/bin/env: ‘gimp-script-fu-interpreter-3.0’: No such file or directory
-GIMP-WARNING: gimp: gimp_wire_read(): error
+ 9/10 gimp:app / save-and-export                         FAIL             7.23s   (exit status 139 or signal 11 SIGSEGV)
 
-/usr/bin/env: ‘gimp-script-fu-interpreter-3.0’: No such file or directory
-GIMP-WARNING: gimp: gimp_wire_read(): error
+Ok:                 7
+Expected Fail:      0
+Fail:               1
+Unexpected Pass:    0
+Skipped:            2
+Timeout:            0
 
-/nix/store/zmlwq0ijfmz9rf9m46zbikam92cszc34-gimp-2.99.18/lib/gimp/2.99/plug-ins/python-console/pyconsole.py:165: SyntaxWarning: invalid escape sequence '\w'
-  self.nonword_re = re.compile("[^\w\._]")
-double free or corruption (fasttop)
-/nix/store/zmlwq0ijfmz9rf9m46zbikam92cszc34-gimp-2.99.18/lib/gimp/2.99/extensions/org.gimp.extension.goat-exercises/goat-exercise-lua.lua: fatal error: Aborted
-/nix/store/zmlwq0ijfmz9rf9m46zbikam92cszc34-gimp-2.99.18/lib/gimp/2.99/extensions/org.gimp.extension.goat-exercises/goat-exercise-lua.lua (pid:754467): [E]xit, show [S]tack trace or [P]roceed: jpeg-load: found Exif block (9166 bytes)
-set device 'Wayland Wheel Scrolling' to mode: disabled
-jpeg-load: found Exif block (9156 bytes)
-jpeg-save: saving image comment (17 bytes)
-/nix/store/zmlwq0ijfmz9rf9m46zbikam92cszc34-gimp-2.99.18/bin/gimp: fatal error: Segmentation fault
-Cannot access memory at address 0x162d
-Cannot access memory at address 0x1625
-Cannot access memory at address 0x1625
-Cannot access memory at address 0x162d
-Cannot access memory at address 0x162d
-Cannot access memory at address 0x1625
-Cannot access memory at address 0x1625
-
-(script-fu:754514): LibGimpBase-WARNING **: 09:37:54.296: script-fu: gimp_wire_read(): error
+Full log written to /build/gimp-dev-ad7a2e53eb72ef471566fa2d0ce9faeec929fbcf/build/meson-logs/testlog.txt
+error: builder for '/nix/store/rz2qammxp0lvlm9yf9ap4j27pf8354jb-gimp-2.99.14-unstable-2023-03-17.drv' failed with exit code 1;
+       last 10 log lines:
+       >  9/10 gimp:app / save-and-export                         FAIL             7.23s   (exit status 139 or signal 11 SIGSEGV)
+       >
+       > Ok:                 7
+       > Expected Fail:      0
+       > Fail:               1
+       > Unexpected Pass:    0
+       > Skipped:            2
+       > Timeout:            0
+       >
+       > Full log written to /build/gimp-dev-ad7a2e53eb72ef471566fa2d0ce9faeec929fbcf/build/meson-logs/testlog.txt
+       For full logs, run 'nix log /nix/store/rz2qammxp0lvlm9yf9ap4j27pf8354jb-gimp-2.99.14-unstable-2023-03-17.drv'.
 ```
+
+Shall I upload a more complete log?
