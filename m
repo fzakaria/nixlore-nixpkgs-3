@@ -1,15 +1,23 @@
-From: "isovector" <isovector@users.noreply.github.com>
+From: "steve-chavez" <steve-chavez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disabling x11-ssh-askpass while still using Xserver
-Date: Fri, 26 Jul 2024 18:52:33 +0000
-Message-ID: <25290.c2253299117@nixpkgs.nixlore.dev>
-In-Reply-To: <25290@nixpkgs.nixlore.dev>
-References: <25290@nixpkgs.nixlore.dev>
+Subject: Re: Statically linking readline fails
+Date: Mon, 26 Aug 2024 03:30:25 +0000
+Message-ID: <25267.c2309234620@nixpkgs.nixlore.dev>
+In-Reply-To: <25267@nixpkgs.nixlore.dev>
+References: <25267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25290#issuecomment-2253299117
-X-GitHub-Login: isovector
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25267#issuecomment-2309234620
+X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there some workaround for this problem? x11-ssh-askpass is really really awful.
+To compile readline statically nowadays you need to do:
+
+```
+$ nix-shell -p pkgsStatic.readline pkgsStatic.musl
+
+$ gcc -static main.c `pkg-config --static --libs readline`
+```
+
+Using `glibc.static` fails with `undefined reference` errors but `pkgsStatic.musl` works. Also note the order of the source file (`main.c`), it needs to be first. Putting it at the end of the command will fail with `undefined reference ..` errors  (which is very unintuitive).
