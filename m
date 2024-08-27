@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MROvaiz" <MROvaiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get representatives for NixOS assigned to the OSS-Security "distros" mailing list
-Date: Mon, 01 Jul 2024 13:34:58 +0000
-Message-ID: <14819.closed.1719840898@nixpkgs.nixlore.dev>
-In-Reply-To: <14819@nixpkgs.nixlore.dev>
-References: <14819@nixpkgs.nixlore.dev>
+Subject: Re: caddy: add all addons
+Date: Tue, 27 Aug 2024 05:42:44 +0000
+Message-ID: <14671.c2311616843@nixpkgs.nixlore.dev>
+In-Reply-To: <14671@nixpkgs.nixlore.dev>
+References: <14671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14819
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14671#issuecomment-2311616843
+X-GitHub-Login: MROvaiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+how do i use plugin?
+do i have to compile anything? any doc?
