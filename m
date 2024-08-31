@@ -1,17 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "techie2000" <techie2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add missing licenses
-Date: Fri, 05 Jul 2024 11:56:11 +0000
-Message-ID: <43716.c2210744459@nixpkgs.nixlore.dev>
+Date: Sat, 31 Aug 2024 16:02:21 +0000
+Message-ID: <43716.c2322945348@nixpkgs.nixlore.dev>
 In-Reply-To: <43716@nixpkgs.nixlore.dev>
 References: <43716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-2210744459
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-2322945348
+X-GitHub-Login: techie2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for asking here, as it may already be written somewhere but is there any license attribute to mention that the code is unlicensed at the moment ?
-
-EDIT: Found the answer here https://discourse.nixos.org/t/can-i-add-a-package-without-a-license-to-nixpkgs/33844
+[fcgiwrap](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=fcgiwrap) license was added back with commit 1560a465c30b03c052a51d9ca348065f4bf8add4 so can be checked off.
