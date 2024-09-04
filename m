@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: including syslimits.h fails if glibc is in build inputs
-Date: Tue, 13 Aug 2024 06:04:37 +0000
-Message-ID: <8962.c2285403397@nixpkgs.nixlore.dev>
-In-Reply-To: <8962@nixpkgs.nixlore.dev>
-References: <8962@nixpkgs.nixlore.dev>
+Subject: Re: `fetchgit` with `leaveDotGit = true` is still not completely deterministic
+Date: Wed, 04 Sep 2024 11:37:40 +0000
+Message-ID: <8567.c2328712030@nixpkgs.nixlore.dev>
+In-Reply-To: <8567@nixpkgs.nixlore.dev>
+References: <8567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8962#issuecomment-2285403397
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-2328712030
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I think `fetchgit` should throw an eval warning referencing this issue when `leaveDotGit` is enabled.
 
-https://discourse.nixos.org/t/where-is-limits-h/50535/2
+Additionally, this issue doesn't seem to be documented in https://github.com/NixOS/nixpkgs/blob/43b37c5e92802000e2a988cc6652037b49c06a0e/doc/build-helpers/fetchers.chapter.md#fetchgit-fetchgit
