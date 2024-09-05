@@ -1,15 +1,15 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "kr-nn" <kr-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager pegs a CPU when many networks are available
-Date: Tue, 23 Apr 2024 09:59:26 +0000
-Message-ID: <71556.closed.1713866366@nixpkgs.nixlore.dev>
-In-Reply-To: <71556@nixpkgs.nixlore.dev>
-References: <71556@nixpkgs.nixlore.dev>
+Subject: Re: Volume wheel on Corsair K70 erratic (debouncing?) since 19.09
+Date: Thu, 05 Sep 2024 17:36:13 +0000
+Message-ID: <72035.c2332288564@nixpkgs.nixlore.dev>
+In-Reply-To: <72035@nixpkgs.nixlore.dev>
+References: <72035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71556
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72035#issuecomment-2332288564
+X-GitHub-Login: kr-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I am encountering this issue so I guess im reopening it.
