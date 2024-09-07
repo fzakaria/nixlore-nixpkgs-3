@@ -1,15 +1,15 @@
-From: "ntninja" <ntninja@users.noreply.github.com>
+From: "Diti" <Diti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: caddy: add all addons
-Date: Sat, 31 Aug 2024 10:05:16 +0000
-Message-ID: <14671.c2322849569@nixpkgs.nixlore.dev>
+Date: Sat, 07 Sep 2024 13:14:51 +0000
+Message-ID: <14671.c2335183791@nixpkgs.nixlore.dev>
 In-Reply-To: <14671@nixpkgs.nixlore.dev>
 References: <14671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14671#issuecomment-2322849569
-X-GitHub-Login: ntninja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14671#issuecomment-2335183791
+X-GitHub-Login: Diti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Also, I’ll try doing a write-up on how I think plugin support could be done in a NixPkgs-acceptable way later on. Just know I probably won’t have time to implement it myself in any reasonable timeframe.)
+It would be neat if we could use `caddyPackages` in `nixpkgs` the same way we use `nodePackages`, `python3Packages` or `vimPlugins`!
