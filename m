@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS setuid wrapper prevent running sudo in user namespace
-Date: Tue, 04 Jun 2024 08:25:02 +0000
-Message-ID: <42117.c2146913376@nixpkgs.nixlore.dev>
-In-Reply-To: <42117@nixpkgs.nixlore.dev>
-References: <42117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mutable users vs authorizedKeysFiles
+Date: Sun, 08 Sep 2024 22:49:35 +0000
+Message-ID: <42526.closed.1725835775@nixpkgs.nixlore.dev>
+In-Reply-To: <42526@nixpkgs.nixlore.dev>
+References: <42526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-2146913376
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42526
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/sudo-not-working-inside-a-buildfhsuserenv-no-new-privileges-flag/38971/4
+Closed without merging.
