@@ -1,20 +1,15 @@
-From: "techie2000" <techie2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add missing licenses
-Date: Sat, 31 Aug 2024 16:13:24 +0000
-Message-ID: <43716.c2322949697@nixpkgs.nixlore.dev>
-In-Reply-To: <43716@nixpkgs.nixlore.dev>
-References: <43716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] sage: use proper overlays
+Date: Sun, 08 Sep 2024 22:50:24 +0000
+Message-ID: <43755.closed.1725835824@nixpkgs.nixlore.dev>
+In-Reply-To: <43755@nixpkgs.nixlore.dev>
+References: <43755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-2322949697
-X-GitHub-Login: techie2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43755
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- dbus-sharp-1_0
- dbus-sharp-2_0
- dbus-sharp-glib-1_0
- dbus-sharp-glib-2_0 
-
-all had license added with commit https://github.com/NixOS/nixpkgs/commit/e2407c1e057c46c65db8ff71979292b7b1f4bb5e so can be checked off.
+Closed without merging.
