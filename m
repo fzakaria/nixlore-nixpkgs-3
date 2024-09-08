@@ -1,41 +1,17 @@
-From: "SymphonySimper" <SymphonySimper@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: allow services.mingetty.autologinUser to only work on certain ttys
-Date: Mon, 29 Jul 2024 04:34:53 +0000
-Message-ID: <81552.c2254925328@nixpkgs.nixlore.dev>
-In-Reply-To: <81552@nixpkgs.nixlore.dev>
-References: <81552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: disable openFirewall by default
+Date: Sun, 08 Sep 2024 11:42:23 +0000
+Message-ID: <81490.c2336653340@nixpkgs.nixlore.dev>
+In-Reply-To: <81490@nixpkgs.nixlore.dev>
+References: <81490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81552#issuecomment-2254925328
-X-GitHub-Login: SymphonySimper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81490#issuecomment-2336653340
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just dropping it here. This skips username prompt for tty1. 
+unfortunately we not only failed to reach consensus on this, and there are some strong opinions both ways, but support for the change wasn't overwhelming enough that we can accept this
 
-```nix
-{ pkgs, ... }:
-let
-  username = "nixos";
-in
-{
-  # Default username for all tty
-  # services.getty = {
-  #   loginOptions = "-p -- ${username}";
-  #   extraArgs = [
-  #     "--noclear"
-  #     "--skip-login"
-  #   ];
-  # };
-
-  # Skip username only for tty1
-  systemd.services."getty@tty1" = {
-    overrideStrategy = "asDropin";
-    serviceConfig.ExecStart = [
-      ""
-      "@${pkgs.util-linux}/sbin/agetty agetty --login-program ${pkgs.shadow}/bin/login -o '-p -- ${username}' --noclear --skip-login %I $TERM"
-    ];
-  };
-}
-```
+i would say that this PR should be closed at this point
