@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declare Syncthing GUI password option
-Date: Sun, 25 Aug 2024 17:49:54 +0000
-Message-ID: <85336.c2308939514@nixpkgs.nixlore.dev>
-In-Reply-To: <85336@nixpkgs.nixlore.dev>
-References: <85336@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install/nixos-rebuild fails with "Out of memory" on systems with 512MB RAM
+Date: Tue, 10 Sep 2024 14:18:59 +0000
+Message-ID: <85148.c2340967579@nixpkgs.nixlore.dev>
+In-Reply-To: <85148@nixpkgs.nixlore.dev>
+References: <85148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85336#issuecomment-2308939514
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85148#issuecomment-2340967579
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This issue is solved IMO, can we close it?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think we should wait until https://github.com/NixOS/nixpkgs/pull/290485 is merged.
+https://discourse.nixos.org/t/building-nixos-on-lower-end-systems/51914/1
