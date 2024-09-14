@@ -1,15 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "stevenroose" <stevenroose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spellchecking - Hyphenation - Thesaurus
-Date: Sun, 07 Jul 2024 15:53:54 +0000
-Message-ID: <14430.c2212492197@nixpkgs.nixlore.dev>
-In-Reply-To: <14430@nixpkgs.nixlore.dev>
-References: <14430@nixpkgs.nixlore.dev>
+Subject: Re: Docker container can't connect to internet
+Date: Sat, 14 Sep 2024 18:29:42 +0000
+Message-ID: <14200.c2351094718@nixpkgs.nixlore.dev>
+In-Reply-To: <14200@nixpkgs.nixlore.dev>
+References: <14200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14430#issuecomment-2212492197
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14200#issuecomment-2351094718
+X-GitHub-Login: stevenroose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added hyphen support for LibreOffice and the ability to add new hyphen dicts besides english in https://github.com/NixOS/nixpkgs/pull/325290
+What's the fix for this now that socketActivation doesn't exist anymore?
