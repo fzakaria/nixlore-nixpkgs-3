@@ -1,15 +1,17 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: VirtualBox "Kernel driver not accessible"
-Date: Wed, 14 Aug 2024 19:11:36 +0000
-Message-ID: <76108.c2289641792@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 20:23:38 +0000
+Message-ID: <76108.c2366950093@nixpkgs.nixlore.dev>
 In-Reply-To: <76108@nixpkgs.nixlore.dev>
 References: <76108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76108#issuecomment-2289641792
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76108#issuecomment-2366950093
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe I had the stable kernel when I tried and not the latest that I have right now enabled, will retry at some point and let you know if it still works using the latest kernel package that I have set right now in my configuration.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/virtualbox-kernel-driver-is-not-accessible/46479/5
