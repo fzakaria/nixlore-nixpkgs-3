@@ -1,23 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: disable openFirewall by default
-Date: Sun, 08 Sep 2024 15:51:28 +0000
-Message-ID: <81490.c2336733995@nixpkgs.nixlore.dev>
-In-Reply-To: <81490@nixpkgs.nixlore.dev>
-References: <81490@nixpkgs.nixlore.dev>
+Subject: Re: NixOS for Pentesting Overview
+Date: Sun, 29 Sep 2024 14:36:28 +0000
+Message-ID: <81418.c2381382139@nixpkgs.nixlore.dev>
+In-Reply-To: <81418@nixpkgs.nixlore.dev>
+References: <81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81490#issuecomment-2336733995
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-2381382139
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IMO, the posts that were strongly negative misunderstood the PR
-
-To be fair, the author didn't bother to update the summary and if the summary says "__sshd__: disable openFirewall __by default__", it's fine to already say "no" if you feel that way.
-
-That being said, to me the current approach seems like yet another annoyance pushed to the end user of this NixOS module which is why I prefer the current default. If people strongly feel they don't want to expose their sshd onto the Internet, they may still disable it.
-
-> Opening SSH port on firewall is a security risk and it should be blocked by default.
-
-Is it though? I mean, I'm probably a little biased, but I've seen numerous SSH installations being exposed to the internet and that's the way how these were deployed.
+Hello guys, in order to have more organized pentesting tools in NixOS, I created a module that installs tools based on the set security roles that fit your needs (i.e., Network Specialist, OSINT Specialist, Web Pentester, and so on). I created a PR for it. Can you give a look please? https://github.com/NixOS/nixpkgs/pull/345300
