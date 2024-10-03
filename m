@@ -1,25 +1,25 @@
-From: "99linesofcode" <99linesofcode@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: localtimed fails to set time zone
-Date: Fri, 30 Aug 2024 08:46:38 +0000
-Message-ID: <68489.c2320523312@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2024 09:27:56 +0000
+Message-ID: <68489.c2390942781@nixpkgs.nixlore.dev>
 In-Reply-To: <68489@nixpkgs.nixlore.dev>
 References: <68489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68489#issuecomment-2320523312
-X-GitHub-Login: 99linesofcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68489#issuecomment-2390942781
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW, I've been using beacondb for a while with the following config:
-> 
-> ```
-> {
->   services.geoclue2.geoProviderUrl = "https://beacondb.net/v1/geolocate";
-> }
-> ```
+Probably the problem is that [Mozilla shut down their geolocation service](https://gitlab.freedesktop.org/geoclue/geoclue/-/issues/186#note_2462494). But we use it: https://github.com/NixOS/nixpkgs/blob/98ef8c0167c42c661cab33b0d31538f531534710/nixos/modules/services/desktops/geoclue2.nix#L128
 
-Yeah that's what I settled on yesterday as well. It's important to note however that beacondb is still in it's infancy and the developer is working on scaling it. This URL actually points to his home server, not the VPS he is in the process of setting up. 
+I found this alternative:
 
-See: https://codeberg.org/beacondb/beacondb/issues/5#issuecomment-2182940 for more info on this.
+```nix
+{
+  services.tzupdate.enable = true;
+}
+```
+
+It queries many endpoints, so it seems to work here.
