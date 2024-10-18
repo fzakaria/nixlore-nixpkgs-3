@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Builds use C-specific flags during Fortran builds
-Date: Tue, 08 Oct 2024 14:05:23 +0000
-Message-ID: <27218.c2399954912@nixpkgs.nixlore.dev>
-In-Reply-To: <27218@nixpkgs.nixlore.dev>
-References: <27218@nixpkgs.nixlore.dev>
+Subject: Re: New user on Ubuntu can not use nix-env commands
+Date: Fri, 18 Oct 2024 13:17:12 +0000
+Message-ID: <27184.c2422458113@nixpkgs.nixlore.dev>
+In-Reply-To: <27184@nixpkgs.nixlore.dev>
+References: <27184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27218#issuecomment-2399954912
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27184#issuecomment-2422458113
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is very inconvenient if you're mixing compilers which support different flags and want to use a NIX_CFLAGS_COMPILE value that your fortran compiler errors out on, rather than just showing a warning.
+> I am in the same situation. Is it a must to start nix-daemon? I can not give permission to a user? It should be a solution for that.
+
+The solution is to install Nix in multi-user mode.
