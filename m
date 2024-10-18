@@ -1,15 +1,30 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "harryaskham" <harryaskham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage does not work with private/ssh dependencies
-Date: Thu, 22 Feb 2024 23:53:05 +0000
-Message-ID: <37010.c1960529291@nixpkgs.nixlore.dev>
-In-Reply-To: <37010@nixpkgs.nixlore.dev>
-References: <37010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: mention symlinkJoin in multiple-outputs section
+Date: Fri, 18 Oct 2024 08:58:44 +0000
+Message-ID: <36886.c2421883128@nixpkgs.nixlore.dev>
+In-Reply-To: <36886@nixpkgs.nixlore.dev>
+References: <36886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37010#issuecomment-1960529291
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36886#issuecomment-2421883128
+X-GitHub-Login: harryaskham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small update: we managed to get `buildRustPackage` working by enabling the `cargoLock.allowBuiltinFetchGit = true;` option (see [end of this section](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#importing-a-cargolock-file-importing-a-cargolock-file)). From my understanding, this tells nix to use [`builtins.fetchGit`](https://nixos.org/manual/nix/stable/language/builtins.html), which *does* use the user's local git, and in turn supports your local ssh-agent access (if you have it enabled).
+In case anyone finds this issue before they find the paragraph mentioned here, this worked for me for combining multiple small scripts into a utility package. For example a `pkgs/my-scripts.nix`
+
+```nix
+{pkgs, ...}: 
+
+pkgs.symlinkJoin {                                                                                                                                                                                                                                                                                                                                                                                                           
+  name = "my-scripts";                                                                                                                                                                                                                                                                                                                                                                                                
+  paths = [
+    (pkgs.writeShellScriptBin "script1" '' ... '');
+    (pkgs.writers.writePython3Bin "script2" {} '' ... '');
+    ...
+  ];                                                                                                                                                                                                                                              
+}
+```
+
+Which installs to make script1, script2 available on the PATH. An example like that would've helped me, will open a PR
