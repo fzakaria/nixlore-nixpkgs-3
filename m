@@ -1,17 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider building unfreeRedistributable Packages
-Date: Mon, 22 Jul 2024 23:04:14 +0000
-Message-ID: <83884.c2243956039@nixpkgs.nixlore.dev>
-In-Reply-To: <83884@nixpkgs.nixlore.dev>
-References: <83884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos: default `environment.homeBinInPath` to false"
+Date: Wed, 23 Oct 2024 14:53:55 +0000
+Message-ID: <83881.c2432504123@nixpkgs.nixlore.dev>
+In-Reply-To: <83881@nixpkgs.nixlore.dev>
+References: <83881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-2243956039
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83881#issuecomment-2432504123
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If the CUDA EULAs themselves were not considered acceptable but we had a public sign‐off from NVIDIA that seemed acceptable to the community, then certainly I’d consider CUDA packages to be reasonable candidates for any curated list of Hydra‐acceptable non‐free licences.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-FWIW I consider the precedent of nearly every other distribution republishing CUDA as a sort of de facto public sign-off from NVIDIA. I genuinely believe that it is in their best interest to maximize distribution channels for their software, and based on their behavior I glean that they see things similarly. It's my personal guess that some lawyer was tasked with writing up a generic EULA a decade ago and since then no one has fussed too much about it, internal or external to the company.
+https://discourse.nixos.org/t/announcing-determinate-nix/54709/57
