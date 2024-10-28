@@ -1,15 +1,15 @@
-From: "1pakch" <1pakch@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: How long is "one line"?
-Date: Mon, 28 Oct 2024 14:09:32 +0000
-Message-ID: <31728.c2441699556@nixpkgs.nixlore.dev>
-In-Reply-To: <31728@nixpkgs.nixlore.dev>
-References: <31728@nixpkgs.nixlore.dev>
+Subject: Re: Collision between gotools and coreutils
+Date: Mon, 28 Oct 2024 14:19:35 +0000
+Message-ID: <31708.c2441726202@nixpkgs.nixlore.dev>
+In-Reply-To: <31708@nixpkgs.nixlore.dev>
+References: <31708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31728#issuecomment-2441699556
-X-GitHub-Login: 1pakch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31708#issuecomment-2441726202
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixfmt
+This was fixed at some point
