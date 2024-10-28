@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.dnsExtensionMechanism = true as default breaks my DNS queries in 17.03
-Date: Tue, 06 Aug 2024 22:39:05 +0000
-Message-ID: <24433.c2272278532@nixpkgs.nixlore.dev>
-In-Reply-To: <24433@nixpkgs.nixlore.dev>
-References: <24433@nixpkgs.nixlore.dev>
+Subject: Re: Setting environment related options on non DE setups!
+Date: Mon, 28 Oct 2024 11:37:31 +0000
+Message-ID: <24534.c2441341982@nixpkgs.nixlore.dev>
+In-Reply-To: <24534@nixpkgs.nixlore.dev>
+References: <24534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24433#issuecomment-2272278532
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24534#issuecomment-2441341982
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still happens to me as of 2024.
+Seems better suited to ask on https://discourse.nixos.org/
