@@ -1,15 +1,15 @@
-From: "fabianhauser" <fabianhauser@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: make upgrades more robust
-Date: Tue, 25 Jun 2024 10:14:08 +0000
-Message-ID: <50251.closed.1719310448@nixpkgs.nixlore.dev>
-In-Reply-To: <50251@nixpkgs.nixlore.dev>
-References: <50251@nixpkgs.nixlore.dev>
+Subject: Re: Plasma5 lock of no return
+Date: Mon, 28 Oct 2024 13:19:49 +0000
+Message-ID: <50322.c2441570512@nixpkgs.nixlore.dev>
+In-Reply-To: <50322@nixpkgs.nixlore.dev>
+References: <50322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50251
-X-GitHub-Login: fabianhauser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50322#issuecomment-2441570512
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+(reporter was banned #51078)
