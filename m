@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Maildir option not taken into account in postfix
-Date: Fri, 11 Oct 2024 06:34:45 +0000
-Message-ID: <27689.closed.1728628485@nixpkgs.nixlore.dev>
-In-Reply-To: <27689@nixpkgs.nixlore.dev>
-References: <27689@nixpkgs.nixlore.dev>
+Subject: Re: Curl fails with a connection error when running nixos-install
+Date: Mon, 28 Oct 2024 11:14:31 +0000
+Message-ID: <27581.closed.1730114071@nixpkgs.nixlore.dev>
+In-Reply-To: <27581@nixpkgs.nixlore.dev>
+References: <27581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27689
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27581
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
