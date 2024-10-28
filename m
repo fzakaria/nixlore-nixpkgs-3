@@ -1,15 +1,15 @@
-From: "stevenroose" <stevenroose@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker container can't connect to internet
-Date: Sat, 14 Sep 2024 18:29:42 +0000
-Message-ID: <14200.c2351094718@nixpkgs.nixlore.dev>
-In-Reply-To: <14200@nixpkgs.nixlore.dev>
-References: <14200@nixpkgs.nixlore.dev>
+Subject: Re: Installing OpenJDK pulls in X11 libraries even on servers
+Date: Mon, 28 Oct 2024 13:40:38 +0000
+Message-ID: <14345.c2441623088@nixpkgs.nixlore.dev>
+In-Reply-To: <14345@nixpkgs.nixlore.dev>
+References: <14345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14200#issuecomment-2351094718
-X-GitHub-Login: stevenroose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14345#issuecomment-2441623088
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the fix for this now that socketActivation doesn't exist anymore?
+There is e.g. `jdk8_headless` since #65247
