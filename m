@@ -1,17 +1,15 @@
-From: "asonix" <asonix@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: generate-config.pl does not work well with boot.kernelPatches.extraConfig
-Date: Sat, 29 Jun 2024 21:19:30 +0000
-Message-ID: <59914.c2198339373@nixpkgs.nixlore.dev>
-In-Reply-To: <59914@nixpkgs.nixlore.dev>
-References: <59914@nixpkgs.nixlore.dev>
+Subject: Re: [request] sclack (CLI slack client)
+Date: Mon, 28 Oct 2024 12:07:56 +0000
+Message-ID: <59900.c2441404980@nixpkgs.nixlore.dev>
+In-Reply-To: <59900@nixpkgs.nixlore.dev>
+References: <59900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59914#issuecomment-2198339373
-X-GitHub-Login: asonix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59900#issuecomment-2441404980
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just ran into a similar issue where I had to use the kernelPatches extraConfig workaround.
-
-the configuration script kept reading `DRM_PANEL_BOE_TH101MB31UIG002_28A` before its dependency `BACKLIGHT_CLASS_DEVICE` and would fail.
+sclack wasn't updated in over three years. It doesn't work at the moment
