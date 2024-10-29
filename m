@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Pure nixos-rebuild mode that ignores current system state.
-Date: Mon, 22 Apr 2024 20:42:26 +0000
-Message-ID: <40066.closed.1713818546@nixpkgs.nixlore.dev>
-In-Reply-To: <40066@nixpkgs.nixlore.dev>
-References: <40066@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant: nl80211: Failed to open /proc/sys/net/ipv4/conf/p2p-dev-wlp4s0/drop_unicast_in_l2_multicast: No such file or directory
+Date: Tue, 29 Oct 2024 04:02:10 +0000
+Message-ID: <40089.c2443153986@nixpkgs.nixlore.dev>
+In-Reply-To: <40089@nixpkgs.nixlore.dev>
+References: <40089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40066
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40089#issuecomment-2443153986
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Pinging wpa_supplicant maintainers @marcweber and @ma27
