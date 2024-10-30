@@ -1,15 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] Python library wrappers
-Date: Tue, 29 Oct 2024 08:25:25 +0000
-Message-ID: <53816.closed.1730190325@nixpkgs.nixlore.dev>
-In-Reply-To: <53816@nixpkgs.nixlore.dev>
-References: <53816@nixpkgs.nixlore.dev>
+Subject: Re: systemd's PermissionsStartOnly is deprecated
+Date: Wed, 30 Oct 2024 22:21:21 +0000
+Message-ID: <53852.c2448567208@nixpkgs.nixlore.dev>
+In-Reply-To: <53852@nixpkgs.nixlore.dev>
+References: <53852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53816
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53852#issuecomment-2448567208
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Relevant: https://www.phoronix.com/news/systemd-tmpfiles-purge-drama
+
+The fact that something called `tmpfiles` is used to store very important permanent non-temp files is quite confusing.
+
+The syntax is also not great:
+
+```nix
+        "d '${cfg.settings.dbDir}' 0700 ${cfg.user} ${cfg.group} - -"
+```
+
+Single-letter characters, random minuses, all arguments everything by position ... this is not a good design for readability, understanding, or correctness.
