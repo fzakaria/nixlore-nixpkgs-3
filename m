@@ -1,15 +1,18 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin.adv_cmds.x86_64-darwin
-Date: Tue, 23 Apr 2024 12:04:44 +0000
-Message-ID: <63546.closed.1713873884@nixpkgs.nixlore.dev>
-In-Reply-To: <63546@nixpkgs.nixlore.dev>
-References: <63546@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GitHub Semantic
+Date: Wed, 30 Oct 2024 19:00:41 +0000
+Message-ID: <63098.c2448101444@nixpkgs.nixlore.dev>
+In-Reply-To: <63098@nixpkgs.nixlore.dev>
+References: <63098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63546
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63098#issuecomment-2448101444
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+An older version of `semantic` is in `haskellPackages`.
+https://search.nixos.org/packages?channel=unstable&show=haskellPackages.semantic&type=packages&query=haskellPackages.semantic
+
+Please try to update it in Hackage if you want a more recent version.
