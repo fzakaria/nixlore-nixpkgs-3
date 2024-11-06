@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List all the services enabled by default
-Date: Fri, 18 Oct 2024 20:30:00 +0000
-Message-ID: <24890.c2423187369@nixpkgs.nixlore.dev>
-In-Reply-To: <24890@nixpkgs.nixlore.dev>
-References: <24890@nixpkgs.nixlore.dev>
+Subject: Re: Learn from Ubuntu's AWS-optimized kernel tweaks
+Date: Wed, 06 Nov 2024 17:38:53 +0000
+Message-ID: <24674.c2460396265@nixpkgs.nixlore.dev>
+In-Reply-To: <24674@nixpkgs.nixlore.dev>
+References: <24674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24890#issuecomment-2423187369
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24674#issuecomment-2460396265
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Here's the specific package on Launchpad, which I *think* is the source of the package: https://code.launchpad.net/~canonical-kernel/ubuntu/+source/linux-aws/+git/noble
 
-https://discourse.nixos.org/t/huge-amount-of-default-system-services/54556/1
+And the Git repository: https://git.launchpad.net/~canonical-kernel/ubuntu/+source/linux-aws/+git/noble/tree/
