@@ -1,17 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Learn from Ubuntu's AWS-optimized kernel tweaks
-Date: Wed, 06 Nov 2024 17:38:53 +0000
-Message-ID: <24674.c2460396265@nixpkgs.nixlore.dev>
-In-Reply-To: <24674@nixpkgs.nixlore.dev>
-References: <24674@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 17.03: infinite recursion with dynamic mount points.
+Date: Sun, 10 Nov 2024 13:29:29 +0000
+Message-ID: <24570.c2466736842@nixpkgs.nixlore.dev>
+In-Reply-To: <24570@nixpkgs.nixlore.dev>
+References: <24570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24674#issuecomment-2460396265
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24570#issuecomment-2466736842
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the specific package on Launchpad, which I *think* is the source of the package: https://code.launchpad.net/~canonical-kernel/ubuntu/+source/linux-aws/+git/noble
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-And the Git repository: https://git.launchpad.net/~canonical-kernel/ubuntu/+source/linux-aws/+git/noble/tree/
+https://discourse.nixos.org/t/infinite-recursion-encountered-by-filesystem-depend-on-home-manager/55813/3
