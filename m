@@ -1,29 +1,15 @@
-From: "jDmacD" <jDmacD@users.noreply.github.com>
+From: "siryoussef" <siryoussef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How can I fix a corrupt manifest.nix?
-Date: Wed, 12 Jun 2024 16:37:23 +0000
-Message-ID: <18279.c2163475186@nixpkgs.nixlore.dev>
-In-Reply-To: <18279@nixpkgs.nixlore.dev>
-References: <18279@nixpkgs.nixlore.dev>
+Subject: Re: XDG Configuration / Declarative Mime Types
+Date: Mon, 11 Nov 2024 05:26:23 +0000
+Message-ID: <18422.c2467266942@nixpkgs.nixlore.dev>
+In-Reply-To: <18422@nixpkgs.nixlore.dev>
+References: <18422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18279#issuecomment-2163475186
-X-GitHub-Login: jDmacD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18422#issuecomment-2467266942
+X-GitHub-Login: siryoussef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Somehow i ran into this issue this morning. For me it was essential to clear
-> 
-> ```
-> ~/.local/state/nix/profiles
-> ```
-> 
-> then run
-> 
-> ```
-> sudo nix-collect-garbage -d
-> ```
-> 
-> then reinstall my home-manager profile as usual. Note that this is dangerous and could eat your dog
-
-life saver! I was starting to panic.
+It became recently important to me, for a single very practical reason : winapps script supports a small number of windows application for this reason , but actually the most irreplaceable use for winapps would be for apps that does not have an alternative at all for linux desktop, (one that I'm recently trying to add was power BI desktop ), the issue is that these usually does not have mime types (as no native linux apps can open them in the first place), so having such an option for nixos & home-manager would save a lot of effort for many people.
