@@ -1,21 +1,20 @@
-From: "chriswininger" <chriswininger@users.noreply.github.com>
+From: "Occhioverde" <Occhioverde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: K3b doesn't work
-Date: Thu, 03 Oct 2024 20:57:16 +0000
-Message-ID: <19154.c2392321667@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 19:48:36 +0000
+Message-ID: <19154.c2468912624@nixpkgs.nixlore.dev>
 In-Reply-To: <19154@nixpkgs.nixlore.dev>
 References: <19154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-2392321667
-X-GitHub-Login: chriswininger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-2468912624
+X-GitHub-Login: Occhioverde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2024, still seems broken on a fresh install. The only solution that worked for me was nezumi1503's  https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-647005545.
+Is this still broken? I managed to make it work by following these steps:
 
-I'd just try a different program like brasero, but they all seem to have some sort of related problem in nixos :-(
-
-maybe not enough people care about disk burning and ripping to have enough eyes on this. I wish I could be more help but I'm out of my depth here.
-
-In any case thx @nezumi1503. My system is working for now, guessing this will break next time I rebuild or something, but at least now I have a documented fix.
+1. Enabled the `programs.k3b` module in the system configuration (Note: as of today this is actually [broken](https://github.com/NixOS/nixpkgs/issues/348919), and you'll need to manually add `kdePackages.k3b` to your system packages and [these lines](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/programs/k3b.nix#L32-L47) to your config)
+2. Enabled the `services.udisks2` module in the system configuration
+3. Added my user to the `cdrom` group by appending it to my `users.users.[name].extraGroups` list
+4. Launched K3b, navigated to `Settings > Configure K3b... > Programs` and checked `/run/wrappers/bin/cdrdao` along with `/run/wrappers/bin/cdrecord`
