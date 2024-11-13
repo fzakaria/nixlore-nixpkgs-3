@@ -1,15 +1,15 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macOS libSystem and other libraries haven't been updated since macOS Sierra
-Date: Thu, 17 Oct 2024 07:58:23 +0000
-Message-ID: <86299.closed.1729151903@nixpkgs.nixlore.dev>
-In-Reply-To: <86299@nixpkgs.nixlore.dev>
-References: <86299@nixpkgs.nixlore.dev>
+Subject: Re: Make Bazel building the Bazel java-tutorial out of the box
+Date: Wed, 13 Nov 2024 18:46:20 +0000
+Message-ID: <86410.c2474459337@nixpkgs.nixlore.dev>
+In-Reply-To: <86410@nixpkgs.nixlore.dev>
+References: <86410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86299
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86410#issuecomment-2474459337
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+cc @NixOS/bazel. This might require a patch or a wrapper.
