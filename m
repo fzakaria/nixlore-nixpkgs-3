@@ -1,19 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: How to represent license choice (disjunctively licensed software)
-Date: Sun, 17 Nov 2024 16:40:25 +0000
-Message-ID: <27566.c2481361974@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 11:16:58 +0000
+Message-ID: <27566.c2482744816@nixpkgs.nixlore.dev>
 In-Reply-To: <27566@nixpkgs.nixlore.dev>
 References: <27566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27566#issuecomment-2481361974
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27566#issuecomment-2482744816
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @prusnak where has the answer been posted? 
-
-It was probably posted in a comment that has been deleted since.
-
-I guess the best way how to express this is via a comment in the source.
+Can we reopen this issue? This is a very common thing and it is documented nowhere. I think it should be clarified and documented.
