@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bugarela" <bugarela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Application launcher menu is not updated
-Date: Sat, 13 Jul 2024 02:40:35 +0000
-Message-ID: <20776.c2226729594@nixpkgs.nixlore.dev>
-In-Reply-To: <20776@nixpkgs.nixlore.dev>
-References: <20776@nixpkgs.nixlore.dev>
+Subject: Re: pavucontrol: no controls (no desktop-xmonad)
+Date: Thu, 21 Nov 2024 12:43:06 +0000
+Message-ID: <20829.c2491039974@nixpkgs.nixlore.dev>
+In-Reply-To: <20829@nixpkgs.nixlore.dev>
+References: <20829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20776#issuecomment-2226729594
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20829#issuecomment-2491039974
+X-GitHub-Login: bugarela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Same problem here, I'm also on xmonad. My config is fairly simple:
+```
+[Settings]
+gtk-icon-theme-name=rose-pine
+gtk-theme-name=rose-pine
+```
 
-https://discourse.nixos.org/t/dolphin-does-not-have-mime-associations/48985/1
+I don't want to stop using this theme tho, so I'm trying some alternatives (just installed `pulsemixer`)
+
+Btw, for me the controls on pavucontrol are still there, only invisible. Attempting to click and slide many times results in me eventually hitting the invisible slider and I can change the volume. Mine is also transparent and really small:
+![image](https://github.com/user-attachments/assets/4780c2d4-9609-4ae9-988a-b90d3c16ca15)
