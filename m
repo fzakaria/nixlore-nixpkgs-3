@@ -1,19 +1,15 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "barracuda156" <barracuda156@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: missing commands: gcov, gcc-ar, gcc-ranlib and others
-Date: Sun, 24 Nov 2024 09:42:47 +0000
-Message-ID: <86272.c2495893075@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 15:47:47 +0000
+Message-ID: <86272.c2496079023@nixpkgs.nixlore.dev>
 In-Reply-To: <86272@nixpkgs.nixlore.dev>
 References: <86272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86272#issuecomment-2495893075
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86272#issuecomment-2496079023
+X-GitHub-Login: barracuda156
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What to do if these are not available at all, i.e. GCC has been installed that way?
-
-Even when there is no symlinks the binaries from `${targetPrefix}` still can be found in `/nix/store`. You can access the binary by using full path `/nix/store/.../gcov`.
-
-At least this was the case two years ago, when I filed this issue.
+@sorokin I faced the issue with some obscure Linux distro made specifically for a RISC-V device. So it wasn’t about Nix, but the problem is related.
