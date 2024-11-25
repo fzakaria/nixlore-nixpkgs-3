@@ -1,15 +1,18 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove meta.available checks
-Date: Sun, 21 Jul 2024 19:10:19 +0000
-Message-ID: <45727.c2241745331@nixpkgs.nixlore.dev>
-In-Reply-To: <45727@nixpkgs.nixlore.dev>
-References: <45727@nixpkgs.nixlore.dev>
+Subject: Re: Suspicious-looking gc profiles root in NixOS 18.03
+Date: Mon, 25 Nov 2024 18:41:16 +0000
+Message-ID: <45626.c2498773087@nixpkgs.nixlore.dev>
+In-Reply-To: <45626@nixpkgs.nixlore.dev>
+References: <45626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#issuecomment-2241745331
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45626#issuecomment-2498773087
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-354d262db829ecedb3fb43d1bdb454b20d9941f7 This is somewhat a successor
+Closing this as a duplicate of (even though those are newer issues, the other ones already have more discussion and subscribers):
+
+* #73812
+* #83207
