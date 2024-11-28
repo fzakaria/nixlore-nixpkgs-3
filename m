@@ -1,21 +1,17 @@
-From: "noizu" <noizu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
-Date: Tue, 19 Nov 2024 07:29:34 +0000
-Message-ID: <59364.c2484890628@nixpkgs.nixlore.dev>
-In-Reply-To: <59364@nixpkgs.nixlore.dev>
-References: <59364@nixpkgs.nixlore.dev>
+Subject: Re: bash vs bashInteractive not discoverable
+Date: Thu, 28 Nov 2024 15:02:57 +0000
+Message-ID: <59209.c2506320055@nixpkgs.nixlore.dev>
+In-Reply-To: <59209@nixpkgs.nixlore.dev>
+References: <59209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-2484890628
-X-GitHub-Login: noizu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59209#issuecomment-2506320055
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like there is a permission issue in populating the kubernetes files. Using:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-users.users.keith.extraGroups = ["docker" "kubernetes"];
-```
-
-in my config allows the pem files to be binplaced correctly (two builds required the first to build the second to run with placed pems.)
+https://discourse.nixos.org/t/spawning-a-nested-bash-in-a-development-shell-escapes-all-characters/56583/6
