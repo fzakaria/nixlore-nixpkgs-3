@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS installer leaves dangling gcroot pointers
-Date: Mon, 25 Nov 2024 18:49:05 +0000
-Message-ID: <83207.closed.1732560545@nixpkgs.nixlore.dev>
-In-Reply-To: <83207@nixpkgs.nixlore.dev>
-References: <83207@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cwtch.im
+Date: Sat, 30 Nov 2024 03:11:41 +0000
+Message-ID: <83376.closed.1732936301@nixpkgs.nixlore.dev>
+In-Reply-To: <83376@nixpkgs.nixlore.dev>
+References: <83376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83207
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83376
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed.
