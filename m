@@ -1,15 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "kennystrawnmusic" <kennystrawnmusic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS for Pentesting Overview
-Date: Mon, 25 Nov 2024 06:09:47 +0000
-Message-ID: <81418.c2496945660@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 02:34:14 +0000
+Message-ID: <81418.c2509533418@nixpkgs.nixlore.dev>
 In-Reply-To: <81418@nixpkgs.nixlore.dev>
 References: <81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-2496945660
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-2509533418
+X-GitHub-Login: kennystrawnmusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Parrot is absolutely not more common than Kali. If you would like to make a similar tracker for Parrot packages(or adapt the one linked above for Parrot), you're welcome to, but considering Kali is practically an industry standard(pretty much every guide I've ever seen uses Kali, my university only uses Kali, etc), I don't see it as being as valuable as having the Kali tracker. Same situation with BlackArch, it's just way more niche and way less used. Also, I'd assume the package sets 95% overlap between kali and blackarch/parrot.
+> I'd assume the package sets 95% overlap between kali and blackarch/parrot.
+
+Parrot and BlackArch both have ffuf in their repositories, which is why I mentioned it. Also, [you're wrong about Kali not having it in theirs](https://www.kali.org/tools/ffuf/). The complete overlooking of tools like ffuf along with [Evil-WinRM](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ev/evil-winrm/package.nix) (which is [in the Kali repos too](https://www.kali.org/tools/evil-winrm/) by the way despite not showing up on this tracker) and others leads me to believe that this is based on an outdated Kali tooling list from years ago that hasn't been updated to get with the times.
+
+Also need to see [Havoc](https://www.kali.org/tools/havoc/) on this tracker so I can close #352041, speaking of getting with the times.
