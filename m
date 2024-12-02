@@ -1,19 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "ca5ua1" <ca5ua1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS for Pentesting Overview
-Date: Sun, 01 Dec 2024 05:16:31 +0000
-Message-ID: <81418.c2509577749@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 03:15:02 +0000
+Message-ID: <81418.c2510476544@nixpkgs.nixlore.dev>
 In-Reply-To: <81418@nixpkgs.nixlore.dev>
 References: <81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-2509577749
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-2510476544
+X-GitHub-Login: ca5ua1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and others leads me to believe that this is based on an outdated Kali tooling list from years ago that hasn't been updated to get with the times.
+Btw, for some reason we missing `xsser` from 24.11 and unstable channels (in 24.05 exists) 
+As said in https://github.com/NixOS/nixpkgs/commit/8b0e9cecce44bf0395af2d31caf4464f96644a51
+> xsser has been removed because it was unmaintained and relies on a archived project
 
-As I mentioned, this is based on the [Kali Metapackages](https://www.kali.org/docs/general-use/metapackages/), which do not have every single package. They only track ones that are installed by those metapackages. If you would like to contribute to the tracker the time and effort to track every single kali package that isn't in those metapackages, you're welcome to, but I do not have the time or energy to do so.
-
-Also, if you had seen the repo, you'd see that I've updated the kali packages list [a week ago](https://github.com/pyrox0/arewehackersyet/commit/ff2381aebc6b8deac8bc43fa6cb5d385daaedc5e), and the lack of updates was why I adopted the tracker in the first place. Feel free to ask kali to add more packages to those metapackages, though!
+But it still tool which people use, right? Am I missing something?
