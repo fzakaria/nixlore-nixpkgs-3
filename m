@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager with L2TP and IPSec VPN is tricky to configure under sway, and sometimes doesn't work
-Date: Sun, 29 Sep 2024 16:57:00 +0000
-Message-ID: <64965.closed.1727629020@nixpkgs.nixlore.dev>
-In-Reply-To: <64965@nixpkgs.nixlore.dev>
-References: <64965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules.nix: provide detailed error locations
+Date: Tue, 03 Dec 2024 14:42:31 +0000
+Message-ID: <65024.closed.1733236951@nixpkgs.nixlore.dev>
+In-Reply-To: <65024@nixpkgs.nixlore.dev>
+References: <65024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64965
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65024
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
