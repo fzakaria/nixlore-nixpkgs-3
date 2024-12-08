@@ -1,29 +1,95 @@
 From: "JohnMolotov" <john.molotov@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] qsp: init
-Date: Sun, 08 Dec 2024 09:06:05 +0000
-Message-ID: <363124.patch.7f87bcb87498@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] qqsp: init at 1.9
+Date: Sun, 08 Dec 2024 09:06:06 +0000
+Message-ID: <363124.patch.c4bd2b347334@nixpkgs.nixlore.dev>
 In-Reply-To: <363124@nixpkgs.nixlore.dev>
 References: <363124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363124/commits/7f87bcb874988365d2ab80aaec6636b9cbafe97a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363124/commits/c4bd2b347334b106e1c31d24e3f24b9810babd7a
 X-GitHub-Login: JohnMolotov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Leah Amelia Chen <github@acc.pluie.me>
+Co-authored-by: Nobody_alias_N  <165517462+Nobody-alias-N@users.noreply.github.com>
 ---
- pkgs/by-name/qs/qsp/package.nix | 47 +++++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/qs/qsp/package.nix
+ pkgs/by-name/qq/qqsp/package.nix       | 58 ++++++++++++++++++++++++++
+ pkgs/by-name/qs/qsp-legacy/package.nix | 35 ++++++++++++++++
+ 2 files changed, 93 insertions(+)
+ create mode 100644 pkgs/by-name/qq/qqsp/package.nix
+ create mode 100644 pkgs/by-name/qs/qsp-legacy/package.nix
 
-diff --git a/pkgs/by-name/qs/qsp/package.nix b/pkgs/by-name/qs/qsp/package.nix
+diff --git a/pkgs/by-name/qq/qqsp/package.nix b/pkgs/by-name/qq/qqsp/package.nix
 new file mode 100644
-index 000000000000..ee385b4f51a9
+index 000000000000..fa51af8c2b02
 --- /dev/null
-+++ b/pkgs/by-name/qs/qsp/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/qq/qqsp/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  qt6,
++  qsp-legacy,
++  oniguruma,
++}:
++
++stdenv.mkDerivation {
++  pname = "qqsp";
++  version = "1.9-unstable-2026-09-27";
++
++  # The original 1.9 release requires Qt 5 WebEngine. Use the Qt 6 port to
++  # retain WebBox support using a WebEngine still available in Nixpkgs.
++  src = fetchFromGitHub {
++    owner = "yetanotherqubick";
++    repo = "Qqsp";
++    rev = "67aa5bc27479457fde1022ffee0de4b09bbb3e6b";
++    hash = "sha256-pEt0WAll3srHyTZw/irY2FOd3GKzNeIOeTsMNZq4zJk=";
++  };
++
++  postPatch = ''
++    substituteInPlace Qqsp.desktop \
++      --replace-fail 'Exec=/usr/bin/Qqsp' 'Exec=Qqsp'
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qt6.qttools
++    qt6.wrapQtAppsHook
++  ];
++  buildInputs = [
++    oniguruma
++    qsp-legacy
++    qt6.qtbase
++    qt6.qtmultimedia
++    qt6.qtwebchannel
++    qt6.qtwebengine
++  ];
++
++  doCheck = true;
++  preCheck = ''
++    export QT_QPA_PLATFORM=offscreen
++  '';
++
++  meta = {
++    description = "Qt Quest Soft Player";
++    homepage = "https://github.com/yetanotherqubick/Qqsp";
++    license = lib.licenses.mit;
++    mainProgram = "Qqsp";
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.JohnMolotov ];
++  };
++}
+diff --git a/pkgs/by-name/qs/qsp-legacy/package.nix b/pkgs/by-name/qs/qsp-legacy/package.nix
+new file mode 100644
+index 000000000000..516f46aca6ab
+--- /dev/null
++++ b/pkgs/by-name/qs/qsp-legacy/package.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
 +  stdenv,
@@ -32,42 +98,30 @@ index 000000000000..ee385b4f51a9
 +  pkg-config,
 +  oniguruma,
 +}:
++
 +stdenv.mkDerivation {
-+  pname = "qsp";
-+  version = "0-unstable-2024-11-27";
++  pname = "qsp-legacy";
++  version = "5.7.0-unstable-2026-11-01";
++
 +  src = fetchFromGitHub {
 +    owner = "QSPFoundation";
-+    repo = "qsp";
-+    rev = "f6ede7f8756e49604de056fcbdfe99fa4abd4812";
-+    hash = "sha256-MoNam2IFnLpk02tKp+lkl4l+mBiaWNPhFc3/n4zUHcw=";
++    repo = "qsp-legacy";
++    rev = "02136ee3512a2cf695a7ba044f4ba7cde8513ebe";
++    hash = "sha256-h3MQITjqMAd6qJ2snjMf8PQehU7HBRaibYnkuMBehQo=";
 +  };
-+  # Backport the upstream math-library check so consumers can link libqsp.
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'target_link_libraries(qsp PRIVATE oniguruma::onig)' \
-+      'target_link_libraries(qsp PRIVATE oniguruma::onig)
-+    include(CheckLibraryExists)
-+    check_library_exists(m floor "" QSP_HAVE_LIBM)
-+    if(QSP_HAVE_LIBM)
-+      target_link_libraries(qsp PRIVATE m)
-+    endif()'
-+  '';
 +
-+  buildInputs = [ oniguruma ];
 +  nativeBuildInputs = [
 +    cmake
 +    pkg-config
 +  ];
-+  cmakeFlags = [
-+    (lib.cmakeBool "USE_INSTALLED_ONIGURUMA" true)
-+    # This revision calls callbacks declared with an unspecified parameter list.
-+    (lib.cmakeFeature "CMAKE_C_STANDARD" "17")
-+  ];
++  buildInputs = [ oniguruma ];
++  cmakeFlags = [ (lib.cmakeBool "USE_INSTALLED_ONIGURUMA" true) ];
++
 +  meta = {
-+    description = "QuestSoft game engine";
-+    homepage = "https://qsp.org/";
-+    platforms = lib.platforms.unix;
++    description = "Legacy Quest Soft Player game engine";
++    homepage = "https://github.com/QSPFoundation/qsp-legacy";
 +    license = lib.licenses.lgpl21Plus;
++    platforms = lib.platforms.linux;
 +    maintainers = [ lib.maintainers.JohnMolotov ];
 +  };
 +}
