@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "avrahamappel" <avrahamappel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python package box2d is not working for python 3
-Date: Fri, 18 Oct 2024 13:06:46 +0000
-Message-ID: <71435.closed.1729256806@nixpkgs.nixlore.dev>
-In-Reply-To: <71435@nixpkgs.nixlore.dev>
-References: <71435@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use nix-prefetch-git on a private repository over HTTPS
+Date: Tue, 10 Dec 2024 21:13:02 +0000
+Message-ID: <71246.c2532903245@nixpkgs.nixlore.dev>
+In-Reply-To: <71246@nixpkgs.nixlore.dev>
+References: <71246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71435
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71246#issuecomment-2532903245
+X-GitHub-Login: avrahamappel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+If you have a `.netrc` file, exporting `NETRC=/path/to/.netrc` seems to work
