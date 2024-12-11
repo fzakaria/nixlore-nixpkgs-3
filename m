@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libinput.horizontalscrolling has incorrect description
-Date: Thu, 04 Jan 2024 11:55:54 +0000
-Message-ID: <54449.closed.1704369354@nixpkgs.nixlore.dev>
-In-Reply-To: <54449@nixpkgs.nixlore.dev>
-References: <54449@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vpn-gate
+Date: Wed, 11 Dec 2024 21:45:30 +0000
+Message-ID: <54397.c2537259771@nixpkgs.nixlore.dev>
+In-Reply-To: <54397@nixpkgs.nixlore.dev>
+References: <54397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54449
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54397#issuecomment-2537259771
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm not sure that we should use the Node version; it has had no commits in seven years.
+
+This Go version had a new commit five days ago: https://github.com/davegallant/vpngate
