@@ -2,14 +2,14 @@ From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: amdgpu-pro don't work with mainline linux kernel
 Date: Thu, 12 Dec 2024 07:20:50 +0000
-Message-ID: <87986.c2538001904@nixpkgs.nixlore.dev>
+Message-ID: <87986.closed.1733988050@nixpkgs.nixlore.dev>
 In-Reply-To: <87986@nixpkgs.nixlore.dev>
 References: <87986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87986#issuecomment-2538001904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87986
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`amdgpu-pro` was removed by https://github.com/NixOS/nixpkgs/pull/320228. It was unmaintained.
+Closed as not planned.
