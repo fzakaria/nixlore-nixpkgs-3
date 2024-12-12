@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] htmlbeautifier: init at 1.3.1
-Date: Tue, 29 Oct 2024 08:28:45 +0000
-Message-ID: <87928.closed.1730190525@nixpkgs.nixlore.dev>
-In-Reply-To: <87928@nixpkgs.nixlore.dev>
-References: <87928@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu-pro don't work with mainline linux kernel
+Date: Thu, 12 Dec 2024 07:20:50 +0000
+Message-ID: <87986.c2538001904@nixpkgs.nixlore.dev>
+In-Reply-To: <87986@nixpkgs.nixlore.dev>
+References: <87986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/87928
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87986#issuecomment-2538001904
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`amdgpu-pro` was removed by https://github.com/NixOS/nixpkgs/pull/320228. It was unmaintained.
