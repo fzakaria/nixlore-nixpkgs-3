@@ -1,12 +1,12 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitHub unstable archive tracking issue
-Date: Sun, 15 Dec 2024 21:01:46 +0000
-Message-ID: <32997.closed.1734296506@nixpkgs.nixlore.dev>
-In-Reply-To: <32997@nixpkgs.nixlore.dev>
-References: <32997@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: enable tp_smapi for old ThinkPads
+Date: Sun, 15 Dec 2024 21:02:46 +0000
+Message-ID: <33026.closed.1734296566@nixpkgs.nixlore.dev>
+In-Reply-To: <33026@nixpkgs.nixlore.dev>
+References: <33026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33026
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
