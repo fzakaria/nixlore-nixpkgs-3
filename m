@@ -1,15 +1,15 @@
-From: "ottercynical" <ottercynical@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xfce: "Don't show this message again" not working
-Date: Sun, 10 Nov 2024 23:34:32 +0000
-Message-ID: <32894.c2466987754@nixpkgs.nixlore.dev>
-In-Reply-To: <32894@nixpkgs.nixlore.dev>
-References: <32894@nixpkgs.nixlore.dev>
+Subject: Re: Patch gobjectIntrospection to use GI_GIR_PATH
+Date: Sun, 15 Dec 2024 20:57:09 +0000
+Message-ID: <32790.closed.1734296229@nixpkgs.nixlore.dev>
+In-Reply-To: <32790@nixpkgs.nixlore.dev>
+References: <32790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32894#issuecomment-2466987754
-X-GitHub-Login: ottercynical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32790
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not fixed but closed anyway lol
+Closed as not planned.
