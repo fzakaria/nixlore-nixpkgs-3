@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Consider building unfreeRedistributable Packages
-Date: Sun, 15 Dec 2024 19:13:24 +0000
-Message-ID: <83884.c2544009078@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2024 19:15:36 +0000
+Message-ID: <83884.c2544009652@nixpkgs.nixlore.dev>
 In-Reply-To: <83884@nixpkgs.nixlore.dev>
 References: <83884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-2544009078
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83884#issuecomment-2544009652
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder... feels like a political topic rather than technical one.  Maybe it's more suitable for the Steering Committee instead of the RFC process?  (just an idea; I don't know really)
+I totally agree! But I don't know of any way to reach the Steering Committee as a whole other than the RFC process, so I decided to just open an RFC and let them make a choice — I do think that the Shepherd Team here should most likely be exactly the members of the Steering Committee.
